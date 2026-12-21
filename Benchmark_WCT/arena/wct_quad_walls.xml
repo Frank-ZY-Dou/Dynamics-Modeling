@@ -1,0 +1,32 @@
+<mujoco model="wct_quad_walls">
+  <!-- The WCT arena of wct_quad.xml with walls on every side:
+       robots cannot leave, and films show nothing of the walls.
+
+       Where: inner faces at x = ±7.05 and y = ±7.05, 1.0 m beyond the official line (the 12.1 m equipment envelope,
+       ±6.05).  An option, not the default: with the released SVM policy even these walls change the game (job
+       2273470: 45 of 64 chasers fell, against 4 without walls; most near the west wall after straying beyond the
+       line, 13 without touching it, so seeing the wall matters too).  This policy falls when it nears or touches a
+       wall, and nearer walls did worse:
+         on the line (job 2273451) and 0.3 m out (2273456): chasers walked into them leaving the Starter Plate, which
+           itself stands outside the south line;
+         0.3 m out (2273466): 51 of 64 chasers fell beside the frontline brace feet, and 5 of 7 evader falls touched
+           a wall.  In round 5 (no walls) chasers passed those feet at y = -6.1 to -6.3.
+       1.0 m out, the south wall stands 0.39 m behind the plate (back edge -6.66).
+
+       How: 2 m high, 0.1 m thick boxes in body `walls`, in the terrain group (0) with the arena's root contact
+       defaults, so robots see them in their depth images and collide with them.  Films leave the body `walls` out of
+       every ray (humanoid/render.py), so the walls are invisible there; rgba alpha 0 hides them in MuJoCo's viewer.
+       The walls only hold robots in; touching one is no fault.  With game.py --judge-line, a robot touching the
+       floor beyond x, y = ±6.05 is out of bounds (rulebook 1.6: a chaser out loses the chase; 2.2.2: an evader out
+       counts as a tag).  That is off by default: with it, 53 of 64 chasers stepped out beside the brace feet (job
+       2273461); this robot cannot vault the 1 m frontline, and the passages beside its feet are 0.65 m wide. -->
+  <include file="wct_quad.xml"/>
+  <worldbody>
+    <body name="walls">
+      <geom name="wall_n" type="box" size="7.25 0.05 1.0" pos="0 7.10 1.0" rgba="0.5 0.5 0.5 0"/>
+      <geom name="wall_s" type="box" size="7.25 0.05 1.0" pos="0 -7.10 1.0" rgba="0.5 0.5 0.5 0"/>
+      <geom name="wall_e" type="box" size="0.05 7.25 1.0" pos="7.10 0 1.0" rgba="0.5 0.5 0.5 0"/>
+      <geom name="wall_w" type="box" size="0.05 7.25 1.0" pos="-7.10 0 1.0" rgba="0.5 0.5 0.5 0"/>
+    </body>
+  </worldbody>
+</mujoco>

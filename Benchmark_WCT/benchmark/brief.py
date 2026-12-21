@@ -1,0 +1,100 @@
+"""The second version of what a language model is told as a player (the first is humanoid/llm.py and agents.observe).
+
+Why (job 2273609, Haiku 5.5 as the chaser, never nearer than 6.8 m): its first answer was (1.09, -6.23), the end of
+the first move in the list of moves over platforms, on the far side of the plate it stood on.  The robot ran east, had
+to turn back west in a wide arc, and came to face the frontline board, where the released policy does not obey turns
+(the reflex of diagnose.py) and crept along the board for some 20 s.  Every later point it named had its way round the
+west end, so changing its mind did not matter.  The policy's part is not for this file.  The text's part is: the list
+of moves read like a list of places to go, nothing said which way or how far the controller would go, `apart` and
+`last` were never explained, and `apart` was a cost and not metres.
+
+What is new, the same for every model and both roles, facts and no advice on tactics:
+  - every field of the observation is explained;
+  - `goal`: where the last answer really sends the robot, after it was moved clear of obstacles;
+  - `way_to_goal` and `chaser_way`: metres along the planned way, and a point about 2 m along it;
+  - the rules say that the way to a near point can be long, and that the moves over platforms are no places to go.
+"""
+from __future__ import annotations
+
+import json
+import math
+
+import agents
+import llm
+
+RULES = """You steer one humanoid robot in a game of chase tag (World Chase Tag rules, adapted to robots).
+
+- Two robots, the same model and the same controller, in a 12 x 12 m arena full of platforms, beams and tube frames.
+- The chaser wins by touching the evader within {seconds:g} s; the evader wins by not being touched. A robot that falls
+  loses. The chaser starts on the Starter Plate south of the arena; the evader starts on open floor.
+- Every 0.5 s you see where both robots are and answer where yours should go. You name a point; the controller plans the
+  way there round the obstacles, runs when it can, and turns and brakes by itself.
+- The arena is divided by long structures, so the way to a point close by can be long.
+- A point closer than {goal_room:g} m to an obstacle, or than {goal_chest:g} m to a beam or board at chest height, is
+  moved to the nearest point that far from all of them. Near a wall the controller brakes early and will not turn round
+  for a point just behind the robot.
+- Where its way leads over a platform, the controller may climb it, only by the measured moves in the map. It chooses
+  them by itself; they are not places to go to.
+- Coordinates are metres: x east, y north, the arena from -6 to 6 on both. Headings are degrees, 0 = east, 90 = north.
+
+Each observation holds:
+  role, time, time_left    seconds
+  me, other                position, height z of the hips, heading, speed in m/s, what the robot is on, whether it is down
+  goal                     the point your robot is going to now, after your last answer (null: standing)
+  way_to_goal              m: metres still to go along the planned way; via: a point about 2 m along it
+  chaser_way               the shortest way from the chaser to the evader: m, metres along it; via: a point about 2 m
+                           along it from the chaser
+  last                     what became of your last answer: start, going, arrived, standing, crossing or crossed (a
+                           platform), missed (a move over a platform failed), stuck
+
+Answer with one JSON object and nothing else, one of:
+  {{"go": [x, y]}}                      go to that point on the floor
+  {{"go": [x, y], "gait": "walk"}}      the same, never running
+  {{"stand": true}}                     stay where you are
+"""
+
+
+def way_between(floor, start, goal, ahead=2.0):
+    """{"m": metres along the quickest way, "via": a point about `ahead` metres along it}, or None without a way."""
+    cost = floor.reach(*goal, towards=True)
+    if not math.isfinite(cost[floor.index(*start)]):
+        return None
+    here, points, extra = tuple(start), [], 0.0
+    for _ in range(4):                                            # a way may lead over a few platforms
+        part, door = floor.way(cost, *here, longest=1e9)
+        points += [tuple(float(v) for v in p) for p in part]
+        if door is None:
+            break
+        here = tuple(float(v) for v in floor.doors[door].end)
+        points.append(here)
+    length, via = extra, None
+    for a, b in zip(points, points[1:]):
+        length += math.dist(a, b)
+        if via is None and length >= ahead:
+            via = b
+    via = via or (points[-1] if points else tuple(goal))
+    return {"m": round(length, 1), "via": [round(via[0], 1), round(via[1], 1)]}
+
+
+class BriefPlayer(llm.TextPlayer):
+    """llm.TextPlayer with the rules above and the ways added to every observation."""
+
+    def __init__(self, reply, role, seconds, arena_map, floor, memory=6):
+        super().__init__(reply, role, seconds, arena_map, memory)
+        self.floor, self.goal = floor, None
+        self.system = (RULES.format(seconds=seconds, goal_room=agents.GOAL_ROOM, goal_chest=agents.GOAL_CHEST)
+                       + f"\nYou are the {role}.\n\nThe arena (fixed for the whole chase):\n"
+                       + json.dumps(arena_map, separators=(",", ":")))
+
+    def seen(self, obs):
+        me, other = (obs["me"]["x"], obs["me"]["y"]), (obs["other"]["x"], obs["other"]["y"])
+        chaser, evader = (me, other) if obs["role"] == "chaser" else (other, me)
+        return {"role": obs["role"], "time": obs["time"], "time_left": obs["time_left"], "me": obs["me"],
+                "other": obs["other"], "goal": None if self.goal is None else [round(float(v), 2) for v in self.goal],
+                "way_to_goal": None if self.goal is None else way_between(self.floor, me, self.goal),
+                "chaser_way": way_between(self.floor, chaser, evader), "last": obs["last"]}
+
+    def act(self, observation):
+        answer = super().act(self.seen(observation))
+        self.goal, _, _ = agents.read(answer, self.floor)
+        return answer

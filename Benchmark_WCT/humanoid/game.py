@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Chases under World Chase Tag rules between two players that answer observations (agents.py).
+
+    python humanoid/game.py --moves RESULTS/moves.json --out DIR [--chases 16] [--workers 16] [--chaser rules]
+                            [--evader rules] [--start plate|inside] [--seconds 30] [--policy DIR] [--video]
+
+The rules are those of match.py: the chaser starts on the Starter Plate, the evader on open floor at least 4 m away on
+foot; a touch ends the chase as a tag, 30 s without one as an escape, a fall as a loss for the one who fell.  Unlike
+match.py, players do not steer: every 0.5 s of simulated time each gets an observation and answers where to go
+(agents.py), and the simulation waits for both.  Every observation and answer is written to <label>_seed<N>.jsonl, so
+that a chase can be read back decision by decision, whoever played it.
+
+Players: `rules` (agents.RuleChaser, agents.RuleEvader).  Language models will be further players.
+"""
+import argparse
+import concurrent.futures
+import json
+import math
+import multiprocessing
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import mujoco
+import numpy as np
+
+import agents
+import llm
+import navigate
+import render
+import svm
+import terrain
+from chase import touching
+from match import ARENA, CHASER, DOWN, EVADER, EVADER_STARTS, STARTS, APART, touched
+
+LINE = 6.05                       # metres: the official boundary (12.1 m equipment envelope).  With --judge-line, a robot
+                                  # touching the floor beyond it is out of bounds (rulebook 1.6.2, 1.6.4).  Off by default:
+                                  # this robot cannot leave the Starter Plate's pocket with its feet inside the line (the
+                                  # passages beside the frontline brace feet are 0.65 m wide; job 2273461: 53 of 64 chasers
+                                  # stepped out there), and judging wall contact instead punished its arm swing (job
+                                  # 2273458: 31 of 40).  So by default the walls, 1.0 m beyond the line, just hold robots in.
+
+# kind -> role -> make(floor, rng, context); context: seconds, arena (agents.describe), the same for both players.
+PLAYERS = {
+    "rules": {CHASER: lambda floor, rng, context: agents.RuleChaser(),
+              EVADER: lambda floor, rng, context: agents.RuleEvader(floor, rng)},
+    # The rules again, but through the text a language model gets and the parsing of its reply (llm.py): a free test
+    # of the whole way from observation to answer.
+    "echo": {CHASER: lambda floor, rng, context: llm.TextPlayer(llm.Echo(CHASER), CHASER, context["seconds"],
+                                                               context["arena"]),
+             EVADER: lambda floor, rng, context: llm.TextPlayer(llm.Echo(EVADER, floor, rng), EVADER,
+                                                               context["seconds"], context["arena"])},
+}
+
+
+def stepped_out(world, name, floor_geom, line=LINE):
+    """Whether robot `name` touches the floor beyond the official line.  The Starter Plate is equipment, not floor."""
+    model, data = world.model, world.data
+    group = svm.FIRST_ROBOT_GROUP + list(world.pilots).index(name)
+    pairs = np.asarray(data.contact.geom[: data.ncon]).reshape(-1, 2)
+    for k, (a, b) in enumerate(pairs.tolist()):
+        if floor_geom in (a, b) and model.geom_group[b if a == floor_geom else a] == group:
+            x, y = data.contact.pos[k][:2]
+            if abs(x) > line or abs(y) > line:
+                return True
+    return False
+
+
+def outcome_of(driver, before, goal, here):
+    """What became of a player's last answer, from its driver's log since the answer."""
+    events = [e["what"] for e in driver.log[before:]]
+    for what, word in (("over", "crossed"), ("missed", "missed"), ("stuck", "stuck")):
+        if what in events:
+            return word
+    if driver.phase in ("line up", "cross"):
+        return "crossing"
+    if goal is None:
+        return "standing"
+    return "arrived" if math.dist(here, goal) < 0.35 else "going"
+
+
+def ask_all(players, observations):
+    """name -> (answer, seconds).  Players that ask a language model think at the same time; the state they see is the
+    same either way, and the simulation waits for both."""
+    def ask(name):
+        clock = time.perf_counter()
+        answer = players[name].act(observations[name])
+        return answer, time.perf_counter() - clock
+    if all(hasattr(player, "reply") for player in players.values()):
+        with concurrent.futures.ThreadPoolExecutor(len(players)) as pool:
+            return dict(zip(observations, pool.map(ask, observations)))
+    return {name: ask(name) for name in observations}
+
+
+def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, arena=ARENA, judge_line=False, proven=None):
+    """One chase.  proven: doors.json of doors.py; the moves over platforms are then those the driver itself has proven,
+    in place of the best of `moves`.  Returns (summary, world, the states at 25 Hz, the decisions)."""
+    world, _ = svm.build(release, arena, (CHASER, EVADER), "training")
+    parts, pipes = terrain.arena(world.model, (CHASER, EVADER))
+    walled = any(name.startswith(agents.WALL) for name in parts)
+    # The map ends at the competition area, walls or not: walls 1 m beyond it only catch a robot that strays, and a
+    # map reaching them would let the planner and the evader's choices use the floor outside the line.
+    doors = navigate.proven_doors(proven, parts) if proven else navigate.doors_from(moves, parts)
+    floor = navigate.ArenaMap(parts, doors, radius=radius, tubes=pipes)
+    rng = np.random.default_rng(seed)
+    cx, cy, cyaw = STARTS[start]
+    apart = floor.reach(cx, cy)
+    roomy = [p for p in EVADER_STARTS if floor.room[floor.index(*p)] > 0.5 and math.dist(floor.point(floor.index(*p)), p) < 0.1
+             and APART <= apart[floor.index(*p)] < np.inf]
+    if not roomy:
+        raise ValueError("no place for the evader to start")
+    ex, ey = roomy[seed % len(roomy)]
+    world.place(CHASER, cx, cy, math.radians(cyaw), z=0.30 if start == "plate" else 0.0, seed=10 * seed)
+    world.place(EVADER, ex, ey, rng.uniform(-math.pi, math.pi), seed=10 * seed + 1)
+    world.settle()
+    context = {"seconds": seconds, "arena": agents.describe(floor, parts, world.model, judge_line=judge_line)}
+    players = {name: PLAYERS[kinds[name]][name](floor, rng, context) for name in (CHASER, EVADER)}
+    drivers = {name: navigate.Driver(floor, spot_turns=spot_turns) for name in players}
+    goals, gaits, last, marks = dict.fromkeys(players), dict.fromkeys(players), dict.fromkeys(players, "start"), dict.fromkeys(players, 0)
+    invalid, thinking, decisions = dict.fromkeys(players, 0), dict.fromkeys(players, 0.0), []
+    down, states, outcome, steps = dict.fromkeys(players, 0), [], None, round(seconds / world.dt)
+    floor_geom, recent = world.model.geom("floor").id, {name: [] for name in players}
+    began = time.perf_counter()
+    for step in range(steps):
+        pose = {name: world.pose(name) for name in players}
+        here = {name: (float(p[0]), float(p[1])) for name, p in pose.items()}
+        if step % agents.DECIDE_EVERY == 0:
+            gap, seen = float(floor.reach(*here[CHASER])[floor.index(*here[EVADER])]), {}
+            for name, other in ((CHASER, EVADER), (EVADER, CHASER)):
+                if step:
+                    last[name] = outcome_of(drivers[name], marks[name], goals[name], here[name])
+                seen[name] = agents.observe(world, floor, parts, name, other, step, steps, last[name], gap)
+            for name, (answer, seconds_taken) in ask_all(players, seen).items():
+                thinking[name] += seconds_taken
+                goals[name], gaits[name], valid = agents.read(answer, floor)
+                invalid[name] += not valid
+                marks[name] = len(drivers[name].log)
+                decisions.append({"step": step, "player": name, "observation": seen[name], "answer": answer, "valid": valid})
+                if getattr(players[name], "replies", None):
+                    decisions[-1]["reply"] = players[name].replies[-1]
+        for name in players:
+            drivers[name].gait = gaits[name]
+            if goals[name] is None:
+                drivers[name].last = svm.STAND               # so that the next goal is looked at at once
+        commands = {name: svm.STAND if goals[name] is None else
+                    drivers[name].command(step, pose[name], world.speed(name), goals[name])
+                    for name in players}
+        world.step(commands)
+        if step % 2 == 0:
+            states.append(world.data.qpos.copy())
+        for name in players:
+            down[name] = down[name] + 1 if world.pose(name)[2] < DOWN else 0
+            recent[name] = (recent[name] + [touched(world, name, floor_geom)])[-50:]
+        arm = touching(world)
+        if arm is not None:                       # a tag made before a robot leaves still counts (rulebook 1.6.5)
+            outcome = ("tag", round((step + 1) * world.dt, 2), not arm)
+            break
+        outside = [name for name in players if stepped_out(world, name, floor_geom)] if walled and judge_line else []
+        if outside:                               # a foot (or anything) on the floor beyond the line: out (1.6, 2.2.2)
+            outcome = (f"{outside[0]} out", round((step + 1) * world.dt, 2), False)
+            break
+        fallen = [name for name in players if down[name] > 25]
+        if fallen:
+            outcome = (f"{fallen[0]} fell", round((step + 1) * world.dt, 2), False)
+            break
+    simulated = (step + 1) * world.dt
+    outcome = outcome or ("evaded", round(simulated, 2), False)
+    ends = {name: [round(float(v), 2) for v in world.pose(name)[:3]] for name in players}
+    summary = {"seed": seed, "players": kinds, "start": start, "evader_start": [ex, ey], "outcome": outcome[0],
+               "seconds": outcome[1], "body_tag": outcome[2], "invalid": invalid, "ends": ends,
+               "touched_last_second": {n: sorted(set().union(*recent[n])) for n in players},
+               "room_at_end": {n: round(floor.room_at(*ends[n][:2]), 2) for n in players},
+               "held_steps": {n: dict(d.held) for n, d in drivers.items()},
+               "thinking_s": {k: round(v, 2) for k, v in thinking.items()},
+               "doors_used": {n: [e["where"] for e in d.log if e["what"] == "over"] for n, d in drivers.items()},
+               "stuck": {n: sum(e["what"] == "stuck" for e in d.log) for n, d in drivers.items()},
+               "at_end": {n: {"phase": d.phase, "events": d.log[-3:]} for n, d in drivers.items()},
+               "real_time_factor": round(simulated / (time.perf_counter() - began), 2)}
+    return summary, world, np.array(states), decisions
+
+
+def game_job(job):
+    assets, policy, moves, seed, kinds, start, radius, seconds, out, label, spot_turns, arena, judge_line, proven = job
+    try:
+        summary, world, states, decisions = play(svm.Release(assets, policy), moves, seed, kinds, start, radius, seconds,
+                                                 spot_turns, arena, judge_line, proven)
+        stem = Path(out) / f"{label}_seed{seed}"
+        if seed == 0:
+            mujoco.mj_saveModel(world.model, str(Path(out) / f"{label}.mjb"))
+        np.savez_compressed(f"{stem}.npz", qpos=states.astype(np.float32), fps=25)
+        with open(f"{stem}.jsonl", "w") as file:
+            for row in decisions:
+                file.write(json.dumps(row) + "\n")
+        return summary
+    except Exception:
+        return {"seed": seed, "error": traceback.format_exc()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--assets", default=str(svm.ASSETS))
+    parser.add_argument("--policy", help="directory of `svm export`, in place of the released policy")
+    parser.add_argument("--moves", required=True, help="moves.json written by moves.py")
+    parser.add_argument("--doors", help="doors.json written by doors.py: use the moves that the driver itself has proven")
+    parser.add_argument("--out", required=True)
+    parser.add_argument("--chases", type=int, default=16)
+    parser.add_argument("--chaser", choices=tuple(PLAYERS), default="rules")
+    parser.add_argument("--evader", choices=tuple(PLAYERS), default="rules")
+    parser.add_argument("--start", choices=tuple(STARTS), default="plate")
+    parser.add_argument("--seconds", type=float, default=30.0, help="WCT has 20 s; this robot runs at about a third of a "
+                        "person's speed, and from the Starter Plate 30 s give an even game (job 2272891)")
+    parser.add_argument("--radius", type=float, default=0.30)
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--video", action="store_true", help="film the chase of seed 0")
+    parser.add_argument("--spot-turns", action="store_true", help="the policy turns on the spot (commands 12 and 13), "
+                        "as our own policies do; the released one does not")
+    parser.add_argument("--arena", default=str(ARENA), help="arena file; arena/wct_quad_walls.xml adds walls 1.0 m "
+                        "beyond the official line that hold robots in (touching them is no fault)")
+    parser.add_argument("--judge-line", action="store_true", help="with walls: a robot touching the floor beyond the "
+                        "official line (6.05 m) is out of bounds; a chaser out loses, an evader out counts as a tag")
+    args = parser.parse_args()
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    kinds = {CHASER: args.chaser, EVADER: args.evader}
+    walled = Path(args.arena).resolve() != Path(ARENA).resolve()
+    label = (f"game_{args.chaser}_vs_{args.evader}_{args.start}_{args.seconds:g}s" + (f"_{Path(args.arena).stem}" if walled else "")
+             + ("_line" if args.judge_line else ""))
+    jobs = [(args.assets, args.policy, args.moves, seed, kinds, args.start, args.radius, args.seconds, str(out), label,
+             args.spot_turns, args.arena, args.judge_line, args.doors) for seed in range(args.chases)]
+    with multiprocessing.get_context("spawn").Pool(min(args.workers, args.chases)) as pool:
+        rows = pool.map(game_job, jobs, chunksize=1)
+    (out / f"{label}.json").write_text(json.dumps(rows, indent=1))
+    good = [r for r in rows if "error" not in r]
+    print(f"\n== game {label}: {len(good)} of {len(rows)} ran")
+    for r in good:
+        print(f"  {r['seed']:>4}{str(tuple(r['evader_start'])):>16}{r['outcome'] + (' body' if r['body_tag'] else ''):>16}"
+              f"{r['seconds']:>7.1f}   invalid c/e {r['invalid'][CHASER]}/{r['invalid'][EVADER]}"
+              f"   thinking c/e {r['thinking_s'][CHASER]:.1f}/{r['thinking_s'][EVADER]:.1f} s"
+              f"   stuck c/e {r['stuck'][CHASER]}/{r['stuck'][EVADER]}"
+              f"   held c/e {sum(r['held_steps'][CHASER].values())}/{sum(r['held_steps'][EVADER].values())}")
+        if r["outcome"].endswith("fell"):
+            who = r["outcome"].split()[0]
+            print(f"  {'':>20}{who} fell at {tuple(r['ends'][who][:2])}, {r['room_at_end'][who]:.2f} m from the nearest "
+                  f"part; touched in its last second: {', '.join(r['touched_last_second'][who]) or 'nothing'}; "
+                  f"{r['at_end'][who]['phase']}, last events {[(e['what'], e['where']) for e in r['at_end'][who]['events']]}")
+    if good:
+        tags = [r for r in good if r["outcome"] == "tag"]
+        print(f"  tags {len(tags)}/{len(good)}" + (f", median {np.median([r['seconds'] for r in tags]):.1f} s" if tags else "")
+              + f"; falls {sum(r['outcome'].endswith('fell') for r in good)}"
+              + f"; out of bounds: chaser {sum(r['outcome'] == CHASER + ' out' for r in good)}, "
+                f"evader {sum(r['outcome'] == EVADER + ' out' for r in good)} (counts as a tag)")
+        for r in good:
+            if r["outcome"].endswith(" out"):
+                who = r["outcome"].split()[0]
+                print(f"  {'':>4}seed {r['seed']}: {who} out at {tuple(r['ends'][who][:2])} after {r['seconds']:.1f} s, "
+                      f"touched {', '.join(r['touched_last_second'][who])}")
+        held = {why: sum(r["held_steps"][n][why] for r in good for n in (CHASER, EVADER)) for why in ("stay", "brake", "slow")}
+        print("  control steps held standing: " + ", ".join(f"{why} {n}" for why, n in held.items()))
+    for r in rows:
+        if "error" in r:
+            print(r["error"])
+            break
+    if args.video and good and good[0]["seed"] == 0:
+        try:
+            render.film(out / f"{label}.mjb", np.load(out / f"{label}_seed0.npz")["qpos"], out / f"{label}_seed0",
+                        workers=args.workers)
+        except Exception:
+            traceback.print_exc(file=sys.stdout)
+            print("== game: the film failed")
+            return 1
+    print(f"== game {label}: {'PASS' if len(good) == len(rows) else 'ERROR'} (ran without errors: {len(good)}/{len(rows)})")
+    return 0 if len(good) == len(rows) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

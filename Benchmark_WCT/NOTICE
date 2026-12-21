@@ -1,0 +1,35 @@
+Benchmark_WCT
+
+No licence is granted for the original work in this folder (code, records, data, policy weights, pictures and film):
+its authors keep all rights. The parts that come from others keep their own terms, listed below; nothing here replaces
+or changes those terms.
+
+Super Visual Mimic (https://github.com/SuperVisualMimic/SuperVisualMimic)
+  Copyright 2026 The SuperVisualMimic Authors. Apache License, Version 2.0: LICENSES/Apache-2.0.txt.
+  - humanoid/svm.py and humanoid/check_svm.py contain code adapted from src/supervisualmimic/scripts/sim2sim.py and
+    from the crossing rule and self-test of its web demo, and remain under that licence. Changed here: ported to numpy
+    without the training code; terrain of any geom type; several robots in one model; robots attached to other arenas.
+  - The policy in policy/ was trained with its training code, which derives from SuperMimic
+    (https://github.com/HybridRobotics/supermimic, Apache License, Version 2.0), and runs in its compiled robot model.
+  - humanoid/fetch_svm.py fetches its released policy, robot model and source at pinned commits; they are not included
+    here and keep their own licence files.
+
+Perceptive Humanoid Parkour (https://github.com/amazon-far/php_parkour)
+  Copyright Amazon.com, Inc. or its affiliates. Apache License, Version 2.0: LICENSES/Apache-2.0.txt.
+  The motions the policy in policy/ learned from were generated with its motion matcher from its released motion
+  databases. No motion data is included here.
+
+Unitree G1 robot description (https://github.com/unitreerobotics/unitree_ros)
+  Copyright (c) 2016-2024 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics"). BSD 3-Clause License:
+  LICENSES/BSD-3-Clause-Unitree.txt.
+  The compiled model records/match1_wct_arena/wct.mjb contains the robot model of Super Visual Mimic's release, which
+  is built from this description; its copyright notice, conditions and disclaimer are reproduced in that file. The
+  visual meshes used by render/ come from a copy of the same description (MuJoCo Menagerie or mjlab) and are not
+  included here.
+
+Libraries used, not included: MuJoCo (Apache License, Version 2.0), ONNX Runtime (MIT), NumPy (BSD), Pillow (MIT-CMU),
+imageio-ffmpeg (BSD 2-Clause) with its FFmpeg binary (LGPL/GPL), Blender (GPL) for render/venue.py, and the Lato fonts
+(SIL Open Font License 1.1) for the pictures.
+
+World Chase Tag is a trademark of its owners. This benchmark follows its published rules where they carry over to
+robots; it is not affiliated with or endorsed by World Chase Tag.

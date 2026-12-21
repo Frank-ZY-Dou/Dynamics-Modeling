@@ -1,0 +1,125 @@
+{
+ "label": "g07_sonnet_vs_haiku_seed1",
+ "field": "wct",
+ "index": 7,
+ "chaser": "sonnet",
+ "evader": "haiku",
+ "seed": 1,
+ "brief": 2,
+ "arena": "wct_quad_walls",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/doors.json",
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "sonnet",
+   "evader": "haiku"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   -1.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    5.57,
+    2.78,
+    0.72
+   ],
+   "evader": [
+    3.36,
+    0.72,
+    0.72
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.9,
+   "evader": 0.99
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 20,
+    "slow": 48
+   }
+  },
+  "thinking_s": {
+   "chaser": 201.58,
+   "evader": 350.08
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 0,
+      "what": "down",
+      "where": 180
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.08
+ },
+ "trials": {
+  "chaser": {
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "answered": 60,
+   "not_answered": 0,
+   "seconds": 188.2,
+   "median_seconds": 2.85,
+   "usage": {
+    "input_tokens": 120,
+    "output_tokens": 2357,
+    "thinking_tokens": 1313,
+    "cache_creation_input_tokens": 101170,
+    "cache_read_input_tokens": 134640
+   }
+  },
+  "evader": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "answered": 60,
+   "not_answered": 0,
+   "seconds": 336.9,
+   "median_seconds": 4.89,
+   "usage": {
+    "input_tokens": 120,
+    "output_tokens": 32797,
+    "thinking_tokens": 31781,
+    "cache_creation_input_tokens": 99664,
+    "cache_read_input_tokens": 134580
+   }
+  }
+ },
+ "wall_seconds": 395.7
+}

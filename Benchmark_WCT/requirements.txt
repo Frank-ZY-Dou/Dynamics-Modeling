@@ -1,0 +1,9 @@
+# Games, replays, tables and the CPU film (Python 3.11).  The versions are those that played match 1; the compiled
+# robot model of Super Visual Mimic loads in MuJoCo 3.16.0 only, and replays are exact with these versions on x86-64.
+mujoco==3.16.0
+onnxruntime==1.32.0
+numpy==2.4.2
+pillow==13.0.0
+imageio-ffmpeg==0.6.0
+# Optional: arena/verify_arena.py draws its pictures with matplotlib.  The photographic film needs Blender 4.2-4.5
+# (render/README.md); training needs the Super Visual Mimic repository (training/README.md).

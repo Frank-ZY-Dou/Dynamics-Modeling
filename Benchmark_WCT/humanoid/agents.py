@@ -1,0 +1,149 @@
+"""What a player of a chase sees and what it may answer: the interface between the simulation and whoever decides.
+
+A player is anything with `act(observation) -> action`: the fixed rules below now, a language model later.  Every
+DECIDE_EVERY control steps (0.5 s of simulated time) both players get an observation and answer; the simulation waits
+for both, so how long a player takes to think does not change the chase, only what it decides.  The driver of
+navigate.py carries an answer out until the next one: it plans the way, lines up and crosses platforms.
+
+Observation (a dict that json.dumps can write):
+    role, time, time_left
+    me, other: {x, y, z, heading (degrees, 0 = east, 90 = north), speed, on ("floor" or a platform), down (fallen)}
+    apart: metres on foot between the two, the moves over platforms included
+    last: what became of the previous answer: "going", "arrived", "stuck", "crossing", "crossed", "missed"
+Map (once, at the start): the 12 x 12 m area, every solid part with its plan and height, the moves over platforms that
+were measured to work (`describe`).
+
+Answers:
+    {"go": [x, y]}                go to a point on the floor (the driver chooses the way and the gait)
+    {"go": [x, y], "gait": "walk"}   the same without running
+    {"stand": true}               stand where it is
+Anything else counts as standing, and is counted.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+import svm
+
+DECIDE_EVERY = 25                 # control steps between two answers: 0.5 s
+WALL = "wall_"                    # geoms of the boundary walls (arena/wct_quad_walls.xml): touching one is out of bounds
+GOAL_ROOM = 0.6                   # metres: a goal nearer to an obstacle moves out to the nearest place this far from
+                                  # all of them (job 2272929: robots that stopped by the 1.1 m frontline board fell)
+GOAL_CHEST = 1.1                  # metres it keeps from anything at chest height: a robot that faces such a board from
+                                  # nearer than 1 m walks into it and climbs, even when told to stand (jobs 2272929, 2272962)
+
+
+def describe(floor, parts, model=None, judge_line=False):
+    """The map a player gets at the start: the arena's structures, a floor plan, and the measured moves.
+
+    floor_map: one string per 0.5 m from north (y = 6) to south, one character per 0.5 m from west (x = -6): '.' where
+    the middle of a robot can stand on the floor, '#' where it cannot."""
+    structures = {}
+    walls = [name for name in parts if name.startswith(WALL)]
+    for name, (low, high) in parts.items():
+        if high[2] < 0.10 or name.startswith(WALL):
+            continue
+        group = model.body(int(model.geom_bodyid[model.geom(name).id])).name if model is not None else name
+        s = structures.setdefault(group, {"name": group, "low": np.array(low, float), "high": np.array(high, float),
+                                          "decks": set()})
+        s["low"], s["high"] = np.minimum(s["low"], low), np.maximum(s["high"], high)
+        if high[2] - low[2] < 0.03 and min(high[:2] - low[:2]) > 0.3:          # a board one can stand on
+            s["decks"].add(round(float(high[2]), 2))
+    plan = [{"name": s["name"], "x": [round(float(s["low"][0]), 1), round(float(s["high"][0]), 1)],
+             "y": [round(float(s["low"][1]), 1), round(float(s["high"][1]), 1)], "top": round(float(s["high"][2]), 2),
+             "decks": sorted(s["decks"])} for s in structures.values()]
+    rows = []
+    for y in np.arange(5.75, -6.0, -0.5):
+        row = ""
+        for x in np.arange(-5.75, 6.0, 0.5):
+            i0, j0 = floor.index(x - 0.2, y - 0.2), floor.index(x + 0.2, y + 0.2)
+            cells = [(i, j) for i in range(min(i0[0], j0[0]), max(i0[0], j0[0]) + 1)
+                     for j in range(min(i0[1], j0[1]), max(i0[1], j0[1]) + 1)]
+            near = [floor.free[i, j] and abs(floor.point((i, j))[0] - x) < 0.3 and abs(floor.point((i, j))[1] - y) < 0.3
+                    for i, j in cells]
+            row += "." if sum(near) >= 0.5 * max(len(near), 1) else "#"
+        rows.append(row)
+    moves = [{"id": k, "over": d.platform, "from_side": d.side, "start": [round(v, 2) for v in d.at(d.run_up)],
+              "end": [round(v, 2) for v in d.end], "seconds": round(d.cost / 2.0, 1)} for k, d in enumerate(floor.doors)]
+    out = {"area": {"x": [-6.0, 6.0], "y": [-6.0, 6.0]}, "robot": {"height": 1.32, "run": "about 2 m/s", "walk": "0.9 m/s"},
+           "structures": plan, "floor_map": rows, "moves_over_platforms": moves}
+    if walls and judge_line:
+        out["boundary"] = ("the official line is x = -6.05 and 6.05, y = -6.05 and 6.05; a robot that touches the "
+                           "floor beyond it is out of bounds: a chaser out loses the chase, an evader out counts as "
+                           "tagged. Walls 1 m beyond the line keep robots in")
+    elif walls:
+        out["boundary"] = ("walls stand 1 m beyond the official line (x and y = -6.05 and 6.05) and keep robots in; "
+                           "touching them is no fault")
+    return out
+
+
+def body(world, name, parts):
+    x, y, z, yaw, upright = (float(v) for v in world.pose(name))
+    on = "floor"
+    for part, (low, high) in parts.items():
+        if low[0] <= x <= high[0] and low[1] <= y <= high[1] and 0.25 <= high[2] < z - 0.4:
+            on = part
+            break
+    return {"x": round(x, 2), "y": round(y, 2), "z": round(z, 2), "heading": round(math.degrees(yaw)),
+            "speed": round(world.speed(name), 2), "on": on, "down": z < 0.45}
+
+
+def observe(world, floor, parts, me, other, step, steps, last, apart):
+    return {"role": me, "time": round(step * world.dt, 2), "time_left": round((steps - step) * world.dt, 2),
+            "me": body(world, me, parts), "other": body(world, other, parts),
+            "apart": None if not np.isfinite(apart) else round(float(apart), 1), "last": last}
+
+
+def read(answer, floor):
+    """(goal point or None for standing, gait or None, whether the answer was valid)."""
+    if isinstance(answer, dict) and answer.get("stand") is True and "go" not in answer:
+        return None, None, True
+    if isinstance(answer, dict) and isinstance(answer.get("go"), (list, tuple)) and len(answer["go"]) == 2:
+        try:
+            x, y = (float(v) for v in answer["go"])
+        except (TypeError, ValueError):
+            return None, None, False
+        if not (math.isfinite(x) and math.isfinite(y)):
+            return None, None, False
+        gait = answer.get("gait")
+        gait = svm.WALK if gait == "walk" else None if gait in (None, "run") else -1
+        if gait == -1:
+            return None, None, False
+        return floor.roomy(x, y, GOAL_ROOM, GOAL_CHEST), gait, True
+    return None, None, False
+
+
+class RuleChaser:
+    """Go for the other robot."""
+
+    def act(self, obs):
+        return {"go": [obs["other"]["x"], obs["other"]["y"]]}
+
+
+class RuleEvader:
+    """Make for the place where the lead over the chaser is greatest; keep it while it stays good."""
+
+    def __init__(self, floor, rng):
+        cells = floor.cells[(floor.cells % 3 == 0).all(axis=1)]
+        keep = (floor.room[tuple(cells.T)] > GOAL_ROOM) & (floor.chest[tuple(cells.T)] >= GOAL_CHEST)
+        self.floor, self.cells, self.rng, self.goal = floor, cells[keep], rng, None
+
+    def act(self, obs):
+        floor, me, other = self.floor, (obs["me"]["x"], obs["me"]["y"]), (obs["other"]["x"], obs["other"]["y"])
+        mine, theirs = floor.reach(*me), floor.reach(*other)
+        i, j = self.cells.T
+        own, his = mine[i, j], theirs[i, j]
+        both = np.isfinite(own) & np.isfinite(his)
+        own, his = np.where(both, own, 1e3), np.where(both, his, 0.0)
+        score = np.where(both, np.minimum(his - own, 3.0) + 0.35 * np.minimum(his, 10.0) - 0.15 * np.minimum(own, 20.0),
+                         -np.inf)
+        best = int(np.argmax(score + self.rng.uniform(0, 0.05, len(score))))
+        if self.goal is not None:
+            here = np.flatnonzero((self.cells == self.goal).all(axis=1))
+            stale = not len(here) or mine[self.goal] < 0.6 or theirs[self.goal] - mine[self.goal] < 0.5
+            if not stale and score[best] < score[here[0]] + 0.8:
+                return {"go": [round(v, 2) for v in floor.point(self.goal)]}
+        self.goal = tuple(int(v) for v in self.cells[best])
+        return {"go": [round(v, 2) for v in floor.point(self.goal)]}

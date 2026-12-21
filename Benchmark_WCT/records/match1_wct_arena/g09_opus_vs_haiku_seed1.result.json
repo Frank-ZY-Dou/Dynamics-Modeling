@@ -1,0 +1,125 @@
+{
+ "label": "g09_opus_vs_haiku_seed1",
+ "field": "wct",
+ "index": 9,
+ "chaser": "opus",
+ "evader": "haiku",
+ "seed": 1,
+ "brief": 2,
+ "arena": "wct_quad_walls",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/doors.json",
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "opus",
+   "evader": "haiku"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   -1.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    5.49,
+    4.6,
+    0.76
+   ],
+   "evader": [
+    5.72,
+    0.35,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.81,
+   "evader": 0.63
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 10,
+    "slow": 8
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 389.65,
+   "evader": 293.8
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 0,
+      "what": "down",
+      "where": 180
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.07
+ },
+ "trials": {
+  "chaser": {
+   "model": "claude-opus-5-5",
+   "effort": "medium",
+   "answered": 60,
+   "not_answered": 0,
+   "seconds": 375.9,
+   "median_seconds": 5.970000000000001,
+   "usage": {
+    "input_tokens": 120,
+    "output_tokens": 17626,
+    "thinking_tokens": 16585,
+    "cache_creation_input_tokens": 100881,
+    "cache_read_input_tokens": 134640
+   }
+  },
+  "evader": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "answered": 60,
+   "not_answered": 0,
+   "seconds": 280.2,
+   "median_seconds": 4.1850000000000005,
+   "usage": {
+    "input_tokens": 120,
+    "output_tokens": 21971,
+    "thinking_tokens": 20947,
+    "cache_creation_input_tokens": 99786,
+    "cache_read_input_tokens": 135106
+   }
+  }
+ },
+ "wall_seconds": 442.6
+}

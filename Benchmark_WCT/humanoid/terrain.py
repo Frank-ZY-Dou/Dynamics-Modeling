@@ -1,0 +1,320 @@
+"""What an arena offers a robot: where it can walk, and which platforms it can run up to.
+
+Works on the compiled model, so any arena file will do.  Solid parts are treated as boxes along the world axes,
+which makes tilted boards and tubes a little larger than they are.
+"""
+from __future__ import annotations
+
+import heapq
+import math
+
+import mujoco
+import numpy as np
+
+ROBOT_HEIGHT = 1.40          # metres kept free above the floor for a 1.32 m robot
+CHEST = 0.75                 # metres: what is wholly higher meets a robot's chest and arms, not its feet
+CHEST_ROOM = 0.10            # more room kept from such things (job 2272929: seven falls of nine began at the 1.1 m
+                             # frontline board, which a robot's chest hits before the policy sees it)
+AREA = 6.0                   # half width of the competition area
+
+
+def solid_parts(model):
+    """{geom name: (low corner, high corner)} of every solid geom except planes, in world axes."""
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+    out = {}
+    for g in range(model.ngeom):
+        if model.geom_type[g] == mujoco.mjtGeom.mjGEOM_PLANE or not (model.geom_contype[g] or model.geom_conaffinity[g]):
+            continue
+        turn = data.geom_xmat[g].reshape(3, 3)
+        middle = data.geom_xpos[g] + turn @ model.geom_aabb[g][:3]
+        reach = np.abs(turn) @ model.geom_aabb[g][3:]
+        out[model.geom(g).name or f"geom{g}"] = (middle - reach, middle + reach)
+    return out
+
+
+def arena(model, robots=()):
+    """(parts, tubes) of a model, without the robots named."""
+    mine = tuple(f"{name}/" for name in robots)
+    return ({n: b for n, b in solid_parts(model).items() if not n.startswith(mine)},
+            {n: s for n, s in tubes(model).items() if not n.startswith(mine)})
+
+
+def tubes(model):
+    """{geom name: (start, end, radius)} of every solid capsule, in world coordinates: the arena's tubes and posts."""
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+    out = {}
+    for g in range(model.ngeom):
+        if model.geom_type[g] != mujoco.mjtGeom.mjGEOM_CAPSULE or not (model.geom_contype[g] or model.geom_conaffinity[g]):
+            continue
+        axis = data.geom_xmat[g].reshape(3, 3)[:, 2] * model.geom_size[g][1]
+        out[model.geom(g).name or f"geom{g}"] = (data.geom_xpos[g] - axis, data.geom_xpos[g] + axis, float(model.geom_size[g][0]))
+    return out
+
+
+def _interval(z0, z1, low, high):
+    """The share [t0, t1] of a segment from height z0 to z1 that lies between low and high, or None."""
+    if abs(z1 - z0) < 1e-9:
+        return (0.0, 1.0) if low <= z0 <= high else None
+    t0, t1 = sorted(((low - z0) / (z1 - z0), (high - z0) / (z1 - z0)))
+    t0, t1 = max(t0, 0.0), min(t1, 1.0)
+    return (t0, t1) if t1 >= t0 else None
+
+
+def _to_segment(cx, cy, a, b):
+    """Distances (len(cx), len(cy)) from grid points to the plan of the segment a-b."""
+    d = np.asarray(b[:2], float) - np.asarray(a[:2], float)
+    span = float(d @ d)
+    px, py = cx[:, None] - a[0], cy[None, :] - a[1]
+    t = np.clip((px * d[0] + py * d[1]) / span, 0.0, 1.0) if span > 1e-12 else np.zeros_like(px * py)
+    return np.hypot(px - t * d[0], py - t * d[1])
+
+
+def platforms(model, parts, lowest=0.3, highest=1.1, narrowest=0.34):
+    """Names of the horizontal boards a robot might stand on."""
+    out = []
+    for name, (low, high) in parts.items():
+        g = model.geom(name).id
+        if model.geom_type[g] != mujoco.mjtGeom.mjGEOM_BOX:
+            continue
+        width, depth, thickness = high - low
+        if thickness < 0.03 and lowest <= high[2] <= highest and min(width, depth) >= narrowest:
+            out.append(name)
+    return out
+
+
+def approaches(parts, name, half_width=0.35, longest=3.0):
+    """The best straight run-up to each side of a platform.
+
+    Returns dicts: side the robot comes from, unit heading, start (x, y), run-up [m], whether the side it meets is
+    closed by a panel, and the headroom over the landing zone."""
+    low, high = parts[name]
+    top = high[2]
+    others = {n: box for n, box in parts.items() if n != name}
+    out = []
+    for side, axis, sign in (("W", 0, 1), ("E", 0, -1), ("S", 1, 1), ("N", 1, -1)):
+        across = 1 - axis
+        edge = low[axis] if sign > 0 else high[axis]
+        span = (low[across] + 0.3, high[across] - 0.3)
+        middle = 0.5 * (low[across] + high[across])
+        lanes = np.linspace(*span, 9) if span[1] > span[0] else [middle]
+        best = None
+        for lane in lanes:
+            # Distance outwards from the edge to the first thing in a robot's way, or to the edge of the area.
+            free = AREA + sign * edge
+            for box_low, box_high in others.values():
+                if box_high[2] < 0.05 or box_low[2] > ROBOT_HEIGHT:
+                    continue
+                if box_high[across] < lane - half_width or box_low[across] > lane + half_width:
+                    continue
+                near = sign * (edge - (box_high[axis] if sign > 0 else box_low[axis]))
+                far = sign * (edge - (box_low[axis] if sign > 0 else box_high[axis]))
+                if far > 0.08:                       # reaches outside the platform's own footprint
+                    free = min(free, max(near, 0.0))
+            score = (min(free, longest + 0.3), -abs(lane - middle))
+            if best is None or score > best[0]:
+                best = (score, float(lane), free)
+        _, lane, free = best
+        run_up = min(free - 0.3, longest)
+        inside = sorted((edge, edge + sign * min(0.8, high[axis] - low[axis])))
+        headroom, closed = math.inf, False
+        for box_low, box_high in others.values():
+            if box_high[across] < lane - 0.3 or box_low[across] > lane + 0.3:
+                continue
+            if box_low[2] > top + 0.02 and box_high[axis] > inside[0] and box_low[axis] < inside[1]:
+                headroom = min(headroom, box_low[2] - top)
+            face = box_low[axis] if sign > 0 else box_high[axis]
+            if (abs(face - edge) < 0.05 and box_low[2] < 0.05 and box_high[2] > top - 0.06
+                    and box_low[across] < lane - 0.15 and box_high[across] > lane + 0.15):
+                closed = True
+        heading, start = [0.0, 0.0], [0.0, 0.0]
+        heading[axis], start[axis], start[across] = float(sign), float(edge - sign * run_up), lane
+        out.append({"platform": name, "side": side, "top": round(float(top), 3), "heading": heading, "start": start,
+                    "run_up": round(float(run_up), 2), "closed": closed,
+                    "headroom": None if headroom == math.inf else round(float(headroom), 2)})
+    return out
+
+
+class FloorMap:
+    """Where the middle of a robot may be on the floor, and how far apart places are on foot.
+
+    Within `comfort` metres of an obstacle a step counts for up to five: the policy tries to climb what it stands in
+    front of, and it can neither step back nor turn on the spot, so it gets stuck there.  Bars lying on the floor (the
+    feet of frames, lower than 10 cm) are no obstacle, but a step near one counts for eight, so that a way crosses them
+    straight and only where it must: the policy trips over them (job 2272891, two falls of three).
+
+    The map covers the whole competition area, `half` = 6 m: cut at 5.7 m, the way from the Starter Plate round the west
+    frontline brace ran 0.26 m beside its foot, and five chasers of 64 fell there (job 2272962)."""
+
+    def __init__(self, parts, radius=0.32, cell=0.1, half=AREA, comfort=0.75, tubes=None):
+        self.cell, self.half = cell, half
+        self.size = int(round(2 * half / cell)) + 1
+        centre = -half + cell * np.arange(self.size)
+        self.centre = centre
+        self.room = np.full((self.size, self.size), np.inf)            # [ix, iy], metres to the nearest obstacle
+        self.bar = np.full((self.size, self.size), np.inf)             # [ix, iy], metres to the nearest bar on the floor
+        self.chest = np.full((self.size, self.size), np.inf)           # [ix, iy], metres to the nearest thing at chest height
+        tubes = tubes or {}
+        for name, (a, b, r) in tubes.items():                         # a tube blocks only where it really is
+            blocks = _interval(a[2], b[2], 0.10 - r, ROBOT_HEIGHT + r)
+            if blocks:
+                p, q = a + blocks[0] * (b - a), a + blocks[1] * (b - a)
+                far = (_to_segment(centre, centre, p, q) - r).clip(min=0.0)
+                if min(p[2], q[2]) - r >= CHEST:
+                    self.chest = np.minimum(self.chest, far)
+                    far = (far - CHEST_ROOM).clip(min=0.0)
+                self.room = np.minimum(self.room, far)
+            low_part = _interval(a[2], b[2], -1.0, 0.10 - r)
+            if low_part and low_part[1] > low_part[0]:
+                p, q = a + low_part[0] * (b - a), a + low_part[1] * (b - a)
+                self.bar = np.minimum(self.bar, (_to_segment(centre, centre, p, q) - r).clip(min=0.0))
+        for name, (low, high) in parts.items():
+            if name in tubes:
+                continue
+            if 0.02 < high[2] < 0.10 and low[2] < 0.01:
+                gap_x = np.maximum(np.maximum(low[0] - centre, centre - high[0]), 0.0)[:, None]
+                gap_y = np.maximum(np.maximum(low[1] - centre, centre - high[1]), 0.0)[None, :]
+                self.bar = np.minimum(self.bar, np.hypot(gap_x, gap_y))
+                continue
+            if high[2] < 0.10 or low[2] > ROBOT_HEIGHT:
+                continue
+            gap_x = np.maximum(np.maximum(low[0] - centre, centre - high[0]), 0.0)[:, None]
+            gap_y = np.maximum(np.maximum(low[1] - centre, centre - high[1]), 0.0)[None, :]
+            far = np.hypot(gap_x, gap_y)
+            if low[2] >= CHEST:
+                self.chest = np.minimum(self.chest, far)
+                far = (far - CHEST_ROOM).clip(min=0.0)
+            self.room = np.minimum(self.room, far)
+        self.free = self.room > radius
+        self.toll = 1.0 + 4.0 * ((comfort - self.room) / (comfort - radius)).clip(0.0, 1.0)
+        self.toll = np.where(self.bar < radius, 8.0, self.toll)
+        self.steps = [(i, j, cell * math.hypot(i, j)) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]
+        self.cells = np.argwhere(self.free)
+        self.main = self._largest_part()
+        self._roomy = {}
+
+    def _largest_part(self):
+        """Mask of the largest stretch of free floor in which every cell reaches every other."""
+        label, sizes = np.zeros(self.free.shape, int), [0]
+        for start in map(tuple, self.cells):
+            if label[start]:
+                continue
+            sizes.append(0)
+            label[start], stack = len(sizes) - 1, [start]
+            while stack:
+                i, j = stack.pop()
+                sizes[-1] += 1
+                for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+                    if 0 <= a < self.size and 0 <= b < self.size and self.free[a, b] and not label[a, b]:
+                        label[a, b] = label[start]
+                        stack.append((a, b))
+        return label == int(np.argmax(sizes)) if len(sizes) > 1 else self.free.copy()
+
+    def _cell(self, x, y):
+        return (min(max(int(round((x + self.half) / self.cell)), 0), self.size - 1),
+                min(max(int(round((y + self.half) / self.cell)), 0), self.size - 1))
+
+    def room_at(self, x, y):
+        """Metres from the point (x, y) itself to the nearest obstacle, 0 inside one.  Unlike `index`, it does not
+        move to the nearest free cell first."""
+        return float(self.room[self._cell(x, y)])
+
+    def bar_at(self, x, y):
+        """Metres from the point (x, y) itself to the nearest bar on the floor."""
+        return float(self.bar[self._cell(x, y)])
+
+    def roomy(self, x, y, room, chest=0.0, within=1.5):
+        """The point of the main floor nearest to (x, y) that keeps `room` metres to every obstacle and `chest` metres
+        to everything at chest height, if one lies within `within` metres; else the nearest that keeps `room` metres,
+        if one lies so near; else the free point nearest to (x, y)."""
+        for need in ((room, chest), (room, 0.0)):
+            cells = self._roomy.get(need)
+            if cells is None:
+                cells = self._roomy[need] = np.argwhere(self.main & (self.room >= need[0]) & (self.chest >= need[1]))
+            if len(cells):
+                far = np.hypot(cells[:, 0] - (x + self.half) / self.cell, cells[:, 1] - (y + self.half) / self.cell)
+                k = int(np.argmin(far))
+                if far[k] * self.cell <= within:
+                    return self.point(cells[k])
+        return self.point(self.index(x, y))
+
+    def index(self, x, y):
+        """The free cell nearest to a point."""
+        i = min(max(int(round((x + self.half) / self.cell)), 0), self.size - 1)
+        j = min(max(int(round((y + self.half) / self.cell)), 0), self.size - 1)
+        if self.free[i, j]:
+            return i, j
+        nearest = np.argmin(((self.cells - [i, j]) ** 2).sum(axis=1))
+        return tuple(int(v) for v in self.cells[nearest])
+
+    def side_of_obstacle(self, x, y, yaw):
+        """Direction of the nearest obstacle as seen by a robot: radians, 0 ahead, positive to its left."""
+        around = np.arange(16) * (math.pi / 8)
+        room = []
+        for angle in around:
+            i = min(max(int(round((x + 0.3 * math.cos(yaw + angle) + self.half) / self.cell)), 0), self.size - 1)
+            j = min(max(int(round((y + 0.3 * math.sin(yaw + angle) + self.half) / self.cell)), 0), self.size - 1)
+            room.append(self.room[i, j])
+        room = np.minimum(room, 2.0)
+        pull = ((room.max() - room) * np.exp(1j * around)).sum()
+        return float(np.angle(pull)) if abs(pull) > 1e-6 else 0.0
+
+    def point(self, cell):
+        return float(self.centre[cell[0]]), float(self.centre[cell[1]])
+
+    def field(self, x, y):
+        """Walking distance, with the tolls, from every free cell to a point; inf where there is no way."""
+        distance = np.full((self.size, self.size), np.inf)
+        start = self.index(x, y)
+        distance[start] = 0.0
+        queue = [(0.0, start)]
+        free, toll, size = self.free, self.toll, self.size
+        while queue:
+            here, (i, j) = heapq.heappop(queue)
+            if here > distance[i, j]:
+                continue
+            for di, dj, length in self.steps:
+                a, b = i + di, j + dj
+                if not (0 <= a < size and 0 <= b < size and free[a, b]):
+                    continue
+                there = here + length * 0.5 * (toll[i, j] + toll[a, b])
+                if there < distance[a, b] - 1e-9:
+                    if di and dj and not (free[a, j] and free[i, b]):
+                        continue                     # no squeezing past a corner
+                    distance[a, b] = there
+                    heapq.heappush(queue, (there, (a, b)))
+        return distance
+
+    def route(self, field, x, y, longest=4.0):
+        """Points from (x, y) down the `field`, towards the place it was measured from."""
+        cell = self.index(x, y)
+        points, travelled = [self.point(cell)], 0.0
+        while field[cell] > 0.0 and np.isfinite(field[cell]) and travelled < longest:
+            options = [(field[cell[0] + di, cell[1] + dj], (cell[0] + di, cell[1] + dj), length)
+                       for di, dj, length in self.steps
+                       if 0 <= cell[0] + di < self.size and 0 <= cell[1] + dj < self.size]
+            value, following, length = min(options, key=lambda option: option[0])
+            if value >= field[cell]:
+                break
+            cell, travelled = following, travelled + length
+            points.append(self.point(cell))
+        return points
+
+    def sees(self, a, b, room=0.55):
+        """Whether a robot can go straight from a to b and keep `room` metres to the obstacles, or as much as it has
+        at the tighter end."""
+        count = max(2, int(math.dist(a, b) / (0.5 * self.cell)) + 1)
+        x = np.rint((np.linspace(a[0], b[0], count) + self.half) / self.cell).astype(int)
+        y = np.rint((np.linspace(a[1], b[1], count) + self.half) / self.cell).astype(int)
+        if x.min() < 0 or y.min() < 0 or x.max() >= self.size or y.max() >= self.size:
+            return False
+        room = min(room, self.room[x[0], y[0]], self.room[x[-1], y[-1]])
+        return bool(self.free[x, y].all() and (self.room[x, y] >= room).all())
+
+    def crosses_bar(self, a, b, radius=0.35):
+        """Whether going straight from a to b passes over a bar on the floor."""
+        count = max(2, int(math.dist(a, b) / (0.5 * self.cell)) + 1)
+        x = np.clip(np.rint((np.linspace(a[0], b[0], count) + self.half) / self.cell).astype(int), 0, self.size - 1)
+        y = np.clip(np.rint((np.linspace(a[1], b[1], count) + self.half) / self.cell).astype(int), 0, self.size - 1)
+        return bool((self.bar[x, y] < radius).any())

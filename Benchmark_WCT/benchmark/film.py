@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""A quick film of a recorded game, on the CPU: python benchmark/film.py FOLDER LABEL [LABEL ...] [--out DIR]
+
+FOLDER holds recorded games (records/match1_wct_arena, or the --out of play.py) and the model they were played in,
+wct.mjb; LABEL is a game in it, such as g34_sonnet_vs_opus_seed5.  Writes DIR/LABEL.mp4 (1280 x 720, every pixel a
+ray cast by MuJoCo) and LABEL.png, a sheet of twelve frames, with the players' names, their speeds, the gap, the
+point each named and the result.  Needs no GPU and no Blender; render/ makes the photographic film.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "humanoid"))
+import render  # noqa: E402
+
+NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5", "gpt": "GPT-6 Astra", "rules": "fixed rules"}
+
+
+def caption_of(folder, label):
+    r = json.loads((folder / f"{label}.result.json").read_text())
+    s, goals = r["summary"], []
+    for line in open(folder / f"{label}.decisions.jsonl"):
+        d = json.loads(line)
+        go = d["answer"].get("go") if isinstance(d["answer"], dict) and d["valid"] else None
+        goals.append((d["observation"]["time"], d["player"], None if go is None else (float(go[0]), float(go[1]))))
+    words = {"tag": f"TAG at {s['seconds']:.1f} s", "evaded": f"EVADED: {s['seconds']:g} s without a touch"}
+    return {"names": {role: NAMES.get(r[role], r[role]) for role in ("chaser", "evader")}, "goals": goals,
+            "end": (s["seconds"], words.get(s["outcome"], f"{s['outcome']} at {s['seconds']:.1f} s")),
+            "title": f"WCT arena, seed {r['seed']}"}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("labels", nargs="+")
+    parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--out", type=Path, help="where the films go (default: runs/films)")
+    args = parser.parse_args()
+    model, out = args.folder / "wct.mjb", args.out or HERE.parent / "runs" / "films"
+    out.mkdir(parents=True, exist_ok=True)
+    if not model.exists():
+        raise SystemExit(f"no {model}: play.py writes it with the games, records/ holds the one of match 1")
+    for label in args.labels:
+        states = np.load(args.folder / f"{label}.npz")["qpos"].astype(np.float64)
+        render.film(model, states, out / label, workers=args.workers, info=caption_of(args.folder, label))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
