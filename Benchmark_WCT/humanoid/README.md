@@ -16,6 +16,7 @@
 | `render.py`, `replay.py` | films and picture sheets on the CPU, every pixel a ray cast by MuJoCo |
 
 Games are run through [`../benchmark/play.py`](../benchmark/play.py). The rules, as they carry over to robots: the
-chaser starts on the Starter Plate, the evader on open floor at least 4 m away on foot; any contact is a tag (whether an
+chaser starts where the arena says (in the 12 m arena on the floor behind the Frontline, which a walking robot cannot
+cross; in its superseded version 3 on the Starter Plate), the evader on open floor at least 4 m away on foot; any contact is a tag (whether an
 arm made it is recorded); 30 s without one is an escape (World Chase Tag has 20 s, for people three times as fast); a
 robot that falls loses.

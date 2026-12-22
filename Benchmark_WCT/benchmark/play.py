@@ -6,8 +6,10 @@
     python benchmark/play.py --match rules@moves-robust-s2,rules@walls-clean-s4 --seeds 8 --out runs/cerebellums
     python benchmark/play.py --replay records/match1_wct_arena --out runs/replay [--games g34_sonnet_vs_opus_seed5]
 
-A game is a game of match 1: the arena with its boundary walls (arena/wct_quad_walls.xml), the chaser on the Starter
-Plate, 30 s, and an answer from each brain every 0.5 s of simulated time.  The simulation waits for both answers, so
+A game: the arena with its boundary walls (--arena; by default the 12 m WCT Quad in its present version,
+arena/wct_quad_v4_walls.xml), the chaser at the arena's start, 30 s, and an answer from each brain every 0.5 s of
+simulated time.  Matches 1 and 2 were played in version 3 of that arena (--arena quad), from the Starter Plate; a
+replay plays every record in the arena it names.  The simulation waits for both answers, so
 how long a brain thinks changes nothing but what it decides.  Unless told otherwise both robots run under the
 low-level controller of match 1: the policy in policy/ with the crossings its driver has proven
 (data/wct_moves_robust_s2/doors.json).
@@ -58,8 +60,9 @@ ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "humanoid"), str(HERE)]
 
 # name -> its file in arena/, with the boundary walls
-ARENAS = {"quad": "wct_quad_walls", "quad8": "wct_quad8_walls", "kabaddi": "kabaddi_court_walls", "khokho": "khokho_court_walls",
-          "parkour": "parkour_park_walls"}
+ARENAS = {"quad12": "wct_quad_v4_walls", "quad8": "wct_quad8_walls", "kabaddi": "kabaddi_court_walls", "khokho": "khokho_court_walls",
+          "parkour": "parkour_park_walls", "quad": "wct_quad_walls"}
+CAMERA_TRACK = ("quad12", "quad")                             # where the onboard RGB camera track is played so far
 ARENA = ROOT / "arena" / "wct_quad_walls.xml"                 # the arena of matches 1 and 2: quad
 ENTRIES = ROOT / "leaderboard.json"                           # its `cerebellums`: the low-level controllers by name
 DEFAULT = "moves-robust-s2"                                   # the one that played match 1: policy/
@@ -149,9 +152,11 @@ def game_job(job):
         name = entry["brain"][role]
         kind = kinds.get(name, name)
         pictures = out / "pictures" / label if settings["keep_pictures"] else None
-        eyes = lambda reply, context: rgb.RgbPlayer(reply, role, context["seconds"], context["world"], lens, keep=pictures)
+        eyes = lambda reply, context: rgb.RgbPlayer(reply, role, context["seconds"], context["world"], lens, keep=pictures,
+                                                    arena=context["arena_name"])
         if recorded and "shown" in rows[role][0]:           # it played from pictures
-            make = lambda floor, rng, context: rgb.ReplayedRgb(rows[role], role, context["seconds"], context["world"], lens)
+            make = lambda floor, rng, context: rgb.ReplayedRgb(rows[role], role, context["seconds"], context["world"], lens,
+                                                               arena=context["arena_name"])
         elif recorded:
             make = lambda floor, rng, context: players.Replayed(rows[role], role, context["seconds"], context["arena"], floor,
                                                                 **told(context))
@@ -271,10 +276,10 @@ def main():
                         "--moves and --doors")
     parser.add_argument("--doors", help="doors.json measured for the policy of --policy (humanoid/doors.py)")
     parser.add_argument("--moves", help="moves.json measured for the policy of --policy (humanoid/moves.py)")
-    parser.add_argument("--arena", default="quad", help=f"the arena: {', '.join(ARENAS)} (default quad, the World Chase Tag "
-                        "arena; quad8 is its 8 m arena, kabaddi and khokho are the courts of those two tag sports, parkour a parkour "
-                        "park), each "
-                        "with its boundary walls")
+    parser.add_argument("--arena", default="quad12", help=f"the arena: {', '.join(ARENAS)} (default quad12, World Chase Tag's "
+                        "12 m arena, version 4; quad8 is its 8 m arena, kabaddi and khokho are the courts of those two tag "
+                        "sports, parkour a parkour park; quad is version 3 of the 12 m arena, superseded and kept for its "
+                        "records), each with its boundary walls")
     parser.add_argument("--seconds", type=float, default=30.0)
     parser.add_argument("--track", choices=("global", "rgb"), default="global", help="what a brain is given: where both robots "
                         "are and the map (global), or only the picture from its robot's own camera (rgb)")
@@ -293,8 +298,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     if args.arena not in ARENAS:
         parser.error(f"--arena: one of {', '.join(ARENAS)}")
-    if args.track == "rgb" and args.arena != "quad" and not args.replay:
-        parser.error("--track rgb is played only in the World Chase Tag arena so far (--arena quad)")
+    if args.track == "rgb" and args.arena not in CAMERA_TRACK and not args.replay:
+        parser.error("--track rgb is played only in World Chase Tag's 12 m arena so far (--arena quad12)")
     settings = {"assets": args.assets, "track": args.track, "keep_pictures": args.keep_pictures,
                 "arena": str(ROOT / "arena" / f"{ARENAS[args.arena]}.xml"), "seconds": args.seconds}
     registry, given = registered(args.arena), {}
@@ -320,6 +325,15 @@ def main():
     else:
         default = cerebellum(Path(args.policy).resolve().name, args.policy, args.moves, args.doors, True)
     kinds = dict(spec.split("=", 1) for spec in args.player)
+
+    def default_in(stem):
+        """The default low-level controller for a record that names none, with what was measured of it in the arena the
+        record names (`stem`: that arena's file): a record is replayed where it was played, whatever --arena says."""
+        key = next((k for k, file in ARENAS.items() if file == stem), args.arena)
+        if key == args.arena or args.moves or args.doors or args.policy not in registered(key):
+            return default
+        return dict(registered(key)[args.policy])
+
     if args.replay:
         chosen = set(filter(None, args.games.split(",")))
         jobs = []
@@ -333,8 +347,8 @@ def main():
             told = r.get("cerebellum") or {}                # the low-level controllers the record names; else the default
             try:
                 entry = {"brain": r.get("brain") or {"chaser": r["chaser"], "evader": r["evader"]},
-                         "cerebellum": {role: recorded_under(told[role], given) if role in told else default
-                                        for role in ("chaser", "evader")}}
+                         "cerebellum": {role: recorded_under(told[role], given) if role in told
+                                        else default_in(r.get("arena", ARENA.stem)) for role in ("chaser", "evader")}}
             except FileNotFoundError as error:
                 parser.error(f"{f.name}: {error}")
             field = ROOT / "arena" / f"{r.get('arena', ARENA.stem)}.xml"     # the arena the record names

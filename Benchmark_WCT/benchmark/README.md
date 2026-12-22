@@ -29,11 +29,12 @@ for that policy; a brain is given the map of its own robot. A competitor with `@
 `BRAIN-on-CEREBELLUM`, and every `.result.json` names, under `brain` and `cerebellum`, what each robot ran: the policy,
 its `moves.json` and `doors.json`, and whether it turns on the spot. A replay takes the cerebellums from there.
 
-`--arena` chooses the arena: `quad` (the default, the World Chase Tag arena), `quad8` (its 8 m arena), `kabaddi`,
-`khokho` or `parkour`, each a
+`--arena` chooses the arena: `quad12` (the default: World Chase Tag's 12 m arena, version 4), `quad8` (its 8 m arena),
+`kabaddi`, `khokho` or `parkour`, each a
 real place in its real measures ([`../arena/README.md`](../arena/README.md)). A cerebellum plays in an arena with what was
-measured of it there. The rules a brain is given say which arena it is in and how large it is; in the WCT Quad they
-are word for word those of matches 1 and 2. The onboard RGB camera track is played in the WCT Quad only, so far.
+measured of it there. `quad` is version 3 of the 12 m arena, superseded and kept for the games recorded in it. The
+rules a brain is given say which arena it is in, how large it is and where the chaser starts; in version 3 they are
+word for word those of matches 1 and 2. The onboard RGB camera track is played in the 12 m arena only, so far.
 
 A match ranks a layer only if the other one is the same for everyone: the tables of `analyse.py` compare competitors
 whatever they are, and it is the reader who must know which layer differed.

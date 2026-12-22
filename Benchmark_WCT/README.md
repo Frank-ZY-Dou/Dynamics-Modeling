@@ -11,13 +11,14 @@
 <p align="center">
   <sub>Game 34 of match 1: Sonnet 5.5 (red, chasing) tags Opus 5.5 (blue) after 18.82 s. A rendered replay of the
   recorded simulation, every frame one recorded state. <a href="media/benchmark_wct_g34.mp4?raw=1">Full-quality film</a>
-  (1920 x 1080, 25 fps, real time).</sub>
+  (1920 x 1080, 25 fps, real time). Played in version 3 of the arena (<a href="#arenas">Arenas</a>).</sub>
 </p>
 
 ## What it measures
 
 A game puts two copies of the same robot in a 12 x 12 m arena of platforms, beams and tube frames, the layout of World
-Chase Tag. The chaser starts on the Starter Plate and has 30 s to touch the evader.
+Chase Tag. There an athlete starts on the Starter Plate and vaults the Frontline. A robot that only walks cannot, so
+here the chaser starts on the floor behind the Frontline; it has 30 s to touch the evader.
 
 Each robot is run by two controllers, and either one can be what is tested. Its **brain**, the high-level controller,
 is shown the game every 0.5 s of simulated time and answers with one point to go to: a language model, an agent, or any
@@ -51,6 +52,13 @@ Anthropic's Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 as brains, every model at 
 pair plays both roles on 8 starting positions, 48 games of 30 s. The match was played twice, with the same brains on the same starting
 positions and another cerebellum: match 1 under `wct_moves_robust_s2` ([`policy/`](policy)), match 2 under
 `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4)).
+
+> [!WARNING]
+> Both matches were played in version 3 of the arena, which is not the real one in one respect that matters. It had
+> the Sisters, two beams at the west edge, at 1.60 m instead of 1.10 m, so the chaser could walk from the Starter Plate
+> round the west and under them into the arena; a robot passed where a real Sister stands in 20 and 25 of the 48 games.
+> The matches stand as played and replay exactly, but they have not yet been played in version 4
+> ([Arenas](#arenas)).
 
 | brain | wins, match 1 | wins, match 2 | tags as chaser, 1 and 2 | not tagged as evader, 1 and 2 |
 |---|---|---|---|---|
@@ -87,21 +95,22 @@ same seeds, are [`records/tables/match1_wct_arena.md`](records/tables/match1_wct
 ## Results: cerebellums
 
 Three low-level controllers under one brain: the fixed rules steer both robots, and each robot runs under its own
-cerebellum. A round robin, every pair both ways on 8 starting positions: 48 games of 30 s, no model involved. Here a
-fall is the loss of the cerebellum that fell.
+cerebellum. A round robin in version 4 of the arena, every pair both ways on 8 starting positions: 48 games of 30 s,
+no model involved. Here a fall is the loss of the cerebellum that fell.
 
 | cerebellum | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
 |---|---|---|---|---|---|
-| `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | 25 of 32 | 12 of 16 | 6 of 16 | 7 | 0 |
-| `wct_moves_robust_s2` ([`policy/`](policy/MODEL_CARD.md)) | 16 of 32 | 6 of 16 | 3 of 16 | 7 | 0 |
-| Super Visual Mimic's released policy | 7 of 32 | 2 of 16 | 5 of 16 | 0 | 14 |
+| `wct_moves_robust_s2` ([`policy/`](policy/MODEL_CARD.md)) | 23 of 32 | 6 of 16 | 4 of 16 | 13 | 1 |
+| `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | 23 of 32 | 6 of 16 | 3 of 16 | 14 | 0 |
+| Super Visual Mimic's released policy | 2 of 32 | 0 of 16 | 1 of 16 | 1 | 27 |
 
-In these games the two policies trained for this arena never fell. The released policy fell in 14 of its 32, 12 while
-chasing. Against each other the two trained policies are close: 5 and 4 tags in 8 chases each way. They differ in how
-they chase the released policy: `wct_walls_clean_s4` tagged it in 7 of 8 games, `wct_moves_robust_s2` in 2 of 8, and
-it escaped the latter 5 times. The games are in
-[`records/cerebellums_fixed_rules`](records/cerebellums_fixed_rules) and replay exactly; each cerebellum alone under the
-reference brain, 64 games without walls and 64 with them, is on the [leaderboard](LEADERBOARD.md#cerebellums).
+The two policies trained for this arena are level: 23 wins each, and against each other 5 and 4 tags in 8 chases each
+way. The released policy fell in 27 of its 32 games, in all 16 in which it chased: the way out of the court leads
+north along the west edge, and this policy, which does not turn on the spot, falls where it comes near the wall. The
+games are in [`records/cerebellums_fixed_rules_quad12`](records/cerebellums_fixed_rules_quad12) and replay exactly;
+each cerebellum alone under the reference brain, 64 games without walls and 64 with them, is on the
+[leaderboard](LEADERBOARD.md#cerebellums). In version 3, where the chaser came from the Starter Plate, the same round
+robin gave 25, 16 and 7 wins ([`records/cerebellums_fixed_rules`](records/cerebellums_fixed_rules)).
 
 ## Arenas
 
@@ -109,24 +118,26 @@ Every arena is a place that exists, in its real measures, with its source named:
 
 | arena | `--arena` | what it is in the world | size | source |
 |---|---|---|---|---|
-| **WCT Quad** | `quad` | the competition arena of World Chase Tag, full of platforms, beams and tube frames | 12 x 12 m | World Chase Tag's specification and the drawings of an installed arena ([`arena/README.md`](arena/README.md)) |
+| **WCT Quad** | `quad12` | the competition arena of World Chase Tag, full of platforms, beams and tube frames; version 4 of its model | 12 x 12 m | World Chase Tag's specification, the drawings of an installed arena, and broadcast frames for the Sisters ([`arena/README.md`](arena/README.md)) |
 | **WCT 8 m Quad** | `quad8` | World Chase Tag's small arena, the Compact Quad: two caged platforms and two frames of long boards, joined into a ring by beams | 8.1 x 8.1 m | World Chase Tag's specification for the size, the top view its licensee for the Americas shows for the layout ([`arena/make_quad8.py`](arena/make_quad8.py)) |
 | **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: open floor | 13 x 10 m | the International Kabaddi Federation's rules, as given in Wikipedia ([`arena/kabaddi_court.xml`](arena/kabaddi_court.xml)) |
 | **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: open floor and two posts | 22 x 16 m | the World Cup's rule book and its layout drawing ([`arena/khokho_court.xml`](arena/khokho_court.xml)) |
 | **Parkour park** | `parkour` | a maker's example area of parkour equipment, Lappset's Parkour S: a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls | 13 x 10 m | the maker's data sheets for every size, the plan in its brochure for the places ([`arena/parkour_park.xml`](arena/parkour_park.xml)) |
 
-**Known error in the 12 m Quad, found 2026-12-22.** In version 3 the Sisters, the two beams at the west edge, stand
-at 1.60 m and 0.8 to 1.1 m too far south: one reading on a drawing was wrong. Broadcast frames of WCT 4 put their
-tops at 1.10 m. A robot 1.32 m tall cannot walk under the real ones, and with them the Frontline and the structures
-at its ends close the south of the arena, the Starter Plate included, to a robot that only walks. In version 3 the
-chaser walks from the Starter Plate round the west and under the Sisters into the arena, and it did so in the games
-recorded here. Version 4, in which the chaser starts beyond the Frontline, is in preparation; until it is out,
-every result in the 12 m Quad is a result in version 3 as published ([`arena/README.md`](arena/README.md)).
+**The 12 m Quad is in its fourth version.** Version 3, in which matches 1 and 2 were played, had the Sisters, the two
+beams at the west edge, at 1.60 m and 0.8 to 1.1 m too far south: one reading on a drawing was wrong. Broadcast frames
+of WCT 4 from three camera positions put their tops at 1.10 m. A robot 1.32 m tall cannot walk under the real ones, and
+with them the Frontline and the structures at its ends close the south of the arena, the Starter Plate included, to a
+robot that only walks, as they are built to: an athlete vaults the Frontline. So in version 4 the chaser starts on the
+floor behind the Frontline, and the game is played on the floor north of it, one long way round the structures from the
+court in the middle to the east side. Version 3 let the chaser walk from the Starter Plate round the west and under the
+Sisters. Its files and every game played in it are kept and replay exactly (`--arena quad`), but they are games in an
+arena that is not the real one ([`arena/README.md`](arena/README.md)).
 
 <p align="center">
-  <img src="media/arena_quad.jpg" width="880" alt="The WCT Quad in a sports hall, seen from above a corner: platforms, beams and tube frames on a 12 m square, a red robot running at its edge and a blue one standing among the structures">
+  <img src="media/arena_quad12.jpg" width="438" alt="The 12 m arena of World Chase Tag in a sports hall, seen from above its south-west corner: platforms, tables, long beams and tube frames inside clear walls, the Frontline's long line of beams across the south and the red Starter Plate outside it; at the west edge a blue robot and a red one stand at the two ends of a pair of low beams, the Sisters"> <img src="media/arena_quad12_close.jpg" width="438" alt="The same moment from the ground at the west edge: a blue robot at the near end of a long beam whose board is level with its chest, a red robot at the far end, a second beam of the same height in the foreground and a ladder beside it">
 </p>
-<p align="center"><sub>WCT Quad, 12 x 12 m: game 34 of match 1 at 9.48 s.</sub></p>
+<p align="center"><sub>WCT Quad, 12 x 12 m, version 4: the cerebellum <code>walls-clean-s4</code> (red) chases <code>moves-robust-s2</code> (blue), the fixed rules on both sides, seed 1, at 4.40 s. The two long beams in the right picture are the Sisters, 1.10 m high.</sub></p>
 
 <p align="center">
   <img src="media/arena_quad8.jpg" width="438" alt="World Chase Tag's 8 m arena in a sports hall, seen from above its north-west corner: two caged platforms and two frames of long boards joined into a ring by beams, clear walls round it, the red Starter Plate at the far edge; a blue robot runs along the west side towards the corner, a red one follows"> <img src="media/arena_quad8_close.jpg" width="438" alt="The same moment from the ground at the north-west corner: the blue robot in front, the red one running up the way between the structures and the west wall, a caged platform with its plank on the left">
@@ -151,22 +162,23 @@ every result in the 12 m Quad is a result in version 3 as published ([`arena/REA
 The 8 m Quad is built to be vaulted: its boards and beams stand at about 1.15 m and close a ring, and a robot that
 only walks stays outside it. There the chaser starts on the floor in front of the Starter Plate, and a game is a chase
 along the floor round the ring's west and south, which ends blind: under the two trained cerebellums 47 to 55 of 64
-chases end in a tag, against 26 to 38 in the 12 m Quad. The two courts are played as this benchmark's chase, not by
+chases end in a tag, against 32 to 41 in the 12 m Quad. The two courts are played as this benchmark's chase, not by
 the rules of their sports, and in the parkour park nothing is climbed: the robots go round its frames and under its
-monkey bars. All matches between language models so far were played in the 12 m Quad. The three cerebellums have met
-in every arena, the fixed rules on both sides and each robot under its own, 48 games an arena:
+monkey bars. All matches between language models so far were played in version 3 of the 12 m Quad. The three
+cerebellums have met in every arena, the fixed rules on both sides and each robot under its own, 48 games an arena:
 
 | cerebellum | WCT Quad: wins, own falls | WCT 8 m Quad | Kabaddi court | Kho-kho field | Parkour park |
 |---|---|---|---|---|---|
-| `wct_walls_clean_s4` | 25 of 32, 0 | 24 of 32, 0 | 22 of 32, 0 | 23 of 32, 1 | 25 of 32, 0 |
-| `wct_moves_robust_s2` | 16 of 32, 0 | 23 of 32, 2 | 16 of 32, 3 | 19 of 32, 1 | 22 of 32, 1 |
-| Super Visual Mimic's released policy | 7 of 32, 14 | 1 of 32, 24 | 10 of 32, 15 | 6 of 32, 12 | 1 of 32, 16 |
+| `wct_walls_clean_s4` | 23 of 32, 0 | 24 of 32, 0 | 22 of 32, 0 | 23 of 32, 1 | 25 of 32, 0 |
+| `wct_moves_robust_s2` | 23 of 32, 1 | 23 of 32, 2 | 16 of 32, 3 | 19 of 32, 1 | 22 of 32, 1 |
+| Super Visual Mimic's released policy | 2 of 32, 27 | 1 of 32, 24 | 10 of 32, 15 | 6 of 32, 12 | 1 of 32, 16 |
 
-The order is the same in all five. What separates the cerebellums on open floor is the wall round it: with both
-robots under one cerebellum and the walls in place, the policy trained with walls in its clips fell in 0, 1, 1, 3 and
-2 of 64 games (Quad, 8 m Quad, kabaddi, kho-kho, park), the one trained without them in 1, 6, 8, 7 and 3, and the
-released policy in 50, 64, 46, 36 and 47: in the 8 m Quad it must turn in a way a metre wide, cannot turn on the
-spot, and falls at the wall in every game. On the two courts without their walls nobody fell in more than 4 of 64;
+The two trained cerebellums are level in the 12 m Quad and in its small sister, and `wct_walls_clean_s4` is ahead in
+the other three; the released policy is last everywhere. What separates the cerebellums on open floor is the wall
+round it: with both robots under one cerebellum and the walls in place, the policy trained with walls in its clips
+fell in 0, 1, 1, 3 and 2 of 64 games (Quad, 8 m Quad, kabaddi, kho-kho, park), the one trained without them in 1, 6,
+8, 7 and 3, and the released policy in 56, 64, 46, 36 and 47: in the 8 m Quad it must turn in a way a metre wide,
+cannot turn on the spot, and falls at the wall in every game. On the two courts without their walls nobody fell in more than 4 of 64;
 in the park, where tubes and balls stand in the way, the three fell in 3, 6 and 16 of 64 without walls. Outside the
 12 m Quad, `walls-clean-s4` is the cerebellum for a match between brains. Play there with:
 
@@ -196,7 +208,7 @@ There are two tracks, by what a brain is given:
 <p align="center">
   <img src="media/onboard_camera.png" width="880" alt="Four pictures from the robots' own cameras: the arena from the Starter Plate with the blue evader far off, the plate from the court, the red chaser arriving beside the evader, and the arena after it turned away">
 </p>
-<p align="center"><sub>All that a brain of the camera track is given: the picture from its robot's chest, 384 x 256, looking ahead and down. The chaser is red, the evader blue.</sub></p>
+<p align="center"><sub>All that a brain of the camera track is given: the picture from its robot's chest, 384 x 256, looking ahead and down. The chaser is red, the evader blue. These four are from a game in version 3 of the arena, where the chaser started on the Starter Plate.</sub></p>
 
 Every brain and every cerebellum is listed with its source: who makes the model and how it was called, who trained the
 policy and with what ([entries and their sources](LEADERBOARD.md#entries-and-their-sources)). So far the brains are
@@ -232,8 +244,9 @@ python benchmark/play.py --replay records/match1_wct_arena --out runs/replay --w
 python benchmark/play.py --replay records/match1_wct_arena --out runs/replay34 --games g34_sonnet_vs_opus_seed5
 ```
 
-Match 2 and the match between the cerebellums replay the same way (`records/match2_walls_clean_s4`,
-`records/cerebellums_fixed_rules`): every record names the cerebellum of each robot.
+Match 2 and the matches between the cerebellums replay the same way (`records/match2_walls_clean_s4`,
+`records/cerebellums_fixed_rules_quad12`, `records/cerebellums_fixed_rules`): every record names its arena and the
+cerebellum of each robot, and is replayed there, whatever `--arena` says.
 
 **Play games, offline.** The fixed rules against the same rules read through the text a model gets:
 
@@ -288,16 +301,17 @@ or joint states. A point too close to an obstacle is moved clear of it, and the 
 
 ### Why the controller had to be retrained
 
-With Super Visual Mimic's released policy, 50 of 64 games between the fixed rules ended in a fall once the arena had its
-boundary walls. A benchmark of decisions cannot be decided by falls. So the policy was retrained on clips of
-this arena, with turns on the spot added, and the driver crosses a platform only where it succeeded at least 90 % of
-the time in 24 trials from anywhere.
+With Super Visual Mimic's released policy, 50 of 64 games between the fixed rules ended in a fall once the arena, then
+in its version 3, had its boundary walls. A benchmark of decisions cannot be decided by falls. So the policy was
+retrained on clips made for the arena, with turns on the spot added, and the driver crosses a platform only where it
+succeeded at least 90 % of the time in 24 trials from anywhere. In version 4 of the arena (the same games in version 3
+are in the two model cards):
 
 | 64 games of the fixed rules | tags, no walls | falls, no walls | tags, walls | falls, walls |
 |---|---|---|---|---|
-| released policy | 19 | 11 | 7 | 50 |
-| [`policy/`](policy/MODEL_CARD.md) (`wct_moves_robust_s2`) | 26 | 0 | 31 | 1 |
-| [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md), trained with walls in its clips | 35 | 1 | 38 | 0 |
+| released policy | 16 | 5 | 7 | 56 |
+| [`policy/`](policy/MODEL_CARD.md) (`wct_moves_robust_s2`) | 32 | 3 | 39 | 1 |
+| [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md), trained with walls in its clips | 41 | 0 | 32 | 0 |
 
 ## Another cerebellum
 
@@ -321,8 +335,8 @@ A policy of your own must be exported by Super Visual Mimic's training code for 
 crossings, measured once, as they were for the ones here. Then it can meet the others:
 
 ```bash
-python humanoid/moves.py --out runs/mine --policy DIR --seeds 4 --workers 16
-python humanoid/doors.py --moves runs/mine/moves.json --out runs/mine --policy DIR --spot-turns --workers 16
+python humanoid/moves.py --out runs/mine --policy DIR --seeds 4 --workers 16 --arena arena/wct_quad_v4.xml
+python humanoid/doors.py --moves runs/mine/moves.json --out runs/mine --policy DIR --spot-turns --workers 16 --arena arena/wct_quad_v4.xml
 python benchmark/play.py --match rules@mine,rules@moves-robust-s2 --cerebellum mine=DIR,runs/mine/moves.json,runs/mine/doors.json --seeds 8 --out runs/mine_vs_s2
 ```
 
@@ -344,7 +358,7 @@ recorded state. Only the hall around the arena and the materials are invented. S
 
 | path | contents |
 |---|---|
-| [`arena/`](arena) | the arenas in MuJoCo: the WCT Quad (version 3, measured from drawings and broadcast stills), World Chase Tag's 8 m Quad, a kabaddi court, a kho-kho field and a parkour park, each with boundary walls; the Quad's checks |
+| [`arena/`](arena) | the arenas in MuJoCo: the WCT Quad (version 4, measured from drawings and broadcast frames; version 3 beside it for its records), World Chase Tag's 8 m Quad, a kabaddi court, a kho-kho field and a parkour park, each with boundary walls; the Quad's checks |
 | [`humanoid/`](humanoid) | the robot in MuJoCo, the policy at its controls, floor map, driver, crossings, the game and its referee |
 | [`benchmark/`](benchmark) | players, matches and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |

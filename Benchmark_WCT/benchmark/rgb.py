@@ -32,7 +32,7 @@ RULES = """You steer one humanoid robot in a game of chase tag (World Chase Tag 
 - Two robots, the same model and the same controller, in a 12 x 12 m arena full of platforms, beams and tube frames,
   with walls round it. The chaser is red, the evader is blue.
 - The chaser wins by touching the evader within {seconds:g} s; the evader wins by not being touched. A robot that falls
-  loses. The chaser starts on a red plate just outside the arena; the evader starts on open floor.
+  loses. {start}
 - You are not told where the robots are. Every 0.5 s you get one picture from the camera on your robot's chest,
   {width} x {height} pixels. The camera is about {above:.1f} m above the floor and looks ahead and {pitch:.0f} degrees
   down. The picture spans {across:.0f} degrees from left to right and {updown:.0f} degrees from top to bottom, so the
@@ -49,6 +49,13 @@ Answer with one JSON object and nothing else, one of:
   {{"go": [ahead, left], "gait": "walk"}}    the same, never running
   {{"stand": true}}                          stay where you are
 """
+
+
+# Where the chaser starts, by the arena's file: on the Starter Plate in version 3 of the 12 m arena, whose words these are
+# and stay (its records were played with them); on the floor behind the Frontline in version 4.
+PLATE = "The chaser starts on a red plate just outside the arena; the evader starts on open floor."
+START = {"wct_quad_v4": "The chaser starts on the floor inside the arena, behind the long line of beams in its south; the evader "
+                        "starts on open floor."}
 
 
 def to_png(picture):
@@ -84,8 +91,9 @@ class RgbPlayer:
     """A player that asks `reply(system, messages, picture)` for every answer.  Keeps the last `memory` turns as text.
     shown: for every turn what the brain was given, with the SHA-256 of the picture's pixels in place of the picture."""
 
-    def __init__(self, reply, role, seconds, world, lens, memory=6, size=camera.SIZE, keep=None):
+    def __init__(self, reply, role, seconds, world, lens, memory=6, size=camera.SIZE, keep=None, arena="wct_quad"):
         self.reply, self.role, self.seconds, self.memory, self.keep = reply, role, seconds, memory, keep
+        self.start = START.get(arena.removesuffix("_walls"), PLATE)
         self.eye = camera.Eye(world, role, lens, size)
         self.system, self.messages, self.replies, self.shown = None, [], [], []
 
@@ -93,7 +101,7 @@ class RgbPlayer:
         """(what the brain is told beside the picture, the picture)."""
         picture = self.eye.picture()
         if self.system is None:                              # now the camera's height is known
-            self.system = RULES.format(seconds=self.seconds, above=float(self.eye.place()[0][2]), **self.eye.facts) \
+            self.system = RULES.format(seconds=self.seconds, start=self.start, above=float(self.eye.place()[0][2]), **self.eye.facts) \
                 + f"\nYou are the {self.role}.\n"
         told = {"role": observation["role"], "time": observation["time"], "time_left": observation["time_left"],
                 "speed": observation["me"]["speed"], "last": observation["last"]}
@@ -115,8 +123,8 @@ class RgbPlayer:
 class ReplayedRgb(RgbPlayer):
     """An RgbPlayer that gives the recorded replies and checks that it sees what was seen."""
 
-    def __init__(self, rows, role, seconds, world, lens):
-        super().__init__(players.Recorded(rows), role, seconds, world, lens)
+    def __init__(self, rows, role, seconds, world, lens, arena="wct_quad"):
+        super().__init__(players.Recorded(rows), role, seconds, world, lens, arena=arena)
 
     def act(self, observation):
         self.reply.check(observation)

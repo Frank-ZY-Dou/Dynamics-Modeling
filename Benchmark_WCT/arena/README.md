@@ -4,7 +4,7 @@ Every arena here is a place that exists, in its real measures, and each file say
 
 | arena | files | what it is in the world |
 |---|---|---|
-| WCT Quad | `wct_quad.xml`, `wct_quad_walls.xml` | the competition arena of World Chase Tag, 12 x 12 m, full of structures |
+| WCT Quad | `wct_quad_v4.xml`, `wct_quad_v4_walls.xml` | the competition arena of World Chase Tag, 12 x 12 m, full of structures (version 4; version 3 is `wct_quad.xml`) |
 | WCT 8 m Quad | `wct_quad8.xml`, `wct_quad8_walls.xml` | World Chase Tag's small arena, the Compact Quad, 8.1 x 8.1 m, a ring of structures |
 | Kabaddi court | `kabaddi_court.xml`, `kabaddi_court_walls.xml` | the men's court of standard-style kabaddi, 13 x 10 m, open floor |
 | Kho-kho field | `khokho_court.xml`, `khokho_court_walls.xml` | the playfield of the Kho Kho World Cup 2025, 22 x 16 m, two posts |
@@ -23,50 +23,59 @@ is still drawn as one piece.
 
 ## The WCT Quad
 
-`wct_quad.xml` is a metric model of the standard World Chase Tag arena, version 3: a 12 x 12 m competition area (the
+`wct_quad_v4.xml` is a metric model of the standard World Chase Tag arena, version 4: a 12 x 12 m competition area (the
 official line at x, y = ±6.05 m), 18 structures of boards on 48 mm tubes, closed platforms and frames, all with real
 collision, and the Starter Plate south of the line. Frame: the origin at the centre of the area, x east, y north, z up,
 metres. Every element carries a comment with the source of its numbers.
 
 | file | contents |
 |---|---|
-| `wct_quad.xml` | the arena |
-| `wct_quad_walls.xml` | the same with four walls 2 m high, 1.0 m beyond the official line, that keep the robots in; touching them is no fault. Match 1 was played in it |
-| `check_arena.py` | static check, standard library only: footprint, heights, board thickness, names, start sites |
-| `verify_arena.py` | acceptance: the static check, loading in MuJoCo, probe drops, and pictures (needs matplotlib) |
+| `wct_quad_v4.xml` | the arena, version 4: where a game is played (`--arena quad12`) |
+| `wct_quad_v4_walls.xml` | the same with four walls 2 m high, 1.0 m beyond the official line, that keep the robots in; touching them is no fault |
+| `wct_quad.xml`, `wct_quad_walls.xml` | version 3 (`--arena quad`), superseded and unchanged: every game recorded in it names it and replays in it. Matches 1 and 2 were played in it |
+| `check_arena.py` | static check of either version, standard library only: footprint, heights, board thickness, names, start sites |
+| `verify_arena.py` | acceptance of version 3: the static check, loading in MuJoCo, probe drops, and pictures (needs matplotlib) |
 
 The numbers come from the published specification (12 x 12 m area, 12.1 m equipment envelope, tallest obstacle
-1.85 m, 18 mm boards), from a top-view drawing for the layout and scale, and from an oblique drawing through a pinhole
-camera fitted to 107 corners and feet (median miss 1.4 px) for the heights. Heights are good to about 5 %, positions to
-about 0.1 m; what no picture shows (the far sides of closed boxes, the spacing of posts) is estimated and marked so.
-The drawings and the stills of broadcast matches it was checked against belong to others and are not included.
+1.85 m, 18 mm boards), from a top-view drawing for the layout and scale, from an oblique drawing through a pinhole
+camera fitted to 107 corners and feet (median miss 1.4 px) for the heights, and, for the Sisters, from three broadcast
+frames of WCT 4. Heights are good to about 5 %, positions to about 0.2 m; what no picture shows (the far sides of
+closed boxes, the spacing of posts) is estimated and marked so. The drawings and the broadcast frames belong to others
+and are not included.
 
 ```bash
-python arena/check_arena.py          # prints STATIC CHECK: PASS
+python arena/check_arena.py arena/wct_quad_v4.xml    # prints STATIC CHECK: PASS; without a file: version 3
 ```
 
-**A known error of version 3, found 2026-12-22: the Sisters.** The file has the two beams of the Sisters, at the west
-edge, with their tops at 1.60 m, at y -0.46..-0.15 and -1.69..-1.37. Of the two feet read for them on the oblique
-drawing one belongs to something else, and the fit raised and moved the beams to meet it; the file's own note says
-that the top view has them 0.75 m further north. Three broadcast frames of WCT 4, taken from three camera
-positions and fitted together (cameras held by the Frontline, the Left Tray, its plank and the Left Table; 67
-readings, median miss 6 pixels), put both tops at 1.10 m (1.09 and 1.11, each good to 0.02 in the fit) and the
-beams at y -0.90..-0.54 and 0.60..0.94, with a ladder about 2 m high at their east end. Put back into the oblique
-drawing, beams at that place and height lie within 2 to 7 pixels of what was read there.
+**What version 4 corrects: the Sisters.** Version 3 has the two beams of the Sisters, at the west edge, with their tops
+at 1.60 m, at y -0.46..-0.15 and -1.69..-1.37. Of the two feet read for them on the oblique drawing one belongs to
+something else, and the fit raised and moved the beams to meet it; the file's own note says that the top view has them
+0.75 m further north. Three broadcast frames of WCT 4, taken from three camera positions and fitted together (cameras
+held by the Frontline, the Left Tray, its plank and the Left Table; 67 readings, median miss 6 pixels), put both tops
+at 1.10 m (1.09 and 1.11, each good to 0.02 in the fit) and the beams at y -0.90..-0.54 and 0.60..0.94, with a ladder
+about 2 m high at their east end. Put back into the oblique drawing, beams at that place and height lie within 2 to 7
+pixels of what was read there. Version 4 has them so, with the ladder at the specification's 1.85 m.
 
-What follows is more than a detail. A robot 1.32 m tall walks under beams at 1.60 m and not under beams at 1.10 m.
-With the Sisters as they are, the Frontline, the Lazy Boy and the Sisters at its west and the Right Tray, the Ridge
-and the Bench at its east close the south of the arena all the way across, as the arena is built to: an athlete
-starts on the Starter Plate and vaults the Frontline. The floor a walking robot can stand on is then in two pieces
-(42.5 m2 north of that line, 27.6 m2 south of it) with no way between them on foot. In version 3 it is one piece of
-73.5 m2: the chaser walks from the Starter Plate round the west, under the Sisters, into the arena. A robot's
+**What follows for a robot that only walks.** A robot 1.32 m tall walks under beams at 1.60 m and not under beams at
+1.10 m. With the Sisters as they are, the Frontline, the Lazy Boy and the Sisters at its west and the Right Tray, the
+Ridge and the Bench at its east close the south of the arena all the way across, as the arena is built to: an athlete
+starts on the Starter Plate and vaults the Frontline. The floor a walking robot can stand on is then in two pieces,
+42.5 m2 north of that line and 27.6 m2 south of it, with no way between them on foot. In version 3 it is one piece of
+73.5 m2: the chaser walks from the Starter Plate round the west, under the Sisters, into the arena, and a robot's
 centre passed where a real Sister stands in 20 of the 48 games of match 1, 25 of 48 of match 2, 36 of 48 of the
-cerebellums' round robin and 8 of 16 of the camera track. Version 4 (the Sisters as measured, the chaser starting
-on the floor behind the Frontline) is in preparation; the records stay as they are and replay in version 3.
+cerebellums' round robin and 8 of 16 of the camera track. Those records stay as they are and replay in version 3.
 
-The same frames say how good the rest of version 3 is: drawn into them, the other structures lie within about 0.2 m
+So in version 4 the chaser starts on the floor behind the Frontline's centre, where an athlete lands, and the evader
+at one of eight places 6 to 21 m from it on foot. The floor north of the Frontline is one long way: from the court in
+the middle out to the west, north round the Tilted Cube, east along the north line and down the east side, 44 m from
+end to end. Its eastern 14 m2 hang on two tight places: the way leads under the Mountain, the one structure a robot
+of 1.32 m still walks under (its beams are at 1.52 m here; the same frames give 1.64 m, good to about 0.15 m), and
+through a gap of 0.72 m beside the Loading Bay. No evader starts in the east, which no chaser reaches in time.
+
+The same frames say how good the rest of the model is: drawn into them, the other structures lie within about 0.2 m
 of the real ones; the tables and the Lazy Boy are 5 to 13 % larger than on the licensee's drawing of the 12 m arena,
-where each is a standard 1.22 m sheet square. Positions are good to about 0.2 m, not the 0.1 m claimed above.
+where each is a standard 1.22 m sheet square. What a single event adds is not modelled (at WCT 4: a plank from the
+Sisters' ladder to the Left Tray, a beam north of the Lazy Boy, a larger Starter Plate), nor is the banked border.
 
 ## The WCT 8 m Quad
 

@@ -1,10 +1,17 @@
 {
  "arenas": {
   "quad": {
-   "name": "WCT Quad",
+   "name": "WCT Quad, version 3",
    "file": "wct_quad_walls",
-   "what": "the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m; version 3, in which the Sisters are too high for a walking robot's game to be the real one ([known error](arena/README.md#the-wct-quad))",
-   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md)"
+   "what": "version 3 of the model of World Chase Tag's 12 m arena, superseded: its Sisters stand at 1.60 m, so a robot walks under them from the Starter Plate into the arena, which the real arena does not allow. Kept because matches 1 and 2 were played in it ([what version 4 corrects](arena/README.md#the-wct-quad))",
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md)",
+   "superseded": true
+  },
+  "quad12": {
+   "name": "WCT Quad",
+   "file": "wct_quad_v4_walls",
+   "what": "the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m; version 4 of its model. The Frontline closes the south to a robot that only walks, so the chaser starts on the floor behind it",
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad), the drawings of an installed arena and, for the Sisters, broadcast frames of WCT 4; every number is traced in [`arena/README.md`](arena/README.md)"
   },
   "quad8": {
    "name": "WCT 8 m Quad",
@@ -128,9 +135,17 @@
  "reference": [
   {
    "brain": "seeker",
+   "records": "records/rgb_seeker_vs_rules_quad12",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "seeker",
    "records": "records/rgb_seeker_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb"
+   "track": "rgb",
+   "arena": "quad"
   }
  ],
  "duels": [
@@ -168,6 +183,13 @@
    "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-22",
    "arena": "quad8"
+  },
+  {
+   "title": "Cerebellum match 6",
+   "records": "records/cerebellums_fixed_rules_quad12",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "quad12"
   }
  ]
 }

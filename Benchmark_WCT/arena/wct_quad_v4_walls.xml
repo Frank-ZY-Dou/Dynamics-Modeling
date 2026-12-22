@@ -1,0 +1,14 @@
+<mujoco model="wct_quad_v4_walls">
+  <!-- The WCT arena of wct_quad_v4.xml with walls on every side: robots cannot leave, and films show nothing of the
+       walls.  As in wct_quad_walls.xml: inner faces at x = +-7.05 and y = +-7.05, 1.0 m beyond the official line, 2 m
+       high, in the terrain group, invisible in films and in MuJoCo's viewer; touching one is no fault. -->
+  <include file="wct_quad_v4.xml"/>
+  <worldbody>
+    <body name="walls">
+      <geom name="wall_n" type="box" size="7.25 0.05 1.0" pos="0 7.10 1.0" rgba="0.5 0.5 0.5 0"/>
+      <geom name="wall_s" type="box" size="7.25 0.05 1.0" pos="0 -7.10 1.0" rgba="0.5 0.5 0.5 0"/>
+      <geom name="wall_e" type="box" size="0.05 7.25 1.0" pos="7.10 0 1.0" rgba="0.5 0.5 0.5 0"/>
+      <geom name="wall_w" type="box" size="0.05 7.25 1.0" pos="-7.10 0 1.0" rgba="0.5 0.5 0.5 0"/>
+    </body>
+  </worldbody>
+</mujoco>

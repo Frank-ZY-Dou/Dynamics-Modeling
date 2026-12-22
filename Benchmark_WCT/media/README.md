@@ -1,7 +1,7 @@
 # media
 
 The film and its pictures: game 34 of match 1, Sonnet 5.5 (red, chasing) against Opus 5.5 (blue), seed 5: a tag after
-18.82 s. They were rendered again on 2026-12-22, when the project had its name RobotWCT, which the boards and the
+18.82 s, played in version 3 of the 12 m arena. They were rendered again on 2026-12-22, when the project had its name RobotWCT, which the boards and the
 graphics now carry; the file names keep the folder's name.
 
 | file | what |
@@ -10,7 +10,8 @@ graphics now carry; the file names keep the folder's name.
 | `preview_g34.webp` | the same in real time at 12.5 frames a second, 880 pixels wide, for the front page |
 | `still_g34_t09.48s.png` | 9.48 s, rendered at 3840 x 2160, with the broadcast graphics; `.jpg` is 1920 pixels wide |
 | `tag_g34_t18.80s.png` | 18.80 s, the last recorded state before the tag, with a long lens; `.jpg` is 1920 pixels wide |
-| `arena_quad.jpg` | the WCT Quad from above a corner, the same game at 9.48 s; `_4k.jpg` is 3840 x 2160 |
+| `arena_quad.jpg` | version 3 of the WCT Quad from above a corner, the same game at 9.48 s; `_4k.jpg` is 3840 x 2160 |
+| `arena_quad12.jpg`, `arena_quad12_close.jpg` | the WCT Quad, version 4: game 7 of [`../records/cerebellums_fixed_rules_quad12`](../records/cerebellums_fixed_rules_quad12) at 4.40 s, from above the south-west corner and from the ground at the west edge, the Sisters between the robots; `_4k.jpg` is 3840 x 2160 |
 | `arena_quad8.jpg`, `arena_quad8_close.jpg` | the WCT 8 m Quad: game 31 of [`../records/cerebellums_fixed_rules_quad8`](../records/cerebellums_fixed_rules_quad8) at 9.00 s, from above the north-west corner and from the ground there; `_4k.jpg` is 3840 x 2160 |
 | `arena_kabaddi.jpg`, `arena_kabaddi_close.jpg` | the kabaddi court: game 13 of [`../records/cerebellums_fixed_rules_kabaddi`](../records/cerebellums_fixed_rules_kabaddi) at 22.68 s, from above a corner and from the court's edge; `_4k.jpg` is 3840 x 2160 |
 | `arena_khokho.jpg`, `arena_khokho_close.jpg` | the kho-kho field: game 7 of [`../records/cerebellums_fixed_rules_khokho`](../records/cerebellums_fixed_rules_khokho) at 6.04 s; `_4k.jpg` is 3840 x 2160 |

@@ -29,6 +29,10 @@ done < <(find . -name '*.sh' -not -path './third_party/*' -not -path './runs/*')
 if [ -z "$broken" ]; then say ok "syntax of $count scripts"; else say FAIL "syntax:$broken"; fi
 
 if "$PY" -I -B arena/check_arena.py > /dev/null 2>&1; then say ok "arena model, static check"; else say FAIL "arena model, static check"; fi
+if [ -f arena/wct_quad_v4.xml ]; then
+  if "$PY" -I -B arena/check_arena.py arena/wct_quad_v4.xml > /dev/null 2>&1; then say ok "arena model, version 4, static check"
+  else say FAIL "arena model, version 4, static check"; fi
+fi
 if [ -f arena/make_quad8.py ]; then
   if "$PY" -I -B arena/make_quad8.py --check > /dev/null 2>&1; then say ok "the 8 m arena's files are what arena/make_quad8.py writes"
   else say FAIL "arena/wct_quad8.xml or wct_quad8_walls.xml is not what arena/make_quad8.py writes"; fi

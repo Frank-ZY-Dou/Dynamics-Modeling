@@ -61,6 +61,12 @@ SETTING = {
                  "start": "The chaser starts on the Starter Plate south of the arena; the evader starts on open floor.",
                  "ways": "The arena is divided by long structures, so the way to a point close by can be long.",
                  "span": "the arena from -6 to 6 on both"},
+    "wct_quad_v4": {"arena": "in a 12 x 12 m arena full of platforms, beams and tube frames",
+                    "start": "The chaser starts on the floor behind the Frontline, the long line of beams in the south of the arena; "
+                             "the evader starts on open floor.",
+                    "ways": "The arena is divided by long structures, so the way to a point close by can be long, and the floor "
+                            "south of the Frontline cannot be reached on foot.",
+                    "span": "the arena from -6 to 6 on both"},
     "kabaddi_court": {"arena": "on a kabaddi court, 10 m wide and 13 m long, with nothing standing on it",
                       "start": "The chaser starts at the middle of the south end line; the evader starts somewhere on the court.",
                       "ways": "Nothing stands in the way, so the way to a point is a straight line.",

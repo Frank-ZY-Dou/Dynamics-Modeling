@@ -38,8 +38,17 @@ policy can drive either robot of a game, and the two can meet in one game, each 
 Held-out clips crossed with the robot on its feet at the end, of 185: 140 on SVM's terrain, 146 on terrain like the arena
 (the first policy: 132 and 133).
 
-In the arena, with the driver of [`../../humanoid/navigate.py`](../../humanoid/navigate.py), 64 games of the fixed rules on
-both sides, the chaser on the Starter Plate, 30 s:
+In version 4 of the 12 m arena, with the driver of [`../../humanoid/navigate.py`](../../humanoid/navigate.py), 64 games of
+the fixed rules on both sides, the chaser on the floor behind the Frontline, 30 s:
+
+| | tags, no walls | falls, no walls | tags, walls | falls, walls |
+|---|---|---|---|---|
+| released SVM policy | 16 | 5 | 7 | 56 |
+| `wct_moves_robust_s2` | 32 | 3 | 39 | 1 |
+| **this policy** | **41** | **0** | **32** | **0** |
+
+Its driver proved 0 of 23 platform crossings good enough there. The same in version 3 of the arena, which is
+superseded (the chaser on the Starter Plate):
 
 | | tags, no walls | falls, no walls | tags, walls | falls, walls |
 |---|---|---|---|---|
@@ -48,7 +57,7 @@ both sides, the chaser on the Starter Plate, 30 s:
 | **this policy** | **35** | **1** | **38** | **0** |
 
 Obeys a command within 0.8 m of an obstacle: stand 84 of 90, turn away 67 of 90, turn on the spot 76 of 90. Falls
-beside obstacles: 8 of 720. Its driver proved 2 of 22 platform crossings good enough (at least 90 % success, at most
+beside obstacles: 8 of 720. In version 3 its driver proved 2 of 22 platform crossings good enough (at least 90 % success, at most
 5 % falls, in 24 trials each from anywhere):
 [`../../data/wct_walls_clean_s4/doors.json`](../../data/wct_walls_clean_s4/doors.json).
 

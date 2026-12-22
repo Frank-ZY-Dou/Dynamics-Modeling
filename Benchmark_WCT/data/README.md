@@ -6,9 +6,10 @@
 | `wct_walls_clean_s4/` | the policy of [`../policies/wct_walls_clean_s4`](../policies/wct_walls_clean_s4), which played match 2 | `walls-clean-s4` |
 | `released_policy/` | Super Visual Mimic's own policy | `released` |
 
-These are the measurements in the WCT Quad. Below each folder, `quad8/`, `kabaddi/`, `khokho/` and `parkour/` hold the
-same four files measured in the 8 m Quad, on the kabaddi court, on the kho-kho field and in the parkour park
-(`play.py --arena kabaddi` takes them from there). On the courts and in the park there is no board to cross, so
+The files directly in a folder are the measurements in version 3 of the 12 m WCT Quad (`--arena quad`), in which
+matches 1 and 2 were played. Below each folder, `quad12/` holds the same four files for version 4, where a game is
+played now, and `quad8/`, `kabaddi/`, `khokho/` and `parkour/` those measured in the 8 m Quad, on the kabaddi court,
+on the kho-kho field and in the parkour park (`play.py --arena kabaddi` takes them from there). On the courts and in the park there is no board to cross, so
 their `doors.json` is empty; in the 8 m Quad it holds the trials, of which none was sure enough to be used.
 
 `moves.json` (from `humanoid/moves.py`) holds every trial of getting onto, over and off each platform from many

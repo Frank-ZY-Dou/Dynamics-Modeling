@@ -38,8 +38,17 @@ and one of 15 direction commands, and answers with 29 joint targets. It decides 
 
 Held-out clips crossed with the robot on its feet at the end, of 185: 132 on SVM's terrain, 133 on terrain like the arena.
 
-In the arena, with the driver of [`../humanoid/navigate.py`](../humanoid/navigate.py), against the released SVM policy
-under the same driver (64 games of the fixed rules each, the chaser on the Starter Plate, 30 s):
+In version 4 of the 12 m arena, with the driver of [`../humanoid/navigate.py`](../humanoid/navigate.py), against the
+released SVM policy under the same driver (64 games of the fixed rules each, the chaser on the floor behind the
+Frontline, 30 s):
+
+| | tags, no walls | falls, no walls | tags, walls | falls, walls |
+|---|---|---|---|---|
+| released SVM policy | 16 | 5 | 7 | 56 |
+| **this policy** | **32** | **3** | **39** | **1** |
+
+Its driver proved 3 of 26 platform crossings good enough there. The same in version 3 of the arena, which is
+superseded (the chaser on the Starter Plate):
 
 | | tags, no walls | falls, no walls | tags, walls | falls, walls |
 |---|---|---|---|---|
@@ -47,7 +56,7 @@ under the same driver (64 games of the fixed rules each, the chaser on the Start
 | **this policy** | **26** | **0** | **31** | **1** |
 
 Obeys a command within 0.8 m of an obstacle: stand 84 of 90, turn away 55 of 90, turn on the spot 79 of 90. Falls
-beside obstacles: 8 of 720. Its driver proved 3 of 23 platform crossings good enough (at least 90 % success, at most
+beside obstacles: 8 of 720. In version 3 its driver proved 3 of 23 platform crossings good enough (at least 90 % success, at most
 5 % falls, in 24 trials each from anywhere): [`../data/wct_moves_robust_s2/doors.json`](../data/wct_moves_robust_s2/doors.json).
 
 ## The same file that played

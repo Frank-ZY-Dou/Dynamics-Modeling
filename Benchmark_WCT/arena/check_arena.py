@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Static checks for wct_quad.xml using only the Python standard library (no MuJoCo, no numpy).
+"""Static checks for the 12 m WCT arena (wct_quad.xml, wct_quad_v4.xml) using only the Python standard library (no
+MuJoCo, no numpy).
 
 Reads the MJCF, computes an axis-aligned bounding box (AABB) per geom and per element, and checks:
   - all expected elements, spawn sites and cameras exist; every geom/body/site/camera is named, names unique;
@@ -8,9 +9,11 @@ Reads the MJCF, computes an axis-aligned bounding box (AABB) per geom and per el
   - no geom (tube caps and inclined-board corners included) above 1.85 m, none far below the floor;
   - every box of a board class is 18 mm thick;
   - the chaser stands on the Starter Plate tread; the evader start is valid (inside the area, standing on the
-    floor or on a flat horizontal tread that holds the whole footprint, clear of obstacles).
+    floor or on a flat horizontal tread that holds the whole footprint, clear of obstacles);
+  - in a file with starts for a robot that only walks (sites evader_start_*: version 4), instead: the chaser stands
+    on the floor inside the area, clear of obstacles, and so does every evader_start_* site.
 
-Usage:  python check_arena.py [path/to/wct_quad.xml] [--evader X Y]     exit code 0 = pass, 1 = fail.
+Usage:  python check_arena.py [path/to/arena.xml] [--evader X Y]     exit code 0 = pass, 1 = fail.
 verify_arena.py imports this module and cross-checks these AABBs against the compiled MuJoCo model.
 """
 import argparse
@@ -297,17 +300,29 @@ def run_checks(xml_path=DEFAULT_XML, evader=None, verbose=True):
             if aabb_overlap(elems[a], elems[b]):
                 warnings.append(f"bounding boxes of {a} and {b} overlap (expected where parts are joined)")
 
+    walker = sorted(s for s in arena.sites if s.startswith("evader_start"))      # starts for a robot that only walks
     if "spawn_chaser" in arena.sites:
         x, y, z = arena.sites["spawn_chaser"]
         support = arena.support_at(x, y, z)
         hits = arena.clearance_hits(x, y, z)
-        if support is None or not support.startswith("sp_"):
-            errors.append(f"spawn_chaser is not on the Starter Plate tread (support={support})")
-        if y > -QUAD_HALF:
-            errors.append("spawn_chaser must be south of the competition area (rulebook 1.2.4)")
+        if walker:
+            ok, _, msg = evader_start_ok(arena, x, y, z)
+            if not ok or z != 0.0:
+                errors.append(f"spawn_chaser is not a free place on the floor inside the area ({msg})")
+        else:
+            if support is None or not support.startswith("sp_"):
+                errors.append(f"spawn_chaser is not on the Starter Plate tread (support={support})")
+            if y > -QUAD_HALF:
+                errors.append("spawn_chaser must be south of the competition area (rulebook 1.2.4)")
         if hits:
             errors.append(f"spawn_chaser blocked by {hits}")
         lines.append(f"spawn_chaser ({x:.2f}, {y:.2f}, {z:.3f}) on {support}")
+    for name in walker:
+        x, y, z = arena.sites[name]
+        ok, _, msg = evader_start_ok(arena, x, y, z)
+        lines.append(f"{name} ({x:.2f}, {y:.2f}, {z:.3f}): {msg}")
+        if not ok or z != 0.0:
+            errors.append(f"{name} invalid: {msg}")
     label = ""
     if evader is not None:
         ok, _, msg = evader_start_ok(arena, evader[0], evader[1])
