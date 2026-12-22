@@ -60,12 +60,21 @@ def arena_parts(model):
         if "/" in body or int(model.geom_type[g]) not in kinds:
             continue
         name, material = model.geom(g).name, int(model.geom_matid[g])
-        role = "wall" if name.startswith("wall_") else "line" if name.startswith("line_") else "part"
+        painted = material >= 0 and not model.geom_contype[g] and not model.geom_conaffinity[g]      # paint: no collision
+        role = ("wall" if name.startswith("wall_") else "mat" if painted and name.startswith("mat_") else
+                "line" if name.startswith("line_") or painted else "part")
         parts.append({"name": name, "structure": body, "role": role, "kind": kinds[int(model.geom_type[g])],
                       "size": model.geom_size[g].round(6).tolist(), "at": data.geom_xpos[g].round(6).tolist(),
                       "turn": data.geom_xmat[g].round(8).tolist(),
-                      "material": model.mat(material).name if material >= 0 else ""})
+                      "material": model.mat(material).name if material >= 0 else "",
+                      "rgba": model.mat_rgba[material].round(4).tolist() if material >= 0 else None})
     return parts
+
+
+def half_of(parts):
+    """Half the length and half the width of the competition area: where its lines line_east and line_north lie."""
+    at = {p["name"]: p["at"] for p in parts}
+    return [round(abs(at["line_east"][0]), 3) if "line_east" in at else 6.0, round(abs(at["line_north"][1]), 3) if "line_north" in at else 6.0]
 
 
 def on_screen(states, fps):
@@ -135,6 +144,7 @@ def main():
     scene = {"fps": fps, "states": len(states), "players": {r: result[r] for r in ROBOTS}, "seed": result["seed"],
              "outcome": result["summary"]["outcome"], "seconds": result["summary"]["seconds"], "named": named,
              "screen": on_screen(states, fps), "arena": arena_parts(model)}
+    scene["half"], scene["field"] = half_of(scene["arena"]), result.get("arena", "wct_quad_walls")
     if args.g1:
         arrays, scene["shells"] = shells(args.g1, model, names)
         np.savez_compressed(out / "shells.npz", **arrays)

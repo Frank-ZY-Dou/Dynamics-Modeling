@@ -9,6 +9,7 @@ model the game was played in, and every number on the picture from the record.
 | 1 | `export_scene.py` | MuJoCo 3.16.0, numpy | link poses for every state, the arena's parts, the numbers on screen, and the visual shells of the G1 in their link frames |
 | 2 | `venue.py` | Blender 4.2 to 4.5 | the hall, materials, lights and camera; one image per recorded state, in Cycles |
 | 3 | `overlay.py` | numpy, Pillow, imageio-ffmpeg | the broadcast graphics, a lens glow and vignette, and the MP4 |
+| | `orbit.py` | Blender 4.2 to 4.5 | in place of step 2: a camera on a circle round the arena with the robots as they were at one state, or the two robots alone in a studio |
 
 ```bash
 python render/export_scene.py --states records/match1_wct_arena/g34_sonnet_vs_opus_seed5.npz \
@@ -40,3 +41,23 @@ What is real and what is invented:
 
 A 1920 x 1080 frame at 256 samples takes about 20 s on an NVIDIA A100 (CUDA or OptiX), after Cycles has compiled its
 kernels once for the card.
+
+## The arenas
+
+The hall is built round whatever arena a game was played in. `export_scene.py` reads the size of the competition area
+from the arena's lines and gives every painted part (lines, lanes, a mat) its colour from the arena file; `venue.py`
+moves the stands, the boards, the truss and the lights out with the area, so the 12 m hall of the film is the same hall
+round a kabaddi court or a kho-kho field. The pictures of the arenas in [`../media`](../media) are single frames of
+`orbit.py`:
+
+```bash
+G=records/cerebellums_fixed_rules_kabaddi/g13_rules-on-walls-clean-s4_vs_rules-on-moves-robust-s2_seed2
+python render/export_scene.py --states $G.npz --decisions $G.decisions.jsonl --result $G.result.json \
+    --model records/cerebellums_fixed_rules_kabaddi/wct.mjb --out scene_kabaddi --g1 path/to/g1.xml
+blender -b --factory-startup --python render/orbit.py -- --scene scene_kabaddi --out out --state 567 --count 1 \
+    --from=-125 --to=-125 --radius 15 --height 6.5 --focal 24 --target=0,0,0.5 --size 3840x2160 --samples 256 --fonts FONTS
+```
+
+`--no-truss` hides the lighting truss from a camera that stands above it, as the wide picture of the kho-kho field
+needs. The boards and the floor say RobotWCT; the film in `../media` was rendered when they still carried the folder's
+name.

@@ -89,7 +89,7 @@ def ways_of(arena):
     parts = terrain.solid_parts(model)
     out = []
     for name in terrain.platforms(model, parts, lowest=0.25, highest=1.2):
-        for way in terrain.approaches(parts, name):
+        for way in terrain.approaches(parts, name, bounds=terrain.extent(model)):
             if way["run_up"] >= 0.8:
                 way["edge"] = [way["start"][k] + way["run_up"] * way["heading"][k] for k in (0, 1)]
                 out.append(way)

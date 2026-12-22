@@ -56,14 +56,16 @@ PLAYERS = {
 
 
 def stepped_out(world, name, floor_geom, line=LINE):
-    """Whether robot `name` touches the floor beyond the official line.  The Starter Plate is equipment, not floor."""
+    """Whether robot `name` touches the floor beyond the official line.  The Starter Plate is equipment, not floor.
+    line: metres from the middle to the line, one number or (east-west, south-north)."""
+    line_x, line_y = line if isinstance(line, tuple) else (line, line)
     model, data = world.model, world.data
     group = svm.FIRST_ROBOT_GROUP + list(world.pilots).index(name)
     pairs = np.asarray(data.contact.geom[: data.ncon]).reshape(-1, 2)
     for k, (a, b) in enumerate(pairs.tolist()):
         if floor_geom in (a, b) and model.geom_group[b if a == floor_geom else a] == group:
             x, y = data.contact.pos[k][:2]
-            if abs(x) > line or abs(y) > line:
+            if abs(x) > line_x or abs(y) > line_y:
                 return True
     return False
 
@@ -110,6 +112,8 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
         world.pilots[name].policy = release[name].policy
     parts, pipes = terrain.arena(world.model, (CHASER, EVADER))
     walled = any(name.startswith(agents.WALL) for name in parts)
+    bounds = terrain.extent(world.model)          # half the area's length and width: 6 m and 6 m in the World Chase Tag arena
+    line = LINE if bounds == (terrain.AREA, terrain.AREA) else (bounds[0] + 0.05, bounds[1] + 0.05)
     # The map ends at the competition area, walls or not: walls 1 m beyond it only catch a robot that strays, and a
     # map reaching them would let the planner and the evader's choices use the floor outside the line.
     floors = {}
@@ -119,17 +123,23 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
             floors[name] = shared[0]
         else:
             doors = navigate.proven_doors(proven[name], parts) if proven[name] else navigate.doors_from(moves[name], parts)
-            floors[name] = navigate.ArenaMap(parts, doors, radius=radius, tubes=pipes)
+            floors[name] = navigate.ArenaMap(parts, doors, radius=radius, tubes=pipes, bounds=bounds)
     floor = floors[CHASER]                        # the chaser's: where the evader may start, how far apart the two are
     rng = np.random.default_rng(seed)
     cx, cy, cyaw = STARTS[start]
+    cz = 0.30 if start == "plate" else 0.0
+    if start == "plate" and Path(arena).stem.removesuffix("_walls") != ARENA.stem:
+        # another arena says itself where its chaser starts, facing north: its site spawn_chaser (in the World Chase Tag
+        # arena that site is the Starter Plate, the very numbers above)
+        (cx, cy, cz), cyaw = terrain.sites(world.model, "spawn_chaser")[0], 90.0
     apart = floor.reach(cx, cy)
-    roomy = [p for p in EVADER_STARTS if floor.room[floor.index(*p)] > 0.5 and math.dist(floor.point(floor.index(*p)), p) < 0.1
+    spots = [p[:2] for p in terrain.sites(world.model, "evader_start")] or EVADER_STARTS    # an arena's own, or the Quad's ten
+    roomy = [p for p in spots if floor.room[floor.index(*p)] > 0.5 and math.dist(floor.point(floor.index(*p)), p) < 0.1
              and APART <= apart[floor.index(*p)] < np.inf]
     if not roomy:
         raise ValueError("no place for the evader to start")
     ex, ey = roomy[seed % len(roomy)]
-    world.place(CHASER, cx, cy, math.radians(cyaw), z=0.30 if start == "plate" else 0.0, seed=10 * seed)
+    world.place(CHASER, cx, cy, math.radians(cyaw), z=cz, seed=10 * seed)
     world.place(EVADER, ex, ey, rng.uniform(-math.pi, math.pi), seed=10 * seed + 1)
     world.settle()
     maps = {id(f): agents.describe(f, parts, world.model, judge_line=judge_line) for f in floors.values()}
@@ -177,7 +187,7 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
         if arm is not None:                       # a tag made before a robot leaves still counts (rulebook 1.6.5)
             outcome = ("tag", round((step + 1) * world.dt, 2), not arm)
             break
-        outside = [name for name in players if stepped_out(world, name, floor_geom)] if walled and judge_line else []
+        outside = [name for name in players if stepped_out(world, name, floor_geom, line)] if walled and judge_line else []
         if outside:                               # a foot (or anything) on the floor beyond the line: out (1.6, 2.2.2)
             outcome = (f"{outside[0]} out", round((step + 1) * world.dt, 2), False)
             break

@@ -103,6 +103,52 @@ it escaped the latter 5 times. The games are in
 [`records/cerebellums_fixed_rules`](records/cerebellums_fixed_rules) and replay exactly; each cerebellum alone under the
 reference brain, 64 games without walls and 64 with them, is on the [leaderboard](LEADERBOARD.md#cerebellums).
 
+## Arenas
+
+Every arena is a place that exists, in its real measures, with its source named: what is tried here can be built.
+
+| arena | `--arena` | what it is in the world | size | source |
+|---|---|---|---|---|
+| **WCT Quad** | `quad` | the competition arena of World Chase Tag, full of platforms, beams and tube frames | 12 x 12 m | World Chase Tag's specification and the drawings of an installed arena ([`arena/README.md`](arena/README.md)) |
+| **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: open floor | 13 x 10 m | the International Kabaddi Federation's rules, as given in Wikipedia ([`arena/kabaddi_court.xml`](arena/kabaddi_court.xml)) |
+| **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: open floor and two posts | 22 x 16 m | the World Cup's rule book and its layout drawing ([`arena/khokho_court.xml`](arena/khokho_court.xml)) |
+
+<p align="center">
+  <img src="media/arena_quad.jpg" width="880" alt="The WCT Quad in a sports hall, seen from above a corner: platforms, beams and tube frames on a 12 m square, a red robot running at its edge and a blue one standing among the structures">
+</p>
+<p align="center"><sub>WCT Quad, 12 x 12 m: game 34 of match 1 at 9.48 s.</sub></p>
+
+<p align="center">
+  <img src="media/arena_kabaddi.jpg" width="438" alt="The kabaddi court from above a corner: a blue court with orange lobbies and white lines, two robots running in its middle"> <img src="media/arena_kabaddi_close.jpg" width="438" alt="The same moment from the court's edge: a blue robot runs towards the camera, a red one behind it">
+</p>
+<p align="center"><sub>Kabaddi court, 13 x 10 m: the cerebellum <code>walls-clean-s4</code> (red) chases <code>moves-robust-s2</code> (blue), the fixed rules on both sides, seed 2, at 22.68 s.</sub></p>
+
+<p align="center">
+  <img src="media/arena_khokho.jpg" width="438" alt="The kho-kho field from above a corner: a blue field with yellow lanes and a white post at each end, two robots running across the lanes"> <img src="media/arena_khokho_close.jpg" width="438" alt="The same moment from the field's side: a red robot chases a blue one over the lanes, a post behind them">
+</p>
+<p align="center"><sub>Kho-kho field, 22 x 16 m: the same two cerebellums, seed 1, at 6.04 s. Every picture is a recorded state, rendered as the film above; full size: <a href="media">media/</a>.</sub></p>
+
+The two courts are played as this benchmark's chase, not by the rules of their sports. All matches between language
+models so far were played in the WCT Quad. The three cerebellums have met in every arena, the fixed rules on both
+sides and each robot under its own, 48 games an arena:
+
+| cerebellum | WCT Quad: wins, own falls | Kabaddi court | Kho-kho field |
+|---|---|---|---|
+| `wct_walls_clean_s4` | 25 of 32, 0 | 22 of 32, 0 | 23 of 32, 1 |
+| `wct_moves_robust_s2` | 16 of 32, 0 | 16 of 32, 3 | 19 of 32, 1 |
+| Super Visual Mimic's released policy | 7 of 32, 14 | 10 of 32, 15 | 6 of 32, 12 |
+
+The order is the same in all three. What separates the cerebellums on open floor is the wall round it: with both
+robots under one cerebellum and the walls in place, the policy trained with walls in its clips fell in 0, 1 and 3 of 64
+games (Quad, kabaddi, kho-kho), the one trained without them in 1, 8 and 7, and the released policy in 50, 46 and 36.
+On the two courts without their walls nobody fell in more than 4 of 64. On a court, `walls-clean-s4` is the cerebellum
+for a match between brains. Play there with:
+
+```bash
+python benchmark/play.py --arena kabaddi --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/kabaddi
+python benchmark/play.py --arena khokho --match rules@walls-clean-s4,rules@moves-robust-s2 --seeds 8 --out runs/khokho
+```
+
 ## Leaderboard: brain and cerebellum
 
 Every entry names two things.
@@ -270,7 +316,7 @@ recorded state. Only the hall around the arena and the materials are invented. S
 
 | path | contents |
 |---|---|
-| [`arena/`](arena) | the arena in MuJoCo (version 3, measured from drawings and broadcast stills), its boundary walls, its checks |
+| [`arena/`](arena) | the arenas in MuJoCo: the WCT Quad (version 3, measured from drawings and broadcast stills), a kabaddi court and a kho-kho field, each with boundary walls; the Quad's checks |
 | [`humanoid/`](humanoid) | the robot in MuJoCo, the policy at its controls, floor map, driver, crossings, the game and its referee |
 | [`benchmark/`](benchmark) | players, matches and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |

@@ -1,0 +1,118 @@
+<!--
+  khokho_court.xml: a kho-kho field as an arena, metres.
+
+  What it is in the world: the playfield of kho kho, the tag sport of South Asia, as laid out for the Kho Kho World Cup
+  India 2025.  Here two robots play this benchmark's chase on it; the rules of kho kho itself (sitting attackers, the
+  kho, the central lane that an attacker may not cross) are not played.
+
+  Where the numbers come from: the rule book of the Kho Kho World Cup India 2025, with its layout drawing, as published
+  at https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf (read 2026-12-22): the playfield
+  A-B-C-D is 22 m by 16 m inside a ground of 26 m by 20 m (a lobby of 2 m all round); the post lines are 19 m apart and a
+  free zone of 1.5 m by 16 m lies behind each; the central lane between the posts measures 19 m by 40 cm; the cross
+  lanes measure 16 m by 40 cm, the first 2.55 m from a post line and the attacker blocks 2.30 m apart, which gives six
+  of them; the posts stand in the free zones against the post lines, 120 to 125 cm above the ground and 9 to 10 cm
+  thick; lines are 3 to 5 cm wide.  The older field of 27 m by 16 m with eight cross lanes is not modelled.
+
+  Frame: origin at the middle of the playfield, +x east, +y north, +z up.  The field's length runs south to north: end
+  lines at y = ±11, post lines at y = ±9.5, side lines at x = ±8.  Lanes and lines are visual only, 2 mm of paint
+  with no collision, and so is the mat's colour under them; the two posts are solid.  spawn_chaser: where the chaser starts, on the floor in the south free
+  zone beside the post, facing north.  evader_start_0 to 9: the places an evader may start from (humanoid/game.py takes
+  those at least 4 m from the chaser).  The walls of the other file stand 1 m beyond the lines, inside the lobby, as in
+  the other arenas of this folder.  Contact settings, materials, light and cameras are those of wct_quad.xml.
+-->
+<mujoco model="khokho_court">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <visual>
+    <global offwidth="1600" offheight="1200"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <asset>
+    <!-- Colours follow the WCT finals broadcast thumbnails (matte black boards and tube frames, light floor);
+         see README.md.  Colours only: nothing is measured from those images. -->
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.30 0.30 0.36" rgb2="0.05 0.05 0.08" width="256" height="256"/>
+    <!-- 1 m checker squares: a 2 x 2 checker repeated every 2 m. -->
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.88 0.89 0.90" rgb2="0.82 0.83 0.85" width="512" height="512"/>
+    <material name="floor" texture="grid" texuniform="true" texrepeat="0.5 0.5" reflectance="0.03"/>
+    <material name="wood" rgba="0.17 0.17 0.18 1" specular="0.05" shininess="0.05"/>
+    <material name="panel" rgba="0.24 0.24 0.26 1" specular="0.05" shininess="0.05"/>
+    <material name="beam" rgba="0.09 0.09 0.10 1" specular="0.05" shininess="0.05"/>
+    <material name="steel" rgba="0.13 0.13 0.14 1" specular="0.3" shininess="0.3"/>
+    <material name="line" rgba="0.30 0.30 0.32 1"/>
+    <material name="plate" rgba="0.55 0.12 0.12 1" specular="0.05" shininess="0.05"/>
+    <!-- Colours as on the mats of the World Cup 2025: a blue playfield, yellow lanes, white posts. -->
+    <material name="mat" rgba="0.10 0.42 0.60 1" specular="0.05" shininess="0.05"/>
+    <material name="lane" rgba="0.95 0.68 0.08 1" specular="0.05" shininess="0.05"/>
+    <material name="post" rgba="0.92 0.92 0.90 1" specular="0.3" shininess="0.3"/>
+  </asset>
+
+  <default>
+    <!-- Contact: stiffer than MuJoCo's default (solref 0.02 1) so an object hitting an 18 mm board stops within
+         about a centimetre.  timeconst 0.005 respects MuJoCo's limit of at least 2 x timestep (0.002).
+         Geoms added later without a class (probes, placeholders, robots) inherit this root default. -->
+    <geom friction="1.0 0.005 0.0001" condim="3" contype="1" conaffinity="1" solref="0.005 1" solimp="0.95 0.99 0.001"/>
+    <!-- Boards are 18 mm [SPEC]: every box of class board/panel/beam/plate has one half size of 0.009. -->
+    <default class="board"><geom material="wood"/></default>
+    <default class="panel"><geom material="panel"/></default>
+    <default class="beam"><geom material="beam"/></default>
+    <default class="tube"><geom material="steel"/></default>
+    <default class="plate"><geom material="plate"/></default>
+    <default class="marking"><geom material="line" contype="0" conaffinity="0" group="2"/></default>
+  </default>
+
+  <worldbody>
+    <light name="overhead" pos="0 0 19" dir="0 0 -1" cutoff="80" castshadow="false" diffuse="0.6 0.6 0.6"/>
+
+    <camera name="top" pos="0 -0.3 40.4" fovy="40"/>
+    <camera name="persp" pos="25.6 -25.6 20.1" xyaxes="1 1 0 -10.4 10.4 28" fovy="45"/>
+    <camera name="chaser_view" pos="0 -12.8 2.4" xyaxes="1 0 0 0 1.6 7.8" fovy="70"/>
+
+    <geom name="floor" type="plane" size="20 20 0.1" material="floor"/>
+
+    <!-- The mat itself: 1.5 mm of colour under the lanes and lines, visual only like them. -->
+    <geom name="mat_field" class="marking" material="mat" type="box" size="8 11 0.00075" pos="0 0 0.00075"/>
+
+    <!-- The playfield's boundary, 22 m by 16 m (A, B, C, D of the rule book); 5 cm lines. -->
+    <geom name="line_south" class="marking" type="box" size="8.025 0.025 0.001" pos="0 -11 0.001"/>
+    <geom name="line_north" class="marking" type="box" size="8.025 0.025 0.001" pos="0 11 0.001"/>
+    <geom name="line_west" class="marking" type="box" size="0.025 11.025 0.001" pos="-8 0 0.001"/>
+    <geom name="line_east" class="marking" type="box" size="0.025 11.025 0.001" pos="8 0 0.001"/>
+    <!-- Post lines, 19 m apart; beyond each a free zone of 1.5 m by 16 m. -->
+    <geom name="line_post_south" class="marking" type="box" size="8 0.025 0.001" pos="0 -9.5 0.001"/>
+    <geom name="line_post_north" class="marking" type="box" size="8 0.025 0.001" pos="0 9.5 0.001"/>
+    <!-- Central lane, 19 m by 40 cm, and six cross lanes, 16 m by 40 cm: the first 2.55 m from a post line, the
+         attacker blocks 2.30 m apart (2 x 2.55 + 6 x 0.40 + 5 x 2.30 = 19 m). -->
+    <geom name="central_lane" class="marking" material="lane" type="box" size="0.2 9.5 0.001" pos="0 0 0.001"/>
+    <geom name="cross_lane_1" class="marking" material="lane" type="box" size="8 0.2 0.001" pos="0 -6.75 0.001"/>
+    <geom name="cross_lane_2" class="marking" material="lane" type="box" size="8 0.2 0.001" pos="0 -4.05 0.001"/>
+    <geom name="cross_lane_3" class="marking" material="lane" type="box" size="8 0.2 0.001" pos="0 -1.35 0.001"/>
+    <geom name="cross_lane_4" class="marking" material="lane" type="box" size="8 0.2 0.001" pos="0 1.35 0.001"/>
+    <geom name="cross_lane_5" class="marking" material="lane" type="box" size="8 0.2 0.001" pos="0 4.05 0.001"/>
+    <geom name="cross_lane_6" class="marking" material="lane" type="box" size="8 0.2 0.001" pos="0 6.75 0.001"/>
+
+    <site name="spawn_chaser" pos="1.5 -10.25 0" size="0.15" rgba="0.9 0.1 0.1 0.8"/>
+    <site name="spawn_evader" pos="-4 -4 0" size="0.15" rgba="0.1 0.3 0.9 0.8"/>
+    <site name="evader_start_0" pos="-4 -4 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_1" pos="0 -6 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_2" pos="4 -4 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_3" pos="-5 0 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_4" pos="5 0 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_5" pos="2 -2 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_6" pos="-3 4 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_7" pos="3 4 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_8" pos="0 7 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_9" pos="-5 8 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="quad_center" pos="0 0 0" size="0.05" rgba="1 1 1 0.5"/>
+
+    <!-- The posts: in the free zones, touching the post lines from outside (points M and N); 10 cm thick, 1.225 m
+         above the ground (the rule book: 9 to 10 cm, 120 to 125 cm, not tapered). -->
+    <body name="post_south" pos="0 -9.55 0">
+      <geom name="post_south_pole" class="tube" material="post" type="capsule" size="0.05" fromto="0 0 0.05 0 0 1.175"/>
+    </body>
+    <body name="post_north" pos="0 9.55 0">
+      <geom name="post_north_pole" class="tube" material="post" type="capsule" size="0.05" fromto="0 0 0.05 0 0 1.175"/>
+    </body>
+  </worldbody>
+</mujoco>

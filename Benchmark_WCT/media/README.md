@@ -1,6 +1,8 @@
 # media
 
-All of game 34 of match 1, Sonnet 5.5 (red, chasing) against Opus 5.5 (blue), seed 5: a tag after 18.82 s.
+The film and its pictures: game 34 of match 1, Sonnet 5.5 (red, chasing) against Opus 5.5 (blue), seed 5: a tag after
+18.82 s. The pictures of the arenas were rendered later, when the project had its name RobotWCT; the boards in the
+film still carry the folder's name.
 
 | file | what |
 |---|---|
@@ -8,6 +10,9 @@ All of game 34 of match 1, Sonnet 5.5 (red, chasing) against Opus 5.5 (blue), se
 | `preview_g34.webp` | the same in real time at 12.5 frames a second, 880 pixels wide, for the front page |
 | `still_g34_t09.48s.png` | 9.48 s, rendered at 3840 x 2160, with the broadcast graphics; `.jpg` is 1920 pixels wide |
 | `tag_g34_t18.80s.png` | 18.80 s, the last recorded state before the tag, with a long lens; `.jpg` is 1920 pixels wide |
+| `arena_quad.jpg` | the WCT Quad from above a corner, the same game at 9.48 s; `_4k.jpg` is 3840 x 2160 |
+| `arena_kabaddi.jpg`, `arena_kabaddi_close.jpg` | the kabaddi court: game 13 of [`../records/cerebellums_fixed_rules_kabaddi`](../records/cerebellums_fixed_rules_kabaddi) at 22.68 s, from above a corner and from the court's edge; `_4k.jpg` is 3840 x 2160 |
+| `arena_khokho.jpg`, `arena_khokho_close.jpg` | the kho-kho field: game 7 of [`../records/cerebellums_fixed_rules_khokho`](../records/cerebellums_fixed_rules_khokho) at 6.04 s; `_4k.jpg` is 3840 x 2160 |
 | `onboard_camera.png` | four pictures from the robots' own cameras, as a brain of the onboard RGB camera track gets them (`humanoid/camera.py`) |
 | `plain_vs_rendered_t09.48s.jpg` | 9.48 s from the camera of the plain replay: MuJoCo's own ray casting (`benchmark/film.py`) and the rendered frame |
 

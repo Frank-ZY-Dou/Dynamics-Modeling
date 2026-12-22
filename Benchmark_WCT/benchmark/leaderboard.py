@@ -9,6 +9,9 @@ program).  A cerebellum is the low-level controller: the learned policy that mov
 its driver has proven.  Brains are compared under one cerebellum, cerebellums under one brain.  leaderboard.json lists
 what is entered:
 
+    arenas        name for `play.py --arena` -> {name, file, what, source}: the arena's file in arena/ (with its walls),
+                  what it is in the world and where its measures come from; the first one is the arena of every
+                  match and measurement that names no other
     tracks        short name -> {name, status, what}: what a brain is given
     brains        short name -> {name, settings, source}; source: who makes the model or the program and how it is called
     cerebellums   short name -> {name, what, source, licence, weights, data, policy, spot_turns, play}; source: who
@@ -17,9 +20,10 @@ what is entered:
                   64 with them; policy: the folder with policy.onnx and meta.json, or null for the policy that
                   humanoid/fetch_svm.py fetches; spot_turns: whether it turns on the spot; play: its name after @ in
                   `play.py --match BRAIN@CEREBELLUM`
-    matches       [{title, records, cerebellum, track, what, played}]: recorded matches between brains, both robots
-                  under one cerebellum
-    duels         [{title, records, what, played}]: recorded matches between cerebellums, both robots under one brain
+    matches       [{title, records, cerebellum, track, what, played, arena}]: recorded matches between brains, both
+                  robots under one cerebellum
+    duels         [{title, records, what, played, arena}]: recorded matches between cerebellums, both robots under one
+                  brain.  A cerebellum's measurements in another arena than the first lie in <data>/<arena>/
     reference     [{brain, records, cerebellum, track}]: a brain's reference match, `--match BRAIN,rules --seeds 8`
 
 Every number in the tables is counted here from those files; none is typed in.  Standard library only.
@@ -102,10 +106,18 @@ def across(entered, track):
     return lines + [""]
 
 
-def baseline(folder, seeds=None):
+def games_of(stem=None):
+    """The files of a cerebellum's games under the reference brain, without and with walls: GAMES in the first arena;
+    in another one, whose file is `stem`_walls.xml, both carry the arena's name."""
+    if stem is None:
+        return GAMES
+    return {"no walls": f"game_rules_vs_rules_plate_30s_{stem}.json", "walls": f"game_rules_vs_rules_plate_30s_{stem}_walls.json"}
+
+
+def baseline(folder, seeds=None, stem=None):
     """arena -> (games, tags, falls) of the reference brain on both sides."""
     out = {}
-    for arena, name in GAMES.items():
+    for arena, name in games_of(stem).items():
         path = ROOT / folder / name
         if not path.exists():
             continue
@@ -127,7 +139,16 @@ def tables(entered):
     brains, cerebellums, lines = entered["brains"], entered["cerebellums"], []
     label = lambda n: brains.get(n, {}).get("name", n)
     settings = lambda n: brains.get(n, {}).get("settings", "")
-    tracks = entered["tracks"]
+    tracks, arenas = entered["tracks"], entered.get("arenas", {})
+    first = next(iter(arenas), None)                         # the arena of everything that names no other
+    place = lambda entry: arenas[entry.get("arena", first)]["name"] if arenas else "the World Chase Tag arena"
+    if arenas:
+        lines += ["## Arenas", "",
+                  "Every arena is a place that exists: its measures are those of the real one, and its source is named. "
+                  "Games are played in each with walls 1 m beyond its lines, which keep the robots in.", "",
+                  "| arena | `--arena` | what it is in the world | where its measures come from |", "|---|---|---|---|"]
+        lines += [f"| **{a['name']}** | `{key}` | {a['what']} | {a['source']} |" for key, a in arenas.items()]
+        lines.append("")
     lines += ["## Tracks", "", "A track is what a brain is given. Entries of different tracks are not compared.", "",
               "| track | what the brain is given | status |", "|---|---|---|"]
     lines += [f"| **{t['name']}** | {t['what']} | {t['status']} |" for t in tracks.values()]
@@ -144,7 +165,8 @@ def tables(entered):
     for match in entered["matches"]:
         games = analyse.load([str(ROOT / match["records"])])
         names = sorted({n for key in games for n in key[:2]})
-        lines += [f"### {match['title']}: track {tracks[match['track']]['name']}, cerebellum {cerebellums[match['cerebellum']]['name']}", "",
+        lines += [f"### {match['title']}: track {tracks[match['track']]['name']}, cerebellum {cerebellums[match['cerebellum']]['name']}"
+                  + (f", arena {place(match)}" if len(arenas) > 1 else ""), "",
                   f"{match['what'].capitalize()}; played {match['played']}; {len(games)} games. "
                   f"Records: [`{match['records']}`]({match['records']}).", "",
                   "| rank | brain (high-level controller) | settings | wins | tags as chaser | not tagged as evader | own falls | invalid answers |",
@@ -192,11 +214,22 @@ def tables(entered):
         base = baseline(c["data"])
         cell = lambda arena: f"{base[arena][1]} / {base[arena][2]} of {base[arena][0]}" if arena in base else "–"
         lines.append(f"| **{c['name']}** | `{c['play']}` | {c['what']} | {cell('no walls')} | {cell('walls')} | {crossings(c['data'])} | {c['weights']} |")
+    for key, a in list(arenas.items())[1:]:                  # the same in every further arena that has been measured
+        stem = a["file"].removesuffix("_walls")
+        measured = {name: baseline(f"{c['data']}/{key}", stem=stem) for name, c in cerebellums.items()}
+        if not any(measured.values()):
+            continue
+        lines += ["", f"The same in the arena **{a['name']}** (`--arena {key}`):", "",
+                  "| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |", "|---|---|---|---|"]
+        for name, c in cerebellums.items():
+            base = measured[name]
+            cell = lambda arena: f"{base[arena][1]} / {base[arena][2]} of {base[arena][0]}" if arena in base else "–"
+            lines.append(f"| **{c['name']}** | {cell('no walls')} | {cell('walls')} | {crossings(c['data'] + '/' + key)} |")
     shown = {c["play"]: c["name"] for c in cerebellums.values()}
     for duel in entered.get("duels", []):                   # cerebellum against cerebellum, the brain held fixed
         games = analyse.load([str(ROOT / duel["records"])])
         rows = duel_rows(games)
-        lines += ["", f"### {duel['title']}: cerebellum against cerebellum", "",
+        lines += ["", f"### {duel['title']}: cerebellum against cerebellum" + (f", arena {place(duel)}" if len(arenas) > 1 else ""), "",
                   f"{duel['what'].capitalize()}; played {duel['played']}; {len(games)} games. Each robot runs under its own cerebellum. "
                   "A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the "
                   f"cerebellum that fell. Records: [`{duel['records']}`]({duel['records']}).", "",

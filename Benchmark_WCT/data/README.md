@@ -6,6 +6,10 @@
 | `wct_walls_clean_s4/` | the policy of [`../policies/wct_walls_clean_s4`](../policies/wct_walls_clean_s4), which played match 2 | `walls-clean-s4` |
 | `released_policy/` | Super Visual Mimic's own policy | `released` |
 
+These are the measurements in the WCT Quad. Below each folder, `kabaddi/` and `khokho/` hold the same four files
+measured on the kabaddi court and on the kho-kho field (`play.py --arena kabaddi` takes them from there); on a court
+there is nothing to cross, so their `doors.json` is empty.
+
 `moves.json` (from `humanoid/moves.py`) holds every trial of getting onto, over and off each platform from many
 run-ups, and `routes`, the summary a planner uses. `doors.json` (from `humanoid/doors.py`) holds the crossings the driver
 itself made from anywhere, 24 trials each; a game uses only those with at least 90 % success and at most 5 % falls.

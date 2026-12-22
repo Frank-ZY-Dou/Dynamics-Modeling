@@ -5,10 +5,12 @@
 | `match1_wct_arena/` | brains | Haiku 5.5, Sonnet 5.5 and Opus 5.5 at medium effort; both robots under the cerebellum `moves-robust-s2` | 48 |
 | `match2_walls_clean_s4/` | brains | the same three, the same settings; both robots under the cerebellum `walls-clean-s4` | 48 |
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
+| `cerebellums_fixed_rules_kabaddi/` | cerebellums, on the kabaddi court | the same three, the same way | 48 |
+| `cerebellums_fixed_rules_khokho/` | cerebellums, on the kho-kho field | the same three, the same way | 48 |
 | `rgb_seeker_vs_rules/` | brains, onboard RGB camera track | the track's brain without a model (`benchmark/seeker.py`) against the fixed rules; `moves-robust-s2` | 16 |
 
-Every match is a round robin in the arena with walls: every pair both ways on seeds 0 to 7, 30 s a game, played seed by
-seed. For every game `gNN_<chaser>_vs_<evader>_seed<S>`:
+Every match is a round robin in an arena with walls, the WCT Quad unless the folder's name says otherwise: every pair
+both ways on seeds 0 to 7, 30 s a game, played seed by seed. A record names its arena, and a replay plays it there. For every game `gNN_<chaser>_vs_<evader>_seed<S>`:
 
 | file | contents |
 |---|---|

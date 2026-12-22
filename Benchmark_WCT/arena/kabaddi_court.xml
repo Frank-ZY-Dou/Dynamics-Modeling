@@ -1,0 +1,101 @@
+<!--
+  kabaddi_court.xml: a kabaddi court as an arena, metres.
+
+  What it is in the world: the court of standard-style kabaddi, the tag sport of the Asian Games.  Here two robots play
+  this benchmark's chase on it; the rules of kabaddi itself (raids, the cant, teams of seven) are not played.
+
+  Where the numbers come from: the International Kabaddi Federation's Rules of Kabaddi, as cited by
+  https://en.wikipedia.org/wiki/Kabaddi (read 2026-12-22): the men's court is 13 m by 10 m, with a lobby 1 m wide along
+  each side line; a mid line divides it into two halves; in each half a baulk line 3.75 m from the mid line and a bonus
+  line 1 m beyond it, towards the end line; lines 3 to 5 cm wide (5 cm here).  The women's court (12 m by 8 m, baulk line
+  at 3 m) is not modelled.  The rules ask for 4 m of clear space round the court; the walls of the other file stand
+  1 m beyond the lines, as in the other arenas of this folder.
+
+  Frame: origin at the middle of the mid line, +x east, +y north, +z up.  The court's length runs south to north:
+  end lines at y = ±6.5, side lines at x = ±5, lobby lines at x = ±4.  The lines and the mat's colours are visual only, at
+  most 2 mm thick and with no collision: the robots stand on the floor plane.  spawn_chaser: where the chaser starts, on the floor at the middle of the south end line, facing north.
+  evader_start_0 to 9: the places an evader may start from (humanoid/game.py takes those at least 4 m from the chaser).
+  Contact settings, materials, light and cameras are those of wct_quad.xml.
+-->
+<mujoco model="kabaddi_court">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <visual>
+    <global offwidth="1600" offheight="1200"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <asset>
+    <!-- Colours follow the WCT finals broadcast thumbnails (matte black boards and tube frames, light floor);
+         see README.md.  Colours only: nothing is measured from those images. -->
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.30 0.30 0.36" rgb2="0.05 0.05 0.08" width="256" height="256"/>
+    <!-- 1 m checker squares: a 2 x 2 checker repeated every 2 m. -->
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.88 0.89 0.90" rgb2="0.82 0.83 0.85" width="512" height="512"/>
+    <material name="floor" texture="grid" texuniform="true" texrepeat="0.5 0.5" reflectance="0.03"/>
+    <material name="wood" rgba="0.17 0.17 0.18 1" specular="0.05" shininess="0.05"/>
+    <material name="panel" rgba="0.24 0.24 0.26 1" specular="0.05" shininess="0.05"/>
+    <material name="beam" rgba="0.09 0.09 0.10 1" specular="0.05" shininess="0.05"/>
+    <material name="steel" rgba="0.13 0.13 0.14 1" specular="0.3" shininess="0.3"/>
+    <material name="line" rgba="0.30 0.30 0.32 1"/>
+    <material name="plate" rgba="0.55 0.12 0.12 1" specular="0.05" shininess="0.05"/>
+    <!-- The mat: colours as on competition mats, a blue court with orange lobbies; the rules fix no colours. -->
+    <material name="mat" rgba="0.05 0.20 0.52 1" specular="0.05" shininess="0.05"/>
+    <material name="lobby" rgba="0.78 0.30 0.08 1" specular="0.05" shininess="0.05"/>
+  </asset>
+
+  <default>
+    <!-- Contact: stiffer than MuJoCo's default (solref 0.02 1) so an object hitting an 18 mm board stops within
+         about a centimetre.  timeconst 0.005 respects MuJoCo's limit of at least 2 x timestep (0.002).
+         Geoms added later without a class (probes, placeholders, robots) inherit this root default. -->
+    <geom friction="1.0 0.005 0.0001" condim="3" contype="1" conaffinity="1" solref="0.005 1" solimp="0.95 0.99 0.001"/>
+    <!-- Boards are 18 mm [SPEC]: every box of class board/panel/beam/plate has one half size of 0.009. -->
+    <default class="board"><geom material="wood"/></default>
+    <default class="panel"><geom material="panel"/></default>
+    <default class="beam"><geom material="beam"/></default>
+    <default class="tube"><geom material="steel"/></default>
+    <default class="plate"><geom material="plate"/></default>
+    <default class="marking"><geom material="line" contype="0" conaffinity="0" group="2"/></default>
+  </default>
+
+  <worldbody>
+    <light name="overhead" pos="0 0 14.5" dir="0 0 -1" cutoff="80" castshadow="false" diffuse="0.6 0.6 0.6"/>
+
+    <camera name="top" pos="0 -0.3 23.9" fovy="40"/>
+    <camera name="persp" pos="15.1 -15.1 11.9" xyaxes="1 1 0 -10.4 10.4 28" fovy="45"/>
+    <camera name="chaser_view" pos="0 -8.3 2.4" xyaxes="1 0 0 0 1.6 7.8" fovy="70"/>
+
+    <geom name="floor" type="plane" size="15.5 15.5 0.1" material="floor"/>
+
+    <!-- The mat itself: 1.5 mm of colour under the lines, visual only like them. -->
+    <geom name="mat_court" class="marking" material="mat" type="box" size="4 6.5 0.00075" pos="0 0 0.00075"/>
+    <geom name="mat_lobby_west" class="marking" material="lobby" type="box" size="0.5 6.5 0.00075" pos="-4.5 0 0.00075"/>
+    <geom name="mat_lobby_east" class="marking" material="lobby" type="box" size="0.5 6.5 0.00075" pos="4.5 0 0.00075"/>
+
+    <geom name="line_south" class="marking" type="box" size="5.025 0.025 0.001" pos="0 -6.5 0.001"/>
+    <geom name="line_north" class="marking" type="box" size="5.025 0.025 0.001" pos="0 6.5 0.001"/>
+    <geom name="line_west" class="marking" type="box" size="0.025 6.525 0.001" pos="-5 0 0.001"/>
+    <geom name="line_east" class="marking" type="box" size="0.025 6.525 0.001" pos="5 0 0.001"/>
+    <geom name="line_lobby_west" class="marking" type="box" size="0.025 6.5 0.001" pos="-4 0 0.001"/>
+    <geom name="line_lobby_east" class="marking" type="box" size="0.025 6.5 0.001" pos="4 0 0.001"/>
+    <geom name="line_mid" class="marking" type="box" size="5 0.025 0.001" pos="0 0 0.001"/>
+    <geom name="line_baulk_south" class="marking" type="box" size="4 0.025 0.001" pos="0 -3.75 0.001"/>
+    <geom name="line_baulk_north" class="marking" type="box" size="4 0.025 0.001" pos="0 3.75 0.001"/>
+    <geom name="line_bonus_south" class="marking" type="box" size="4 0.025 0.001" pos="0 -4.75 0.001"/>
+    <geom name="line_bonus_north" class="marking" type="box" size="4 0.025 0.001" pos="0 4.75 0.001"/>
+
+    <site name="spawn_chaser" pos="0 -6 0" size="0.15" rgba="0.9 0.1 0.1 0.8"/>
+    <site name="spawn_evader" pos="-2.5 0.5 0" size="0.15" rgba="0.1 0.3 0.9 0.8"/>
+    <site name="evader_start_0" pos="-2.5 0.5 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_1" pos="0 -1.5 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_2" pos="2.5 0.5 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_3" pos="-3.5 3 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_4" pos="3.5 3 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_5" pos="0 2.5 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_6" pos="-2 5.5 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_7" pos="2 5.5 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_8" pos="0 5 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_9" pos="-3.5 -1.5 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="quad_center" pos="0 0 0" size="0.05" rgba="1 1 1 0.5"/>
+  </worldbody>
+</mujoco>

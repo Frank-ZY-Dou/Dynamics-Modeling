@@ -1,0 +1,120 @@
+{
+ "label": "g09_rules-on-released_vs_rules-on-moves-robust-s2_seed1",
+ "field": "wct",
+ "track": "global",
+ "index": 9,
+ "chaser": "rules-on-released",
+ "evader": "rules-on-moves-robust-s2",
+ "seed": 1,
+ "brief": 2,
+ "arena": "khokho_court_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/khokho/moves.json",
+   "doors": "data/released_policy/khokho/doors.json",
+   "spot_turns": false
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/khokho/moves.json",
+   "doors": "data/wct_moves_robust_s2/khokho/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "rules-on-released",
+   "evader": "rules-on-moves-robust-s2"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   -6.0
+  ],
+  "outcome": "chaser fell",
+  "seconds": 20.36,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -8.71,
+    11.06,
+    0.1
+   ],
+   "evader": [
+    -2.49,
+    10.98,
+    0.75
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "wall_n",
+    "wall_w"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.3,
+   "evader": 1.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 16.23
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 1,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 915,
+      "what": "stuck",
+      "where": [
+       -8.504753278920905,
+       11.338083462044576
+      ]
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.28
+ }
+}

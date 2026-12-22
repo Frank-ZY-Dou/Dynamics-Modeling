@@ -33,6 +33,23 @@ def solid_parts(model):
     return out
 
 
+def extent(model):
+    """(half the length east to west, half the width south to north) of an arena's competition area: where its lines
+    lie, the geoms line_east and line_north.  An arena without them is taken for the 12 m square."""
+    def at(name, axis):
+        try:
+            return round(abs(float(model.geom(name).pos[axis])), 3)
+        except KeyError:
+            return AREA
+    return at("line_east", 0), at("line_north", 1)
+
+
+def sites(model, prefix):
+    """The positions of the sites whose names begin with `prefix`, in the order of their names."""
+    names = sorted(model.site(k).name for k in range(model.nsite) if model.site(k).name.startswith(prefix))
+    return [tuple(float(v) for v in model.site(name).pos) for name in names]
+
+
 def arena(model, robots=()):
     """(parts, tubes) of a model, without the robots named."""
     mine = tuple(f"{name}/" for name in robots)
@@ -84,7 +101,7 @@ def platforms(model, parts, lowest=0.3, highest=1.1, narrowest=0.34):
     return out
 
 
-def approaches(parts, name, half_width=0.35, longest=3.0):
+def approaches(parts, name, half_width=0.35, longest=3.0, bounds=(AREA, AREA)):
     """The best straight run-up to each side of a platform.
 
     Returns dicts: side the robot comes from, unit heading, start (x, y), run-up [m], whether the side it meets is
@@ -102,7 +119,7 @@ def approaches(parts, name, half_width=0.35, longest=3.0):
         best = None
         for lane in lanes:
             # Distance outwards from the edge to the first thing in a robot's way, or to the edge of the area.
-            free = AREA + sign * edge
+            free = bounds[axis] + sign * edge
             for box_low, box_high in others.values():
                 if box_high[2] < 0.05 or box_low[2] > ROBOT_HEIGHT:
                     continue
@@ -145,9 +162,13 @@ class FloorMap:
     straight and only where it must: the policy trips over them (job 2272891, two falls of three).
 
     The map covers the whole competition area, `half` = 6 m: cut at 5.7 m, the way from the Starter Plate round the west
-    frontline brace ran 0.26 m beside its foot, and five chasers of 64 fell there (job 2272962)."""
+    frontline brace ran 0.26 m beside its foot, and five chasers of 64 fell there (job 2272962).  For an area that is
+    not that square, `bounds` gives half its length and half its width (extent): the grid stays square, as wide as the
+    longer side, and the floor beyond the shorter side's lines is no place to be."""
 
-    def __init__(self, parts, radius=0.32, cell=0.1, half=AREA, comfort=0.75, tubes=None):
+    def __init__(self, parts, radius=0.32, cell=0.1, half=AREA, comfort=0.75, tubes=None, bounds=None):
+        self.bounds = tuple(bounds) if bounds else (half, half)
+        half = max(self.bounds)
         self.cell, self.half = cell, half
         self.size = int(round(2 * half / cell)) + 1
         centre = -half + cell * np.arange(self.size)
@@ -187,6 +208,8 @@ class FloorMap:
                 far = (far - CHEST_ROOM).clip(min=0.0)
             self.room = np.minimum(self.room, far)
         self.free = self.room > radius
+        if min(self.bounds) < half:                                    # an oblong area: nothing beyond its side lines
+            self.free &= (np.abs(centre)[:, None] <= self.bounds[0] + 1e-9) & (np.abs(centre)[None, :] <= self.bounds[1] + 1e-9)
         self.toll = 1.0 + 4.0 * ((comfort - self.room) / (comfort - radius)).clip(0.0, 1.0)
         self.toll = np.where(self.bar < radius, 8.0, self.toll)
         self.steps = [(i, j, cell * math.hypot(i, j)) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]

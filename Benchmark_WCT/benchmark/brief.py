@@ -24,9 +24,9 @@ import llm
 
 RULES = """You steer one humanoid robot in a game of chase tag (World Chase Tag rules, adapted to robots).
 
-- Two robots, {robots}, in a 12 x 12 m arena {setting}.
+- Two robots, {robots}, {arena}.
 - The chaser wins by touching the evader within {seconds:g} s; the evader wins by not being touched. A robot that falls
-  loses. The chaser starts on the Starter Plate south of the arena; the evader starts on open floor.
+  loses. {start}
 - Every 0.5 s you see where both robots are and answer where yours should go. You name a point; the controller plans the
   way there round the obstacles, runs when it can, and turns and brakes by itself.
 - {ways}
@@ -35,7 +35,7 @@ RULES = """You steer one humanoid robot in a game of chase tag (World Chase Tag 
   for a point just behind the robot.
 - Where its way leads over a platform, the controller may climb it, only by the measured moves in the map. It chooses
   them by itself; they are not places to go to.
-- Coordinates are metres: x east, y north, the arena from -6 to 6 on both. Headings are degrees, 0 = east, 90 = north.
+- Coordinates are metres: x east, y north, {span}. Headings are degrees, 0 = east, 90 = north.
 
 Each observation holds:
   role, time, time_left    seconds
@@ -57,17 +57,27 @@ Answer with one JSON object and nothing else, one of:
 # What the rules say of each arena: how it is filled, and what that means for the way to a point.  The words for the
 # full arena, and for two robots under one controller, are those the models of matches 1 and 2 were given.
 SETTING = {
-    "wct_quad": ("full of platforms, beams and tube frames",
-                 "The arena is divided by long structures, so the way to a point close by can be long."),
+    "wct_quad": {"arena": "in a 12 x 12 m arena full of platforms, beams and tube frames",
+                 "start": "The chaser starts on the Starter Plate south of the arena; the evader starts on open floor.",
+                 "ways": "The arena is divided by long structures, so the way to a point close by can be long.",
+                 "span": "the arena from -6 to 6 on both"},
+    "kabaddi_court": {"arena": "on a kabaddi court, 10 m wide and 13 m long, with nothing standing on it",
+                      "start": "The chaser starts at the middle of the south end line; the evader starts somewhere on the court.",
+                      "ways": "Nothing stands in the way, so the way to a point is a straight line.",
+                      "span": "the court from -5 to 5 in x and from -6.5 to 6.5 in y"},
+    "khokho_court": {"arena": "on a kho-kho field, 16 m wide and 22 m long, with two posts on its long axis and nothing else "
+                              "standing on it",
+                     "start": "The chaser starts beside the south post; the evader starts somewhere on the field.",
+                     "ways": "Only the two posts stand in the way, so the way to a point is nearly always a straight line.",
+                     "span": "the field from -8 to 8 in x and from -11 to 11 in y"},
 }
 ROBOTS = {True: "the same model and the same controller", False: "the same model, each under a controller of its own"}
 
 
 def rules(seconds, arena="wct_quad", same_controller=True):
     """The rules as a model gets them, for one arena (the name of its file, with or without _walls)."""
-    setting, ways = SETTING.get(arena.removesuffix("_walls"), SETTING["wct_quad"])
     return RULES.format(seconds=seconds, goal_room=agents.GOAL_ROOM, goal_chest=agents.GOAL_CHEST, robots=ROBOTS[same_controller],
-                        setting=setting, ways=ways)
+                        **SETTING[arena.removesuffix("_walls")])
 
 
 def way_between(floor, start, goal, ahead=2.0):

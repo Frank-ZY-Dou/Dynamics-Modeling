@@ -147,7 +147,7 @@ class ArenaMap(FloorMap):
             hx, hy = math.cos(heading), math.sin(heading)
             off = (edge - x) * hx if abs(hx) > 0.5 else (edge - y) * hy            # metres from the robot to the edge
             ahead = [(x + (off + t) * hx, y + (off + t) * hy) for t in (0.6, 1.0, 1.5, 2.0)]
-            if any(max(abs(px), abs(py)) > self.half + 0.4 or self.room_at(px, py) < 0.45 for px, py in ahead):
+            if any(abs(px) > self.bounds[0] + 0.4 or abs(py) > self.bounds[1] + 0.4 or self.room_at(px, py) < 0.45 for px, py in ahead):
                 continue
             turn = abs(math.atan2(math.sin(heading - yaw), math.cos(heading - yaw)))
             price = cost[self.index(*ahead[0])] + PACE * (turn / 1.5 + off + 0.6)

@@ -18,6 +18,7 @@ sys.path.insert(0, str(HERE.parent / "humanoid"))
 import render  # noqa: E402
 
 NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5", "gpt": "GPT-6 Astra", "rules": "fixed rules"}
+TITLES = {"wct_quad_walls": "WCT arena", "wct_quad": "WCT arena", "kabaddi_court_walls": "Kabaddi court", "khokho_court_walls": "Kho-kho field"}
 
 
 def caption_of(folder, label):
@@ -30,7 +31,19 @@ def caption_of(folder, label):
     words = {"tag": f"TAG at {s['seconds']:.1f} s", "evaded": f"EVADED: {s['seconds']:g} s without a touch"}
     return {"names": {role: NAMES.get(r[role], r[role]) for role in ("chaser", "evader")}, "goals": goals,
             "end": (s["seconds"], words.get(s["outcome"], f"{s['outcome']} at {s['seconds']:.1f} s")),
-            "title": f"WCT arena, seed {r['seed']}"}
+            "title": f"{TITLES.get(r.get('arena', 'wct_quad_walls'), r.get('arena'))}, seed {r['seed']}"}
+
+
+def view_of(model):
+    """The film's viewpoint for the arena of a compiled model: render.py's own for the 12 m square (None), the same
+    one moved back for a larger area, so that the whole of it is in the picture."""
+    import mujoco
+    import terrain
+    half_x, half_y = terrain.extent(mujoco.MjModel.from_binary_path(str(model)))
+    if (half_x, half_y) == (terrain.AREA, terrain.AREA):
+        return None
+    scale = max(half_x, half_y) / terrain.AREA
+    return {"eye": (0.0, -13.5 * scale, 10.5 * scale), "target": (0.0, -0.4 * scale, 0.2), "fovy": 43.0}
 
 
 def main():
@@ -47,7 +60,7 @@ def main():
                          "the same arena and robots")
     for label in args.labels:
         states = np.load(args.folder / f"{label}.npz")["qpos"].astype(np.float64)
-        render.film(model, states, out / label, workers=args.workers, info=caption_of(args.folder, label))
+        render.film(model, states, out / label, view=view_of(model), workers=args.workers, info=caption_of(args.folder, label))
     return 0
 
 

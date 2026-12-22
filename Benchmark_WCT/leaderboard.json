@@ -1,4 +1,24 @@
 {
+ "arenas": {
+  "quad": {
+   "name": "WCT Quad",
+   "file": "wct_quad_walls",
+   "what": "the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m",
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md)"
+  },
+  "kabaddi": {
+   "name": "Kabaddi court",
+   "file": "kabaddi_court_walls",
+   "what": "the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor",
+   "source": "the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml)"
+  },
+  "khokho": {
+   "name": "Kho-kho field",
+   "file": "khokho_court_walls",
+   "what": "the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them",
+   "source": "the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml)"
+  }
+ },
  "tracks": {
   "global": {
    "name": "Global information",
@@ -80,7 +100,8 @@
    "cerebellum": "wct_moves_robust_s2",
    "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-21",
-   "track": "global"
+   "track": "global",
+   "arena": "quad"
   },
   {
    "title": "Match 2",
@@ -88,7 +109,8 @@
    "cerebellum": "wct_walls_clean_s4",
    "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-22",
-   "track": "global"
+   "track": "global",
+   "arena": "quad"
   }
  ],
  "reference": [
@@ -104,7 +126,22 @@
    "title": "Cerebellum match 1",
    "records": "records/cerebellums_fixed_rules",
    "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-22"
+   "played": "2026-12-22",
+   "arena": "quad"
+  },
+  {
+   "title": "Cerebellum match 2",
+   "records": "records/cerebellums_fixed_rules_kabaddi",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "kabaddi"
+  },
+  {
+   "title": "Cerebellum match 3",
+   "records": "records/cerebellums_fixed_rules_khokho",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "khokho"
   }
  ]
 }

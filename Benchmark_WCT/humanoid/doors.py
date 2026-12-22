@@ -69,7 +69,7 @@ def trial(job):
         parts, pipes = terrain.arena(world.model, (NAME,))
         the = navigate.Door("over", door["platform"], door["side"], door["gait"], door["run_up"], tuple(door["edge"]),
                             tuple(door["heading"]), tuple(door["end"]), door["top"], 1.0)
-        floor = navigate.ArenaMap(parts, [the], radius=0.30, tubes=pipes)
+        floor = navigate.ArenaMap(parts, [the], radius=0.30, tubes=pipes, bounds=terrain.extent(world.model))
         if not floor.doors:
             return {"result": "no room", "seconds": None}
         rng = np.random.default_rng([seed, zlib.crc32(f"{door['platform']} {door['side']}".encode())])

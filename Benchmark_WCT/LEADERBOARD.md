@@ -14,6 +14,16 @@ see [Enter a brain](#enter-a-brain) and [Enter a cerebellum](#enter-a-cerebellum
 
 <!-- tables: written by benchmark/leaderboard.py; do not edit by hand -->
 
+## Arenas
+
+Every arena is a place that exists: its measures are those of the real one, and its source is named. Games are played in each with walls 1 m beyond its lines, which keep the robots in.
+
+| arena | `--arena` | what it is in the world | where its measures come from |
+|---|---|---|---|
+| **WCT Quad** | `quad` | the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m | [World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md) |
+| **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor | the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml) |
+| **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them | the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml) |
+
 ## Tracks
 
 A track is what a brain is given. Entries of different tracks are not compared.
@@ -55,7 +65,7 @@ Wins of every brain under each cerebellum: tags as chaser plus escapes as evader
 | **Claude Haiku 5.5** | 20 of 31 | 14 of 31 | 34 of 62 |
 | **Claude Sonnet 5.5** | 9 of 31 | 16 of 32 | 25 of 63 |
 
-### Match 1: track Global information, cerebellum `wct_moves_robust_s2`
+### Match 1: track Global information, cerebellum `wct_moves_robust_s2`, arena WCT Quad
 
 Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-21; 48 games. Records: [`records/match1_wct_arena`](records/match1_wct_arena).
 
@@ -65,7 +75,7 @@ Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; playe
 | 2 | **Claude Opus 5.5** | medium effort, no tools, one model call per answer | 18 of 32 | 5 of 16 | 13 of 16 | 0 | 0 |
 | 3 | **Claude Sonnet 5.5** | medium effort, no tools, one model call per answer | 9 of 31 | 2 of 16 | 7 of 15 | 0 | 0 |
 
-### Match 2: track Global information, cerebellum `wct_walls_clean_s4`
+### Match 2: track Global information, cerebellum `wct_walls_clean_s4`, arena WCT Quad
 
 Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Records: [`records/match2_walls_clean_s4`](records/match2_walls_clean_s4).
 
@@ -107,7 +117,23 @@ The fixed rules on both sides, both robots under the same cerebellum, the chaser
 | **`wct_walls_clean_s4`** | `walls-clean-s4` | the same network trained on clips with walls beside the way, without randomized motor gains and pushes ([model card](policies/wct_walls_clean_s4/MODEL_CARD.md)) | 35 / 1 of 64 | 38 / 0 of 64 | 2 of 22 | [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4) |
 | **Super Visual Mimic, released policy** | `released` | as its authors released it; it does not turn on the spot | 19 / 11 of 64 | 7 / 50 of 64 | 0 of 21 | fetched by `humanoid/fetch_svm.py` |
 
-### Cerebellum match 1: cerebellum against cerebellum
+The same in the arena **Kabaddi court** (`--arena kabaddi`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 30 / 2 of 64 | 28 / 8 of 64 | – |
+| **`wct_walls_clean_s4`** | 31 / 0 of 64 | 21 / 1 of 64 | – |
+| **Super Visual Mimic, released policy** | 27 / 0 of 64 | 17 / 46 of 64 | – |
+
+The same in the arena **Kho-kho field** (`--arena khokho`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 17 / 2 of 64 | 17 / 7 of 64 | – |
+| **`wct_walls_clean_s4`** | 18 / 4 of 64 | 8 / 3 of 64 | – |
+| **Super Visual Mimic, released policy** | 16 / 1 of 64 | 13 / 36 of 64 | – |
+
+### Cerebellum match 1: cerebellum against cerebellum, arena WCT Quad
 
 Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules`](records/cerebellums_fixed_rules).
 
@@ -127,6 +153,48 @@ Pair by pair, the same games:
 | `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 2 | 5 | 0 | 1 |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 2 | 6 | 0 |
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 0 | 6 | 0 |
+
+### Cerebellum match 2: cerebellum against cerebellum, arena Kabaddi court
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_kabaddi`](records/cerebellums_fixed_rules_kabaddi).
+
+| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 22 of 32 | 7 of 16 | 3 of 16 | 12 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 16 of 32 | 7 of 16 | 4 of 16 | 5 | 3 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 10 of 32 | 7 of 16 | 2 of 16 | 1 | 15 |
+
+Pair by pair, the same games:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
+|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 2 | 1 | 0 | 5 |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 4 | 2 | 2 | 0 |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 3 | 1 | 1 | 3 |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 2 | 1 | 5 | 0 |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 5 | 1 | 2 | 0 |
+
+### Cerebellum match 3: cerebellum against cerebellum, arena Kho-kho field
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_khokho`](records/cerebellums_fixed_rules_khokho).
+
+| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 23 of 32 | 2 of 16 | 13 of 16 | 8 | 1 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 19 of 32 | 4 of 16 | 9 of 16 | 6 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 6 of 32 | 3 of 16 | 3 of 16 | 0 | 12 |
+
+Pair by pair, the same games:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
+|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 1 | 5 | 1 | 1 |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 1 | 2 | 0 | 5 |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 0 | 8 | 0 | 0 |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 1 | 5 | 2 | 0 |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 4 | 2 | 0 |
 
 <!-- end of tables -->
 
@@ -195,9 +263,25 @@ produced the answers, so the description in step 5 matters.
 Brains can then be played on it, `python benchmark/play.py --policy NAME ...`, and against a brain on another one,
 `--match mine@NAME,mine@moves-robust-s2`.
 
+## Enter an arena
+
+An arena must be a place that exists, with a public source for its measures: a competition arena, the court of a
+sport, a park or a playground as built or as sold. An arena made up for the benchmark is not taken.
+
+1. Write it as `arena/NAME.xml` and `arena/NAME_walls.xml`, with what [`arena/README.md`](arena/README.md) asks of an
+   arena file, and say in the file where every number comes from.
+2. Add it to `ARENAS` in [`benchmark/play.py`](benchmark/play.py), to `SETTING` in
+   [`benchmark/brief.py`](benchmark/brief.py) (the two sentences a brain is told about it) and to `arenas` in
+   [`leaderboard.json`](leaderboard.json).
+3. Measure the cerebellums of the board in it, with the commands of [Enter a cerebellum](#enter-a-cerebellum), step 2,
+   and `--arena arena/NAME.xml` (`arena/NAME_walls.xml` for the games with walls), into `data/<cerebellum>/NAME/`.
+4. Play their round robin there, `python benchmark/play.py --arena NAME --match rules@moves-robust-s2,rules@walls-clean-s4,rules@released --seeds 8 --out records/cerebellums_fixed_rules_NAME`,
+   add it to `duels`, run `python benchmark/leaderboard.py` and open a pull request.
+
 ## Rules for entries
 
-- The arena with its boundary walls, the chaser on the Starter Plate, 30 s, an answer every 0.5 s, seeds 0 to 7.
+- An arena with its boundary walls (the WCT Quad unless another is named), the chaser on the Starter Plate or where the
+  arena says, 30 s, an answer every 0.5 s, seeds 0 to 7.
 - Between brains both robots run under one cerebellum; between cerebellums both are steered by one brain. An entry that
   changes both at once is welcome in `records/`, but it ranks neither layer.
 - A brain sees only what its track gives it. It may take as long as it likes: the simulation waits.

@@ -31,7 +31,7 @@ GLOW = {"chaser": (1.0, 0.10, 0.07), "evader": (0.05, 0.42, 1.0)}
 PAINTED = ("torso_link", "pelvis_contour_link", "hip_yaw_link", "knee_link", "shoulder_yaw_link", "wrist_roll_link", "hip_roll_link",
            "shoulder_roll_link")
 RUBBER = ("ankle_roll_link", "rubber_hand")
-TITLE = "Benchmark_WCT"
+TITLE = "RobotWCT"
 ORIGINAL_VIEW = {"eye": (0.0, -13.5, 10.5), "target": (0.0, -0.4, 0.2), "fovy": 43.0}      # the camera of the plain replay
 CAMERA_AT = (1.1, -14.8, 8.4)                  # a high camera position on the south stand
 
@@ -266,13 +266,29 @@ def build_arena(parts):
     ply = Shader("plywood edge", (0.50, 0.34, 0.19), 0.6).worn(40.0, 0.25, 0.1).material
     steel = Shader("tube", (0.052, 0.055, 0.062), 0.30, metallic=0.55, specular=0.6).worn(9.0, 0.2, 0.14).material
     tape = Shader("line", (0.80, 0.80, 0.78), 0.45).worn(3.0, 0.08, 0.1).material
-    kinds, tubes = {"wood": deck, "panel": panel, "beam": beam, "plate": plate, "line": tape}, []
+    kinds, tubes, posts, paints = {"wood": deck, "panel": panel, "beam": beam, "plate": plate, "line": tape}, [], [], {}
+
+    def paint(p, mat):
+        """The colour of a court's mat or of a painted lane, as the arena file gives it."""
+        key = (p["material"], mat)
+        if key not in paints:
+            colour = tuple(c ** 2.2 for c in p["rgba"][:3])          # the file's colours are for the screen
+            paints[key] = floor_material(f"mat {p['material']}", colour, False) if mat else \
+                Shader(f"paint {p['material']}", colour, 0.45).worn(3.0, 0.08, 0.1).material
+        return paints[key]
+    painted = 0
     for p in parts:
         if p["role"] == "wall":
             continue
         if p["kind"] == "capsule":
             v, f = capsule_arrays(p["size"][0], p["size"][1])
-            tubes.append((placed(v, p["at"], p["turn"]), f))
+            (posts if p["material"] == "post" else tubes).append((placed(v, p["at"], p["turn"]), f))
+            continue
+        if p["role"] == "line":                             # painted lines and lanes cross one another at one height:
+            painted += 1                                    # each lies a hair above the one before, or the crossings
+            p = dict(p, at=[p["at"][0], p["at"][1], p["at"][2] + 0.00004 * painted])     # render black
+        if p["role"] in ("mat", "line") and p["material"] != "line":      # a court's own colours: its mat, its lanes
+            box(p["name"], p["size"], p["at"], p["turn"], (paint(p, p["role"] == "mat"),))
             continue
         thin = int(np.argmin(p["size"]))
         board = p["role"] == "part" and p["size"][thin] < 0.012
@@ -281,7 +297,11 @@ def build_arena(parts):
         if board:                                            # the 18 mm sides of a board show the plywood
             for face in obj.data.polygons:
                 face.material_index = 0 if face.index // 2 == thin else 1
-    joined("tubes", tubes, (steel,), smooth=50)
+    if tubes:
+        joined("tubes", tubes, (steel,), smooth=50)
+    if posts:                                                # the posts of a kho-kho field: white, as the rules prefer
+        white = Shader("post", (0.80, 0.80, 0.78), 0.35, specular=0.5).worn(6.0, 0.08, 0.1).material
+        joined("posts", posts, (white,), smooth=50)
 
 
 def build_boundary(parts):
@@ -485,7 +505,11 @@ def area_light(name, at, target, size, watts, colour=(1.0, 0.965, 0.92), size_y=
     return obj
 
 
-def build_hall(fonts, power=1.0):
+def build_hall(fonts, power=1.0, half=(6.0, 6.0)):
+    """The hall round the arena.  half: half the length east to west and half the width south to north of the
+    competition area; the hall was drawn for the 12 m square (6, 6) and grows with a larger area: everything east of the
+    arena moves east by dx, everything north of it north by dy, and what spans it gets longer."""
+    dx, dy = half[0] - 6.0, half[1] - 6.0
     court = floor_material("court", (0.300, 0.318, 0.335), True)
     surround = floor_material("surround", (0.010, 0.028, 0.072), False)
     concrete = Shader("concrete", (0.050, 0.052, 0.056), 0.75).worn(1.5, 0.2, 0.1).material
@@ -495,41 +519,49 @@ def build_hall(fonts, power=1.0):
 
     def slab(name, x0, x1, y0, y1, z, material):
         return mesh_object(name, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], [(0, 1, 2, 3)], (material,))
-    slab("surround", -20, 20, -22, 21, 0.0, surround)
-    slab("court", -6.05, 6.05, -6.05, 6.05, 0.0006, court)
-    for name, pts in (("north", [(-20, 21, 0), (20, 21, 0), (20, 21, 10.5), (-20, 21, 10.5)]), ("south", [(20, -22, 0), (-20, -22, 0), (-20, -22, 10.5), (20, -22, 10.5)]),
-                      ("west", [(-20, -22, 0), (-20, 21, 0), (-20, 21, 10.5), (-20, -22, 10.5)]), ("east", [(20, 21, 0), (20, -22, 0), (20, -22, 10.5), (20, 21, 10.5)]),
-                      ("ceiling", [(-20, -22, 10.5), (-20, 21, 10.5), (20, 21, 10.5), (20, -22, 10.5)])):
+    west, east, south, north = -20 - dx, 20 + dx, -22 - dy, 21 + dy
+    slab("surround", west, east, south, north, 0.0, surround)
+    slab("court", -half[0] - 0.05, half[0] + 0.05, -half[1] - 0.05, half[1] + 0.05, 0.0006, court)
+    for name, pts in (("north", [(west, north, 0), (east, north, 0), (east, north, 10.5), (west, north, 10.5)]),
+                      ("south", [(east, south, 0), (west, south, 0), (west, south, 10.5), (east, south, 10.5)]),
+                      ("west", [(west, south, 0), (west, north, 0), (west, north, 10.5), (west, south, 10.5)]),
+                      ("east", [(east, north, 0), (east, south, 0), (east, south, 10.5), (east, north, 10.5)]),
+                      ("ceiling", [(west, south, 10.5), (west, north, 10.5), (east, north, 10.5), (east, south, 10.5)])):
         mesh_object(f"{name} wall", pts, [(0, 1, 2, 3)], (wall,))
     # Vertical battens break up the north wall.
-    battens = [placed(BOX_V * (0.06, 0.05, 3.4), (x, 20.9, 6.2), np.eye(3)) for x in np.arange(-19.6, 19.7, 0.8)]
+    battens = [placed(BOX_V * (0.06, 0.05, 3.4), (x, north - 0.1, 6.2), np.eye(3)) for x in np.arange(west + 0.4, east - 0.3, 0.8)]
     joined("battens", [(v, BOX_F) for v in battens], (Shader("batten", (0.055, 0.060, 0.072), 0.6).material,), smooth=None)
     # Lettering on the floor in front of the Starter Plate.
     paint = Shader("floor lettering", (0.72, 0.74, 0.76), 0.42).worn(2.0, 0.08, 0.1).material
-    text(TITLE, 0.92, (0.0, -8.35, 0.002), material=paint, font=heavy, spacing=1.04)
+    text(TITLE, 0.92, (0.0, -8.35 - dy, 0.002), material=paint, font=heavy, spacing=1.04)
     # Stands on three sides.
     seat = seat_mesh()
     colours = [Shader(f"seat {i}", c, 0.36, specular=0.5).material for i, c in enumerate(((0.010, 0.040, 0.16), (0.020, 0.022, 0.028), (0.008, 0.075, 0.26)))]
-    stand("north stand", (0.0, 11.2, 0.0), 0.0, 30.0, 9, seat, colours, concrete, aluminium)
-    stand("west stand", (-11.6, 1.0, 0.0), math.pi / 2, 17.0, 7, seat, colours, concrete, aluminium)
-    stand("east stand", (11.6, 1.0, 0.0), -math.pi / 2, 17.0, 7, seat, colours, concrete, aluminium)
+    stand("north stand", (0.0, 11.2 + dy, 0.0), 0.0, 30.0 + 2 * dx, 9, seat, colours, concrete, aluminium)
+    stand("west stand", (-11.6 - dx, 1.0, 0.0), math.pi / 2, 17.0 + 2 * dy, 7, seat, colours, concrete, aluminium)
+    stand("east stand", (11.6 + dx, 1.0, 0.0), -math.pi / 2, 17.0 + 2 * dy, 7, seat, colours, concrete, aluminium)
     # Screens along the court.
-    led_board("north board", (0.0, 9.1, 0.50), 15.6, 0.86, 0.0, TITLE, heavy)
-    led_board("west board", (-9.3, 1.4, 0.50), 10.4, 0.86, math.pi / 2, TITLE, heavy)
-    led_board("east board", (9.3, 1.4, 0.50), 10.4, 0.86, -math.pi / 2, TITLE, heavy)
+    led_board("north board", (0.0, 9.1 + dy, 0.50), 15.6 + 2 * dx, 0.86, 0.0, TITLE, heavy)
+    led_board("west board", (-9.3 - dx, 1.4, 0.50), 10.4 + 2 * dy, 0.86, math.pi / 2, TITLE, heavy)
+    led_board("east board", (9.3 + dx, 1.4, 0.50), 10.4 + 2 * dy, 0.86, -math.pi / 2, TITLE, heavy)
     # Lighting truss, flood lights on it, and the hall's own ceiling lights.
     pieces = []
-    for a, b in (((-8, -8, 7.8), (8, -8, 7.8)), ((-8, 8, 7.8), (8, 8, 7.8)), ((-8, -8, 7.8), (-8, 8, 7.8)), ((8, -8, 7.8), (8, 8, 7.8)), ((-8, 0, 7.8), (8, 0, 7.8))):
+    tx, ty = 8 + dx, 8 + dy
+    for a, b in (((-tx, -ty, 7.8), (tx, -ty, 7.8)), ((-tx, ty, 7.8), (tx, ty, 7.8)), ((-tx, -ty, 7.8), (-tx, ty, 7.8)), ((tx, -ty, 7.8), (tx, ty, 7.8)),
+                 ((-tx, 0, 7.8), (tx, 0, 7.8))):
         pieces += truss(a, b)
     joined("truss", pieces, (aluminium,), smooth=60).name = "truss"
+    sx, sy = half[0] / 6.0, half[1] / 6.0                    # the same twelve ceiling lights spread over the area, and
+    more = sx * sy                                           # as much brighter as the area is larger
     for x in (-6.0, -2.0, 2.0, 6.0):
         for y in (-5.0, 0.0, 5.0):
-            area_light(f"ceiling {x:g} {y:g}", (x, y, 9.4), (x, y, 0.0), 2.2, 78 * power, (1.0, 0.975, 0.945), 0.9)
-    area_light("key west", (-8.6, -9.6, 8.2), (-1.0, -1.4, 0.5), 1.1, 1350 * power, (1.0, 0.95, 0.89))
-    area_light("key east", (9.2, -8.6, 8.4), (1.4, -1.0, 0.5), 1.1, 640 * power, (0.96, 0.975, 1.0))
-    area_light("rim west", (-7.4, 10.4, 7.6), (-1.0, -1.0, 0.6), 1.1, 520 * power, (0.93, 0.965, 1.0))
-    area_light("rim east", (7.8, 10.2, 7.6), (1.0, -1.5, 0.6), 1.1, 520 * power, (0.93, 0.965, 1.0))
-    area_light("stand wash", (0.0, 9.2, 8.6), (0.0, 16.0, 2.0), 10.0, 210 * power, (0.62, 0.76, 1.0), 0.5)
+            area_light(f"ceiling {x:g} {y:g}", (x * sx, y * sy, 9.4), (x * sx, y * sy, 0.0), 2.2, 78 * power * more, (1.0, 0.975, 0.945), 0.9)
+    reach = max(sx, sy) ** 2                                 # the four far lights stand further off: as much stronger
+    area_light("key west", (-8.6 - dx, -9.6 - dy, 8.2), (-1.0, -1.4, 0.5), 1.1, 1350 * power * reach, (1.0, 0.95, 0.89))
+    area_light("key east", (9.2 + dx, -8.6 - dy, 8.4), (1.4, -1.0, 0.5), 1.1, 640 * power * reach, (0.96, 0.975, 1.0))
+    area_light("rim west", (-7.4 - dx, 10.4 + dy, 7.6), (-1.0, -1.0, 0.6), 1.1, 520 * power * reach, (0.93, 0.965, 1.0))
+    area_light("rim east", (7.8 + dx, 10.2 + dy, 7.6), (1.0, -1.5, 0.6), 1.1, 520 * power * reach, (0.93, 0.965, 1.0))
+    area_light("stand wash", (0.0, 9.2 + dy, 8.6), (0.0, 16.0 + dy, 2.0), 10.0 + 2 * dx, 210 * power * (1 + dx / 10.0), (0.62, 0.76, 1.0), 0.5)
     world = bpy.data.worlds.new("hall")
     bpy.context.scene.world = world
     world.use_nodes = True
@@ -703,7 +735,8 @@ def main():
     args.fps = scene["fps"]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     used = set_up_render(args)
-    build_hall(args.fonts, args.power)
+    half = tuple(scene.get("half", (6.0, 6.0)))
+    build_hall(args.fonts, args.power, half)
     build_arena(scene["arena"])
     if not args.no_panels:
         build_boundary(scene["arena"])
@@ -712,7 +745,7 @@ def main():
     camera = link(bpy.data.objects.new("camera", bpy.data.cameras.new("camera")))
     s = bpy.context.scene
     s.camera, camera.data.sensor_width, camera.data.clip_end = camera, 36.0, 200.0
-    eye = tuple(float(v) for v in args.eye.split(",")) if args.eye else CAMERA_AT
+    eye = tuple(float(v) for v in args.eye.split(",")) if args.eye else (CAMERA_AT[0], CAMERA_AT[1] - (half[1] - 6.0), CAMERA_AT[2])
     follow = {"close-chaser": 0, "close-evader": 1}.get(args.camera)
     path = camera_path(scene, eye, follow=follow, least=3.4 if follow is not None or args.camera == "close-both" else 12.5)
     focus = focus_path(scene, eye) if follow is None else focus_path(scene, eye, only=follow)

@@ -39,7 +39,9 @@ def describe(floor, parts, model=None, judge_line=False):
     """The map a player gets at the start: the arena's structures, a floor plan, and the measured moves.
 
     floor_map: one string per 0.5 m from north (y = 6) to south, one character per 0.5 m from west (x = -6): '.' where
-    the middle of a robot can stand on the floor, '#' where it cannot."""
+    the middle of a robot can stand on the floor, '#' where it cannot.  In an arena of another size the map runs from
+    its north line to its south line and from its west line to its east line (floor.bounds)."""
+    half_x, half_y = getattr(floor, "bounds", (6.0, 6.0))
     structures = {}
     walls = [name for name in parts if name.startswith(WALL)]
     for name, (low, high) in parts.items():
@@ -55,9 +57,9 @@ def describe(floor, parts, model=None, judge_line=False):
              "y": [round(float(s["low"][1]), 1), round(float(s["high"][1]), 1)], "top": round(float(s["high"][2]), 2),
              "decks": sorted(s["decks"])} for s in structures.values()]
     rows = []
-    for y in np.arange(5.75, -6.0, -0.5):
+    for y in np.arange(half_y - 0.25, -half_y, -0.5):
         row = ""
-        for x in np.arange(-5.75, 6.0, 0.5):
+        for x in np.arange(-half_x + 0.25, half_x, 0.5):
             i0, j0 = floor.index(x - 0.2, y - 0.2), floor.index(x + 0.2, y + 0.2)
             cells = [(i, j) for i in range(min(i0[0], j0[0]), max(i0[0], j0[0]) + 1)
                      for j in range(min(i0[1], j0[1]), max(i0[1], j0[1]) + 1)]
@@ -67,9 +69,12 @@ def describe(floor, parts, model=None, judge_line=False):
         rows.append(row)
     moves = [{"id": k, "over": d.platform, "from_side": d.side, "start": [round(v, 2) for v in d.at(d.run_up)],
               "end": [round(v, 2) for v in d.end], "seconds": round(d.cost / 2.0, 1)} for k, d in enumerate(floor.doors)]
-    out = {"area": {"x": [-6.0, 6.0], "y": [-6.0, 6.0]}, "robot": {"height": 1.32, "run": "about 2 m/s", "walk": "0.9 m/s"},
+    out = {"area": {"x": [-half_x, half_x], "y": [-half_y, half_y]}, "robot": {"height": 1.32, "run": "about 2 m/s", "walk": "0.9 m/s"},
            "structures": plan, "floor_map": rows, "moves_over_platforms": moves}
-    if walls and judge_line:
+    if walls and (half_x, half_y) != (6.0, 6.0):         # another arena: its lines are its boundary
+        out["boundary"] = (f"walls stand 1 m beyond the lines (x = {-half_x:g} and {half_x:g}, y = {-half_y:g} and {half_y:g}) and "
+                           "keep robots in; touching them is no fault")
+    elif walls and judge_line:
         out["boundary"] = ("the official line is x = -6.05 and 6.05, y = -6.05 and 6.05; a robot that touches the "
                            "floor beyond it is out of bounds: a chaser out loses the chase, an evader out counts as "
                            "tagged. Walls 1 m beyond the line keep robots in")
