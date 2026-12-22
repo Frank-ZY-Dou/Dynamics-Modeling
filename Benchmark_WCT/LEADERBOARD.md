@@ -20,13 +20,13 @@ A track is what a brain is given. Entries of different tracks are not compared.
 | track | what the brain is given | status |
 |---|---|---|
 | **Global information** | where both robots are (position, heading, speed, footing), the map of the arena, the planned ways | open |
-| **Onboard RGB camera** | only the picture from the robot's own camera: no positions, no map | in development |
+| **Onboard RGB camera** | only the picture from the robot's own camera: no positions, no map | open |
 
 ## Brains
 
 Matches between brains on one cerebellum. Ranks hold within a match: the numbers depend on who played.
 
-### Match 1: global information, cerebellum `wct_moves_robust_s2`
+### Match 1: track Global information, cerebellum `wct_moves_robust_s2`
 
 Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-21; 48 games. Records: [`records/match1_wct_arena`](records/match1_wct_arena).
 
@@ -36,7 +36,7 @@ Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; playe
 | 2 | **Claude Opus 5.5** | medium effort, no tools, one model call per answer | 18 of 32 | 5 of 16 | 13 of 16 | 0 | 0 |
 | 3 | **Claude Sonnet 5.5** | medium effort, no tools, one model call per answer | 9 of 31 | 2 of 16 | 7 of 15 | 0 | 0 |
 
-### Reference match: against the fixed rules (global information)
+### Reference match against the fixed rules: track Global information
 
 Every brain can play this one, offline or not: both roles against the reference brain on seeds 0 to 7, arena with walls, 30 s (`--match BRAIN,rules --seeds 8`, 16 games). The same opponent and the same seeds for everyone.
 
@@ -44,6 +44,14 @@ Every brain can play this one, offline or not: both roles against the reference 
 |---|---|---|---|---|---|---|
 | Fixed rules (the reference brain) against itself | `wct_moves_robust_s2` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 8 | 6 of 8 | 0 | [`data/wct_moves_robust_s2`](data/wct_moves_robust_s2) |
 | Fixed rules (the reference brain) against itself | Super Visual Mimic, released policy | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 2 | 0 of 2 | 6 | [`data/released_policy`](data/released_policy) |
+
+### Reference match against the fixed rules: track Onboard RGB camera
+
+Every brain can play this one, offline or not: both roles against the reference brain on seeds 0 to 7, arena with walls, 30 s (`--match BRAIN,rules --seeds 8 --track rgb`, 16 games). The same opponent and the same seeds for everyone. The opponent knows where both robots are, as in the other track; the brain does not.
+
+| brain (high-level controller) | cerebellum (low-level controller) | settings | tags as chaser, of 8 | not tagged as evader, of 8 | own falls | records |
+|---|---|---|---|---|---|---|
+| **Seeker (the camera track's reference brain)** | `wct_moves_robust_s2` | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) | 0 of 8 | 1 of 8 | 0 | [`records/rgb_seeker_vs_rules`](records/rgb_seeker_vs_rules) |
 
 ## Cerebellums
 
@@ -64,12 +72,14 @@ both totals. The full tables of a match, with intervals and tests, come from
 
 1. Make your brain a player program: it reads one JSON line per turn and writes one back
    ([`benchmark/README.md`](benchmark/README.md)). [`examples/command_player.py`](examples/command_player.py) is a
-   complete one without a model.
+   complete one without a model; [`benchmark/seeker.py`](benchmark/seeker.py) is one for the onboard RGB camera track.
 2. Play the reference match, 16 games against the fixed rules:
 
    ```bash
    python benchmark/play.py --match NAME,rules --player "NAME=command:python my_brain.py" --seeds 8 --out records/NAME_vs_rules
    ```
+
+   For the onboard RGB camera track add `--track rgb`: the brain then gets pictures in place of positions.
 
 3. If you can run other brains too, play them a round robin the same way (`--match NAME,OTHER,...`) into another folder
    of `records/`.

@@ -7,7 +7,7 @@
   },
   "rgb": {
    "name": "Onboard RGB camera",
-   "status": "in development",
+   "status": "open",
    "what": "only the picture from the robot's own camera: no positions, no map"
   }
  },
@@ -27,6 +27,10 @@
   "rules": {
    "name": "Fixed rules (the reference brain)",
    "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)"
+  },
+  "seeker": {
+   "name": "Seeker (the camera track's reference brain)",
+   "settings": "no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`)"
   }
  },
  "cerebellums": {
@@ -53,5 +57,12 @@
    "track": "global"
   }
  ],
- "reference": []
+ "reference": [
+  {
+   "brain": "seeker",
+   "records": "records/rgb_seeker_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb"
+  }
+ ]
 }

@@ -83,7 +83,12 @@ There are two tracks, by what a brain is given:
 | track | what the brain is given | status |
 |---|---|---|
 | **Global information** | where both robots are, the map of the arena, the planned ways | open: every result on this page |
-| **Onboard RGB camera** | only the picture from the robot's own camera: no positions, no map | in development |
+| **Onboard RGB camera** | only the picture from the robot's own camera: no positions, no map | open: one brain without a model so far, the line to beat |
+
+<p align="center">
+  <img src="media/onboard_camera.png" width="880" alt="Four pictures from the robots' own cameras: the arena from the Starter Plate with the blue evader far off, the plate from the court, the red chaser arriving beside the evader, and the arena after it turned away">
+</p>
+<p align="center"><sub>All that a brain of the camera track is given: the picture from its robot's chest, 384 x 256, looking ahead and down. The chaser is red, the evader blue.</sub></p>
 
 [`LEADERBOARD.md`](LEADERBOARD.md) keeps the board: the matches between brains, a reference match against the fixed
 rules that any brain can play offline, and every cerebellum measured under the same reference brain. Its tables are
@@ -116,6 +121,14 @@ python benchmark/play.py --replay records/match1_wct_arena --out runs/replay34 -
 
 ```bash
 python benchmark/play.py --match rules,echo --seeds 2 --out runs/first
+```
+
+**Play from the camera only.** The same game, but a brain gets one picture every 0.5 s and nothing else, and answers
+in its robot's own frame ([`benchmark/README.md`](benchmark/README.md#the-onboard-rgb-camera-track)). `seeker` is a
+brain without a model that looks for the other robot's colour:
+
+```bash
+python benchmark/play.py --track rgb --match seeker,rules --seeds 2 --keep-pictures --out runs/camera
 ```
 
 **Put your own model in.** Any program that reads a turn as one JSON line on its input and writes one JSON line back

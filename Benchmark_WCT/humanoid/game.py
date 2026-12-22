@@ -41,7 +41,7 @@ LINE = 6.05                       # metres: the official boundary (12.1 m equipm
                                   # stepped out there), and judging wall contact instead punished its arm swing (job
                                   # 2273458: 31 of 40).  So by default the walls, 1.0 m beyond the line, just hold robots in.
 
-# kind -> role -> make(floor, rng, context); context: seconds, arena (agents.describe), the same for both players.
+# kind -> role -> make(floor, rng, context); context: seconds, arena (agents.describe) and the world, the same for both players.
 PLAYERS = {
     "rules": {CHASER: lambda floor, rng, context: agents.RuleChaser(),
               EVADER: lambda floor, rng, context: agents.RuleEvader(floor, rng)},
@@ -114,7 +114,7 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     world.place(CHASER, cx, cy, math.radians(cyaw), z=0.30 if start == "plate" else 0.0, seed=10 * seed)
     world.place(EVADER, ex, ey, rng.uniform(-math.pi, math.pi), seed=10 * seed + 1)
     world.settle()
-    context = {"seconds": seconds, "arena": agents.describe(floor, parts, world.model, judge_line=judge_line)}
+    context = {"seconds": seconds, "arena": agents.describe(floor, parts, world.model, judge_line=judge_line), "world": world}
     players = {name: PLAYERS[kinds[name]][name](floor, rng, context) for name in (CHASER, EVADER)}
     drivers = {name: navigate.Driver(floor, spot_turns=spot_turns) for name in players}
     goals, gaits, last, marks = dict.fromkeys(players), dict.fromkeys(players), dict.fromkeys(players, "start"), dict.fromkeys(players, 0)

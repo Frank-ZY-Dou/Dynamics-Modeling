@@ -86,7 +86,7 @@ def tables(entered):
     for match in entered["matches"]:
         games = analyse.load([str(ROOT / match["records"])])
         names = sorted({n for key in games for n in key[:2]})
-        lines += [f"### {match['title']}: {tracks[match['track']]['name'].lower()}, cerebellum {cerebellums[match['cerebellum']]['name']}", "",
+        lines += [f"### {match['title']}: track {tracks[match['track']]['name']}, cerebellum {cerebellums[match['cerebellum']]['name']}", "",
                   f"{match['what'].capitalize()}; played {match['played']}; {len(games)} games. "
                   f"Records: [`{match['records']}`]({match['records']}).", "",
                   "| rank | brain (high-level controller) | settings | wins | tags as chaser | not tagged as evader | own falls | invalid answers |",
@@ -95,22 +95,31 @@ def tables(entered):
             lines.append(f"| {rank} | **{label(r['brain'])}** | {settings(r['brain'])} | {of(r['wins'], r['scored'])} | {of(*r['tags'])} | "
                          f"{of(*r['free'])} | {r['falls']} | {r['invalid']} |")
         lines.append("")
-    lines += [f"### Reference match: against the fixed rules ({tracks['global']['name'].lower()})", "",
-              "Every brain can play this one, offline or not: both roles against the reference brain on seeds 0 to 7, arena with walls, "
-              "30 s (`--match BRAIN,rules --seeds 8`, 16 games). The same opponent and the same seeds for everyone.", "",
-              "| brain (high-level controller) | cerebellum (low-level controller) | settings | tags as chaser, of 8 | not tagged as evader, of 8 | own falls | records |",
-              "|---|---|---|---|---|---|---|"]
-    for name, c in cerebellums.items():                      # the reference brain against itself: the line to beat
-        base = baseline(c["data"], REFERENCE_SEEDS).get("walls")
-        if base:
-            n, tags, falls = base
-            lines.append(f"| {label('rules')} against itself | {c['name']} | {settings('rules')} | {of(tags, n - falls)} | "
-                         f"{of(n - falls - tags, n - falls)} | {falls} | [`{c['data']}`]({c['data']}) |")
-    for entry in entered["reference"]:
-        games = analyse.load([str(ROOT / entry["records"])])
-        row = next(r for r in rows_of(games, [entry["brain"]]))
-        lines.append(f"| **{label(entry['brain'])}** | {cerebellums[entry['cerebellum']]['name']} | {settings(entry['brain'])} | {of(*row['tags'])} | "
-                     f"{of(*row['free'])} | {row['falls']} | [`{entry['records']}`]({entry['records']}) |")
+    for key, track in tracks.items():                        # the reference match of every track that has entries
+        entries = [e for e in entered["reference"] if e.get("track", "global") == key]
+        if key != "global" and not entries:
+            continue
+        flag = "" if key == "global" else f" --track {key}"
+        known = "" if key == "global" else " The opponent knows where both robots are, as in the other track; the brain does not."
+        lines += [f"### Reference match against the fixed rules: track {track['name']}", "",
+                  "Every brain can play this one, offline or not: both roles against the reference brain on seeds 0 to 7, arena with walls, "
+                  f"30 s (`--match BRAIN,rules --seeds 8{flag}`, 16 games). The same opponent and the same seeds for everyone.{known}", "",
+                  "| brain (high-level controller) | cerebellum (low-level controller) | settings | tags as chaser, of 8 | not tagged as evader, of 8 | own falls | records |",
+                  "|---|---|---|---|---|---|---|"]
+        if key == "global":                                  # the reference brain against itself: the line to beat
+            for c in cerebellums.values():
+                base = baseline(c["data"], REFERENCE_SEEDS).get("walls")
+                if base:
+                    n, tags, falls = base
+                    lines.append(f"| {label('rules')} against itself | {c['name']} | {settings('rules')} | {of(tags, n - falls)} | "
+                                 f"{of(n - falls - tags, n - falls)} | {falls} | [`{c['data']}`]({c['data']}) |")
+        for entry in entries:
+            games = analyse.load([str(ROOT / entry["records"])])
+            row = rows_of(games, [entry["brain"]])[0]
+            lines.append(f"| **{label(entry['brain'])}** | {cerebellums[entry['cerebellum']]['name']} | {settings(entry['brain'])} | {of(*row['tags'])} | "
+                         f"{of(*row['free'])} | {row['falls']} | [`{entry['records']}`]({entry['records']}) |")
+        lines.append("")
+    lines.pop()
     lines += ["", "## Cerebellums", "",
               "The reference brain on both sides, the chaser on the Starter Plate, 30 s, 64 games without the boundary walls and 64 with them. "
               "Tags and falls of 64: a cerebellum that falls decides games that the brains should decide.", "",

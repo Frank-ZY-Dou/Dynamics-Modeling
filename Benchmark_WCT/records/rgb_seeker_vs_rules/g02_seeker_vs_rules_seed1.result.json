@@ -1,0 +1,96 @@
+{
+ "label": "g02_seeker_vs_rules_seed1",
+ "field": "wct",
+ "track": "rgb",
+ "index": 2,
+ "chaser": "seeker",
+ "evader": "rules",
+ "seed": 1,
+ "brief": null,
+ "arena": "wct_quad_walls",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/doors.json",
+ "trials": {},
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "seeker",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   -1.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.13,
+    -5.67,
+    0.75
+   ],
+   "evader": [
+    0.58,
+    -0.68,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "fl_L_brace_foot"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.87,
+   "evader": 1.35
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 47,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 9.27,
+   "evader": 6.81
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 0,
+      "what": "down",
+      "where": 180
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.58
+ }
+}

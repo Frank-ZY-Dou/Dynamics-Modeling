@@ -10,6 +10,11 @@ ways on seeds 0 to 7, played seed by seed. For every game `gNN_<chaser>_vs_<evad
 | `.calls.jsonl` | every call to a model: exit status, seconds, tokens, and what was done after a call that failed. A failed call was never taken for an answer; it was tried again |
 | `.npz` | the states of both robots at 25 a second (`qpos`, float32) |
 
+`rgb_seeker_vs_rules/` holds the reference match of the onboard RGB camera track's brain without a model
+(`benchmark/seeker.py`) against the fixed rules: 16 games on seeds 0 to 7. A decision of the seeker has, under `shown`,
+what it was given: time, speed, the fate of its last answer and the SHA-256 of the picture's pixels; `reply` is its
+answer in the robot's own frame and `answer` the same as a point of the arena.
+
 `wct.mjb` is the compiled MuJoCo model the games were played in (MuJoCo 3.16.0); it contains the Unitree G1 robot model
 under Unitree's BSD 3-Clause licence ([`../LICENSES/BSD-3-Clause-Unitree.txt`](../LICENSES/BSD-3-Clause-Unitree.txt)).
 `tables/match1_wct_arena.md` holds the tables of [`../benchmark/analyse.py`](../benchmark/analyse.py):

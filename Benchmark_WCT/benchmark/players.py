@@ -13,9 +13,12 @@ gets one observation a turn, and its reply is read for the first JSON object in 
              line {"reply": "..."} to its standard output.  messages are the last turns, {"role": "user" or
              "assistant", "content": ...}, the newest observation last; input is the same turns written as one text,
              as the models of match 1 got them (input_text).  examples/command_player.py is one such program.
+             In the onboard RGB camera track (rgb.py) a turn also has "image": this turn's picture, a PNG in base64;
+             benchmark/seeker.py is such a program.
 """
 from __future__ import annotations
 
+import base64
 import json
 import shlex
 import subprocess
@@ -48,7 +51,7 @@ class Recorded:
         if observation != recorded:
             raise Diverged(f"decision {self.turn + 1} at {recorded['time']} s: {first_difference(observation, recorded)}")
 
-    def __call__(self, system, messages):
+    def __call__(self, system, messages, picture=None):
         row = self.rows[self.turn]
         self.turn += 1
         return row["reply"] if "reply" in row else json.dumps(row["answer"])
@@ -91,8 +94,10 @@ class Command:
         self.process = subprocess.Popen(shlex.split(command), stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
                                         bufsize=1)
 
-    def __call__(self, system, messages):
+    def __call__(self, system, messages, picture=None):
         turn = {"role": self.role, "system": system, "messages": messages, "input": input_text(messages)}
+        if picture is not None:                          # the onboard RGB camera track: this turn's picture, a PNG
+            turn["image"] = base64.b64encode(picture).decode()
         self.process.stdin.write(json.dumps(turn) + "\n")
         self.process.stdin.flush()
         line = self.process.stdout.readline()

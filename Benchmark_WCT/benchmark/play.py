@@ -10,10 +10,14 @@ controls of both robots, the crossings its driver has proven (data/wct_moves_rob
 Starter Plate, 30 s, and an answer from each player every 0.5 s of simulated time.  The simulation waits for both
 answers, so how long a player thinks changes nothing but what it decides.
 
-Players (--match names them; a name of --player gives its kind, the names rules and echo need none):
-  rules              the fixed rules of humanoid/agents.py
+Players (--match names them; a name of --player gives its kind, the names rules, echo and seeker need none):
+  rules              the fixed rules of humanoid/agents.py; they know where both robots are, in either track
   echo               the same rules, but through the text a language model gets and the parsing of its reply
-  NAME=command:CMD   a program of your own that gets that text and answers (benchmark/players.py)
+  seeker             --track rgb: looks for the other robot's colour in the picture (benchmark/seeker.py)
+  NAME=command:CMD   a program of your own that gets what its track gives and answers (benchmark/players.py)
+
+Tracks (--track): `global`, the default: a brain is told where both robots are and gets the map (brief.py).  `rgb`: a
+brain gets only the picture from its robot's own camera and answers in its robot's own frame (rgb.py).
 
 --replay plays the games of a recorded match again from the replies its players gave, with no model and no network,
 and checks that the simulation shows every player exactly what it saw then, and gives the same outcome and the same
@@ -79,43 +83,63 @@ def game_job(job):
     import game
     import llm
     import players
+    import rgb
+    import seeker
     import svm
     out, label, index, chaser, evader, seed, kinds, recorded, settings = job
-    out, rows = Path(out), {}
+    out, rows, track = Path(out), {}, settings["track"]
     if recorded:
+        track = json.loads((Path(recorded) / f"{label}.result.json").read_text()).get("track", "global")
         for line in open(Path(recorded) / f"{label}.decisions.jsonl"):
             row = json.loads(line)
             rows.setdefault(row["player"], []).append(row)
-    programs = []
+    programs, made = [], {}
 
-    def register(role, name):
+    def register(role, name, lens):
         kind = kinds.get(name, name)
-        if recorded:
+        pictures = out / "pictures" / label if settings["keep_pictures"] else None
+        eyes = lambda reply, context: rgb.RgbPlayer(reply, role, context["seconds"], context["world"], lens, keep=pictures)
+        if recorded and "shown" in rows[role][0]:           # it played from pictures
+            make = lambda floor, rng, context: rgb.ReplayedRgb(rows[role], role, context["seconds"], context["world"], lens)
+        elif recorded:
             make = lambda floor, rng, context: players.Replayed(rows[role], role, context["seconds"], context["arena"], floor)
         elif kind == "rules":
             return "rules"
-        elif kind == "echo":
+        elif kind == "echo" and track == "global":
             make = lambda floor, rng, context: brief.BriefPlayer(llm.Echo(role, floor, rng), role, context["seconds"],
                                                                  context["arena"], floor)
+        elif kind == "seeker" and track == "rgb":
+            make = lambda floor, rng, context: eyes(seeker.Seeker(role), context)
         elif kind.startswith("command:"):
             def make(floor, rng, context):
                 programs.append(players.Command(kind.removeprefix("command:"), role))
+                if track == "rgb":
+                    return eyes(programs[-1], context)
                 return brief.BriefPlayer(programs[-1], role, context["seconds"], context["arena"], floor)
         else:
-            raise ValueError(f"player {name}: unknown kind {kind!r}")
+            raise ValueError(f"player {name}: no kind {kind!r} in the track {track}")
+
+        def remembered(floor, rng, context):
+            made[role] = make(floor, rng, context)
+            return made[role]
         key = f"{label}:{role}"
-        game.PLAYERS[key] = {role: make}
+        game.PLAYERS[key] = {role: remembered}
         return key
 
-    result = {"label": label, "field": "wct", "index": index, "chaser": chaser, "evader": evader, "seed": seed, "brief": 2,
-              "arena": Path(settings["arena"]).stem, "policy": named(settings["policy"]) or "released",
-              "doors": named(settings["doors"]), "trials": {}}
+    result = {"label": label, "field": "wct", "track": track, "index": index, "chaser": chaser, "evader": evader, "seed": seed,
+              "brief": 2 if track == "global" else None, "arena": Path(settings["arena"]).stem,
+              "policy": named(settings["policy"]) or "released", "doors": named(settings["doors"]), "trials": {}}
     try:
-        roles = {game.CHASER: register(game.CHASER, chaser), game.EVADER: register(game.EVADER, evader)}
         release = svm.Release(settings["assets"], settings["policy"])
+        lens = release.meta["camera"]
+        roles = {game.CHASER: register(game.CHASER, chaser, lens), game.EVADER: register(game.EVADER, evader, lens)}
         summary, world, states, decisions = game.play(release, settings["moves"], seed, roles, "plate", 0.30, settings["seconds"],
                                                       spot_turns=settings["spot_turns"], arena=settings["arena"],
                                                       proven=settings["doors"])
+        for role, player in made.items():                   # what a brain of the camera track was given, turn by turn
+            if hasattr(player, "shown"):
+                for row, shown in zip([r for r in decisions if r["player"] == role], player.shown, strict=True):
+                    row["shown"] = shown
         summary["players"] = {"chaser": chaser, "evader": evader}
         result["summary"] = summary
         np.savez_compressed(out / f"{label}.npz", qpos=states.astype(np.float32), fps=25)
@@ -178,6 +202,9 @@ def main():
     parser.add_argument("--doors", default=str(DOORS), help="doors.json measured for that policy (humanoid/doors.py)")
     parser.add_argument("--moves", default=str(MOVES), help="moves.json measured for that policy (humanoid/moves.py)")
     parser.add_argument("--seconds", type=float, default=30.0)
+    parser.add_argument("--track", choices=("global", "rgb"), default="global", help="what a brain is given: where both robots "
+                        "are and the map (global), or only the picture from its robot's own camera (rgb)")
+    parser.add_argument("--keep-pictures", action="store_true", help="--track rgb: write every picture a brain got to OUT/pictures")
     parser.add_argument("--workers", type=int, default=4, help="games at a time")
     args = parser.parse_args()
     if not (Path(args.assets) / "model.mjb").is_file():
@@ -195,7 +222,7 @@ def main():
         args.doors = str(RELEASED / "doors.json") if args.doors == str(DOORS) else args.doors
         args.moves = str(RELEASED / "moves.json") if args.moves == str(MOVES) else args.moves
     settings = {"assets": args.assets, "policy": None if released else args.policy, "doors": args.doors, "moves": args.moves,
-                "spot_turns": not released,
+                "spot_turns": not released, "track": args.track, "keep_pictures": args.keep_pictures,
                 "arena": str(ARENA), "seconds": args.seconds}
     kinds = dict(spec.split("=", 1) for spec in args.player)
     if args.replay:
@@ -220,7 +247,8 @@ def main():
             parser.error("--match needs two or more different names of letters, digits and hyphens")
         if args.seeds < 1:
             parser.error("--seeds must be at least 1")
-        unknown = [n for n in names if n not in ("rules", "echo") and n not in kinds]
+        given = ("rules", "echo") if args.track == "global" else ("rules", "seeker")
+        unknown = [n for n in names if n not in given and n not in kinds]
         if unknown:
             parser.error(f"say what kind of player {', '.join(unknown)} is: --player NAME=command:CMD")
         jobs = [(str(out), label_of(i, c, e, s), i, c, e, s, kinds, None, settings)
