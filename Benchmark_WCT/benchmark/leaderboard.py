@@ -10,8 +10,9 @@ its driver has proven.  Brains are compared under one cerebellum, cerebellums un
 what is entered:
 
     tracks        short name -> {name, status, what}: what a brain is given
-    brains        short name -> {name, settings}
-    cerebellums   short name -> {name, what, weights, data, policy, spot_turns, play}; data: the folder with moves.json,
+    brains        short name -> {name, settings, source}; source: who makes the model or the program and how it is called
+    cerebellums   short name -> {name, what, source, licence, weights, data, policy, spot_turns, play}; source: who
+                  trained the policy, with what; licence: that of its weights; data: the folder with moves.json,
                   doors.json and the games of the reference brain (the fixed rules on both sides), 64 without walls and
                   64 with them; policy: the folder with policy.onnx and meta.json, or null for the policy that
                   humanoid/fetch_svm.py fetches; spot_turns: whether it turns on the spot; play: its name after @ in
@@ -130,6 +131,12 @@ def tables(entered):
     lines += ["## Tracks", "", "A track is what a brain is given. Entries of different tracks are not compared.", "",
               "| track | what the brain is given | status |", "|---|---|---|"]
     lines += [f"| **{t['name']}** | {t['what']} | {t['status']} |" for t in tracks.values()]
+    lines += ["", "## Entries and their sources", "",
+              "Where every brain and every cerebellum on this page comes from.", "",
+              "| brain (high-level controller) | source | settings |", "|---|---|---|"]
+    lines += [f"| **{b['name']}** | {b['source']} | {b['settings']} |" for b in brains.values()]
+    lines += ["", "| cerebellum (low-level controller) | name after `@` | source | weights | licence of the weights |", "|---|---|---|---|---|"]
+    lines += [f"| **{c['name']}** | `{c['play']}` | {c['source']} | {c['weights']} | {c['licence']} |" for c in cerebellums.values()]
     lines += ["", "## Brains", "",
               "The high-level controllers. In a match between brains both robots run under one cerebellum, so that a difference "
               "is a difference in the decisions. Ranks hold within a match: the numbers depend on who played.", ""]

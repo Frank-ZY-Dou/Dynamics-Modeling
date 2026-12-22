@@ -14,23 +14,28 @@
  "brains": {
   "haiku": {
    "name": "Claude Haiku 5.5",
-   "settings": "medium effort, no tools, one model call per answer"
+   "settings": "medium effort, no tools, one model call per answer",
+   "source": "[Anthropic](https://www.anthropic.com), model `claude-haiku-5-5`, called through the Claude Code command-line client 2.1.310"
   },
   "sonnet": {
    "name": "Claude Sonnet 5.5",
-   "settings": "medium effort, no tools, one model call per answer"
+   "settings": "medium effort, no tools, one model call per answer",
+   "source": "[Anthropic](https://www.anthropic.com), model `claude-sonnet-5-5`, called through the Claude Code command-line client 2.1.310"
   },
   "opus": {
    "name": "Claude Opus 5.5",
-   "settings": "medium effort, no tools, one model call per answer"
+   "settings": "medium effort, no tools, one model call per answer",
+   "source": "[Anthropic](https://www.anthropic.com), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310"
   },
   "rules": {
    "name": "Fixed rules (the reference brain)",
-   "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)"
+   "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)",
+   "source": "this repository: [`humanoid/agents.py`](humanoid/agents.py)"
   },
   "seeker": {
    "name": "Seeker (the camera track's reference brain)",
-   "settings": "no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`)"
+   "settings": "no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`)",
+   "source": "this repository: [`benchmark/seeker.py`](benchmark/seeker.py)"
   }
  },
  "cerebellums": {
@@ -41,7 +46,9 @@
    "data": "data/wct_moves_robust_s2",
    "play": "moves-robust-s2",
    "policy": "policy",
-   "spot_turns": true
+   "spot_turns": true,
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour)",
+   "licence": "none chosen yet"
   },
   "wct_walls_clean_s4": {
    "name": "`wct_walls_clean_s4`",
@@ -50,7 +57,9 @@
    "data": "data/wct_walls_clean_s4",
    "policy": "policies/wct_walls_clean_s4",
    "spot_turns": true,
-   "play": "walls-clean-s4"
+   "play": "walls-clean-s4",
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour)",
+   "licence": "none chosen yet"
   },
   "svm_released": {
    "name": "Super Visual Mimic, released policy",
@@ -59,7 +68,9 @@
    "data": "data/released_policy",
    "play": "released",
    "policy": null,
-   "spot_turns": false
+   "spot_turns": false,
+   "source": "the authors of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic): the policy of their web demo, [supervisualmimic.github.io](https://github.com/SuperVisualMimic/supervisualmimic.github.io) at commit `1cbf225`, not changed here",
+   "licence": "Apache-2.0"
   }
  },
  "matches": [

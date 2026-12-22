@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Games of Benchmark_WCT: two Unitree G1 robots in the WCT arena, each steered by a player.
+"""Games of RobotWCT: two Unitree G1 robots in the WCT arena, each steered by a player.
 
     python benchmark/play.py --match rules,echo --seeds 2 --out runs/first
     python benchmark/play.py --match mine,rules --player "mine=command:python examples/command_player.py" --seeds 8 --out runs/mine
@@ -57,10 +57,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "humanoid"), str(HERE)]
 
-ARENA = ROOT / "arena" / "wct_quad_walls.xml"
+ARENAS = {"quad": "wct_quad_walls"}                           # name -> its file in arena/, with the boundary walls
+ARENA = ROOT / "arena" / "wct_quad_walls.xml"                 # the arena of matches 1 and 2: quad
 ENTRIES = ROOT / "leaderboard.json"                           # its `cerebellums`: the low-level controllers by name
 DEFAULT = "moves-robust-s2"                                   # the one that played match 1: policy/
-RULES = "game_rules_vs_rules_plate_30s_wct_quad_walls.json"   # beside a controller's doors.json: the fixed rules under it
+RULES = "game_rules_vs_rules_plate_30s_{arena}.json"          # beside a controller's doors.json: the fixed rules under it
 ASSETS = ROOT / "third_party" / "svm" / "assets"
 
 
@@ -71,11 +72,12 @@ def cerebellum(name, policy, moves, doors, spot_turns):
             "spot_turns": bool(spot_turns)}
 
 
-def registered():
-    """The low-level controllers of leaderboard.json, by the names they play under."""
+def registered(arena="quad"):
+    """The low-level controllers of leaderboard.json, by the names they play under, with what was measured of each in
+    one arena: in its data folder for the full arena, in a folder of the arena's name below it for another."""
     found = {}
     for entry in json.loads(ENTRIES.read_text())["cerebellums"].values():
-        data = ROOT / entry["data"]
+        data = ROOT / entry["data"] if arena == "quad" else ROOT / entry["data"] / arena
         found[entry["play"]] = cerebellum(entry["play"], ROOT / entry["policy"] if entry["policy"] else None,
                                           data / "moves.json", data / "doors.json", entry["spot_turns"])
     return found
@@ -139,6 +141,7 @@ def game_job(job):
             row = json.loads(line)
             rows.setdefault(row["player"], []).append(row)
     programs, made = [], {}
+    told = lambda context: {"arena": context["arena_name"], "same_controller": context["same_controller"]}   # for the rules' text
 
     def register(role, lens):
         name = entry["brain"][role]
@@ -148,12 +151,13 @@ def game_job(job):
         if recorded and "shown" in rows[role][0]:           # it played from pictures
             make = lambda floor, rng, context: rgb.ReplayedRgb(rows[role], role, context["seconds"], context["world"], lens)
         elif recorded:
-            make = lambda floor, rng, context: players.Replayed(rows[role], role, context["seconds"], context["arena"], floor)
+            make = lambda floor, rng, context: players.Replayed(rows[role], role, context["seconds"], context["arena"], floor,
+                                                                **told(context))
         elif kind == "rules":
             return "rules"
         elif kind == "echo" and track == "global":
             make = lambda floor, rng, context: brief.BriefPlayer(llm.Echo(role, floor, rng), role, context["seconds"],
-                                                                 context["arena"], floor)
+                                                                 context["arena"], floor, **told(context))
         elif kind == "seeker" and track == "rgb":
             make = lambda floor, rng, context: eyes(seeker.Seeker(role), context)
         elif kind.startswith("command:"):
@@ -161,7 +165,7 @@ def game_job(job):
                 programs.append(players.Command(kind.removeprefix("command:"), role))
                 if track == "rgb":
                     return eyes(programs[-1], context)
-                return brief.BriefPlayer(programs[-1], role, context["seconds"], context["arena"], floor)
+                return brief.BriefPlayer(programs[-1], role, context["seconds"], context["arena"], floor, **told(context))
         else:
             raise ValueError(f"player {name}: no kind {kind!r} in the track {track}")
 
@@ -265,6 +269,8 @@ def main():
                         "--moves and --doors")
     parser.add_argument("--doors", help="doors.json measured for the policy of --policy (humanoid/doors.py)")
     parser.add_argument("--moves", help="moves.json measured for the policy of --policy (humanoid/moves.py)")
+    parser.add_argument("--arena", default="quad", help=f"the arena: {', '.join(ARENAS)} (so far only the World Chase Tag "
+                        "arena with its boundary walls)")
     parser.add_argument("--seconds", type=float, default=30.0)
     parser.add_argument("--track", choices=("global", "rgb"), default="global", help="what a brain is given: where both robots "
                         "are and the map (global), or only the picture from its robot's own camera (rgb)")
@@ -281,9 +287,11 @@ def main():
         if here == there or there in here.parents or here in there.parents:
             parser.error("--out must lie outside the recorded games of --replay, which it would overwrite")
     out.mkdir(parents=True, exist_ok=True)
-    settings = {"assets": args.assets, "track": args.track, "keep_pictures": args.keep_pictures, "arena": str(ARENA),
-                "seconds": args.seconds}
-    registry, given = registered(), {}
+    if args.arena not in ARENAS:
+        parser.error(f"--arena: one of {', '.join(ARENAS)}")
+    settings = {"assets": args.assets, "track": args.track, "keep_pictures": args.keep_pictures,
+                "arena": str(ROOT / "arena" / f"{ARENAS[args.arena]}.xml"), "seconds": args.seconds}
+    registry, given = registered(args.arena), {}
     for spec in args.cerebellum:
         name, _, files = spec.partition("=")
         if not NAME.fullmatch(name) or len(files.split(",")) != 3 or name in registry or name in given:
@@ -323,8 +331,11 @@ def main():
                                         for role in ("chaser", "evader")}}
             except FileNotFoundError as error:
                 parser.error(f"{f.name}: {error}")
-            jobs.append((str(out), r["label"], int(r["index"]), r["chaser"], r["evader"], int(r["seed"]), {}, args.replay, settings,
-                         entry))
+            field = ROOT / "arena" / f"{r.get('arena', ARENA.stem)}.xml"     # the arena the record names
+            if not field.is_file():
+                parser.error(f"{f.name}: no arena {field.name} in arena/")
+            jobs.append((str(out), r["label"], int(r["index"]), r["chaser"], r["evader"], int(r["seed"]), {}, args.replay,
+                         dict(settings, arena=str(field)), entry))
         missing = chosen - {job[1] for job in jobs}
         if missing:
             parser.error(f"not in {args.replay}: {', '.join(sorted(missing))}")
@@ -338,6 +349,11 @@ def main():
                 parser.error(f"--match {spec}: BRAIN or BRAIN@CEREBELLUM, names of letters, digits and hyphens; "
                              f"low-level controllers: {', '.join(registry)}")
             entered[f"{brain}-on-{under}" if at else brain] = {"brain": brain, "cerebellum": registry[under] if at else default}
+        for side in {e["cerebellum"]["name"]: e["cerebellum"] for e in entered.values()}.values():
+            lost = [path for path in (side["moves"], side["doors"]) if not Path(path).is_file()]
+            if lost:
+                parser.error(f"the low-level controller `{side['name']}` has no measurements for the arena {args.arena} "
+                             f"({', '.join(lost)}): measure it there with humanoid/moves.py and humanoid/doors.py")
         names = list(entered)
         if len(names) < 2 or len(names) != len(args.match.split(",")):
             parser.error("--match needs two or more different competitors")
@@ -365,8 +381,9 @@ def main():
     analysed = True
     if len(failed) < len(results):
         doors = {side["doors"] for job in jobs for side in job[9]["cerebellum"].values()}
-        beside = Path(next(iter(doors))).parent / RULES     # one low-level controller for all: the fixed rules under it
-        rules = ["--rules", str(beside)] if len(doors) == 1 and beside.is_file() and args.seconds == 30.0 else []
+        fields = {Path(job[8]["arena"]).stem for job in jobs}
+        beside = Path(next(iter(doors))).parent / RULES.format(arena=next(iter(fields)))      # one controller and one arena for
+        rules = ["--rules", str(beside)] if len(doors) == len(fields) == 1 and beside.is_file() and args.seconds == 30.0 else []   # all
         tables = subprocess.run([sys.executable, str(HERE / "analyse.py"), str(out), *rules], capture_output=True, text=True)
         analysed = tables.returncode == 0
         (out / "match.md").write_text(tables.stdout)

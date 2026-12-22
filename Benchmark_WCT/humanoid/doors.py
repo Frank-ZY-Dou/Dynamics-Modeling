@@ -63,9 +63,9 @@ def candidates(path, parts):
 
 
 def trial(job):
-    assets, policy, door, seed, spot_turns = job
+    assets, policy, door, seed, spot_turns, arena = job
     try:
-        world, _ = svm.build(svm.Release(assets, policy), ARENA, (NAME,), "training")
+        world, _ = svm.build(svm.Release(assets, policy), arena, (NAME,), "training")
         parts, pipes = terrain.arena(world.model, (NAME,))
         the = navigate.Door("over", door["platform"], door["side"], door["gait"], door["run_up"], tuple(door["edge"]),
                             tuple(door["heading"]), tuple(door["end"]), door["top"], 1.0)
@@ -117,13 +117,14 @@ def main():
     parser.add_argument("--trials", type=int, default=24)
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--spot-turns", action="store_true")
+    parser.add_argument("--arena", default=str(ARENA), help="the arena file the moves were measured in (without walls)")
     args = parser.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     import mujoco
-    parts = terrain.arena(mujoco.MjModel.from_xml_path(str(ARENA)))[0]
+    parts = terrain.arena(mujoco.MjModel.from_xml_path(str(args.arena)))[0]
     doors, began = candidates(args.moves, parts), time.time()
-    jobs = [(args.assets, args.policy, door, seed, args.spot_turns) for door in doors for seed in range(args.trials)]
+    jobs = [(args.assets, args.policy, door, seed, args.spot_turns, str(args.arena)) for door in doors for seed in range(args.trials)]
     print(f"doors to try: {len(doors)}, {args.trials} trials each", flush=True)
     with multiprocessing.get_context("spawn").Pool(args.workers) as pool:
         results = pool.map(trial, jobs, chunksize=2)

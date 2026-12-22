@@ -1,7 +1,6 @@
-<h1 align="center">Benchmark_WCT</h1>
+<h1 align="center">RobotWCT: A World Chase Tag Benchmark for Humanoid Agents and Whole-Body Controllers</h1>
 
 <p align="center">
-  <b>Chase tag between humanoid robots: a benchmark for the brain and for the cerebellum.</b><br>
   Two Unitree G1 robots play World Chase Tag in simulation. Each has a brain, the high-level controller that decides
   where it goes, and a cerebellum, the low-level controller that moves its body. Hold one fixed and compare the other.
 </p>
@@ -48,8 +47,8 @@ the obstacles.
 
 ## Results: brains
 
-Haiku 5.5, Sonnet 5.5 and Opus 5.5 as brains, every model at medium effort, in a round robin: every pair plays both
-roles on 8 starting positions, 48 games of 30 s. The match was played twice, with the same brains on the same starting
+Anthropic's Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 as brains, every model at medium effort, in a round robin: every
+pair plays both roles on 8 starting positions, 48 games of 30 s. The match was played twice, with the same brains on the same starting
 positions and another cerebellum: match 1 under `wct_moves_robust_s2` ([`policy/`](policy)), match 2 under
 `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4)).
 
@@ -124,6 +123,11 @@ There are two tracks, by what a brain is given:
   <img src="media/onboard_camera.png" width="880" alt="Four pictures from the robots' own cameras: the arena from the Starter Plate with the blue evader far off, the plate from the court, the red chaser arriving beside the evader, and the arena after it turned away">
 </p>
 <p align="center"><sub>All that a brain of the camera track is given: the picture from its robot's chest, 384 x 256, looking ahead and down. The chaser is red, the evader blue.</sub></p>
+
+Every brain and every cerebellum is listed with its source: who makes the model and how it was called, who trained the
+policy and with what ([entries and their sources](LEADERBOARD.md#entries-and-their-sources)). So far the brains are
+Anthropic's Claude models and two programs of this repository; the cerebellums are two policies trained here with
+Super Visual Mimic's training code, and the policy its authors released.
 
 [`LEADERBOARD.md`](LEADERBOARD.md) keeps the board of both layers. For brains: the matches between them under each
 cerebellum, and a reference match against the fixed rules that any brain can play offline. For cerebellums: each one
@@ -297,3 +301,14 @@ rights. The parts that come from others keep their own terms. The two files adap
 the Apache License 2.0, and the robot model inside the `wct.mjb` files of `records/` is under Unitree's BSD 3-Clause
 licence. Both texts are in [`LICENSES/`](LICENSES), and every notice is in [`NOTICE`](NOTICE). World Chase Tag is a
 trademark of its owners; this benchmark is not affiliated with it.
+
+## Citation
+
+```bibtex
+@misc{dou2026robotwct,
+  title        = {{RobotWCT}: A World Chase Tag Benchmark for Humanoid Agents and Whole-Body Controllers},
+  author       = {Dou, Zhiyang and Matusik, Wojciech},
+  year         = {2026},
+  howpublished = {\url{https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/Benchmark_WCT}}
+}
+```

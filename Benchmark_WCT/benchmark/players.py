@@ -60,8 +60,8 @@ class Recorded:
 class Replayed(brief.BriefPlayer):
     """A BriefPlayer that gives the recorded replies and checks what it sees."""
 
-    def __init__(self, rows, role, seconds, arena_map, floor):
-        super().__init__(Recorded(rows), role, seconds, arena_map, floor)
+    def __init__(self, rows, role, seconds, arena_map, floor, **setting):
+        super().__init__(Recorded(rows), role, seconds, arena_map, floor, **setting)
 
     def act(self, observation):
         self.reply.check(observation)

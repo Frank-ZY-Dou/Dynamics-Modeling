@@ -1,6 +1,6 @@
 # Leaderboard
 
-Benchmark_WCT has two layers, and every entry names both.
+RobotWCT has two layers, and every entry names both.
 
 | | what it is | what it does | examples |
 |---|---|---|---|
@@ -22,6 +22,24 @@ A track is what a brain is given. Entries of different tracks are not compared.
 |---|---|---|
 | **Global information** | where both robots are (position, heading, speed, footing), the map of the arena, the planned ways | open |
 | **Onboard RGB camera** | only the picture from the robot's own camera: no positions, no map | open |
+
+## Entries and their sources
+
+Where every brain and every cerebellum on this page comes from.
+
+| brain (high-level controller) | source | settings |
+|---|---|---|
+| **Claude Haiku 5.5** | [Anthropic](https://www.anthropic.com), model `claude-haiku-5-5`, called through the Claude Code command-line client 2.1.310 | medium effort, no tools, one model call per answer |
+| **Claude Sonnet 5.5** | [Anthropic](https://www.anthropic.com), model `claude-sonnet-5-5`, called through the Claude Code command-line client 2.1.310 | medium effort, no tools, one model call per answer |
+| **Claude Opus 5.5** | [Anthropic](https://www.anthropic.com), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310 | medium effort, no tools, one model call per answer |
+| **Fixed rules (the reference brain)** | this repository: [`humanoid/agents.py`](humanoid/agents.py) | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) |
+| **Seeker (the camera track's reference brain)** | this repository: [`benchmark/seeker.py`](benchmark/seeker.py) | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) |
+
+| cerebellum (low-level controller) | name after `@` | source | weights | licence of the weights |
+|---|---|---|---|---|
+| **`wct_moves_robust_s2`** | `moves-robust-s2` | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) | [`policy/`](policy) | none chosen yet |
+| **`wct_walls_clean_s4`** | `walls-clean-s4` | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) | [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4) | none chosen yet |
+| **Super Visual Mimic, released policy** | `released` | the authors of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic): the policy of their web demo, [supervisualmimic.github.io](https://github.com/SuperVisualMimic/supervisualmimic.github.io) at commit `1cbf225`, not changed here | fetched by `humanoid/fetch_svm.py` | Apache-2.0 |
 
 ## Brains
 
@@ -131,8 +149,9 @@ and is left out of both totals; between cerebellums, a fall is the loss of the o
 
 3. If you can run other brains too, play them a round robin the same way (`--match NAME,OTHER,...`) into another folder
    of `records/`.
-4. Add your brain to `brains` in [`leaderboard.json`](leaderboard.json) and your folders to `reference` (and `matches`),
-   then run `python benchmark/leaderboard.py`.
+4. Add your brain to `brains` in [`leaderboard.json`](leaderboard.json), with its `source` (who makes the model, its
+   exact name and version, how it is called), and your folders to `reference` (and `matches`), then run
+   `python benchmark/leaderboard.py`.
 5. Open a pull request with the records, `leaderboard.json` and the rewritten `LEADERBOARD.md`. Say exactly what
    answered: model and version, effort or sampling settings, tools, and anything it was given beyond the benchmark's
    own system text and turns.
@@ -159,8 +178,9 @@ produced the answers, so the description in step 5 matters.
 
 3. Put it in this folder: `policy.onnx` and `meta.json` into `policies/NAME/`, and `moves.json`, `doors.json` and the two
    `game_rules_vs_rules_*.json` from `runs/NAME/` into `data/NAME/`. Add it to `cerebellums` in
-   [`leaderboard.json`](leaderboard.json), with `"policy": "policies/NAME"`, `"data": "data/NAME"`, `"spot_turns": true`
-   and, as `play`, the name it plays under (letters, digits and hyphens).
+   [`leaderboard.json`](leaderboard.json), with `"policy": "policies/NAME"`, `"data": "data/NAME"`, `"spot_turns": true`,
+   as `play` the name it plays under (letters, digits and hyphens), its `source` (who trained it, with what code and
+   data) and the `licence` of its weights.
 4. Play it against the cerebellums on the board, each robot under its own and the reference brain on both sides, 8
    seeds for every pair and way:
 

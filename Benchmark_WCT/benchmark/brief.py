@@ -24,12 +24,12 @@ import llm
 
 RULES = """You steer one humanoid robot in a game of chase tag (World Chase Tag rules, adapted to robots).
 
-- Two robots, the same model and the same controller, in a 12 x 12 m arena full of platforms, beams and tube frames.
+- Two robots, {robots}, in a 12 x 12 m arena {setting}.
 - The chaser wins by touching the evader within {seconds:g} s; the evader wins by not being touched. A robot that falls
   loses. The chaser starts on the Starter Plate south of the arena; the evader starts on open floor.
 - Every 0.5 s you see where both robots are and answer where yours should go. You name a point; the controller plans the
   way there round the obstacles, runs when it can, and turns and brakes by itself.
-- The arena is divided by long structures, so the way to a point close by can be long.
+- {ways}
 - A point closer than {goal_room:g} m to an obstacle, or than {goal_chest:g} m to a beam or board at chest height, is
   moved to the nearest point that far from all of them. Near a wall the controller brakes early and will not turn round
   for a point just behind the robot.
@@ -52,6 +52,22 @@ Answer with one JSON object and nothing else, one of:
   {{"go": [x, y], "gait": "walk"}}      the same, never running
   {{"stand": true}}                     stay where you are
 """
+
+
+# What the rules say of each arena: how it is filled, and what that means for the way to a point.  The words for the
+# full arena, and for two robots under one controller, are those the models of matches 1 and 2 were given.
+SETTING = {
+    "wct_quad": ("full of platforms, beams and tube frames",
+                 "The arena is divided by long structures, so the way to a point close by can be long."),
+}
+ROBOTS = {True: "the same model and the same controller", False: "the same model, each under a controller of its own"}
+
+
+def rules(seconds, arena="wct_quad", same_controller=True):
+    """The rules as a model gets them, for one arena (the name of its file, with or without _walls)."""
+    setting, ways = SETTING.get(arena.removesuffix("_walls"), SETTING["wct_quad"])
+    return RULES.format(seconds=seconds, goal_room=agents.GOAL_ROOM, goal_chest=agents.GOAL_CHEST, robots=ROBOTS[same_controller],
+                        setting=setting, ways=ways)
 
 
 def way_between(floor, start, goal, ahead=2.0):
@@ -79,10 +95,10 @@ def way_between(floor, start, goal, ahead=2.0):
 class BriefPlayer(llm.TextPlayer):
     """llm.TextPlayer with the rules above and the ways added to every observation."""
 
-    def __init__(self, reply, role, seconds, arena_map, floor, memory=6):
+    def __init__(self, reply, role, seconds, arena_map, floor, memory=6, arena="wct_quad", same_controller=True):
         super().__init__(reply, role, seconds, arena_map, memory)
         self.floor, self.goal = floor, None
-        self.system = (RULES.format(seconds=seconds, goal_room=agents.GOAL_ROOM, goal_chest=agents.GOAL_CHEST)
+        self.system = (rules(seconds, arena, same_controller)
                        + f"\nYou are the {role}.\n\nThe arena (fixed for the whole chase):\n"
                        + json.dumps(arena_map, separators=(",", ":")))
 

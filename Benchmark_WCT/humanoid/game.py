@@ -42,7 +42,7 @@ LINE = 6.05                       # metres: the official boundary (12.1 m equipm
                                   # 2273458: 31 of 40).  So by default the walls, 1.0 m beyond the line, just hold robots in.
 
 # kind -> role -> make(floor, rng, context); floor: the map of that robot's controller; context: seconds, arena
-# (agents.describe of that map) and the world.
+# (agents.describe of that map), the world, arena_name (the arena file's name) and same_controller (both robots under one).
 PLAYERS = {
     "rules": {CHASER: lambda floor, rng, context: agents.RuleChaser(),
               EVADER: lambda floor, rng, context: agents.RuleEvader(floor, rng)},
@@ -133,7 +133,9 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     world.place(EVADER, ex, ey, rng.uniform(-math.pi, math.pi), seed=10 * seed + 1)
     world.settle()
     maps = {id(f): agents.describe(f, parts, world.model, judge_line=judge_line) for f in floors.values()}
-    contexts = {name: {"seconds": seconds, "arena": maps[id(floors[name])], "world": world} for name in (CHASER, EVADER)}
+    alike = floors[CHASER] is floors[EVADER] and release[CHASER].policy is release[EVADER].policy
+    contexts = {name: {"seconds": seconds, "arena": maps[id(floors[name])], "world": world, "arena_name": Path(arena).stem,
+                       "same_controller": alike} for name in (CHASER, EVADER)}
     players = {name: PLAYERS[kinds[name]][name](floors[name], rng, contexts[name]) for name in (CHASER, EVADER)}
     drivers = {name: navigate.Driver(floors[name], spot_turns=spot_turns[name]) for name in players}
     goals, gaits, last, marks = dict.fromkeys(players), dict.fromkeys(players), dict.fromkeys(players, "start"), dict.fromkeys(players, 0)
