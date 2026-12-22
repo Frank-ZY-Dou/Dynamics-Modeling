@@ -4,8 +4,8 @@
 #   bash tools/check.sh
 #
 # 1. the policy is the one that played (policy/SHA256SUMS); 2. every Python and shell script parses; 3. the arena model
-# passes its static check; 4. the tables of match 1 come out again from the records.  Needs bash, coreutils and
-# Python 3.10 or later; no packages.  Exit status 0 only if everything passes.
+# passes its static check; 4. the tables of match 1 come out again from the records; 5. the leaderboard is what the
+# records give.  Needs bash, coreutils and Python 3.10 or later; no packages.  Exit status 0 only if everything passes.
 set -u
 cd "$(dirname "$0")/.." || exit 2
 PY=${PYTHON:-python3}
@@ -34,6 +34,9 @@ if diff <("$PY" -I -B benchmark/analyse.py records/match1_wct_arena \
 else
   say FAIL "the tables differ from records/tables/match1_wct_arena.md"
 fi
+
+if "$PY" -I -B benchmark/leaderboard.py --check > /dev/null 2>&1; then say ok "LEADERBOARD.md is what the records give"
+else say FAIL "LEADERBOARD.md is out of date: run python benchmark/leaderboard.py"; fi
 
 [ "$bad" -eq 0 ] && echo "all checks passed" || echo "$bad check(s) failed"
 [ "$bad" -eq 0 ]

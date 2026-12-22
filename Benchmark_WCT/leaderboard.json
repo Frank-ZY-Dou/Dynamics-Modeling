@@ -1,0 +1,57 @@
+{
+ "tracks": {
+  "global": {
+   "name": "Global information",
+   "status": "open",
+   "what": "where both robots are (position, heading, speed, footing), the map of the arena, the planned ways"
+  },
+  "rgb": {
+   "name": "Onboard RGB camera",
+   "status": "in development",
+   "what": "only the picture from the robot's own camera: no positions, no map"
+  }
+ },
+ "brains": {
+  "haiku": {
+   "name": "Claude Haiku 5.5",
+   "settings": "medium effort, no tools, one model call per answer"
+  },
+  "sonnet": {
+   "name": "Claude Sonnet 5.5",
+   "settings": "medium effort, no tools, one model call per answer"
+  },
+  "opus": {
+   "name": "Claude Opus 5.5",
+   "settings": "medium effort, no tools, one model call per answer"
+  },
+  "rules": {
+   "name": "Fixed rules (the reference brain)",
+   "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)"
+  }
+ },
+ "cerebellums": {
+  "wct_moves_robust_s2": {
+   "name": "`wct_moves_robust_s2`",
+   "what": "Super Visual Mimic's network retrained for this arena, with turns on the spot ([model card](policy/MODEL_CARD.md))",
+   "weights": "[`policy/`](policy)",
+   "data": "data/wct_moves_robust_s2"
+  },
+  "svm_released": {
+   "name": "Super Visual Mimic, released policy",
+   "what": "as its authors released it; `--policy released`",
+   "weights": "fetched by `humanoid/fetch_svm.py`",
+   "data": "data/released_policy"
+  }
+ },
+ "matches": [
+  {
+   "title": "Match 1",
+   "records": "records/match1_wct_arena",
+   "cerebellum": "wct_moves_robust_s2",
+   "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-21",
+   "track": "global"
+  }
+ ],
+ "reference": []
+}

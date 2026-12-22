@@ -7,6 +7,7 @@
 | `brief.py` | what a language model is told: the rules, the map, and every field of the observation explained |
 | `analyse.py` | the tables of a match: each player in both roles, each pair on the same seeds, exact permutation and sign tests, Wilson intervals |
 | `film.py` | a film of a recorded game on the CPU |
+| `leaderboard.py` | writes the tables of [`../LEADERBOARD.md`](../LEADERBOARD.md) from the records and `leaderboard.json` |
 
 ## The protocol of a player program
 
