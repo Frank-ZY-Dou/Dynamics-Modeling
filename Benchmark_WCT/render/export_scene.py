@@ -50,16 +50,22 @@ def poses(model, states):
 
 
 def arena_parts(model):
-    """Every static part: boxes and capsules with size (half lengths), centre, rotation matrix, material and structure."""
+    """Every static part that is drawn: boxes, capsules, balls and discs with size (half lengths; a ball's radius; a
+    disc's radius and half its height), centre, rotation matrix, material and structure.  A solid part that its arena
+    makes invisible (alpha 0 and no material) is left out, the boundary walls excepted: such an arena draws the same
+    thing with a part of its own (the panels of arena/parkour_park.xml)."""
     data = mujoco.MjData(model)
     mujoco.mj_kinematics(model, data)
-    kinds = {mujoco.mjtGeom.mjGEOM_BOX: "box", mujoco.mjtGeom.mjGEOM_CAPSULE: "capsule"}
+    kinds = {mujoco.mjtGeom.mjGEOM_BOX: "box", mujoco.mjtGeom.mjGEOM_CAPSULE: "capsule", mujoco.mjtGeom.mjGEOM_SPHERE: "sphere",
+             mujoco.mjtGeom.mjGEOM_CYLINDER: "cylinder"}
     parts = []
     for g in range(model.ngeom):
         body = model.body(int(model.geom_bodyid[g])).name
         if "/" in body or int(model.geom_type[g]) not in kinds:
             continue
         name, material = model.geom(g).name, int(model.geom_matid[g])
+        if material < 0 and model.geom_rgba[g][3] == 0.0 and not name.startswith("wall_"):
+            continue
         painted = material >= 0 and not model.geom_contype[g] and not model.geom_conaffinity[g]      # paint: no collision
         role = ("wall" if name.startswith("wall_") else "mat" if painted and name.startswith("mat_") else
                 "line" if name.startswith("line_") or painted else "part")

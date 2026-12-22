@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-TITLE, SUBTITLE = "Benchmark_WCT", "Two humanoid robots, each steered by a language model"
+TITLE, SUBTITLE = "RobotWCT", "Two humanoid robots, each steered by a language model"
 NOTE = "Rendered replay of a recorded simulation"
 NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5", "gpt": "GPT-6 Astra", "rules": "Fixed rules"}
 INK = {"chaser": (232, 58, 48), "evader": (56, 132, 255)}

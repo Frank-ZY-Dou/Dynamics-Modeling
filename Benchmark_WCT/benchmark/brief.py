@@ -70,6 +70,12 @@ SETTING = {
                      "start": "The chaser starts beside the south post; the evader starts somewhere on the field.",
                      "ways": "Only the two posts stand in the way, so the way to a point is nearly always a straight line.",
                      "span": "the field from -8 to 8 in x and from -11 to 11 in y"},
+    "parkour_park": {"arena": "in a parkour park, 13 m wide and 10 m long: a climbing frame, a cube on its corner, monkey bars, "
+                              "rails, balance bars, balls and a sign stand on its floor",
+                     "start": "The chaser starts near the middle of the south edge; the evader starts on open floor.",
+                     "ways": "Nothing here is climbed: the way to a point leads round the frames, and it may pass under the "
+                             "monkey bars.",
+                     "span": "the park from -6.5 to 6.5 in x and from -5 to 5 in y"},
 }
 ROBOTS = {True: "the same model and the same controller", False: "the same model, each under a controller of its own"}
 

@@ -23,6 +23,7 @@ Every arena is a place that exists: its measures are those of the real one, and 
 | **WCT Quad** | `quad` | the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m | [World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md) |
 | **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor | the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml) |
 | **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them | the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml) |
+| **Parkour park** | `parkour` | Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round | the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml) |
 
 ## Tracks
 
@@ -133,6 +134,14 @@ The same in the arena **Kho-kho field** (`--arena khokho`):
 | **`wct_walls_clean_s4`** | 18 / 4 of 64 | 8 / 3 of 64 | – |
 | **Super Visual Mimic, released policy** | 16 / 1 of 64 | 13 / 36 of 64 | – |
 
+The same in the arena **Parkour park** (`--arena parkour`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 20 / 6 of 64 | 15 / 3 of 64 | – |
+| **`wct_walls_clean_s4`** | 15 / 3 of 64 | 10 / 2 of 64 | – |
+| **Super Visual Mimic, released policy** | 16 / 16 of 64 | 14 / 47 of 64 | – |
+
 ### Cerebellum match 1: cerebellum against cerebellum, arena WCT Quad
 
 Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules`](records/cerebellums_fixed_rules).
@@ -195,6 +204,27 @@ Pair by pair, the same games:
 | `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 1 | 5 | 2 | 0 |
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 4 | 2 | 0 |
+
+### Cerebellum match 4: cerebellum against cerebellum, arena Parkour park
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_parkour`](records/cerebellums_fixed_rules_parkour).
+
+| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 25 of 32 | 6 of 16 | 10 of 16 | 9 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 22 of 32 | 5 of 16 | 9 of 16 | 8 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 1 of 32 | 0 of 16 | 1 of 16 | 0 | 16 |
+
+Pair by pair, the same games:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
+|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 1 | 7 | 0 | 0 |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 5 | 0 | 0 | 3 |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 0 | 7 | 1 | 0 |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 5 | 1 | 0 | 2 |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 3 | 5 | 0 |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 2 | 6 | 0 |
 
 <!-- end of tables -->
 

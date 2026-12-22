@@ -7,6 +7,7 @@
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
 | `cerebellums_fixed_rules_kabaddi/` | cerebellums, on the kabaddi court | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_khokho/` | cerebellums, on the kho-kho field | the same three, the same way | 48 |
+| `cerebellums_fixed_rules_parkour/` | cerebellums, in the parkour park | the same three, the same way | 48 |
 | `rgb_seeker_vs_rules/` | brains, onboard RGB camera track | the track's brain without a model (`benchmark/seeker.py`) against the fixed rules; `moves-robust-s2` | 16 |
 
 Every match is a round robin in an arena with walls, the WCT Quad unless the folder's name says otherwise: every pair

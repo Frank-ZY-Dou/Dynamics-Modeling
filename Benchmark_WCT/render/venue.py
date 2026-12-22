@@ -87,6 +87,32 @@ def capsule_arrays(radius, half, segments=20, rings=5):
     return np.array(v), f
 
 
+def ball_arrays(radius, segments=24, rings=12):
+    """Vertices and faces of a ball."""
+    v = [(0.0, 0.0, -radius)]
+    for i in range(1, rings):
+        a = math.pi * i / rings
+        v += [(radius * math.sin(a) * math.cos(t), radius * math.sin(a) * math.sin(t), -radius * math.cos(a))
+              for t in np.linspace(0, 2 * math.pi, segments, endpoint=False)]
+    v.append((0.0, 0.0, radius))
+    f = [(0, 1 + (j + 1) % segments, 1 + j) for j in range(segments)]
+    for i in range(rings - 2):
+        for j in range(segments):
+            k = (j + 1) % segments
+            f.append((1 + i * segments + j, 1 + i * segments + k, 1 + (i + 1) * segments + k, 1 + (i + 1) * segments + j))
+    last = 1 + (rings - 2) * segments
+    f += [(last + j, last + (j + 1) % segments, len(v) - 1) for j in range(segments)]
+    return np.array(v), f
+
+
+def disc_arrays(radius, half, segments=48):
+    """Vertices and faces of a flat cylinder along z."""
+    ring = [(radius * math.cos(t), radius * math.sin(t)) for t in np.linspace(0, 2 * math.pi, segments, endpoint=False)]
+    v = np.array([(x, y, z) for z in (-half, half) for x, y in ring])
+    f = [(j, (j + 1) % segments, segments + (j + 1) % segments, segments + j) for j in range(segments)]
+    return v, f + [tuple(range(segments))[::-1], tuple(range(segments, 2 * segments))]
+
+
 def joined(name, pieces, materials, smooth=40, collection=None):
     """One object from many (vertices, faces) pieces."""
     v, f, base = [], [], 0
@@ -267,6 +293,7 @@ def build_arena(parts):
     steel = Shader("tube", (0.052, 0.055, 0.062), 0.30, metallic=0.55, specular=0.6).worn(9.0, 0.2, 0.14).material
     tape = Shader("line", (0.80, 0.80, 0.78), 0.45).worn(3.0, 0.08, 0.1).material
     kinds, tubes, posts, paints = {"wood": deck, "panel": panel, "beam": beam, "plate": plate, "line": tape}, [], [], {}
+    bright, balls = [], {}                                   # galvanized tubes; balls by material
 
     def paint(p, mat):
         """The colour of a court's mat or of a painted lane, as the arena file gives it."""
@@ -282,7 +309,17 @@ def build_arena(parts):
             continue
         if p["kind"] == "capsule":
             v, f = capsule_arrays(p["size"][0], p["size"][1])
-            (posts if p["material"] == "post" else tubes).append((placed(v, p["at"], p["turn"]), f))
+            (posts if p["material"] == "post" else bright if p["material"] == "galvanized" else tubes).append((placed(v, p["at"], p["turn"]), f))
+            continue
+        if p["kind"] == "sphere":
+            v, f = ball_arrays(p["size"][0])
+            balls.setdefault(p["material"], [p["rgba"], []])[1].append((placed(v, p["at"], p["turn"]), f))
+            continue
+        if p["kind"] == "cylinder":                         # a painted disc: a hair above the lines before it, as they are
+            painted += 1
+            v, f = disc_arrays(p["size"][0], p["size"][1])
+            v = placed(v, [p["at"][0], p["at"][1], p["at"][2] + 0.00004 * painted], p["turn"])
+            mesh_object(p["name"], v, f, (paint(p, False),))
             continue
         if p["role"] == "line":                             # painted lines and lanes cross one another at one height:
             painted += 1                                    # each lies a hair above the one before, or the crossings
@@ -302,6 +339,13 @@ def build_arena(parts):
     if posts:                                                # the posts of a kho-kho field: white, as the rules prefer
         white = Shader("post", (0.80, 0.80, 0.78), 0.35, specular=0.5).worn(6.0, 0.08, 0.1).material
         joined("posts", posts, (white,), smooth=50)
+    if bright:                                               # the tubes of a parkour park: galvanized steel
+        zinc = Shader("galvanized", (0.36, 0.37, 0.39), 0.36, metallic=0.85, specular=0.5).worn(14.0, 0.14, 0.16).material
+        joined("galvanized tubes", bright, (zinc,), smooth=50)
+    for material, (rgba, pieces) in balls.items():           # and its balls: matt plastic in the arena file's colour
+        colour = tuple(c ** 2.2 for c in rgba[:3]) if rgba else (0.012, 0.012, 0.014)
+        plastic = Shader(f"ball {material}", colour, 0.48, specular=0.4).worn(7.0, 0.10, 0.14).material
+        joined(f"balls {material}", pieces, (plastic,), smooth=50)
 
 
 def build_boundary(parts):

@@ -18,7 +18,8 @@ sys.path.insert(0, str(HERE.parent / "humanoid"))
 import render  # noqa: E402
 
 NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5", "gpt": "GPT-6 Astra", "rules": "fixed rules"}
-TITLES = {"wct_quad_walls": "WCT arena", "wct_quad": "WCT arena", "kabaddi_court_walls": "Kabaddi court", "khokho_court_walls": "Kho-kho field"}
+TITLES = {"wct_quad_walls": "WCT arena", "wct_quad": "WCT arena", "kabaddi_court_walls": "Kabaddi court", "khokho_court_walls": "Kho-kho field",
+          "parkour_park_walls": "Parkour park"}
 
 
 def caption_of(folder, label):

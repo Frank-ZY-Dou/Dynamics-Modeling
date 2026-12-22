@@ -1,0 +1,440 @@
+<!--
+  parkour_park.xml: a parkour park as an arena, metres.
+
+  What it is in the world: "Parkour S", an example area of the playground maker Lappset (Rovaniemi, Finland) for its
+  Cloxx parkour equipment: a safety surface of 13 m by 10 m with a climbing frame, a cube on its corner, monkey bars,
+  vault rails, three balance bars, three balls and a sign.  Here two robots play this benchmark's chase on it.  None of
+  it is climbed: a robot goes round the frames, between their posts, and under the monkey bars.
+
+  Where the numbers come from (read 2026-12-22):
+  - The area, 13 m by 10 m: Lappset's data sheet of the area, webapi.lappset.com/server/api/v1/en/pdf/220591.
+  - Every product's size, and what it consists of: the data sheet of that product at the same address (220520 Spider
+    Cage S, 220531 Tic-Tac Cube M, 220510 Gibbonswing S, 220547 Vault Rails S, 220540 Precision Bar, 220539 Precision
+    Bar Extra, 220502 Precision Ball, 220590 Info Sign), each with a top view and a side view in millimetres.  From
+    them: balls of 200 mm on tubes of 60 mm, 1.11 m from ball to ball; rails and the low platform at 650 mm, the high
+    platform at 1435 mm, the cage's top at 2290 mm, the monkey bars at 1830 mm, a ball of 450 mm with its top at 540 mm
+    (220501 is the same ball in yellow, by the table on page 33 of the brochure below).
+  - Where each product stands and how it is turned: the plan on page 20 of the maker's brochure "Lappset Parkour
+    Solutions" (premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf).  It is a small, blurred picture
+    with no measures, about 1.4 cm of the area to a pixel: the joints of one product lie 1.10 to 1.19 m apart on it
+    where the sheets say 1.11 m.  So places are good to about 0.3 m and turns to a few degrees.  The white dots and
+    dashes painted on the surface are from the same plan.
+  What is not from a drawing, and is our reading: which sides of the cage carry bars; the legs of the cube (three, to
+  the ground 1.5 m from its middle, as its top view shows them); panels 18 mm thick; the place of the yellow ball, which
+  cannot be seen on a yellow plan and is taken from the brochure's perspective picture (to about a metre); that the two
+  joints in the south-east corner are the info sign.  The brochure's list names the Spider Cage M for this area; its
+  plan, and the height of 2290 mm in the area's data sheet, show the Spider Cage S, which is what stands here.  The
+  area is outdoors in the world; the pictures of this repository show it in the hall of the other arenas.
+
+  Frame: origin at the middle of the area, +x east, +y north, +z up; the area's edges at x = ±6.5 and y = ±5, drawn as
+  lines.  Every product is a body; its geoms are in its own frame, so the numbers in a body are the product's own.
+  Tubes are capsules and balls are spheres, both solid.  A panel is written twice: one box of class `drawn`, which is
+  what pictures show and nothing collides with, and in the same place boxes of class `solid`, not drawn (alpha 0),
+  which are what a robot meets and what its depth camera sees.  A turned panel is solid in several small boxes because
+  the floor map of humanoid/terrain.py takes every box as large as its bounding box along the world's axes.
+  The surface, its lines and its paint are visual only, at most 2 mm thick: the robots stand on the floor plane.
+  spawn_chaser: where the chaser starts, on the floor near the middle of the south edge, facing north.
+  evader_start_0 to 9: the places an evader may start from (humanoid/game.py takes those at least 4 m from the chaser).
+  Contact settings, light and cameras are those of wct_quad.xml.  Written by make_parkour_park.py of this folder,
+  which holds the places read off the plan.
+-->
+<mujoco model="parkour_park">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <visual>
+    <global offwidth="1600" offheight="1200"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.30 0.30 0.36" rgb2="0.05 0.05 0.08" width="256" height="256"/>
+    <!-- 1 m checker squares: a 2 x 2 checker repeated every 2 m. -->
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.88 0.89 0.90" rgb2="0.82 0.83 0.85" width="512" height="512"/>
+    <material name="floor" texture="grid" texuniform="true" texrepeat="0.5 0.5" reflectance="0.03"/>
+    <material name="line" rgba="0.30 0.30 0.32 1"/>
+    <!-- Colours as in the maker's pictures: galvanized tubes, black balls, panels in dark grey and yellow, a yellow
+         safety surface with white paint.  Colours only: the data sheets offer the panels in grey or yellow. -->
+    <material name="galvanized" rgba="0.60 0.62 0.64 1" specular="0.4" shininess="0.4"/>
+    <material name="ball" rgba="0.09 0.09 0.10 1" specular="0.1" shininess="0.1"/>
+    <material name="ball_yellow" rgba="0.93 0.76 0.08 1" specular="0.1" shininess="0.1"/>
+    <material name="hpl_grey" rgba="0.26 0.27 0.29 1" specular="0.05" shininess="0.05"/>
+    <material name="hpl_yellow" rgba="0.95 0.78 0.10 1" specular="0.05" shininess="0.05"/>
+    <material name="hpl_black" rgba="0.07 0.07 0.08 1" specular="0.05" shininess="0.05"/>
+    <material name="surface" rgba="0.93 0.72 0.08 1" specular="0.05" shininess="0.05"/>
+    <material name="mark" rgba="0.93 0.93 0.90 1"/>
+  </asset>
+
+  <default>
+    <!-- Contact: stiffer than MuJoCo's default (solref 0.02 1), as in wct_quad.xml.  timeconst 0.005 respects MuJoCo's
+         limit of at least 2 x timestep (0.002).  Geoms added later without a class (probes, placeholders, robots)
+         inherit this root default. -->
+    <geom friction="1.0 0.005 0.0001" condim="3" contype="1" conaffinity="1" solref="0.005 1" solimp="0.95 0.99 0.001"/>
+    <default class="cloxx"><geom material="galvanized"/></default>
+    <default class="ball"><geom material="ball"/></default>
+    <default class="solid"><geom/></default>
+    <default class="drawn"><geom contype="0" conaffinity="0" group="2"/></default>
+    <default class="marking"><geom material="line" contype="0" conaffinity="0" group="2"/></default>
+  </default>
+
+  <worldbody>
+    <light name="overhead" pos="0 0 14.5" dir="0 0 -1" cutoff="80" castshadow="false" diffuse="0.6 0.6 0.6"/>
+
+    <camera name="top" pos="0 -0.3 23.9" fovy="40"/>
+    <camera name="persp" pos="15.1 -15.1 11.9" xyaxes="1 1 0 -10.4 10.4 28" fovy="45"/>
+    <camera name="chaser_view" pos="0 -6.8 2.4" xyaxes="1 0 0 0 1.6 7.8" fovy="70"/>
+
+    <geom name="floor" type="plane" size="15.5 15.5 0.1" material="floor"/>
+
+    <!-- The safety surface: 1.5 mm of colour, visual only; its edges as lines; the paint on it. -->
+    <geom name="mat_surface" class="marking" material="surface" type="box" size="6.5 5 0.00075" pos="0 0 0.00075"/>
+    <geom name="line_south" class="marking" type="box" size="6.525 0.025 0.001" pos="0 -5 0.001"/>
+    <geom name="line_north" class="marking" type="box" size="6.525 0.025 0.001" pos="0 5 0.001"/>
+    <geom name="line_west" class="marking" type="box" size="0.025 5.025 0.001" pos="-6.5 0 0.001"/>
+    <geom name="line_east" class="marking" type="box" size="0.025 5.025 0.001" pos="6.5 0 0.001"/>
+    <geom name="line_dot_1" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="-5.78 -0.86 0.001"/>
+    <geom name="line_dot_2" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="-4.66 -1.87 0.001"/>
+    <geom name="line_dot_3" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="-3.37 3.1 0.001"/>
+    <geom name="line_dot_4" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="-2.28 -0.72 0.001"/>
+    <geom name="line_dot_5" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="-1.61 -3.52 0.001"/>
+    <geom name="line_dot_6" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="-1.31 0.2 0.001"/>
+    <geom name="line_dot_7" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="-1.04 0.99 0.001"/>
+    <geom name="line_dot_8" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="0.34 4.06 0.001"/>
+    <geom name="line_dot_9" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="0.43 -3 0.001"/>
+    <geom name="line_dot_10" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="0.72 2.26 0.001"/>
+    <geom name="line_dot_11" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="1.52 -2.33 0.001"/>
+    <geom name="line_dot_12" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="2.35 -3.39 0.001"/>
+    <geom name="line_dot_13" class="marking" material="mark" type="cylinder" size="0.15 0.001" pos="2.91 -2.47 0.001"/>
+    <geom name="line_dash_1" class="marking" material="mark" type="box" size="0.485 0.04 0.001" pos="-6.18 2.34 0.001" euler="0 0 104.3"/>
+    <geom name="line_dash_2" class="marking" material="mark" type="box" size="0.485 0.04 0.001" pos="-4.88 2.64 0.001" euler="0 0 103.7"/>
+    <geom name="line_dash_3" class="marking" material="mark" type="box" size="0.485 0.04 0.001" pos="-4.22 2.77 0.001" euler="0 0 105.6"/>
+    <geom name="line_dash_4" class="marking" material="mark" type="box" size="0.48 0.04 0.001" pos="-5.47 0.19 0.001" euler="0 0 104.9"/>
+    <geom name="line_dash_5" class="marking" material="mark" type="box" size="0.52 0.04 0.001" pos="-4.93 0.28 0.001" euler="0 0 104"/>
+    <geom name="line_dash_6" class="marking" material="mark" type="box" size="0.485 0.04 0.001" pos="-5.17 -1.44 0.001" euler="0 0 51.7"/>
+    <geom name="line_dash_7" class="marking" material="mark" type="box" size="0.53 0.04 0.001" pos="-3.92 1.85 0.001" euler="0 0 28.9"/>
+    <geom name="line_dash_8" class="marking" material="mark" type="box" size="0.49 0.04 0.001" pos="-3.93 0.57 0.001" euler="0 0 15.7"/>
+    <geom name="line_dash_9" class="marking" material="mark" type="box" size="0.5 0.04 0.001" pos="-2.93 -2.79 0.001" euler="0 0 13.7"/>
+    <geom name="line_dash_10" class="marking" material="mark" type="box" size="0.485 0.04 0.001" pos="-2.82 -3.17 0.001" euler="0 0 13.5"/>
+    <geom name="line_dash_11" class="marking" material="mark" type="box" size="0.46 0.04 0.001" pos="-2.9 -3.91 0.001" euler="0 0 161.4"/>
+    <geom name="line_dash_12" class="marking" material="mark" type="box" size="0.46 0.04 0.001" pos="-1.58 -0.69 0.001" euler="0 0 85.2"/>
+    <geom name="line_dash_13" class="marking" material="mark" type="box" size="0.455 0.04 0.001" pos="-1.18 -0.73 0.001" euler="0 0 89.4"/>
+    <geom name="line_dash_14" class="marking" material="mark" type="box" size="0.47 0.04 0.001" pos="-1.12 -2.57 0.001" euler="0 0 147.2"/>
+    <geom name="line_dash_15" class="marking" material="mark" type="box" size="0.49 0.04 0.001" pos="-0.76 -2.15 0.001" euler="0 0 145.6"/>
+    <geom name="line_dash_16" class="marking" material="mark" type="box" size="0.515 0.04 0.001" pos="3.3 -1.12 0.001" euler="0 0 156.6"/>
+    <geom name="line_dash_17" class="marking" material="mark" type="box" size="0.475 0.04 0.001" pos="3.46 -0.7 0.001" euler="0 0 157.4"/>
+    <geom name="line_dash_18" class="marking" material="mark" type="box" size="0.51 0.04 0.001" pos="3.53 -0.3 0.001" euler="0 0 155.9"/>
+    <geom name="line_dash_19" class="marking" material="mark" type="box" size="0.485 0.04 0.001" pos="-0.71 3.89 0.001" euler="0 0 36"/>
+    <geom name="line_dash_20" class="marking" material="mark" type="box" size="0.51 0.04 0.001" pos="0.87 3.54 0.001" euler="0 0 44"/>
+    <geom name="line_dash_21" class="marking" material="mark" type="box" size="0.475 0.04 0.001" pos="-1.72 1.36 0.001" euler="0 0 67.4"/>
+
+    <body name="spider_cage" pos="3.03 2.08 0" euler="0 0 -31.5">
+      <!-- Spider Cage S, 220520: three cells of 1.11 m in an L, 2420 x 2420 x 2290 mm; platforms at 650 and 1435 mm, a wall, hanging bars. -->
+      <!-- Joints: a1 a2 a3 along the two-cell side, b1 b2 b3 one module to its right, c2 c3 one module to its left; the body's origin is a2. -->
+      <geom name="cage_post_1" class="cloxx" type="capsule" size="0.03" fromto="-1.11 0 0.03 -1.11 0 0.62"/>
+      <geom name="cage_ball_1" class="ball" type="sphere" size="0.1" pos="-1.11 0 0.1"/>
+      <geom name="cage_ball_2" class="ball" type="sphere" size="0.1" pos="-1.11 0 0.62"/>
+      <geom name="cage_post_2" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.03 0 0 2.19"/>
+      <geom name="cage_ball_3" class="ball" type="sphere" size="0.1" pos="0 0 0.1"/>
+      <geom name="cage_ball_4" class="ball" type="sphere" size="0.1" pos="0 0 0.62"/>
+      <geom name="cage_ball_5" class="ball" type="sphere" size="0.1" pos="0 0 1.405"/>
+      <geom name="cage_ball_6" class="ball" type="sphere" size="0.1" pos="0 0 2.19"/>
+      <geom name="cage_post_3" class="cloxx" type="capsule" size="0.03" fromto="1.11 0 0.03 1.11 0 2.19"/>
+      <geom name="cage_ball_7" class="ball" type="sphere" size="0.1" pos="1.11 0 0.1"/>
+      <geom name="cage_ball_8" class="ball" type="sphere" size="0.1" pos="1.11 0 0.62"/>
+      <geom name="cage_ball_9" class="ball" type="sphere" size="0.1" pos="1.11 0 1.405"/>
+      <geom name="cage_ball_10" class="ball" type="sphere" size="0.1" pos="1.11 0 2.19"/>
+      <geom name="cage_post_4" class="cloxx" type="capsule" size="0.03" fromto="-1.11 -1.11 0.03 -1.11 -1.11 0.62"/>
+      <geom name="cage_ball_11" class="ball" type="sphere" size="0.1" pos="-1.11 -1.11 0.1"/>
+      <geom name="cage_ball_12" class="ball" type="sphere" size="0.1" pos="-1.11 -1.11 0.62"/>
+      <geom name="cage_post_5" class="cloxx" type="capsule" size="0.03" fromto="0 -1.11 0.03 0 -1.11 2.19"/>
+      <geom name="cage_ball_13" class="ball" type="sphere" size="0.1" pos="0 -1.11 0.1"/>
+      <geom name="cage_ball_14" class="ball" type="sphere" size="0.1" pos="0 -1.11 0.62"/>
+      <geom name="cage_ball_15" class="ball" type="sphere" size="0.1" pos="0 -1.11 1.405"/>
+      <geom name="cage_ball_16" class="ball" type="sphere" size="0.1" pos="0 -1.11 2.19"/>
+      <geom name="cage_post_6" class="cloxx" type="capsule" size="0.03" fromto="1.11 -1.11 0.03 1.11 -1.11 2.19"/>
+      <geom name="cage_ball_17" class="ball" type="sphere" size="0.1" pos="1.11 -1.11 0.1"/>
+      <geom name="cage_ball_18" class="ball" type="sphere" size="0.1" pos="1.11 -1.11 0.62"/>
+      <geom name="cage_ball_19" class="ball" type="sphere" size="0.1" pos="1.11 -1.11 1.405"/>
+      <geom name="cage_ball_20" class="ball" type="sphere" size="0.1" pos="1.11 -1.11 2.19"/>
+      <geom name="cage_post_7" class="cloxx" type="capsule" size="0.03" fromto="0 1.11 0.03 0 1.11 2.19"/>
+      <geom name="cage_ball_21" class="ball" type="sphere" size="0.1" pos="0 1.11 0.1"/>
+      <geom name="cage_ball_22" class="ball" type="sphere" size="0.1" pos="0 1.11 0.62"/>
+      <geom name="cage_ball_23" class="ball" type="sphere" size="0.1" pos="0 1.11 1.405"/>
+      <geom name="cage_ball_24" class="ball" type="sphere" size="0.1" pos="0 1.11 2.19"/>
+      <geom name="cage_post_8" class="cloxx" type="capsule" size="0.03" fromto="1.11 1.11 0.03 1.11 1.11 2.19"/>
+      <geom name="cage_ball_25" class="ball" type="sphere" size="0.1" pos="1.11 1.11 0.1"/>
+      <geom name="cage_ball_26" class="ball" type="sphere" size="0.1" pos="1.11 1.11 0.62"/>
+      <geom name="cage_ball_27" class="ball" type="sphere" size="0.1" pos="1.11 1.11 1.405"/>
+      <geom name="cage_ball_28" class="ball" type="sphere" size="0.1" pos="1.11 1.11 2.19"/>
+      <geom name="cage_tube_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 2.19 0 1.11 2.19"/>
+      <geom name="cage_tube_2" class="cloxx" type="capsule" size="0.03" fromto="0 1.11 2.19 1.11 1.11 2.19"/>
+      <geom name="cage_tube_3" class="cloxx" type="capsule" size="0.03" fromto="1.11 1.11 2.19 1.11 0 2.19"/>
+      <geom name="cage_tube_4" class="cloxx" type="capsule" size="0.03" fromto="0 0 2.19 1.11 0 2.19"/>
+      <geom name="cage_tube_5" class="cloxx" type="capsule" size="0.03" fromto="0 0 2.19 0 -1.11 2.19"/>
+      <geom name="cage_tube_6" class="cloxx" type="capsule" size="0.03" fromto="0 -1.11 2.19 1.11 -1.11 2.19"/>
+      <geom name="cage_tube_7" class="cloxx" type="capsule" size="0.03" fromto="1.11 -1.11 2.19 1.11 0 2.19"/>
+      <geom name="cage_tube_8" class="cloxx" type="capsule" size="0.03" fromto="0 0 1.405 1.11 0 1.405"/>
+      <geom name="cage_tube_9" class="cloxx" type="capsule" size="0.03" fromto="1.11 0 1.405 1.11 -1.11 1.405"/>
+      <geom name="cage_tube_10" class="cloxx" type="capsule" size="0.03" fromto="1.11 -1.11 1.405 0 -1.11 1.405"/>
+      <geom name="cage_tube_11" class="cloxx" type="capsule" size="0.03" fromto="0 -1.11 1.405 0 0 1.405"/>
+      <geom name="cage_tube_12" class="cloxx" type="capsule" size="0.03" fromto="0 1.11 1.405 1.11 1.11 1.405"/>
+      <geom name="cage_tube_13" class="cloxx" type="capsule" size="0.03" fromto="-1.11 0 0.62 0 0 0.62"/>
+      <geom name="cage_tube_14" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.62 0 -1.11 0.62"/>
+      <geom name="cage_tube_15" class="cloxx" type="capsule" size="0.03" fromto="0 -1.11 0.62 -1.11 -1.11 0.62"/>
+      <geom name="cage_tube_16" class="cloxx" type="capsule" size="0.03" fromto="-1.11 -1.11 0.62 -1.11 0 0.62"/>
+      <geom name="cage_tube_17" class="cloxx" type="capsule" size="0.03" fromto="0 1.11 0.62 1.11 1.11 0.62"/>
+      <geom name="cage_platform_low" class="drawn" material="hpl_grey" type="box" size="0.525 0.525 0.009" pos="-0.555 -0.555 0.641"/>
+      <geom name="cage_platform_low_solid_1" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.975 -0.975 0.641"/>
+      <geom name="cage_platform_low_solid_2" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.975 -0.765 0.641"/>
+      <geom name="cage_platform_low_solid_3" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.975 -0.555 0.641"/>
+      <geom name="cage_platform_low_solid_4" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.975 -0.345 0.641"/>
+      <geom name="cage_platform_low_solid_5" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.975 -0.135 0.641"/>
+      <geom name="cage_platform_low_solid_6" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.765 -0.975 0.641"/>
+      <geom name="cage_platform_low_solid_7" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.765 -0.765 0.641"/>
+      <geom name="cage_platform_low_solid_8" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.765 -0.555 0.641"/>
+      <geom name="cage_platform_low_solid_9" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.765 -0.345 0.641"/>
+      <geom name="cage_platform_low_solid_10" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.765 -0.135 0.641"/>
+      <geom name="cage_platform_low_solid_11" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.555 -0.975 0.641"/>
+      <geom name="cage_platform_low_solid_12" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.555 -0.765 0.641"/>
+      <geom name="cage_platform_low_solid_13" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.555 -0.555 0.641"/>
+      <geom name="cage_platform_low_solid_14" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.555 -0.345 0.641"/>
+      <geom name="cage_platform_low_solid_15" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.555 -0.135 0.641"/>
+      <geom name="cage_platform_low_solid_16" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.345 -0.975 0.641"/>
+      <geom name="cage_platform_low_solid_17" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.345 -0.765 0.641"/>
+      <geom name="cage_platform_low_solid_18" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.345 -0.555 0.641"/>
+      <geom name="cage_platform_low_solid_19" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.345 -0.345 0.641"/>
+      <geom name="cage_platform_low_solid_20" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.345 -0.135 0.641"/>
+      <geom name="cage_platform_low_solid_21" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.135 -0.975 0.641"/>
+      <geom name="cage_platform_low_solid_22" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.135 -0.765 0.641"/>
+      <geom name="cage_platform_low_solid_23" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.135 -0.555 0.641"/>
+      <geom name="cage_platform_low_solid_24" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.135 -0.345 0.641"/>
+      <geom name="cage_platform_low_solid_25" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.105 0.105 0.009" pos="-0.135 -0.135 0.641"/>
+      <geom name="cage_platform_high" class="drawn" material="hpl_yellow" type="box" size="0.525 0.525 0.009" pos="0.555 -0.555 1.426"/>
+      <geom name="cage_platform_high_solid_1" class="solid" rgba="0.95 0.78 0.10 0" type="box" size="0.525 0.525 0.009" pos="0.555 -0.555 1.426"/>
+      <geom name="cage_board" class="drawn" material="hpl_black" type="box" size="0.525 0.3625 0.009" pos="0.555 -1.11 1.0125" xyaxes="1 0 0 0 0 1"/>
+      <geom name="cage_board_solid_1" class="solid" rgba="0.07 0.07 0.08 0" type="box" size="0.105 0.3625 0.009" pos="0.135 -1.11 1.0125" xyaxes="1 0 0 0 0 1"/>
+      <geom name="cage_board_solid_2" class="solid" rgba="0.07 0.07 0.08 0" type="box" size="0.105 0.3625 0.009" pos="0.345 -1.11 1.0125" xyaxes="1 0 0 0 0 1"/>
+      <geom name="cage_board_solid_3" class="solid" rgba="0.07 0.07 0.08 0" type="box" size="0.105 0.3625 0.009" pos="0.555 -1.11 1.0125" xyaxes="1 0 0 0 0 1"/>
+      <geom name="cage_board_solid_4" class="solid" rgba="0.07 0.07 0.08 0" type="box" size="0.105 0.3625 0.009" pos="0.765 -1.11 1.0125" xyaxes="1 0 0 0 0 1"/>
+      <geom name="cage_board_solid_5" class="solid" rgba="0.07 0.07 0.08 0" type="box" size="0.105 0.3625 0.009" pos="0.975 -1.11 1.0125" xyaxes="1 0 0 0 0 1"/>
+    </body>
+
+    <body name="tic_tac_cube" pos="0.08 -0.87 0">
+      <!-- Tic-Tac Cube M, 220531: a cube of 1.11 m on one corner, 2420 x 2400 x 2190 mm, panels on its three upper faces, three legs. -->
+      <geom name="cube_foot_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.03 0 0 0.17"/>
+      <geom name="cube_edge_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.17 0.3973 0.81459 0.81086"/>
+      <geom name="cube_edge_2" class="cloxx" type="capsule" size="0.03" fromto="0 0 2.09258 -0.5068 0.75137 1.45172"/>
+      <geom name="cube_edge_3" class="cloxx" type="capsule" size="0.03" fromto="0.3973 0.81459 0.81086 -0.5068 0.75137 1.45172"/>
+      <geom name="cube_edge_4" class="cloxx" type="capsule" size="0.03" fromto="0.3973 0.81459 0.81086 0.9041 0.06322 1.45172"/>
+      <geom name="cube_edge_5" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.17 -0.9041 -0.06322 0.81086"/>
+      <geom name="cube_edge_6" class="cloxx" type="capsule" size="0.03" fromto="0 0 2.09258 -0.3973 -0.81459 1.45172"/>
+      <geom name="cube_edge_7" class="cloxx" type="capsule" size="0.03" fromto="-0.9041 -0.06322 0.81086 -0.3973 -0.81459 1.45172"/>
+      <geom name="cube_edge_8" class="cloxx" type="capsule" size="0.03" fromto="-0.9041 -0.06322 0.81086 -0.5068 0.75137 1.45172"/>
+      <geom name="cube_edge_9" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.17 0.5068 -0.75137 0.81086"/>
+      <geom name="cube_edge_10" class="cloxx" type="capsule" size="0.03" fromto="0 0 2.09258 0.9041 0.06322 1.45172"/>
+      <geom name="cube_edge_11" class="cloxx" type="capsule" size="0.03" fromto="0.5068 -0.75137 0.81086 0.9041 0.06322 1.45172"/>
+      <geom name="cube_edge_12" class="cloxx" type="capsule" size="0.03" fromto="0.5068 -0.75137 0.81086 -0.3973 -0.81459 1.45172"/>
+      <geom name="cube_ball_1" class="ball" type="sphere" size="0.1" pos="0 0 0.17"/>
+      <geom name="cube_ball_2" class="ball" type="sphere" size="0.1" pos="0 0 2.09258"/>
+      <geom name="cube_ball_3" class="ball" type="sphere" size="0.1" pos="0.3973 0.81459 0.81086"/>
+      <geom name="cube_ball_4" class="ball" type="sphere" size="0.1" pos="-0.9041 -0.06322 0.81086"/>
+      <geom name="cube_ball_5" class="ball" type="sphere" size="0.1" pos="0.5068 -0.75137 0.81086"/>
+      <geom name="cube_ball_6" class="ball" type="sphere" size="0.1" pos="-0.5068 0.75137 1.45172"/>
+      <geom name="cube_ball_7" class="ball" type="sphere" size="0.1" pos="-0.3973 -0.81459 1.45172"/>
+      <geom name="cube_ball_8" class="ball" type="sphere" size="0.1" pos="0.9041 0.06322 1.45172"/>
+      <geom name="cube_face_1" class="drawn" material="hpl_yellow" type="box" size="0.525 0.525 0.009" pos="0.19865 0.40729 1.45172" xyaxes="0.81451 0.05696 -0.57735 -0.45658 0.67691 -0.57735"/>
+      <geom name="cube_face_1_solid_1" class="solid" rgba="0.95 0.78 0.10 0" type="box" size="0.175 0.175 0.009" pos="0.07338 0.15044 1.85586" xyaxes="0.81451 0.05696 -0.57735 -0.45658 0.67691 -0.57735"/>
+      <geom name="cube_face_1_solid_2" class="solid" rgba="0.95 0.78 0.10 0" type="box" size="0.175 0.175 0.009" pos="-0.08643 0.38736 1.65379" xyaxes="0.81451 0.05696 -0.57735 -0.45658 0.67691 -0.57735"/>
+      <geom name="cube_face_1_solid_3" class="solid" rgba="0.95 0.78 0.10 0" type="box" size="0.175 0.175 0.009" pos="-0.24623 0.62428 1.45172" xyaxes="0.81451 0.05696 -0.57735 -0.45658 0.67691 -0.57735"/>
+      <geom name="cube_face_1_solid_4" class="solid" rgba="0.95 0.78 0.10 0" type="box" size="0.175 0.175 0.009" pos="0.35845 0.17038 1.65379" xyaxes="0.81451 0.05696 -0.57735 -0.45658 0.67691 -0.57735"/>
+      <geom name="cube_face_1_solid_5" class="solid" rgba="0.95 0.78 0.10 0" type="box" size="0.175 0.175 0.009" pos="0.19865 0.40729 1.45172" xyaxes="0.81451 0.05696 -0.57735 -0.45658 0.67691 -0.57735"/>
+      <geom name="cube_face_1_solid_6" class="solid" rgba="0.95 0.78 0.10 0" type="box" size="0.175 0.175 0.009" pos="0.03885 0.64421 1.24965" xyaxes="0.81451 0.05696 -0.57735 -0.45658 0.67691 -0.57735"/>
+      <geom name="cube_face_1_solid_7" class="solid" rgba="0.95 0.78 0.10 0" type="box" size="0.175 0.175 0.009" pos="0.64353 0.19031 1.45172" xyaxes="0.81451 0.05696 -0.57735 -0.45658 0.67691 -0.57735"/>
+      <geom name="cube_face_1_solid_8" class="solid" rgba="0.95 0.78 0.10 0" type="box" size="0.175 0.175 0.009" pos="0.48373 0.42723 1.24965" xyaxes="0.81451 0.05696 -0.57735 -0.45658 0.67691 -0.57735"/>
+      <geom name="cube_face_1_solid_9" class="solid" rgba="0.95 0.78 0.10 0" type="box" size="0.175 0.175 0.009" pos="0.32393 0.66415 1.04757" xyaxes="0.81451 0.05696 -0.57735 -0.45658 0.67691 -0.57735"/>
+      <geom name="cube_face_2" class="drawn" material="hpl_grey" type="box" size="0.525 0.525 0.009" pos="-0.45205 -0.03161 1.45172" xyaxes="-0.45658 0.67691 -0.57735 -0.35793 -0.73386 -0.57735"/>
+      <geom name="cube_face_2_solid_1" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.16697 -0.01168 1.85586" xyaxes="-0.45658 0.67691 -0.57735 -0.35793 -0.73386 -0.57735"/>
+      <geom name="cube_face_2_solid_2" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.29225 -0.26853 1.65379" xyaxes="-0.45658 0.67691 -0.57735 -0.35793 -0.73386 -0.57735"/>
+      <geom name="cube_face_2_solid_3" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.41752 -0.52538 1.45172" xyaxes="-0.45658 0.67691 -0.57735 -0.35793 -0.73386 -0.57735"/>
+      <geom name="cube_face_2_solid_4" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.32678 0.22524 1.65379" xyaxes="-0.45658 0.67691 -0.57735 -0.35793 -0.73386 -0.57735"/>
+      <geom name="cube_face_2_solid_5" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.45205 -0.03161 1.45172" xyaxes="-0.45658 0.67691 -0.57735 -0.35793 -0.73386 -0.57735"/>
+      <geom name="cube_face_2_solid_6" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.57733 -0.28846 1.24965" xyaxes="-0.45658 0.67691 -0.57735 -0.35793 -0.73386 -0.57735"/>
+      <geom name="cube_face_2_solid_7" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.48658 0.46216 1.45172" xyaxes="-0.45658 0.67691 -0.57735 -0.35793 -0.73386 -0.57735"/>
+      <geom name="cube_face_2_solid_8" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.61185 0.20531 1.24965" xyaxes="-0.45658 0.67691 -0.57735 -0.35793 -0.73386 -0.57735"/>
+      <geom name="cube_face_2_solid_9" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.73713 -0.05155 1.04757" xyaxes="-0.45658 0.67691 -0.57735 -0.35793 -0.73386 -0.57735"/>
+      <geom name="cube_face_3" class="drawn" material="hpl_grey" type="box" size="0.525 0.525 0.009" pos="0.2534 -0.37568 1.45172" xyaxes="-0.35793 -0.73386 -0.57735 0.81451 0.05696 -0.57735"/>
+      <geom name="cube_face_3_solid_1" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="0.0936 -0.13877 1.85586" xyaxes="-0.35793 -0.73386 -0.57735 0.81451 0.05696 -0.57735"/>
+      <geom name="cube_face_3_solid_2" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="0.37868 -0.11883 1.65379" xyaxes="-0.35793 -0.73386 -0.57735 0.81451 0.05696 -0.57735"/>
+      <geom name="cube_face_3_solid_3" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="0.66375 -0.0989 1.45172" xyaxes="-0.35793 -0.73386 -0.57735 0.81451 0.05696 -0.57735"/>
+      <geom name="cube_face_3_solid_4" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.03168 -0.39562 1.65379" xyaxes="-0.35793 -0.73386 -0.57735 0.81451 0.05696 -0.57735"/>
+      <geom name="cube_face_3_solid_5" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="0.2534 -0.37568 1.45172" xyaxes="-0.35793 -0.73386 -0.57735 0.81451 0.05696 -0.57735"/>
+      <geom name="cube_face_3_solid_6" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="0.53848 -0.35575 1.24965" xyaxes="-0.35793 -0.73386 -0.57735 0.81451 0.05696 -0.57735"/>
+      <geom name="cube_face_3_solid_7" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="-0.15695 -0.65247 1.45172" xyaxes="-0.35793 -0.73386 -0.57735 0.81451 0.05696 -0.57735"/>
+      <geom name="cube_face_3_solid_8" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="0.12813 -0.63253 1.24965" xyaxes="-0.35793 -0.73386 -0.57735 0.81451 0.05696 -0.57735"/>
+      <geom name="cube_face_3_solid_9" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.175 0.175 0.009" pos="0.4132 -0.6126 1.04757" xyaxes="-0.35793 -0.73386 -0.57735 0.81451 0.05696 -0.57735"/>
+      <geom name="cube_leg_1" class="cloxx" type="capsule" size="0.024" fromto="-0.5068 0.75137 1.45172 -0.69899 1.0363 1.33"/>
+      <geom name="cube_leg_2" class="cloxx" type="capsule" size="0.024" fromto="-0.69899 1.0363 1.33 -0.80524 1.19381 0.95"/>
+      <geom name="cube_leg_3" class="cloxx" type="capsule" size="0.024" fromto="-0.80524 1.19381 0.95 -0.83879 1.24356 0.024"/>
+      <geom name="cube_leg_4" class="cloxx" type="capsule" size="0.024" fromto="-0.3973 -0.81459 1.45172 -0.54796 -1.12349 1.33"/>
+      <geom name="cube_leg_5" class="cloxx" type="capsule" size="0.024" fromto="-0.54796 -1.12349 1.33 -0.63125 -1.29426 0.95"/>
+      <geom name="cube_leg_6" class="cloxx" type="capsule" size="0.024" fromto="-0.63125 -1.29426 0.95 -0.65756 -1.34819 0.024"/>
+      <geom name="cube_leg_7" class="cloxx" type="capsule" size="0.024" fromto="0.9041 0.06322 1.45172 1.24696 0.0872 1.33"/>
+      <geom name="cube_leg_8" class="cloxx" type="capsule" size="0.024" fromto="1.24696 0.0872 1.33 1.43649 0.10045 0.95"/>
+      <geom name="cube_leg_9" class="cloxx" type="capsule" size="0.024" fromto="1.43649 0.10045 0.95 1.49635 0.10463 0.024"/>
+    </body>
+
+    <body name="gibbonswing" pos="-3.475 -1.095 0" euler="0 0 -75">
+      <!-- Gibbonswing S, 220510: monkey bars 2.22 m long and 1.11 m wide at 1.73 m, four curved supports, 4630 x 3520 x 1830 mm. -->
+      <geom name="gib_post_1" class="cloxx" type="capsule" size="0.03" fromto="-1.11 -0.555 0.03 -1.11 -0.555 1.73"/>
+      <geom name="gib_ball_1" class="ball" type="sphere" size="0.1" pos="-1.11 -0.555 0.1"/>
+      <geom name="gib_ball_2" class="ball" type="sphere" size="0.1" pos="-1.11 -0.555 0.62"/>
+      <geom name="gib_ball_3" class="ball" type="sphere" size="0.1" pos="-1.11 -0.555 1.73"/>
+      <geom name="gib_post_2" class="cloxx" type="capsule" size="0.03" fromto="-2.22 -0.555 0.03 -2.22 -0.555 0.62"/>
+      <geom name="gib_ball_4" class="ball" type="sphere" size="0.1" pos="-2.22 -0.555 0.1"/>
+      <geom name="gib_ball_5" class="ball" type="sphere" size="0.1" pos="-2.22 -0.555 0.62"/>
+      <geom name="gib_brace_1" class="cloxx" type="capsule" size="0.03" fromto="-1.11 -0.555 0.62 -2.22 -0.555 0.62"/>
+      <geom name="gib_arc_1" class="cloxx" type="capsule" size="0.03" fromto="-1.11 -0.555 1.73 -1.45301 -0.555 1.67567"/>
+      <geom name="gib_arc_2" class="cloxx" type="capsule" size="0.03" fromto="-1.45301 -0.555 1.67567 -1.76244 -0.555 1.51801"/>
+      <geom name="gib_arc_3" class="cloxx" type="capsule" size="0.03" fromto="-1.76244 -0.555 1.51801 -2.00801 -0.555 1.27244"/>
+      <geom name="gib_arc_4" class="cloxx" type="capsule" size="0.03" fromto="-2.00801 -0.555 1.27244 -2.16567 -0.555 0.96301"/>
+      <geom name="gib_arc_5" class="cloxx" type="capsule" size="0.03" fromto="-2.16567 -0.555 0.96301 -2.22 -0.555 0.62"/>
+      <geom name="gib_post_3" class="cloxx" type="capsule" size="0.03" fromto="-1.11 0.555 0.03 -1.11 0.555 1.73"/>
+      <geom name="gib_ball_6" class="ball" type="sphere" size="0.1" pos="-1.11 0.555 0.1"/>
+      <geom name="gib_ball_7" class="ball" type="sphere" size="0.1" pos="-1.11 0.555 0.62"/>
+      <geom name="gib_ball_8" class="ball" type="sphere" size="0.1" pos="-1.11 0.555 1.73"/>
+      <geom name="gib_post_4" class="cloxx" type="capsule" size="0.03" fromto="-1.11 1.665 0.03 -1.11 1.665 0.62"/>
+      <geom name="gib_ball_9" class="ball" type="sphere" size="0.1" pos="-1.11 1.665 0.1"/>
+      <geom name="gib_ball_10" class="ball" type="sphere" size="0.1" pos="-1.11 1.665 0.62"/>
+      <geom name="gib_brace_2" class="cloxx" type="capsule" size="0.03" fromto="-1.11 0.555 0.62 -1.11 1.665 0.62"/>
+      <geom name="gib_arc_6" class="cloxx" type="capsule" size="0.03" fromto="-1.11 0.555 1.73 -1.11 0.89801 1.67567"/>
+      <geom name="gib_arc_7" class="cloxx" type="capsule" size="0.03" fromto="-1.11 0.89801 1.67567 -1.11 1.20744 1.51801"/>
+      <geom name="gib_arc_8" class="cloxx" type="capsule" size="0.03" fromto="-1.11 1.20744 1.51801 -1.11 1.45301 1.27244"/>
+      <geom name="gib_arc_9" class="cloxx" type="capsule" size="0.03" fromto="-1.11 1.45301 1.27244 -1.11 1.61067 0.96301"/>
+      <geom name="gib_arc_10" class="cloxx" type="capsule" size="0.03" fromto="-1.11 1.61067 0.96301 -1.11 1.665 0.62"/>
+      <geom name="gib_post_5" class="cloxx" type="capsule" size="0.03" fromto="1.11 -0.555 0.03 1.11 -0.555 1.73"/>
+      <geom name="gib_ball_11" class="ball" type="sphere" size="0.1" pos="1.11 -0.555 0.1"/>
+      <geom name="gib_ball_12" class="ball" type="sphere" size="0.1" pos="1.11 -0.555 0.62"/>
+      <geom name="gib_ball_13" class="ball" type="sphere" size="0.1" pos="1.11 -0.555 1.73"/>
+      <geom name="gib_post_6" class="cloxx" type="capsule" size="0.03" fromto="1.11 -1.665 0.03 1.11 -1.665 0.62"/>
+      <geom name="gib_ball_14" class="ball" type="sphere" size="0.1" pos="1.11 -1.665 0.1"/>
+      <geom name="gib_ball_15" class="ball" type="sphere" size="0.1" pos="1.11 -1.665 0.62"/>
+      <geom name="gib_brace_3" class="cloxx" type="capsule" size="0.03" fromto="1.11 -0.555 0.62 1.11 -1.665 0.62"/>
+      <geom name="gib_arc_11" class="cloxx" type="capsule" size="0.03" fromto="1.11 -0.555 1.73 1.11 -0.89801 1.67567"/>
+      <geom name="gib_arc_12" class="cloxx" type="capsule" size="0.03" fromto="1.11 -0.89801 1.67567 1.11 -1.20744 1.51801"/>
+      <geom name="gib_arc_13" class="cloxx" type="capsule" size="0.03" fromto="1.11 -1.20744 1.51801 1.11 -1.45301 1.27244"/>
+      <geom name="gib_arc_14" class="cloxx" type="capsule" size="0.03" fromto="1.11 -1.45301 1.27244 1.11 -1.61067 0.96301"/>
+      <geom name="gib_arc_15" class="cloxx" type="capsule" size="0.03" fromto="1.11 -1.61067 0.96301 1.11 -1.665 0.62"/>
+      <geom name="gib_post_7" class="cloxx" type="capsule" size="0.03" fromto="1.11 0.555 0.03 1.11 0.555 1.73"/>
+      <geom name="gib_ball_16" class="ball" type="sphere" size="0.1" pos="1.11 0.555 0.1"/>
+      <geom name="gib_ball_17" class="ball" type="sphere" size="0.1" pos="1.11 0.555 0.62"/>
+      <geom name="gib_ball_18" class="ball" type="sphere" size="0.1" pos="1.11 0.555 1.73"/>
+      <geom name="gib_post_8" class="cloxx" type="capsule" size="0.03" fromto="2.22 0.555 0.03 2.22 0.555 0.62"/>
+      <geom name="gib_ball_19" class="ball" type="sphere" size="0.1" pos="2.22 0.555 0.1"/>
+      <geom name="gib_ball_20" class="ball" type="sphere" size="0.1" pos="2.22 0.555 0.62"/>
+      <geom name="gib_brace_4" class="cloxx" type="capsule" size="0.03" fromto="1.11 0.555 0.62 2.22 0.555 0.62"/>
+      <geom name="gib_arc_16" class="cloxx" type="capsule" size="0.03" fromto="1.11 0.555 1.73 1.45301 0.555 1.67567"/>
+      <geom name="gib_arc_17" class="cloxx" type="capsule" size="0.03" fromto="1.45301 0.555 1.67567 1.76244 0.555 1.51801"/>
+      <geom name="gib_arc_18" class="cloxx" type="capsule" size="0.03" fromto="1.76244 0.555 1.51801 2.00801 0.555 1.27244"/>
+      <geom name="gib_arc_19" class="cloxx" type="capsule" size="0.03" fromto="2.00801 0.555 1.27244 2.16567 0.555 0.96301"/>
+      <geom name="gib_arc_20" class="cloxx" type="capsule" size="0.03" fromto="2.16567 0.555 0.96301 2.22 0.555 0.62"/>
+      <geom name="gib_rail_1" class="cloxx" type="capsule" size="0.03" fromto="-1.11 -0.555 1.73 1.11 -0.555 1.73"/>
+      <geom name="gib_rail_2" class="cloxx" type="capsule" size="0.03" fromto="-1.11 0.555 1.73 1.11 0.555 1.73"/>
+      <geom name="gib_rail_3" class="cloxx" type="capsule" size="0.03" fromto="-1.11 -0.555 1.73 -1.11 0.555 1.73"/>
+      <geom name="gib_rail_4" class="cloxx" type="capsule" size="0.03" fromto="1.11 -0.555 1.73 1.11 0.555 1.73"/>
+      <geom name="gib_rung_1" class="cloxx" type="capsule" size="0.017" fromto="-0.79286 -0.555 1.73 -0.79286 0.555 1.73"/>
+      <geom name="gib_rung_2" class="cloxx" type="capsule" size="0.017" fromto="-0.47571 -0.555 1.73 -0.47571 0.555 1.73"/>
+      <geom name="gib_rung_3" class="cloxx" type="capsule" size="0.017" fromto="-0.15857 -0.555 1.73 -0.15857 0.555 1.73"/>
+      <geom name="gib_rung_4" class="cloxx" type="capsule" size="0.017" fromto="0.15857 -0.555 1.73 0.15857 0.555 1.73"/>
+      <geom name="gib_rung_5" class="cloxx" type="capsule" size="0.017" fromto="0.47571 -0.555 1.73 0.47571 0.555 1.73"/>
+      <geom name="gib_rung_6" class="cloxx" type="capsule" size="0.017" fromto="0.79286 -0.555 1.73 0.79286 0.555 1.73"/>
+    </body>
+
+    <body name="vault_rails" pos="2.54 -1.56 0" euler="0 0 -114">
+      <!-- Vault Rails S, 220547: two rails at 650 mm in an L, 2410 x 1310 x 720 mm; three posts. -->
+      <geom name="vault_post_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.03 0 0 0.62"/>
+      <geom name="vault_ball_1" class="ball" type="sphere" size="0.1" pos="0 0 0.1"/>
+      <geom name="vault_ball_2" class="ball" type="sphere" size="0.1" pos="0 0 0.62"/>
+      <geom name="vault_post_2" class="cloxx" type="capsule" size="0.03" fromto="2.22 0 0.03 2.22 0 0.62"/>
+      <geom name="vault_ball_3" class="ball" type="sphere" size="0.1" pos="2.22 0 0.1"/>
+      <geom name="vault_ball_4" class="ball" type="sphere" size="0.1" pos="2.22 0 0.62"/>
+      <geom name="vault_post_3" class="cloxx" type="capsule" size="0.03" fromto="0 1.11 0.03 0 1.11 0.62"/>
+      <geom name="vault_ball_5" class="ball" type="sphere" size="0.1" pos="0 1.11 0.1"/>
+      <geom name="vault_ball_6" class="ball" type="sphere" size="0.1" pos="0 1.11 0.62"/>
+      <geom name="vault_rail_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.62 2.22 0 0.62"/>
+      <geom name="vault_rail_2" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.62 0 1.11 0.62"/>
+    </body>
+
+    <body name="precision_bar_a" pos="-1.39 3.49 0" euler="0 0 -146.9">
+      <!-- Precision Bar, 220540: 1310 x 200 x 240 mm, the bar's top at 170 mm, with a Precision Bar Extra, 220539 (1170 mm). -->
+      <geom name="bar_a_post_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.03 0 0 0.14"/>
+      <geom name="bar_a_ball_1" class="ball" type="sphere" size="0.1" pos="0 0 0.14"/>
+      <geom name="bar_a_post_2" class="cloxx" type="capsule" size="0.03" fromto="1.11 0 0.03 1.11 0 0.14"/>
+      <geom name="bar_a_ball_2" class="ball" type="sphere" size="0.1" pos="1.11 0 0.14"/>
+      <geom name="bar_a_post_3" class="cloxx" type="capsule" size="0.03" fromto="2.18 0 0.03 2.18 0 0.14"/>
+      <geom name="bar_a_ball_3" class="ball" type="sphere" size="0.1" pos="2.18 0 0.14"/>
+      <geom name="bar_a_bar_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.14 2.18 0 0.14"/>
+    </body>
+
+    <body name="precision_bar_b" pos="-1.0226 3.0728 0" euler="0 0 -112.5">
+      <!-- Precision Bar, 220540: 1310 x 200 x 240 mm, the bar's top at 170 mm. -->
+      <geom name="bar_b_post_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.03 0 0 0.14"/>
+      <geom name="bar_b_ball_1" class="ball" type="sphere" size="0.1" pos="0 0 0.14"/>
+      <geom name="bar_b_post_2" class="cloxx" type="capsule" size="0.03" fromto="1.11 0 0.03 1.11 0 0.14"/>
+      <geom name="bar_b_ball_2" class="ball" type="sphere" size="0.1" pos="1.11 0 0.14"/>
+      <geom name="bar_b_bar_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.14 1.11 0 0.14"/>
+    </body>
+
+    <body name="precision_bar_c" pos="0.237 2.9795 0" euler="0 0 -140.3">
+      <!-- Precision Bar, 220540: 1310 x 200 x 240 mm, the bar's top at 170 mm. -->
+      <geom name="bar_c_post_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.03 0 0 0.14"/>
+      <geom name="bar_c_ball_1" class="ball" type="sphere" size="0.1" pos="0 0 0.14"/>
+      <geom name="bar_c_post_2" class="cloxx" type="capsule" size="0.03" fromto="1.11 0 0.03 1.11 0 0.14"/>
+      <geom name="bar_c_ball_2" class="ball" type="sphere" size="0.1" pos="1.11 0 0.14"/>
+      <geom name="bar_c_bar_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.14 1.11 0 0.14"/>
+    </body>
+
+    <body name="precision_ball_1" pos="-3.47 1.34 0">
+      <!-- Precision Ball, 220501 (yellow) and 220502 (grey): 450 mm across, its top at 540 mm. -->
+      <geom name="pball_1_stem_1" class="cloxx" type="capsule" size="0.04" fromto="0 0 0.04 0 0 0.12"/>
+      <geom name="pball_1_ball_1" class="ball" type="sphere" size="0.225" pos="0 0 0.315"/>
+    </body>
+
+    <body name="precision_ball_2" pos="0.15 1.7 0">
+      <!-- Precision Ball, 220501 (yellow) and 220502 (grey): 450 mm across, its top at 540 mm. -->
+      <geom name="pball_2_stem_1" class="cloxx" type="capsule" size="0.04" fromto="0 0 0.04 0 0 0.12"/>
+      <geom name="pball_2_ball_1" class="ball" type="sphere" size="0.225" pos="0 0 0.315"/>
+    </body>
+
+    <body name="precision_ball_3" pos="4.7 3.5 0">
+      <!-- Precision Ball, 220501 (yellow) and 220502 (grey): 450 mm across, its top at 540 mm. -->
+      <geom name="pball_3_stem_1" class="cloxx" type="capsule" size="0.04" fromto="0 0 0.04 0 0 0.12"/>
+      <geom name="pball_3_ball_1" class="ball" type="sphere" size="0.225" pos="0 0 0.315" material="ball_yellow"/>
+    </body>
+
+    <body name="info_sign" pos="4.665 -4.205 0">
+      <!-- Info Sign, 220590: 1310 x 200 x 1880 mm, a board between two posts. -->
+      <geom name="sign_post_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 0.03 0 0 1.78"/>
+      <geom name="sign_ball_1" class="ball" type="sphere" size="0.1" pos="0 0 1.78"/>
+      <geom name="sign_post_2" class="cloxx" type="capsule" size="0.03" fromto="1.11 0 0.03 1.11 0 1.78"/>
+      <geom name="sign_ball_2" class="ball" type="sphere" size="0.1" pos="1.11 0 1.78"/>
+      <geom name="sign_bar_1" class="cloxx" type="capsule" size="0.03" fromto="0 0 1.78 1.11 0 1.78"/>
+      <geom name="sign_board" class="drawn" material="hpl_grey" type="box" size="0.475 0.45 0.009" pos="0.555 0 1.27" xyaxes="1 0 0 0 0 1"/>
+      <geom name="sign_board_solid_1" class="solid" rgba="0.26 0.27 0.29 0" type="box" size="0.475 0.45 0.009" pos="0.555 0 1.27" xyaxes="1 0 0 0 0 1"/>
+      <geom name="sign_poster" class="drawn" material="mark" type="box" size="0.3 0.27 0.0005" pos="0.555 0.0095 1.33" xyaxes="1 0 0 0 0 1"/>
+    </body>
+
+    <site name="spawn_chaser" pos="0 -4.5 0" size="0.15" rgba="0.9 0.1 0.1 0.8"/>
+    <site name="spawn_evader" pos="-5.5 3.8 0" size="0.15" rgba="0.1 0.3 0.9 0.8"/>
+    <site name="evader_start_0" pos="-5.5 3.8 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_1" pos="-0.5 4.2 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_2" pos="2 4 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_3" pos="5.6 1 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_4" pos="5.5 -2 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_5" pos="1.8 0.2 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_6" pos="-5.6 0.2 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_7" pos="-5.8 -3.6 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_8" pos="5.8 4.2 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="evader_start_9" pos="-2.4 1.5 0" size="0.10" rgba="0.1 0.3 0.9 0.4"/>
+    <site name="quad_center" pos="0 0 0" size="0.05" rgba="1 1 1 0.5"/>
+  </worldbody>
+</mujoco>

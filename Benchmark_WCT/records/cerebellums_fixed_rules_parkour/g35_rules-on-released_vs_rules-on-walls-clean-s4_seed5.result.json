@@ -1,0 +1,121 @@
+{
+ "label": "g35_rules-on-released_vs_rules-on-walls-clean-s4_seed5",
+ "field": "wct",
+ "track": "global",
+ "index": 35,
+ "chaser": "rules-on-released",
+ "evader": "rules-on-walls-clean-s4",
+ "seed": 5,
+ "brief": 2,
+ "arena": "parkour_park_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/parkour/moves.json",
+   "doors": "data/released_policy/parkour/doors.json",
+   "spot_turns": false
+  },
+  "evader": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/parkour/moves.json",
+   "doors": "data/wct_walls_clean_s4/parkour/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 5,
+  "players": {
+   "chaser": "rules-on-released",
+   "evader": "rules-on-walls-clean-s4"
+  },
+  "start": "plate",
+  "evader_start": [
+   1.8,
+   0.2
+  ],
+  "outcome": "chaser fell",
+  "seconds": 18.22,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    2.53,
+    0.09,
+    0.1
+   ],
+   "evader": [
+    0.64,
+    2.49,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "cage_board_solid_2",
+    "cage_board_solid_3",
+    "cage_board_solid_4"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.72,
+   "evader": 0.41
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 690,
+    "brake": 14,
+    "slow": 6
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.88
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 1,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 792,
+      "what": "stuck",
+      "where": [
+       2.422506437747753,
+       0.5406463421947861
+      ]
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.71
+ }
+}

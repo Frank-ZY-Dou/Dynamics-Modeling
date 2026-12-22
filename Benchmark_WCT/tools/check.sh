@@ -4,9 +4,9 @@
 #   bash tools/check.sh
 #
 # 1. the policies are the ones that played (policy/SHA256SUMS, policies/*/SHA256SUMS); 2. every Python and shell script
-# parses; 3. the arena model passes its static check; 4. the tables of the matches come out again from the records;
-# 5. the leaderboard is what the records give.  Needs bash, coreutils and Python 3.10 or later; no packages.  Exit
-# status 0 only if everything passes.
+# parses; 3. the arena model passes its static check, and the parkour park's files are what their script writes; 4. the
+# tables of the matches come out again from the records; 5. the leaderboard is what the records give.  Needs bash,
+# coreutils and Python 3.10 or later; no packages.  Exit status 0 only if everything passes.
 set -u
 cd "$(dirname "$0")/.." || exit 2
 PY=${PYTHON:-python3}
@@ -29,6 +29,10 @@ done < <(find . -name '*.sh' -not -path './third_party/*' -not -path './runs/*')
 if [ -z "$broken" ]; then say ok "syntax of $count scripts"; else say FAIL "syntax:$broken"; fi
 
 if "$PY" -I -B arena/check_arena.py > /dev/null 2>&1; then say ok "arena model, static check"; else say FAIL "arena model, static check"; fi
+if [ -f arena/make_parkour_park.py ]; then
+  if "$PY" -I -B arena/make_parkour_park.py --check > /dev/null 2>&1; then say ok "the parkour park's files are what arena/make_parkour_park.py writes"
+  else say FAIL "arena/parkour_park.xml or parkour_park_walls.xml is not what arena/make_parkour_park.py writes"; fi
+fi
 
 tables() {                                            # $1: the records of a match, $2: the data of the cerebellum it was played under
   if diff <("$PY" -I -B benchmark/analyse.py "records/$1" --rules "data/$2/game_rules_vs_rules_plate_30s_wct_quad_walls.json" 2>&1) \

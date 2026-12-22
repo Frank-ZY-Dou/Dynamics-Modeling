@@ -17,6 +17,12 @@
    "file": "khokho_court_walls",
    "what": "the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them",
    "source": "the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml)"
+  },
+  "parkour": {
+   "name": "Parkour park",
+   "file": "parkour_park_walls",
+   "what": "Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round",
+   "source": "the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml)"
   }
  },
  "tracks": {
@@ -142,6 +148,13 @@
    "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-22",
    "arena": "khokho"
+  },
+  {
+   "title": "Cerebellum match 4",
+   "records": "records/cerebellums_fixed_rules_parkour",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "parkour"
   }
  ]
 }
