@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
-"""The leaderboard: which brain on which cerebellum, counted from the records in this folder.
+"""The leaderboard of both layers: brains and cerebellums, counted from the records in this folder.
 
     python benchmark/leaderboard.py            write the tables into LEADERBOARD.md
     python benchmark/leaderboard.py --check    exit 1 if LEADERBOARD.md is not what the records give
 
 A brain is the high-level controller: what decides, every 0.5 s, where a robot goes (a language model, an agent, any
 program).  A cerebellum is the low-level controller: the learned policy that moves the body there, with the crossings
-its driver has proven.  leaderboard.json lists what is entered:
+its driver has proven.  Brains are compared under one cerebellum, cerebellums under one brain.  leaderboard.json lists
+what is entered:
 
     tracks        short name -> {name, status, what}: what a brain is given
     brains        short name -> {name, settings}
-    cerebellums   short name -> {name, what, weights, data}; data holds moves.json, doors.json and the games of the
-                  reference brain (the fixed rules on both sides), 64 without walls and 64 with them
-    matches       [{title, records, cerebellum, track, what, played}]: recorded matches between brains
+    cerebellums   short name -> {name, what, weights, data, policy, spot_turns, play}; data: the folder with moves.json,
+                  doors.json and the games of the reference brain (the fixed rules on both sides), 64 without walls and
+                  64 with them; policy: the folder with policy.onnx and meta.json, or null for the policy that
+                  humanoid/fetch_svm.py fetches; spot_turns: whether it turns on the spot; play: its name after @ in
+                  `play.py --match BRAIN@CEREBELLUM`
+    matches       [{title, records, cerebellum, track, what, played}]: recorded matches between brains, both robots
+                  under one cerebellum
+    duels         [{title, records, what, played}]: recorded matches between cerebellums, both robots under one brain
     reference     [{brain, records, cerebellum, track}]: a brain's reference match, `--match BRAIN,rules --seeds 8`
 
 Every number in the tables is counted here from those files; none is typed in.  Standard library only.
@@ -53,6 +59,48 @@ def rows_of(games, names):
     return sorted(rows, key=lambda r: (-(r["wins"] / r["scored"] if r["scored"] else 0.0), r["brain"]))
 
 
+def duel_rows(games):
+    """For every competitor of a match between low-level controllers what it did in both roles.  Here a fall is the
+    loss of the controller that fell, and the other's win."""
+    rows, end = [], lambda r: r["summary"]["outcome"]
+    for n in sorted({n for key in games for n in key[:2]}):
+        chased = [r for (c, _, _), r in games.items() if c == n]
+        fled = [r for (_, e, _), r in games.items() if e == n]
+        one, role = (chased[0], "chaser") if chased else (fled[0], "evader")
+        rows.append({"entry": n, "under": one["cerebellum"][role]["name"], "brain": one["brain"][role],
+                     "games": len(chased) + len(fled),
+                     "wins": sum(end(r) in ("tag", "evader fell") for r in chased) + sum(end(r) in ("evaded", "chaser fell") for r in fled),
+                     "tags": (sum(end(r) == "tag" for r in chased), len(chased)),
+                     "free": (sum(end(r) == "evaded" for r in fled), len(fled)),
+                     "given": sum(end(r) == "evader fell" for r in chased) + sum(end(r) == "chaser fell" for r in fled),
+                     "falls": sum(end(r) == "chaser fell" for r in chased) + sum(end(r) == "evader fell" for r in fled)})
+    return sorted(rows, key=lambda r: (-r["wins"] / max(r["games"], 1), r["under"]))
+
+
+def across(entered, track):
+    """Lines of the table of every brain's wins under each cerebellum, from the matches of one track; none if fewer
+    than two cerebellums have a match there."""
+    matches = [m for m in entered["matches"] if m["track"] == track]
+    if len({m["cerebellum"] for m in matches}) < 2:
+        return []
+    brains, cerebellums, won = entered["brains"], entered["cerebellums"], {}
+    for m in matches:
+        games = analyse.load([str(ROOT / m["records"])])
+        for r in rows_of(games, sorted({n for key in games for n in key[:2]})):
+            won.setdefault(r["brain"], {})[m["title"]] = (r["wins"], r["scored"])
+    total = lambda n: tuple(map(sum, zip(*won[n].values())))
+    order = sorted(won, key=lambda n: (-total(n)[0] / max(total(n)[1], 1), n))
+    lines = ["### Brains across cerebellums", "",
+             "Wins of every brain under each cerebellum: tags as chaser plus escapes as evader, of the games that did not end "
+             "in a fall. A brain whose rank holds from one column to the next owes it to its decisions, not to one body.", "",
+             "| brain (high-level controller) | " + " | ".join(f"under {cerebellums[m['cerebellum']]['name']} ({m['title']})" for m in matches)
+             + " | all |", "|---|" + "---|" * (len(matches) + 1)]
+    for n in order:
+        cells = [of(*won[n][m["title"]]) if m["title"] in won[n] else "–" for m in matches]
+        lines.append(f"| **{brains.get(n, {}).get('name', n)}** | " + " | ".join(cells) + f" | {of(*total(n))} |")
+    return lines + [""]
+
+
 def baseline(folder, seeds=None):
     """arena -> (games, tags, falls) of the reference brain on both sides."""
     out = {}
@@ -82,7 +130,10 @@ def tables(entered):
     lines += ["## Tracks", "", "A track is what a brain is given. Entries of different tracks are not compared.", "",
               "| track | what the brain is given | status |", "|---|---|---|"]
     lines += [f"| **{t['name']}** | {t['what']} | {t['status']} |" for t in tracks.values()]
-    lines += ["", "## Brains", "", "Matches between brains on one cerebellum. Ranks hold within a match: the numbers depend on who played.", ""]
+    lines += ["", "## Brains", "",
+              "The high-level controllers. In a match between brains both robots run under one cerebellum, so that a difference "
+              "is a difference in the decisions. Ranks hold within a match: the numbers depend on who played.", ""]
+    lines += across(entered, "global")
     for match in entered["matches"]:
         games = analyse.load([str(ROOT / match["records"])])
         names = sorted({n for key in games for n in key[:2]})
@@ -121,14 +172,42 @@ def tables(entered):
         lines.append("")
     lines.pop()
     lines += ["", "## Cerebellums", "",
-              "The reference brain on both sides, the chaser on the Starter Plate, 30 s, 64 games without the boundary walls and 64 with them. "
-              "Tags and falls of 64: a cerebellum that falls decides games that the brains should decide.", "",
-              "| cerebellum (low-level controller) | what | no walls: tags / falls | with walls: tags / falls | crossings proven | weights |",
-              "|---|---|---|---|---|---|"]
+              "The low-level controllers. A cerebellum is measured in two ways: alone, with the reference brain on both sides, and "
+              "against another cerebellum, each robot under its own and one brain on both sides.", "",
+              "### Each cerebellum under the reference brain", "",
+              "The fixed rules on both sides, both robots under the same cerebellum, the chaser on the Starter Plate, 30 s, 64 games "
+              "without the boundary walls and 64 with them. Tags and falls of 64: a cerebellum that falls decides games that the "
+              "brains should decide. Crossings proven: the platform crossings its driver made from anywhere at least 9 times in 10, "
+              "with at most 1 fall in 20.", "",
+              "| cerebellum (low-level controller) | name after `@` | what | no walls: tags / falls | with walls: tags / falls | crossings proven | weights |",
+              "|---|---|---|---|---|---|---|"]
     for name, c in cerebellums.items():
         base = baseline(c["data"])
         cell = lambda arena: f"{base[arena][1]} / {base[arena][2]} of {base[arena][0]}" if arena in base else "–"
-        lines.append(f"| **{c['name']}** | {c['what']} | {cell('no walls')} | {cell('walls')} | {crossings(c['data'])} | {c['weights']} |")
+        lines.append(f"| **{c['name']}** | `{c['play']}` | {c['what']} | {cell('no walls')} | {cell('walls')} | {crossings(c['data'])} | {c['weights']} |")
+    shown = {c["play"]: c["name"] for c in cerebellums.values()}
+    for duel in entered.get("duels", []):                   # cerebellum against cerebellum, the brain held fixed
+        games = analyse.load([str(ROOT / duel["records"])])
+        rows = duel_rows(games)
+        lines += ["", f"### {duel['title']}: cerebellum against cerebellum", "",
+                  f"{duel['what'].capitalize()}; played {duel['played']}; {len(games)} games. Each robot runs under its own cerebellum. "
+                  "A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the "
+                  f"cerebellum that fell. Records: [`{duel['records']}`]({duel['records']}).", "",
+                  "| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for rank, r in enumerate(rows, 1):
+            lines.append(f"| {rank} | **{shown.get(r['under'], r['under'])}** | {label(r['brain'])} | {of(r['wins'], r['games'])} | "
+                         f"{of(*r['tags'])} | {of(*r['free'])} | {r['given']} | {r['falls']} |")
+        end = lambda r: r["summary"]["outcome"]
+        lines += ["", "Pair by pair, the same games:", "",
+                  "| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |", "|---|---|---|---|---|---|---|"]
+        for a in rows:
+            for b in rows:
+                pair = [r for (c, e, _), r in games.items() if (c, e) == (a["entry"], b["entry"])]
+                if pair:
+                    count = lambda what: sum(end(r) == what for r in pair)
+                    lines.append(f"| {shown.get(a['under'], a['under'])} | {shown.get(b['under'], b['under'])} | {len(pair)} | {count('tag')} | "
+                                 f"{count('evaded')} | {count('chaser fell')} | {count('evader fell')} |")
     return "\n".join(lines) + "\n"
 
 

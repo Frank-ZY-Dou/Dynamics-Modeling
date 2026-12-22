@@ -1,0 +1,145 @@
+{
+ "label": "g00_haiku_vs_sonnet_seed0",
+ "field": "wct",
+ "index": 0,
+ "chaser": "haiku",
+ "evader": "sonnet",
+ "seed": 0,
+ "brief": 2,
+ "arena": "wct_quad_walls",
+ "policy": "policies/wct_walls_clean_s4",
+ "doors": "data/wct_walls_clean_s4/doors.json",
+ "summary": {
+  "seed": 0,
+  "players": {
+   "chaser": "haiku",
+   "evader": "sonnet"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.65,
+   0.2
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.45,
+    5.52,
+    0.7
+   ],
+   "evader": [
+    -3.06,
+    5.61,
+    0.75
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.84,
+   "evader": 0.63
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 31
+   }
+  },
+  "thinking_s": {
+   "chaser": 269.23,
+   "evader": 334.95
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 0,
+      "what": "down",
+      "where": 180
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.07
+ },
+ "trials": {
+  "chaser": {
+   "model": "claude-haiku-5-5",
+   "effort": "medium",
+   "answered": 60,
+   "not_answered": 0,
+   "seconds": 255.7,
+   "median_seconds": 4.23,
+   "usage": {
+    "input_tokens": 120,
+    "output_tokens": 23939,
+    "thinking_tokens": 22873,
+    "cache_creation_input_tokens": 103877,
+    "cache_read_input_tokens": 129033
+   }
+  },
+  "evader": {
+   "model": "claude-sonnet-5-5",
+   "effort": "medium",
+   "answered": 60,
+   "not_answered": 0,
+   "seconds": 321.6,
+   "median_seconds": 4.455,
+   "usage": {
+    "input_tokens": 120,
+    "output_tokens": 19891,
+    "thinking_tokens": 18825,
+    "cache_creation_input_tokens": 100811,
+    "cache_read_input_tokens": 131688
+   }
+  }
+ },
+ "wall_seconds": 414.0,
+ "brain": {
+  "chaser": "haiku",
+  "evader": "sonnet"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/moves.json",
+   "doors": "data/wct_walls_clean_s4/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/moves.json",
+   "doors": "data/wct_walls_clean_s4/doors.json",
+   "spot_turns": true
+  }
+ }
+}

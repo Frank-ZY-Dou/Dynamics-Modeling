@@ -38,13 +38,28 @@
    "name": "`wct_moves_robust_s2`",
    "what": "Super Visual Mimic's network retrained for this arena, with turns on the spot ([model card](policy/MODEL_CARD.md))",
    "weights": "[`policy/`](policy)",
-   "data": "data/wct_moves_robust_s2"
+   "data": "data/wct_moves_robust_s2",
+   "play": "moves-robust-s2",
+   "policy": "policy",
+   "spot_turns": true
+  },
+  "wct_walls_clean_s4": {
+   "name": "`wct_walls_clean_s4`",
+   "what": "the same network trained on clips with walls beside the way, without randomized motor gains and pushes ([model card](policies/wct_walls_clean_s4/MODEL_CARD.md))",
+   "weights": "[`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4)",
+   "data": "data/wct_walls_clean_s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "spot_turns": true,
+   "play": "walls-clean-s4"
   },
   "svm_released": {
    "name": "Super Visual Mimic, released policy",
-   "what": "as its authors released it; `--policy released`",
+   "what": "as its authors released it; it does not turn on the spot",
    "weights": "fetched by `humanoid/fetch_svm.py`",
-   "data": "data/released_policy"
+   "data": "data/released_policy",
+   "play": "released",
+   "policy": null,
+   "spot_turns": false
   }
  },
  "matches": [
@@ -55,6 +70,14 @@
    "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-21",
    "track": "global"
+  },
+  {
+   "title": "Match 2",
+   "records": "records/match2_walls_clean_s4",
+   "cerebellum": "wct_walls_clean_s4",
+   "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "track": "global"
   }
  ],
  "reference": [
@@ -63,6 +86,14 @@
    "records": "records/rgb_seeker_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "rgb"
+  }
+ ],
+ "duels": [
+  {
+   "title": "Cerebellum match 1",
+   "records": "records/cerebellums_fixed_rules",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22"
   }
  ]
 }

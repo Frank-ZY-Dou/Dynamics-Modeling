@@ -1,9 +1,9 @@
 <h1 align="center">Benchmark_WCT</h1>
 
 <p align="center">
-  <b>Chase tag between humanoid robots, steered by language models.</b><br>
-  Two Unitree G1 robots play World Chase Tag in simulation. One controller drives both;
-  a language model decides, every half second, where each one goes.
+  <b>Chase tag between humanoid robots: a benchmark for the brain and for the cerebellum.</b><br>
+  Two Unitree G1 robots play World Chase Tag in simulation. Each has a brain, the high-level controller that decides
+  where it goes, and a cerebellum, the low-level controller that moves its body. Hold one fixed and compare the other.
 </p>
 
 <p align="center">
@@ -18,20 +18,27 @@
 ## What it measures
 
 A game puts two copies of the same robot in a 12 x 12 m arena of platforms, beams and tube frames, the layout of World
-Chase Tag. The chaser starts on the Starter Plate and has 30 s to touch the evader. Every 0.5 s of simulated time each
-player sees where both robots are and answers with one point to go to. A driver plans the way round the obstacles and a
-learned depth-sensing policy moves the legs. Both are the same for both robots, so a difference in results is a
-difference in the decisions.
+Chase Tag. The chaser starts on the Starter Plate and has 30 s to touch the evader.
 
-- **Only the player differs.** The same controller, the same driver and the same observations for every player. Every
-  pair plays both roles on the same starting positions.
+Each robot is run by two controllers, and either one can be what is tested. Its **brain**, the high-level controller,
+is shown the game every 0.5 s of simulated time and answers with one point to go to: a language model, an agent, or any
+program. Its **cerebellum**, the low-level controller, takes it there: a learned depth-sensing policy that moves the
+legs, with the platform crossings it has been proven to make. One driver, the same for everyone, plans the way round
+the obstacles.
+
+- **Benchmark a brain.** Give both robots the same cerebellum and different brains: a difference in results is a
+  difference in the decisions. Every pair plays both roles on the same starting positions.
+- **Benchmark a cerebellum.** Give both robots the same brain and each its own cerebellum
+  (`--match rules@moves-robust-s2,rules@walls-clean-s4`), and measure each one alone under the reference brain: how
+  often it tags, how often it falls, which crossings it can be trusted with.
 - **Exact replays.** A game is deterministic: the same seed and the same answers give the same game, state for state.
   The records here replay exactly, offline, with no model (tested on x86-64 Linux with the versions of
   `requirements.txt`).
 - **Thinking time is free.** The simulation waits for both answers; how long a model thinks changes only what it
   decides.
-- **Falls are rare and counted apart.** The controller was trained for this arena. It fell in 1 of 64 games of the fixed
-  rules with walls, and in 1 of the 48 games of match 1. A fall loses the game, and the tables report falls separately.
+- **Falls are counted where they belong.** Between brains, a game that ends in a fall counts for neither side: it says
+  little about the decisions. Between cerebellums, a fall is the loss of the one that fell. The two cerebellums trained
+  for this arena fell in 1 and 0 of 64 games of the fixed rules with walls, and once in each match of 48 games.
 - **CPU only.** Games, replays, tables and the plain film need no GPU.
 
 <p align="center">
@@ -39,35 +46,63 @@ difference in the decisions.
 </p>
 <p align="center"><sub>The same game at 9.48 s. Each ring is the point a model named; each ribbon, where a robot was in the last 2 s.</sub></p>
 
-## Results: match 1
+## Results: brains
 
-Haiku 5.5, Sonnet 5.5 and Opus 5.5 as brains, every model at medium effort, in a round robin on one cerebellum, the
-controller in [`policy/`](policy). Every pair plays both roles on 8 starting positions: 48 games, 30 s each, 5,410
-answers, none invalid.
+Haiku 5.5, Sonnet 5.5 and Opus 5.5 as brains, every model at medium effort, in a round robin: every pair plays both
+roles on 8 starting positions, 48 games of 30 s. The match was played twice, with the same brains on the same starting
+positions and another cerebellum: match 1 under `wct_moves_robust_s2` ([`policy/`](policy)), match 2 under
+`wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4)).
 
-| brain | tags as chaser | not tagged as evader | wins |
-|---|---|---|---|
-| Haiku 5.5 | 7 of 15 | 13 of 16 | 20 of 31 |
-| Opus 5.5 | 5 of 16 | 13 of 16 | 18 of 32 |
-| Sonnet 5.5 | 2 of 16 | 7 of 15 | 9 of 31 |
+| brain | wins, match 1 | wins, match 2 | tags as chaser, 1 and 2 | not tagged as evader, 1 and 2 |
+|---|---|---|---|---|
+| Haiku 5.5 | 20 of 31 | 14 of 31 | 7 of 15, 4 of 15 | 13 of 16, 10 of 16 |
+| Opus 5.5 | 18 of 32 | 17 of 31 | 5 of 16, 7 of 16 | 13 of 16, 10 of 15 |
+| Sonnet 5.5 | 9 of 31 | 16 of 32 | 2 of 16, 5 of 16 | 7 of 15, 11 of 16 |
 
-A win is a tag as chaser or an escape as evader. One game ended in a fall: Haiku fell while chasing Sonnet. It counts
-toward neither player's wins and is left out of both players' totals, so 47 games are scored and the wins add up to 47.
+A win is a tag as chaser or an escape as evader. One game of each match ended in a fall, both times of Haiku's robot
+while it chased. Such a game counts toward neither player's wins and is left out of both players' totals, so 47 games
+are scored in each match and the wins add up to 47.
 
-The three models differ (exact permutation test over the starting positions, p = 0.026), mainly as evaders
-(p = 0.005); as chasers the difference is not significant (p = 0.26). The full tables, with 95 % intervals, pairwise
-sign tests and the fixed rules on the same seeds, are [`records/tables/match1_wct_arena.md`](records/tables/match1_wct_arena.md).
+In match 1 the three models differ (exact permutation test over the starting positions, p = 0.026), mainly as evaders
+(p = 0.005); as chasers the difference is not significant (p = 0.26). In match 2 they do not differ: p = 0.88 for wins,
+0.63 as chasers, 1.00 as evaders, and Sonnet, last in match 1, is level with the others. The order of match 1 did not
+carry over to another cerebellum. That is what the second layer is for: a difference between brains counts when it
+holds under more than one body. The full tables, with 95 % intervals, pairwise sign tests and the fixed rules on the
+same seeds, are [`records/tables/match1_wct_arena.md`](records/tables/match1_wct_arena.md) and
+[`records/tables/match2_walls_clean_s4.md`](records/tables/match2_walls_clean_s4.md).
 
 > [!IMPORTANT]
-> A first result, not a ranking.
-> - At "medium" effort Sonnet 5.5 used 124 thinking tokens per answer, Haiku 410 and Opus 417. Medium is below Sonnet
->   5.5's default effort.
+> First results, not a ranking.
+> - Two matches of 48 games disagree about the order of the brains.
+> - At "medium" effort Sonnet 5.5 used 124 and 103 thinking tokens per answer in the two matches, Haiku 410 and 408,
+>   Opus 417 and 445. Medium is below Sonnet 5.5's default effort.
 > - The driver does much of the work: different answers often lead along the same route.
 > - Eight starting positions are few.
+> - One of the 10,820 answers is missing. In match 2 the safety classifier of the model's API refused one request of
+>   Opus three times running; that turn counts as an invalid answer ([what happened](records/README.md)).
 
 <p align="center">
   <a href="media/benchmark_wct_g34.mp4?raw=1"><img src="media/tag_g34_t18.80s.jpg" width="880" alt="Close view of the tag: the red robot reaches the blue robot"></a>
 </p>
+
+## Results: cerebellums
+
+Three low-level controllers under one brain: the fixed rules steer both robots, and each robot runs under its own
+cerebellum. A round robin, every pair both ways on 8 starting positions: 48 games of 30 s, no model involved. Here a
+fall is the loss of the cerebellum that fell.
+
+| cerebellum | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+|---|---|---|---|---|---|
+| `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | 25 of 32 | 12 of 16 | 6 of 16 | 7 | 0 |
+| `wct_moves_robust_s2` ([`policy/`](policy/MODEL_CARD.md)) | 16 of 32 | 6 of 16 | 3 of 16 | 7 | 0 |
+| Super Visual Mimic's released policy | 7 of 32 | 2 of 16 | 5 of 16 | 0 | 14 |
+
+In these games the two policies trained for this arena never fell. The released policy fell in 14 of its 32, 12 while
+chasing. Against each other the two trained policies are close: 5 and 4 tags in 8 chases each way. They differ in how
+they chase the released policy: `wct_walls_clean_s4` tagged it in 7 of 8 games, `wct_moves_robust_s2` in 2 of 8, and
+it escaped the latter 5 times. The games are in
+[`records/cerebellums_fixed_rules`](records/cerebellums_fixed_rules) and replay exactly; each cerebellum alone under the
+reference brain, 64 games without walls and 64 with them, is on the [leaderboard](LEADERBOARD.md#cerebellums).
 
 ## Leaderboard: brain and cerebellum
 
@@ -90,12 +125,14 @@ There are two tracks, by what a brain is given:
 </p>
 <p align="center"><sub>All that a brain of the camera track is given: the picture from its robot's chest, 384 x 256, looking ahead and down. The chaser is red, the evader blue.</sub></p>
 
-[`LEADERBOARD.md`](LEADERBOARD.md) keeps the board: the matches between brains, a reference match against the fixed
-rules that any brain can play offline, and every cerebellum measured under the same reference brain. Its tables are
-counted from the records by [`benchmark/leaderboard.py`](benchmark/leaderboard.py), and an entry stays only as long as
-its records replay.
+[`LEADERBOARD.md`](LEADERBOARD.md) keeps the board of both layers. For brains: the matches between them under each
+cerebellum, and a reference match against the fixed rules that any brain can play offline. For cerebellums: each one
+measured under the same reference brain, and the matches between them, each robot under its own. Its tables are counted
+from the records by [`benchmark/leaderboard.py`](benchmark/leaderboard.py), and an entry stays only as long as its
+records replay.
 
-**Pull requests are welcome**, with a new brain or a new cerebellum: [how to enter](LEADERBOARD.md#enter-a-brain).
+**Pull requests are welcome**, with a new brain ([how to enter](LEADERBOARD.md#enter-a-brain)) or a new cerebellum
+([how to enter](LEADERBOARD.md#enter-a-cerebellum)).
 
 ## Quick start
 
@@ -104,7 +141,7 @@ Python 3.11; tested on x86-64 Linux. `fetch_svm.py` needs git and the network on
 ```bash
 pip install -r requirements.txt
 python humanoid/fetch_svm.py          # the robot model and released policy of Super Visual Mimic (Apache-2.0), pinned
-bash tools/check.sh                   # policy hash, syntax, arena model, tables from the records: seconds, no download
+bash tools/check.sh                   # policy hashes, syntax, arena model, tables from the records: seconds, no download
 ```
 
 **Replay match 1, offline.** The 48 games again from the models' recorded replies, with every observation, outcome and
@@ -117,10 +154,20 @@ python benchmark/play.py --replay records/match1_wct_arena --out runs/replay --w
 python benchmark/play.py --replay records/match1_wct_arena --out runs/replay34 --games g34_sonnet_vs_opus_seed5
 ```
 
+Match 2 and the match between the cerebellums replay the same way (`records/match2_walls_clean_s4`,
+`records/cerebellums_fixed_rules`): every record names the cerebellum of each robot.
+
 **Play games, offline.** The fixed rules against the same rules read through the text a model gets:
 
 ```bash
 python benchmark/play.py --match rules,echo --seeds 2 --out runs/first
+```
+
+**Match two cerebellums, offline.** After `@` a competitor names the low-level controller its robot runs under, so the
+two robots of a game can run under different ones. Here the same brain, the fixed rules, steers both:
+
+```bash
+python benchmark/play.py --match rules@moves-robust-s2,rules@walls-clean-s4 --seeds 8 --out runs/cerebellums
 ```
 
 **Play from the camera only.** The same game, but a brain gets one picture every 0.5 s and nothing else, and answers
@@ -153,7 +200,7 @@ python benchmark/film.py records/match1_wct_arena g34_sonnet_vs_opus_seed5 --out
 |---|---|---|
 | **brain** (the player) | reads the rules and the map once, then one observation every 0.5 s; answers `{"go": [x, y]}`, `{"go": [x, y], "gait": "walk"}` or `{"stand": true}` | [`benchmark/brief.py`](benchmark/brief.py), [`humanoid/agents.py`](humanoid/agents.py) |
 | driver | plans the way round the obstacles on a floor map, chooses walking or running, and climbs only where it has proven a crossing | [`humanoid/navigate.py`](humanoid/navigate.py), [`humanoid/doors.py`](humanoid/doors.py) |
-| **cerebellum** (the controller) | the depth-sensing policy of [`policy/`](policy/MODEL_CARD.md) turns a direction command into 29 joint targets at 50 Hz | [`humanoid/svm.py`](humanoid/svm.py) |
+| **cerebellum** (the controller) | a depth-sensing policy, one for each robot ([`policy/`](policy/MODEL_CARD.md) unless another is named), turns a direction command into 29 joint targets at 50 Hz | [`humanoid/svm.py`](humanoid/svm.py) |
 | simulation | both robots in one MuJoCo world, each seeing the other in its depth image | [`humanoid/svm.py`](humanoid/svm.py), [`arena/`](arena) |
 | referee | a touch is a tag; 30 s without one is an escape; a robot that falls loses | [`humanoid/game.py`](humanoid/game.py) |
 
@@ -171,28 +218,38 @@ the time in 24 trials from anywhere.
 | 64 games of the fixed rules | tags, no walls | falls, no walls | tags, walls | falls, walls |
 |---|---|---|---|---|
 | released policy | 19 | 11 | 7 | 50 |
-| [`policy/`](policy/MODEL_CARD.md) | 26 | 0 | 31 | 1 |
+| [`policy/`](policy/MODEL_CARD.md) (`wct_moves_robust_s2`) | 26 | 0 | 31 | 1 |
+| [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md), trained with walls in its clips | 35 | 1 | 38 | 0 |
 
-## Another policy
+## Another cerebellum
 
-`--policy released` runs Super Visual Mimic's own policy, with its measured moves and crossings of
-[`data/released_policy`](data/released_policy) and without turns on the spot, which it never learned:
+Three low-level controllers come with this folder. Each has a name to play under:
+
+| name | what | where |
+|---|---|---|
+| `moves-robust-s2` | the default: the controller of match 1 | [`policy/`](policy), [`data/wct_moves_robust_s2`](data/wct_moves_robust_s2) |
+| `walls-clean-s4` | the controller of match 2, trained with walls in its clips | [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4), [`data/wct_walls_clean_s4`](data/wct_walls_clean_s4) |
+| `released` | Super Visual Mimic's own policy; it never learned to turn on the spot | fetched by `fetch_svm.py`, [`data/released_policy`](data/released_policy) |
+
+`--policy NAME` puts every competitor under that controller; `BRAIN@NAME` in `--match` puts one competitor under it:
 
 ```bash
-python benchmark/play.py --match rules,echo --policy released --seeds 2 --out runs/released
+python benchmark/play.py --match rules,echo --policy walls-clean-s4 --seeds 2 --out runs/walls
+python benchmark/play.py --match rules@walls-clean-s4,rules@released --seeds 2 --out runs/two
 ```
 
-`--policy DIR` runs a policy exported by Super Visual Mimic's training code for the same robot and camera
-(`policy.onnx` and `meta.json`) that turns on the spot, as the one in `policy/` does. It needs its moves and proven
-crossings, measured once, as they were for `policy/`:
+A policy of your own must be exported by Super Visual Mimic's training code for the same robot and camera
+(`policy.onnx` and `meta.json`) and turn on the spot, as the one in `policy/` does. It needs its moves and proven
+crossings, measured once, as they were for the ones here. Then it can meet the others:
 
 ```bash
-python humanoid/moves.py --out runs/moves_mine --policy DIR --seeds 4 --workers 16
-python humanoid/doors.py --moves runs/moves_mine/moves.json --out runs/doors_mine --policy DIR --spot-turns --workers 16
-python benchmark/play.py --match rules,echo --policy DIR --moves runs/moves_mine/moves.json --doors runs/doors_mine/doors.json --out runs/mine
+python humanoid/moves.py --out runs/mine --policy DIR --seeds 4 --workers 16
+python humanoid/doors.py --moves runs/mine/moves.json --out runs/mine --policy DIR --spot-turns --workers 16
+python benchmark/play.py --match rules@mine,rules@moves-robust-s2 --cerebellum mine=DIR,runs/mine/moves.json,runs/mine/doors.json --seeds 8 --out runs/mine_vs_s2
 ```
 
-The recipe that made [`policy/`](policy) is in [`training/`](training).
+The recipe that made both policies is in [`training/`](training), and how to enter one on the board in
+[`LEADERBOARD.md`](LEADERBOARD.md#enter-a-cerebellum).
 
 ## Rendering
 
@@ -213,11 +270,12 @@ recorded state. Only the hall around the arena and the materials are invented. S
 | [`humanoid/`](humanoid) | the robot in MuJoCo, the policy at its controls, floor map, driver, crossings, the game and its referee |
 | [`benchmark/`](benchmark) | players, matches and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |
-| [`policy/`](policy) | the controller of match 1, with its [model card](policy/MODEL_CARD.md) |
-| [`data/`](data) | the moves and proven crossings of both policies, and their games between the fixed rules |
-| [`records/`](records) | match 1: every observation, answer, reply and state of the 48 games |
+| [`policy/`](policy) | the default cerebellum, the controller of match 1, with its [model card](policy/MODEL_CARD.md) |
+| [`policies/`](policies) | further cerebellums: the controller of match 2, with its [model card](policies/wct_walls_clean_s4/MODEL_CARD.md) |
+| [`data/`](data) | the moves and proven crossings of every cerebellum, and its games between the fixed rules |
+| [`records/`](records) | every observation, answer, reply and state of the recorded matches, between brains and between cerebellums |
 | [`render/`](render) | the photographic replay |
-| [`training/`](training) | how the policy was trained |
+| [`training/`](training) | how the policies were trained |
 | [`examples/`](examples) | a player program for the command protocol, without a model |
 | [`media/`](media) | the film and the pictures |
 | [`tools/check.sh`](tools/check.sh) | a check of this folder that needs no download |
@@ -228,7 +286,7 @@ recorded state. Only the hall around the arena and the materials are invented. S
 | what | why | where to get it |
 |---|---|---|
 | Super Visual Mimic's robot model, released policy and source | its own repository and licence | `python humanoid/fetch_svm.py`, at pinned commits |
-| the model calls behind match 1 | each was one run of the Claude Code command-line client in a sandbox, by a runner that is not part of this release; every reply they gave is in `records/` | |
+| the model calls behind matches 1 and 2 | each was one run of the Claude Code command-line client in a sandbox, by a runner that is not part of this release; every reply they gave is in `records/` | |
 | training snapshots and clip sets | large; the recipe in `training/` makes them | |
 | the visual meshes of the G1 | Unitree's description (BSD-3-Clause), in MuJoCo Menagerie or mjlab | see `render/README.md` |
 
@@ -236,6 +294,6 @@ recorded state. Only the hall around the arena and the materials are invented. S
 
 No licence has been chosen yet for the original work in this folder, the policy weights included: its authors keep all
 rights. The parts that come from others keep their own terms. The two files adapted from Super Visual Mimic stay under
-the Apache License 2.0, and the robot model inside `records/match1_wct_arena/wct.mjb` is under Unitree's BSD 3-Clause
+the Apache License 2.0, and the robot model inside the `wct.mjb` files of `records/` is under Unitree's BSD 3-Clause
 licence. Both texts are in [`LICENSES/`](LICENSES), and every notice is in [`NOTICE`](NOTICE). World Chase Tag is a
 trademark of its owners; this benchmark is not affiliated with it.

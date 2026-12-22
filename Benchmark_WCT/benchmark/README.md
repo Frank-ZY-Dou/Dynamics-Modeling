@@ -2,7 +2,7 @@
 
 | file | contents |
 |---|---|
-| `play.py` | games and round robins between players, and replays of recorded games with a check of every state |
+| `play.py` | games and round robins between competitors, each a brain under a low-level controller (`BRAIN@CEREBELLUM`), and replays of recorded games with a check of every state |
 | `players.py` | players without a model service: the recorded replies of a game, and a program of your own |
 | `brief.py` | what a language model is told: the rules, the map, and every field of the observation explained |
 | `analyse.py` | the tables of a match: each player in both roles, each pair on the same seeds, exact permutation and sign tests, Wilson intervals |
@@ -10,6 +10,27 @@
 | `rgb.py` | the onboard RGB camera track: a brain that gets only the picture from its robot's own camera |
 | `seeker.py` | a brain for that track without a model, also as a player program |
 | `leaderboard.py` | writes the tables of [`../LEADERBOARD.md`](../LEADERBOARD.md) from the records and `leaderboard.json` |
+
+## Both layers in one command
+
+Every competitor of `--match` is a brain under a cerebellum, written `BRAIN@CEREBELLUM`; without `@` it runs under the
+default cerebellum (`--policy`, by default `moves-robust-s2`, the policy of `policy/`).
+
+```bash
+python benchmark/play.py --match mine,rules --player "mine=command:python my_brain.py" --seeds 8 --out runs/a   # two brains, one cerebellum
+python benchmark/play.py --match rules@moves-robust-s2,rules@walls-clean-s4 --seeds 8 --out runs/b                # one brain, two cerebellums
+python benchmark/play.py --match mine@walls-clean-s4,rules@walls-clean-s4 --player "mine=command:python my_brain.py" --seeds 8 --out runs/c
+```
+
+The names after `@` are those of `cerebellums` in [`../leaderboard.json`](../leaderboard.json) (the field `play`):
+`moves-robust-s2`, `walls-clean-s4` and `released`. `--cerebellum NAME=POLICY_DIR,MOVES.json,DOORS.json` adds one of
+your own for a run. In a game each robot is driven by its own policy, and its driver climbs only the crossings proven
+for that policy; a brain is given the map of its own robot. A competitor with `@` is recorded as
+`BRAIN-on-CEREBELLUM`, and every `.result.json` names, under `brain` and `cerebellum`, what each robot ran: the policy,
+its `moves.json` and `doors.json`, and whether it turns on the spot. A replay takes the cerebellums from there.
+
+A match ranks a layer only if the other one is the same for everyone: the tables of `analyse.py` compare competitors
+whatever they are, and it is the reader who must know which layer differed.
 
 ## The protocol of a player program
 
@@ -32,9 +53,14 @@ the newest observation last; `input` is the same written as one text. The game r
 `{"go": [x, y]}`, `{"go": [x, y], "gait": "walk"}` or `{"stand": true}`; anything else counts as standing and as an
 invalid answer. The simulation waits for the reply.
 
-In match 1, every reply was one run of the Claude Code command-line client in a sandbox, at medium effort and with no
-tools: `system` as its system prompt and `input` as its one message. A model that is called the same way gets exactly
-what the models of match 1 got.
+A reply comes back to the brain in `messages` as it was written, so keep it to the one JSON object. In match 2 a model
+once wrote its reasoning into a visible reply; the next prompts carried that text, and the safety classifier of the
+model's API refused some of them ([`../records/README.md`](../records/README.md)). A request that a model's service
+refuses is that brain's missing answer: return any reply without a JSON object, and the turn counts as invalid.
+
+In matches 1 and 2, every reply was one run of the Claude Code command-line client in a sandbox, at medium effort and
+with no tools: `system` as its system prompt and `input` as its one message. A model that is called the same way gets
+exactly what the models of those matches got.
 
 ## The onboard RGB camera track
 

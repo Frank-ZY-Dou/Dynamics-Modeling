@@ -1,7 +1,9 @@
 # wct_moves_robust_s2: the controller of match 1
 
 A depth-sensing locomotion policy for the Unitree G1 (29 joints), trained for the World Chase Tag arena. It drove both
-robots in every game of match 1. No licence has been chosen yet for these weights; they were trained with code under the
+robots in every game of match 1, and it is the default cerebellum (low-level controller) of this benchmark:
+`moves-robust-s2` after `@` in `benchmark/play.py`. A second one is in
+[`../policies/wct_walls_clean_s4`](../policies/wct_walls_clean_s4/MODEL_CARD.md). No licence has been chosen yet for these weights; they were trained with code under the
 Apache License 2.0, on motions made with tools under the same licence ([`../NOTICE`](../NOTICE)).
 
 | file | bytes | sha256 |

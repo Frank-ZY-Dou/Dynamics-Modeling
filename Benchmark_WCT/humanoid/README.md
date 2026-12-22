@@ -11,7 +11,7 @@
 | `moves.py` | what a policy can do at each platform: getting on, over and down, from many run-ups |
 | `doors.py` | how well the driver itself takes the robot over each platform, from anywhere, in 24 trials; the crossings a game may use |
 | `agents.py`, `llm.py` | what a player sees and may answer; the fixed rules; the text a language model gets |
-| `game.py` | a game under World Chase Tag rules, adapted to robots, and its referee |
+| `game.py` | a game under World Chase Tag rules, adapted to robots, and its referee; each robot can run under its own policy, with its own proven crossings |
 | `chase.py`, `match.py` | earlier stages: two robots steered by simple rules; the fixed-rule baseline |
 | `render.py`, `replay.py` | films and picture sheets on the CPU, every pixel a ray cast by MuJoCo |
 

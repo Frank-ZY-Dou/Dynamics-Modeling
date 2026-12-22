@@ -1,26 +1,47 @@
-# records: match 1
+# records: the recorded matches
 
-The 48 games of match 1 in the arena with walls: Haiku 5.5, Sonnet 5.5 and Opus 5.5 at medium effort, every pair both
-ways on seeds 0 to 7, played seed by seed. For every game `gNN_<chaser>_vs_<evader>_seed<S>`:
+| folder | layer compared | who played | games |
+|---|---|---|---|
+| `match1_wct_arena/` | brains | Haiku 5.5, Sonnet 5.5 and Opus 5.5 at medium effort; both robots under the cerebellum `moves-robust-s2` | 48 |
+| `match2_walls_clean_s4/` | brains | the same three, the same settings; both robots under the cerebellum `walls-clean-s4` | 48 |
+| `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
+| `rgb_seeker_vs_rules/` | brains, onboard RGB camera track | the track's brain without a model (`benchmark/seeker.py`) against the fixed rules; `moves-robust-s2` | 16 |
+
+Every match is a round robin in the arena with walls: every pair both ways on seeds 0 to 7, 30 s a game, played seed by
+seed. For every game `gNN_<chaser>_vs_<evader>_seed<S>`:
 
 | file | contents |
 |---|---|
-| `.result.json` | the outcome, the time, the closest approach, invalid answers, and each player's model, effort, answers, seconds and tokens |
-| `.decisions.jsonl` | every decision: the observation, the model's raw reply, the answer read from it |
-| `.calls.jsonl` | every call to a model: exit status, seconds, tokens, and what was done after a call that failed. A failed call was never taken for an answer; it was tried again |
+| `.result.json` | the outcome, the time, the closest approach, invalid answers, the brain and the cerebellum of each robot, and for a model its effort, answers, seconds and tokens |
+| `.decisions.jsonl` | every decision: the observation, the raw reply, the answer read from it |
+| `.calls.jsonl` | matches 1 and 2: every call to a model: exit status, seconds, tokens, and what was done after a call that failed. A failed call was never taken for an answer; it was tried again |
 | `.npz` | the states of both robots at 25 a second (`qpos`, float32) |
 
-`rgb_seeker_vs_rules/` holds the reference match of the onboard RGB camera track's brain without a model
-(`benchmark/seeker.py`) against the fixed rules: 16 games on seeds 0 to 7. A decision of the seeker has, under `shown`,
-what it was given: time, speed, the fate of its last answer and the SHA-256 of the picture's pixels; `reply` is its
-answer in the robot's own frame and `answer` the same as a point of the arena.
+**Match 2 was played in two jobs.** In game `g28_sonnet_vs_opus_seed4` Opus once wrote its reasoning into a visible reply
+(at 26.5 s). A reply is part of the next five prompts, and the safety classifier of the model's API then refused
+Opus's requests at decisions 56, 57 and 58 (`stop_reason` "refusal", category `reasoning_extraction`). The first two
+were answered on a second and a third try. The third was refused three times running, and the runner, which then took
+every failed call for a fault on the way, stopped the match after 32 finished games. Before the match went on, one
+rule was added for every model alike: a request that the API's classifier refuses three times running is the model's
+missing answer to that observation, so it counts as an invalid answer and the robot stands. The match then went on
+where it had stopped, with the answers already given: decision 58 was refused three more times and counts as invalid,
+the last two decisions were answered, and the game ended as an escape. No other game of either match had a refusal.
+The 32 games finished before the rule are not touched by it.
 
-`wct.mjb` is the compiled MuJoCo model the games were played in (MuJoCo 3.16.0); it contains the Unitree G1 robot model
-under Unitree's BSD 3-Clause licence ([`../LICENSES/BSD-3-Clause-Unitree.txt`](../LICENSES/BSD-3-Clause-Unitree.txt)).
-`tables/match1_wct_arena.md` holds the tables of [`../benchmark/analyse.py`](../benchmark/analyse.py):
+A competitor named `rules-on-walls-clean-s4` is the brain `rules` on the cerebellum `walls-clean-s4`. In the camera
+track, a decision of the seeker has, under `shown`, what it was given: time, speed, the fate of its last answer and the
+SHA-256 of the picture's pixels; `reply` is its answer in the robot's own frame and `answer` the same as a point of the
+arena.
+
+`wct.mjb` is the compiled MuJoCo model the games of a folder were played in (MuJoCo 3.16.0); it contains the Unitree G1
+robot model under Unitree's BSD 3-Clause licence
+([`../LICENSES/BSD-3-Clause-Unitree.txt`](../LICENSES/BSD-3-Clause-Unitree.txt)). `tables/` holds the tables of
+[`../benchmark/analyse.py`](../benchmark/analyse.py) for the two matches between brains:
 
 ```bash
 python benchmark/analyse.py records/match1_wct_arena --rules data/wct_moves_robust_s2/game_rules_vs_rules_plate_30s_wct_quad_walls.json
+python benchmark/analyse.py records/match2_walls_clean_s4 --rules data/wct_walls_clean_s4/game_rules_vs_rules_plate_30s_wct_quad_walls.json
 python benchmark/play.py --replay records/match1_wct_arena --out runs/replay       # every game again, checked state by state
+python benchmark/play.py --replay records/cerebellums_fixed_rules --out runs/replay_cerebellums
 python benchmark/film.py records/match1_wct_arena g34_sonnet_vs_opus_seed5          # a film of one game on the CPU
 ```

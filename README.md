@@ -19,8 +19,8 @@ Research code and open-source projects on dynamics modeling and simulation.
 - [**NDM Gym**](https://github.com/Frank-ZY-Dou/ndm-gym) — Neural world models for humanoid control: SuperTrack
   and SuperMimic on one Isaac Lab + MuJoCo Warp pipeline for the Unitree G1, with MLP or
   [RigidFormer](https://frank-zy-dou.github.io/projects/RigidFormer/) world models.
-- [**Benchmark_WCT**](Benchmark_WCT/) — Two language models steer identical Unitree G1 robots through a chase-tag arena.
-  Includes 48 recorded games, offline replay, the controller and a rendered match.
+- [**Benchmark_WCT**](Benchmark_WCT/) — Humanoid chase tag as a benchmark for both layers: the brain (the high-level controller,
+  such as a language model) and the cerebellum (the low-level controller). With recorded games, offline replay and a leaderboard.
 - [**Differentiable SuperDex**](https://github.com/Frank-ZY-Dou/differentiable-superdex) — A fork of Meta's
   [Project SuperDex](https://github.com/facebookresearch/project_superdex) whose contact-first physics engine
   is made differentiable: the discrete adjoint through frictional contact for rigid, articulated, soft and rod

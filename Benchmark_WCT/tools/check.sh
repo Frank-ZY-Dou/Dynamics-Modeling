@@ -3,16 +3,19 @@
 #
 #   bash tools/check.sh
 #
-# 1. the policy is the one that played (policy/SHA256SUMS); 2. every Python and shell script parses; 3. the arena model
-# passes its static check; 4. the tables of match 1 come out again from the records; 5. the leaderboard is what the
-# records give.  Needs bash, coreutils and Python 3.10 or later; no packages.  Exit status 0 only if everything passes.
+# 1. the policies are the ones that played (policy/SHA256SUMS, policies/*/SHA256SUMS); 2. every Python and shell script
+# parses; 3. the arena model passes its static check; 4. the tables of the matches come out again from the records;
+# 5. the leaderboard is what the records give.  Needs bash, coreutils and Python 3.10 or later; no packages.  Exit
+# status 0 only if everything passes.
 set -u
 cd "$(dirname "$0")/.." || exit 2
 PY=${PYTHON:-python3}
 bad=0
 say() { printf '%-6s %s\n' "$1" "$2"; [ "$1" = ok ] || bad=$((bad + 1)); }
 
-if ( cd policy && sha256sum -c --quiet SHA256SUMS > /dev/null 2>&1 ); then say ok "policy/SHA256SUMS"; else say FAIL "policy/SHA256SUMS"; fi
+for sums in policy/SHA256SUMS policies/*/SHA256SUMS; do
+  if ( cd "$(dirname "$sums")" && sha256sum -c --quiet SHA256SUMS > /dev/null 2>&1 ); then say ok "$sums"; else say FAIL "$sums"; fi
+done
 
 count=0 broken=""
 while IFS= read -r file; do
@@ -27,13 +30,16 @@ if [ -z "$broken" ]; then say ok "syntax of $count scripts"; else say FAIL "synt
 
 if "$PY" -I -B arena/check_arena.py > /dev/null 2>&1; then say ok "arena model, static check"; else say FAIL "arena model, static check"; fi
 
-if diff <("$PY" -I -B benchmark/analyse.py records/match1_wct_arena \
-            --rules data/wct_moves_robust_s2/game_rules_vs_rules_plate_30s_wct_quad_walls.json 2>&1) \
-        records/tables/match1_wct_arena.md > /dev/null; then
-  say ok "the tables of match 1 come out again"
-else
-  say FAIL "the tables differ from records/tables/match1_wct_arena.md"
-fi
+tables() {                                            # $1: the records of a match, $2: the data of the cerebellum it was played under
+  if diff <("$PY" -I -B benchmark/analyse.py "records/$1" --rules "data/$2/game_rules_vs_rules_plate_30s_wct_quad_walls.json" 2>&1) \
+          "records/tables/$1.md" > /dev/null; then
+    say ok "the tables of records/$1 come out again"
+  else
+    say FAIL "the tables differ from records/tables/$1.md"
+  fi
+}
+tables match1_wct_arena wct_moves_robust_s2
+if [ -d records/match2_walls_clean_s4 ]; then tables match2_walls_clean_s4 wct_walls_clean_s4; fi
 
 if "$PY" -I -B benchmark/leaderboard.py --check > /dev/null 2>&1; then say ok "LEADERBOARD.md is what the records give"
 else say FAIL "LEADERBOARD.md is out of date: run python benchmark/leaderboard.py"; fi

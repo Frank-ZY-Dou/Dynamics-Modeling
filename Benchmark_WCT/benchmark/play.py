@@ -3,18 +3,30 @@
 
     python benchmark/play.py --match rules,echo --seeds 2 --out runs/first
     python benchmark/play.py --match mine,rules --player "mine=command:python examples/command_player.py" --seeds 8 --out runs/mine
+    python benchmark/play.py --match rules@moves-robust-s2,rules@walls-clean-s4 --seeds 8 --out runs/cerebellums
     python benchmark/play.py --replay records/match1_wct_arena --out runs/replay [--games g34_sonnet_vs_opus_seed5]
 
-A game is a game of match 1: the arena with its boundary walls (arena/wct_quad_walls.xml), the policy in policy/ at the
-controls of both robots, the crossings its driver has proven (data/wct_moves_robust_s2/doors.json), the chaser on the
-Starter Plate, 30 s, and an answer from each player every 0.5 s of simulated time.  The simulation waits for both
-answers, so how long a player thinks changes nothing but what it decides.
+A game is a game of match 1: the arena with its boundary walls (arena/wct_quad_walls.xml), the chaser on the Starter
+Plate, 30 s, and an answer from each brain every 0.5 s of simulated time.  The simulation waits for both answers, so
+how long a brain thinks changes nothing but what it decides.  Unless told otherwise both robots run under the
+low-level controller of match 1: the policy in policy/ with the crossings its driver has proven
+(data/wct_moves_robust_s2/doors.json).
 
 Players (--match names them; a name of --player gives its kind, the names rules, echo and seeker need none):
   rules              the fixed rules of humanoid/agents.py; they know where both robots are, in either track
   echo               the same rules, but through the text a language model gets and the parsing of its reply
   seeker             --track rgb: looks for the other robot's colour in the picture (benchmark/seeker.py)
   NAME=command:CMD   a program of your own that gets what its track gives and answers (benchmark/players.py)
+
+Low-level controllers (cerebellums).  Every competitor of --match is BRAIN or BRAIN@CEREBELLUM.  With @ it runs under
+the named low-level controller, so the two robots of a game can run under different ones: a match such as
+`rules@moves-robust-s2,rules@walls-clean-s4` compares two of them under the same brain, and
+`mine@moves-robust-s2,mine@walls-clean-s4` does it under yours.  Without @ a competitor runs under the default one
+(--policy).  The names are those of leaderboard.json (`cerebellums`, the field `play`):
+  moves-robust-s2    the policy in policy/, which played match 1 (the default)
+  walls-clean-s4     the policy in policies/wct_walls_clean_s4/, which played match 2
+  released           Super Visual Mimic's own policy, as its authors released it
+`--cerebellum NAME=POLICY_DIR,MOVES.json,DOORS.json` adds one of your own for this run; it must turn on the spot.
 
 Tracks (--track): `global`, the default: a brain is told where both robots are and gets the map (brief.py).  `rgb`: a
 brain gets only the picture from its robot's own camera and answers in its robot's own frame (rgb.py).
@@ -25,13 +37,14 @@ states.  On x86-64 Linux with the versions of requirements.txt the replay is exa
 differ, and the first decision where it does is reported.
 
 Into OUT, for every game: <label>.result.json, <label>.decisions.jsonl, and <label>.npz with the states at 25 a second;
-then match.md, the tables of benchmark/analyse.py.
+then match.md, the tables of benchmark/analyse.py, and wct.mjb, the model the games were played in (for film.py).
 """
 from __future__ import annotations
 
 import argparse
 import json
 import multiprocessing
+import os
 import re
 import subprocess
 import sys
@@ -45,12 +58,44 @@ ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "humanoid"), str(HERE)]
 
 ARENA = ROOT / "arena" / "wct_quad_walls.xml"
-POLICY = ROOT / "policy"
-DOORS = ROOT / "data" / "wct_moves_robust_s2" / "doors.json"
-MOVES = ROOT / "data" / "wct_moves_robust_s2" / "moves.json"
-RULES = ROOT / "data" / "wct_moves_robust_s2" / "game_rules_vs_rules_plate_30s_wct_quad_walls.json"
-RELEASED = ROOT / "data" / "released_policy"                  # the same measurements for Super Visual Mimic's own policy
+ENTRIES = ROOT / "leaderboard.json"                           # its `cerebellums`: the low-level controllers by name
+DEFAULT = "moves-robust-s2"                                   # the one that played match 1: policy/
+RULES = "game_rules_vs_rules_plate_30s_wct_quad_walls.json"   # beside a controller's doors.json: the fixed rules under it
 ASSETS = ROOT / "third_party" / "svm" / "assets"
+
+
+def cerebellum(name, policy, moves, doors, spot_turns):
+    """A low-level controller as a game needs it: its policy (None: the released one), its measured moves and the
+    crossings its driver has proven, and whether it turns on the spot."""
+    return {"name": name, "policy": None if policy is None else str(policy), "moves": str(moves), "doors": str(doors),
+            "spot_turns": bool(spot_turns)}
+
+
+def registered():
+    """The low-level controllers of leaderboard.json, by the names they play under."""
+    found = {}
+    for entry in json.loads(ENTRIES.read_text())["cerebellums"].values():
+        data = ROOT / entry["data"]
+        found[entry["play"]] = cerebellum(entry["play"], ROOT / entry["policy"] if entry["policy"] else None,
+                                          data / "moves.json", data / "doors.json", entry["spot_turns"])
+    return found
+
+
+def recorded_under(told, given):
+    """The low-level controller a recorded game names (`told`: what kept() wrote of it): the one given for its name with
+    --cerebellum, else the files the record names, which lie in this folder unless they were the player's own."""
+    if told["name"] in given:
+        return given[told["name"]]
+    here = lambda path: str(ROOT / path) if not Path(path).is_absolute() and (ROOT / path).exists() else path
+    side = cerebellum(told["name"], None if told["policy"] == "released" else here(told["policy"]), here(told["moves"]),
+                      here(told["doors"]), told["spot_turns"])
+    lost = [path for path in (side["policy"], side["moves"], side["doors"]) if path is not None and not Path(path).exists()]
+    if lost:
+        raise FileNotFoundError(f"the low-level controller `{told['name']}` of the record is not here ({', '.join(lost)}): "
+                                f"give --cerebellum {told['name']}=POLICY_DIR,MOVES.json,DOORS.json")
+    return side
+
+
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,31}")         # player names become part of file names: no _ . / or spaces
 FPS = 25
 
@@ -86,8 +131,8 @@ def game_job(job):
     import rgb
     import seeker
     import svm
-    out, label, index, chaser, evader, seed, kinds, recorded, settings = job
-    out, rows, track = Path(out), {}, settings["track"]
+    out, label, index, chaser, evader, seed, kinds, recorded, settings, entry = job
+    out, rows, track, sides = Path(out), {}, settings["track"], entry["cerebellum"]
     if recorded:
         track = json.loads((Path(recorded) / f"{label}.result.json").read_text()).get("track", "global")
         for line in open(Path(recorded) / f"{label}.decisions.jsonl"):
@@ -95,7 +140,8 @@ def game_job(job):
             rows.setdefault(row["player"], []).append(row)
     programs, made = [], {}
 
-    def register(role, name, lens):
+    def register(role, lens):
+        name = entry["brain"][role]
         kind = kinds.get(name, name)
         pictures = out / "pictures" / label if settings["keep_pictures"] else None
         eyes = lambda reply, context: rgb.RgbPlayer(reply, role, context["seconds"], context["world"], lens, keep=pictures)
@@ -126,22 +172,36 @@ def game_job(job):
         game.PLAYERS[key] = {role: remembered}
         return key
 
+    one = sides["chaser"] == sides["evader"]                 # both robots under the same low-level controller
+    kept = lambda c: {"name": c["name"], "policy": named(c["policy"]) or "released", "moves": named(c["moves"]),
+                      "doors": named(c["doors"]), "spot_turns": c["spot_turns"]}
     result = {"label": label, "field": "wct", "track": track, "index": index, "chaser": chaser, "evader": evader, "seed": seed,
               "brief": 2 if track == "global" else None, "arena": Path(settings["arena"]).stem,
-              "policy": named(settings["policy"]) or "released", "doors": named(settings["doors"]), "trials": {}}
+              "policy": kept(sides["chaser"])["policy"] if one else None, "doors": kept(sides["chaser"])["doors"] if one else None,
+              "brain": entry["brain"], "cerebellum": {role: kept(side) for role, side in sides.items()}, "trials": {}}
     try:
-        release = svm.Release(settings["assets"], settings["policy"])
-        lens = release.meta["camera"]
-        roles = {game.CHASER: register(game.CHASER, chaser, lens), game.EVADER: register(game.EVADER, evader, lens)}
-        summary, world, states, decisions = game.play(release, settings["moves"], seed, roles, "plate", 0.30, settings["seconds"],
-                                                      spot_turns=settings["spot_turns"], arena=settings["arena"],
-                                                      proven=settings["doors"])
+        loaded = {}
+        for side in sides.values():                          # one policy is loaded once, whoever runs under it
+            if side["policy"] not in loaded:
+                loaded[side["policy"]] = svm.Release(settings["assets"], side["policy"])
+        each = lambda key: {role: sides[role][key] for role in (game.CHASER, game.EVADER)}
+        release = {role: loaded[sides[role]["policy"]] for role in (game.CHASER, game.EVADER)}
+        lens = release[game.CHASER].meta["camera"]
+        roles = {game.CHASER: register(game.CHASER, lens), game.EVADER: register(game.EVADER, lens)}
+        summary, world, states, decisions = game.play(release, each("moves"), seed, roles, "plate", 0.30, settings["seconds"],
+                                                      spot_turns=each("spot_turns"), arena=settings["arena"],
+                                                      proven=each("doors"))
         for role, player in made.items():                   # what a brain of the camera track was given, turn by turn
             if hasattr(player, "shown"):
                 for row, shown in zip([r for r in decisions if r["player"] == role], player.shown, strict=True):
                     row["shown"] = shown
         summary["players"] = {"chaser": chaser, "evader": evader}
         result["summary"] = summary
+        if not (out / "wct.mjb").exists():                  # the model the games were played in, the same for all: for film.py
+            import mujoco
+            part = out / f".wct.{os.getpid()}.mjb"
+            mujoco.mj_saveModel(world.model, str(part))
+            os.replace(part, out / "wct.mjb")
         np.savez_compressed(out / f"{label}.npz", qpos=states.astype(np.float32), fps=25)
         with open(out / f"{label}.decisions.jsonl", "w") as file:
             for row in decisions:
@@ -190,17 +250,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0], epilog=__doc__.split("\n", 2)[2],
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", required=True)
-    parser.add_argument("--match", help="players of a round robin, comma separated: every pair, each way, on the same seeds")
+    parser.add_argument("--match", help="competitors of a round robin, comma separated: every pair, each way, on the same "
+                        "seeds; each is BRAIN or BRAIN@CEREBELLUM")
+    parser.add_argument("--cerebellum", action="append", default=[], help="NAME=POLICY_DIR,MOVES.json,DOORS.json: a low-level "
+                        "controller of your own, to name after @ or for --policy (it must turn on the spot)")
     parser.add_argument("--player", action="append", default=[], help="NAME=KIND, for example mine=command:'python my.py'")
     parser.add_argument("--seeds", type=int, default=8, help="games of every pair and way")
     parser.add_argument("--replay", help="a folder of recorded games (records/match1_wct_arena): play them again")
     parser.add_argument("--games", default="", help="with --replay: only these labels, comma separated")
     parser.add_argument("--assets", default=str(ASSETS), help="the files of humanoid/fetch_svm.py (third_party/svm/assets)")
-    parser.add_argument("--policy", default=str(POLICY), help="a policy directory (policy.onnx and meta.json) of a policy "
-                        "that turns on the spot (commands 12 and 13), as policy/ does; --policy released for the policy of "
-                        "Super Visual Mimic itself, which does not, with its moves and doors of data/released_policy")
-    parser.add_argument("--doors", default=str(DOORS), help="doors.json measured for that policy (humanoid/doors.py)")
-    parser.add_argument("--moves", default=str(MOVES), help="moves.json measured for that policy (humanoid/moves.py)")
+    parser.add_argument("--policy", default=DEFAULT, help="the low-level controller of every competitor without @: a name "
+                        f"(default {DEFAULT}; --policy released for the policy of Super Visual Mimic itself), or a policy "
+                        "directory (policy.onnx and meta.json) of a policy that turns on the spot (commands 12 and 13), with "
+                        "--moves and --doors")
+    parser.add_argument("--doors", help="doors.json measured for the policy of --policy (humanoid/doors.py)")
+    parser.add_argument("--moves", help="moves.json measured for the policy of --policy (humanoid/moves.py)")
     parser.add_argument("--seconds", type=float, default=30.0)
     parser.add_argument("--track", choices=("global", "rgb"), default="global", help="what a brain is given: where both robots "
                         "are and the map (global), or only the picture from its robot's own camera (rgb)")
@@ -217,13 +281,30 @@ def main():
         if here == there or there in here.parents or here in there.parents:
             parser.error("--out must lie outside the recorded games of --replay, which it would overwrite")
     out.mkdir(parents=True, exist_ok=True)
-    released = args.policy == "released"
-    if released:                                          # its own measurements unless others are given
-        args.doors = str(RELEASED / "doors.json") if args.doors == str(DOORS) else args.doors
-        args.moves = str(RELEASED / "moves.json") if args.moves == str(MOVES) else args.moves
-    settings = {"assets": args.assets, "policy": None if released else args.policy, "doors": args.doors, "moves": args.moves,
-                "spot_turns": not released, "track": args.track, "keep_pictures": args.keep_pictures,
-                "arena": str(ARENA), "seconds": args.seconds}
+    settings = {"assets": args.assets, "track": args.track, "keep_pictures": args.keep_pictures, "arena": str(ARENA),
+                "seconds": args.seconds}
+    registry, given = registered(), {}
+    for spec in args.cerebellum:
+        name, _, files = spec.partition("=")
+        if not NAME.fullmatch(name) or len(files.split(",")) != 3 or name in registry or name in given:
+            parser.error(f"--cerebellum NAME=POLICY_DIR,MOVES.json,DOORS.json, with a name of its own (taken: {', '.join(registry)})")
+        folder, moves, doors = files.split(",")
+        lost = [path for path in (Path(folder) / "policy.onnx", Path(folder) / "meta.json", Path(moves), Path(doors)) if not path.is_file()]
+        if lost:
+            parser.error(f"--cerebellum {name}: no {', '.join(map(str, lost))}")
+        given[name] = cerebellum(name, folder, moves, doors, True)
+    registry.update(given)
+    if args.policy in registry:                               # the default low-level controller: for those without @
+        default = dict(registry[args.policy])                 # its own measurements unless others are given
+        default.update({key: value for key, value in (("moves", args.moves), ("doors", args.doors)) if value})
+    elif not (Path(args.policy) / "policy.onnx").is_file():
+        parser.error(f"--policy {args.policy}: neither a low-level controller by name ({', '.join(registry)}) nor a "
+                     "directory with policy.onnx")
+    elif not (args.moves and args.doors):
+        parser.error("--policy with a directory needs --moves and --doors, measured for that policy (humanoid/moves.py, "
+                     "humanoid/doors.py)")
+    else:
+        default = cerebellum(Path(args.policy).resolve().name, args.policy, args.moves, args.doors, True)
     kinds = dict(spec.split("=", 1) for spec in args.player)
     if args.replay:
         chosen = set(filter(None, args.games.split(",")))
@@ -235,23 +316,40 @@ def main():
                 parser.error(f"{f}: its label does not match its file name or its game")
             if chosen and r["label"] not in chosen:
                 continue
-            jobs.append((str(out), r["label"], int(r["index"]), r["chaser"], r["evader"], int(r["seed"]), {}, args.replay, settings))
+            told = r.get("cerebellum") or {}                # the low-level controllers the record names; else the default
+            try:
+                entry = {"brain": r.get("brain") or {"chaser": r["chaser"], "evader": r["evader"]},
+                         "cerebellum": {role: recorded_under(told[role], given) if role in told else default
+                                        for role in ("chaser", "evader")}}
+            except FileNotFoundError as error:
+                parser.error(f"{f.name}: {error}")
+            jobs.append((str(out), r["label"], int(r["index"]), r["chaser"], r["evader"], int(r["seed"]), {}, args.replay, settings,
+                         entry))
         missing = chosen - {job[1] for job in jobs}
         if missing:
             parser.error(f"not in {args.replay}: {', '.join(sorted(missing))}")
         if not jobs:
             parser.error(f"no recorded games in {args.replay}")
     elif args.match:
-        names = args.match.split(",")
-        if len(names) < 2 or len(set(names)) != len(names) or not all(NAME.fullmatch(n) for n in names):
-            parser.error("--match needs two or more different names of letters, digits and hyphens")
+        entered = {}                                        # name in the records -> its brain and its low-level controller
+        for spec in args.match.split(","):
+            brain, at, under = spec.partition("@")
+            if not NAME.fullmatch(brain) or (at and under not in registry):
+                parser.error(f"--match {spec}: BRAIN or BRAIN@CEREBELLUM, names of letters, digits and hyphens; "
+                             f"low-level controllers: {', '.join(registry)}")
+            entered[f"{brain}-on-{under}" if at else brain] = {"brain": brain, "cerebellum": registry[under] if at else default}
+        names = list(entered)
+        if len(names) < 2 or len(names) != len(args.match.split(",")):
+            parser.error("--match needs two or more different competitors")
         if args.seeds < 1:
             parser.error("--seeds must be at least 1")
         given = ("rules", "echo") if args.track == "global" else ("rules", "seeker")
-        unknown = [n for n in names if n not in given and n not in kinds]
+        unknown = sorted({e["brain"] for e in entered.values() if e["brain"] not in given and e["brain"] not in kinds})
         if unknown:
             parser.error(f"say what kind of player {', '.join(unknown)} is: --player NAME=command:CMD")
-        jobs = [(str(out), label_of(i, c, e, s), i, c, e, s, kinds, None, settings)
+        jobs = [(str(out), label_of(i, c, e, s), i, c, e, s, kinds, None, settings,
+                 {"brain": {"chaser": entered[c]["brain"], "evader": entered[e]["brain"]},
+                  "cerebellum": {"chaser": entered[c]["cerebellum"], "evader": entered[e]["cerebellum"]}})
                 for i, (c, e, s) in enumerate(round_robin(names, args.seeds))]
     else:
         parser.error("give --match or --replay")
@@ -266,8 +364,9 @@ def main():
         print(f"{r['label']:34s} {state}")
     analysed = True
     if len(failed) < len(results):
-        default = (named(args.policy), named(args.doors)) == (named(POLICY), named(DOORS))
-        rules = ["--rules", str(RULES)] if default and args.seconds == 30.0 else []      # the fixed rules of this policy
+        doors = {side["doors"] for job in jobs for side in job[9]["cerebellum"].values()}
+        beside = Path(next(iter(doors))).parent / RULES     # one low-level controller for all: the fixed rules under it
+        rules = ["--rules", str(beside)] if len(doors) == 1 and beside.is_file() and args.seconds == 30.0 else []
         tables = subprocess.run([sys.executable, str(HERE / "analyse.py"), str(out), *rules], capture_output=True, text=True)
         analysed = tables.returncode == 0
         (out / "match.md").write_text(tables.stdout)

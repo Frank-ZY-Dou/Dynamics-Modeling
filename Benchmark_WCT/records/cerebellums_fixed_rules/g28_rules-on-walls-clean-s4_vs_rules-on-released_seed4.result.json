@@ -1,0 +1,123 @@
+{
+ "label": "g28_rules-on-walls-clean-s4_vs_rules-on-released_seed4",
+ "field": "wct",
+ "track": "global",
+ "index": 28,
+ "chaser": "rules-on-walls-clean-s4",
+ "evader": "rules-on-released",
+ "seed": 4,
+ "brief": 2,
+ "arena": "wct_quad_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/moves.json",
+   "doors": "data/wct_walls_clean_s4/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/moves.json",
+   "doors": "data/released_policy/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 4,
+  "players": {
+   "chaser": "rules-on-walls-clean-s4",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   4.9,
+   1.0
+  ],
+  "outcome": "tag",
+  "seconds": 29.16,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    3.76,
+    1.37,
+    0.7
+   ],
+   "evader": [
+    3.88,
+    1.08,
+    0.75
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.04,
+   "evader": 1.14
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 2,
+    "brake": 1,
+    "slow": 25
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 11.44
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 1
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 0,
+      "what": "down",
+      "where": 180
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 730,
+      "what": "stuck",
+      "where": [
+       6.446215502230617,
+       3.0303823352937846
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.36
+ }
+}

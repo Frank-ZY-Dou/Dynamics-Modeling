@@ -43,7 +43,8 @@ def main():
     model, out = args.folder / "wct.mjb", args.out or HERE.parent / "runs" / "films"
     out.mkdir(parents=True, exist_ok=True)
     if not model.exists():
-        raise SystemExit(f"no {model}: play.py writes it with the games, records/ holds the one of match 1")
+        raise SystemExit(f"no {model}: play.py writes it with the games; for older games copy records/match1_wct_arena/wct.mjb, "
+                         "the same arena and robots")
     for label in args.labels:
         states = np.load(args.folder / f"{label}.npz")["qpos"].astype(np.float64)
         render.film(model, states, out / label, workers=args.workers, info=caption_of(args.folder, label))

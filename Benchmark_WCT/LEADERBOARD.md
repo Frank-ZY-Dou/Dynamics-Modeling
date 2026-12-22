@@ -5,11 +5,12 @@ Benchmark_WCT has two layers, and every entry names both.
 | | what it is | what it does | examples |
 |---|---|---|---|
 | **Brain** | the high-level controller | reads where both robots are every 0.5 s and answers where its robot should go | a language model, an agent, any program |
-| **Cerebellum** | the low-level controller | turns "go there" into 29 joint targets at 50 Hz, and brings the crossings its driver has proven | [`policy/`](policy), Super Visual Mimic's released policy |
+| **Cerebellum** | the low-level controller | turns "go there" into 29 joint targets at 50 Hz, and brings the crossings its driver has proven | [`policy/`](policy), [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4), Super Visual Mimic's released policy |
 
-A brain is compared with other brains on the same cerebellum and in the same track: a track says what a brain is given.
-A cerebellum is measured under the same reference brain. Both kinds of entry are welcome as pull requests: see
-[Enter a brain](#enter-a-brain) and [Enter a cerebellum](#enter-a-cerebellum).
+Either layer can be what is tested. A brain is compared with other brains on the same cerebellum and in the same track:
+a track says what a brain is given. A cerebellum is compared with other cerebellums under the same brain, each robot
+running its own, and it is measured alone under the reference brain. Both kinds of entry are welcome as pull requests:
+see [Enter a brain](#enter-a-brain) and [Enter a cerebellum](#enter-a-cerebellum).
 
 <!-- tables: written by benchmark/leaderboard.py; do not edit by hand -->
 
@@ -24,7 +25,17 @@ A track is what a brain is given. Entries of different tracks are not compared.
 
 ## Brains
 
-Matches between brains on one cerebellum. Ranks hold within a match: the numbers depend on who played.
+The high-level controllers. In a match between brains both robots run under one cerebellum, so that a difference is a difference in the decisions. Ranks hold within a match: the numbers depend on who played.
+
+### Brains across cerebellums
+
+Wins of every brain under each cerebellum: tags as chaser plus escapes as evader, of the games that did not end in a fall. A brain whose rank holds from one column to the next owes it to its decisions, not to one body.
+
+| brain (high-level controller) | under `wct_moves_robust_s2` (Match 1) | under `wct_walls_clean_s4` (Match 2) | all |
+|---|---|---|---|
+| **Claude Opus 5.5** | 18 of 32 | 17 of 31 | 35 of 63 |
+| **Claude Haiku 5.5** | 20 of 31 | 14 of 31 | 34 of 62 |
+| **Claude Sonnet 5.5** | 9 of 31 | 16 of 32 | 25 of 63 |
 
 ### Match 1: track Global information, cerebellum `wct_moves_robust_s2`
 
@@ -36,6 +47,16 @@ Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; playe
 | 2 | **Claude Opus 5.5** | medium effort, no tools, one model call per answer | 18 of 32 | 5 of 16 | 13 of 16 | 0 | 0 |
 | 3 | **Claude Sonnet 5.5** | medium effort, no tools, one model call per answer | 9 of 31 | 2 of 16 | 7 of 15 | 0 | 0 |
 
+### Match 2: track Global information, cerebellum `wct_walls_clean_s4`
+
+Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Records: [`records/match2_walls_clean_s4`](records/match2_walls_clean_s4).
+
+| rank | brain (high-level controller) | settings | wins | tags as chaser | not tagged as evader | own falls | invalid answers |
+|---|---|---|---|---|---|---|---|
+| 1 | **Claude Opus 5.5** | medium effort, no tools, one model call per answer | 17 of 31 | 7 of 16 | 10 of 15 | 0 | 1 |
+| 2 | **Claude Sonnet 5.5** | medium effort, no tools, one model call per answer | 16 of 32 | 5 of 16 | 11 of 16 | 0 | 0 |
+| 3 | **Claude Haiku 5.5** | medium effort, no tools, one model call per answer | 14 of 31 | 4 of 15 | 10 of 16 | 1 | 0 |
+
 ### Reference match against the fixed rules: track Global information
 
 Every brain can play this one, offline or not: both roles against the reference brain on seeds 0 to 7, arena with walls, 30 s (`--match BRAIN,rules --seeds 8`, 16 games). The same opponent and the same seeds for everyone.
@@ -43,6 +64,7 @@ Every brain can play this one, offline or not: both roles against the reference 
 | brain (high-level controller) | cerebellum (low-level controller) | settings | tags as chaser, of 8 | not tagged as evader, of 8 | own falls | records |
 |---|---|---|---|---|---|---|
 | Fixed rules (the reference brain) against itself | `wct_moves_robust_s2` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 8 | 6 of 8 | 0 | [`data/wct_moves_robust_s2`](data/wct_moves_robust_s2) |
+| Fixed rules (the reference brain) against itself | `wct_walls_clean_s4` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 5 of 8 | 3 of 8 | 0 | [`data/wct_walls_clean_s4`](data/wct_walls_clean_s4) |
 | Fixed rules (the reference brain) against itself | Super Visual Mimic, released policy | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 2 | 0 of 2 | 6 | [`data/released_policy`](data/released_policy) |
 
 ### Reference match against the fixed rules: track Onboard RGB camera
@@ -55,17 +77,43 @@ Every brain can play this one, offline or not: both roles against the reference 
 
 ## Cerebellums
 
-The reference brain on both sides, the chaser on the Starter Plate, 30 s, 64 games without the boundary walls and 64 with them. Tags and falls of 64: a cerebellum that falls decides games that the brains should decide.
+The low-level controllers. A cerebellum is measured in two ways: alone, with the reference brain on both sides, and against another cerebellum, each robot under its own and one brain on both sides.
 
-| cerebellum (low-level controller) | what | no walls: tags / falls | with walls: tags / falls | crossings proven | weights |
-|---|---|---|---|---|---|
-| **`wct_moves_robust_s2`** | Super Visual Mimic's network retrained for this arena, with turns on the spot ([model card](policy/MODEL_CARD.md)) | 26 / 0 of 64 | 31 / 1 of 64 | 3 of 23 | [`policy/`](policy) |
-| **Super Visual Mimic, released policy** | as its authors released it; `--policy released` | 19 / 11 of 64 | 7 / 50 of 64 | 0 of 21 | fetched by `humanoid/fetch_svm.py` |
+### Each cerebellum under the reference brain
+
+The fixed rules on both sides, both robots under the same cerebellum, the chaser on the Starter Plate, 30 s, 64 games without the boundary walls and 64 with them. Tags and falls of 64: a cerebellum that falls decides games that the brains should decide. Crossings proven: the platform crossings its driver made from anywhere at least 9 times in 10, with at most 1 fall in 20.
+
+| cerebellum (low-level controller) | name after `@` | what | no walls: tags / falls | with walls: tags / falls | crossings proven | weights |
+|---|---|---|---|---|---|---|
+| **`wct_moves_robust_s2`** | `moves-robust-s2` | Super Visual Mimic's network retrained for this arena, with turns on the spot ([model card](policy/MODEL_CARD.md)) | 26 / 0 of 64 | 31 / 1 of 64 | 3 of 23 | [`policy/`](policy) |
+| **`wct_walls_clean_s4`** | `walls-clean-s4` | the same network trained on clips with walls beside the way, without randomized motor gains and pushes ([model card](policies/wct_walls_clean_s4/MODEL_CARD.md)) | 35 / 1 of 64 | 38 / 0 of 64 | 2 of 22 | [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4) |
+| **Super Visual Mimic, released policy** | `released` | as its authors released it; it does not turn on the spot | 19 / 11 of 64 | 7 / 50 of 64 | 0 of 21 | fetched by `humanoid/fetch_svm.py` |
+
+### Cerebellum match 1: cerebellum against cerebellum
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules`](records/cerebellums_fixed_rules).
+
+| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 25 of 32 | 12 of 16 | 6 of 16 | 7 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 16 of 32 | 6 of 16 | 3 of 16 | 7 | 0 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 7 of 32 | 2 of 16 | 5 of 16 | 0 | 14 |
+
+Pair by pair, the same games:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
+|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 7 | 0 | 0 | 1 |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 4 | 4 | 0 | 0 |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 2 | 5 | 0 | 1 |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 2 | 6 | 0 |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 0 | 6 | 0 |
 
 <!-- end of tables -->
 
-A win is a tag as chaser or an escape as evader. A game that ends in a fall counts for neither side and is left out of
-both totals. The full tables of a match, with intervals and tests, come from
+A win is a tag as chaser or an escape as evader. Between brains, a game that ends in a fall counts for neither side
+and is left out of both totals; between cerebellums, a fall is the loss of the one that fell. The full tables of a match, with intervals and tests, come from
 [`benchmark/analyse.py`](benchmark/analyse.py).
 
 ## Enter a brain
@@ -90,7 +138,8 @@ both totals. The full tables of a match, with intervals and tests, come from
    own system text and turns.
 
 What gets checked: `python benchmark/play.py --replay records/NAME_vs_rules --out runs/verify` must replay every game
-exactly. That proves the recorded answers give the recorded games on the stated cerebellum. It cannot prove what
+exactly. That proves the recorded answers give the recorded games on the stated cerebellum: every record names the
+cerebellum of each robot. It cannot prove what
 produced the answers, so the description in step 5 matters.
 
 ## Enter a cerebellum
@@ -108,16 +157,32 @@ produced the answers, so the description in step 5 matters.
    python humanoid/game.py --moves runs/NAME/moves.json --doors runs/NAME/doors.json --out runs/NAME --policy DIR --spot-turns --chases 64 --workers 16 --arena arena/wct_quad_walls.xml
    ```
 
-3. Copy `moves.json`, `doors.json` and the two `game_rules_vs_rules_*.json` from `runs/NAME/` to `data/NAME/`, add the
-   cerebellum to [`leaderboard.json`](leaderboard.json) and run `python benchmark/leaderboard.py`.
-4. Open a pull request. Add the weights if you may share them, or say where they are; a cerebellum whose weights
-   nobody can get is listed as such.
+3. Put it in this folder: `policy.onnx` and `meta.json` into `policies/NAME/`, and `moves.json`, `doors.json` and the two
+   `game_rules_vs_rules_*.json` from `runs/NAME/` into `data/NAME/`. Add it to `cerebellums` in
+   [`leaderboard.json`](leaderboard.json), with `"policy": "policies/NAME"`, `"data": "data/NAME"`, `"spot_turns": true`
+   and, as `play`, the name it plays under (letters, digits and hyphens).
+4. Play it against the cerebellums on the board, each robot under its own and the reference brain on both sides, 8
+   seeds for every pair and way:
 
-Brains can then be played on it: `python benchmark/play.py --policy DIR --moves data/NAME/moves.json --doors data/NAME/doors.json ...`.
+   ```bash
+   python benchmark/play.py --match rules@NAME,rules@moves-robust-s2,rules@walls-clean-s4 --seeds 8 --out records/NAME_vs_cerebellums
+   ```
+
+   Add that folder to `duels` in `leaderboard.json` and run `python benchmark/leaderboard.py`.
+5. Open a pull request. Add the weights if you may share them, or say where they are; a cerebellum whose weights
+   nobody can get is listed as such, and its matches cannot be replayed by others.
+
+Brains can then be played on it, `python benchmark/play.py --policy NAME ...`, and against a brain on another one,
+`--match mine@NAME,mine@moves-robust-s2`.
 
 ## Rules for entries
 
 - The arena with its boundary walls, the chaser on the Starter Plate, 30 s, an answer every 0.5 s, seeds 0 to 7.
+- Between brains both robots run under one cerebellum; between cerebellums both are steered by one brain. An entry that
+  changes both at once is welcome in `records/`, but it ranks neither layer.
 - A brain sees only what its track gives it. It may take as long as it likes: the simulation waits.
+- A turn without a valid answer counts as standing and as an invalid answer, whatever the reason on the brain's side: a
+  reply that cannot be read, or a request that the model's own service refused. A fault on the way (a network error, an
+  account's limit) is not an answer: such a call is made again.
 - Nothing is tuned on the seeds it is scored on.
 - An entry stays only as long as its records replay.

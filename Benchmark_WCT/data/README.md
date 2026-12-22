@@ -1,12 +1,13 @@
-# data: what the driver knows about each policy
+# data: what the driver knows about each cerebellum
 
-| folder | for |
-|---|---|
-| `wct_moves_robust_s2/` | the policy of [`../policy`](../policy), which played match 1 |
-| `released_policy/` | Super Visual Mimic's own policy (`--policy released`) |
+| folder | for | its name in `play.py` |
+|---|---|---|
+| `wct_moves_robust_s2/` | the policy of [`../policy`](../policy), which played match 1 | `moves-robust-s2` (the default) |
+| `wct_walls_clean_s4/` | the policy of [`../policies/wct_walls_clean_s4`](../policies/wct_walls_clean_s4), which played match 2 | `walls-clean-s4` |
+| `released_policy/` | Super Visual Mimic's own policy | `released` |
 
 `moves.json` (from `humanoid/moves.py`) holds every trial of getting onto, over and off each platform from many
 run-ups, and `routes`, the summary a planner uses. `doors.json` (from `humanoid/doors.py`) holds the crossings the driver
 itself made from anywhere, 24 trials each; a game uses only those with at least 90 % success and at most 5 % falls.
-`game_rules_vs_rules_*.json` are 64 games of the fixed rules on both sides, without and with walls: the baseline on the
-same seeds.
+`game_rules_vs_rules_*.json` are 64 games of the fixed rules on both sides, both robots under this cerebellum, without
+and with walls: the baseline on the same seeds, and the cerebellum's own line on the leaderboard.
