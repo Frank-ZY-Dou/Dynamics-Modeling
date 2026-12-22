@@ -5,6 +5,7 @@ Every arena here is a place that exists, in its real measures, and each file say
 | arena | files | what it is in the world |
 |---|---|---|
 | WCT Quad | `wct_quad.xml`, `wct_quad_walls.xml` | the competition arena of World Chase Tag, 12 x 12 m, full of structures |
+| WCT 8 m Quad | `wct_quad8.xml`, `wct_quad8_walls.xml` | World Chase Tag's small arena, the Compact Quad, 8.1 x 8.1 m, a ring of structures |
 | Kabaddi court | `kabaddi_court.xml`, `kabaddi_court_walls.xml` | the men's court of standard-style kabaddi, 13 x 10 m, open floor |
 | Kho-kho field | `khokho_court.xml`, `khokho_court_walls.xml` | the playfield of the Kho Kho World Cup 2025, 22 x 16 m, two posts |
 | Parkour park | `parkour_park.xml`, `parkour_park_walls.xml` | a maker's example area of parkour equipment, Lappset's Parkour S, 13 x 10 m, tube frames |
@@ -42,6 +43,63 @@ The drawings and the stills of broadcast matches it was checked against belong t
 
 ```bash
 python arena/check_arena.py          # prints STATIC CHECK: PASS
+```
+
+**A known error of version 3, found 2026-12-22: the Sisters.** The file has the two beams of the Sisters, at the west
+edge, with their tops at 1.60 m, at y -0.46..-0.15 and -1.69..-1.37. Of the two feet read for them on the oblique
+drawing one belongs to something else, and the fit raised and moved the beams to meet it; the file's own note says
+that the top view has them 0.75 m further north. Three broadcast frames of WCT 4, taken from three camera
+positions and fitted together (cameras held by the Frontline, the Left Tray, its plank and the Left Table; 67
+readings, median miss 6 pixels), put both tops at 1.10 m (1.09 and 1.11, each good to 0.02 in the fit) and the
+beams at y -0.90..-0.54 and 0.60..0.94, with a ladder about 2 m high at their east end. Put back into the oblique
+drawing, beams at that place and height lie within 2 to 7 pixels of what was read there.
+
+What follows is more than a detail. A robot 1.32 m tall walks under beams at 1.60 m and not under beams at 1.10 m.
+With the Sisters as they are, the Frontline, the Lazy Boy and the Sisters at its west and the Right Tray, the Ridge
+and the Bench at its east close the south of the arena all the way across, as the arena is built to: an athlete
+starts on the Starter Plate and vaults the Frontline. The floor a walking robot can stand on is then in two pieces
+(42.5 m2 north of that line, 27.6 m2 south of it) with no way between them on foot. In version 3 it is one piece of
+73.5 m2: the chaser walks from the Starter Plate round the west, under the Sisters, into the arena. A robot's
+centre passed where a real Sister stands in 20 of the 48 games of match 1, 25 of 48 of match 2, 36 of 48 of the
+cerebellums' round robin and 8 of 16 of the camera track. Version 4 (the Sisters as measured, the chaser starting
+on the floor behind the Frontline) is in preparation; the records stay as they are and replay in version 3.
+
+The same frames say how good the rest of version 3 is: drawn into them, the other structures lie within about 0.2 m
+of the real ones; the tables and the Lazy Boy are 5 to 13 % larger than on the licensee's drawing of the 12 m arena,
+where each is a standard 1.22 m sheet square. Positions are good to about 0.2 m, not the 0.1 m claimed above.
+
+## The WCT 8 m Quad
+
+`wct_quad8.xml` is World Chase Tag's small arena, the "Compact Quad": 8.1 x 8.1 m over all, of which the floor inside
+the banked border is 7.2 m square. Two caged platforms (the Tilted Cube in the north-west, the Loading Bay in the
+south-east) and two frames of two long boards each stand in a ring and are joined by four beams; a plank reaches from
+each platform over the border, and the Starter Plate stands outside the south edge: 17 boards and 83 tubes.
+
+| file | contents |
+|---|---|
+| `wct_quad8.xml` | the arena |
+| `wct_quad8_walls.xml` | the same with four walls 2 m high, 1.0 m beyond its outer square |
+| `make_quad8.py` | writes both files from what was read off the drawing, and holds every reading; standard library only |
+
+World Chase Tag gives the size (8.1 x 8.1 m, obstacles 1.85 m high, 18 mm boards) and no drawing. The layout is from
+the one public drawing of this arena, the top view "8m QUAD Clearance" that its licensee for the Americas shows. It
+is a rendered picture seen from above the arena's middle, so a thing's top lies farther from the middle than its
+foot: that displacement is taken out of every position, and it gives the height of the boards and beams (1.15 m, good
+to about 0.15 m). The heights of the two platforms and of their cages are those of the same modules in the 12 m
+arena. The drawing belongs to its maker and is not included.
+
+The arena is built to be vaulted, and to a robot that only walks it is nearly closed: the boards and beams close a
+ring that a robot 1.32 m tall neither passes under nor climbs, and the two planks close the way round it. The floor
+such a robot can stand on is in four pieces. Games are played on the largest, 16.9 m2 round the west, the south and
+the south-east: the chaser starts on the floor in front of the Starter Plate, the evader on the west side. Two things
+are not as in the hall. The banked border is not modelled and its 0.45 m count as flat floor; with it no piece would
+be larger than 5.5 m2. And the south-east end of that floor is blind and 5 m from the chaser, so no evader starts
+there. Of the crossings tried (`data/*/quad8/doors.json`) none is sure enough for a game, which asks for 9 in 10 with
+at most 1 fall in 20: the best were 21 of 24 over a plank at 0.60 m (`moves-robust-s2`, no fall) and 21 of 24 over a
+board at 1.15 m (`walls-clean-s4`, three falls).
+
+```bash
+python arena/make_quad8.py --check     # the two files are what the script writes
 ```
 
 ## The parkour park

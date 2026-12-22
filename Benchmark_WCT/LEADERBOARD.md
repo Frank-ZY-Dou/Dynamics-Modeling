@@ -20,7 +20,8 @@ Every arena is a place that exists: its measures are those of the real one, and 
 
 | arena | `--arena` | what it is in the world | where its measures come from |
 |---|---|---|---|
-| **WCT Quad** | `quad` | the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m | [World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md) |
+| **WCT Quad** | `quad` | the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m; version 3, in which the Sisters are too high for a walking robot's game to be the real one ([known error](arena/README.md#the-wct-quad)) | [World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md) |
+| **WCT 8 m Quad** | `quad8` | World Chase Tag's small arena, the Compact Quad: 8.1 x 8.1 m; two caged platforms and two frames of long boards, joined into a ring by four beams at about 1.15 m. It is built to be vaulted: a walking robot stays outside the ring, on the floor along its west and south | [World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py) |
 | **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor | the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml) |
 | **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them | the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml) |
 | **Parkour park** | `parkour` | Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round | the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml) |
@@ -117,6 +118,14 @@ The fixed rules on both sides, both robots under the same cerebellum, the chaser
 | **`wct_moves_robust_s2`** | `moves-robust-s2` | Super Visual Mimic's network retrained for this arena, with turns on the spot ([model card](policy/MODEL_CARD.md)) | 26 / 0 of 64 | 31 / 1 of 64 | 3 of 23 | [`policy/`](policy) |
 | **`wct_walls_clean_s4`** | `walls-clean-s4` | the same network trained on clips with walls beside the way, without randomized motor gains and pushes ([model card](policies/wct_walls_clean_s4/MODEL_CARD.md)) | 35 / 1 of 64 | 38 / 0 of 64 | 2 of 22 | [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4) |
 | **Super Visual Mimic, released policy** | `released` | as its authors released it; it does not turn on the spot | 19 / 11 of 64 | 7 / 50 of 64 | 0 of 21 | fetched by `humanoid/fetch_svm.py` |
+
+The same in the arena **WCT 8 m Quad** (`--arena quad8`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 55 / 2 of 64 | 50 / 6 of 64 | 0 of 15 |
+| **`wct_walls_clean_s4`** | 48 / 0 of 64 | 47 / 1 of 64 | 0 of 16 |
+| **Super Visual Mimic, released policy** | 24 / 11 of 64 | 0 / 64 of 64 | 0 of 15 |
 
 The same in the arena **Kabaddi court** (`--arena kabaddi`):
 
@@ -225,6 +234,27 @@ Pair by pair, the same games:
 | `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 5 | 1 | 0 | 2 |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 3 | 5 | 0 |
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 2 | 6 | 0 |
+
+### Cerebellum match 5: cerebellum against cerebellum, arena WCT 8 m Quad
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_quad8`](records/cerebellums_fixed_rules_quad8).
+
+| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 24 of 32 | 10 of 16 | 0 of 16 | 14 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 23 of 32 | 11 of 16 | 1 of 16 | 11 | 2 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 1 of 32 | 0 of 16 | 0 of 16 | 1 | 24 |
+
+Pair by pair, the same games:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
+|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 7 | 1 | 0 | 0 |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 0 | 0 | 5 |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 7 | 0 | 1 | 0 |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 0 | 1 | 3 |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 8 | 0 |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 |
 
 <!-- end of tables -->
 

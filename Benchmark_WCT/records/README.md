@@ -5,6 +5,7 @@
 | `match1_wct_arena/` | brains | Haiku 5.5, Sonnet 5.5 and Opus 5.5 at medium effort; both robots under the cerebellum `moves-robust-s2` | 48 |
 | `match2_walls_clean_s4/` | brains | the same three, the same settings; both robots under the cerebellum `walls-clean-s4` | 48 |
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
+| `cerebellums_fixed_rules_quad8/` | cerebellums, in the 8 m Quad | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_kabaddi/` | cerebellums, on the kabaddi court | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_khokho/` | cerebellums, on the kho-kho field | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_parkour/` | cerebellums, in the parkour park | the same three, the same way | 48 |

@@ -3,8 +3,14 @@
   "quad": {
    "name": "WCT Quad",
    "file": "wct_quad_walls",
-   "what": "the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m",
+   "what": "the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m; version 3, in which the Sisters are too high for a walking robot's game to be the real one ([known error](arena/README.md#the-wct-quad))",
    "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md)"
+  },
+  "quad8": {
+   "name": "WCT 8 m Quad",
+   "file": "wct_quad8_walls",
+   "what": "World Chase Tag's small arena, the Compact Quad: 8.1 x 8.1 m; two caged platforms and two frames of long boards, joined into a ring by four beams at about 1.15 m. It is built to be vaulted: a walking robot stays outside the ring, on the floor along its west and south",
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py)"
   },
   "kabaddi": {
    "name": "Kabaddi court",
@@ -155,6 +161,13 @@
    "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-22",
    "arena": "parkour"
+  },
+  {
+   "title": "Cerebellum match 5",
+   "records": "records/cerebellums_fixed_rules_quad8",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "quad8"
   }
  ]
 }

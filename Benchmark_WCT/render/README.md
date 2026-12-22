@@ -47,7 +47,7 @@ kernels once for the card.
 The hall is built round whatever arena a game was played in. `export_scene.py` reads the size of the competition area
 from the arena's lines and gives every painted part (lines, lanes, dots, a mat, a panel) its colour from the arena
 file; `venue.py` moves the stands, the boards, the truss and the lights out with the area, so the 12 m hall of the
-film is the same hall round a kabaddi court, a kho-kho field or a parkour park. Of the park it draws the tubes as
+film is the same hall round the 8 m Quad, a kabaddi court, a kho-kho field or a parkour park. Of the park it draws the tubes as
 galvanized steel and the balls in the file's colours; the small boxes that make a turned panel solid are not drawn
 (the file draws the panel as one box). The pictures of the arenas in [`../media`](../media) are single frames of
 `orbit.py`:

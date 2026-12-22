@@ -76,6 +76,13 @@ SETTING = {
                      "ways": "Nothing here is climbed: the way to a point leads round the frames, and it may pass under the "
                              "monkey bars.",
                      "span": "the park from -6.5 to 6.5 in x and from -5 to 5 in y"},
+    "wct_quad8": {"arena": "in World Chase Tag's small arena, 8.1 m square: two caged platforms, two frames of long boards and "
+                           "the beams that join them stand in a ring round its middle",
+                  "start": "The chaser starts in front of the Starter Plate at the south edge; the evader starts on the floor "
+                           "outside the ring, on its west side.",
+                  "ways": "The ring is closed to a walking robot, and two planks reach from it over the edge, so the ways are "
+                          "narrow and lead round the outside of the ring; some end blind.",
+                  "span": "the arena from -4.05 to 4.05 in x and in y"},
 }
 ROBOTS = {True: "the same model and the same controller", False: "the same model, each under a controller of its own"}
 
