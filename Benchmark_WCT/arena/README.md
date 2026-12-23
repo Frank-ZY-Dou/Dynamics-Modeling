@@ -1,12 +1,14 @@
 # arena: the arenas in MuJoCo
 
-Every arena here is a place that exists, in its real measures, and each file says where its numbers come from.
+Every arena here is a real one, today's or a past event's, in its real measures as closely as its source gives them,
+and each file says where its numbers come from.
 
 | arena | files | what it is in the world |
 |---|---|---|
 | WCT Quad | `wct_quad_v4.xml`, `wct_quad_v4_walls.xml` | the competition arena of World Chase Tag, 12 x 12 m, full of structures (version 4; version 3 is `wct_quad.xml`) |
 | WCT 8 m Quad | `wct_quad8.xml`, `wct_quad8_walls.xml` | World Chase Tag's small arena, the Compact Quad, 8.1 x 8.1 m, a ring of structures |
 | WCT 2 arena, 2017 | `wct_2017.xml`, `wct_2017_walls.xml` | the arena of World Chase Tag's second championship (York Hall, London), 12.4 x 12.4 m, measured from its match videos |
+| WCT arena, 2016 | `wct_2016.xml`, `wct_2016_walls.xml` | the arena of the first Chase Tag championship (Trinity Buoy Wharf, London), 13.5 x 13.0 m, measured from its videos with World Chase Tag's own plan as the guide |
 | Kabaddi court | `kabaddi_court.xml`, `kabaddi_court_walls.xml` | the men's court of standard-style kabaddi, 13 x 10 m, open floor |
 | Kho-kho field | `khokho_court.xml`, `khokho_court_walls.xml` | the playfield of the Kho Kho World Cup 2025, 22 x 16 m, two posts |
 | Parkour park | `parkour_park.xml`, `parkour_park_walls.xml` | a maker's example area of parkour equipment, Lappset's Parkour S, 13 x 10 m, tube frames |
@@ -166,6 +168,76 @@ starts on the floor in front of the Starter Plate, the evader at one of eight pl
 Of the crossings tried (`data/*/wct2017/doors.json`) `moves-robust-s2` makes three surely enough for a game (the table
 behind the front line from the south, the bench from the south, the platform with the rail from the east) and
 `walls-clean-s4` two (that table from the east, and past the short beam at the front line's east end from the north).
+
+## The arena of the first championship (2016)
+
+`wct_2016.xml` is the arena of the first Chase Tag championship, "The Storror Chase Off", at Trinity Buoy Wharf in
+London on 18 December 2016: dark boards on dark tubes with light clamp fittings, on the concrete floor of a hall. It
+is the predecessor of the arena of 2017. A front line of two beams, with a low board hanging between them, lies across
+the south; in the middle two low tables are joined by a bar, and behind them stand two towers, a rail from each down
+to a table and, on the two rails, a sloping board; in the north-east is a platform with a rail on each side, on the
+east side a beam with a ramp down to the south, on the west side two beams, a ramp, a low platform and the platform
+of the north-west with its rails.
+
+| file | contents |
+|---|---|
+| `wct_2016.xml` | the arena (`--arena wct2016`) |
+| `wct_2016_walls.xml` | the same with four walls 2 m high, 1.0 m beyond where the floor is taken to end |
+| `make_wct2016.py` | writes both files from the fitted numbers, and says of each how it was got; standard library only |
+| `measure/wct2016_readings.py` | the 175 readings: which video, which second, which pixel shows which corner; 120 of them fit the cameras, 55 are placed with the cameras held |
+| `measure/views.py` | the fit: cameras and the arena's coordinates as named numbers, least squares on the pixels; numpy only |
+
+**World Chase Tag drew this arena itself**, as a plan without measures, in
+[Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ) (November 2016). That drawing says
+what stands where; every part of it is in the file but one beam in the south-east, which the footage of the event does
+not show. The measures come from the footage: pixels read by hand in seven frames from four camera places, the camera
+high behind the start (four frames, at different turns and zooms), a hand-held camera low in the south-west, another
+low in the south-east, and a long lens in the south-west corner that looks across the arena, fitted together. The
+generator marks every part:
+
+| mark | what it means | how good |
+|---|---|---|
+| FIT | fitted from at least two camera places: the low tables, the sloping board, the towers, the platform with the yellow board and its rails, the rail of the north-west, the east beam with its ramp and its rail | about 0.1 m from west to east, 0.2 to 0.3 m from south to north |
+| ONE | placed from the high camera alone, by its feet on the floor or a height read over a foot: the front line, the beams and the ramp of the west side, the platforms of the south-west and north-west | the same where feet are in view; two heights are taken from the parts beside them |
+| EST | in view in no frame used: the Starter Plate (placed and sized as measured in 2017), the west ends of three boards, the tall frame of the north-west, three brace poles, where the floor ends | a guess |
+
+```bash
+python arena/measure/views.py arena/measure/wct2016_readings.py   # the fit again: 120 readings, median miss 5.5 pixels; then 55 placed
+python arena/make_wct2016.py --check                              # the two files are what the generator writes
+```
+
+**What carries the depth.** The high camera looks through a long lens from 11 m away, and alone it cannot tell
+distance: fitted without the others it can stand anywhere from 10 to 20 m off, all within two pixels. The three other
+cameras settle it. One check uses no reading at all: a sponsor's print lying flat on a table is foreshortened by the
+angle of view, and its true proportions are on the videos' end card; it gives 15.2 +- 1 degrees at the low tables,
+the fit 14.1. So distances from south to north are the weaker ones here. How much a single camera can mislead showed
+on the east side: placed from the high camera alone, by a post's foot read below it, the east beam stood 0.4 m too far
+north and 8 cm too low, its ramp was 0.4 m too long and a rail was missing; the side view corrected all three.
+The west side has had a second look only from very near (an eighth frame, not in the fit), which does not contradict
+it and cannot test it.
+
+The scale hangs on one length from outside the pictures: the low tables are taken 1.05 m wide, as the low tables of
+the same kit measured in the arena of 2017. With it the two long beams whose ends are both in view come out 2.26 and
+2.25 m (2.21 to 2.26 m in 2017) and the rails 1.20 to 1.25 m (1.17 to 1.20 m). A man walking in the middle comes out
+1.88 m, so the scale may be a few per cent large. The finished model was drawn back into the seven frames and into an
+eighth that the fit had not used, and lies on the structures there. The frames themselves are World Chase Tag's and
+are not in this folder; the readings name the video and the second of each:
+[Chase Tag Championship Final: Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw) and
+[Chase Tag Championships - Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc). Not modelled: the fittings, the
+sandbags under the tables, the hall. No line marked where the arena ended: the file takes the floor as 13.5 x 13.0 m,
+a rectangle close round the outermost structures, as World Chase Tag's drawing frames the arena, and draws no line
+there.
+
+**For a robot that only walks** every structure here is something to go round: all boards are lower than the robot is
+tall but the caps of the two towers. The floor its centre can be on is one piece of 116.2 m2 that reaches all four
+sides and passes the front line at both ends; one pocket of 1.1 m2 is closed to it (between the two low tables, under
+the sloping board). On the east side a rail from the east beam to a post closes the gap between that beam and the
+front line. The chaser starts on the floor in front of the Starter Plate, the evader at one of eight places 7 to 25 m
+away on foot.
+Of the crossings tried (`data/*/wct2016/doors.json`) `moves-robust-s2` makes five surely enough for a game (the east low
+table from the east and from the south, the west low table from the south, the platform of the north-west from the
+south, the platform with the yellow board from the north) and `walls-clean-s4` one (the low platform of the
+south-west from the east).
 
 ## The parkour park
 

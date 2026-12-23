@@ -16,13 +16,14 @@ see [Enter a brain](#enter-a-brain) and [Enter a cerebellum](#enter-a-cerebellum
 
 ## Arenas
 
-Every arena is a place that exists: its measures are those of the real one, and its source is named. Games are played in each with walls 1 m beyond its lines, which keep the robots in.
+Every arena is a real one, today's or a past event's: its measures are those of the real one as closely as its source gives them, and the source is named. Games are played in each with walls 1 m beyond its lines, which keep the robots in.
 
 | arena | `--arena` | what it is in the world | where its measures come from |
 |---|---|---|---|
 | **WCT Quad** | `quad12` | the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m; version 4 of its model. The Frontline closes the south to a robot that only walks, so the chaser starts on the floor behind it | [World Chase Tag's specification](https://www.worldchasetag.com/quad), the drawings of an installed arena and, for the Sisters, broadcast frames of WCT 4; every number is traced in [`arena/README.md`](arena/README.md) |
 | **WCT 8 m Quad** | `quad8` | World Chase Tag's small arena, the Compact Quad: 8.1 x 8.1 m; two caged platforms and two frames of long boards, joined into a ring by four beams at about 1.15 m. It is built to be vaulted: a walking robot stays outside the ring, on the floor along its west and south | [World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py) |
 | **WCT 2 arena, 2017** | `wct2017` | the arena World Chase Tag built for its second championship (York Hall, London, July 2017): 12.4 x 12.4 m, painted boards on scaffold tubes: a front line of beams, tables, two ramps, a high table with two posts of 2 m, a caged platform. Every structure is something to go round, and the floor is in one piece | no drawing is public: measured from World Chase Tag's own videos of the event ([WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and three more), 262 readings in seven frames from two camera positions, good to 0.1 to 0.3 m; see [`arena/make_wct2017.py`](arena/make_wct2017.py) and [`arena/README.md`](arena/README.md) |
+| **WCT arena, 2016** | `wct2016` | the arena of the first Chase Tag championship ("The Storror Chase Off", Trinity Buoy Wharf, London, December 2016): 13.5 x 13.0 m, dark boards on tube frames: a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms, two ramps. Every structure is something to go round, and the floor is in one piece | World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) |
 | **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor | the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml) |
 | **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them | the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml) |
 | **Parkour park** | `parkour` | Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round | the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml) |
@@ -138,6 +139,14 @@ The same in the arena **WCT 2 arena, 2017** (`--arena wct2017`):
 | **`wct_walls_clean_s4`** | 41 / 2 of 64 | 34 / 0 of 64 | 2 of 18 |
 | **Super Visual Mimic, released policy** | 28 / 7 of 64 | 19 / 42 of 64 | 0 of 10 |
 
+The same in the arena **WCT arena, 2016** (`--arena wct2016`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 31 / 3 of 64 | 20 / 5 of 64 | 5 of 16 |
+| **`wct_walls_clean_s4`** | 21 / 1 of 64 | 20 / 3 of 64 | 1 of 16 |
+| **Super Visual Mimic, released policy** | 25 / 4 of 64 | 7 / 40 of 64 | 0 of 13 |
+
 The same in the arena **Kabaddi court** (`--arena kabaddi`):
 
 | cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
@@ -232,6 +241,27 @@ Pair by pair, the same games:
 | `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 3 | 1 | 0 | 4 |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 2 | 3 | 3 | 0 |
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 4 | 1 | 3 | 0 |
+
+### Cerebellum match 8: cerebellum against cerebellum, arena WCT arena, 2016
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_wct2016`](records/cerebellums_fixed_rules_wct2016).
+
+| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 22 of 32 | 8 of 16 | 9 of 16 | 5 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 20 of 32 | 8 of 16 | 6 of 16 | 6 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 6 of 32 | 1 of 16 | 4 of 16 | 1 | 11 |
+
+Pair by pair, the same games:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
+|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 3 | 0 | 2 |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 4 | 4 | 0 | 0 |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 5 | 3 | 0 |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 1 | 3 | 3 | 1 |
 
 ### Cerebellum match 2: cerebellum against cerebellum, arena Kabaddi court
 

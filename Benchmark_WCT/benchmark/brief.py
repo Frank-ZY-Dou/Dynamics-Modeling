@@ -89,6 +89,13 @@ SETTING = {
                  "ways": "No structure here is walked under or climbed: the way to a point leads round them. A line of beams "
                          "lies across the south of the arena, and the ways round it are at its two ends.",
                  "span": "the arena from -6.2 to 6.2 in x and in y"},
+    "wct_2016": {"arena": "in the arena of the first Chase Tag championship of 2016, 13.5 m wide and 13 m long: beams, tables, "
+                          "two ramps, two towers and three platforms stand on its floor",
+                 "start": "The chaser starts on the floor in front of the Starter Plate at the south edge; the evader starts on "
+                          "open floor.",
+                 "ways": "No structure here is walked under or climbed: the way to a point leads round them. A line of beams "
+                         "lies across the south of the arena, and the ways round it are at its two ends.",
+                 "span": "the arena from -6.75 to 6.75 in x and from -6.5 to 6.5 in y"},
     "wct_quad8": {"arena": "in World Chase Tag's small arena, 8.1 m square: two caged platforms, two frames of long boards and "
                            "the beams that join them stand in a ring round its middle",
                   "start": "The chaser starts in front of the Starter Plate at the south edge; the evader starts on the floor "

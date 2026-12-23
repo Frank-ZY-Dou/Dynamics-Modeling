@@ -8,10 +8,10 @@
 
 The files directly in a folder are the measurements in version 3 of the 12 m WCT Quad (`--arena quad`), in which
 matches 1 and 2 were played. Below each folder, `quad12/` holds the same four files for version 4, where a game is
-played now, and `quad8/`, `wct2017/`, `kabaddi/`, `khokho/` and `parkour/` those measured in the 8 m Quad, in the arena
-of 2017, on the kabaddi court, on the kho-kho field and in the parkour park (`play.py --arena kabaddi` takes them from there). On the courts and in the park there is no board to cross, so
+played now, and `quad8/`, `wct2017/`, `wct2016/`, `kabaddi/`, `khokho/` and `parkour/` those measured in the 8 m Quad, in
+the arenas of 2017 and of 2016, on the kabaddi court, on the kho-kho field and in the parkour park (`play.py --arena kabaddi` takes them from there). On the courts and in the park there is no board to cross, so
 their `doors.json` is empty; in the 8 m Quad it holds the trials, of which none was sure enough to be used; in the arena
-of 2017 three and two of them are, for the two trained cerebellums.
+of 2017 three and two of them are, for the two trained cerebellums; in that of 2016 five and one.
 
 `moves.json` (from `humanoid/moves.py`) holds every trial of getting onto, over and off each platform from many
 run-ups, and `routes`, the summary a planner uses. `doors.json` (from `humanoid/doors.py`) holds the crossings the driver

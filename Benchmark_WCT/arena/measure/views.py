@@ -4,7 +4,8 @@
     python arena/measure/views.py READINGS.py            # fit, print the numbers, write READINGS.fit.json
     python arena/measure/views.py --selftest             # a made-up scene, to check the method itself
 
-Nothing is given but the pictures, so the plan is fitted with the heights.  Everything unknown is a named number:
+`heights.py` beside this file fitted one camera and one height per part to a plan that a drawing gave.  Here nothing
+is given but the pictures, so the plan is fitted too.  Everything unknown is a named number:
 
   - a camera is seven names (x, y, z, yaw, pitch, roll, focal); pictures taken by one camera that only turned and
     zoomed share the three names of its place;
@@ -12,8 +13,10 @@ Nothing is given but the pictures, so the plan is fitted with the heights.  Ever
     corners of a board lying along the axes share two x, two y and one z, the foot of a post shares x and y with the
     corner above it and has z = 0.
 
-A reading is (picture, x name, y name, z name, u, v).  The world's frame and its scale are set by the names given a
-value in FIXED (an origin, and one length known from elsewhere); the scale is therefore only as good as that length.
+A reading is (picture, x name, y name, z name, u, v).  A name may carry an offset in metres: "lt.w+0.03" is the
+place 0.03 m beyond lt.w (a leg that stands 3 cm inside a board's corner needs no name of its own).  The world's frame
+and its scale are set by the names given a value in FIXED (an origin, and one length known from elsewhere); the scale
+is therefore only as good as that length.
 All names are fitted together by least squares on the pixels, with points far off the fit counted for less.
 
 READINGS.py defines:
@@ -23,6 +26,8 @@ READINGS.py defines:
     FIXED    {name: value}
     START    {name: first guess}                                  # metres, radians; focal in pixels
     PIXEL    standard error of a reading in pixels (optional, 2.0)
+    LOOSE    [readings]  (optional) points placed after the fit, with the cameras and everything else held: what is read
+             less surely, or in one picture only, is put where the cameras see it and does not move them
 
 Only numpy.  Angles: yaw is the direction the camera looks in, clockwise from +y seen from above; pitch is downward.
 """
@@ -46,12 +51,22 @@ def project(camera, points, centre):
     return np.stack([centre[0] + focal * (d @ right) / depth, centre[1] - focal * (d @ up) / depth], axis=1)
 
 
+def offset(name):
+    """("lt.w", 0.03) for "lt.w+0.03"; (name, 0.0) for a plain name."""
+    for sign in "+-":
+        base, mark, rest = name.rpartition(sign)
+        if mark and base and rest.replace(".", "", 1).isdigit():
+            return base, float(sign + rest)
+    return name, 0.0
+
+
 class Problem:
     def __init__(self, size, cameras, readings, fixed, start, pixel=2.0):
         self.size, self.cameras, self.readings, self.fixed, self.pixel = size, cameras, readings, dict(fixed), pixel
         self.fixed["0"] = 0.0
         used = [n for names in cameras.values() for n in names] + [n for r in readings for n in r[1:4]]
-        self.names = sorted({n for n in used if n not in self.fixed})
+        self.parts = {n: offset(n) for n in used}
+        self.names = sorted({self.parts[n][0] for n in used} - set(self.fixed))
         missing = [n for n in self.names if n not in start]
         if missing:
             raise SystemExit(f"no first guess for: {' '.join(missing)}")
@@ -68,7 +83,8 @@ class Problem:
         return {"yaw": 0.05, "pitch": 0.05, "roll": 0.01, "focal": 50.0}.get(kind, 0.2)
 
     def value(self, state, name):
-        return self.fixed[name] if name in self.fixed else state[self.index[name]]
+        base, shift = self.parts.get(name) or offset(name)
+        return (self.fixed[base] if base in self.fixed else state[self.index[base]]) + shift
 
     def predicted(self, state):
         out = []
@@ -208,6 +224,20 @@ def main():
            "errors": {n: round(float(errors[problem.index[n]]), 4) for n in problem.names},
            "fixed": {k: v for k, v in problem.fixed.items() if k != "0"},
            "median_miss_px": round(float(np.median(miss)), 2), "readings": len(miss)}
+    loose = list(getattr(data, "LOOSE", []))
+    if loose:                                                # the second pass: everything fitted so far is held
+        held = {**problem.fixed, **{n: float(state[problem.index[n]]) for n in problem.names}}
+        second = Problem(data.SIZE, {p: data.CAMERAS[p] for p in sorted({r[0] for r in loose})}, loose, held, data.START,
+                         getattr(data, "PIXEL", 2.0))
+        state2, errors2, miss2, _ = second.fit()
+        print(f"placed with the cameras held: {len(loose)} readings, {len(second.names)} names, median miss {np.median(miss2):.1f} px, "
+              f"worst {miss2.max():.1f} px")
+        print(f"{'name':<26}{'value':>9}{'+-':>7}")
+        for n in second.names:
+            print(f"{n:<26}{state2[second.index[n]]:>9.2f}{errors2[second.index[n]]:>7.2f}")
+        out["values"].update({n: round(float(state2[second.index[n]]), 4) for n in second.names})
+        out["errors"].update({n: round(float(errors2[second.index[n]]), 4) for n in second.names})
+        out["loose_readings"], out["loose_median_miss_px"] = len(loose), round(float(np.median(miss2)), 2)
     path.with_suffix(".fit.json").write_text(json.dumps(out, indent=1) + "\n")
     print(f"wrote {path.with_suffix('.fit.json').name}")
 

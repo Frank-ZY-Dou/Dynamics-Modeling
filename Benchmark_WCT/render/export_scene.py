@@ -77,10 +77,13 @@ def arena_parts(model):
     return parts
 
 
-def half_of(parts):
-    """Half the length and half the width of the competition area: where its lines line_east and line_north lie."""
-    at = {p["name"]: p["at"] for p in parts}
-    return [round(abs(at["line_east"][0]), 3) if "line_east" in at else 6.0, round(abs(at["line_north"][1]), 3) if "line_north" in at else 6.0]
+def half_of(model):
+    """Half the length and half the width of the competition area: where its geoms line_east and line_north lie, drawn
+    or not (an arena whose floor has no painted line still says where it ends)."""
+    def at(name, axis):
+        g = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, name)
+        return round(abs(float(model.geom_pos[g][axis])), 3) if g >= 0 else 6.0
+    return [at("line_east", 0), at("line_north", 1)]
 
 
 def on_screen(states, fps):
@@ -150,7 +153,7 @@ def main():
     scene = {"fps": fps, "states": len(states), "players": {r: result[r] for r in ROBOTS}, "seed": result["seed"],
              "outcome": result["summary"]["outcome"], "seconds": result["summary"]["seconds"], "named": named,
              "screen": on_screen(states, fps), "arena": arena_parts(model)}
-    scene["half"], scene["field"] = half_of(scene["arena"]), result.get("arena", "wct_quad_walls")
+    scene["half"], scene["field"] = half_of(model), result.get("arena", "wct_quad_walls")
     if args.g1:
         arrays, scene["shells"] = shells(args.g1, model, names)
         np.savez_compressed(out / "shells.npz", **arrays)

@@ -152,7 +152,8 @@ def tables(entered):
     held = lambda c, key: (c["data"], None) if key in (first, None) else (f"{c['data']}/{key}", arenas[key]["file"].removesuffix("_walls"))
     if arenas:
         lines += ["## Arenas", "",
-                  "Every arena is a place that exists: its measures are those of the real one, and its source is named. "
+                  "Every arena is a real one, today's or a past event's: its measures are those of the real one as closely as its "
+                  "source gives them, and the source is named. "
                   "Games are played in each with walls 1 m beyond its lines, which keep the robots in.", "",
                   "| arena | `--arena` | what it is in the world | where its measures come from |", "|---|---|---|---|"]
         lines += [f"| **{arenas[key]['name']}** | `{key}` | {arenas[key]['what']} | {arenas[key]['source']} |" for key in shown]
