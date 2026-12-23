@@ -283,6 +283,54 @@ def floor_material(name, colour, seams):
     return s.material
 
 
+def lay_lawn(x0, x1, y0, y1, seed=2021, blades=14000):
+    """A mown lawn over a rectangle: earth, and on it a few square metres of grass laid out again and again, each time
+    turned another way.  Its colour changes from place to place, green to straw, and from blade to blade."""
+    rng = np.random.default_rng(seed)
+    earth = Shader("earth", (0.050, 0.046, 0.020), 0.95, specular=0.1)
+    earth.shade(earth.spread(earth.noise(earth.coordinates(), 0.9, 6.0, 0.6), 0.35, 0.65, 0.60, 1.25))
+    earth.bump(earth.noise(earth.coordinates(), 45.0, 6.0, 0.7), 0.5, 0.010)
+    mesh_object("lawn", [(x0, y0, 0.0006), (x1, y0, 0.0006), (x1, y1, 0.0006), (x0, y1, 0.0006)], [(0, 1, 2, 3)], (earth.material,))
+    grass = Shader("grass", (0.050, 0.100, 0.018), 0.58, specular=0.30)
+    where = grass.coordinates()
+    dry = grass.maths("ADD", grass.maths("MULTIPLY", grass.noise(where, 0.42, 6.0, 0.62), 0.65),
+                      grass.maths("MULTIPLY", grass.noise(where, 3.1, 4.0, 0.60), 0.35))
+    tint = grass.node("ShaderNodeMixRGB")
+    tint.inputs["Color1"].default_value, tint.inputs["Color2"].default_value = (0.066, 0.145, 0.025, 1.0), (0.215, 0.195, 0.065, 1.0)
+    grass.wire(grass.spread(dry, 0.44, 0.66, 0.0, 0.8), tint.inputs["Fac"])
+    each = grass.node("ShaderNodeVectorMath", operation="SCALE")
+    grass.wire(tint.outputs["Color"], each.inputs[0])
+    grass.wire(grass.spread(grass.node("ShaderNodeNewGeometry").outputs["Random Per Island"], 0.0, 1.0, 0.65, 1.40), each.inputs["Scale"])
+    grass.wire(each.outputs["Vector"], grass.bsdf.inputs["Base Color"])
+    up = grass.node("ShaderNodeVectorMath", operation="MULTIPLY_ADD")          # blades stand; a lawn is lit as what lies
+    grass.wire(grass.node("ShaderNodeNewGeometry").outputs["Normal"], up.inputs[0])
+    up.inputs[1].default_value, up.inputs[2].default_value = (0.45, 0.45, 0.45), (0.0, 0.0, 0.8)
+    level = grass.node("ShaderNodeVectorMath", operation="NORMALIZE")
+    grass.wire(up.outputs["Vector"], level.inputs[0])
+    grass.wire(level.outputs["Vector"], grass.bsdf.inputs["Normal"])
+    pieces = []
+    for k in range(4):
+        at, turn = rng.uniform(-0.5, 0.5, (blades, 2)), rng.uniform(0, 2 * math.pi, blades)
+        side = np.column_stack([np.cos(turn), np.sin(turn), np.zeros(blades)]) * rng.uniform(0.0012, 0.0022, blades)[:, None]
+        tall, bend = rng.uniform(0.016, 0.036, blades), rng.uniform(0, 2 * math.pi, blades)
+        lean = np.column_stack([np.cos(bend), np.sin(bend), np.zeros(blades)]) * (tall * rng.uniform(0.1, 0.9, blades))[:, None]
+        foot, rise = np.column_stack([at, np.zeros(blades)]), np.column_stack([np.zeros((blades, 2)), tall])
+        knee, tip = foot + 0.35 * lean + 0.62 * rise, foot + lean + rise
+        v = np.stack([foot - side, foot + side, knee - 0.8 * side, knee + 0.8 * side, tip], axis=1).reshape(-1, 3)
+        first = 5 * np.arange(blades)[:, None]
+        f = np.concatenate([first + np.array(t) for t in ((0, 1, 3), (0, 3, 2), (2, 3, 4))]).tolist()
+        mesh = bpy.data.meshes.new(f"grass {k}")
+        mesh.from_pydata(v.tolist(), [], f)
+        mesh.materials.append(grass.material)
+        mesh.update()
+        pieces.append(mesh)
+    for i in range(int(math.ceil(x1 - x0))):
+        for j in range(int(math.ceil(y1 - y0))):
+            patch = link(bpy.data.objects.new(f"grass {i} {j}", pieces[int(rng.integers(4))]))
+            patch.location = (min(x0 + i, x1 - 1) + 0.5, min(y0 + j, y1 - 1) + 0.5, 0.0)
+            patch.rotation_euler = (0.0, 0.0, math.pi / 2 * int(rng.integers(4)))
+
+
 # ---- the arena, from the recording --------------------------------------------------------------------------------------
 def build_arena(parts):
     deck = Shader("deck", (0.026, 0.027, 0.030), 0.46, specular=0.45).worn(5.0, 0.35, 0.20).material
@@ -558,11 +606,12 @@ def area_light(name, at, target, size, watts, colour=(1.0, 0.965, 0.92), size_y=
     return obj
 
 
-def build_hall(fonts, power=1.0, half=(6.0, 6.0), court=(0.300, 0.318, 0.335)):
+def build_hall(fonts, power=1.0, half=(6.0, 6.0), court=(0.300, 0.318, 0.335), lawn=False):
     """The hall round the arena.  half: half the length east to west and half the width south to north of the
     competition area; the hall was drawn for the 12 m square (6, 6) and grows with a larger area: everything east of the
     arena moves east by dx, everything north of it north by dy, and what spans it gets longer.  court: the colour of
-    the floor inside the lines (the 2017 arena stood on a dark stage)."""
+    the floor inside the lines (the 2017 arena stood on a dark stage).  lawn: grass instead, to 2.6 m beyond the lines
+    and further on the side of the camera (the 2021 arena stood in a garden)."""
     dx, dy = half[0] - 6.0, half[1] - 6.0
     court = floor_material("court", tuple(court), True)
     surround = floor_material("surround", (0.010, 0.028, 0.072), False)
@@ -575,7 +624,10 @@ def build_hall(fonts, power=1.0, half=(6.0, 6.0), court=(0.300, 0.318, 0.335)):
         return mesh_object(name, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], [(0, 1, 2, 3)], (material,))
     west, east, south, north = -20 - dx, 20 + dx, -22 - dy, 21 + dy
     slab("surround", west, east, south, north, 0.0, surround)
-    slab("court", -half[0] - 0.05, half[0] + 0.05, -half[1] - 0.05, half[1] + 0.05, 0.0006, court)
+    if lawn:
+        lay_lawn(-half[0] - 2.6, half[0] + 2.6, -half[1] - 9.0, half[1] + 2.6)
+    else:
+        slab("court", -half[0] - 0.05, half[0] + 0.05, -half[1] - 0.05, half[1] + 0.05, 0.0006, court)
     for name, pts in (("north", [(west, north, 0), (east, north, 0), (east, north, 10.5), (west, north, 10.5)]),
                       ("south", [(east, south, 0), (west, south, 0), (west, south, 10.5), (east, south, 10.5)]),
                       ("west", [(west, south, 0), (west, north, 0), (west, north, 10.5), (west, south, 10.5)]),
@@ -587,7 +639,8 @@ def build_hall(fonts, power=1.0, half=(6.0, 6.0), court=(0.300, 0.318, 0.335)):
     joined("battens", [(v, BOX_F) for v in battens], (Shader("batten", (0.055, 0.060, 0.072), 0.6).material,), smooth=None)
     # Lettering on the floor in front of the Starter Plate.
     paint = Shader("floor lettering", (0.72, 0.74, 0.76), 0.42).worn(2.0, 0.08, 0.1).material
-    text(TITLE, 0.92, (0.0, -8.35 - dy, 0.002), material=paint, font=heavy, spacing=1.04)
+    if not lawn:
+        text(TITLE, 0.92, (0.0, -8.35 - dy, 0.002), material=paint, font=heavy, spacing=1.04)
     # Stands on three sides.
     seat = seat_mesh()
     colours = [Shader(f"seat {i}", c, 0.36, specular=0.5).material for i, c in enumerate(((0.010, 0.040, 0.16), (0.020, 0.022, 0.028), (0.008, 0.075, 0.26)))]

@@ -21,7 +21,8 @@ NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5", "gpt"
 TITLES = {"wct_quad_walls": "WCT arena", "wct_quad": "WCT arena", "kabaddi_court_walls": "Kabaddi court", "khokho_court_walls": "Kho-kho field",
           "parkour_park_walls": "Parkour park", "wct_quad8_walls": "WCT 8 m arena", "wct_quad8": "WCT 8 m arena",
           "wct_quad_v4_walls": "WCT arena", "wct_quad_v4": "WCT arena", "wct_2017_walls": "WCT 2 arena, 2017", "wct_2017": "WCT 2 arena, 2017",
-          "wct_2016_walls": "WCT arena, 2016", "wct_2016": "WCT arena, 2016"}
+          "wct_2016_walls": "WCT arena, 2016", "wct_2016": "WCT arena, 2016", "wct_2021_walls": "WCT Backyard, 2021",
+          "wct_2021": "WCT Backyard, 2021"}
 
 
 def caption_of(folder, label):

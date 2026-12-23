@@ -89,6 +89,8 @@ def main():
     p.add_argument("--shutter", type=float, default=0.0)
     p.add_argument("--power", type=float, default=1.0)
     p.add_argument("--exposure", type=float, default=0.0)
+    p.add_argument("--court", help="r,g,b: the colour of the floor inside the lines (the dark stage of the 2017 arena)")
+    p.add_argument("--lawn", action="store_true", help="a lawn instead of the hall's floor covering (the garden arena of 2021)")
     p.add_argument("--no-truss", action="store_true", help="the lighting truss is not seen by the camera (for a camera above it)")
     args = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
     scene = json.loads((args.scene / "scene.json").read_text())
@@ -100,7 +102,8 @@ def main():
     if args.mode == "studio":
         studio(args.scene, scene, target, args.power)
     else:
-        venue.build_hall(args.fonts, args.power, tuple(scene.get("half", (6.0, 6.0))))
+        colour = {"court": triple(args.court)} if args.court else {}
+        venue.build_hall(args.fonts, args.power, tuple(scene.get("half", (6.0, 6.0))), lawn=args.lawn, **colour)
         venue.build_arena(scene["arena"])
         venue.build_boundary(scene["arena"])
         venue.build_robots(args.scene, scene)

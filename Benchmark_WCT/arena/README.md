@@ -7,6 +7,7 @@ and each file says where its numbers come from.
 |---|---|---|
 | WCT Quad | `wct_quad_v4.xml`, `wct_quad_v4_walls.xml` | the competition arena of World Chase Tag, 12 x 12 m, full of structures (version 4; version 3 is `wct_quad.xml`) |
 | WCT 8 m Quad | `wct_quad8.xml`, `wct_quad8_walls.xml` | World Chase Tag's small arena, the Compact Quad, 8.1 x 8.1 m, a ring of structures |
+| WCT Backyard, 2021 | `wct_2021.xml`, `wct_2021_walls.xml` | the garden arena of World Chase Tag's Backyard Flight Club, 13.0 x 11.6 m, the 12 m Quad's kit in a layout of its own, measured from the event's 4K video |
 | WCT 2 arena, 2017 | `wct_2017.xml`, `wct_2017_walls.xml` | the arena of World Chase Tag's second championship (York Hall, London), 12.4 x 12.4 m, measured from its match videos |
 | WCT arena, 2016 | `wct_2016.xml`, `wct_2016_walls.xml` | the arena of the first Chase Tag championship (Trinity Buoy Wharf, London), 13.5 x 13.0 m, measured from its videos with World Chase Tag's own plan as the guide |
 | Kabaddi court | `kabaddi_court.xml`, `kabaddi_court_walls.xml` | the men's court of standard-style kabaddi, 13 x 10 m, open floor |
@@ -113,6 +114,63 @@ board at 1.15 m (`walls-clean-s4`, three falls).
 ```bash
 python arena/make_quad8.py --check     # the two files are what the script writes
 ```
+
+## The garden arena of the Backyard Flight Club (2021)
+
+`wct_2021.xml` is the arena of World Chase Tag's Backyard Flight Club: the 12 m Quad's kit, dark boards on black
+scaffold tubes with clamp fittings, set up in a garden in 2021 in a layout of its own. In the middle two square tables
+are joined by a board; behind them stand two towers, a rail from each down to a table and, on the two rails, a sloping
+board. A platform stands in a cage of tubes on either side, a board leads from the west cage up to the west tower and
+another from the east tower down to the east. Along the hedge in the south runs a row of three beams with a hoop at
+each end; from it a board leads up to a table in the south-west, and in the south-east a high beam with a ladder of
+rails under it, a low platform, a short high board and a second table close the corner. Two parallel boards with a tall
+frame across their ends stand in the west.
+
+| file | contents |
+|---|---|
+| `wct_2021.xml` | the arena (`--arena wct2021`) |
+| `wct_2021_walls.xml` | the same with four walls 2 m high, 1.0 m beyond where the floor is taken to end |
+| `make_wct2021.py` | writes both files from the fit's numbers; standard library only |
+| `measure/wct2021_readings.py` | the readings: which second of the video, which pixel shows which corner or joint |
+| `measure/wct2021_readings.fit.json` | the fit: every number of the arena and of the cameras, with its formal error |
+| `measure/views.py` | the fit itself: cameras, boards and tubes as named numbers, least squares on the pixels; numpy only |
+
+**No drawing of it is public; it is measured from the event's video**,
+[BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80) on World Chase Tag's channel, at
+3840 x 2160. That footage is far better to measure from than that of 2016 and 2017: a small camera on a pole follows
+the players a good 3 m above the ground, on every side of the arena, and a camera on a stand films along the ground. 748
+pixels in 23 frames are fitted together, 25 boards with their turns, the tubes and every camera at once.
+
+```bash
+python arena/measure/views.py arena/measure/wct2021_readings.py   # the fit again, about a minute
+python arena/make_wct2021.py --check                              # the two files are what the generator writes
+```
+
+| how good | |
+|---|---|
+| the readings | median miss 9.5 of 3840 pixels, 2 cm at the thing; nine of ten within 6 cm |
+| two frames that the fit never saw | each corner or joint foretold from the frame's others: 2.6 cm in one frame, 5.9 cm in the other (median); at worst 17 cm, at a corner of the west cage |
+| the cameras, each fitted alone | the one on the stand within 0.35 m of one place in all six frames; the one on the pole 3.2 to 3.4 m above the ground in 15 of 16 |
+| parts built alike, read apart | the cages' four high posts 1.88 to 1.90 m; the four middle rails of the west cage 0.93 or 0.94 m; the hoops at the two ends of the row 1.77 and 1.79 m |
+| the scale | one length is taken from outside the pictures, the square tables' 1.07 m; the kit's other parts then come out as the Quad's drawings give them: towers 2.18 x 0.33 m, 1.61 m high (the ridge 2.19 x 0.33, 1.62), tables 1.30 x 0.67 and 1.33 x 0.65 m, 0.81 and 0.84 m high (1.28 x 0.70, 0.81) |
+
+So boards are good to 2 or 3 cm and tubes to about 5 cm. The boards stand turned by up to 11 degrees, as they did.
+What was read from one direction only, or is not in view and estimated, is marked in the generator: the foot of the
+west strut, one brace, where the floor ends. Not modelled: the fittings, low bars between a part's own legs, the prints
+on the sheets, the slope of the lawn, the garden. No line marked where the arena ended: the file takes the floor as
+13.0 x 11.6 m, a rectangle round the structures, and draws no line there. The frames are World Chase Tag's and are not
+in this folder.
+
+**For a robot that only walks** nearly every structure is something to go round: the boards are lower than the robot is
+tall but for the caps of the towers and of the high beam, and the bars and struts between the structures, at knee to chest
+height, close ways that an athlete steps or slides through. The floor its centre can be on is one piece of 63.2 m2,
+a long way round: from the lawn in the south past the west table, up the west side, along the north and down to the
+east edge, 32 m from end to end, with one way in under the west tower to the lawn between the two. The corners in the
+south-west and south-east, 6.7 and 6.2 m2, are closed to it. The chaser starts on the open lawn in the south, the
+evader at one of eight places 5 to 26 m away on foot.
+Of the crossings tried (`data/*/wct2021/doors.json`) `moves-robust-s2` makes one surely enough for a game, over the west
+one of the two square tables from the west (22 of 24), and `walls-clean-s4` none; of the others they make four and two at
+least half the time.
 
 ## The arena of World Chase Tag 2 (2017)
 

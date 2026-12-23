@@ -2,7 +2,8 @@
 
 <p align="center">
   Two Unitree G1 robots play World Chase Tag in simulation. Each has a brain, the high-level controller that decides
-  where it goes, and a cerebellum, the low-level controller that moves its body. Hold one fixed and compare the other.
+  where it goes, and a cerebellum, the low-level controller that moves its body. Hold one fixed and compare the other,
+  in <a href="#arenas">five of World Chase Tag's own arenas</a>, rebuilt from public drawings and footage.
 </p>
 
 <p align="center">
@@ -115,20 +116,27 @@ robin gave 25, 16 and 7 wins ([`records/cerebellums_fixed_rules`](records/cerebe
 ## Arenas
 
 Every arena is a real one, today's or a past event's, in its real measures as closely as its source gives them, and
-the source is named: what is tried here can be built.
+the source is named: what is tried here can be built. Five are World Chase Tag's own:
 
 | arena | `--arena` | what it is in the world | size | source |
 |---|---|---|---|---|
 | **WCT Quad** | `quad12` | the competition arena of World Chase Tag, full of platforms, beams and tube frames; version 4 of its model | 12 x 12 m | World Chase Tag's specification, the drawings of an installed arena, and broadcast frames for the Sisters ([`arena/README.md`](arena/README.md)) |
 | **WCT 8 m Quad** | `quad8` | World Chase Tag's small arena, the Compact Quad: two caged platforms and two frames of long boards, joined into a ring by beams | 8.1 x 8.1 m | World Chase Tag's specification for the size, the top view its licensee for the Americas shows for the layout ([`arena/make_quad8.py`](arena/make_quad8.py)) |
+| **WCT Backyard, 2021** | `wct2021` | the garden arena of World Chase Tag's Backyard Flight Club: the 12 m Quad's kit in a layout of its own, two square tables, two towers with a sloping board between them, platforms in cages of tubes, a high beam with a ladder of rails, a row of beams along the hedge | 13.0 x 11.6 m | no drawing is public: measured from World Chase Tag's 4K video of the event, 748 readings in 23 frames, boards good to 2 to 3 cm ([`arena/make_wct2021.py`](arena/make_wct2021.py)) |
 | **WCT 2 arena, 2017** | `wct2017` | the arena World Chase Tag built for its second championship (York Hall, London): painted boards on scaffold tubes, a front line of beams, tables, two ramps, a high table and a caged platform | 12.4 x 12.4 m | no drawing is public: measured from World Chase Tag's own match videos, 262 readings in seven frames from two camera positions ([`arena/make_wct2017.py`](arena/make_wct2017.py)) |
 | **WCT arena, 2016** | `wct2016` | the arena of the first Chase Tag championship, "The Storror Chase Off" (Trinity Buoy Wharf, London): dark boards on tube frames, a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms and two ramps | 13.5 x 13.0 m | World Chase Tag's own plan of it for what stands where; the measures from its videos of the event, 175 readings in seven frames from four camera places ([`arena/make_wct2016.py`](arena/make_wct2016.py)) |
+
+Three more are grounds of other kinds, two of them open, where running and turning is all that counts:
+
+| arena | `--arena` | what it is in the world | size | source |
+|---|---|---|---|---|
 | **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: open floor | 13 x 10 m | the International Kabaddi Federation's rules, as given in Wikipedia ([`arena/kabaddi_court.xml`](arena/kabaddi_court.xml)) |
 | **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: open floor and two posts | 22 x 16 m | the World Cup's rule book and its layout drawing ([`arena/khokho_court.xml`](arena/khokho_court.xml)) |
 | **Parkour park** | `parkour` | a maker's example area of parkour equipment, Lappset's Parkour S: a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls | 13 x 10 m | the maker's data sheets for every size, the plan in its brochure for the places ([`arena/parkour_park.xml`](arena/parkour_park.xml)) |
 
 World Chase Tag's own footage of its arenas: the 12 m Quad in
-[WCT 4 - Best Chase Competition](https://www.youtube.com/watch?v=DYREcoSsHkc), the arena of 2017 in
+[WCT 4 - Best Chase Competition](https://www.youtube.com/watch?v=DYREcoSsHkc), the garden arena of 2021 in
+[BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80), the arena of 2017 in
 [WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and the
 [WCT 2 - Best Chase Compilation](https://www.youtube.com/watch?v=JQD8VCk1YMY), the arena of 2016 in the
 [Chase Tag Championship Final: Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw) and, drawn as a plan
@@ -154,6 +162,11 @@ arena that is not the real one ([`arena/README.md`](arena/README.md)).
   <img src="media/arena_quad8.jpg" width="438" alt="World Chase Tag's 8 m arena in a sports hall, seen from above its north-west corner: two caged platforms and two frames of long boards joined into a ring by beams, clear walls round it, the red Starter Plate at the far edge; a blue robot runs along the west side towards the corner, a red one follows"> <img src="media/arena_quad8_close.jpg" width="438" alt="The same moment from the ground at the north-west corner: the blue robot in front, the red one running up the way between the structures and the west wall, a caged platform with its plank on the left">
 </p>
 <p align="center"><sub>WCT 8 m Quad, 8.1 x 8.1 m: the cerebellum <code>walls-clean-s4</code> (red) chases <code>moves-robust-s2</code> (blue), the fixed rules on both sides, seed 5, at 9.00 s.</sub></p>
+
+<p align="center">
+  <img src="media/arena_wct2021.jpg" width="438" alt="The garden arena of World Chase Tag's Backyard Flight Club of 2021 on a lawn in a sports hall, seen from above its south-west corner: dark boards on black tubes, two square tables and two towers with a sloping board in the middle, a platform in a cage of tubes on either side of them, a row of beams with a hoop at each end across the south, a platform with a light steel frame in the south-west and two parallel boards in the west; at the west edge a red robot runs after a blue one"> <img src="media/arena_wct2021_close.jpg" width="438" alt="The same moment from the place of the event's camera on its pole: the red robot runs up the west side past the platform in its cage of tubes, the blue one ahead of it, a board leading from the cage up to the west tower at the right">
+</p>
+<p align="center"><sub>WCT Backyard of 2021, 13.0 x 11.6 m: the cerebellum <code>walls-clean-s4</code> (red) chases <code>moves-robust-s2</code> (blue), the fixed rules on both sides, seed 2, at 6.28 s. The right picture is taken from the place of the event's own camera, on its pole at 269.8 s of the <a href="https://www.youtube.com/watch?v=hYAtiX-8p80&t=269">video</a>.</sub></p>
 
 <p align="center">
   <img src="media/arena_wct2017.jpg" width="438" alt="The arena of World Chase Tag 2 of 2017 on a dark stage in a sports hall, seen from above its south-west corner: grey boards on galvanized tubes, a front line of three beams across the south with the Starter Plate before it, tables, two ramps, a high table with two posts in the middle and a caged platform at the back; a blue robot and a red one behind the front line's east half"> <img src="media/arena_wct2017_close.jpg" width="438" alt="The same moment from the place of the event's camera behind the Starter Plate: the front line across the picture with its lower centre beam, a blue robot behind it and a red one at its east end, the high table and the other structures behind them">
@@ -183,10 +196,14 @@ arena that is not the real one ([`arena/README.md`](arena/README.md)).
 The 8 m Quad is built to be vaulted: its boards and beams stand at about 1.15 m and close a ring, and a robot that
 only walks stays outside it. There the chaser starts on the floor in front of the Starter Plate, and a game is a chase
 along the floor round the ring's west and south, which ends blind: under the two trained cerebellums 47 to 55 of 64
-chases end in a tag, against 32 to 41 in the 12 m Quad. The arena of 2017 is an open one: each of its structures is
-something to go round, but its floor is one piece of 87 m2 and its front line can be passed at both ends; there too 32
-to 41 of 64 chases end in a tag. No drawing of it is public: it is measured from World Chase Tag's own videos of the
-event and is good to 0.1 to 0.3 m, not to centimetres
+chases end in a tag, against 32 to 41 in the 12 m Quad. The garden arena of 2021 looks open and, for a robot, is not:
+bars and struts join its structures and close the ways that an athlete steps or slides through, so the lawn left to a
+walking robot, 63 m2, is one long way round, 32 m from end to end; there 30 to 48 of 64 chases end in a tag. It is
+measured from World Chase Tag's own 4K video, taken from every side, to centimetres
+([`arena/README.md`](arena/README.md#the-garden-arena-of-the-backyard-flight-club-2021)). The arena of 2017 is an open
+one: each of its structures is something to go round, but its floor is one piece of 87 m2 and its front line can be
+passed at both ends; there too 32 to 41 of 64 chases end in a tag. No drawing of it is public either: it is measured
+from match videos taken from two places and is good to 0.1 to 0.3 m, not to centimetres
 ([`arena/README.md`](arena/README.md#the-arena-of-world-chase-tag-2-2017)). The arena of 2016, its predecessor, is
 measured the same way, with World Chase Tag's own plan of it as the guide
 ([`arena/README.md`](arena/README.md#the-arena-of-the-first-championship-2016)): a larger floor, 116 m2 in one piece,
@@ -196,24 +213,25 @@ its frames and under its monkey bars. All matches between language models so far
 Quad. The three cerebellums have met in every arena, the fixed rules on both sides and each robot under its own, 48
 games an arena:
 
-| cerebellum | WCT Quad: wins, own falls | WCT 8 m Quad | WCT 2 arena, 2017 | WCT arena, 2016 | Kabaddi court | Kho-kho field | Parkour park |
-|---|---|---|---|---|---|---|---|
-| `wct_walls_clean_s4` | 23 of 32, 0 | 24 of 32, 0 | 23 of 32, 0 | 22 of 32, 0 | 22 of 32, 0 | 23 of 32, 1 | 25 of 32, 0 |
-| `wct_moves_robust_s2` | 23 of 32, 1 | 23 of 32, 2 | 17 of 32, 2 | 20 of 32, 1 | 16 of 32, 3 | 19 of 32, 1 | 22 of 32, 1 |
-| Super Visual Mimic's released policy | 2 of 32, 27 | 1 of 32, 24 | 8 of 32, 14 | 6 of 32, 11 | 10 of 32, 15 | 6 of 32, 12 | 1 of 32, 16 |
+| cerebellum | WCT Quad: wins, own falls | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 | Kabaddi court | Kho-kho field | Parkour park |
+|---|---|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | 23 of 32, 0 | 24 of 32, 0 | 22 of 32, 1 | 23 of 32, 0 | 22 of 32, 0 | 22 of 32, 0 | 23 of 32, 1 | 25 of 32, 0 |
+| `wct_moves_robust_s2` | 23 of 32, 1 | 23 of 32, 2 | 24 of 32, 0 | 17 of 32, 2 | 20 of 32, 1 | 16 of 32, 3 | 19 of 32, 1 | 22 of 32, 1 |
+| Super Visual Mimic's released policy | 2 of 32, 27 | 1 of 32, 24 | 2 of 32, 22 | 8 of 32, 14 | 6 of 32, 11 | 10 of 32, 15 | 6 of 32, 12 | 1 of 32, 16 |
 
-The two trained cerebellums are level, or within two wins, in the 12 m Quad, in its small sister and in the arena of
-2016, and `wct_walls_clean_s4` is ahead in the other four; the released policy is last everywhere. What separates the
-cerebellums on open floor is the wall round it: with both robots under one cerebellum and the walls in place, the
-policy trained with walls in its clips fell in 0, 1, 0, 3, 1, 3 and 2 of 64 games (Quad, 8 m Quad, the arenas of 2017
-and 2016, kabaddi, kho-kho, park), the one trained without them in 1, 6, 3, 5, 8, 7 and 3, and the released policy in
-56, 64, 42, 40, 46, 36 and 47: in the 8 m Quad it must turn in a way a metre wide, cannot turn on the spot, and falls
-at the wall in every game. On the two courts without their walls nobody fell in more than 4 of 64; in the park, where
-tubes and balls stand in the way, the three fell in 3, 6 and 16 of 64 without walls. Outside the 12 m Quad,
-`walls-clean-s4` is the cerebellum for a match between brains. Play there with:
+The two trained cerebellums are level, or within two wins, in the 12 m Quad, in its small sister and in the arenas of
+2021 and 2016, and `wct_walls_clean_s4` is ahead in the other four; the released policy is last everywhere. What
+separates the cerebellums on open floor is the wall round it: with both robots under one cerebellum and the walls in
+place, the policy trained with walls in its clips fell in 0, 1, 0, 0, 3, 1, 3 and 2 of 64 games (Quad, 8 m Quad, the
+arenas of 2021, 2017 and 2016, kabaddi, kho-kho, park), the one trained without them in 1, 6, 4, 3, 5, 8, 7 and 3, and
+the released policy in 56, 64, 60, 42, 40, 46, 36 and 47: in the 8 m Quad it must turn in a way a metre wide, cannot
+turn on the spot, and falls at the wall in every game. On the two courts without their walls nobody fell in more than
+4 of 64; in the park, where tubes and balls stand in the way, the three fell in 3, 6 and 16 of 64 without walls.
+Outside the 12 m Quad, `walls-clean-s4` is the cerebellum for a match between brains. Play there with:
 
 ```bash
 python benchmark/play.py --arena quad8 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/quad8
+python benchmark/play.py --arena wct2021 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/wct2021
 python benchmark/play.py --arena wct2017 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/wct2017
 python benchmark/play.py --arena wct2016 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/wct2016
 python benchmark/play.py --arena kabaddi --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/kabaddi
@@ -390,7 +408,7 @@ recorded state. Only the hall around the arena and the materials are invented. S
 
 | path | contents |
 |---|---|
-| [`arena/`](arena) | the arenas in MuJoCo: the WCT Quad (version 4, measured from drawings and broadcast frames; version 3 beside it for its records), World Chase Tag's 8 m Quad, its arenas of 2017 and 2016 (measured from its videos), a kabaddi court, a kho-kho field and a parkour park, each with boundary walls; the Quad's checks |
+| [`arena/`](arena) | the arenas in MuJoCo: the WCT Quad (version 4, measured from drawings and broadcast frames; version 3 beside it for its records), World Chase Tag's 8 m Quad, its arenas of 2021, 2017 and 2016 (measured from its videos), a kabaddi court, a kho-kho field and a parkour park, each with boundary walls; the Quad's checks |
 | [`humanoid/`](humanoid) | the robot in MuJoCo, the policy at its controls, floor map, driver, crossings, the game and its referee |
 | [`benchmark/`](benchmark) | players, matches and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |

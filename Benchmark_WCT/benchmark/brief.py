@@ -89,6 +89,13 @@ SETTING = {
                  "ways": "No structure here is walked under or climbed: the way to a point leads round them. A line of beams "
                          "lies across the south of the arena, and the ways round it are at its two ends.",
                  "span": "the arena from -6.2 to 6.2 in x and in y"},
+    "wct_2021": {"arena": "in the garden arena of World Chase Tag's Backyard Flight Club of 2021, 13 m wide and 11.6 m long: "
+                          "tables, beams, two towers and platforms in cages of tubes stand on its lawn",
+                 "start": "The chaser starts on open lawn in the south; the evader starts on open lawn.",
+                 "ways": "No structure here is climbed, and only the west one of the two towers in the north is walked under. "
+                         "From the south the way to the rest of the lawn leads out to the west and round the north side. The "
+                         "corners in the south-west and south-east are closed off.",
+                 "span": "the arena from -6.5 to 6.5 in x and from -5.8 to 5.8 in y"},
     "wct_2016": {"arena": "in the arena of the first Chase Tag championship of 2016, 13.5 m wide and 13 m long: beams, tables, "
                           "two ramps, two towers and three platforms stand on its floor",
                  "start": "The chaser starts on the floor in front of the Starter Plate at the south edge; the evader starts on "

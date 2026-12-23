@@ -47,14 +47,14 @@ kernels once for the card.
 The hall is built round whatever arena a game was played in. `export_scene.py` reads the size of the competition area
 from the arena's lines and gives every painted part (lines, lanes, dots, a mat, a panel) its colour from the arena
 file; `venue.py` moves the stands, the boards, the truss and the lights out with the area, so the 12 m hall of the
-film is the same hall round the 8 m Quad, the arenas of 2017 and 2016, a kabaddi court, a kho-kho field or a parkour
+film is the same hall round the 8 m Quad, the arenas of 2021, 2017 and 2016, a kabaddi court, a kho-kho field or a parkour
 park. A sponsor's print on a board (a box of the arena file that nothing can touch) is drawn as paint in the file's
-colour, and an arena without painted lines (2016) is drawn at the size its file gives. Of the
-arena of 2017 it draws the boards in the file's own colour (boxes whose material is named `painted` or `banner`), the
-tubes as galvanized steel and, where asked (`build_hall(court=...)`), the floor inside the lines dark, as the stage
-was. Of the park it draws the tubes as
-galvanized steel and the balls in the file's colours; the small boxes that make a turned panel solid are not drawn
-(the file draws the panel as one box). The pictures of the arenas in [`../media`](../media) are single frames of
+colour, and an arena without painted lines (2021, 2016) is drawn at the size its file gives. Of the arena of 2017 it
+draws the boards in the file's own colour (boxes whose material is named `painted` or `banner`), the tubes as
+galvanized steel and, where asked (`orbit.py --court`), the floor inside the lines dark, as the stage was; the arena of
+2021 can stand on a lawn (`orbit.py --lawn`), as it did, blade by blade. Of the park it draws the tubes as galvanized
+steel and the balls in the file's colours; the small boxes that make a turned panel solid are not drawn (the file draws
+the panel as one box). The pictures of the arenas in [`../media`](../media) are single frames of
 `orbit.py`:
 
 ```bash
