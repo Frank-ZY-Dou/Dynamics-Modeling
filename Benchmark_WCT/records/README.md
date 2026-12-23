@@ -7,6 +7,7 @@
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
 | `cerebellums_fixed_rules_quad12/` | cerebellums, in version 4 of the 12 m Quad | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_quad8/` | cerebellums, in the 8 m Quad | the same three, the same way | 48 |
+| `cerebellums_fixed_rules_wct2017/` | cerebellums, in the WCT 2 arena of 2017 | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_kabaddi/` | cerebellums, on the kabaddi court | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_khokho/` | cerebellums, on the kho-kho field | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_parkour/` | cerebellums, in the parkour park | the same three, the same way | 48 |

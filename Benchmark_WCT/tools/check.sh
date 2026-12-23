@@ -37,6 +37,10 @@ if [ -f arena/make_quad8.py ]; then
   if "$PY" -I -B arena/make_quad8.py --check > /dev/null 2>&1; then say ok "the 8 m arena's files are what arena/make_quad8.py writes"
   else say FAIL "arena/wct_quad8.xml or wct_quad8_walls.xml is not what arena/make_quad8.py writes"; fi
 fi
+if [ -f arena/make_wct2017.py ]; then
+  if "$PY" -I -B arena/make_wct2017.py --check > /dev/null 2>&1; then say ok "the 2017 arena's files are what arena/make_wct2017.py writes"
+  else say FAIL "arena/wct_2017.xml or wct_2017_walls.xml is not what arena/make_wct2017.py writes"; fi
+fi
 if [ -f arena/make_parkour_park.py ]; then
   if "$PY" -I -B arena/make_parkour_park.py --check > /dev/null 2>&1; then say ok "the parkour park's files are what arena/make_parkour_park.py writes"
   else say FAIL "arena/parkour_park.xml or parkour_park_walls.xml is not what arena/make_parkour_park.py writes"; fi

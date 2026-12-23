@@ -82,6 +82,13 @@ SETTING = {
                      "ways": "Nothing here is climbed: the way to a point leads round the frames, and it may pass under the "
                              "monkey bars.",
                      "span": "the park from -6.5 to 6.5 in x and from -5 to 5 in y"},
+    "wct_2017": {"arena": "in the arena of World Chase Tag 2 of 2017, 12.4 m square: beams, tables, two ramps and a caged "
+                          "platform stand on its floor",
+                 "start": "The chaser starts on the floor in front of the Starter Plate at the south edge; the evader starts on "
+                          "open floor.",
+                 "ways": "No structure here is walked under or climbed: the way to a point leads round them. A line of beams "
+                         "lies across the south of the arena, and the ways round it are at its two ends.",
+                 "span": "the arena from -6.2 to 6.2 in x and in y"},
     "wct_quad8": {"arena": "in World Chase Tag's small arena, 8.1 m square: two caged platforms, two frames of long boards and "
                            "the beams that join them stand in a ring round its middle",
                   "start": "The chaser starts in front of the Starter Plate at the south edge; the evader starts on the floor "

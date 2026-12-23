@@ -295,6 +295,14 @@ def build_arena(parts):
     kinds, tubes, posts, paints = {"wood": deck, "panel": panel, "beam": beam, "plate": plate, "line": tape}, [], [], {}
     bright, balls = [], {}                                   # galvanized tubes; balls by material
 
+    def own(p):
+        """A board in the arena file's own colour: the painted boards and the banner of the 2017 arena."""
+        key = (p["material"], "own")
+        if key not in paints:
+            colour = tuple(c ** 2.2 for c in p["rgba"][:3])          # the file's colours are for the screen
+            paints[key] = Shader(f"board {p['material']}", colour, 0.5, specular=0.4).worn(6.0, 0.12, 0.14).material
+        return paints[key]
+
     def paint(p, mat):
         """The colour of a court's mat or of a painted lane, as the arena file gives it."""
         key = (p["material"], mat)
@@ -329,7 +337,8 @@ def build_arena(parts):
             continue
         thin = int(np.argmin(p["size"]))
         board = p["role"] == "part" and p["size"][thin] < 0.012
-        obj = box(p["name"], p["size"], p["at"], p["turn"], (kinds.get(p["material"], panel), ply) if board else (kinds.get(p["material"], panel),),
+        look = own(p) if p["material"] in ("painted", "banner") else kinds.get(p["material"], panel)
+        obj = box(p["name"], p["size"], p["at"], p["turn"], (look, ply) if board else (look,),
                   bevel=0.0022 if board else 0.0 if p["role"] == "line" else 0.005)
         if board:                                            # the 18 mm sides of a board show the plywood
             for face in obj.data.polygons:
@@ -549,12 +558,13 @@ def area_light(name, at, target, size, watts, colour=(1.0, 0.965, 0.92), size_y=
     return obj
 
 
-def build_hall(fonts, power=1.0, half=(6.0, 6.0)):
+def build_hall(fonts, power=1.0, half=(6.0, 6.0), court=(0.300, 0.318, 0.335)):
     """The hall round the arena.  half: half the length east to west and half the width south to north of the
     competition area; the hall was drawn for the 12 m square (6, 6) and grows with a larger area: everything east of the
-    arena moves east by dx, everything north of it north by dy, and what spans it gets longer."""
+    arena moves east by dx, everything north of it north by dy, and what spans it gets longer.  court: the colour of
+    the floor inside the lines (the 2017 arena stood on a dark stage)."""
     dx, dy = half[0] - 6.0, half[1] - 6.0
-    court = floor_material("court", (0.300, 0.318, 0.335), True)
+    court = floor_material("court", tuple(court), True)
     surround = floor_material("surround", (0.010, 0.028, 0.072), False)
     concrete = Shader("concrete", (0.050, 0.052, 0.056), 0.75).worn(1.5, 0.2, 0.1).material
     wall = Shader("wall", (0.030, 0.034, 0.042), 0.70).worn(0.8, 0.2, 0.1).material

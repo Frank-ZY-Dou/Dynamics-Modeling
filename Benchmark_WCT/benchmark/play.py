@@ -60,8 +60,8 @@ ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "humanoid"), str(HERE)]
 
 # name -> its file in arena/, with the boundary walls
-ARENAS = {"quad12": "wct_quad_v4_walls", "quad8": "wct_quad8_walls", "kabaddi": "kabaddi_court_walls", "khokho": "khokho_court_walls",
-          "parkour": "parkour_park_walls", "quad": "wct_quad_walls"}
+ARENAS = {"quad12": "wct_quad_v4_walls", "quad8": "wct_quad8_walls", "wct2017": "wct_2017_walls", "kabaddi": "kabaddi_court_walls",
+          "khokho": "khokho_court_walls", "parkour": "parkour_park_walls", "quad": "wct_quad_walls"}
 CAMERA_TRACK = ("quad12", "quad")                             # where the onboard RGB camera track is played so far
 ARENA = ROOT / "arena" / "wct_quad_walls.xml"                 # the arena of matches 1 and 2: quad
 ENTRIES = ROOT / "leaderboard.json"                           # its `cerebellums`: the low-level controllers by name
@@ -277,9 +277,9 @@ def main():
     parser.add_argument("--doors", help="doors.json measured for the policy of --policy (humanoid/doors.py)")
     parser.add_argument("--moves", help="moves.json measured for the policy of --policy (humanoid/moves.py)")
     parser.add_argument("--arena", default="quad12", help=f"the arena: {', '.join(ARENAS)} (default quad12, World Chase Tag's "
-                        "12 m arena, version 4; quad8 is its 8 m arena, kabaddi and khokho are the courts of those two tag "
-                        "sports, parkour a parkour park; quad is version 3 of the 12 m arena, superseded and kept for its "
-                        "records), each with its boundary walls")
+                        "12 m arena, version 4; quad8 is its 8 m arena, wct2017 the arena of World Chase Tag 2 of 2017, kabaddi "
+                        "and khokho are the courts of those two tag sports, parkour a parkour park; quad is version 3 of the "
+                        "12 m arena, superseded and kept for its records), each with its boundary walls")
     parser.add_argument("--seconds", type=float, default=30.0)
     parser.add_argument("--track", choices=("global", "rgb"), default="global", help="what a brain is given: where both robots "
                         "are and the map (global), or only the picture from its robot's own camera (rgb)")

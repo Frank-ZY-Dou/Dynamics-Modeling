@@ -6,6 +6,7 @@ Every arena here is a place that exists, in its real measures, and each file say
 |---|---|---|
 | WCT Quad | `wct_quad_v4.xml`, `wct_quad_v4_walls.xml` | the competition arena of World Chase Tag, 12 x 12 m, full of structures (version 4; version 3 is `wct_quad.xml`) |
 | WCT 8 m Quad | `wct_quad8.xml`, `wct_quad8_walls.xml` | World Chase Tag's small arena, the Compact Quad, 8.1 x 8.1 m, a ring of structures |
+| WCT 2 arena, 2017 | `wct_2017.xml`, `wct_2017_walls.xml` | the arena of World Chase Tag's second championship (York Hall, London), 12.4 x 12.4 m, measured from its match videos |
 | Kabaddi court | `kabaddi_court.xml`, `kabaddi_court_walls.xml` | the men's court of standard-style kabaddi, 13 x 10 m, open floor |
 | Kho-kho field | `khokho_court.xml`, `khokho_court_walls.xml` | the playfield of the Kho Kho World Cup 2025, 22 x 16 m, two posts |
 | Parkour park | `parkour_park.xml`, `parkour_park_walls.xml` | a maker's example area of parkour equipment, Lappset's Parkour S, 13 x 10 m, tube frames |
@@ -110,6 +111,61 @@ board at 1.15 m (`walls-clean-s4`, three falls).
 ```bash
 python arena/make_quad8.py --check     # the two files are what the script writes
 ```
+
+## The arena of World Chase Tag 2 (2017)
+
+`wct_2017.xml` is the arena World Chase Tag built for its second championship, at York Hall in London in July 2017:
+painted boards on galvanized scaffold tubes on a stage, a floor of about 12.4 x 12.4 m inside a banked border. It is
+not today's Quad. A front line of three beams lies across the south; behind it stand tables, two ramps and long beams
+by the sides; in the middle two low tables are joined by a plank, and over the plank stands a high table with two
+posts of 2 m; in the north are a platform with a rail, more beams, an L of two long boards and a caged platform.
+
+| file | contents |
+|---|---|
+| `wct_2017.xml` | the arena (`--arena wct2017`) |
+| `wct_2017_walls.xml` | the same with four walls 2 m high, 1.0 m beyond the lines |
+| `make_wct2017.py` | writes both files from the fitted numbers, and says of each how it was got; standard library only |
+| `measure/wct2017_readings.py` | the 262 readings: which video, which second, which pixel shows which corner |
+| `measure/views.py` | the fit: cameras and the arena's coordinates as named numbers, least squares on the pixels; numpy only |
+
+**No drawing of this arena is public.** It is measured from World Chase Tag's own videos of the event: pixels read by
+hand in seven frames from two camera positions, the camera behind the Starter Plate and a high camera on the north
+side, fitted together. A point seen from both positions is fixed in all three directions; a point seen from one is
+fixed only if its foot on the floor is in view too. The generator marks every part accordingly:
+
+| mark | what it means | how good |
+|---|---|---|
+| FIT | fitted from both camera positions, or from one with the part's feet on the floor in view | about 0.1 m near the front line, 0.2 to 0.3 m in the north |
+| ONE | seen from one camera position only; its height taken from the parts beside it | the plan as above, the height a guess |
+| EST | in view in no frame used: the north ends of the two long boards, the depth of the high table | a guess |
+
+```bash
+python arena/measure/views.py arena/measure/wct2017_readings.py   # the fit again: 262 readings, median miss 4 pixels
+python arena/make_wct2017.py --check                              # the files are what the generator writes, its numbers the fit's
+```
+
+The scale hangs on one length from outside the pictures: the west beam of the front line is taken as one 8 ft board,
+2.44 m. With it the east beam comes out 2.43 m and a short beam 1.23 m, a 4 ft board, which is what such an arena is
+built of. The finished model was drawn back into a frame the fit had not used (the camera behind the plate turned to
+the west side) and lies on the structures there; one pole's foot was 0.4 m off and is corrected from that frame.
+The frames themselves are World Chase Tag's and are not in this folder; the readings name the video and the second
+of each: [WCT 2 - Match 2](https://www.youtube.com/watch?v=B7enw5abAxQ),
+[Match 3](https://www.youtube.com/watch?v=NNWmfR43i_A), [Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and the
+[Best Chase Compilation](https://www.youtube.com/watch?v=JQD8VCk1YMY). One frame of the compilation shows the arena
+on another day, without the high table and with one more table near the front line: only what the match frames
+confirm is taken from it. Not modelled: the banked border (the floor is flat to the lines, which are where the border
+begins), banners, the sandbags under the tables, and the plank that lay on the west one of the two long rails from the
+high posts. The colours are those of the event's footage, boards that look light under the stage's lights; in footage
+of the qualifiers, in another hall, the same boards look dark.
+
+**For a robot that only walks** every structure here is something to go round: all boards but the high table's are
+lower than the robot is tall, and that one stands over the plank. The floor its centre can be on is one piece of
+86.6 m2 that reaches all four sides and passes the front line at both ends; three pockets of 2.7, 1.2 and 0.4 m2 are
+closed to it (between the two long boards of the north, between the two west beams, beside the plank). The chaser
+starts on the floor in front of the Starter Plate, the evader at one of eight places 7 to 23 m away on foot.
+Of the crossings tried (`data/*/wct2017/doors.json`) `moves-robust-s2` makes three surely enough for a game (the table
+behind the front line from the south, the bench from the south, the platform with the rail from the east) and
+`walls-clean-s4` two (that table from the east, and past the short beam at the front line's east end from the north).
 
 ## The parkour park
 
