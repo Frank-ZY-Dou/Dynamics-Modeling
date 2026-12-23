@@ -19,6 +19,7 @@ graphics now carry; the file names keep the folder's name.
 | `arena_kabaddi.jpg`, `arena_kabaddi_close.jpg` | the kabaddi court: game 13 of [`../records/cerebellums_fixed_rules_kabaddi`](../records/cerebellums_fixed_rules_kabaddi) at 22.68 s, from above a corner and from the court's edge; `_4k.jpg` is 3840 x 2160 |
 | `arena_khokho.jpg`, `arena_khokho_close.jpg` | the kho-kho field: game 7 of [`../records/cerebellums_fixed_rules_khokho`](../records/cerebellums_fixed_rules_khokho) at 6.04 s; `_4k.jpg` is 3840 x 2160 |
 | `arena_parkour.jpg`, `arena_parkour_close.jpg` | the parkour park: game 31 of [`../records/cerebellums_fixed_rules_parkour`](../records/cerebellums_fixed_rules_parkour) at 7.60 s, from above a corner and from the ground; `_4k.jpg` is 3840 x 2160 |
+| `arena_rmua2022.jpg`, `arena_rmua2022_close.jpg` | the RoboMaster 2022 Battlefield: game 13 of [`../records/cerebellums_fixed_rules_rmua2022`](../records/cerebellums_fixed_rules_rmua2022) at 5.44 s, from above the south-west corner and from inside the field at its south side; the clear panels of its fence are not drawn; `_4k.jpg` is 3840 x 2160 |
 | `onboard_camera.png` | four pictures from the robots' own cameras, as a brain of the onboard RGB camera track gets them (`humanoid/camera.py`) |
 | `plain_vs_rendered_t09.48s.jpg` | 9.48 s from the camera of the plain replay: MuJoCo's own ray casting (`benchmark/film.py`) and the rendered frame |
 

@@ -54,6 +54,12 @@
    "file": "parkour_park_walls",
    "what": "Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round",
    "source": "the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml)"
+  },
+  "rmua2022": {
+   "name": "RoboMaster 2022 Battlefield",
+   "file": "rmua_2022_walls",
+   "what": "the field for autonomous ground robots at the RoboMaster 2022 University AI Challenge (Shenzhen, June 2022), 8.08 x 4.48 m with nine fixed blocks, a low perimeter wall that carries a fence of 2 m, and four corner frames",
+   "source": "chapter 2 of the [RoboMaster 2022 University AI Challenge Rules Manual V1.1](https://www.robomaster.com/en-US/resource/pages/announcement/1376) and the 3D model of the field that its page 9 links; what comes from which, and what is chosen here, is in [`arena/make_rmua2022.py`](arena/make_rmua2022.py)"
   }
  },
  "tracks": {
@@ -229,6 +235,13 @@
    "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-23",
    "arena": "wct2021"
+  },
+  {
+   "title": "Cerebellum match 10",
+   "records": "records/cerebellums_fixed_rules_rmua2022",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-23",
+   "arena": "rmua2022"
   }
  ],
  "human_scale": {

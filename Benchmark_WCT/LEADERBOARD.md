@@ -56,6 +56,7 @@ Every arena is a real one, today's or a past event's: its measures are those of 
 | **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor | the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml) |
 | **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them | the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml) |
 | **Parkour park** | `parkour` | Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round | the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml) |
+| **RoboMaster 2022 Battlefield** | `rmua2022` | the field for autonomous ground robots at the RoboMaster 2022 University AI Challenge (Shenzhen, June 2022), 8.08 x 4.48 m with nine fixed blocks, a low perimeter wall that carries a fence of 2 m, and four corner frames | chapter 2 of the [RoboMaster 2022 University AI Challenge Rules Manual V1.1](https://www.robomaster.com/en-US/resource/pages/announcement/1376) and the 3D model of the field that its page 9 links; what comes from which, and what is chosen here, is in [`arena/make_rmua2022.py`](arena/make_rmua2022.py) |
 | **WCT Quad, version 3** | `quad` | version 3 of the model of World Chase Tag's 12 m arena, superseded: its Sisters stand at 1.60 m, so a robot walks under them from the Starter Plate into the arena, which the real arena does not allow. Kept because matches 1 and 2 were played in it ([what version 4 corrects](arena/README.md#the-wct-quad)) | [World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md) |
 
 ## Tracks
@@ -207,6 +208,14 @@ The same in the arena **Parkour park** (`--arena parkour`):
 | **`wct_moves_robust_s2`** | 20 / 6 of 64 | 15 / 3 of 64 | – |
 | **`wct_walls_clean_s4`** | 15 / 3 of 64 | 10 / 2 of 64 | – |
 | **Super Visual Mimic, released policy** | 16 / 16 of 64 | 14 / 47 of 64 | – |
+
+The same in the arena **RoboMaster 2022 Battlefield** (`--arena rmua2022`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 54 / 5 of 64 | 54 / 5 of 64 | – |
+| **`wct_walls_clean_s4`** | 62 / 0 of 64 | 62 / 0 of 64 | – |
+| **Super Visual Mimic, released policy** | 22 / 41 of 64 | 22 / 41 of 64 | – |
 
 The same in the arena **WCT Quad, version 3** (`--arena quad`):
 
@@ -383,6 +392,27 @@ Pair by pair, the same games:
 | `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 5 | 1 | 0 | 2 |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 3 | 5 | 0 |
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 2 | 6 | 0 |
+
+### Cerebellum match 10: cerebellum against cerebellum, arena RoboMaster 2022 Battlefield
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_rmua2022`](records/cerebellums_fixed_rules_rmua2022).
+
+| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+|---|---|---|---|---|---|---|---|
+| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 20 of 32 | 12 of 16 | 1 of 16 | 7 | 2 |
+| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 19 of 32 | 11 of 16 | 1 of 16 | 7 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 9 of 32 | 6 of 16 | 0 of 16 | 3 | 14 |
+
+Pair by pair, the same games:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
+|---|---|---|---|---|---|---|
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 8 | 0 | 0 | 0 |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 0 | 2 | 2 |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 8 | 0 | 0 | 0 |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 0 | 1 | 4 |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 1 | 5 | 0 |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 4 | 1 | 3 | 0 |
 
 ### Cerebellum match 1: cerebellum against cerebellum, arena WCT Quad, version 3
 

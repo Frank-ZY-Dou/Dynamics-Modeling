@@ -13,6 +13,7 @@
 | `cerebellums_fixed_rules_kabaddi/` | cerebellums, on the kabaddi court | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_khokho/` | cerebellums, on the kho-kho field | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_parkour/` | cerebellums, in the parkour park | the same three, the same way | 48 |
+| `cerebellums_fixed_rules_rmua2022/` | cerebellums, on the RoboMaster 2022 Battlefield | the same three, the same way | 48 |
 | `rgb_seeker_vs_rules_quad12/` | brains, onboard RGB camera track, in version 4 of the 12 m Quad | the track's brain without a model (`benchmark/seeker.py`) against the fixed rules; `moves-robust-s2` | 16 |
 | `rgb_seeker_vs_rules/` | brains, onboard RGB camera track, in version 3 | the same match | 16 |
 | `human_scale/` | cerebellums, measured by people, in World Chase Tag's five arenas | the three cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 8,400 |

@@ -4,7 +4,7 @@
 #   bash tools/check.sh
 #
 # 1. the policies are the ones that played (policy/SHA256SUMS, policies/*/SHA256SUMS); 2. every Python and shell script
-# parses; 3. the arena model passes its static check, and the parkour park's files are what their script writes; 4. the
+# parses; 3. the arena models pass their static checks and generated files match their scripts; 4. the
 # tables of the matches come out again from the records; 5. the leaderboard is what the records give; 6. with numpy, the
 # human scale is what its games give.  Needs bash, coreutils and Python 3.10 or later; no packages but for the last.
 # Exit status 0 only if everything passes.
@@ -53,6 +53,10 @@ fi
 if [ -f arena/make_parkour_park.py ]; then
   if "$PY" -I -B arena/make_parkour_park.py --check > /dev/null 2>&1; then say ok "the parkour park's files are what arena/make_parkour_park.py writes"
   else say FAIL "arena/parkour_park.xml or parkour_park_walls.xml is not what arena/make_parkour_park.py writes"; fi
+fi
+if [ -f arena/make_rmua2022.py ]; then
+  if "$PY" -I -B arena/make_rmua2022.py --check > /dev/null 2>&1; then say ok "RMUA 2022 geometry and generated arena files"
+  else say FAIL "RMUA 2022 arena check failed (run arena/make_rmua2022.py --check)"; fi
 fi
 
 tables() {                                            # $1: the records of a match, $2: the data of the cerebellum it was played under

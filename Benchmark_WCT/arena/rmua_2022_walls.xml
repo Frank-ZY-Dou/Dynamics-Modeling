@@ -1,0 +1,13 @@
+<mujoco model="rmua_2022_walls">
+  <!-- As in wct_quad_walls.xml, inner faces 1 m beyond the lines, height 2 m, thickness 0.1 m.
+       The long sides take the corners. The low protective perimeter is in both files. -->
+  <include file="rmua_2022.xml"/>
+  <worldbody>
+    <body name="walls">
+      <geom name="wall_n" type="box" rgba="0 0 0 0" size="5.14 0.05 1" pos="0 3.29 1"/>
+      <geom name="wall_e" type="box" rgba="0 0 0 0" size="0.05 3.24 1" pos="5.09 0 1"/>
+      <geom name="wall_s" type="box" rgba="0 0 0 0" size="5.14 0.05 1" pos="0 -3.29 1"/>
+      <geom name="wall_w" type="box" rgba="0 0 0 0" size="0.05 3.24 1" pos="-5.09 0 1"/>
+    </body>
+  </worldbody>
+</mujoco>

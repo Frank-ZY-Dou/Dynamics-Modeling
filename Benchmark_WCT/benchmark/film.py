@@ -22,7 +22,7 @@ TITLES = {"wct_quad_walls": "WCT arena", "wct_quad": "WCT arena", "kabaddi_court
           "parkour_park_walls": "Parkour park", "wct_quad8_walls": "WCT 8 m arena", "wct_quad8": "WCT 8 m arena",
           "wct_quad_v4_walls": "WCT arena", "wct_quad_v4": "WCT arena", "wct_2017_walls": "WCT 2 arena, 2017", "wct_2017": "WCT 2 arena, 2017",
           "wct_2016_walls": "WCT arena, 2016", "wct_2016": "WCT arena, 2016", "wct_2021_walls": "WCT Backyard, 2021",
-          "wct_2021": "WCT Backyard, 2021"}
+          "wct_2021": "WCT Backyard, 2021", "rmua_2022_walls": "RoboMaster 2022 Battlefield", "rmua_2022": "RoboMaster 2022 Battlefield"}
 
 
 def caption_of(folder, label):
