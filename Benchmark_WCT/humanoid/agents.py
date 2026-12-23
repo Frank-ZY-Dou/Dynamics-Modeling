@@ -101,7 +101,7 @@ def observe(world, floor, parts, me, other, step, steps, last, apart):
             "apart": None if not np.isfinite(apart) else round(float(apart), 1), "last": last}
 
 
-def read(answer, floor):
+def read(answer, floor, room=GOAL_ROOM, chest=GOAL_CHEST):
     """(goal point or None for standing, gait or None, whether the answer was valid)."""
     if isinstance(answer, dict) and answer.get("stand") is True and "go" not in answer:
         return None, None, True
@@ -116,7 +116,7 @@ def read(answer, floor):
         gait = svm.WALK if gait == "walk" else None if gait in (None, "run") else -1
         if gait == -1:
             return None, None, False
-        return floor.roomy(x, y, GOAL_ROOM, GOAL_CHEST), gait, True
+        return floor.roomy(x, y, room, chest), gait, True
     return None, None, False
 
 
@@ -147,7 +147,7 @@ class RuleEvader:
         best = int(np.argmax(score + self.rng.uniform(0, 0.05, len(score))))
         if self.goal is not None:
             here = np.flatnonzero((self.cells == self.goal).all(axis=1))
-            stale = not len(here) or mine[self.goal] < 0.6 or theirs[self.goal] - mine[self.goal] < 0.5
+            stale = not len(here) or mine[self.goal] < 0.6 or float(theirs[self.goal]) - float(mine[self.goal]) < 0.5
             if not stale and score[best] < score[here[0]] + 0.8:
                 return {"go": [round(v, 2) for v in floor.point(self.goal)]}
         self.goal = tuple(int(v) for v in self.cells[best])

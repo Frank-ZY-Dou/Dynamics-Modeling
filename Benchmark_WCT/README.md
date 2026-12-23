@@ -3,7 +3,8 @@
 <p align="center">
   Two Unitree G1 robots play World Chase Tag in simulation. Each has a brain, the high-level controller that decides
   where it goes, and a cerebellum, the low-level controller that moves its body. Hold one fixed and compare the other,
-  in <a href="#arenas">five of World Chase Tag's own arenas</a>, rebuilt from public drawings and footage.
+  in <a href="#arenas">five of World Chase Tag's own arenas</a>, rebuilt from public drawings and footage, and see
+  <a href="#how-far-from-people">how far they are from people</a>.
 </p>
 
 <p align="center">
@@ -46,6 +47,27 @@ the obstacles.
   <img src="media/still_g34_t09.48s.jpg" width="880" alt="Still of the rendered replay at 9.48 s: Sonnet 5.5 runs at 0.9 m/s, Opus 5.5 stands 7.39 m away">
 </p>
 <p align="center"><sub>The same game at 9.48 s. Each ring is the point a model named; each ribbon, where a robot was in the last 2 s.</sub></p>
+
+## How far from people
+
+A win rate between robots says who is better, not how good. So every entrant also plays a stand-in for an athlete in slow
+motion ([`humanoid/person.py`](humanoid/person.py)), from standing still to full pace: 4 m/s over the floor, an excellent
+time round obstacles, and over the structures at half of that. **0 %** is a stand-in that never moves, **100 %** the
+stand-in at full pace playing the same field; the score is the mean of chasing and evading. Five arenas, 15 speeds, 8
+starting positions: 1,200 games an entrant, here under the fixed rules, with 95 % intervals over the starting positions.
+
+| cerebellum | human scale | as chaser | as evader | catches an athlete at | escapes an athlete at |
+|---|---|---|---|---|---|
+| *a jogger, 2.7 m/s* | **72 % (71 to 74)** | 72 % (70 to 75) | 72 % (70 to 74) | 2.77 m/s | 2.64 m/s |
+| *a person who only walks, 1.4 m/s* | **36 % (35 to 37)** | 33 % (32 to 34) | 39 % (38 to 40) | 1.25 m/s | 1.57 m/s |
+| `wct_moves_robust_s2` ([`policy/`](policy/MODEL_CARD.md)) | **10 % (9 to 11)** | 6 % (5 to 7) | 14 % (12 to 16) | 0.22 m/s | 0.75 m/s |
+| `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | **8 % (7 to 10)** | 6 % (5 to 7) | 10 % (8 to 13) | 0.24 m/s | 0.62 m/s |
+| Super Visual Mimic's released policy | **0 % (-1 to 1)** | 2 % (1 to 2) | -1 % (-3 to 1) | 0.06 m/s | 0.25 m/s |
+
+The last two columns are the mean speed of the fastest athlete it still beats. The stand-in plays like the people it
+stands for: in the 12 m Quad two of them at full pace end a 20 s chase with a tag in 8 of 8, after 11.9 s in the mean;
+the 12 athletes World Chase Tag features take 11.9 s too ([their statistics](https://www.worldchasetag.com/chasers): 330
+tags in 367 chases). How it works and what it is not: [`benchmark/README.md`](benchmark/README.md#the-human-scale).
 
 ## Results: brains
 

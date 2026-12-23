@@ -27,6 +27,8 @@ what is entered:
     duels         [{title, records, what, played, arena}]: recorded matches between cerebellums, both robots under one
                   brain.  A cerebellum's measurements in another arena than the first lie in <data>/<arena>/
     reference     [{brain, records, cerebellum, track}]: a brain's reference match, `--match BRAIN,rules --seeds 8`
+    human_scale   {records, people}: the folder benchmark/human_scale.py wrote, and what its stand-ins at a walker's and a
+                  jogger's pace are called: {name in the records: words}
 
 Every number in the tables is counted here from those files; none is typed in.  Standard library only.
 """
@@ -137,6 +139,42 @@ def crossings(folder):
     return of(good, len(doors))
 
 
+def human_scale(entered, arenas):
+    """The entrants measured by people (benchmark/human_scale.py), and people on the same scale."""
+    folder, people = entered["human_scale"]["records"], entered["human_scale"]["people"]
+    made = json.loads((ROOT / folder / "human_scale.json").read_text())
+    names = {c["play"]: c["name"] for c in entered["cerebellums"].values()}
+    robots = [e for e in made["entrants"] if e["cerebellum"] in names]
+    marks = [e for e in made["entrants"] if e["cerebellum"] in people]
+    paces, top = robots[0]["paces"], made["athlete_pace"]
+    where = [key for key in arenas if key in robots[0]["arenas"]]
+    part = lambda e, key: f"{e[key]['human']:.1f} % ({e[key]['interval'][0]:.1f} to {e[key]['interval'][1]:.1f})"
+    who = lambda e: f"**{names[e['cerebellum']]}** | {entered['brains'].get(e['brain'], {}).get('name', e['brain'])}"
+    lines = ["## The human scale", "",
+             "How good is a robot at tag, measured by people? A win rate between robots says who is better, not how good: two slow players "
+             "share their wins as two fast ones do. So every entrant, a cerebellum under a brain, meets the same field of opponents in both "
+             "roles: a stand-in for an athlete in slow motion ([`humanoid/person.py`](humanoid/person.py)), at "
+             f"{len(paces)} speeds from standing still to full pace. At full pace it runs {top:g} m/s, an excellent time round obstacles, and "
+             f"crosses the structures at half of that; it never falls. {len(where)} arenas, 8 starting positions: {robots[0]['games']:,} games an entrant.", "",
+             "**0 %** is a stand-in that never moves, **100 %** the stand-in at full pace playing the same field; below 0 % an entrant does worse than "
+             "somebody who stands still. The score is the mean of the two roles. In brackets 95 % intervals over the starting positions. The last two columns are the scale's raw material: the mean speed of the "
+             "fastest athlete the entrant still beats.", "",
+             "| rank | cerebellum (low-level controller) | brain | human scale | as chaser | as evader | own falls | catches an athlete at | escapes an athlete at |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    for rank, e in enumerate(robots, 1):
+        lines.append(f"| {rank} | {who(e)} | **{part(e, 'both')}** | {part(e, 'chaser')} | {part(e, 'evader')} | {sum(e['falls'].values())} of {e['games']:,} | "
+                     f"{e['chaser']['beaten_pace']:.2f} m/s | {e['evader']['beaten_pace']:.2f} m/s |")
+    for e in marks:
+        lines.append(f"| – | *{people[e['cerebellum']]}* | the stand-in's | {part(e, 'both')} | {part(e, 'chaser')} | {part(e, 'evader')} | 0 of {e['games']:,} | "
+                     f"{e['chaser']['beaten_pace']:.2f} m/s | {e['evader']['beaten_pace']:.2f} m/s |")
+    lines += ["", "Arena by arena, both roles together:", "",
+              "| cerebellum (low-level controller) | " + " | ".join(arenas[key]["name"] for key in where) + " |", "|---|" + "---|" * len(where)]
+    for e in robots + marks:
+        name = f"**{names[e['cerebellum']]}**" if e in robots else f"*{people[e['cerebellum']]}*"
+        lines.append(f"| {name} | " + " | ".join(f"{e['by_arena'][key]['both']:.0f} %" for key in where) + " |")
+    return lines + ["", f"Method and limits: [`benchmark/README.md`](benchmark/README.md#the-human-scale). Records: [`{folder}`]({folder}).", ""]
+
+
 def tables(entered):
     brains, cerebellums, lines = entered["brains"], entered["cerebellums"], []
     label = lambda n: brains.get(n, {}).get("name", n)
@@ -150,6 +188,8 @@ def tables(entered):
     place = lambda entry: arenas[entry.get("arena", first)]["name"] if arenas else "the World Chase Tag arena"
     # a cerebellum's measurements in an arena: (folder, the arena's file without _walls; None for the first arena's names)
     held = lambda c, key: (c["data"], None) if key in (first, None) else (f"{c['data']}/{key}", arenas[key]["file"].removesuffix("_walls"))
+    if entered.get("human_scale"):
+        lines += human_scale(entered, arenas)
     if arenas:
         lines += ["## Arenas", "",
                   "Every arena is a real one, today's or a past event's: its measures are those of the real one as closely as its "

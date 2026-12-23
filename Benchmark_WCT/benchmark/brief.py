@@ -112,12 +112,22 @@ SETTING = {
                   "span": "the arena from -4.05 to 4.05 in x and in y"},
 }
 ROBOTS = {True: "the same model and the same controller", False: "the same model, each under a controller of its own"}
+# ... and of an opponent that stands in for a person (humanoid/person.py): what it can do that a robot cannot
+PERSON = ("yours under a controller, the other a stand-in for a person",
+          """- The other one moves as a person does: it turns at once, never falls, and crosses platforms, boards and frames
+  anywhere, at half its speed, but does not stop on them. It may be slower or faster than your robot: `other` gives its
+  speed. The chaser_way of an observation is a robot's way: a person's can be shorter, and it is null where no robot's way
+  joins the two.""")
 
 
-def rules(seconds, arena="wct_quad", same_controller=True):
-    """The rules as a model gets them, for one arena (the name of its file, with or without _walls)."""
-    return RULES.format(seconds=seconds, goal_room=agents.GOAL_ROOM, goal_chest=agents.GOAL_CHEST, robots=ROBOTS[same_controller],
-                        **SETTING[arena.removesuffix("_walls")])
+def rules(seconds, arena="wct_quad", same_controller=True, person=False):
+    """The rules as a model gets them, for one arena (the name of its file, with or without _walls).  person: whether the
+    other robot is a stand-in for a person."""
+    setting = dict(SETTING[arena.removesuffix("_walls")])
+    if person:
+        setting["start"] += "\n" + PERSON[1]
+    return RULES.format(seconds=seconds, goal_room=agents.GOAL_ROOM, goal_chest=agents.GOAL_CHEST,
+                        robots=PERSON[0] if person else ROBOTS[same_controller], **setting)
 
 
 def way_between(floor, start, goal, ahead=2.0):
@@ -145,10 +155,10 @@ def way_between(floor, start, goal, ahead=2.0):
 class BriefPlayer(llm.TextPlayer):
     """llm.TextPlayer with the rules above and the ways added to every observation."""
 
-    def __init__(self, reply, role, seconds, arena_map, floor, memory=6, arena="wct_quad", same_controller=True):
+    def __init__(self, reply, role, seconds, arena_map, floor, memory=6, arena="wct_quad", same_controller=True, person=False):
         super().__init__(reply, role, seconds, arena_map, memory)
         self.floor, self.goal = floor, None
-        self.system = (rules(seconds, arena, same_controller)
+        self.system = (rules(seconds, arena, same_controller, person)
                        + f"\nYou are the {role}.\n\nThe arena (fixed for the whole chase):\n"
                        + json.dumps(arena_map, separators=(",", ":")))
 

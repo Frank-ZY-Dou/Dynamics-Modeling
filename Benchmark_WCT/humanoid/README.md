@@ -12,6 +12,7 @@
 | `doors.py` | how well the driver itself takes the robot over each platform, from anywhere, in 24 trials; the crossings a game may use |
 | `agents.py`, `llm.py` | what a player sees and may answer; the fixed rules; the text a language model gets |
 | `game.py` | a game under World Chase Tag rules, adapted to robots, and its referee; each robot can run under its own policy, with its own proven crossings |
+| `person.py` | a stand-in for an athlete at any speed, for the human scale: the robot's body carried at a person's pace over floor and structures, with a mind of its own |
 | `chase.py`, `match.py` | earlier stages: two robots steered by simple rules; the fixed-rule baseline |
 | `render.py`, `replay.py` | films and picture sheets on the CPU, every pixel a ray cast by MuJoCo |
 

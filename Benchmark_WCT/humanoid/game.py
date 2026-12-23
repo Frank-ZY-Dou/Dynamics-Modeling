@@ -28,6 +28,7 @@ import numpy as np
 import agents
 import llm
 import navigate
+import person
 import render
 import svm
 import terrain
@@ -42,7 +43,8 @@ LINE = 6.05                       # metres: the official boundary (12.1 m equipm
                                   # 2273458: 31 of 40).  So by default the walls, 1.0 m beyond the line, just hold robots in.
 
 # kind -> role -> make(floor, rng, context); floor: the map of that robot's controller; context: seconds, arena
-# (agents.describe of that map), the world, arena_name (the arena file's name) and same_controller (both robots under one).
+# (agents.describe of that map), the world, arena_name (the arena file's name), same_controller (both robots under one) and
+# person (whether the other robot is a stand-in for a person: person.py).
 PLAYERS = {
     "rules": {CHASER: lambda floor, rng, context: agents.RuleChaser(),
               EVADER: lambda floor, rng, context: agents.RuleEvader(floor, rng)},
@@ -101,10 +103,13 @@ def both(value):
     return value if isinstance(value, dict) and set(value) == {CHASER, EVADER} else {CHASER: value, EVADER: value}
 
 
-def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, arena=ARENA, judge_line=False, proven=None):
+def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, arena=ARENA, judge_line=False, proven=None,
+         pace=None):
     """One chase.  proven: doors.json of doors.py; the moves over platforms are then those the driver itself has proven,
     in place of the best of `moves`.  release, moves, spot_turns and proven describe one low-level controller for both
     robots, or as {robot: its own} one for each: then each robot runs under its own policy and uses its own crossings.
+    pace: {robot: metres per second or None}: a robot with a pace is a stand-in for a person who runs at it, crosses the
+    structures and never falls (person.py); it decides for itself, whatever `kinds` says of it.
     Returns (summary, world, the states at 25 Hz, the decisions)."""
     release, moves, spot_turns, proven = both(release), both(moves), both(spot_turns), both(proven)
     world, _ = svm.build(release[CHASER], arena, (CHASER, EVADER), "training")
@@ -124,6 +129,11 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
         else:
             doors = navigate.proven_doors(proven[name], parts) if proven[name] else navigate.doors_from(moves[name], parts)
             floors[name] = navigate.ArenaMap(parts, doors, radius=radius, tubes=pipes, bounds=bounds)
+    paces = pace if isinstance(pace, dict) else {CHASER: None, EVADER: None}
+    people = {}
+    if any(p is not None for p in paces.values()):
+        ground = person.Ground(floors[CHASER], parts, pipes)
+        people = {name: person.embody(world, name, CHASER, ground, paces) for name in (CHASER, EVADER) if paces[name] is not None}
     floor = floors[CHASER]                        # the chaser's: where the evader may start, how far apart the two are
     rng = np.random.default_rng(seed)
     cx, cy, cyaw = STARTS[start]
@@ -145,9 +155,10 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     maps = {id(f): agents.describe(f, parts, world.model, judge_line=judge_line) for f in floors.values()}
     alike = floors[CHASER] is floors[EVADER] and release[CHASER].policy is release[EVADER].policy
     contexts = {name: {"seconds": seconds, "arena": maps[id(floors[name])], "world": world, "arena_name": Path(arena).stem,
-                       "same_controller": alike} for name in (CHASER, EVADER)}
-    players = {name: PLAYERS[kinds[name]][name](floors[name], rng, contexts[name]) for name in (CHASER, EVADER)}
-    drivers = {name: navigate.Driver(floors[name], spot_turns=spot_turns[name]) for name in players}
+                       "same_controller": alike, "person": any(other in people for other in floors if other != name)}
+                for name in (CHASER, EVADER)}
+    players = {name: people.get(name) or PLAYERS[kinds[name]][name](floors[name], rng, contexts[name]) for name in (CHASER, EVADER)}
+    drivers = {name: people.get(name) or navigate.Driver(floors[name], spot_turns=spot_turns[name]) for name in players}
     goals, gaits, last, marks = dict.fromkeys(players), dict.fromkeys(players), dict.fromkeys(players, "start"), dict.fromkeys(players, 0)
     invalid, thinking, decisions = dict.fromkeys(players, 0), dict.fromkeys(players, 0.0), []
     down, states, outcome, steps = dict.fromkeys(players, 0), [], None, round(seconds / world.dt)
@@ -164,7 +175,7 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
                 seen[name] = agents.observe(world, floors[name], parts, name, other, step, steps, last[name], gap)
             for name, (answer, seconds_taken) in ask_all(players, seen).items():
                 thinking[name] += seconds_taken
-                goals[name], gaits[name], valid = agents.read(answer, floors[name])
+                goals[name], gaits[name], valid = agents.read(answer, floors[name], *((0.0, 0.0) if name in people else ()))
                 invalid[name] += not valid
                 marks[name] = len(drivers[name].log)
                 decisions.append({"step": step, "player": name, "observation": seen[name], "answer": answer, "valid": valid})

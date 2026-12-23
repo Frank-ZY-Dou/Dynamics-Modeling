@@ -9,10 +9,37 @@ RobotWCT has two layers, and every entry names both.
 
 Either layer can be what is tested. A brain is compared with other brains on the same cerebellum and in the same track:
 a track says what a brain is given. A cerebellum is compared with other cerebellums under the same brain, each robot
-running its own, and it is measured alone under the reference brain. Both kinds of entry are welcome as pull requests:
-see [Enter a brain](#enter-a-brain) and [Enter a cerebellum](#enter-a-cerebellum).
+running its own, it is measured alone under the reference brain, and it is measured by people, on
+[the human scale](#the-human-scale). Both kinds of entry are welcome as pull requests: see
+[Enter a brain](#enter-a-brain) and [Enter a cerebellum](#enter-a-cerebellum).
 
 <!-- tables: written by benchmark/leaderboard.py; do not edit by hand -->
+
+## The human scale
+
+How good is a robot at tag, measured by people? A win rate between robots says who is better, not how good: two slow players share their wins as two fast ones do. So every entrant, a cerebellum under a brain, meets the same field of opponents in both roles: a stand-in for an athlete in slow motion ([`humanoid/person.py`](humanoid/person.py)), at 15 speeds from standing still to full pace. At full pace it runs 4 m/s, an excellent time round obstacles, and crosses the structures at half of that; it never falls. 5 arenas, 8 starting positions: 1,200 games an entrant.
+
+**0 %** is a stand-in that never moves, **100 %** the stand-in at full pace playing the same field; below 0 % an entrant does worse than somebody who stands still. The score is the mean of the two roles. In brackets 95 % intervals over the starting positions. The last two columns are the scale's raw material: the mean speed of the fastest athlete the entrant still beats.
+
+| rank | cerebellum (low-level controller) | brain | human scale | as chaser | as evader | own falls | catches an athlete at | escapes an athlete at |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **10.0 % (8.7 to 11.3)** | 5.8 % (4.7 to 6.8) | 14.2 % (11.8 to 16.5) | 31 of 1,200 | 0.22 m/s | 0.75 m/s |
+| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **8.3 % (7.0 to 9.6)** | 6.2 % (5.2 to 7.3) | 10.4 % (8.1 to 12.6) | 19 of 1,200 | 0.24 m/s | 0.62 m/s |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **0.3 % (-0.8 to 1.4)** | 1.7 % (1.1 to 2.2) | -1.1 % (-3.1 to 1.0) | 633 of 1,200 | 0.06 m/s | 0.25 m/s |
+| – | *a jogger, 2.7 m/s* | the stand-in's | 72.3 % (71.0 to 73.6) | 72.5 % (70.1 to 74.8) | 72.2 % (70.4 to 73.9) | 0 of 1,200 | 2.77 m/s | 2.64 m/s |
+| – | *a person who only walks, 1.4 m/s* | the stand-in's | 36.1 % (35.4 to 36.7) | 32.8 % (32.1 to 33.5) | 39.3 % (38.1 to 40.5) | 0 of 1,200 | 1.25 m/s | 1.57 m/s |
+
+Arena by arena, both roles together:
+
+| cerebellum (low-level controller) | WCT Quad | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 |
+|---|---|---|---|---|---|
+| **`wct_moves_robust_s2`** | 11 % | 10 % | 10 % | 6 % | 13 % |
+| **`wct_walls_clean_s4`** | 6 % | 10 % | 10 % | 5 % | 10 % |
+| **Super Visual Mimic, released policy** | -2 % | -3 % | 0 % | 1 % | 4 % |
+| *a jogger, 2.7 m/s* | 72 % | 82 % | 68 % | 70 % | 70 % |
+| *a person who only walks, 1.4 m/s* | 36 % | 40 % | 35 % | 34 % | 36 % |
+
+Method and limits: [`benchmark/README.md`](benchmark/README.md#the-human-scale). Records: [`records/human_scale`](records/human_scale).
 
 ## Arenas
 
@@ -405,6 +432,10 @@ and is left out of both totals; between cerebellums, a fall is the loss of the o
    answered: model and version, effort or sampling settings, tools, and anything it was given beyond the benchmark's
    own system text and turns.
 
+A brain can be put on the human scale as well, on one of the board's cerebellums
+([`benchmark/README.md`](benchmark/README.md#the-human-scale)). For a model that takes its time, `--search --arena quad12`
+plays 64 games in place of 240; compare such a score with others found by search.
+
 What gets checked: `python benchmark/play.py --replay records/NAME_vs_rules --out runs/verify` must replay every game
 exactly. That proves the recorded answers give the recorded games on the stated cerebellum: every record names the
 cerebellum of each robot. It cannot prove what
@@ -441,8 +472,18 @@ produced the answers, so the description in step 5 matters.
    (`play.py` takes a cerebellum's measurements for the arena of the game from `data/NAME/<arena>/`; those of
    version 3 of the 12 m arena, `--arena quad`, lie in `data/NAME/` itself.)
 
-   Add that folder to `duels` in `leaderboard.json` and run `python benchmark/leaderboard.py`.
-5. Open a pull request. Add the weights if you may share them, or say where they are; a cerebellum whose weights
+   Add that folder to `duels` in `leaderboard.json`.
+5. Put it on [the human scale](#the-human-scale): measure its moves and crossings in World Chase Tag's other four arenas
+   too (step 2 with `arena/wct_quad8.xml`, `wct_2021.xml`, `wct_2017.xml`, `wct_2016.xml`, into `data/NAME/quad8/`,
+   `wct2021/`, `wct2017/`, `wct2016/`), then play the 1,200 games against the stand-in for an athlete. The tables of the
+   others stay as they are:
+
+   ```bash
+   python benchmark/human_scale.py --cerebellum NAME --arena quad12,quad8,wct2021,wct2017,wct2016 --out records/human_scale --workers 16
+   ```
+
+   Then run `python benchmark/leaderboard.py`, which writes every table of this page.
+6. Open a pull request. Add the weights if you may share them, or say where they are; a cerebellum whose weights
    nobody can get is listed as such, and its matches cannot be replayed by others.
 
 Brains can then be played on it, `python benchmark/play.py --policy NAME ...`, and against a brain on another one,

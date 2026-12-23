@@ -9,6 +9,7 @@
 | `film.py` | a film of a recorded game on the CPU |
 | `rgb.py` | the onboard RGB camera track: a brain that gets only the picture from its robot's own camera |
 | `seeker.py` | a brain for that track without a model, also as a player program |
+| `human_scale.py` | the human scale: an entrant's games against a stand-in for an athlete at every speed, and the score they give |
 | `leaderboard.py` | writes the tables of [`../LEADERBOARD.md`](../LEADERBOARD.md) from the records and `leaderboard.json` |
 
 ## Both layers in one command
@@ -39,6 +40,55 @@ word for word those of matches 1 and 2. The onboard RGB camera track is played i
 
 A match ranks a layer only if the other one is the same for everyone: the tables of `analyse.py` compare competitors
 whatever they are, and it is the reader who must know which layer differed.
+
+## The human scale
+
+`human_scale.py` measures an entrant, a brain on a cerebellum, by people. Tag is a game of two: a win rate between
+robots says who is better, not how good, since two slow players share their wins as two fast ones do. So every entrant
+meets the same field of opponents, and the field has a human meaning.
+
+```bash
+python benchmark/human_scale.py --cerebellum moves-robust-s2,walls-clean-s4 --arena quad12 --out runs/human --workers 16
+python benchmark/human_scale.py --brain mine --player "mine=command:python my_brain.py" --cerebellum moves-robust-s2 --out runs/human_mine
+python benchmark/human_scale.py --brain mine --player "mine=command:python my_brain.py" --search --keep --out runs/human_mine   # 64 games in place of 240
+python benchmark/human_scale.py --check records/human_scale        # the leaderboard's numbers from its games
+```
+
+**The opponent** is a stand-in for an athlete in slow motion ([`../humanoid/person.py`](../humanoid/person.py)). Its body
+is the robot's, carried along, so that a touch is a touch between the same two shapes; it never falls. At full pace it
+runs at 4 m/s over the floor and crosses platforms, boards and frames at half of that, which no robot here can. 4 m/s is
+the pace of an excellent run round obstacles in a space of the arena's size: the Illinois agility course, about 60 m
+round cones, in 15 s (below 15.2 s is rated excellent for men:
+[norms](https://www.topendsports.com/testing/norms/illinois.htm), from Davis et al., 2000). As chaser it takes the
+quickest way to the robot; as evader it goes where it stays safe the longest. It stops only on floor that a robot can
+reach.
+
+**The field** is that athlete at 15 speeds from standing still to full pace, in both roles, on 8 starting positions, in
+World Chase Tag's five arenas: 1,200 games an entrant, 30 s each. A tag as chaser wins, an escape as evader wins, a fall
+loses.
+
+**The score.** For each role, the area under the share of games won over the opponent's speed is the mean speed of the
+fastest athlete the entrant still beats. It is set between two entrants that play the same field: 0 % is a stand-in
+that never moves, 100 % the stand-in at full pace. The score is the mean of the two roles, with a 95 % interval from
+drawing the starting positions again.
+
+**Does it play like a person?** Its legs are set by the agility course and its mind by rules; none of its numbers was
+fitted to a game of tag. In the 12 m Quad two of them at full pace end a 20 s chase with a tag in 8 of 8, after 11.9 s in
+the mean. World Chase Tag's own statistics of the 12 athletes it features give 330 tags in 367 chases, which last 11.9 s
+in the mean ([worldchasetag.com/chasers](https://www.worldchasetag.com/chasers), read on 2026-12-23).
+
+**A brain that costs something.** A language model answers up to 60 times a game, and one arena is 240 games. With
+`--search` it is 64: for each role and starting position the program looks for the fastest athlete the entrant still
+beats by halving what is left of the speeds, 4 games in place of 15. That takes for granted that whoever beats an athlete
+beats every slower one, so the odd win against a fast one is missed. On the recorded games of the three controllers of
+the leaderboard it gives 8.6, 7.6 and −0.4 % in place of 10.0, 8.3 and 0.3 %: the same order, about a point lower. So
+compare a score found by search with others found by search. `--keep` keeps every game for `play.py --replay`, and a run
+that stopped goes on from the games it has. A brain that reads the rules as text (`system`, below) is told what this
+opponent is and what it can do that a robot cannot.
+
+**Limits.** It is a model, not a person: it turns at once, never tires, does not feint, and is as tall as the robot. A
+score says how an entrant fares against this stand-in. The field is the same for every entrant, so scores can be
+compared with one another more safely than with a real athlete.
 
 ## The protocol of a player program
 

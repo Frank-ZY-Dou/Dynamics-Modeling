@@ -5,8 +5,9 @@
 #
 # 1. the policies are the ones that played (policy/SHA256SUMS, policies/*/SHA256SUMS); 2. every Python and shell script
 # parses; 3. the arena model passes its static check, and the parkour park's files are what their script writes; 4. the
-# tables of the matches come out again from the records; 5. the leaderboard is what the records give.  Needs bash,
-# coreutils and Python 3.10 or later; no packages.  Exit status 0 only if everything passes.
+# tables of the matches come out again from the records; 5. the leaderboard is what the records give; 6. with numpy, the
+# human scale is what its games give.  Needs bash, coreutils and Python 3.10 or later; no packages but for the last.
+# Exit status 0 only if everything passes.
 set -u
 cd "$(dirname "$0")/.." || exit 2
 PY=${PYTHON:-python3}
@@ -67,6 +68,12 @@ if [ -d records/match2_walls_clean_s4 ]; then tables match2_walls_clean_s4 wct_w
 
 if "$PY" -I -B benchmark/leaderboard.py --check > /dev/null 2>&1; then say ok "LEADERBOARD.md is what the records give"
 else say FAIL "LEADERBOARD.md is out of date: run python benchmark/leaderboard.py"; fi
+
+if [ -d records/human_scale ]; then
+  if ! "$PY" -I -B -c 'import numpy' > /dev/null 2>&1; then echo "-      the human scale is left out: no numpy"
+  elif "$PY" -I -B benchmark/human_scale.py --check records/human_scale > /dev/null 2>&1; then say ok "the human scale is what its games give"
+  else say FAIL "records/human_scale/human_scale.json is not what its games give"; fi
+fi
 
 [ "$bad" -eq 0 ] && echo "all checks passed" || echo "$bad check(s) failed"
 [ "$bad" -eq 0 ]

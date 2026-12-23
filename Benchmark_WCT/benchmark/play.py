@@ -97,6 +97,8 @@ def recorded_under(told, given):
     here = lambda path: str(ROOT / path) if not Path(path).is_absolute() and (ROOT / path).exists() else path
     side = cerebellum(told["name"], None if told["policy"] == "released" else here(told["policy"]), here(told["moves"]),
                       here(told["doors"]), told["spot_turns"])
+    if told.get("pace") is not None:                        # a stand-in for a person (humanoid/person.py)
+        side["pace"] = told["pace"]
     lost = [path for path in (side["policy"], side["moves"], side["doors"]) if path is not None and not Path(path).exists()]
     if lost:
         raise FileNotFoundError(f"the low-level controller `{told['name']}` of the record is not here ({', '.join(lost)}): "
@@ -147,7 +149,7 @@ def game_job(job):
             row = json.loads(line)
             rows.setdefault(row["player"], []).append(row)
     programs, made = [], {}
-    told = lambda context: {"arena": context["arena_name"], "same_controller": context["same_controller"]}   # for the rules' text
+    told = lambda context: {"arena": context["arena_name"], **{key: context[key] for key in ("same_controller", "person")}}   # for the rules' text
 
     def register(role, lens):
         name = entry["brain"][role]
@@ -161,8 +163,8 @@ def game_job(job):
         elif recorded:
             make = lambda floor, rng, context: players.Replayed(rows[role], role, context["seconds"], context["arena"], floor,
                                                                 **told(context))
-        elif kind == "rules":
-            return "rules"
+        elif kind in ("rules", "person"):                    # a person decides for itself (humanoid/person.py)
+            return kind
         elif kind == "echo" and track == "global":
             make = lambda floor, rng, context: brief.BriefPlayer(llm.Echo(role, floor, rng), role, context["seconds"],
                                                                  context["arena"], floor, **told(context))
@@ -186,7 +188,8 @@ def game_job(job):
 
     one = sides["chaser"] == sides["evader"]                 # both robots under the same low-level controller
     kept = lambda c: {"name": c["name"], "policy": named(c["policy"]) or "released", "moves": named(c["moves"]),
-                      "doors": named(c["doors"]), "spot_turns": c["spot_turns"]}
+                      "doors": named(c["doors"]), "spot_turns": c["spot_turns"],
+                      **({"pace": c["pace"]} if c.get("pace") is not None else {})}
     result = {"label": label, "field": "wct", "track": track, "index": index, "chaser": chaser, "evader": evader, "seed": seed,
               "brief": 2 if track == "global" else None, "arena": Path(settings["arena"]).stem,
               "policy": kept(sides["chaser"])["policy"] if one else None, "doors": kept(sides["chaser"])["doors"] if one else None,
@@ -202,7 +205,8 @@ def game_job(job):
         roles = {game.CHASER: register(game.CHASER, lens), game.EVADER: register(game.EVADER, lens)}
         summary, world, states, decisions = game.play(release, each("moves"), seed, roles, "plate", 0.30, settings["seconds"],
                                                       spot_turns=each("spot_turns"), arena=settings["arena"],
-                                                      proven=each("doors"))
+                                                      proven=each("doors"),
+                                                      pace={role: sides[role].get("pace") for role in sides})
         for role, player in made.items():                   # what a brain of the camera track was given, turn by turn
             if hasattr(player, "shown"):
                 for row, shown in zip([r for r in decisions if r["player"] == role], player.shown, strict=True):
