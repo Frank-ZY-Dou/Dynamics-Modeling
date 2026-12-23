@@ -1,6 +1,7 @@
 # Leaderboard
 
-RobotWCT has two layers, and every entry names both.
+RobotWCT has two layers, and every entry names both. The [project page](https://frank-zy-dou.github.io/projects/RobotWCT/#leaderboard)
+shows at a glance who beats whom in World Chase Tag's arenas, and replays each of those games from above.
 
 | | what it is | what it does | examples |
 |---|---|---|---|

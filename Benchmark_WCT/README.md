@@ -1,6 +1,13 @@
 <h1 align="center">RobotWCT: A World Chase Tag Benchmark for Humanoid Agents and Whole-Body Controllers</h1>
 
 <p align="center">
+  <a href="https://frank-zy-dou.github.io/projects/RobotWCT/"><b>Project page</b></a> &nbsp;·&nbsp;
+  <a href="LEADERBOARD.md">Leaderboard</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#citation">Citation</a>
+</p>
+
+<p align="center">
   Two Unitree G1 robots play World Chase Tag in simulation. Each has a brain, the high-level controller that decides
   where it goes, and a cerebellum, the low-level controller that moves its body. Hold one fixed and compare the other,
   in <a href="#arenas">five of World Chase Tag's own arenas</a>, rebuilt from public drawings and footage, and see

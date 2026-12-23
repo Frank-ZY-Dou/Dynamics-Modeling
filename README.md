@@ -21,6 +21,7 @@ Research code and open-source projects on dynamics modeling and simulation.
   [RigidFormer](https://frank-zy-dou.github.io/projects/RigidFormer/) world models.
 - [**RobotWCT**](Benchmark_WCT/) — A World Chase Tag Benchmark for Humanoid Agents and Whole-Body Controllers: the brain
   (such as a language model) and the cerebellum (a locomotion policy), each compared with the other held fixed.
+  [Project page](https://frank-zy-dou.github.io/projects/RobotWCT/).
 - [**Differentiable SuperDex**](https://github.com/Frank-ZY-Dou/differentiable-superdex) — A fork of Meta's
   [Project SuperDex](https://github.com/facebookresearch/project_superdex) whose contact-first physics engine
   is made differentiable: the discrete adjoint through frictional contact for rigid, articulated, soft and rod
