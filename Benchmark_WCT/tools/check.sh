@@ -59,8 +59,9 @@ if [ -f arena/make_rmua2022.py ]; then
   else say FAIL "RMUA 2022 arena check failed (run arena/make_rmua2022.py --check)"; fi
 fi
 
-tables() {                                            # $1: the records of a match, $2: the data of the cerebellum it was played under
-  if diff <("$PY" -I -B benchmark/analyse.py "records/$1" --rules "data/$2/game_rules_vs_rules_plate_30s_wct_quad_walls.json" 2>&1) \
+tables() {                                            # $1: the records of a match, $2: the data of the cerebellum it was played under,
+  local rules="${3:-game_rules_vs_rules_plate_30s_wct_quad_walls.json}"   # $3: the fixed rules' game in the match's arena (version 3 if not given)
+  if diff <("$PY" -I -B benchmark/analyse.py "records/$1" --rules "data/$2/$rules" 2>&1) \
           "records/tables/$1.md" > /dev/null; then
     say ok "the tables of records/$1 come out again"
   else
@@ -69,6 +70,9 @@ tables() {                                            # $1: the records of a mat
 }
 tables match1_wct_arena wct_moves_robust_s2
 if [ -d records/match2_walls_clean_s4 ]; then tables match2_walls_clean_s4 wct_walls_clean_s4; fi
+if [ -d records/match3_qwen_quad12 ]; then
+  tables match3_qwen_quad12 wct_moves_robust_s2 quad12/game_rules_vs_rules_plate_30s_wct_quad_v4_walls.json
+fi
 
 if "$PY" -I -B benchmark/leaderboard.py --check > /dev/null 2>&1; then say ok "LEADERBOARD.md is what the records give"
 else say FAIL "LEADERBOARD.md is out of date: run python benchmark/leaderboard.py"; fi

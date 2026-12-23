@@ -4,6 +4,9 @@
 |---|---|---|---|
 | `match1_wct_arena/` | brains | Haiku 5.5, Sonnet 5.5 and Opus 5.5 at medium effort; both robots under the cerebellum `moves-robust-s2` | 48 |
 | `match2_walls_clean_s4/` | brains | the same three, the same settings; both robots under the cerebellum `walls-clean-s4` | 48 |
+| `match3_qwen_quad12/` | brains, in version 4 of the 12 m Quad | Qwen4-35B-A3B at `reasoning_effort` low and Qwen3.8-27B at medium, open weights served by vLLM; both robots under the cerebellum `moves-robust-s2` | 16 |
+| `qwen4_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Qwen4-35B-A3B, the same settings, against the fixed rules; `moves-robust-s2` | 16 |
+| `qwen38_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Qwen3.8-27B, the same settings, against the fixed rules; `moves-robust-s2` | 16 |
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
 | `cerebellums_fixed_rules_quad12/` | cerebellums, in version 4 of the 12 m Quad | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_quad8/` | cerebellums, in the 8 m Quad | the same three, the same way | 48 |
@@ -24,9 +27,9 @@ both ways on seeds 0 to 7, 30 s a game, played seed by seed. A record names its 
 
 | file | contents |
 |---|---|
-| `.result.json` | the outcome, the time, the closest approach, invalid answers, the brain and the cerebellum of each robot, and for a model its effort, answers, seconds and tokens |
+| `.result.json` | the outcome, the time, the closest approach, invalid answers, the brain and the cerebellum of each robot, and for a model its effort, answers, seconds and tokens (in the three Qwen folders these are summed from the game's `.calls.jsonl` after the game: `play.py` does not see the calls of a player it runs as a command) |
 | `.decisions.jsonl` | every decision: the observation, the raw reply, the answer read from it |
-| `.calls.jsonl` | matches 1 and 2: every call to a model: exit status, seconds, tokens, and what was done after a call that failed. A failed call was never taken for an answer; it was tried again |
+| `.calls.jsonl` | matches 1 and 2: every call to a model: exit status, seconds, tokens, and what was done after a call that failed. A failed call was never taken for an answer; it was tried again. The three Qwen folders: every call of [`../examples/openai_player.py`](../examples/openai_player.py): model, effort, seconds, tokens (those of the thinking apart), why the model stopped, and the SHA-256 of the observation it was sent. A call that ended without a reply, most often at the limit of 16384 output tokens while thinking, is an invalid answer |
 | `.npz` | the states of both robots at 25 a second (`qpos`, float32) |
 
 **Match 2 was played in two jobs.** In game `g28_sonnet_vs_opus_seed4` Opus once wrote its reasoning into a visible reply
@@ -48,11 +51,12 @@ arena.
 `wct.mjb` is the compiled MuJoCo model the games of a folder were played in (MuJoCo 3.16.0); it contains the Unitree G1
 robot model under Unitree's BSD 3-Clause licence
 ([`../LICENSES/BSD-3-Clause-Unitree.txt`](../LICENSES/BSD-3-Clause-Unitree.txt)). `tables/` holds the tables of
-[`../benchmark/analyse.py`](../benchmark/analyse.py) for the two matches between brains:
+[`../benchmark/analyse.py`](../benchmark/analyse.py) for the three matches between brains:
 
 ```bash
 python benchmark/analyse.py records/match1_wct_arena --rules data/wct_moves_robust_s2/game_rules_vs_rules_plate_30s_wct_quad_walls.json
 python benchmark/analyse.py records/match2_walls_clean_s4 --rules data/wct_walls_clean_s4/game_rules_vs_rules_plate_30s_wct_quad_walls.json
+python benchmark/analyse.py records/match3_qwen_quad12 --rules data/wct_moves_robust_s2/quad12/game_rules_vs_rules_plate_30s_wct_quad_v4_walls.json
 python benchmark/play.py --replay records/match1_wct_arena --out runs/replay       # every game again, checked state by state
 python benchmark/play.py --replay records/cerebellums_fixed_rules --out runs/replay_cerebellums
 python benchmark/film.py records/match1_wct_arena g34_sonnet_vs_opus_seed5          # a film of one game on the CPU

@@ -362,7 +362,9 @@ python benchmark/play.py --track rgb --match seeker,rules --seeds 2 --keep-pictu
 
 **Put your own model in.** Any program that reads a turn as one JSON line on its input and writes one JSON line back
 can play ([`benchmark/players.py`](benchmark/players.py)). [`examples/command_player.py`](examples/command_player.py) is
-such a program without a model behind it. A program that calls a model gives it `system` as the system prompt and
+such a program without a model behind it, and [`examples/openai_player.py`](examples/openai_player.py) is one for a
+model behind an OpenAI-compatible chat API (vLLM, llama.cpp, a hosted service), the player of the two Qwen brains on
+the [leaderboard](LEADERBOARD.md). A program that calls a model gives it `system` as the system prompt and
 `input` as the one message, as in match 1, and passes on the reply ([`benchmark/README.md`](benchmark/README.md)):
 
 ```bash

@@ -77,6 +77,8 @@ Where every brain and every cerebellum on this page comes from.
 | **Claude Haiku 5.5** | [Anthropic](https://www.anthropic.com), model `claude-haiku-5-5`, called through the Claude Code command-line client 2.1.310 | medium effort, no tools, one model call per answer |
 | **Claude Sonnet 5.5** | [Anthropic](https://www.anthropic.com), model `claude-sonnet-5-5`, called through the Claude Code command-line client 2.1.310 | medium effort, no tools, one model call per answer |
 | **Claude Opus 5.5** | [Anthropic](https://www.anthropic.com), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310 | medium effort, no tools, one model call per answer |
+| **Qwen4-35B-A3B** | [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
+| **Qwen3.8-27B** | [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Fixed rules (the reference brain)** | this repository: [`humanoid/agents.py`](humanoid/agents.py) | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) |
 | **Seeker (the camera track's reference brain)** | this repository: [`benchmark/seeker.py`](benchmark/seeker.py) | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) |
 
@@ -94,11 +96,22 @@ The high-level controllers. In a match between brains both robots run under one 
 
 Wins of every brain under each cerebellum: tags as chaser plus escapes as evader, of the games that did not end in a fall. A brain whose rank holds from one column to the next owes it to its decisions, not to one body.
 
-| brain (high-level controller) | under `wct_moves_robust_s2` (Match 1) | under `wct_walls_clean_s4` (Match 2) | all |
-|---|---|---|---|
-| **Claude Opus 5.5** | 18 of 32 | 17 of 31 | 35 of 63 |
-| **Claude Haiku 5.5** | 20 of 31 | 14 of 31 | 34 of 62 |
-| **Claude Sonnet 5.5** | 9 of 31 | 16 of 32 | 25 of 63 |
+| brain (high-level controller) | under `wct_moves_robust_s2` (Match 1) | under `wct_walls_clean_s4` (Match 2) | under `wct_moves_robust_s2` (Match 3) | all |
+|---|---|---|---|---|
+| **Qwen4-35B-A3B** | – | – | 8 of 13 | 8 of 13 |
+| **Claude Opus 5.5** | 18 of 32 | 17 of 31 | – | 35 of 63 |
+| **Claude Haiku 5.5** | 20 of 31 | 14 of 31 | – | 34 of 62 |
+| **Claude Sonnet 5.5** | 9 of 31 | 16 of 32 | – | 25 of 63 |
+| **Qwen3.8-27B** | – | – | 5 of 13 | 5 of 13 |
+
+### Match 3: track Global information, cerebellum `wct_moves_robust_s2`, arena WCT Quad
+
+Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 16 games. Records: [`records/match3_qwen_quad12`](records/match3_qwen_quad12).
+
+| rank | brain (high-level controller) | settings | wins | tags as chaser | not tagged as evader | own falls | invalid answers |
+|---|---|---|---|---|---|---|---|
+| 1 | **Qwen4-35B-A3B** | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 8 of 13 | 3 of 6 | 5 of 7 | 3 | 15 |
+| 2 | **Qwen3.8-27B** | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 5 of 13 | 2 of 7 | 3 of 6 | 0 | 16 |
 
 ### Match 1: track Global information, cerebellum `wct_moves_robust_s2`, arena WCT Quad, version 3
 
@@ -129,6 +142,8 @@ Every brain can play this one, offline or not: both roles against the reference 
 | Fixed rules (the reference brain) against itself | `wct_moves_robust_s2` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 6 of 8 | 2 of 8 | 0 | [`data/wct_moves_robust_s2/quad12`](data/wct_moves_robust_s2/quad12) |
 | Fixed rules (the reference brain) against itself | `wct_walls_clean_s4` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 8 | 6 of 8 | 0 | [`data/wct_walls_clean_s4/quad12`](data/wct_walls_clean_s4/quad12) |
 | Fixed rules (the reference brain) against itself | Super Visual Mimic, released policy | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 1 of 1 | 0 of 1 | 7 | [`data/released_policy/quad12`](data/released_policy/quad12) |
+| **Qwen4-35B-A3B** | `wct_moves_robust_s2` | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 6 of 7 | 2 of 8 | 0 | [`records/qwen4_vs_rules`](records/qwen4_vs_rules) |
+| **Qwen3.8-27B** | `wct_moves_robust_s2` | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 6 of 7 | 4 of 7 | 1 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
 
 ### Reference match against the fixed rules: track Onboard RGB camera
 

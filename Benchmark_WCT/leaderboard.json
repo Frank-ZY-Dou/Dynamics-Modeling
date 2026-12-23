@@ -90,6 +90,16 @@
    "settings": "medium effort, no tools, one model call per answer",
    "source": "[Anthropic](https://www.anthropic.com), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310"
   },
+  "qwen4": {
+   "name": "Qwen4-35B-A3B",
+   "settings": "`reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py)"
+  },
+  "qwen38": {
+   "name": "Qwen3.8-27B",
+   "settings": "`reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Qwen](https://huggingface.co/Qwen/Qwen3.8-27B), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0, called through [`examples/openai_player.py`](examples/openai_player.py)"
+  },
   "rules": {
    "name": "Fixed rules (the reference brain)",
    "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)",
@@ -154,9 +164,32 @@
    "played": "2026-12-22",
    "track": "global",
    "arena": "quad"
+  },
+  {
+   "title": "Match 3",
+   "records": "records/match3_qwen_quad12",
+   "cerebellum": "wct_moves_robust_s2",
+   "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-23",
+   "track": "global",
+   "arena": "quad12"
   }
  ],
  "reference": [
+  {
+   "brain": "qwen4",
+   "records": "records/qwen4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "qwen38",
+   "records": "records/qwen38_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
   {
    "brain": "seeker",
    "records": "records/rgb_seeker_vs_rules_quad12",
