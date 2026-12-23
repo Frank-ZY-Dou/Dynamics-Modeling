@@ -54,7 +54,9 @@ draws the boards in the file's own colour (boxes whose material is named `painte
 galvanized steel and, where asked (`orbit.py --court`), the floor inside the lines dark, as the stage was; the arena of
 2021 can stand on a lawn (`orbit.py --lawn`), as it did, blade by blade. Of the park it draws the tubes as galvanized
 steel and the balls in the file's colours; the small boxes that make a turned panel solid are not drawn (the file draws
-the panel as one box). The pictures of the arenas in [`../media`](../media) are single frames of
+the panel as one box). Of the RoboMaster Battlefield it draws the blocks, the wall, the fence and the outposts in the
+file's own colours; the clear panels of its fence, invisible solids in the file, are left out. The pictures of the
+arenas in [`../media`](../media) are single frames of
 `orbit.py`:
 
 ```bash

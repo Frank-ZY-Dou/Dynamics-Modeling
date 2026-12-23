@@ -162,6 +162,7 @@ Three more are grounds of other kinds, two of them open, where running and turni
 | **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: open floor | 13 x 10 m | the International Kabaddi Federation's rules, as given in Wikipedia ([`arena/kabaddi_court.xml`](arena/kabaddi_court.xml)) |
 | **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: open floor and two posts | 22 x 16 m | the World Cup's rule book and its layout drawing ([`arena/khokho_court.xml`](arena/khokho_court.xml)) |
 | **Parkour park** | `parkour` | a maker's example area of parkour equipment, Lappset's Parkour S: a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls | 13 x 10 m | the maker's data sheets for every size, the plan in its brochure for the places ([`arena/parkour_park.xml`](arena/parkour_park.xml)) |
+| **RoboMaster 2022 Battlefield** | `rmua2022` | the field of the RoboMaster 2022 University AI Challenge, built for matches of autonomous ground robots: nine fixed blocks 0.15 to 0.40 m high inside a wall 0.20 m high that carries a fence of 2 m | 8.08 x 4.48 m | the organizers' rules manual, chapter 2, with its dimensioned drawings, and the 3D model the manual links ([`arena/make_rmua2022.py`](arena/make_rmua2022.py)) |
 
 World Chase Tag's own footage of its arenas: the 12 m Quad in
 [WCT 4 - Best Chase Competition](https://www.youtube.com/watch?v=DYREcoSsHkc), the garden arena of 2021 in
@@ -222,6 +223,11 @@ arena that is not the real one ([`arena/README.md`](arena/README.md)).
 </p>
 <p align="center"><sub>Parkour park, 13 x 10 m: the same two cerebellums, seed 5, at 7.60 s. Every picture is a recorded state, rendered as the film above; full size: <a href="media">media/</a>.</sub></p>
 
+<p align="center">
+  <img src="media/arena_rmua2022.jpg" width="438" alt="The RoboMaster 2022 Battlefield in a sports hall, seen from above its south-west corner: a grey field inside a low wall that carries a fence of posts and rails, nine grey blocks, squares painted on the floor in yellow, red and blue, an outpost on its stand in each corner; a red robot and a blue one between the blocks"> <img src="media/arena_rmua2022_close.jpg" width="438" alt="The same moment from inside the field at its south side: the red robot in front on the left, the blue one beyond a block on the right, the fence and the stands behind them">
+</p>
+<p align="center"><sub>RoboMaster 2022 Battlefield, 8.08 x 4.48 m: the same two cerebellums, seed 2, at 5.44 s. The clear panels of its fence are not drawn.</sub></p>
+
 The 8 m Quad is built to be vaulted: its boards and beams stand at about 1.15 m and close a ring, and a robot that
 only walks stays outside it. There the chaser starts on the floor in front of the Starter Plate, and a game is a chase
 along the floor round the ring's west and south, which ends blind: under the two trained cerebellums 47 to 55 of 64
@@ -242,20 +248,25 @@ its frames and under its monkey bars. All matches between language models so far
 Quad. The three cerebellums have met in every arena, the fixed rules on both sides and each robot under its own, 48
 games an arena:
 
-| cerebellum | WCT Quad: wins, own falls | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 | Kabaddi court | Kho-kho field | Parkour park |
-|---|---|---|---|---|---|---|---|---|
-| `wct_walls_clean_s4` | 23 of 32, 0 | 24 of 32, 0 | 22 of 32, 1 | 23 of 32, 0 | 22 of 32, 0 | 22 of 32, 0 | 23 of 32, 1 | 25 of 32, 0 |
-| `wct_moves_robust_s2` | 23 of 32, 1 | 23 of 32, 2 | 24 of 32, 0 | 17 of 32, 2 | 20 of 32, 1 | 16 of 32, 3 | 19 of 32, 1 | 22 of 32, 1 |
-| Super Visual Mimic's released policy | 2 of 32, 27 | 1 of 32, 24 | 2 of 32, 22 | 8 of 32, 14 | 6 of 32, 11 | 10 of 32, 15 | 6 of 32, 12 | 1 of 32, 16 |
+| cerebellum | WCT Quad: wins, own falls | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 | Kabaddi court | Kho-kho field | Parkour park | RoboMaster 2022 Battlefield |
+|---|---|---|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | 23 of 32, 0 | 24 of 32, 0 | 22 of 32, 1 | 23 of 32, 0 | 22 of 32, 0 | 22 of 32, 0 | 23 of 32, 1 | 25 of 32, 0 | 19 of 32, 1 |
+| `wct_moves_robust_s2` | 23 of 32, 1 | 23 of 32, 2 | 24 of 32, 0 | 17 of 32, 2 | 20 of 32, 1 | 16 of 32, 3 | 19 of 32, 1 | 22 of 32, 1 | 20 of 32, 2 |
+| Super Visual Mimic's released policy | 2 of 32, 27 | 1 of 32, 24 | 2 of 32, 22 | 8 of 32, 14 | 6 of 32, 11 | 10 of 32, 15 | 6 of 32, 12 | 1 of 32, 16 | 9 of 32, 14 |
 
-The two trained cerebellums are level, or within two wins, in the 12 m Quad, in its small sister and in the arenas of
-2021 and 2016, and `wct_walls_clean_s4` is ahead in the other four; the released policy is last everywhere. What
+The two trained cerebellums are level, or within two wins, in the 12 m Quad, in its small sister, in the arenas of
+2021 and 2016 and on the RoboMaster Battlefield, and `wct_walls_clean_s4` is ahead in the other four; the released
+policy is last everywhere. What
 separates the cerebellums on open floor is the wall round it: with both robots under one cerebellum and the walls in
 place, the policy trained with walls in its clips fell in 0, 1, 0, 0, 3, 1, 3 and 2 of 64 games (Quad, 8 m Quad, the
 arenas of 2021, 2017 and 2016, kabaddi, kho-kho, park), the one trained without them in 1, 6, 4, 3, 5, 8, 7 and 3, and
 the released policy in 56, 64, 60, 42, 40, 46, 36 and 47: in the 8 m Quad it must turn in a way a metre wide, cannot
 turn on the spot, and falls at the wall in every game. On the two courts without their walls nobody fell in more than
 4 of 64; in the park, where tubes and balls stand in the way, the three fell in 3, 6 and 16 of 64 without walls.
+The RoboMaster Battlefield has a fence of its own, 2 m high on the wall of 0.20 m at its lines: the benchmark's walls
+are never reached there, the games with and without them are the same, and the three fell in 0, 5 and 41 of 64. What
+trips a robot there lies below its knee, the blocks of 0.15 and 0.40 m: in each of the 5 falls of
+`wct_moves_robust_s2` the robot had touched one in its last second.
 Outside the 12 m Quad, `walls-clean-s4` is the cerebellum for a match between brains. Play there with:
 
 ```bash
@@ -266,6 +277,7 @@ python benchmark/play.py --arena wct2016 --policy walls-clean-s4 --match rules,e
 python benchmark/play.py --arena kabaddi --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/kabaddi
 python benchmark/play.py --arena khokho --match rules@walls-clean-s4,rules@moves-robust-s2 --seeds 8 --out runs/khokho
 python benchmark/play.py --arena parkour --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/parkour
+python benchmark/play.py --arena rmua2022 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/rmua2022
 ```
 
 ## Leaderboard: brain and cerebellum
@@ -350,7 +362,9 @@ python benchmark/play.py --track rgb --match seeker,rules --seeds 2 --keep-pictu
 
 **Put your own model in.** Any program that reads a turn as one JSON line on its input and writes one JSON line back
 can play ([`benchmark/players.py`](benchmark/players.py)). [`examples/command_player.py`](examples/command_player.py) is
-such a program without a model behind it. A program that calls a model gives it `system` as the system prompt and
+such a program without a model behind it, and [`examples/openai_player.py`](examples/openai_player.py) is one for a
+model behind an OpenAI-compatible chat API (vLLM, llama.cpp, a hosted service), the player of the two Qwen brains on
+the [leaderboard](LEADERBOARD.md). A program that calls a model gives it `system` as the system prompt and
 `input` as the one message, as in match 1, and passes on the reply ([`benchmark/README.md`](benchmark/README.md)):
 
 ```bash

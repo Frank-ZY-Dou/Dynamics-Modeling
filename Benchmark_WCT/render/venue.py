@@ -332,6 +332,11 @@ def lay_lawn(x0, x1, y0, y1, seed=2021, blades=14000):
 
 
 # ---- the arena, from the recording --------------------------------------------------------------------------------------
+# materials drawn in the arena file's own colour: the painted boards and the banner of the 2017 arena, and the blocks,
+# the wall, the fence and the outposts of the RoboMaster Battlefield
+OWN_COLOUR = ("painted", "banner", "block", "clear", "rim", "metal", "frame")
+
+
 def build_arena(parts):
     deck = Shader("deck", (0.026, 0.027, 0.030), 0.46, specular=0.45).worn(5.0, 0.35, 0.20).material
     panel = Shader("panel", (0.040, 0.043, 0.050), 0.42, specular=0.5).worn(4.0, 0.25, 0.18).material
@@ -385,7 +390,7 @@ def build_arena(parts):
             continue
         thin = int(np.argmin(p["size"]))
         board = p["role"] == "part" and p["size"][thin] < 0.012
-        look = own(p) if p["material"] in ("painted", "banner") else kinds.get(p["material"], panel)
+        look = own(p) if p["material"] in OWN_COLOUR else kinds.get(p["material"], panel)
         obj = box(p["name"], p["size"], p["at"], p["turn"], (look, ply) if board else (look,),
                   bevel=0.0022 if board else 0.0 if p["role"] == "line" else 0.005)
         if board:                                            # the 18 mm sides of a board show the plywood

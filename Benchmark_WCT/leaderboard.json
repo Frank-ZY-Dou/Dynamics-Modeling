@@ -54,6 +54,12 @@
    "file": "parkour_park_walls",
    "what": "Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round",
    "source": "the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml)"
+  },
+  "rmua2022": {
+   "name": "RoboMaster 2022 Battlefield",
+   "file": "rmua_2022_walls",
+   "what": "the field for autonomous ground robots at the RoboMaster 2022 University AI Challenge (Shenzhen, June 2022), 8.08 x 4.48 m with nine fixed blocks, a low perimeter wall that carries a fence of 2 m, and four corner frames",
+   "source": "chapter 2 of the [RoboMaster 2022 University AI Challenge Rules Manual V1.1](https://www.robomaster.com/en-US/resource/pages/announcement/1376) and the 3D model of the field that its page 9 links; what comes from which, and what is chosen here, is in [`arena/make_rmua2022.py`](arena/make_rmua2022.py)"
   }
  },
  "tracks": {
@@ -83,6 +89,16 @@
    "name": "Claude Opus 5.5",
    "settings": "medium effort, no tools, one model call per answer",
    "source": "[Anthropic](https://www.anthropic.com), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310"
+  },
+  "qwen4": {
+   "name": "Qwen4-35B-A3B",
+   "settings": "`reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py)"
+  },
+  "qwen38": {
+   "name": "Qwen3.8-27B",
+   "settings": "`reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Qwen](https://huggingface.co/Qwen/Qwen3.8-27B), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0, called through [`examples/openai_player.py`](examples/openai_player.py)"
   },
   "rules": {
    "name": "Fixed rules (the reference brain)",
@@ -148,9 +164,32 @@
    "played": "2026-12-22",
    "track": "global",
    "arena": "quad"
+  },
+  {
+   "title": "Match 3",
+   "records": "records/match3_qwen_quad12",
+   "cerebellum": "wct_moves_robust_s2",
+   "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-23",
+   "track": "global",
+   "arena": "quad12"
   }
  ],
  "reference": [
+  {
+   "brain": "qwen4",
+   "records": "records/qwen4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "qwen38",
+   "records": "records/qwen38_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
   {
    "brain": "seeker",
    "records": "records/rgb_seeker_vs_rules_quad12",
@@ -229,6 +268,13 @@
    "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-23",
    "arena": "wct2021"
+  },
+  {
+   "title": "Cerebellum match 10",
+   "records": "records/cerebellums_fixed_rules_rmua2022",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-23",
+   "arena": "rmua2022"
   }
  ],
  "human_scale": {

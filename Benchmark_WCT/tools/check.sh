@@ -4,7 +4,7 @@
 #   bash tools/check.sh
 #
 # 1. the policies are the ones that played (policy/SHA256SUMS, policies/*/SHA256SUMS); 2. every Python and shell script
-# parses; 3. the arena model passes its static check, and the parkour park's files are what their script writes; 4. the
+# parses; 3. the arena models pass their static checks and generated files match their scripts; 4. the
 # tables of the matches come out again from the records; 5. the leaderboard is what the records give; 6. with numpy, the
 # human scale is what its games give.  Needs bash, coreutils and Python 3.10 or later; no packages but for the last.
 # Exit status 0 only if everything passes.
@@ -54,9 +54,14 @@ if [ -f arena/make_parkour_park.py ]; then
   if "$PY" -I -B arena/make_parkour_park.py --check > /dev/null 2>&1; then say ok "the parkour park's files are what arena/make_parkour_park.py writes"
   else say FAIL "arena/parkour_park.xml or parkour_park_walls.xml is not what arena/make_parkour_park.py writes"; fi
 fi
+if [ -f arena/make_rmua2022.py ]; then
+  if "$PY" -I -B arena/make_rmua2022.py --check > /dev/null 2>&1; then say ok "RMUA 2022 geometry and generated arena files"
+  else say FAIL "RMUA 2022 arena check failed (run arena/make_rmua2022.py --check)"; fi
+fi
 
-tables() {                                            # $1: the records of a match, $2: the data of the cerebellum it was played under
-  if diff <("$PY" -I -B benchmark/analyse.py "records/$1" --rules "data/$2/game_rules_vs_rules_plate_30s_wct_quad_walls.json" 2>&1) \
+tables() {                                            # $1: the records of a match, $2: the data of the cerebellum it was played under,
+  local rules="${3:-game_rules_vs_rules_plate_30s_wct_quad_walls.json}"   # $3: the fixed rules' game in the match's arena (version 3 if not given)
+  if diff <("$PY" -I -B benchmark/analyse.py "records/$1" --rules "data/$2/$rules" 2>&1) \
           "records/tables/$1.md" > /dev/null; then
     say ok "the tables of records/$1 come out again"
   else
@@ -65,6 +70,9 @@ tables() {                                            # $1: the records of a mat
 }
 tables match1_wct_arena wct_moves_robust_s2
 if [ -d records/match2_walls_clean_s4 ]; then tables match2_walls_clean_s4 wct_walls_clean_s4; fi
+if [ -d records/match3_qwen_quad12 ]; then
+  tables match3_qwen_quad12 wct_moves_robust_s2 quad12/game_rules_vs_rules_plate_30s_wct_quad_v4_walls.json
+fi
 
 if "$PY" -I -B benchmark/leaderboard.py --check > /dev/null 2>&1; then say ok "LEADERBOARD.md is what the records give"
 else say FAIL "LEADERBOARD.md is out of date: run python benchmark/leaderboard.py"; fi

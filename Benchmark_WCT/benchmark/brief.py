@@ -82,6 +82,11 @@ SETTING = {
                      "ways": "Nothing here is climbed: the way to a point leads round the frames, and it may pass under the "
                              "monkey bars.",
                      "span": "the park from -6.5 to 6.5 in x and from -5 to 5 in y"},
+    "rmua_2022": {"arena": "on the RoboMaster 2022 University AI Challenge field, 8.08 by 4.48 m, with nine fixed blocks "
+                           "and, around the edge, a low wall with a fence on it",
+                  "start": "The chaser starts facing north in the south-west starting square and the evader on open floor.",
+                  "ways": "The ways round the blocks narrow near the walls and pass on either side of a small central block.",
+                  "span": "the field from -4.04 to 4.04 in x and from -2.24 to 2.24 in y"},
     "wct_2017": {"arena": "in the arena of World Chase Tag 2 of 2017, 12.4 m square: beams, tables, two ramps and a caged "
                           "platform stand on its floor",
                  "start": "The chaser starts on the floor in front of the Starter Plate at the south edge; the evader starts on "

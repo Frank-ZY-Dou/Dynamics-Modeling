@@ -1,0 +1,461 @@
+<!--
+  RMUA 2022 Battlefield, Shenzhen, June 2022. Written by make_rmua2022.py.
+  Metres, origin at the centre of the floor, x east along the long side, y north, z up.
+  RoboMaster Organizing Committee, RoboMaster 2022 University AI Challenge Rules Manual V1.1,
+  2022-01-11, chapter 2 (nominal mm, +/-5% per section 2.1).
+  https://www.robomaster.com/en-US/resource/pages/announcement/1376
+  https://terra-1-g.djicdn.com/b2a076471c6c4b72b574a977334d3e05/RoboMaster%E8%B5%9B%E5%8A%A1%E8%B5%84%E6%96%99%E6%96%87%E4%BB%B6%E5%A4%B9/RoboMaster%202022%20University%20AI%20Challenge%20Rules%20Manual%20%20V1.1%20(20220111).pdf
+  Page 9 links the RMUA 2022 Battlefield 3D Model (STEP, 00-AI1702-ZONGZHUANG_ASM,
+  2021-09-17). Both sources belong to DJI / RoboMaster.
+  https://terra-1-g.djicdn.com/b2a076471c6c4b72b574a977334d3e05/RoboMaster%E8%B5%9B%E5%8A%A1%E8%B5%84%E6%96%99%E6%96%87%E4%BB%B6%E5%A4%B9/RM2022/RMUA%202022%E5%9C%BA%E5%9C%B0%E4%B8%89%E7%BB%B4%E6%A8%A1%E5%9E%8B-0917.stp
+
+  All nine blocks agree with the manual's dimensions to 1 mm. The model confirms our
+  reading of Figs. 2-2 and 2-3. B1/B9 sit flush with their starting squares and the wall.
+  B3/B7 line up with the ends of B2/B8. B5 turns 45 degrees (250 * sqrt(2) = 353.6 mm).
+  The starting squares sit flush in the corners.
+
+  The model alone supplies the fence and the individual outpost members.
+  Its plate tops are at 1768 mm, as in Figs. 2-9 and 2-6 (200 + 1568). Section 2.4
+  gives 1786 mm for the mounted system.
+
+  We keep the four closed door leaves and omit the four open ones and their frames.
+  We cut the fence posts back from z = 30 mm to the wall top at z = 200 mm.
+  The model gives 1 mm sheets without a material. We use 10 mm solid panels centred
+  on those planes, invisible (alpha zero) so film and depth rays pass through.
+  Each member is one box. Members of the fence and of an outpost overlap at their
+  joints as in the model, and the panels reach 4.5 mm into their frames.
+  Colours and chase starts are ours.
+  We omit tags and logos. The 10 mm mat leaves the floor at z = 0. We lift only the
+  painted mat and starting squares by 0.5 and 0.9 mm to separate the drawn faces.
+  Lines, zones, tinted reflection patches and wooden top colours are drawing only.
+-->
+<mujoco model="rmua_2022">
+  <!-- Simulation, sky, floor grid, contact and cameras from wct_quad.xml. -->
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+  <visual>
+    <global offwidth="1600" offheight="1200"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+  </visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.30 0.30 0.36" rgb2="0.05 0.05 0.08" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.88 0.89 0.90" rgb2="0.82 0.83 0.85" width="512" height="512"/>
+    <material name="floor" texture="grid" texuniform="true" texrepeat="0.5 0.5" reflectance="0.03"/>
+    <!-- Illustrative colours. -->
+    <material name="surface" rgba="0.42 0.46 0.54 1"/>
+    <material name="line" rgba="0.84 0.87 0.92 1"/>
+    <material name="red" rgba="0.94 0.08 0.08 1"/>
+    <material name="blue" rgba="0.05 0.14 0.90 1"/>
+    <material name="yellow" rgba="1 0.76 0.02 1"/>
+    <material name="reflection" rgba="0.93 0.70 0.22 0.6"/>
+    <material name="rim" rgba="0.58 0.65 0.72 1"/>
+    <material name="frame" rgba="0.09 0.09 0.10 1"/>
+    <material name="metal" rgba="0.78 0.81 0.84 1"/>
+    <material name="clear" rgba="0.78 0.91 0.95 0.35"/>
+    <material name="wood" rgba="0.70 0.62 0.49 1"/>
+    <material name="block" rgba="0.72 0.73 0.74 1"/>
+  </asset>
+  <default>
+    <geom friction="1.0 0.005 0.0001" condim="3" contype="1" conaffinity="1" solref="0.005 1" solimp="0.95 0.99 0.001"/>
+    <default class="drawn"><geom contype="0" conaffinity="0" group="2"/></default>
+  </default>
+  <worldbody>
+    <light name="overhead" pos="0 0 14" dir="0 0 -1" cutoff="80" castshadow="false" diffuse="0.6 0.6 0.6"/>
+    <camera name="top" pos="0 -0.3 22" fovy="40"/>
+    <camera name="persp" pos="14 -14 11" xyaxes="1 1 0 -10.4 10.4 28" fovy="45"/>
+    <camera name="chaser_view" pos="0 -7.8 2.4" xyaxes="1 0 0 0 1.6 7.8" fovy="70"/>
+    <geom name="floor" type="plane" size="15 15 0.1" material="floor"/>
+
+    <!-- Competition lines at the inner faces (Fig. 2-9 p.16). Paint layers as in kabaddi_court.xml. -->
+    <geom name="mat" type="box" class="drawn" material="surface" size="4.34 2.54 0.005" pos="0 0 -0.0045"/>
+    <geom name="line_north" type="box" class="drawn" material="line" size="4.04 0.025 0.00075" pos="0 2.24 0.00075"/>
+    <geom name="line_east" type="box" class="drawn" material="line" size="0.025 2.24 0.00075" pos="4.04 0 0.00075"/>
+    <geom name="line_south" type="box" class="drawn" material="line" size="4.04 0.025 0.00075" pos="0 -2.24 0.00075"/>
+    <geom name="line_west" type="box" class="drawn" material="line" size="0.025 2.24 0.00075" pos="-4.04 0 0.00075"/>
+    <!-- Fig. 2-4 p.11: 1000 square outside, 920 inside. Blue C1/2 east, red C3/4 west (Fig. 2-2). -->
+    <geom name="C1_n" type="box" class="drawn" material="blue" size="0.5 0.02 0.00055" pos="3.54 -1.26 0.00045"/>
+    <geom name="C1_e" type="box" class="drawn" material="blue" size="0.02 0.46 0.00055" pos="4.02 -1.74 0.00045"/>
+    <geom name="C1_s" type="box" class="drawn" material="blue" size="0.5 0.02 0.00055" pos="3.54 -2.22 0.00045"/>
+    <geom name="C1_w" type="box" class="drawn" material="blue" size="0.02 0.46 0.00055" pos="3.06 -1.74 0.00045"/>
+    <geom name="C2_n" type="box" class="drawn" material="blue" size="0.5 0.02 0.00055" pos="3.54 2.22 0.00045"/>
+    <geom name="C2_e" type="box" class="drawn" material="blue" size="0.02 0.46 0.00055" pos="4.02 1.74 0.00045"/>
+    <geom name="C2_s" type="box" class="drawn" material="blue" size="0.5 0.02 0.00055" pos="3.54 1.26 0.00045"/>
+    <geom name="C2_w" type="box" class="drawn" material="blue" size="0.02 0.46 0.00055" pos="3.06 1.74 0.00045"/>
+    <geom name="C3_n" type="box" class="drawn" material="red" size="0.5 0.02 0.00055" pos="-3.54 2.22 0.00045"/>
+    <geom name="C3_e" type="box" class="drawn" material="red" size="0.02 0.46 0.00055" pos="-3.06 1.74 0.00045"/>
+    <geom name="C3_s" type="box" class="drawn" material="red" size="0.5 0.02 0.00055" pos="-3.54 1.26 0.00045"/>
+    <geom name="C3_w" type="box" class="drawn" material="red" size="0.02 0.46 0.00055" pos="-4.02 1.74 0.00045"/>
+    <geom name="C4_n" type="box" class="drawn" material="red" size="0.5 0.02 0.00055" pos="-3.54 -1.26 0.00045"/>
+    <geom name="C4_e" type="box" class="drawn" material="red" size="0.02 0.46 0.00055" pos="-3.06 -1.74 0.00045"/>
+    <geom name="C4_s" type="box" class="drawn" material="red" size="0.5 0.02 0.00055" pos="-3.54 -2.22 0.00045"/>
+    <geom name="C4_w" type="box" class="drawn" material="red" size="0.02 0.46 0.00055" pos="-4.02 -1.74 0.00045"/>
+    <!-- Fig. 2-5 p.12: 540 x 480 outside, 460 x 400 inside. F1/2/3 offsets in Fig. 2-3 p.10. -->
+    <geom name="F1_n" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="3.54 -0.33 0.001"/>
+    <geom name="F1_e" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="3.79 -0.55 0.001"/>
+    <geom name="F1_s" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="3.54 -0.77 0.001"/>
+    <geom name="F1_w" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="3.29 -0.55 0.001"/>
+    <geom name="F6_n" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="-3.54 0.77 0.001"/>
+    <geom name="F6_e" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="-3.29 0.55 0.001"/>
+    <geom name="F6_s" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="-3.54 0.33 0.001"/>
+    <geom name="F6_w" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="-3.79 0.55 0.001"/>
+    <geom name="F2_n" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="2.14 0.81 0.001"/>
+    <geom name="F2_e" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="2.39 0.59 0.001"/>
+    <geom name="F2_s" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="2.14 0.37 0.001"/>
+    <geom name="F2_w" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="1.89 0.59 0.001"/>
+    <geom name="F5_n" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="-2.14 -0.37 0.001"/>
+    <geom name="F5_e" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="-1.89 -0.59 0.001"/>
+    <geom name="F5_s" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="-2.14 -0.81 0.001"/>
+    <geom name="F5_w" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="-2.39 -0.59 0.001"/>
+    <geom name="F3_n" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="0 -1.575 0.001"/>
+    <geom name="F3_e" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="0.25 -1.795 0.001"/>
+    <geom name="F3_s" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="0 -2.015 0.001"/>
+    <geom name="F3_w" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="-0.25 -1.795 0.001"/>
+    <geom name="F4_n" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="0 2.015 0.001"/>
+    <geom name="F4_e" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="0.25 1.795 0.001"/>
+    <geom name="F4_s" type="box" class="drawn" material="yellow" size="0.27 0.02 0.001" pos="0 1.575 0.001"/>
+    <geom name="F4_w" type="box" class="drawn" material="yellow" size="0.02 0.2 0.001" pos="-0.25 1.795 0.001"/>
+    <!-- Fig. 2-10 p.16: 800 x 400, long side north. Fig. 2-3 gives G1 (5040,2440), G2 (2640,1240). -->
+    <geom name="G1" type="box" class="drawn" material="reflection" size="0.2 0.4 0.0025" pos="1.2 -0.6 0.0025"/>
+    <geom name="G2" type="box" class="drawn" material="reflection" size="0.2 0.4 0.0025" pos="-1.2 0.6 0.0025"/>
+
+    <!-- Section 2.5 and Fig. 2-7 p.14 give sizes. Offsets from Fig. 2-3 p.10, opposites by half turn. -->
+    <!-- B1 at west 7080, north 3280 mm and B9 opposite. -->
+    <body name="B1">
+      <geom name="B1" type="box" material="clear" size="0.5 0.1 0.2" pos="3.54 -1.14 0.2"/>
+      <geom name="B1_lid" type="box" class="drawn" material="wood" size="0.5 0.1 0.0005" pos="3.54 -1.14 0.3995"/>
+    </body>
+    <body name="B9">
+      <geom name="B9" type="box" material="clear" size="0.5 0.1 0.2" pos="-3.54 1.14 0.2"/>
+      <geom name="B9_lid" type="box" class="drawn" material="wood" size="0.5 0.1 0.0005" pos="-3.54 1.14 0.3995"/>
+    </body>
+    <!-- B2 at west 5780, north 2140 mm and B8 opposite. -->
+    <body name="B2">
+      <geom name="B2" type="box" material="block" size="0.4 0.1 0.075" pos="2.14 0 0.075"/>
+    </body>
+    <body name="B8">
+      <geom name="B8" type="box" material="block" size="0.4 0.1 0.075" pos="-2.14 0 0.075"/>
+    </body>
+    <!-- B3 at west 6380, north 0 mm and B7 opposite. -->
+    <body name="B3">
+      <geom name="B3" type="box" material="clear" size="0.1 0.5 0.2" pos="2.44 1.74 0.2"/>
+      <geom name="B3_lid" type="box" class="drawn" material="wood" size="0.1 0.5 0.0005" pos="2.44 1.74 0.3995"/>
+    </body>
+    <body name="B7">
+      <geom name="B7" type="box" material="clear" size="0.1 0.5 0.2" pos="-2.44 -1.74 0.2"/>
+      <geom name="B7_lid" type="box" class="drawn" material="wood" size="0.1 0.5 0.0005" pos="-2.44 -1.74 0.3995"/>
+    </body>
+    <!-- B4 at west 3540, north 3345 mm and B6 opposite. -->
+    <body name="B4">
+      <geom name="B4" type="box" material="block" size="0.5 0.1 0.2" pos="0 -1.205 0.2"/>
+    </body>
+    <body name="B6">
+      <geom name="B6" type="box" material="block" size="0.5 0.1 0.2" pos="0 1.205 0.2"/>
+    </body>
+    <!-- B5, Figs. 2-2/7 pp.10/14. Draw once, tile the 250 x 250 x 150 solid as in parkour_park.xml. -->
+    <!-- 16 tiles per side (15.625 mm) keep the floor map error below 8 mm. Double the pitch inside. -->
+    <body name="B5" euler="0 0 45">
+      <geom name="B5" type="box" class="drawn" material="block" size="0.125 0.125 0.075" pos="0 0 0.075"/>
+      <geom name="B5_0_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 -0.1171875 0.075"/>
+      <geom name="B5_0_1" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 -0.1015625 0.075"/>
+      <geom name="B5_0_2" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 -0.0859375 0.075"/>
+      <geom name="B5_0_3" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 -0.0703125 0.075"/>
+      <geom name="B5_0_4" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 -0.0546875 0.075"/>
+      <geom name="B5_0_5" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 -0.0390625 0.075"/>
+      <geom name="B5_0_6" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 -0.0234375 0.075"/>
+      <geom name="B5_0_7" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 -0.0078125 0.075"/>
+      <geom name="B5_0_8" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 0.0078125 0.075"/>
+      <geom name="B5_0_9" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 0.0234375 0.075"/>
+      <geom name="B5_0_10" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 0.0390625 0.075"/>
+      <geom name="B5_0_11" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 0.0546875 0.075"/>
+      <geom name="B5_0_12" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 0.0703125 0.075"/>
+      <geom name="B5_0_13" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 0.0859375 0.075"/>
+      <geom name="B5_0_14" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 0.1015625 0.075"/>
+      <geom name="B5_0_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1171875 0.1171875 0.075"/>
+      <geom name="B5_1_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1015625 -0.1171875 0.075"/>
+      <geom name="B5_1_1" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.09375 -0.09375 0.075"/>
+      <geom name="B5_1_3" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.09375 -0.0625 0.075"/>
+      <geom name="B5_1_5" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.09375 -0.03125 0.075"/>
+      <geom name="B5_1_7" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.09375 0 0.075"/>
+      <geom name="B5_1_9" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.09375 0.03125 0.075"/>
+      <geom name="B5_1_11" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.09375 0.0625 0.075"/>
+      <geom name="B5_1_13" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.09375 0.09375 0.075"/>
+      <geom name="B5_1_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.1015625 0.1171875 0.075"/>
+      <geom name="B5_2_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0859375 -0.1171875 0.075"/>
+      <geom name="B5_2_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0859375 0.1171875 0.075"/>
+      <geom name="B5_3_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0703125 -0.1171875 0.075"/>
+      <geom name="B5_3_1" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.0625 -0.09375 0.075"/>
+      <geom name="B5_3_3" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.0625 -0.0625 0.075"/>
+      <geom name="B5_3_5" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.0625 -0.03125 0.075"/>
+      <geom name="B5_3_7" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.0625 0 0.075"/>
+      <geom name="B5_3_9" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.0625 0.03125 0.075"/>
+      <geom name="B5_3_11" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.0625 0.0625 0.075"/>
+      <geom name="B5_3_13" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.0625 0.09375 0.075"/>
+      <geom name="B5_3_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0703125 0.1171875 0.075"/>
+      <geom name="B5_4_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0546875 -0.1171875 0.075"/>
+      <geom name="B5_4_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0546875 0.1171875 0.075"/>
+      <geom name="B5_5_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0390625 -0.1171875 0.075"/>
+      <geom name="B5_5_1" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.03125 -0.09375 0.075"/>
+      <geom name="B5_5_3" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.03125 -0.0625 0.075"/>
+      <geom name="B5_5_5" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.03125 -0.03125 0.075"/>
+      <geom name="B5_5_7" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.03125 0 0.075"/>
+      <geom name="B5_5_9" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.03125 0.03125 0.075"/>
+      <geom name="B5_5_11" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.03125 0.0625 0.075"/>
+      <geom name="B5_5_13" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="-0.03125 0.09375 0.075"/>
+      <geom name="B5_5_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0390625 0.1171875 0.075"/>
+      <geom name="B5_6_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0234375 -0.1171875 0.075"/>
+      <geom name="B5_6_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0234375 0.1171875 0.075"/>
+      <geom name="B5_7_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0078125 -0.1171875 0.075"/>
+      <geom name="B5_7_1" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0 -0.09375 0.075"/>
+      <geom name="B5_7_3" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0 -0.0625 0.075"/>
+      <geom name="B5_7_5" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0 -0.03125 0.075"/>
+      <geom name="B5_7_7" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0 0 0.075"/>
+      <geom name="B5_7_9" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0 0.03125 0.075"/>
+      <geom name="B5_7_11" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0 0.0625 0.075"/>
+      <geom name="B5_7_13" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0 0.09375 0.075"/>
+      <geom name="B5_7_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="-0.0078125 0.1171875 0.075"/>
+      <geom name="B5_8_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0078125 -0.1171875 0.075"/>
+      <geom name="B5_8_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0078125 0.1171875 0.075"/>
+      <geom name="B5_9_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0234375 -0.1171875 0.075"/>
+      <geom name="B5_9_1" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.03125 -0.09375 0.075"/>
+      <geom name="B5_9_3" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.03125 -0.0625 0.075"/>
+      <geom name="B5_9_5" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.03125 -0.03125 0.075"/>
+      <geom name="B5_9_7" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.03125 0 0.075"/>
+      <geom name="B5_9_9" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.03125 0.03125 0.075"/>
+      <geom name="B5_9_11" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.03125 0.0625 0.075"/>
+      <geom name="B5_9_13" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.03125 0.09375 0.075"/>
+      <geom name="B5_9_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0234375 0.1171875 0.075"/>
+      <geom name="B5_10_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0390625 -0.1171875 0.075"/>
+      <geom name="B5_10_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0390625 0.1171875 0.075"/>
+      <geom name="B5_11_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0546875 -0.1171875 0.075"/>
+      <geom name="B5_11_1" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.0625 -0.09375 0.075"/>
+      <geom name="B5_11_3" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.0625 -0.0625 0.075"/>
+      <geom name="B5_11_5" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.0625 -0.03125 0.075"/>
+      <geom name="B5_11_7" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.0625 0 0.075"/>
+      <geom name="B5_11_9" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.0625 0.03125 0.075"/>
+      <geom name="B5_11_11" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.0625 0.0625 0.075"/>
+      <geom name="B5_11_13" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.0625 0.09375 0.075"/>
+      <geom name="B5_11_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0546875 0.1171875 0.075"/>
+      <geom name="B5_12_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0703125 -0.1171875 0.075"/>
+      <geom name="B5_12_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0703125 0.1171875 0.075"/>
+      <geom name="B5_13_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0859375 -0.1171875 0.075"/>
+      <geom name="B5_13_1" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.09375 -0.09375 0.075"/>
+      <geom name="B5_13_3" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.09375 -0.0625 0.075"/>
+      <geom name="B5_13_5" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.09375 -0.03125 0.075"/>
+      <geom name="B5_13_7" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.09375 0 0.075"/>
+      <geom name="B5_13_9" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.09375 0.03125 0.075"/>
+      <geom name="B5_13_11" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.09375 0.0625 0.075"/>
+      <geom name="B5_13_13" type="box" rgba="0 0 0 0" size="0.015625 0.015625 0.075" pos="0.09375 0.09375 0.075"/>
+      <geom name="B5_13_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.0859375 0.1171875 0.075"/>
+      <geom name="B5_14_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1015625 -0.1171875 0.075"/>
+      <geom name="B5_14_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1015625 0.1171875 0.075"/>
+      <geom name="B5_15_0" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 -0.1171875 0.075"/>
+      <geom name="B5_15_1" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 -0.1015625 0.075"/>
+      <geom name="B5_15_2" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 -0.0859375 0.075"/>
+      <geom name="B5_15_3" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 -0.0703125 0.075"/>
+      <geom name="B5_15_4" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 -0.0546875 0.075"/>
+      <geom name="B5_15_5" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 -0.0390625 0.075"/>
+      <geom name="B5_15_6" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 -0.0234375 0.075"/>
+      <geom name="B5_15_7" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 -0.0078125 0.075"/>
+      <geom name="B5_15_8" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 0.0078125 0.075"/>
+      <geom name="B5_15_9" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 0.0234375 0.075"/>
+      <geom name="B5_15_10" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 0.0390625 0.075"/>
+      <geom name="B5_15_11" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 0.0546875 0.075"/>
+      <geom name="B5_15_12" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 0.0703125 0.075"/>
+      <geom name="B5_15_13" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 0.0859375 0.075"/>
+      <geom name="B5_15_14" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 0.1015625 0.075"/>
+      <geom name="B5_15_15" type="box" rgba="0 0 0 0" size="0.0078125 0.0078125 0.075" pos="0.1171875 0.1171875 0.075"/>
+    </body>
+
+    <!-- Fig. 2-9 p.16: 8680 x 5080 around 8080 x 4480, height 200. The long sides take the corners. -->
+    <body name="perimeter_north">
+      <geom name="perimeter_north" type="box" material="rim" size="4.34 0.15 0.1" pos="0 2.39 0.1"/>
+    </body>
+    <body name="perimeter_east">
+      <geom name="perimeter_east" type="box" material="rim" size="0.15 2.24 0.1" pos="4.19 0 0.1"/>
+    </body>
+    <body name="perimeter_south">
+      <geom name="perimeter_south" type="box" material="rim" size="4.34 0.15 0.1" pos="0 -2.39 0.1"/>
+    </body>
+    <body name="perimeter_west">
+      <geom name="perimeter_west" type="box" material="rim" size="0.15 2.24 0.1" pos="-4.19 0 0.1"/>
+    </body>
+
+    <!-- D1..4 from the 3D model, one box a member; the members of an outpost overlap at their joints, as in the model. A 30 mm bar at 45 degrees spans (length + 30) / sqrt(2) = 570.5 mm. -->
+    <body name="D1">
+      <geom name="D1_post" type="box" material="frame" size="0.015 0.015 0.775" pos="4.055 -2.255 0.975"/>
+      <geom name="D1_mount" type="box" material="frame" size="0.018 0.018 0.02" pos="4.05575 -2.25425 1.738"/>
+      <geom name="D1_plate" type="box" material="frame" size="0.1 0.1 0.005" pos="4.05575 -2.25425 1.763"/>
+      <geom name="D1_foot_x" type="box" material="frame" size="0.4 0.015 0.015" pos="3.64 -2.255 0.215"/>
+      <geom name="D1_brace_x" type="box" euler="0 45 0" material="frame" size="0.015 0.015 0.3884044186669" pos="3.75956 -2.255 0.51044"/>
+      <geom name="D1_foot_y" type="box" material="frame" size="0.015 0.4 0.015" pos="4.055 -1.84 0.215"/>
+      <geom name="D1_brace_y" type="box" euler="45 0 0" material="frame" size="0.015 0.015 0.3884044186669" pos="4.055 -1.95956 0.51044"/>
+    </body>
+    <body name="D2">
+      <geom name="D2_post" type="box" material="frame" size="0.015 0.015 0.775" pos="4.055 2.255 0.975"/>
+      <geom name="D2_mount" type="box" material="frame" size="0.018 0.018 0.02" pos="4.05425 2.25575 1.738"/>
+      <geom name="D2_plate" type="box" material="frame" size="0.1 0.1 0.005" pos="4.05425 2.25575 1.763"/>
+      <geom name="D2_foot_x" type="box" material="frame" size="0.4 0.015 0.015" pos="3.64 2.255 0.215"/>
+      <geom name="D2_brace_x" type="box" euler="0 45 0" material="frame" size="0.015 0.015 0.3884044186669" pos="3.75956 2.255 0.51044"/>
+      <geom name="D2_foot_y" type="box" material="frame" size="0.015 0.4 0.015" pos="4.055 1.84 0.215"/>
+      <geom name="D2_brace_y" type="box" euler="-45 0 0" material="frame" size="0.015 0.015 0.3884044186669" pos="4.055 1.95956 0.51044"/>
+    </body>
+    <body name="D3">
+      <geom name="D3_post" type="box" material="frame" size="0.015 0.015 0.775" pos="-4.055 2.255 0.975"/>
+      <geom name="D3_mount" type="box" material="frame" size="0.018 0.018 0.02" pos="-4.05575 2.25425 1.738"/>
+      <geom name="D3_plate" type="box" material="frame" size="0.1 0.1 0.005" pos="-4.05575 2.25425 1.763"/>
+      <geom name="D3_foot_x" type="box" material="frame" size="0.4 0.015 0.015" pos="-3.64 2.255 0.215"/>
+      <geom name="D3_brace_x" type="box" euler="0 -45 0" material="frame" size="0.015 0.015 0.3884044186669" pos="-3.75956 2.255 0.51044"/>
+      <geom name="D3_foot_y" type="box" material="frame" size="0.015 0.4 0.015" pos="-4.055 1.84 0.215"/>
+      <geom name="D3_brace_y" type="box" euler="-45 0 0" material="frame" size="0.015 0.015 0.3884044186669" pos="-4.055 1.95956 0.51044"/>
+    </body>
+    <body name="D4">
+      <geom name="D4_post" type="box" material="frame" size="0.015 0.015 0.775" pos="-4.055 -2.255 0.975"/>
+      <geom name="D4_mount" type="box" material="frame" size="0.018 0.018 0.02" pos="-4.05425 -2.25575 1.738"/>
+      <geom name="D4_plate" type="box" material="frame" size="0.1 0.1 0.005" pos="-4.05425 -2.25575 1.763"/>
+      <geom name="D4_foot_x" type="box" material="frame" size="0.4 0.015 0.015" pos="-3.64 -2.255 0.215"/>
+      <geom name="D4_brace_x" type="box" euler="0 -45 0" material="frame" size="0.015 0.015 0.3884044186669" pos="-3.75956 -2.255 0.51044"/>
+      <geom name="D4_foot_y" type="box" material="frame" size="0.015 0.4 0.015" pos="-4.055 -1.84 0.215"/>
+      <geom name="D4_brace_y" type="box" euler="45 0 0" material="frame" size="0.015 0.015 0.3884044186669" pos="-4.055 -1.95956 0.51044"/>
+    </body>
+
+    <!-- The closed fence of the 3D model, one box a member. Each bay has two posts, two rails and a sheet; they overlap at their joints as in the model, and the 10 mm panels reach 4.5 mm into their frames. -->
+    <body name="fence_east">
+      <geom name="fence_east_fixed1_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="4.225 -2.394 1.115"/>
+      <geom name="fence_east_fixed1_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="4.225 -1.364 1.115"/>
+      <geom name="fence_east_fixed1_rail1" type="box" material="metal" size="0.015 0.5 0.015" pos="4.225 -1.879 0.215"/>
+      <geom name="fence_east_fixed1_rail2" type="box" material="metal" size="0.015 0.5 0.015" pos="4.225 -1.879 2.015"/>
+      <geom name="fence_east_door1_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="4.225 -1.334 1.115"/>
+      <geom name="fence_east_door1_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="4.225 -0.014 1.115"/>
+      <geom name="fence_east_door1_rail1" type="box" material="metal" size="0.015 0.645 0.015" pos="4.225 -0.674 0.245"/>
+      <geom name="fence_east_door1_rail2" type="box" material="metal" size="0.015 0.645 0.015" pos="4.225 -0.704 2.015"/>
+      <geom name="fence_east_door2_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="4.225 0.016 1.115"/>
+      <geom name="fence_east_door2_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="4.225 1.336 1.115"/>
+      <geom name="fence_east_door2_rail1" type="box" material="metal" size="0.015 0.645 0.015" pos="4.225 0.676 0.245"/>
+      <geom name="fence_east_door2_rail2" type="box" material="metal" size="0.015 0.645 0.015" pos="4.225 0.646 2.015"/>
+      <geom name="fence_east_fixed2_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="4.225 1.364 1.115"/>
+      <geom name="fence_east_fixed2_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="4.225 2.394 1.115"/>
+      <geom name="fence_east_fixed2_rail1" type="box" material="metal" size="0.015 0.5 0.015" pos="4.225 1.879 0.215"/>
+      <geom name="fence_east_fixed2_rail2" type="box" material="metal" size="0.015 0.5 0.015" pos="4.225 1.879 2.015"/>
+      <geom name="fence_east_fixed1_panel" type="box" rgba="0 0 0 0" size="0.005 0.53 0.9" pos="4.2095 -1.879 1.13"/>
+      <geom name="fence_east_door1_panel" type="box" rgba="0 0 0 0" size="0.005 0.675 0.9" pos="4.2095 -0.674 1.13"/>
+      <geom name="fence_east_door2_panel" type="box" rgba="0 0 0 0" size="0.005 0.675 0.9" pos="4.2095 0.676 1.13"/>
+      <geom name="fence_east_fixed2_panel" type="box" rgba="0 0 0 0" size="0.005 0.53 0.9" pos="4.2095 1.879 1.13"/>
+    </body>
+    <body name="fence_west">
+      <geom name="fence_west_fixed1_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-4.225 2.394 1.115"/>
+      <geom name="fence_west_fixed1_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-4.225 1.364 1.115"/>
+      <geom name="fence_west_fixed1_rail1" type="box" material="metal" size="0.015 0.5 0.015" pos="-4.225 1.879 0.215"/>
+      <geom name="fence_west_fixed1_rail2" type="box" material="metal" size="0.015 0.5 0.015" pos="-4.225 1.879 2.015"/>
+      <geom name="fence_west_door1_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-4.225 1.334 1.115"/>
+      <geom name="fence_west_door1_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-4.225 0.014 1.115"/>
+      <geom name="fence_west_door1_rail1" type="box" material="metal" size="0.015 0.645 0.015" pos="-4.225 0.674 0.245"/>
+      <geom name="fence_west_door1_rail2" type="box" material="metal" size="0.015 0.645 0.015" pos="-4.225 0.704 2.015"/>
+      <geom name="fence_west_door2_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-4.225 -0.016 1.115"/>
+      <geom name="fence_west_door2_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-4.225 -1.336 1.115"/>
+      <geom name="fence_west_door2_rail1" type="box" material="metal" size="0.015 0.645 0.015" pos="-4.225 -0.676 0.245"/>
+      <geom name="fence_west_door2_rail2" type="box" material="metal" size="0.015 0.645 0.015" pos="-4.225 -0.646 2.015"/>
+      <geom name="fence_west_fixed2_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-4.225 -1.364 1.115"/>
+      <geom name="fence_west_fixed2_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-4.225 -2.394 1.115"/>
+      <geom name="fence_west_fixed2_rail1" type="box" material="metal" size="0.015 0.5 0.015" pos="-4.225 -1.879 0.215"/>
+      <geom name="fence_west_fixed2_rail2" type="box" material="metal" size="0.015 0.5 0.015" pos="-4.225 -1.879 2.015"/>
+      <geom name="fence_west_fixed1_panel" type="box" rgba="0 0 0 0" size="0.005 0.53 0.9" pos="-4.2095 1.879 1.13"/>
+      <geom name="fence_west_door1_panel" type="box" rgba="0 0 0 0" size="0.005 0.675 0.9" pos="-4.2095 0.674 1.13"/>
+      <geom name="fence_west_door2_panel" type="box" rgba="0 0 0 0" size="0.005 0.675 0.9" pos="-4.2095 -0.676 1.13"/>
+      <geom name="fence_west_fixed2_panel" type="box" rgba="0 0 0 0" size="0.005 0.53 0.9" pos="-4.2095 -1.879 1.13"/>
+    </body>
+    <body name="fence_north">
+      <geom name="fence_north_fixed1_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-4.225 2.425 1.115"/>
+      <geom name="fence_north_fixed1_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-3.195 2.425 1.115"/>
+      <geom name="fence_north_fixed1_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="-3.71 2.425 0.215"/>
+      <geom name="fence_north_fixed1_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="-3.71 2.425 2.015"/>
+      <geom name="fence_north_fixed2_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-3.165 2.425 1.115"/>
+      <geom name="fence_north_fixed2_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-2.135 2.425 1.115"/>
+      <geom name="fence_north_fixed2_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="-2.65 2.425 0.215"/>
+      <geom name="fence_north_fixed2_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="-2.65 2.425 2.015"/>
+      <geom name="fence_north_fixed3_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-2.105 2.425 1.115"/>
+      <geom name="fence_north_fixed3_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-1.075 2.425 1.115"/>
+      <geom name="fence_north_fixed3_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="-1.59 2.425 0.215"/>
+      <geom name="fence_north_fixed3_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="-1.59 2.425 2.015"/>
+      <geom name="fence_north_fixed4_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-1.045 2.425 1.115"/>
+      <geom name="fence_north_fixed4_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-0.015 2.425 1.115"/>
+      <geom name="fence_north_fixed4_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="-0.53 2.425 0.215"/>
+      <geom name="fence_north_fixed4_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="-0.53 2.425 2.015"/>
+      <geom name="fence_north_fixed5_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="0.015 2.425 1.115"/>
+      <geom name="fence_north_fixed5_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="1.045 2.425 1.115"/>
+      <geom name="fence_north_fixed5_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="0.53 2.425 0.215"/>
+      <geom name="fence_north_fixed5_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="0.53 2.425 2.015"/>
+      <geom name="fence_north_fixed6_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="1.075 2.425 1.115"/>
+      <geom name="fence_north_fixed6_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="2.105 2.425 1.115"/>
+      <geom name="fence_north_fixed6_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="1.59 2.425 0.215"/>
+      <geom name="fence_north_fixed6_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="1.59 2.425 2.015"/>
+      <geom name="fence_north_fixed7_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="2.135 2.425 1.115"/>
+      <geom name="fence_north_fixed7_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="3.165 2.425 1.115"/>
+      <geom name="fence_north_fixed7_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="2.65 2.425 0.215"/>
+      <geom name="fence_north_fixed7_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="2.65 2.425 2.015"/>
+      <geom name="fence_north_fixed8_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="3.195 2.425 1.115"/>
+      <geom name="fence_north_fixed8_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="4.225 2.425 1.115"/>
+      <geom name="fence_north_fixed8_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="3.71 2.425 0.215"/>
+      <geom name="fence_north_fixed8_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="3.71 2.425 2.015"/>
+      <geom name="fence_north_fixed1_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="-3.71 2.4095 1.13"/>
+      <geom name="fence_north_fixed2_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="-2.65 2.4095 1.13"/>
+      <geom name="fence_north_fixed3_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="-1.59 2.4095 1.13"/>
+      <geom name="fence_north_fixed4_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="-0.53 2.4095 1.13"/>
+      <geom name="fence_north_fixed5_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="0.53 2.4095 1.13"/>
+      <geom name="fence_north_fixed6_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="1.59 2.4095 1.13"/>
+      <geom name="fence_north_fixed7_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="2.65 2.4095 1.13"/>
+      <geom name="fence_north_fixed8_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="3.71 2.4095 1.13"/>
+    </body>
+    <body name="fence_south">
+      <geom name="fence_south_fixed1_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="4.225 -2.425 1.115"/>
+      <geom name="fence_south_fixed1_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="3.195 -2.425 1.115"/>
+      <geom name="fence_south_fixed1_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="3.71 -2.425 0.215"/>
+      <geom name="fence_south_fixed1_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="3.71 -2.425 2.015"/>
+      <geom name="fence_south_fixed2_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="3.165 -2.425 1.115"/>
+      <geom name="fence_south_fixed2_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="2.135 -2.425 1.115"/>
+      <geom name="fence_south_fixed2_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="2.65 -2.425 0.215"/>
+      <geom name="fence_south_fixed2_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="2.65 -2.425 2.015"/>
+      <geom name="fence_south_fixed3_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="2.105 -2.425 1.115"/>
+      <geom name="fence_south_fixed3_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="1.075 -2.425 1.115"/>
+      <geom name="fence_south_fixed3_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="1.59 -2.425 0.215"/>
+      <geom name="fence_south_fixed3_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="1.59 -2.425 2.015"/>
+      <geom name="fence_south_fixed4_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="1.045 -2.425 1.115"/>
+      <geom name="fence_south_fixed4_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="0.015 -2.425 1.115"/>
+      <geom name="fence_south_fixed4_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="0.53 -2.425 0.215"/>
+      <geom name="fence_south_fixed4_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="0.53 -2.425 2.015"/>
+      <geom name="fence_south_fixed5_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-0.015 -2.425 1.115"/>
+      <geom name="fence_south_fixed5_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-1.045 -2.425 1.115"/>
+      <geom name="fence_south_fixed5_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="-0.53 -2.425 0.215"/>
+      <geom name="fence_south_fixed5_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="-0.53 -2.425 2.015"/>
+      <geom name="fence_south_fixed6_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-1.075 -2.425 1.115"/>
+      <geom name="fence_south_fixed6_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-2.105 -2.425 1.115"/>
+      <geom name="fence_south_fixed6_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="-1.59 -2.425 0.215"/>
+      <geom name="fence_south_fixed6_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="-1.59 -2.425 2.015"/>
+      <geom name="fence_south_fixed7_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-2.135 -2.425 1.115"/>
+      <geom name="fence_south_fixed7_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-3.165 -2.425 1.115"/>
+      <geom name="fence_south_fixed7_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="-2.65 -2.425 0.215"/>
+      <geom name="fence_south_fixed7_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="-2.65 -2.425 2.015"/>
+      <geom name="fence_south_fixed8_post1" type="box" material="metal" size="0.015 0.015 0.915" pos="-3.195 -2.425 1.115"/>
+      <geom name="fence_south_fixed8_post2" type="box" material="metal" size="0.015 0.015 0.915" pos="-4.225 -2.425 1.115"/>
+      <geom name="fence_south_fixed8_rail1" type="box" material="metal" size="0.5 0.015 0.015" pos="-3.71 -2.425 0.215"/>
+      <geom name="fence_south_fixed8_rail2" type="box" material="metal" size="0.5 0.015 0.015" pos="-3.71 -2.425 2.015"/>
+      <geom name="fence_south_fixed1_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="3.71 -2.4095 1.13"/>
+      <geom name="fence_south_fixed2_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="2.65 -2.4095 1.13"/>
+      <geom name="fence_south_fixed3_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="1.59 -2.4095 1.13"/>
+      <geom name="fence_south_fixed4_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="0.53 -2.4095 1.13"/>
+      <geom name="fence_south_fixed5_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="-0.53 -2.4095 1.13"/>
+      <geom name="fence_south_fixed6_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="-1.59 -2.4095 1.13"/>
+      <geom name="fence_south_fixed7_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="-2.65 -2.4095 1.13"/>
+      <geom name="fence_south_fixed8_panel" type="box" rgba="0 0 0 0" size="0.53 0.005 0.9" pos="-3.71 -2.4095 1.13"/>
+    </body>
+    <!-- Chase starts chosen for walking distance, as in make_wct2017.py. Marker style from make_quad8.py. -->
+    <site name="spawn_chaser" pos="-3.44 -1.64 0" size="0.15" rgba="0.9 0.1 0.1 0.8"/>
+    <site name="evader_start_0" pos="-1.74 1.66 0" size="0.12" rgba="0.1 0.3 0.9 0.6"/>
+    <site name="evader_start_1" pos="-1.04 1.46 0" size="0.12" rgba="0.1 0.3 0.9 0.6"/>
+    <site name="evader_start_2" pos="0.96 0.56 0" size="0.12" rgba="0.1 0.3 0.9 0.6"/>
+    <site name="evader_start_3" pos="1.26 -1.34 0" size="0.12" rgba="0.1 0.3 0.9 0.6"/>
+    <site name="evader_start_4" pos="1.66 1.36 0" size="0.12" rgba="0.1 0.3 0.9 0.6"/>
+    <site name="evader_start_5" pos="2.36 -0.74 0" size="0.12" rgba="0.1 0.3 0.9 0.6"/>
+    <site name="evader_start_6" pos="3.26 1.46 0" size="0.12" rgba="0.1 0.3 0.9 0.6"/>
+    <site name="evader_start_7" pos="3.36 0.06 0" size="0.12" rgba="0.1 0.3 0.9 0.6"/>
+  </worldbody>
+</mujoco>

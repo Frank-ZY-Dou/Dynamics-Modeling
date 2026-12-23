@@ -13,6 +13,7 @@ and each file says where its numbers come from.
 | Kabaddi court | `kabaddi_court.xml`, `kabaddi_court_walls.xml` | the men's court of standard-style kabaddi, 13 x 10 m, open floor |
 | Kho-kho field | `khokho_court.xml`, `khokho_court_walls.xml` | the playfield of the Kho Kho World Cup 2025, 22 x 16 m, two posts |
 | Parkour park | `parkour_park.xml`, `parkour_park_walls.xml` | a maker's example area of parkour equipment, Lappset's Parkour S, 13 x 10 m, tube frames |
+| RoboMaster 2022 Battlefield | `rmua_2022.xml`, `rmua_2022_walls.xml` | the field of the RoboMaster 2022 University AI Challenge, 8.08 x 4.48 m, nine fixed blocks inside a low wall with a fence on it |
 
 The two courts are played as this benchmark's chase, not by the rules of their sports, and in the parkour park
 nothing is climbed. What a game needs of an arena file, so that another can be added: the floor plane `floor`; the
@@ -320,4 +321,53 @@ The sheets and the brochure belong to the maker and are not included.
 
 ```bash
 python arena/make_parkour_park.py --check     # the two files are what the script writes
+```
+
+## The RoboMaster 2022 Battlefield
+
+`rmua_2022.xml` models the field of the RoboMaster 2022 University AI Challenge in Shenzhen in June 2022.
+The lines follow the inside of the 0.20 m high, 0.30 m thick wall around the 8.08 x 4.48 m field. The origin
+is at the centre, x east along the long side, y north, z up.
+
+| file | contents |
+|---|---|
+| `rmua_2022.xml` | the Battlefield with its wall, closed fence and four outposts |
+| `rmua_2022_walls.xml` | the same with the benchmark's four walls 2 m high, 1 m beyond the lines (`--arena rmua2022`) |
+| `make_rmua2022.py` | writes both files from the dimensions and readings below, standard library only |
+
+The two sources belong to DJI / RoboMaster. Chapter 2 of the
+[RoboMaster 2022 University AI Challenge Rules Manual V1.1](https://terra-1-g.djicdn.com/b2a076471c6c4b72b574a977334d3e05/RoboMaster%E8%B5%9B%E5%8A%A1%E8%B5%84%E6%96%99%E6%96%87%E4%BB%B6%E5%A4%B9/RoboMaster%202022%20University%20AI%20Challenge%20Rules%20Manual%20%20V1.1%20(20220111).pdf)
+(11 January 2022) gives nominal dimensions with a tolerance of ±5%. Page 9 links the
+[RMUA 2022 Battlefield 3D Model](https://terra-1-g.djicdn.com/b2a076471c6c4b72b574a977334d3e05/RoboMaster%E8%B5%9B%E5%8A%A1%E8%B5%84%E6%96%99%E6%96%87%E4%BB%B6%E5%A4%B9/RM2022/RMUA%202022%E5%9C%BA%E5%9C%B0%E4%B8%89%E7%BB%B4%E6%A8%A1%E5%9E%8B-0917.stp)
+(STEP, `00-AI1702-ZONGZHUANG_ASM`, 17 September 2021).
+
+All nine blocks in the model agree with the manual's dimensions to 1 mm. The model confirms the readings
+of Figs. 2-2 and 2-3. B1 and B9 sit flush with their starting squares and the wall. B3 and B7 line up with
+the ends of B2 and B8. B5 turns 45 degrees (250 × √2 = 353.6 mm across). The four starting squares sit
+flush in the corners.
+
+The model alone gives the fence and the individual outpost members. Each outpost has a post, two feet,
+two braces, a mount and a plate. Each 30 mm square brace rises 570.5 mm over a run of 570.5 mm. At 45
+degrees its length is 570.5 × √2 − 30 = 776.8 mm. The plate top is at 1768 mm in the model and in Figs. 2-9 and 2-6
+(200 + 1568 mm). Section 2.4 gives 1786 mm for the mounted system.
+
+We keep the four closed door leaves and omit the four open leaves and their frames. The 48 fence posts
+start at the wall top (200 mm) to avoid embedding them in the wall. The 48 rails include eight door rails.
+The model specifies 24 sheets 1 mm thick in the closed fence, with no material. We centre 10 mm solid
+panels on those planes and give them zero alpha so film and depth rays pass through. Each member is one
+box: the members of the fence and of an outpost overlap at their joints as in the model, and the panels
+reach 4.5 mm into their frames. We choose the colours and chase starts and omit tags and logos. The
+10 mm mat leaves the floor at z = 0. Markings and reflection patches are paint alone.
+
+**For a robot that only walks** the floor is one piece of 20.55 m2 in both files, on the game's 0.10 m grid with
+0.30 m clearance and no crossings. The chaser faces north in the south-west starting square C4. The eight evader
+starts are 4.004 to 8.101 m away by shortest paths on that grid. Counting steps near obstacles at the higher
+cost used by `ArenaMap.reach` gives 6.531 to 16.945. These are map calculations. In the games of the
+fixed rules (`data/*/rmua2022/`) 54 and 62 of 64 chases end in a tag under the two trained cerebellums and a robot
+falls in 5 and in none. The fence keeps the robots from the benchmark's walls, so the games with and without those
+walls are the same. The blocks stand below a robot's knee: in each of the 5 falls it had touched one in its last
+second.
+
+```bash
+python arena/make_rmua2022.py --check     # both files, lines, fence counts, containment, overlaps and start clearances
 ```
