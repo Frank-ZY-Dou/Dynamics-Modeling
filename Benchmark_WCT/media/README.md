@@ -20,9 +20,21 @@ graphics now carry; the file names keep the folder's name.
 | `arena_khokho.jpg`, `arena_khokho_close.jpg` | the kho-kho field: game 7 of [`../records/cerebellums_fixed_rules_khokho`](../records/cerebellums_fixed_rules_khokho) at 6.04 s; `_4k.jpg` is 3840 x 2160 |
 | `arena_parkour.jpg`, `arena_parkour_close.jpg` | the parkour park: game 31 of [`../records/cerebellums_fixed_rules_parkour`](../records/cerebellums_fixed_rules_parkour) at 7.60 s, from above a corner and from the ground; `_4k.jpg` is 3840 x 2160 |
 | `arena_rmua2022.jpg`, `arena_rmua2022_close.jpg` | the RoboMaster 2022 Battlefield: game 13 of [`../records/cerebellums_fixed_rules_rmua2022`](../records/cerebellums_fixed_rules_rmua2022) at 5.44 s, from above the south-west corner and from inside the field at its south side; the clear panels of its fence are not drawn; `_4k.jpg` is 3840 x 2160 |
+| `match3_qwen_g09.mp4` | a second film, made the same way: game 9 of [`../records/match3_qwen_quad12`](../records/match3_qwen_quad12), Qwen3.8-27B (red, chasing) against Qwen4-35B-A3B (blue), seed 4, in version 4 of the 12 m arena: a tag after 18.46 s |
+| `qwen4_vs_rules_g06.mp4` | game 6 of [`../records/qwen4_vs_rules`](../records/qwen4_vs_rules): Qwen4-35B-A3B chases the fixed rules, seed 3, in version 4 of the 12 m arena: a tag after 13.86 s |
+| `qwen38_vs_rules_g00.mp4` | game 0 of [`../records/qwen38_vs_rules`](../records/qwen38_vs_rules): Qwen3.8-27B chases the fixed rules, seed 0, in version 4 of the 12 m arena: a tag after 13.22 s |
+| `rmua2022_g13.mp4` | game 13 of [`../records/cerebellums_fixed_rules_rmua2022`](../records/cerebellums_fixed_rules_rmua2022), the game of `arena_rmua2022.jpg`: the cerebellum `walls-clean-s4` chases `moves-robust-s2` on the RoboMaster 2022 Battlefield, the fixed rules on both sides, seed 2: a tag after 7.98 s |
 | `onboard_camera.png` | four pictures from the robots' own cameras, as a brain of the onboard RGB camera track gets them (`humanoid/camera.py`) |
 | `plain_vs_rendered_t09.48s.jpg` | 9.48 s from the camera of the plain replay: MuJoCo's own ray casting (`benchmark/film.py`) and the rendered frame |
 
-Made with [`../render`](../render) from [`../records/match1_wct_arena`](../records/match1_wct_arena). Every number on the
+Made with [`../render`](../render) from [`../records/match1_wct_arena`](../records/match1_wct_arena) and, the four
+films below the first, from the records their rows name. Every number on the
 pictures (time, gap, speeds over the last 0.4 s, names, result) is read from the record. The hall and the materials are
 invented; the robots, their poses, the arena and the timing are those of the simulation.
+
+The four later films are 1920 x 1080 at 25 frames a second in real time like the first, every frame one recorded state
+and the last held 2.6 s with the result. They are lighter: rendered on 2026-12-23 with `venue.py --samples 128` (the
+first with 256) and written with `overlay.py --quality 20` (the first with 16), 29 MB together. Their second lines
+are set with `--subtitle`: "A language model steers the chaser, the fixed rules the evader" in the two games against
+the fixed rules, "The fixed rules on both sides, each robot under its own cerebellum" on the Battlefield, where the
+name over a robot is its cerebellum's.

@@ -21,6 +21,10 @@ python render/overlay.py --scene runs/scene --frames runs/frames --film runs/ben
 python render/overlay.py --scene runs/scene --frames runs/frames --still 237 --out runs/still.png
 ```
 
+`overlay.py --subtitle "..."` sets the line under the title, which by default says that a language model steers each
+robot; in a game with the fixed rules the legend reads "point the brain named". A player's name that is too long for
+the score bar is set smaller, and the other with it.
+
 `--g1` takes the MJCF of a Unitree G1 with visual meshes, for example `unitree_g1/g1_mjx.xml` of
 [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) or `asset_zoo/robots/unitree_g1/xmls/g1.xml` of
 [mjlab](https://github.com/mujocolab/mjlab) (the one used here). The meshes are Unitree's (BSD 3-Clause). The script

@@ -155,7 +155,8 @@ the source is named: what is tried here can be built. Five are World Chase Tag's
 | **WCT 2 arena, 2017** | `wct2017` | the arena World Chase Tag built for its second championship (York Hall, London): painted boards on scaffold tubes, a front line of beams, tables, two ramps, a high table and a caged platform | 12.4 x 12.4 m | no drawing is public: measured from World Chase Tag's own match videos, 262 readings in seven frames from two camera positions ([`arena/make_wct2017.py`](arena/make_wct2017.py)) |
 | **WCT arena, 2016** | `wct2016` | the arena of the first Chase Tag championship, "The Storror Chase Off" (Trinity Buoy Wharf, London): dark boards on tube frames, a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms and two ramps | 13.5 x 13.0 m | World Chase Tag's own plan of it for what stands where; the measures from its videos of the event, 175 readings in seven frames from four camera places ([`arena/make_wct2016.py`](arena/make_wct2016.py)) |
 
-Three more are grounds of other kinds, two of them open, where running and turning is all that counts:
+Four more are grounds of other kinds: two of them open, where running and turning is all that counts, and one, the
+RoboMaster Battlefield, made for no chase at all but for matches of ground robots that fire at each other:
 
 | arena | `--arena` | what it is in the world | size | source |
 |---|---|---|---|---|
@@ -226,7 +227,7 @@ arena that is not the real one ([`arena/README.md`](arena/README.md)).
 <p align="center">
   <img src="media/arena_rmua2022.jpg" width="438" alt="The RoboMaster 2022 Battlefield in a sports hall, seen from above its south-west corner: a grey field inside a low wall that carries a fence of posts and rails, nine grey blocks, squares painted on the floor in yellow, red and blue, an outpost on its stand in each corner; a red robot and a blue one between the blocks"> <img src="media/arena_rmua2022_close.jpg" width="438" alt="The same moment from inside the field at its south side: the red robot in front on the left, the blue one beyond a block on the right, the fence and the stands behind them">
 </p>
-<p align="center"><sub>RoboMaster 2022 Battlefield, 8.08 x 4.48 m: the same two cerebellums, seed 2, at 5.44 s. The clear panels of its fence are not drawn.</sub></p>
+<p align="center"><sub>RoboMaster 2022 Battlefield, 8.08 x 4.48 m: the same two cerebellums, seed 2, at 5.44 s. The clear panels of its fence are not drawn. The whole game as a film: <a href="media/rmua2022_g13.mp4?raw=1">media/rmua2022_g13.mp4</a>.</sub></p>
 
 The 8 m Quad is built to be vaulted: its boards and beams stand at about 1.15 m and close a ring, and a robot that
 only walks stays outside it. There the chaser starts on the floor in front of the Starter Plate, and a game is a chase
@@ -303,8 +304,9 @@ There are two tracks, by what a brain is given:
 
 Every brain and every cerebellum is listed with its source: who makes the model and how it was called, who trained the
 policy and with what ([entries and their sources](LEADERBOARD.md#entries-and-their-sources)). So far the brains are
-Anthropic's Claude models and two programs of this repository; the cerebellums are two policies trained here with
-Super Visual Mimic's training code, and the policy its authors released.
+Anthropic's Claude models, two open-weight Qwen models and two programs of this repository; the cerebellums are two
+policies trained here with Super Visual Mimic's training code, and the policy its authors released. Three games of
+the Qwen models are rendered as films like the one above ([`media`](media)).
 
 [`LEADERBOARD.md`](LEADERBOARD.md) keeps the board of both layers. For brains: the matches between them under each
 cerebellum, and a reference match against the fixed rules that any brain can play offline. For cerebellums: each one

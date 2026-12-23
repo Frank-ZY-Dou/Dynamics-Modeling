@@ -4,6 +4,7 @@
     python render/overlay.py --scene scene/ --frames frames/ --film replay.mp4
     python render/overlay.py --scene scene/ --frames still/ --still 237 --out still.png [--small still.jpg]
     python render/overlay.py --scene scene/ --frames frames/ --film replay.mp4 --preview preview.webp
+    python render/overlay.py --scene scene/ --frames frames/ --film replay.mp4 --subtitle "The line under the title"
 
 Every number on the picture is read from scene.json: the time, the gap between the two robots, their speeds over the last
 0.4 s, the players' names and the result.  The film runs at the recording's own rate, one frame per recorded state, and
@@ -21,7 +22,10 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 TITLE, SUBTITLE = "RobotWCT", "Two humanoid robots, each steered by a language model"
 NOTE = "Rendered replay of a recorded simulation"
-NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5", "gpt": "GPT-6 Astra", "rules": "Fixed rules"}
+NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5", "gpt": "GPT-6 Astra", "rules": "Fixed rules",
+         "qwen38": "Qwen3.8-27B", "qwen4": "Qwen4-35B-A3B",
+         # a match between cerebellums: the fixed rules on both sides, so a robot is named by what moves its body
+         "rules-on-walls-clean-s4": "walls-clean-s4", "rules-on-moves-robust-s2": "moves-robust-s2", "rules-on-released": "released policy"}
 INK = {"chaser": (232, 58, 48), "evader": (56, 132, 255)}
 WHITE, SOFT, DARK = (255, 255, 255), (186, 196, 212), (10, 14, 22)
 HOLD = 2.6
@@ -149,11 +153,13 @@ def score_bar(pen, scene, k, wide):
     pen.panel(middle - half, y0, middle - half + 10, y1, (*INK["chaser"], 255), 12, (True, False, False, True))
     pen.panel(middle + half - 10, y0, middle + half, y1, (*INK["evader"], 255), 12, (False, True, True, False))
     pen.panel(middle - 142, y0, middle + 142, y1, (28, 36, 52, 240))
-    for side, robot, i in ((-1, "chaser", 0), (1, "evader", 1)):
+    names = {robot: NAMES.get(scene["players"][robot], scene["players"][robot]) for robot in ("chaser", "evader")}
+    size = min(35, int(35 * 236 / max(pen.width(name, "black", 35) for name in names.values())))   # 236: the room beside the speed;
+    for side, robot, i in ((-1, "chaser", 0), (1, "evader", 1)):                                    # a longer name is set smaller, both alike
         ink = tuple(min(255, int(c * 0.72 + 80)) for c in INK[robot])
         outer, inner, near, far = middle + side * (half - 34), middle + side * 168, "ls" if side < 0 else "rs", "rs" if side < 0 else "ls"
         pen.text(outer, y0 + 34, robot.upper(), "bold", 19, ink, near, 2.2)
-        pen.text(outer, y0 + 73, NAMES.get(scene["players"][robot], scene["players"][robot]), "black", 35, WHITE, near)
+        pen.text(outer, y0 + 73, names[robot], "black", size, WHITE, near)
         speed = f"{row['speed'][i]:.1f}"
         unit = pen.width(" m/s", "text", 21)
         x = inner - unit if side < 0 else inner + pen.width("0.0", "bold", 32) + 2
@@ -167,14 +173,15 @@ def score_bar(pen, scene, k, wide):
     pen.digits(middle, y0 + 79, f"GAP {row['gap']:.2f} m", "bold", 22, SOFT, "ms")
 
 
-def corner_texts(pen, wide):
+def corner_texts(pen, wide, players):
     pen.panel(44, 44, 50, 118, (*INK["chaser"], 255))
     pen.panel(50, 44, 56, 118, (*INK["evader"], 255))
     w = max(pen.width(TITLE, "black", 42), pen.width(SUBTITLE, "text", 20)) + 40
     pen.panel(56, 44, 56 + w, 118, (*DARK, 205), 10, (False, True, True, False))
     pen.text(76, 84, TITLE, "black", 42, WHITE)
     pen.text(77, 107, SUBTITLE, "text", 20, SOFT)
-    a, b = "point the model named", "path of the last 2 s"
+    models = not any(player.startswith("rules") for player in players.values())
+    a, b = "point the model named" if models else "point the brain named", "path of the last 2 s"
     w = pen.width(a, "text", 19) + pen.width(b, "text", 19) + 156
     x = wide - 44 - w
     pen.panel(x, 44, wide - 44, 84, (*DARK, 190), 10)
@@ -236,7 +243,7 @@ def picture(image, k, scene, camera, heads, held=0.0, clean=False, minimal=False
         return pen.onto(image)
     name_tags(pen, scene, camera, k, heads)
     score_bar(pen, scene, k, wide)
-    corner_texts(pen, wide)
+    corner_texts(pen, wide, scene["players"])
     if held > 0:
         result_card(pen, scene, wide, min(1.0, held / 0.45))
     return pen.onto(image)
@@ -251,15 +258,15 @@ def head_points(folder):
 
 
 def _frame(job):
-    global _fonts
-    folder, frames, k, held, fonts, clean = job
+    global _fonts, SUBTITLE
+    folder, frames, k, held, fonts, clean, SUBTITLE = job
     _fonts = fonts
     scene, camera = json.loads((folder / "scene.json").read_text()), json.loads((frames / "camera.json").read_text())
     return np.asarray(picture(Image.open(frames / f"{k:04d}.png"), k, scene, camera, head_points(folder), held, clean)).tobytes()
 
 
 def main():
-    global _fonts
+    global _fonts, SUBTITLE
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--scene", required=True, type=Path)
     parser.add_argument("--frames", required=True, type=Path)
@@ -272,9 +279,10 @@ def main():
     parser.add_argument("--quality", type=int, default=16, help="H.264 constant rate factor; lower is better")
     parser.add_argument("--small", type=Path, help="with --still: also a JPEG 1920 pixels wide")
     parser.add_argument("--preview", type=Path, help="with --film: also an animated WebP in real time, every second frame (12.5 a second), 880 pixels wide")
+    parser.add_argument("--subtitle", default=SUBTITLE, help="the line under the title")
     parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
-    _fonts = args.fonts
+    _fonts, SUBTITLE = args.fonts, args.subtitle
     scene = json.loads((args.scene / "scene.json").read_text())
     if args.still is not None:
         camera = json.loads((args.frames / "camera.json").read_text())
@@ -298,8 +306,8 @@ def main():
                                                         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                                                         "-vf", "scale=out_color_matrix=bt709:out_range=tv"])
     writer.send(None)
-    jobs = [(args.scene, args.frames, k, 0.0, args.fonts, args.clean) for k in range(count)]
-    jobs += [(args.scene, args.frames, count - 1, (i + 1) / fps, args.fonts, args.clean) for i in range(round(HOLD * fps))]
+    jobs = [(args.scene, args.frames, k, 0.0, args.fonts, args.clean, args.subtitle) for k in range(count)]
+    jobs += [(args.scene, args.frames, count - 1, (i + 1) / fps, args.fonts, args.clean, args.subtitle) for i in range(round(HOLD * fps))]
     preview, width = [], 880
     with ProcessPoolExecutor(args.workers) as pool:
         for i, data in enumerate(pool.map(_frame, jobs, chunksize=4)):
