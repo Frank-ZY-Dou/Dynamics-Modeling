@@ -7,7 +7,7 @@ graphics now carry; the file names keep the folder's name.
 
 | file | what |
 |---|---|
-| `benchmark_wct_qwen_g07.mp4` | the film of the front page: game 7 of match 3, Qwen3.8-27B (red, chasing) against Qwen4-35B-A3B (blue), a tag after 25.98 s in version 4 of the 12 m arena; cut from six cameras that stand close to the robots; 1920 x 1080, 25 frames a second, real time, every frame one recorded state; the last frame is held 2.6 s with the result |
+| `benchmark_wct_qwen_g07.mp4` | the film of the front page: game 7 of match 3, Qwen3.8-27B (red, chasing) against Qwen4-35B-A3B (blue), a tag after 25.98 s in version 4 of the 12 m arena; cut from six cameras that [`../render/director.py`](../render/director.py) placed close to the robots; 1920 x 1080, 25 frames a second, real time, every frame one recorded state; the last frame is held 2.6 s with the result |
 | `preview_qwen_g07.webp` | the same from 11 s on, in real time at 12.5 frames a second, 880 pixels wide, for the front page |
 | `benchmark_wct_g34.mp4` | the rendered replay: 1920 x 1080, 25 frames a second, real time, every frame one recorded state; the last frame is held 2.6 s with the result |
 | `preview_g34.webp` | the same in real time at 12.5 frames a second, 880 pixels wide, for the front page |

@@ -31,10 +31,13 @@ what is entered:
                   a jogger's pace are called: {name in the records: words}, and the folder of the brains it measured by
                   search, all in one arena on one cerebellum
 
-Every number in the tables is counted here from those files; none is typed in.  Standard library only.
+Every chase is scored by the clock (scoring.py, docs/SCORING.md).  records/strict.json (strict.py) says of every recorded game what
+World Chase Tag's own line would have made of it.  Every number in the tables is counted here from those files; none is
+typed in.  Standard library only.
 """
 import argparse
 import json
+import statistics
 import sys
 from pathlib import Path
 
@@ -42,6 +45,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import analyse  # noqa: E402
+import scoring  # noqa: E402
 
 START, END = "<!-- tables: written by benchmark/leaderboard.py; do not edit by hand -->", "<!-- end of tables -->"
 PROVEN, FALLS = 0.90, 0.05                     # a crossing counts as proven as in humanoid/navigate.py
@@ -53,38 +57,46 @@ def of(k, n):
     return f"{k} of {n}" if n else "–"
 
 
-def rows_of(games, names):
-    """For every player of a set of games: what it did in both roles.  A game that ended in a fall counts for neither
-    side and is left out of both totals; falls are shown apart."""
+def rows_of(games):
+    """For every brain of a match, best first: its two abilities (scoring.py), its invalid answers, and how long its model took
+    for one."""
     rows = []
-    for n in names:
-        chased = [r for (c, _, _), r in games.items() if c == n]
-        fled = [r for (_, e, _), r in games.items() if e == n]
-        c, e = [r for r in chased if not analyse.fell(r)], [r for r in fled if not analyse.fell(r)]
-        tags, free = sum(map(analyse.tag, c)), sum(not analyse.tag(r) for r in e)
-        falls = sum(r["summary"]["outcome"] == "chaser fell" for r in chased) + sum(r["summary"]["outcome"] == "evader fell" for r in fled)
-        invalid = sum(r["summary"]["invalid"]["chaser"] for r in chased) + sum(r["summary"]["invalid"]["evader"] for r in fled)
-        rows.append({"brain": n, "wins": tags + free, "scored": len(c) + len(e), "tags": (tags, len(c)), "free": (free, len(e)),
-                     "falls": falls, "invalid": invalid, "games": len(chased) + len(fled)})
-    return sorted(rows, key=lambda r: (-(r["wins"] / r["scored"] if r["scored"] else 0.0), r["brain"]))
+    for n, abilities in scoring.profiles(games).items():
+        mine = [(r, role) for key, r in games.items() for role, who in zip(("chaser", "evader"), key) if who == n]
+        took = [t for t in ((r.get("trials") or {}).get(role, {}).get("median_seconds") for r, role in mine) if t]
+        rows.append({"brain": n, **abilities, "invalid": sum(r["summary"]["invalid"][role] for r, role in mine),
+                     "seconds": statistics.median(took) if took else None})
+    return rows
 
 
 def duel_rows(games):
-    """For every competitor of a match between low-level controllers what it did in both roles.  Here a fall is the
-    loss of the controller that fell, and the other's win."""
-    rows, end = [], lambda r: r["summary"]["outcome"]
-    for n in sorted({n for key in games for n in key[:2]}):
-        chased = [r for (c, _, _), r in games.items() if c == n]
-        fled = [r for (_, e, _), r in games.items() if e == n]
-        one, role = (chased[0], "chaser") if chased else (fled[0], "evader")
-        rows.append({"entry": n, "under": one["cerebellum"][role]["name"], "brain": one["brain"][role],
-                     "games": len(chased) + len(fled),
-                     "wins": sum(end(r) in ("tag", "evader fell") for r in chased) + sum(end(r) in ("evaded", "chaser fell") for r in fled),
-                     "tags": (sum(end(r) == "tag" for r in chased), len(chased)),
-                     "free": (sum(end(r) == "evaded" for r in fled), len(fled)),
-                     "given": sum(end(r) == "evader fell" for r in chased) + sum(end(r) == "chaser fell" for r in fled),
-                     "falls": sum(end(r) == "chaser fell" for r in chased) + sum(end(r) == "evader fell" for r in fled)})
-    return sorted(rows, key=lambda r: (-r["wins"] / max(r["games"], 1), r["under"]))
+    """The same for every competitor of a match between low-level controllers."""
+    rows = []
+    for n, abilities in scoring.profiles(games).items():
+        one, role = next((r, role) for key, r in games.items() for role, who in zip(("chaser", "evader"), key) if who == n)
+        rows.append({"entry": n, "under": one["cerebellum"][role]["name"], "brain": one["brain"][role], **abilities})
+    return rows
+
+
+FOUR = "caught, as chaser | average chase time | escaped, as evader | average time free"
+
+
+def four(p):
+    """The cells of FOUR."""
+    rate = lambda k, n: f"{of(k, n)} ({100 * k / n:.0f} %)" if n else "–"
+    clock = lambda t: "–" if t is None else f"{t:.1f} s"
+    return f"{rate(p['caught'], p['chases'])} | {clock(p['chase_time'])} | {rate(p['escaped'], p['runs'])} | {clock(p['free_time'])}"
+
+
+def as_matches(games, label):
+    """Lines: every pair as an official match of 16 chases, and whether the difference is more than chance."""
+    lines = ["Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):", "", "| match | evasions | time free | winner | free longer by | p |", "|---|---|---|---|---|---|"]
+    for a, b, points, clock, winner in scoring.matches(games):
+        if winner == b:
+            a, b, points, clock = b, a, points[::-1], clock[::-1]
+        _, more, p = scoring.longer(games, a, b)
+        lines.append(f"| {label(a)} against {label(b)} | {points[0]} : {points[1]} | {clock[0]:.0f} s : {clock[1]:.0f} s | {label(winner) if winner else 'nobody'} | {more:+.1f} s | {p:.2f} |")
+    return lines
 
 
 def met(entered, track):
@@ -112,20 +124,19 @@ def across(entered, track):
 
 def across_one(entered, held):
     matches = [m for m, _ in held]
-    brains, cerebellums, won = entered["brains"], entered["cerebellums"], {}
+    brains, cerebellums, made = entered["brains"], entered["cerebellums"], {}
     for m, games in held:
-        for r in rows_of(games, sorted({n for key in games for n in key[:2]})):
-            won.setdefault(r["brain"], {})[m["title"]] = (r["wins"], r["scored"])
-    total = lambda n: tuple(map(sum, zip(*won[n].values())))
-    order = sorted(won, key=lambda n: (-total(n)[0] / max(total(n)[1], 1), n))
+        for r in rows_of(games):
+            made.setdefault(r["brain"], {})[m["title"]] = r
+    together = {(c, e, (m["title"], k)): r for m, games in held for (c, e, k), r in games.items()}
     lines = ["### Brains across cerebellums", "",
-             "Wins of every brain under each cerebellum: tags as chaser plus escapes as evader, of the games that did not end "
-             "in a fall. A brain whose rank holds from one column to the next owes it to its decisions, not to one body.", "",
+             "Every brain's margin under each cerebellum, and its two abilities over all of them. A brain whose rank holds "
+             "from one column to the next owes it to its decisions, not to one body.", "",
              "| brain (high-level controller) | " + " | ".join(f"under {cerebellums[m['cerebellum']]['name']} ({m['title']})" for m in matches)
-             + " | all |", "|---|" + "---|" * (len(matches) + 1)]
-    for n in order:
-        cells = [of(*won[n][m["title"]]) if m["title"] in won[n] else "–" for m in matches]
-        lines.append(f"| **{brains.get(n, {}).get('name', n)}** | " + " | ".join(cells) + f" | {of(*total(n))} |")
+             + f" | all | {FOUR} |", "|---|" + "---|" * (len(matches) + 5)]
+    for r in rows_of(together):
+        cells = [f"{made[r['brain']][m['title']]['margin']:+.1f} s" if m["title"] in made[r["brain"]] else "–" for m in matches]
+        lines.append(f"| **{brains.get(r['brain'], {}).get('name', r['brain'])}** | " + " | ".join(cells) + f" | **{r['margin']:+.1f} s** | {four(r)} |")
     return lines + [""]
 
 
@@ -138,14 +149,14 @@ def games_of(stem=None):
 
 
 def baseline(folder, seeds=None, stem=None):
-    """arena -> (games, tags, falls) of the reference brain on both sides."""
+    """arena -> (games, tags, falls, abilities) of the reference brain on both sides."""
     out = {}
     for arena, name in games_of(stem).items():
         path = ROOT / folder / name
         if not path.exists():
             continue
         games = [g for g in json.loads(path.read_text()) if "error" not in g and (seeds is None or g["seed"] in seeds)]
-        out[arena] = (len(games), sum(g["outcome"] == "tag" for g in games), sum(g["outcome"].endswith("fell") for g in games))
+        out[arena] = (len(games), sum(g["outcome"] == "tag" for g in games), sum(g["outcome"].endswith("fell") for g in games), scoring.profile(games, games))
     return out
 
 
@@ -174,7 +185,7 @@ def human_scale(entered, arenas):
              "share their wins as two fast ones do. So every entrant, a cerebellum under a brain, meets the same field of opponents in both "
              "roles: a stand-in for an athlete in slow motion ([`humanoid/person.py`](humanoid/person.py)), at "
              f"{len(paces)} speeds from standing still to full pace. At full pace it runs {top:g} m/s, an excellent time round obstacles, and "
-             f"crosses the structures at half of that; it never falls. {len(where)} arenas, 8 starting positions: {robots[0]['games']:,} games an entrant.", "",
+             f"crosses the structures at half of that; it never falls. {len(where)} arenas, 8 starts: {robots[0]['games']:,} games an entrant.", "",
              "**0 %** is a stand-in that never moves, **100 %** the stand-in at full pace playing the same field; below 0 % an entrant does worse than "
              "somebody who stands still. The score is the mean of the two roles. In brackets 95 % intervals over the starting positions. The last two columns are the scale's raw material: the mean speed of the "
              "fastest athlete the entrant still beats.", "",
@@ -186,6 +197,13 @@ def human_scale(entered, arenas):
     for e in marks:
         lines.append(f"| – | *{people[e['cerebellum']]}* | the stand-in's | {part(e, 'both')} | {part(e, 'chaser')} | {part(e, 'evader')} | 0 of {e['games']:,} | "
                      f"{e['chaser']['beaten_pace']:.2f} m/s | {e['evader']['beaten_pace']:.2f} m/s |")
+    lines += ["", "The same games in the four numbers World Chase Tag gives for an athlete. Everybody here has met the same opponents, so the "
+              "numbers of a robot and of a person can be laid side by side; a chase without a tag counts with its 30 s:", "",
+              f"| who | {FOUR} |", "|---|---|---|---|---|"]
+    for e in robots + marks:
+        rows = [g for key in where for g in json.loads((ROOT / folder / key / f"{e['brain']}_on_{e['cerebellum']}.json").read_text())["games"]]
+        name = f"**{names[e['cerebellum']]}**" if e in robots else f"*{people[e['cerebellum']]}*"
+        lines.append(f"| {name} | {four(scoring.profile([g for g in rows if g['role'] == 'chaser'], [g for g in rows if g['role'] == 'evader']))} |")
     lines += ["", "Arena by arena, both roles together:", "",
               "| cerebellum (low-level controller) | " + " | ".join(arenas[key]["name"] for key in where) + " |", "|---|" + "---|" * len(where)]
     for e in robots + marks:
@@ -232,6 +250,13 @@ def tables(entered):
     place = lambda entry: arenas[entry.get("arena", first)]["name"] if arenas else "the World Chase Tag arena"
     # a cerebellum's measurements in an arena: (folder, the arena's file without _walls; None for the first arena's names)
     held = lambda c, key: (c["data"], None) if key in (first, None) else (f"{c['data']}/{key}", arenas[key]["file"].removesuffix("_walls"))
+    lines += ["## How a chase is scored", "",
+              "By the clock: how long the evader stayed free. The chaser wants it short, the evader long. A chase without a tag counts with its "
+              "30 s. A robot does not get up again: an evader that falls is caught there, a chaser that falls tags no one. So every "
+              "entrant has two abilities, as [World Chase Tag's athletes](https://www.worldchasetag.com/chasers) have: how often and how fast it catches, "
+              "how often it escapes and how long it stays free. The two make the margin that orders a match: average time free less average chase time, "
+              "how much longer an entrant stays free than it lets the others. The whole method, where it is looser than World Chase Tag, and what it cannot say yet: "
+              "[`docs/SCORING.md`](docs/SCORING.md).", ""]
     if entered.get("human_scale"):
         lines += human_scale(entered, arenas)
     if arenas:
@@ -253,21 +278,21 @@ def tables(entered):
     lines += [f"| **{c['name']}** | `{c['play']}` | {c['source']} | {c['weights']} | {c['licence']} |" for c in cerebellums.values()]
     lines += ["", "## Brains", "",
               "The high-level controllers. In a match between brains both robots run under one cerebellum, so that a difference "
-              "is a difference in the decisions. Ranks hold within a match: the numbers depend on who played.", ""]
+              "is a difference in the decisions. Ranks hold within a match: the numbers depend on who played. Seconds an answer: the "
+              "median time a model took; the simulation waits, so it does not count.", ""]
     lines += across(entered, "global")
     for match in by_arena(entered["matches"]):
         games = analyse.load([str(ROOT / match["records"])])
-        names = sorted({n for key in games for n in key[:2]})
         lines += [f"### {match['title']}: track {tracks[match['track']]['name']}, cerebellum {cerebellums[match['cerebellum']]['name']}"
                   + (f", arena {place(match)}" if len(arenas) > 1 else ""), "",
                   f"{match['what'].capitalize()}; played {match['played']}; {len(games)} games. "
                   f"Records: [`{match['records']}`]({match['records']}).", "",
-                  "| rank | brain (high-level controller) | settings | wins | tags as chaser | not tagged as evader | own falls | invalid answers |",
-                  "|---|---|---|---|---|---|---|---|"]
-        for rank, r in enumerate(rows_of(games, names), 1):
-            lines.append(f"| {rank} | **{label(r['brain'])}** | {settings(r['brain'])} | {of(r['wins'], r['scored'])} | {of(*r['tags'])} | "
-                         f"{of(*r['free'])} | {r['falls']} | {r['invalid']} |")
-        lines.append("")
+                  f"| rank | brain (high-level controller) | settings | margin | {FOUR} | evasion difference | own falls | invalid answers | seconds an answer |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for rank, r in enumerate(rows_of(games), 1):
+            lines.append(f"| {rank} | **{label(r['brain'])}** | {settings(r['brain'])} | **{r['margin']:+.1f} s** | {four(r)} | {r['difference']:+d} | {r['own_falls']} | {r['invalid']} | "
+                         f"{'–' if r['seconds'] is None else format(r['seconds'], '.1f')} |")
+        lines += ["", *as_matches(games, label), ""]
     for key, track in tracks.items():                        # the reference match of every track that has entries
         entries = [e for e in entered["reference"] if e.get("track", "global") == key]
         if key != "global" and not entries:
@@ -277,22 +302,20 @@ def tables(entered):
         lines += [f"### Reference match against the fixed rules: track {track['name']}", "",
                   "Every brain can play this one, offline or not: both roles against the reference brain on seeds 0 to 7, arena with walls, "
                   f"30 s (`--match BRAIN,rules --seeds 8{flag}`, 16 games). The same opponent and the same seeds for everyone.{known}", "",
-                  "| brain (high-level controller) | cerebellum (low-level controller) | settings | tags as chaser, of 8 | not tagged as evader, of 8 | own falls | records |",
-                  "|---|---|---|---|---|---|---|"]
+                  f"| brain (high-level controller) | cerebellum (low-level controller) | settings | {FOUR} | own falls | records |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         if key == "global":                                  # the reference brain against itself: the line to beat
             for c in cerebellums.values():
                 folder, stem = held(c, head)
                 base = baseline(folder, REFERENCE_SEEDS, stem).get("walls")
                 if base:
-                    n, tags, falls = base
-                    lines.append(f"| {label('rules')} against itself | {c['name']} | {settings('rules')} | {of(tags, n - falls)} | "
-                                 f"{of(n - falls - tags, n - falls)} | {falls} | [`{folder}`]({folder}) |")
+                    lines.append(f"| {label('rules')} against itself | {c['name']} | {settings('rules')} | {four(base[3])} | {base[2]} | [`{folder}`]({folder}) |")
         for entry in entries:
             games = analyse.load([str(ROOT / entry["records"])])
-            row = rows_of(games, [entry["brain"]])[0]
+            row = next(r for r in rows_of(games) if r["brain"] == entry["brain"])
             elsewhere = f", played in the arena {place(entry)}" if arenas and entry.get("arena", first) != head else ""
-            lines.append(f"| **{label(entry['brain'])}** | {cerebellums[entry['cerebellum']]['name']} | {settings(entry['brain'])} | {of(*row['tags'])} | "
-                         f"{of(*row['free'])} | {row['falls']} | [`{entry['records']}`]({entry['records']}){elsewhere} |")
+            lines.append(f"| **{label(entry['brain'])}** | {cerebellums[entry['cerebellum']]['name']} | {settings(entry['brain'])} | {four(row)} | "
+                         f"{row['own_falls']} | [`{entry['records']}`]({entry['records']}){elsewhere} |")
         lines.append("")
     lines.pop()
     lines += ["", "## Cerebellums", "",
@@ -328,24 +351,43 @@ def tables(entered):
         rows = duel_rows(games)
         lines += ["", f"### {duel['title']}: cerebellum against cerebellum" + (f", arena {place(duel)}" if len(arenas) > 1 else ""), "",
                   f"{duel['what'].capitalize()}; played {duel['played']}; {len(games)} games. Each robot runs under its own cerebellum. "
-                  "A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the "
-                  f"cerebellum that fell. Records: [`{duel['records']}`]({duel['records']}).", "",
-                  "| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |",
-                  "|---|---|---|---|---|---|---|---|"]
+                  f"Records: [`{duel['records']}`]({duel['records']}).", "",
+                  f"| rank | cerebellum (low-level controller) | brain on both sides | margin | {FOUR} | evasion difference | own falls |",
+                  "|---|---|---|---|---|---|---|---|---|---|"]
         for rank, r in enumerate(rows, 1):
-            lines.append(f"| {rank} | **{shown.get(r['under'], r['under'])}** | {label(r['brain'])} | {of(r['wins'], r['games'])} | "
-                         f"{of(*r['tags'])} | {of(*r['free'])} | {r['given']} | {r['falls']} |")
+            lines.append(f"| {rank} | **{shown.get(r['under'], r['under'])}** | {label(r['brain'])} | **{r['margin']:+.1f} s** | {four(r)} | {r['difference']:+d} | {r['own_falls']} |")
         end = lambda r: r["summary"]["outcome"]
-        lines += ["", "Pair by pair, the same games:", "",
-                  "| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |", "|---|---|---|---|---|---|---|"]
+        body = {r["entry"]: shown.get(r["under"], r["under"]) for r in rows}
+        lines += ["", *as_matches(games, body.get), "", "How the games of every pair ended:", "",
+                  "| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |", "|---|---|---|---|---|---|---|---|"]
         for a in rows:
             for b in rows:
                 pair = [r for (c, e, _), r in games.items() if (c, e) == (a["entry"], b["entry"])]
                 if pair:
                     count = lambda what: sum(end(r) == what for r in pair)
                     lines.append(f"| {shown.get(a['under'], a['under'])} | {shown.get(b['under'], b['under'])} | {len(pair)} | {count('tag')} | "
-                                 f"{count('evaded')} | {count('chaser fell')} | {count('evader fell')} |")
-    return "\n".join(lines) + "\n"
+                                 f"{count('evaded')} | {count('chaser fell')} | {count('evader fell')} | {scoring.mean(map(scoring.free, pair)):.1f} s |")
+    return "\n".join(lines + by_the_line(entered, place)) + "\n"
+
+
+def by_the_line(entered, place):
+    """What World Chase Tag's line and its hand tag would have made of the recorded games (strict.py)."""
+    path = ROOT / "records" / "strict.json"
+    if not path.exists():
+        return []
+    strict = json.loads(path.read_text())
+    entries = [(e, kind) for kind, some in (("brains", entered["matches"]), ("cerebellums", entered.get("duels", []))) for e in some]
+    lines = ["", "## Under World Chase Tag's stricter rules", "",
+             "There an athlete who touches the floor beyond the line loses the chase, and only a hand makes a tag. Here a robot may step over the line, up to "
+             "the wall 1 m behind it, and any touch is a tag. In how many of the recorded games did a robot step over the line, how many would the "
+             "line have decided otherwise, and how many tags were made with an arm ([`benchmark/strict.py`](benchmark/strict.py)):", "",
+             "| match | arena | games | chaser out | evader out | the line would change | tags with an arm |", "|---|---|---|---|---|---|---|"]
+    for e, kind in entries:
+        games = list(strict[Path(e["records"]).name].values())
+        arms = [g["arm"] for g in games if g["arm"] is not None]
+        lines.append(f"| {e['title']} ({kind}) | {place(e)} | {len(games)} | {sum(g['out']['chaser'] is not None for g in games)} | "
+                     f"{sum(g['out']['evader'] is not None for g in games)} | {sum(g['otherwise'] for g in games)} | {of(sum(arms), len(arms))} |")
+    return lines
 
 
 def main():

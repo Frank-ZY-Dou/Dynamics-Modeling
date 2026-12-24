@@ -9,6 +9,7 @@ model the game was played in, and every number on the picture from the record.
 | 1 | `export_scene.py` | MuJoCo 3.16.0, numpy | link poses for every state, the arena's parts, the numbers on screen, and the visual shells of the G1 in their link frames |
 | 2 | `venue.py` | Blender 4.2 to 4.5 | the hall, materials, lights and camera; one image per recorded state, in Cycles |
 | 3 | `overlay.py` | numpy, Pillow, imageio-ffmpeg | the broadcast graphics, a lens glow and vignette, and the MP4 |
+| | `director.py` | numpy, Pillow | before step 2, if wished: where several cameras stand, a few metres from the robots, and when the film cuts from one to the next |
 | | `orbit.py` | Blender 4.2 to 4.5 | in place of step 2: a camera on a circle round the arena with the robots as they were at one state, or the two robots alone in a studio |
 
 ```bash
@@ -19,6 +20,18 @@ python render/export_scene.py --states records/match1_wct_arena/g34_sonnet_vs_op
 blender -b --factory-startup --python render/venue.py -- --scene runs/scene --out runs/frames --frames 0:471 --device CUDA
 python render/overlay.py --scene runs/scene --frames runs/frames --film runs/benchmark_wct_g34.mp4
 python render/overlay.py --scene runs/scene --frames runs/frames --still 237 --out runs/still.png
+```
+
+The film at the top of the [front page](../README.md) is game 7 of match 3, cut from six cameras that `director.py` placed:
+
+```bash
+G=records/match3_qwen_quad12/g07_qwen38_vs_qwen4_seed3
+python render/export_scene.py --states $G.npz --decisions $G.decisions.jsonl --result $G.result.json \
+    --model records/match3_qwen_quad12/wct.mjb --out runs/scene7 --g1 PATH/TO/unitree_g1/g1.xml
+python render/director.py runs/scene7 runs/scene7/shots.json --draw runs/shots.png
+blender -b --factory-startup --python render/venue.py -- --scene runs/scene7 --out runs/frames7 --shots runs/scene7/shots.json \
+    --fstop 5.6 --samples 192 --device CUDA
+python render/overlay.py --scene runs/scene7 --frames runs/frames7 --film runs/benchmark_wct_qwen_g07.mp4 --graphics 1.3 --no-legend
 ```
 
 `--g1` takes the MJCF of a Unitree G1 with visual meshes, for example `unitree_g1/g1_mjx.xml` of
@@ -37,7 +50,11 @@ What is real and what is invented:
   2 m high and 1 m outside the line, are clear panels, but for the one between the camera and the court.
 - **Cameras.** `broadcast` keeps both robots in the picture from a fixed spot high on the south stand; `close-both`,
   `close-chaser` and `close-evader` do the same with a long lens; `original` is the camera of the plain replay of
-  `benchmark/film.py`, for comparison.
+  `benchmark/film.py`, for comparison. `--shots` takes a cut from several cameras, as `director.py` writes it: each
+  stands where the file says for the states it names, anywhere in the hall, and its operator keeps both robots in the
+  picture as the broadcast camera's does. The script looks for places from which boards and tubes hide little of the
+  two robots, and for a cut that changes the view when it changes the camera; `--draw` shows its choice on the plan.
+  `overlay.py --graphics 1.3` draws the graphics larger, for a film that is watched on a phone.
 
 A 1920 x 1080 frame at 256 samples takes about 20 s on an NVIDIA A100 (CUDA or OptiX), after Cycles has compiled its
 kernels once for the card.

@@ -1,6 +1,6 @@
 # How it works
 
-[RobotWCT](../README.md) &nbsp;·&nbsp; [Results](RESULTS.md) &nbsp;·&nbsp; [Arenas](ARENAS.md) &nbsp;·&nbsp; [Usage](USAGE.md) &nbsp;·&nbsp; [Leaderboard](../LEADERBOARD.md)
+[RobotWCT](../README.md) &nbsp;·&nbsp; [Results](RESULTS.md) &nbsp;·&nbsp; [Scoring](SCORING.md) &nbsp;·&nbsp; [Arenas](ARENAS.md) &nbsp;·&nbsp; [Usage](USAGE.md) &nbsp;·&nbsp; [Leaderboard](../LEADERBOARD.md)
 
 This page: what is measured, the two layers and the two tracks, and what happens in a game.
 
@@ -17,7 +17,7 @@ legs, with the platform crossings it has been proven to make. One driver, the sa
 the obstacles.
 
 - **Benchmark a brain.** Give both robots the same cerebellum and different brains: a difference in results is a
-  difference in the decisions. Every pair plays both roles on the same starting positions.
+  difference in the decisions. Every pair plays both roles on the same starts.
 - **Benchmark a cerebellum.** Give both robots the same brain and each its own cerebellum
   (`--match rules@moves-robust-s2,rules@walls-clean-s4`), and measure each one alone under the reference brain: how
   often it tags, how often it falls, which crossings it can be trusted with.
@@ -26,8 +26,8 @@ the obstacles.
   they do not ([which were tried](USAGE.md#quick-start)).
 - **Thinking time is free.** The simulation waits for both answers; how long a model thinks changes only what it
   decides.
-- **Falls are counted where they belong.** Between brains, a game that ends in a fall counts for neither side: it says
-  little about the decisions. Between cerebellums, a fall is the loss of the one that fell. The two cerebellums trained
+- **Every chase is one number, and none is left out.** How long the evader stayed free: a fall ends an evader's run, and a
+  chaser that fell tags no one ([Scoring](SCORING.md)). The two cerebellums trained
   for this arena fell in 1 and 0 of 64 games of the fixed rules with walls, and once in each match of 48 games.
 - **CPU only.** Games, replays, tables and the plain film need no GPU.
 
@@ -68,8 +68,8 @@ measured under the same reference brain, and the matches between them, each robo
 from the records by [`benchmark/leaderboard.py`](../benchmark/leaderboard.py), and an entry stays only as long as its
 records replay.
 
-**Pull requests are welcome**, with a new brain ([how to enter](../LEADERBOARD.md#enter-a-brain)) or a new cerebellum
-([how to enter](../LEADERBOARD.md#enter-a-cerebellum)).
+**Pull requests are welcome**, with a new brain ([how to enter](../CONTRIBUTING.md#enter-a-brain)) or a new cerebellum
+([how to enter](../CONTRIBUTING.md#enter-a-cerebellum)).
 
 ## How a game works
 
@@ -79,7 +79,7 @@ records replay.
 | driver | plans the way round the obstacles on a floor map, chooses walking or running, and climbs only where it has proven a crossing | [`humanoid/navigate.py`](../humanoid/navigate.py), [`humanoid/doors.py`](../humanoid/doors.py) |
 | **cerebellum** (the controller) | a depth-sensing policy, one for each robot ([`policy/`](../policy/MODEL_CARD.md) unless another is named), turns a direction command into 29 joint targets at 50 Hz | [`humanoid/svm.py`](../humanoid/svm.py) |
 | simulation | both robots in one MuJoCo world, each seeing the other in its depth image | [`humanoid/svm.py`](../humanoid/svm.py), [`arena/`](../arena) |
-| referee | a touch is a tag; 30 s without one is an escape; a robot that falls loses | [`humanoid/game.py`](../humanoid/game.py) |
+| referee | a touch is a tag; 30 s without one is an escape; a robot that falls loses; the line is not judged ([Scoring](SCORING.md)) | [`humanoid/game.py`](../humanoid/game.py) |
 
 A model sees, every turn: the time, both robots' positions, headings, speeds and footing, where its last answer is
 taking it, the distance along the way to it, and the way from the chaser to the evader. It never sees the depth image

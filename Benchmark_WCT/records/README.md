@@ -19,6 +19,7 @@
 | `cerebellums_fixed_rules_rmua2022/` | cerebellums, on the RoboMaster 2022 Battlefield | the same three, the same way | 48 |
 | `rgb_seeker_vs_rules_quad12/` | brains, onboard RGB camera track, in version 4 of the 12 m Quad | the track's brain without a model (`benchmark/seeker.py`) against the fixed rules; `moves-robust-s2` | 16 |
 | `rgb_seeker_vs_rules/` | brains, onboard RGB camera track, in version 3 | the same match | 16 |
+| `strict.json` | every recorded game | when each robot first stepped over the line, whether a tag was made with an arm, and whether the line would have changed who won (`benchmark/strict.py`) | |
 | `human_scale/` | cerebellums, measured by people, in World Chase Tag's five arenas | the three cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 8,400 |
 | `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | Gemini 4 Neon, Claude Sonnet 5.5, Claude Opus 5.5, Claude Haiku 5.5 and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every model holds its games as in the matches: result, decisions with every reply, calls, states | 128 |
 

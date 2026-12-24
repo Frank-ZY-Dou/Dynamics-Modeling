@@ -1,6 +1,6 @@
 # Usage
 
-[RobotWCT](../README.md) &nbsp;·&nbsp; [How it works](HOW_IT_WORKS.md) &nbsp;·&nbsp; [Results](RESULTS.md) &nbsp;·&nbsp; [Arenas](ARENAS.md) &nbsp;·&nbsp; [Leaderboard](../LEADERBOARD.md)
+[RobotWCT](../README.md) &nbsp;·&nbsp; [How it works](HOW_IT_WORKS.md) &nbsp;·&nbsp; [Results](RESULTS.md) &nbsp;·&nbsp; [Scoring](SCORING.md) &nbsp;·&nbsp; [Arenas](ARENAS.md) &nbsp;·&nbsp; [Leaderboard](../LEADERBOARD.md)
 
 This page: replays, matches, the camera track, a model or a policy of your own, and the rendering.
 
@@ -98,13 +98,14 @@ python benchmark/play.py --match rules@mine,rules@moves-robust-s2 --cerebellum m
 ```
 
 The recipe that made both policies is in [`training/`](../training), and how to enter one on the board in
-[`LEADERBOARD.md`](../LEADERBOARD.md#enter-a-cerebellum).
+[`LEADERBOARD.md`](../CONTRIBUTING.md#enter-a-cerebellum).
 
 ## Rendering
 
 The film and the pictures above come from [`render/`](../render): the recorded states, the arena as it was simulated, and
 the visual meshes of the Unitree G1, in Blender's path tracer with physical materials and lights. Every frame is one
-recorded state. Only the hall around the arena and the materials are invented. See [`render/README.md`](../render/README.md).
+recorded state. Only the hall around the arena and the materials are invented. The film of the front page is cut from six
+cameras that stand close to the robots; [`render/director.py`](../render/director.py) chose where. See [`render/README.md`](../render/README.md).
 
 <p align="center">
   <img src="../media/plain_vs_rendered_t09.48s.jpg" width="880" alt="The plain replay and the rendered one at 9.48 s, from the same camera">

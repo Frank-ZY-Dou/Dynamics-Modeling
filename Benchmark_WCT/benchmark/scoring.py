@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""How a chase is scored: by the clock, as World Chase Tag keeps it for its athletes.
+
+One number says how a chase went: how long the evader stayed free.  The chaser wants it short, the evader wants it long.
+
+    a tag                                 the time of the tag
+    no tag                                the whole time, LIMIT
+    the evader falls                      the time of its fall: this robot does not get up again, so it is caught there
+    the chaser falls                      the whole time: it will tag no one any more
+
+No game is left out, so nobody gains by falling when a game is being lost.
+
+Every entrant plays both roles on the same starts and so has two abilities, each with a rate and a time, the four numbers
+World Chase Tag gives for an athlete (worldchasetag.com/chasers): caught and average chase time as chaser, escaped and
+average time free as evader.  A chase without a tag counts with its whole time in both averages, as it does there.
+
+Entrants are ordered by their margin: average time free less average chase time, how much longer an entrant stays free
+than it lets the others.  That is the official Sudden Death, which the longer total time free decides (rulebook 1.1.7),
+played over many chases.  The count goes beside it: evasion difference, evasions made less evasions allowed, by which
+World Chase Tag orders teams that are level in a group (8.3.1).
+
+Two entrants meet in 16 chases, 8 starts in both roles: as many as an official match has.  Scored as one, an evasion is a
+point, and at equal points the longer total time free wins.
+
+Is a difference more than chance?  From every start both entrants of a pair ran once, so each start gives one number: how
+much longer the one stayed free than the other.  If it made no difference who ran, every such number could as well have
+the other sign.  All ways to set the signs are tried (DRAWS of them where there are more), and p is the share in which the
+mean lies at least as far from zero.  Unlike an interval drawn from eight starts this is exact, however few there are.
+
+    python benchmark/scoring.py FOLDER...                  the abilities and the matches of recorded games, folder by folder
+    python benchmark/scoring.py --save ROWS.json FOLDER... and write every game's result, one line each, to a small file
+
+Standard library only."""
+import argparse
+import json
+import random
+import sys
+from itertools import combinations, product
+from pathlib import Path
+
+DRAWS = 20000
+LIMIT = 30.0                                                # seconds; World Chase Tag's chases last 20, for people
+
+
+def outcome(game):
+    """(how it ended, after how many seconds) of a game's record, or of a row of a table of games."""
+    game = game.get("summary", game)
+    return game["outcome"], float(game["seconds"])
+
+
+def caught(game):
+    return outcome(game)[0] in ("tag", "evader fell")
+
+
+def free(game, limit=LIMIT):
+    """How long the evader stayed free, in seconds."""
+    return outcome(game)[1] if caught(game) else limit
+
+
+def mean(values):
+    values = list(values)
+    return sum(values) / len(values) if values else None
+
+
+def profile(chased, fled, limit=LIMIT):
+    """An entrant's two abilities, from the games it played as chaser and as evader."""
+    made, allowed = sum(not caught(g) for g in fled), sum(not caught(g) for g in chased)
+    chase_time, free_time = mean(free(g, limit) for g in chased), mean(free(g, limit) for g in fled)
+    return {"chases": len(chased), "caught": len(chased) - allowed, "chase_time": chase_time, "runs": len(fled), "escaped": made,
+            "free_time": free_time, "margin": free_time - chase_time if chased and fled else 0.0, "difference": made - allowed,
+            "own_falls": sum(outcome(g)[0] == "chaser fell" for g in chased) + sum(outcome(g)[0] == "evader fell" for g in fled)}
+
+
+def profiles(games, limit=LIMIT):
+    """entrant -> its profile, best first.  games: {(chaser, evader, start): record}."""
+    names = sorted({n for key in games for n in key[:2]})
+    made = {n: profile([g for k, g in games.items() if k[0] == n], [g for k, g in games.items() if k[1] == n], limit) for n in names}
+    return dict(sorted(made.items(), key=lambda item: order(item[1])))
+
+
+def order(p):
+    """Sorts profiles best first."""
+    return -round(p["margin"], 6), -p["difference"], -p["escaped"]
+
+
+def matches(games, limit=LIMIT):
+    """[(first, second, evasions of each, total time free of each, winner or None)]: every pair as a match, on the starts both
+    played in both roles."""
+    out = []
+    for a, b in combinations(sorted({n for key in games for n in key[:2]}), 2):
+        starts = sorted(k[2] for k in games if k[:2] == (a, b) and (b, a, k[2]) in games)
+        if not starts:
+            continue
+        mine, theirs = [games[b, a, s] for s in starts], [games[a, b, s] for s in starts]      # a runs from b; b runs from a
+        points = tuple(sum(not caught(g) for g in run) for run in (mine, theirs))
+        clock = tuple(round(sum(free(g, limit) for g in run), 2) for run in (mine, theirs))
+        first = points if points[0] != points[1] else clock
+        out.append((a, b, points, clock, None if first[0] == first[1] else a if first[0] > first[1] else b))
+    return out
+
+
+def longer(games, a, b, limit=LIMIT):
+    """(starts, how many seconds longer a stayed free than b on average, p) over the starts both ran from the other."""
+    gaps = [free(games[b, a, s], limit) - free(games[a, b, s], limit) for s in sorted({k[2] for k in games}) if (a, b, s) in games and (b, a, s) in games]
+    moved = [g for g in gaps if abs(g) > 1e-9]
+    if not moved:
+        return len(gaps), 0.0, 1.0
+    far, rng = abs(sum(moved)) - 1e-9, random.Random(0)
+    ways = product((1, -1), repeat=len(moved)) if len(moved) <= 14 else ([rng.choice((1, -1)) for _ in moved] for _ in range(DRAWS))
+    hits = [abs(sum(w * g for w, g in zip(way, moved))) >= far for way in ways]
+    return len(gaps), sum(gaps) / len(gaps), sum(hits) / len(hits)
+
+
+def load(folder):
+    """{(chaser, evader, start): record} of a folder of recorded games."""
+    out = {}
+    for path in sorted(Path(folder).glob("g*.result.json")):
+        record = json.loads(path.read_text())
+        if "summary" in record:
+            out[record["chaser"], record["evader"], int(record["seed"])] = record
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("folders", nargs="+")
+    parser.add_argument("--save")
+    args = parser.parse_args()
+    saved = {}
+    for folder in args.folders:
+        games = load(folder)
+        print(f"{folder}: {len(games)} games")
+        print("| entrant | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |\n" + "|---" * 8 + "|")
+        for n, p in profiles(games).items():
+            print(f"| {n} | {p['margin']:+.1f} s | {p['caught']} of {p['chases']} | {p['chase_time']:.1f} s | {p['escaped']} of {p['runs']} | {p['free_time']:.1f} s | {p['difference']:+d} | {p['own_falls']} |")
+        for a, b, points, clock, winner in matches(games):
+            _, more, p = longer(games, a, b)
+            print(f"{a} {points[0]} : {points[1]} {b} in evasions, total time free {clock[0]:.1f} s to {clock[1]:.1f} s: {winner or 'nobody'} wins; "
+                  f"{a} free {more:+.1f} s a run against {b}, p = {p:.3f}")
+        saved[Path(folder).name] = [{"chaser": c, "evader": e, "seed": k, "from": r["summary"]["evader_start"], "outcome": r["summary"]["outcome"],
+                                     "seconds": r["summary"]["seconds"]} for (c, e, k), r in games.items()]
+    if args.save:
+        Path(args.save).write_text("{\n" + ",\n".join(f" {json.dumps(name)}: [\n  " + ",\n  ".join(json.dumps(r) for r in rows) + "\n ]" for name, rows in saved.items()) + "\n}\n")
+        print(f"wrote {args.save}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

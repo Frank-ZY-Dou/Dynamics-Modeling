@@ -732,24 +732,29 @@ class FloorGraphics:
 
 
 # ---- the camera ---------------------------------------------------------------------------------------------------------
-def camera_path(scene, eye=CAMERA_AT, settle=1.1, follow=None, least=12.5):
+def camera_path(scene, eye=CAMERA_AT, settle=1.1, follow=None, least=12.5, around=False):
     """Aim and focal length for every state: an operator on a platform who keeps both robots in the picture, or only
-    the one named by `follow` (0 the chaser, 1 the evader) with a long lens.
+    the one named by `follow` (0 the chaser, 1 the evader) with a long lens.  `around`: the camera may stand anywhere
+    round the robots, so room is left for them on every side, not only east and west.
 
     Returns rows (azimuth, elevation, focal length in mm for a 36 mm wide sensor)."""
     fps, rows = scene["fps"], []
+    sides = ((-0.55, 0.0), (0.55, 0.0), (0.0, -0.55), (0.0, 0.55)) if around else ((-0.55, 0.0), (0.55, 0.0))
     for r in scene["screen"]:
         az, el = [], []
         for x, y in (r["at"] if follow is None else [r["at"][follow]]):
-            for dx in (-0.55, 0.55):
+            for dx, dy in sides:
                 for z in (0.0, 1.45):
-                    d = Vector((x + dx, y, z)) - Vector(eye)
+                    d = Vector((x + dx, y + dy, z)) - Vector(eye)
                     az.append(math.atan2(d.x, d.y))
                     el.append(math.atan2(d.z, math.hypot(d.x, d.y)))
+        middle = math.atan2(sum(math.sin(a) for a in az), sum(math.cos(a) for a in az))      # the robots may stand either side of south
+        az = [middle + (a - middle + math.pi) % (2 * math.pi) - math.pi for a in az]
         wide, tall = max(az) - min(az), max(el) - min(el)
         half = max(0.5 * wide / 0.76, 0.5 * tall * (16 / 9) / 0.58, math.radians(least))      # shares of the picture they may fill
         rows.append((0.5 * (max(az) + min(az)), 0.5 * (max(el) + min(el)) + 0.10 * half, math.log(18.0 / math.tan(min(half, math.radians(33))))))
     rows, spread = np.array(rows), settle * fps
+    rows[:, 0] = np.unwrap(rows[:, 0])
     weight = np.exp(-0.5 * (np.arange(-int(3 * spread), int(3 * spread) + 1) / spread) ** 2)
     padded = np.pad(rows, ((len(weight) // 2, len(weight) // 2), (0, 0)), mode="edge")
     smooth = np.column_stack([np.convolve(padded[:, i], weight / weight.sum(), mode="valid") for i in range(3)])
@@ -838,6 +843,8 @@ def main():
     parser.add_argument("--camera", choices=("broadcast", "close-both", "close-chaser", "close-evader", "original"), default="broadcast",
                         help="broadcast: both robots; close-*: both or one of them with a long lens; original: the plain replay's view")
     parser.add_argument("--eye", help="x,y,z of the broadcast camera")
+    parser.add_argument("--shots", type=Path, help="a cut from several cameras: a JSON file with \"shots\", each {\"from\", \"to\" (states), \"eye\": [x, y, z]} "
+                        "and, if wished, \"settle\" (s), \"least\" (degrees) and \"follow\" (0 the chaser, 1 the evader); states of no shot keep --camera")
     parser.add_argument("--fonts", type=Path, help="folder with Lato-Black.ttf for the lettering in the hall")
     parser.add_argument("--no-graphics", action="store_true", help="without rings and ribbons on the floor")
     parser.add_argument("--no-panels", action="store_true", help="without the clear boundary panels")
@@ -868,8 +875,16 @@ def main():
         path = np.tile([math.atan2(d.x, d.y), math.atan2(d.z, math.hypot(d.x, d.y)), 18.0 / (half * s.render.resolution_x / s.render.resolution_y)], (len(path), 1))
     elif args.fstop > 0:
         camera.data.dof.use_dof, camera.data.dof.aperture_fstop, camera.data.dof.aperture_blades = True, args.fstop, 9
+    eyes, focus = [tuple(eye)] * len(path), np.array(focus, float)
+    if args.shots:
+        for shot in json.loads(args.shots.read_text())["shots"]:
+            a, b, at = shot["from"], shot["to"], tuple(float(v) for v in shot["eye"])
+            only = shot.get("follow")
+            path[a:b] = camera_path(scene, at, settle=shot.get("settle", 1.1), follow=only, least=shot.get("least", 3.4), around=True)[a:b]
+            focus[a:b] = focus_path(scene, at, only=only)[a:b]
+            eyes[a:b] = [at] * len(eyes[a:b])
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "camera.json").write_text(json.dumps({"eye": list(eye), "sensor": 36.0, "views": np.round(path, 6).tolist()}))   # for overlay.py
+    (args.out / "camera.json").write_text(json.dumps({"eye": list(eye), "eyes": [list(e) for e in eyes], "sensor": 36.0, "views": np.round(path, 6).tolist()}))   # for overlay.py
     frames = numbers(args.frames, scene["states"])
     print(f"rendering {len(frames)} frames at {args.size} on {used}", flush=True)
     for k in frames:
@@ -879,7 +894,7 @@ def main():
         s.frame_set(k)
         if graphics:
             graphics.show(k)
-        aim(camera, eye, *path[k])
+        aim(camera, eyes[k], *path[k])
         camera.data.dof.focus_distance = float(focus[k])
         part = args.out / f".{k:04d}.part.png"
         s.render.filepath = str(part)

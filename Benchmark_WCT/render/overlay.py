@@ -12,6 +12,7 @@ holds its last picture for HOLD seconds.  Needs numpy, Pillow and, for the film,
 import argparse
 import json
 import math
+import time
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -21,7 +22,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 TITLE, SUBTITLE = "RobotWCT", "Two humanoid robots, each steered by a language model"
 NOTE = "Rendered replay of a recorded simulation"
-NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5", "gpt": "GPT-6 Astra", "rules": "Fixed rules"}
+NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5", "gpt": "GPT-6 Astra", "rules": "Fixed rules",
+         "qwen4": "Qwen4-35B-A3B", "qwen38": "Qwen3.8-27B"}
 INK = {"chaser": (232, 58, 48), "evader": (56, 132, 255)}
 WHITE, SOFT, DARK = (255, 255, 255), (186, 196, 212), (10, 14, 22)
 HOLD = 2.6
@@ -42,10 +44,12 @@ def font(kind, size):
 
 
 class Pen:
-    """Shapes and text on a transparent layer, in units of a 1080-line picture."""
+    """Shapes and text on a transparent layer, in units of a 1080-line picture; `scale` makes every unit that much
+    larger, for a film that will be watched small.  The layer is `wide` by `tall` units."""
 
-    def __init__(self, size):
-        self.size, self.unit = size, size[1] / 1080
+    def __init__(self, size, scale=1.0):
+        self.size, self.unit = size, size[1] / 1080 * scale
+        self.wide, self.tall = size[0] / self.unit, size[1] / self.unit
         self.big = Image.new("RGBA", (size[0] * SMOOTH, size[1] * SMOOTH), (0, 0, 0, 0))
         self.shapes, self.words = ImageDraw.Draw(self.big), []
 
@@ -94,17 +98,17 @@ class Pen:
         return Image.alpha_composite(image.convert("RGBA"), layer).convert("RGB")
 
 
-def project(camera, k, size, point):
-    """Pixel, in units of a 1080-line picture, at which the camera of frame k sees a point; None if behind it."""
+def project(camera, k, pen, point):
+    """Where on the pen's layer, in its units, the camera of frame k sees a point; None if behind it."""
     azimuth, elevation, focal = camera["views"][k]
     forward = np.array([math.sin(azimuth) * math.cos(elevation), math.cos(azimuth) * math.cos(elevation), math.sin(elevation)])
     right = np.array([math.cos(azimuth), -math.sin(azimuth), 0.0])
-    d = np.asarray(point, float) - np.asarray(camera["eye"], float)
+    d = np.asarray(point, float) - np.asarray(camera["eyes"][k] if "eyes" in camera else camera["eye"], float)
     depth = float(d @ forward)
     if depth <= 0.1:
         return None
-    scale = focal / camera["sensor"] * size[0] / (size[1] / 1080)
-    return size[0] / (size[1] / 1080) / 2 + scale * float(d @ right) / depth, 540 - scale * float(d @ np.cross(right, forward)) / depth
+    scale = focal / camera["sensor"] * pen.wide
+    return pen.wide / 2 + scale * float(d @ right) / depth, pen.tall / 2 - scale * float(d @ np.cross(right, forward)) / depth
 
 
 def lens(image, glow=0.30, dark=0.16):
@@ -125,7 +129,7 @@ def name_tags(pen, scene, camera, k, heads):
     tags = []
     for i, robot in enumerate(("chaser", "evader")):
         near = [heads[j][i] for j in range(max(0, k - 4), min(len(heads), k + 5))]
-        spot = project(camera, k, pen.size, np.mean(near, axis=0))
+        spot = project(camera, k, pen, np.mean(near, axis=0))
         if spot:
             words = NAMES.get(scene["players"][robot], scene["players"][robot])
             tags.append({"robot": robot, "words": words, "x": spot[0], "tip": spot[0], "y": spot[1] - 16, "half": pen.width(words, "bold", 23) / 2 + 15})
@@ -143,8 +147,9 @@ def name_tags(pen, scene, camera, k, heads):
 
 
 def score_bar(pen, scene, k, wide):
-    row, y0, y1 = scene["screen"][k], 944, 1036
-    middle, half = wide / 2, 560
+    row, y0, y1 = scene["screen"][k], pen.tall - 136, pen.tall - 44
+    longest = max(pen.width(NAMES.get(p, p), "black", 35) for p in scene["players"].values())
+    middle, half = wide / 2, min(max(560, longest + 330), wide / 2 - 24)      # wider for a long name: it must end before the speed
     pen.panel(middle - half, y0, middle + half, y1, (*DARK, 226), 12)
     pen.panel(middle - half, y0, middle - half + 10, y1, (*INK["chaser"], 255), 12, (True, False, False, True))
     pen.panel(middle + half - 10, y0, middle + half, y1, (*INK["evader"], 255), 12, (False, True, True, False))
@@ -167,9 +172,16 @@ def score_bar(pen, scene, k, wide):
     pen.digits(middle, y0 + 79, f"GAP {row['gap']:.2f} m", "bold", 22, SOFT, "ms")
 
 
-def corner_texts(pen, wide):
-    pen.panel(44, 44, 50, 118, (*INK["chaser"], 255))
-    pen.panel(50, 44, 56, 118, (*INK["evader"], 255))
+def corner_texts(pen, wide, legend=True):
+    """The title, top left; what the rings and ribbons are, top right; the note, bottom right.  Without `legend`: the
+    title alone, for a film whose page says the rest."""
+    pen.text(wide - 44, pen.tall - 20, NOTE, "text", 17, (236, 240, 246, 215), "rs")
+    pen.panel(44, 44, 50, 118 if legend else 100, (*INK["chaser"], 255))
+    pen.panel(50, 44, 56, 118 if legend else 100, (*INK["evader"], 255))
+    if not legend:
+        pen.panel(56, 44, 56 + pen.width(TITLE, "black", 42) + 40, 100, (*DARK, 205), 10, (False, True, True, False))
+        pen.text(76, 87, TITLE, "black", 42, WHITE)
+        return
     w = max(pen.width(TITLE, "black", 42), pen.width(SUBTITLE, "text", 20)) + 40
     pen.panel(56, 44, 56 + w, 118, (*DARK, 205), 10, (False, True, True, False))
     pen.text(76, 84, TITLE, "black", 42, WHITE)
@@ -185,7 +197,6 @@ def corner_texts(pen, wide):
     pen.panel(x, 59, x + 38, 63, (*INK["chaser"], 255), 2)
     pen.panel(x, 66, x + 38, 70, (*INK["evader"], 255), 2)
     pen.text(x + 48, 70.5, b, "text", 19, WHITE)
-    pen.text(wide - 44, 1060, NOTE, "text", 17, (236, 240, 246, 215), "rs")
 
 
 def result_card(pen, scene, wide, share):
@@ -213,7 +224,7 @@ def caption(pen, scene, k, wide):
     words = f"{row['t']:.2f} s   ·   gap {row['gap']:.2f} m"
     w = pen.width(TITLE, "black", 30) + pen.width(words, "text", 22) + pen.width(who["chaser"], "bold", 22) \
         + pen.width(who["evader"], "bold", 22) + pen.width(" chases ", "text", 22) + 140
-    x, y = 44, 1036 - 58
+    x, y = 44, pen.tall - 102
     pen.panel(x, y, x + w, y + 58, (*DARK, 205), 10)
     pen.panel(x, y, x + 6, y + 58, (*INK["chaser"], 255), 3)
     pen.text(x + 24, y + 40, TITLE, "black", 30, WHITE)
@@ -222,21 +233,22 @@ def caption(pen, scene, k, wide):
                               ("     " + words, "text", SOFT)):
         pen.text(x, y + 38, words_, kind, 22, (*ink, 255))
         x += pen.width(words_, kind, 22)
-    pen.text(wide - 44, 1060, NOTE, "text", 17, (236, 240, 246, 215), "rs")
+    pen.text(wide - 44, pen.tall - 20, NOTE, "text", 17, (236, 240, 246, 215), "rs")
 
 
-def picture(image, k, scene, camera, heads, held=0.0, clean=False, minimal=False):
+def picture(image, k, scene, camera, heads, held=0.0, clean=False, minimal=False, scale=1.0, legend=True):
     image = lens(image)
     if clean:
         return image
-    pen = Pen(image.size)
-    wide = image.size[0] / pen.unit
+    pen = Pen(image.size, scale)
+    wide = pen.wide
     if minimal:
         caption(pen, scene, k, wide)
         return pen.onto(image)
-    name_tags(pen, scene, camera, k, heads)
+    if held <= 0:                                         # the result card names both and stands where the tags would be
+        name_tags(pen, scene, camera, k, heads)
     score_bar(pen, scene, k, wide)
-    corner_texts(pen, wide)
+    corner_texts(pen, wide, legend)
     if held > 0:
         result_card(pen, scene, wide, min(1.0, held / 0.45))
     return pen.onto(image)
@@ -252,10 +264,10 @@ def head_points(folder):
 
 def _frame(job):
     global _fonts
-    folder, frames, k, held, fonts, clean = job
+    folder, frames, k, held, fonts, clean, scale, legend = job
     _fonts = fonts
     scene, camera = json.loads((folder / "scene.json").read_text()), json.loads((frames / "camera.json").read_text())
-    return np.asarray(picture(Image.open(frames / f"{k:04d}.png"), k, scene, camera, head_points(folder), held, clean)).tobytes()
+    return np.asarray(picture(Image.open(frames / f"{k:04d}.png"), k, scene, camera, head_points(folder), held, clean, scale=scale, legend=legend)).tobytes()
 
 
 def main():
@@ -270,8 +282,12 @@ def main():
     parser.add_argument("--clean", action="store_true", help="no graphics, only the lens")
     parser.add_argument("--minimal", action="store_true", help="for a still: one slim caption in place of the broadcast graphics")
     parser.add_argument("--quality", type=int, default=16, help="H.264 constant rate factor; lower is better")
+    parser.add_argument("--size", help="with --film: write it at this size, for example 1280x720; default: the size of the frames")
     parser.add_argument("--small", type=Path, help="with --still: also a JPEG 1920 pixels wide")
     parser.add_argument("--preview", type=Path, help="with --film: also an animated WebP in real time, every second frame (12.5 a second), 880 pixels wide")
+    parser.add_argument("--graphics", type=float, default=1.0, help="size of the graphics; 1.4 for a film that is watched on a phone")
+    parser.add_argument("--no-legend", action="store_true", help="the title alone at the top: no subtitle and no key to the rings and ribbons")
+    parser.add_argument("--wait", type=float, default=0.0, help="with --film: wait up to this many seconds for frames that are still being rendered")
     parser.add_argument("--workers", type=int, default=2)
     args = parser.parse_args()
     _fonts = args.fonts
@@ -279,7 +295,7 @@ def main():
     if args.still is not None:
         camera = json.loads((args.frames / "camera.json").read_text())
         image = picture(Image.open(args.frames / f"{args.still:04d}.png"), args.still, scene, camera, head_points(args.scene), clean=args.clean,
-                        minimal=args.minimal)
+                        minimal=args.minimal, scale=args.graphics, legend=not args.no_legend)
         image.save(args.out, quality=95)
         print(f"wrote {args.out}: state {args.still}, t = {scene['screen'][args.still]['t']:.2f} s")
         if args.small:
@@ -289,17 +305,23 @@ def main():
         return
     import imageio_ffmpeg
     count, fps = scene["states"], scene["fps"]
-    missing = [k for k in range(count) if not (args.frames / f"{k:04d}.png").is_file()]
+    absent = lambda: [k for k in range(count) if not (args.frames / f"{k:04d}.png").is_file()]
+    until = time.time() + args.wait
+    while absent() and time.time() < until:
+        time.sleep(10)
+    missing = absent()
     if missing:
         raise SystemExit(f"{len(missing)} frames are missing, the first is {missing[0]}")
     size = Image.open(args.frames / "0000.png").size
     writer = imageio_ffmpeg.write_frames(str(args.film), size, fps=fps, codec="libx264", macro_block_size=1, pix_fmt_out="yuv420p",
                                          output_params=["-crf", str(args.quality), "-preset", "slow", "-movflags", "+faststart",
                                                         "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
-                                                        "-vf", "scale=out_color_matrix=bt709:out_range=tv"])
+                                                        "-vf", ("scale=" + args.size.replace("x", ":") + ":flags=lanczos:" if args.size else "scale=")
+                                                        + "out_color_matrix=bt709:out_range=tv"])
     writer.send(None)
-    jobs = [(args.scene, args.frames, k, 0.0, args.fonts, args.clean) for k in range(count)]
-    jobs += [(args.scene, args.frames, count - 1, (i + 1) / fps, args.fonts, args.clean) for i in range(round(HOLD * fps))]
+    look = (args.fonts, args.clean, args.graphics, not args.no_legend)
+    jobs = [(args.scene, args.frames, k, 0.0, *look) for k in range(count)]
+    jobs += [(args.scene, args.frames, count - 1, (i + 1) / fps, *look) for i in range(round(HOLD * fps))]
     preview, width = [], 880
     with ProcessPoolExecutor(args.workers) as pool:
         for i, data in enumerate(pool.map(_frame, jobs, chunksize=4)):

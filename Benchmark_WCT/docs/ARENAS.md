@@ -1,6 +1,6 @@
 # Arenas
 
-[RobotWCT](../README.md) &nbsp;·&nbsp; [How it works](HOW_IT_WORKS.md) &nbsp;·&nbsp; [Results](RESULTS.md) &nbsp;·&nbsp; [Usage](USAGE.md) &nbsp;·&nbsp; [Leaderboard](../LEADERBOARD.md)
+[RobotWCT](../README.md) &nbsp;·&nbsp; [How it works](HOW_IT_WORKS.md) &nbsp;·&nbsp; [Results](RESULTS.md) &nbsp;·&nbsp; [Scoring](SCORING.md) &nbsp;·&nbsp; [Usage](USAGE.md) &nbsp;·&nbsp; [Leaderboard](../LEADERBOARD.md)
 
 This page: every arena, what it is in the world, and where its measures come from.
 
@@ -104,9 +104,9 @@ measured the same way, with World Chase Tag's own plan of it as the guide
 ([`arena/README.md`](../arena/README.md#the-arena-of-the-first-championship-2016)): a larger floor, 116 m2 in one piece,
 and again a front line to go round; there 20 to 31 of 64 chases end in a tag. The two courts are played as this
 benchmark's chase, not by the rules of their sports, and in the parkour park nothing is climbed: the robots go round
-its frames and under its monkey bars. All matches between language models so far were played in version 3 of the 12 m
-Quad. The three cerebellums have met in every arena, the fixed rules on both sides and each robot under its own, 48
-games an arena:
+its frames and under its monkey bars. The Claude models have met only in version 3 of the 12 m Quad, the Qwen models in
+version 4. The three cerebellums have met in every arena, the fixed rules on both sides and each robot under its own, 48
+games an arena. Wins are evaders caught as chaser and escapes as evader ([Scoring](SCORING.md)):
 
 | cerebellum | WCT Quad: wins, own falls | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 | Kabaddi court | Kho-kho field | Parkour park | RoboMaster 2022 Battlefield |
 |---|---|---|---|---|---|---|---|---|---|

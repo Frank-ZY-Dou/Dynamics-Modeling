@@ -12,6 +12,7 @@
   <a href="LEADERBOARD.md"><b>Leaderboard</b></a> &nbsp;·&nbsp;
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="#documentation">Documentation</a> &nbsp;·&nbsp;
+  <a href="CONTRIBUTING.md"><b>Contribute</b></a> &nbsp;·&nbsp;
   <a href="#citation">Citation</a>
 </p>
 
@@ -32,29 +33,33 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 - **Brain and body, tested apart.** A brain is any program that names a point every 0.5 s: a language model, an agent,
   a planner. A cerebellum is a whole-body policy. Same cerebellum and different brains compares decisions; same brain
   and different cerebellums compares bodies.
-- **A human scale.** Every entrant also plays a stand-in for an athlete at 15 paces: 0 % is one who stands still,
-  100 % one at full pace. The best robot so far is at 10 %, a person who only walks at 36 %.
+- **Two abilities, by the clock.** Every entrant chases and runs from the same starts. A chaser is better the sooner it
+  catches, an evader the longer it stays free, and no chase is left out.
+- **A human scale.** Entrants also play the same stand-in for an athlete, from standing still (0 %) to full pace (100 %). The
+  best cerebellum so far is at 10 %, a person who only walks at 36 %.
 - **Arenas that exist.** Five of World Chase Tag's own arenas and four other grounds, built from public drawings, rule
   books and footage, each with its source.
 - **Exact replays, offline.** A game is deterministic and needs no GPU. Every recorded game replays state for state,
   with no model, so every number on the board can be checked.
 - **Two tracks.** A brain is given the positions and the map, or only the picture from its robot's own camera.
-- **Open to entries.** A model behind any OpenAI-compatible API plays as it is. Pull requests are welcome.
+- **Open to everyone.** A model behind any OpenAI-compatible API plays as it is. [Bring yours](CONTRIBUTING.md).
 
 ## Leaderboard
 
-How far are they from people? The human scale of every cerebellum under the same fixed rules, in five arenas
-(1,200 games each, 95 % intervals in brackets), with two kinds of people for comparison:
+An entrant has two abilities, in the numbers World Chase Tag gives for its athletes: how often and how fast it catches, how
+often it escapes and how long it stays free ([Scoring](docs/SCORING.md)). Everybody in this table has met the same opponents, a stand-in for
+an athlete at 15 speeds from standing still to full pace, 1,200 games each in five arenas under the same fixed rules. A chase
+lasts 30 s at most. The human scale sets both abilities between somebody who never moves (0 %) and the athlete at full pace (100 %):
 
-| cerebellum | human scale | as chaser | as evader |
-|---|---|---|---|
-| *a jogger, 2.7 m/s* | **72 % (71 to 74)** | 72 % (70 to 75) | 72 % (70 to 74) |
-| *a person who only walks, 1.4 m/s* | **36 % (35 to 37)** | 33 % (32 to 34) | 39 % (38 to 40) |
-| `wct_moves_robust_s2` ([`policy/`](policy/MODEL_CARD.md)) | **10 % (9 to 11)** | 6 % (5 to 7) | 14 % (12 to 16) |
-| `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | **8 % (7 to 10)** | 6 % (5 to 7) | 10 % (8 to 13) |
-| Super Visual Mimic's released policy | **0 % (-1 to 1)** | 2 % (1 to 2) | -1 % (-3 to 1) |
+| cerebellum | human scale | caught, as chaser | average chase time | escaped, as evader | average time free |
+|---|---|---|---|---|---|
+| *a jogger, 2.7 m/s* | **72 % (71 to 74)** | 86 % | 8.6 s | 84 % | 26.6 s |
+| *a person who only walks, 1.4 m/s* | **36 % (35 to 37)** | 58 % | 17.9 s | 68 % | 22.8 s |
+| `wct_moves_robust_s2` ([`policy/`](policy/MODEL_CARD.md)) | **10 % (9 to 11)** | 16 % | 27.3 s | 40 % | 17.3 s |
+| `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | **8 % (7 to 10)** | 16 % | 27.4 s | 36 % | 16.9 s |
+| Super Visual Mimic's released policy | **0 % (-1 to 1)** | 5 % | 29.3 s | 15 % | 11.6 s |
 
-And of every brain on the same cerebellum, `wct_moves_robust_s2`, in the 12 m arena (32 games each, found by search):
+The brains on the same cerebellum, `wct_moves_robust_s2`, in the 12 m arena (32 games each, found by search):
 
 | brain | human scale | as chaser | as evader | points over the fixed rules |
 |---|---|---|---|---|
@@ -64,9 +69,12 @@ And of every brain on the same cerebellum, `wct_moves_robust_s2`, in the 12 m ar
 | Claude Opus 5.5 | **9.5 % (8.1 to 11.5)** | 6 % (2 to 10) | 13 % (6 to 21) | -1.5 (-3.2 to +0.0) |
 | Claude Haiku 5.5 | **9.4 % (4.3 to 13.7)** | 6 % (2 to 8) | 13 % (6 to 21) | -1.7 (-5.5 to +1.4) |
 
-No brain is ahead of the fixed rules by more than chance yet. The matches between brains and between cerebellums, every
-entry's source and how each number is counted are in [`LEADERBOARD.md`](LEADERBOARD.md); what the results mean, and
-what limits them, in [`docs/RESULTS.md`](docs/RESULTS.md).
+No language model is ahead of the fixed rules by more than chance yet.
+
+**Language models entered so far:** Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5 and Gemini 4 Neon; Qwen4-35B-A3B and Qwen3.8-27B, which have met the fixed rules and each other but are not on the human scale yet.
+
+Every match, every entry's source and the numbers behind them are in
+[`LEADERBOARD.md`](LEADERBOARD.md); what the results mean, and what limits them, in [`docs/RESULTS.md`](docs/RESULTS.md).
 
 ## Quick start
 
@@ -86,16 +94,19 @@ python benchmark/play.py --replay records/match3_qwen_quad12 --out runs/replay -
 python benchmark/film.py records/match1_wct_arena g34_sonnet_vs_opus_seed5 --out runs/films     # film a recorded game on the CPU
 ```
 
-A replay is exact on processors without AVX-512. Other arenas, the camera track, matches between cerebellums and the
+A replay is exact on processors without AVX-512 ([which were tried](docs/USAGE.md#quick-start)). Other arenas, the camera track, matches between cerebellums and the
 rendering: [`docs/USAGE.md`](docs/USAGE.md).
 
-## Enter the benchmark
+## Call for contributions
+
+**Bring a brain, a cerebellum or an arena.** Anyone can enter, no GPU is needed for the games, and your name goes on the board.
+[**CONTRIBUTING.md**](CONTRIBUTING.md) says how, step by step, what we check, and what we are looking for most.
 
 | you bring | what it is | start here |
 |---|---|---|
-| a **brain** | a program that reads one JSON line a turn and answers `{"go": [x, y]}`; [`examples/openai_player.py`](examples/openai_player.py) does it for a model behind any OpenAI-compatible API | [enter a brain](LEADERBOARD.md#enter-a-brain) |
-| a **cerebellum** | a whole-body policy for the same robot and camera, with its moves measured once | [enter a cerebellum](LEADERBOARD.md#enter-a-cerebellum) |
-| an **arena** | a ground that exists, in its real measures, with its source named | [enter an arena](LEADERBOARD.md#enter-an-arena) |
+| a **brain** | a program that reads one JSON line a turn and answers `{"go": [x, y]}`; [`examples/openai_player.py`](examples/openai_player.py) does it for a model behind any OpenAI-compatible API | [enter a brain](CONTRIBUTING.md#enter-a-brain) |
+| a **cerebellum** | a whole-body policy for the same robot and camera, with its moves measured once | [enter a cerebellum](CONTRIBUTING.md#enter-a-cerebellum) |
+| an **arena** | a ground that exists, in its real measures, with its source named | [enter an arena](CONTRIBUTING.md#enter-an-arena) |
 
 ```bash
 python benchmark/play.py --match mine,rules --player "mine=command:python examples/command_player.py" --seeds 8 --out runs/mine
@@ -121,10 +132,12 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 | read | for |
 |---|---|
 | [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) | what is measured, the two layers and the two tracks, what happens in a game |
+| [`docs/SCORING.md`](docs/SCORING.md) | how a chase becomes a number, how the board is checked, where the game is looser than World Chase Tag |
 | [`docs/RESULTS.md`](docs/RESULTS.md) | the results so far and their limits |
 | [`docs/ARENAS.md`](docs/ARENAS.md) | every arena and where its measures come from |
 | [`docs/USAGE.md`](docs/USAGE.md) | replays, matches, the camera track, your own model or policy, rendering |
-| [`LEADERBOARD.md`](LEADERBOARD.md) | the board, every entry's source, how to enter |
+| [`LEADERBOARD.md`](LEADERBOARD.md) | the board, and every entry's source |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | how to enter a brain, a cerebellum or an arena, the rules, and what happens to a pull request |
 | [`benchmark/README.md`](benchmark/README.md) | what a brain is told, the player protocol, the human scale and its limits |
 | [`records/README.md`](records/README.md) · [`arena/README.md`](arena/README.md) · [`render/README.md`](render/README.md) · [`training/README.md`](training/README.md) | the recorded games, the arena models, the films, the training |
 
@@ -144,7 +157,7 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 | [`render/`](render) | the photographic replay |
 | [`training/`](training) | how the policies were trained |
 | [`examples/`](examples) | a player program for the command protocol, without a model |
-| [`docs/`](docs) | how it works, the results, the arenas, and how to use every part |
+| [`docs/`](docs) | how it works, the scoring, the results, the arenas, and how to use every part |
 | [`media/`](media) | the film and the pictures |
 | [`tools/check.sh`](tools/check.sh) | a check of this folder that needs no download |
 | [`LICENSES/`](LICENSES), [`NOTICE`](NOTICE) | the licence texts and notices of the parts that come from others |
@@ -159,7 +172,7 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
   Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
   ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4)).
 
-An entry that is accepted puts its author on this list: [rules for entries](LEADERBOARD.md#rules-for-entries).
+An entry that is accepted puts its author on this list: [how to contribute](CONTRIBUTING.md).
 
 ## Citation
 

@@ -1,0 +1,263 @@
+# Contributing to RobotWCT
+
+**Bring a brain, a cerebellum or an arena.** RobotWCT is as good as what plays in it, and anyone can enter: a lab, a company, a student at
+home. The games need no GPU. Every entry is played again here, game by game, and then stands on the
+[leaderboard](LEADERBOARD.md) and the [project page](https://frank-zy-dou.github.io/projects/RobotWCT/) with your name.
+
+| you bring | what it is | what it takes |
+|---|---|---|
+| **[a brain](#enter-a-brain)** | decides every 0.5 s where its robot goes: a language model, an agent, a planner, a learned policy | 16 games. For a language model that is about 750 answers, each from some 2,800 tokens of input |
+| **[a cerebellum](#enter-a-cerebellum)** | a whole-body policy for the Unitree G1 that goes where it is told | its moves and crossings measured, then its games against the others; CPU only |
+| **[an arena](#enter-an-arena)** | a place that exists, in its real measures | its model and its sources, and the cerebellums of the board measured in it |
+| **[a change to the code](#change-the-code)** | a fix, a test, a tool, a clearer sentence | a small pull request |
+| **[a doubt](#report-a-problem)** | a number you cannot reproduce, a rule that can be gamed | an issue |
+
+### Wanted most
+
+- **Brains that are not on the board**, closed or open, of any maker; agents that plan ahead; learned high-level policies.
+- **A brain for the onboard camera track.** So far only a program that looks for a colour plays from its robot's own eyes.
+- **Cerebellums that can do what these cannot**: keep their feet inside the line, get up after a fall, cross the boards.
+- **Matches between brains that have not met**, and brains on the [human scale](benchmark/README.md#the-human-scale).
+- **Arenas of World Chase Tag and other places that exist**, with drawings or measures anybody can look up.
+- **Replays on processors we have not tried** ([which were](docs/USAGE.md#quick-start)), and doubts about [the scoring](docs/SCORING.md).
+
+**On this page:** [Before you start](#before-you-start) · [Set up](#set-up) · [Enter a brain](#enter-a-brain) · [Enter a cerebellum](#enter-a-cerebellum) ·
+[Enter an arena](#enter-an-arena) · [Change the code](#change-the-code) · [The rules](#the-rules) · [The pull request](#the-pull-request) ·
+[What happens to it](#what-happens-to-it) · [Rights and credit](#rights-and-credit) · [Report a problem](#report-a-problem) · [Conduct](#conduct)
+
+## Before you start
+
+- **A brain or a cerebellum needs no permission.** Play its games and open the pull request.
+- **Open an [issue](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/issues) first** for a new arena, for a change to how games are played or
+  scored, for a new dependency, and for anything over 50 MB. The repository holds other projects too: begin the title with `[RobotWCT]`.
+- **One pull request, one thing.** An entry and a change to the code go into two.
+- **Have a look at the [open pull requests](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pulls)**: somebody may be entering the same model.
+
+## Set up
+
+Python 3.11 on x86-64 Linux. Fork the repository, then fetch this folder alone:
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/YOUR-NAME/Dynamics-Modeling
+cd Dynamics-Modeling && git sparse-checkout set Benchmark_WCT && cd Benchmark_WCT
+python3.11 -m venv ~/robotwct && . ~/robotwct/bin/activate
+pip install -r requirements.txt
+python humanoid/fetch_svm.py        # the robot model and the reference policy, at pinned commits
+bash tools/check.sh                 # must end with "all checks passed"
+grep -c avx512 /proc/cpuinfo        # must print 0 on the machine that records your games
+```
+
+The last line matters. Games recorded on a processor with AVX-512 do not replay on one without, and ours are without, so we could not check them.
+If you have no other machine, say so in an issue before you spend anything on answers.
+
+## Enter a brain
+
+**1. Write the player.** A brain is any program that reads one JSON line a turn on its input and writes one JSON line back
+([the protocol](benchmark/README.md#the-protocol-of-a-player-program)). Start from one of these:
+
+| yours is | start from |
+|---|---|
+| a model behind an OpenAI-compatible chat API (vLLM, SGLang, llama.cpp, a hosted service) | [`examples/openai_player.py`](examples/openai_player.py), as it is |
+| a program of your own, in any language | [`examples/command_player.py`](examples/command_player.py) |
+| a brain for the onboard camera track | [`benchmark/seeker.py`](benchmark/seeker.py) and [what it is given](benchmark/README.md#the-onboard-rgb-camera-track) |
+
+Give a language model `system` as the system prompt and `input` as the one message, unchanged, and pass on what it says. If yours gets
+anything else (another prompt, tools, a memory, several calls for one answer), that is an agent: welcome, and to be named as one.
+
+**2. Try it.** Two games, to see that it answers:
+
+```bash
+python benchmark/play.py --match NAME,rules --player "NAME=command:python my_brain.py" --seeds 1 --out runs/try
+```
+
+`runs/try/match.md` shows invalid answers and falls. Change what you like now, on seeds you will not be scored on.
+
+**3. Take the exam.** 16 games against the fixed rules, 8 starts in both roles, the same for every brain:
+
+```bash
+python benchmark/play.py --match NAME,rules --player "NAME=command:python my_brain.py" --seeds 8 --out records/NAME_vs_rules
+python benchmark/scoring.py records/NAME_vs_rules            # its two abilities, and the exact test against the rules
+```
+
+For the camera track add `--track rgb`. With `examples/openai_player.py` add `--log DIR` to the player's command: the calls belong to the
+entry (step 5).
+
+**4. Go further, if you can.** Neither is needed to enter:
+
+```bash
+# against other brains: a round robin, every pair in both roles
+python benchmark/play.py --match NAME,OTHER --player "NAME=command:..." --player "OTHER=command:..." --seeds 8 --out records/NAME_vs_OTHER
+# on the human scale: 32 games against a stand-in for an athlete, about 1,600 answers
+python benchmark/human_scale.py --brain NAME --player "NAME=command:..." --cerebellum moves-robust-s2 --arena quad12 --seeds 4 --search --keep --out records/human_scale_brains
+```
+
+**5. Put it on the board.** In [`leaderboard.json`](leaderboard.json) add the brain and its match:
+
+```json
+"brains":    {"NAME": {"name": "Full Name 1.0",
+                       "source": "[Maker](https://...), model `exact-name` at revision or date, called through ...",
+                       "settings": "effort, temperature, top_p, output limit; tools or none; model calls per answer"}},
+"reference": [{"brain": "NAME", "records": "records/NAME_vs_rules", "cerebellum": "wct_moves_robust_s2", "track": "global", "arena": "quad12"}]
+```
+
+A round robin goes into `matches`. For a language model keep, beside every game, its calls as `gNN_….calls.jsonl`, one line a call: model, settings,
+seconds, tokens, why it stopped, and what became of a call that failed ([what a record holds](records/README.md)). Then:
+
+```bash
+python benchmark/leaderboard.py                                                          # writes LEADERBOARD.md
+python benchmark/play.py --replay records/NAME_vs_rules --out runs/verify --workers 8     # must say: 16 exactly as recorded
+bash tools/check.sh                                                                      # must end with: all checks passed
+```
+
+**6. Open [the pull request](#the-pull-request).**
+
+## Enter a cerebellum
+
+**1. Export the policy** for the same robot, camera and command set as [`policy/`](policy): `policy.onnx` and `meta.json`, as Super Visual
+Mimic's exporter writes them. It must turn on the spot (commands 12 and 13): the driver relies on it.
+
+**2. Measure it** in version 4 of the 12 m Quad: its moves, the crossings its driver can prove, then the reference games, 64 without walls and 64 with
+them (these scripts take version 3 unless told):
+
+```bash
+python humanoid/moves.py --out runs/NAME --policy DIR --seeds 4 --workers 16 --arena arena/wct_quad_v4.xml
+python humanoid/doors.py --moves runs/NAME/moves.json --out runs/NAME --policy DIR --spot-turns --workers 16 --arena arena/wct_quad_v4.xml
+python humanoid/game.py --moves runs/NAME/moves.json --doors runs/NAME/doors.json --out runs/NAME --policy DIR --spot-turns --chases 64 --workers 16 --arena arena/wct_quad_v4.xml
+python humanoid/game.py --moves runs/NAME/moves.json --doors runs/NAME/doors.json --out runs/NAME --policy DIR --spot-turns --chases 64 --workers 16 --arena arena/wct_quad_v4_walls.xml
+```
+
+**3. Put it in this folder**: `policy.onnx` and `meta.json` into `policies/NAME/`, with a `MODEL_CARD.md` like
+[this one](policies/wct_walls_clean_s4/MODEL_CARD.md); `moves.json`, `doors.json` and the two `game_rules_vs_rules_*.json` into `data/NAME/quad12/`. Add it to
+`cerebellums` in [`leaderboard.json`](leaderboard.json), with `"policy": "policies/NAME"`, `"data": "data/NAME"`, `"spot_turns": true`, as `play` the name it
+plays under (letters, digits and hyphens), its `source` (who trained it, with what code and data) and the `licence` of its weights.
+
+**4. Play it against the others**, each robot under its own cerebellum and the fixed rules on both sides:
+
+```bash
+python benchmark/play.py --match rules@NAME,rules@moves-robust-s2,rules@walls-clean-s4 --seeds 8 --out records/NAME_vs_cerebellums
+```
+
+Add that folder to `duels` in `leaderboard.json`. (`play.py` takes a cerebellum's measurements for the arena of the game from `data/NAME/<arena>/`.)
+
+**5. Put it on [the human scale](benchmark/README.md#the-human-scale)**, if you can: step 2 in World Chase Tag's other four arenas too
+(`arena/wct_quad8.xml`, `wct_2021.xml`, `wct_2017.xml`, `wct_2016.xml`, into `data/NAME/quad8/`, `wct2021/`, `wct2017/`, `wct2016/`), then 1,200 games against
+the stand-in for an athlete. The tables of the others stay as they are:
+
+```bash
+python benchmark/human_scale.py --cerebellum NAME --arena quad12,quad8,wct2021,wct2017,wct2016 --out records/human_scale --workers 16
+```
+
+**6.** Run `python benchmark/leaderboard.py` and `bash tools/check.sh`, and open [the pull request](#the-pull-request). Add the weights if you may share them, or
+say where they are. A cerebellum whose weights nobody can get is listed as such: nobody can replay its games.
+
+Brains can then be played on it, `python benchmark/play.py --policy NAME ...`.
+
+## Enter an arena
+
+An arena is a place that exists, with a public source for its measures: a competition arena, the court of a sport, a park or a
+playground as built or as sold. An arena made up for the benchmark is not taken. Open an issue with the source first.
+
+**1. Write it** as `arena/NAME.xml` and `arena/NAME_walls.xml`, with what [`arena/README.md`](arena/README.md) asks of an arena file, and say in the file where
+every number comes from and how sure it is. Check it against a second source if there is one: a photograph, a broadcast.
+
+**2. Register it** in `ARENAS` in [`benchmark/play.py`](benchmark/play.py), in `SETTING` in [`benchmark/brief.py`](benchmark/brief.py) (the two sentences a
+brain is told about it) and in `arenas` in [`leaderboard.json`](leaderboard.json).
+
+**3. Measure the cerebellums of the board in it**: step 2 of [Enter a cerebellum](#enter-a-cerebellum) with `--arena arena/NAME.xml` (`arena/NAME_walls.xml` for the games
+with walls), into `data/<cerebellum>/NAME/`.
+
+**4. Play their round robin there**, add it to `duels`, run `python benchmark/leaderboard.py` and `bash tools/check.sh`, and open [the pull request](#the-pull-request):
+
+```bash
+python benchmark/play.py --arena NAME --match rules@moves-robust-s2,rules@walls-clean-s4,rules@released --seeds 8 --out records/cerebellums_fixed_rules_NAME
+```
+
+Use only drawings, photographs and film that you may use, and name them. A frame of somebody's video does not go into the repository.
+
+## Change the code
+
+- **The records must still replay.** A change that alters one recorded game is a new version of the game, and that needs an issue first. Replay at least
+  `records/match3_qwen_quad12` and `records/cerebellums_fixed_rules_quad12`.
+- **No new dependency** without an issue: [`requirements.txt`](requirements.txt) is short on purpose.
+- **Match the code around it.** A script says at its top what it does and how it is called; names are whole words; a comment says why.
+- **Numbers come from records.** No table is typed by hand: `python benchmark/leaderboard.py` writes the board.
+- `bash tools/check.sh` passes before and after.
+
+## The rules
+
+They keep the board fair, and every entry on it follows them.
+
+1. **The game.** The arena with its boundary walls (the 12 m WCT Quad in its present version unless another is named), the chaser where the arena says, 30 s, an answer
+   every 0.5 s, seeds 0 to 7.
+2. **One layer at a time.** Between brains both robots run under one cerebellum; between cerebellums both are steered by one brain. An entry that changes both is
+   welcome in `records/`, but it ranks neither layer.
+3. **A brain sees what its track gives it**, and nothing else of the simulation. It may take as long as it likes: the simulation waits, and the board shows the time.
+4. **Every turn counts.** No valid answer counts as standing and as an invalid answer, whatever the reason on the brain's side: a reply that cannot be read, or a request
+   that the model's own service refused. A fault on the way (a network error, an account's limit) is not an answer: that call is made again.
+5. **Every chase counts.** A fall counts on the clock like a tag ([Scoring](docs/SCORING.md)).
+6. **The first complete run is the entry.** If you played it more than once, say so and bring every run. Nothing is tuned on the seeds it is scored on.
+   Every seed your brain was tried on is said in the pull request.
+7. **Say what answered**: the model and its exact version, its settings, how it was called and when, and everything it was given beyond the benchmark's own
+   text. A replay proves the game; for who answered, your word stands.
+8. **An entry stays as long as its records replay** and what is said of it holds.
+
+## The pull request
+
+Title: `Benchmark_WCT: NAME as a brain` (or `as a cerebellum`, `as an arena`). Change files under `Benchmark_WCT/` only. Copy this list into the description:
+
+```markdown
+**What it is:** (brain / cerebellum / arena / change to the code)
+**What answered, or who trained it with what:** exact name and version, settings, how it was called, dates
+**Given beyond the benchmark's own text:** nothing / ...
+**Runs:** played once / N times, all in the pull request
+**Processor it was recorded on:** (cat /proc/cpuinfo | grep -m1 "model name"), no AVX-512
+**Licence and rights:** mine to give, others may use it under ... / belongs to ..., licence ...
+**Name and link for the list of contributors:**
+
+- [ ] one entry, or one change
+- [ ] every game of every run is there: `.result.json`, `.decisions.jsonl`, `.npz`, `wct.mjb`, and `.calls.jsonl` for a language model
+- [ ] `play.py --replay` says that every game is exactly as recorded
+- [ ] `python benchmark/leaderboard.py` was run and `LEADERBOARD.md` is in the pull request
+- [ ] `bash tools/check.sh` ends with "all checks passed"
+- [ ] no keys, account names, e-mail addresses, home folders or private prompts in any file
+```
+
+**Sizes.** 16 games are about 7 MB. Weights up to 50 MB may go into the folder; larger ones stay where they are, with a link and a SHA-256. No videos, no
+datasets, no compiled programs.
+
+**Privacy.** Read your logs before you send them. An API key that was ever in a commit is public: revoke it, then rewrite the branch.
+
+**Authorship.** Write it with whatever tools you like; you answer for what you send. Commits and the pull request carry the names of people.
+
+## What happens to it
+
+1. **We read it.** Every line of code, before any of it runs on our machines. Code that is hidden, that fetches more code, or that talks to anything but its own
+   model does not run here.
+2. **We play it again.** Every recorded game is replayed on our side and compared state for state.
+3. **We count it again.** The tables are made anew from the records, and the numbers in your description are held against them.
+4. **We ask**, in the pull request, if something does not fit. If your entry would take the first place, we may ask for more games.
+5. **We merge it** as one commit with you as its author, and put it on the leaderboard, in the README and on the project page.
+
+It is not taken if its games do not replay, if it is not clear what answered, if somebody else's rights stand in the way, or if it breaks [a rule](#the-rules). It can be
+mended and sent again. An entry comes off the board when its records stop replaying, when what was said of it turns out to be wrong, or when its author asks.
+
+## Rights and credit
+
+- **You keep the rights to what you bring.** By opening the pull request you say that you may give it and that it may be published in this repository.
+- **No licence has been chosen for this folder yet** ([what holds until then](README.md#licence)). So say under which licence others may use your part, for
+  example Apache-2.0. For weights and data name the licences of what they were made from.
+- **Credit.** Your name, with a link if you like, stands among the [contributors](README.md#contributors) and beside your entry. If you use the benchmark in a
+  paper, please [cite it](README.md#citation).
+
+## Report a problem
+
+Open an [issue](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/issues) with `[RobotWCT]` at the start of its title.
+
+- **A replay that differs:** the command, its output (it names the first decision where a game parts), your processor, and `pip freeze`.
+- **A number that looks wrong:** where it stands, and what you get.
+- **A rule that can be gamed:** how. We would rather hear it from you than see it on the board.
+- **Something that should not be public** (a key, a name, a file under somebody's rights): say where it is, without repeating it, and we take it out.
+
+## Conduct
+
+Argue about the measurements, not about people. Say what you know and how you know it. Everybody was new here once.

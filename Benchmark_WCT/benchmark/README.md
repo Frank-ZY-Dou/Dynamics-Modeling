@@ -6,6 +6,9 @@
 | `players.py` | players without a model service: the recorded replies of a game, and a program of your own |
 | `brief.py` | what a language model is told: the rules, the map, and every field of the observation explained |
 | `analyse.py` | the tables of a match: each player in both roles, each pair on the same seeds, exact permutation and sign tests, Wilson intervals |
+| `scoring.py` | how a chase is scored: an entrant's two abilities, every pair as a match of 16 chases, and the exact test ([`../docs/SCORING.md`](../docs/SCORING.md)); prints them for any folder of games |
+| `countings.py` | the human scale counted in three other ways: does the order hang on the way of counting? |
+| `strict.py` | the recorded games under World Chase Tag's own line and its tag by hand |
 | `film.py` | a film of a recorded game on the CPU |
 | `rgb.py` | the onboard RGB camera track: a brain that gets only the picture from its robot's own camera |
 | `seeker.py` | a brain for that track without a model, also as a player program |
@@ -63,14 +66,14 @@ round cones, in 15 s (below 15.2 s is rated excellent for men:
 quickest way to the robot; as evader it goes where it stays safe the longest. It stops only on floor that a robot can
 reach.
 
-**The field** is that athlete at 15 speeds from standing still to full pace, in both roles, on 8 starting positions, in
+**The field** is that athlete at 15 speeds from standing still to full pace, in both roles, on 8 starts, in
 World Chase Tag's five arenas: 1,200 games an entrant, 30 s each. A tag as chaser wins, an escape as evader wins, a fall
 loses.
 
 **The score.** For each role, the area under the share of games won over the opponent's speed is the mean speed of the
 fastest athlete the entrant still beats. It is set between two entrants that play the same field: 0 % is a stand-in
 that never moves, 100 % the stand-in at full pace. The score is the mean of the two roles, with a 95 % interval from
-drawing the starting positions again.
+drawing the starts again.
 
 **Does it play like a person?** Its legs are set by the agility course and its mind by rules; none of its numbers was
 fitted to a game of tag. In the 12 m Quad two of them at full pace end a 20 s chase with a tag in 8 of 8, after 11.9 s in

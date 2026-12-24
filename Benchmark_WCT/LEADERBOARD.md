@@ -16,9 +16,13 @@ running its own, it is measured alone under the reference brain, and it is measu
 
 <!-- tables: written by benchmark/leaderboard.py; do not edit by hand -->
 
+## How a chase is scored
+
+By the clock: how long the evader stayed free. The chaser wants it short, the evader long. A chase without a tag counts with its 30 s. A robot does not get up again: an evader that falls is caught there, a chaser that falls tags no one. So every entrant has two abilities, as [World Chase Tag's athletes](https://www.worldchasetag.com/chasers) have: how often and how fast it catches, how often it escapes and how long it stays free. The two make the margin that orders a match: average time free less average chase time, how much longer an entrant stays free than it lets the others. The whole method, where it is looser than World Chase Tag, and what it cannot say yet: [`docs/SCORING.md`](docs/SCORING.md).
+
 ## The human scale
 
-How good is a robot at tag, measured by people? A win rate between robots says who is better, not how good: two slow players share their wins as two fast ones do. So every entrant, a cerebellum under a brain, meets the same field of opponents in both roles: a stand-in for an athlete in slow motion ([`humanoid/person.py`](humanoid/person.py)), at 15 speeds from standing still to full pace. At full pace it runs 4 m/s, an excellent time round obstacles, and crosses the structures at half of that; it never falls. 5 arenas, 8 starting positions: 1,200 games an entrant.
+How good is a robot at tag, measured by people? A win rate between robots says who is better, not how good: two slow players share their wins as two fast ones do. So every entrant, a cerebellum under a brain, meets the same field of opponents in both roles: a stand-in for an athlete in slow motion ([`humanoid/person.py`](humanoid/person.py)), at 15 speeds from standing still to full pace. At full pace it runs 4 m/s, an excellent time round obstacles, and crosses the structures at half of that; it never falls. 5 arenas, 8 starts: 1,200 games an entrant.
 
 **0 %** is a stand-in that never moves, **100 %** the stand-in at full pace playing the same field; below 0 % an entrant does worse than somebody who stands still. The score is the mean of the two roles. In brackets 95 % intervals over the starting positions. The last two columns are the scale's raw material: the mean speed of the fastest athlete the entrant still beats.
 
@@ -29,6 +33,16 @@ How good is a robot at tag, measured by people? A win rate between robots says w
 | 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **0.3 % (-0.8 to 1.4)** | 1.7 % (1.1 to 2.2) | -1.1 % (-3.1 to 1.0) | 633 of 1,200 | 0.06 m/s | 0.25 m/s |
 | – | *a jogger, 2.7 m/s* | the stand-in's | 72.3 % (71.0 to 73.6) | 72.5 % (70.1 to 74.8) | 72.2 % (70.4 to 73.9) | 0 of 1,200 | 2.77 m/s | 2.64 m/s |
 | – | *a person who only walks, 1.4 m/s* | the stand-in's | 36.1 % (35.4 to 36.7) | 32.8 % (32.1 to 33.5) | 39.3 % (38.1 to 40.5) | 0 of 1,200 | 1.25 m/s | 1.57 m/s |
+
+The same games in the four numbers World Chase Tag gives for an athlete. Everybody here has met the same opponents, so the numbers of a robot and of a person can be laid side by side; a chase without a tag counts with its 30 s:
+
+| who | caught, as chaser | average chase time | escaped, as evader | average time free |
+|---|---|---|---|---|
+| **`wct_moves_robust_s2`** | 95 of 600 (16 %) | 27.3 s | 242 of 600 (40 %) | 17.3 s |
+| **`wct_walls_clean_s4`** | 96 of 600 (16 %) | 27.4 s | 217 of 600 (36 %) | 16.9 s |
+| **Super Visual Mimic, released policy** | 32 of 600 (5 %) | 29.3 s | 91 of 600 (15 %) | 11.6 s |
+| *a jogger, 2.7 m/s* | 516 of 600 (86 %) | 8.6 s | 507 of 600 (84 %) | 26.6 s |
+| *a person who only walks, 1.4 m/s* | 351 of 600 (58 %) | 17.9 s | 405 of 600 (68 %) | 22.8 s |
 
 Arena by arena, both roles together:
 
@@ -105,67 +119,89 @@ Where every brain and every cerebellum on this page comes from.
 
 ## Brains
 
-The high-level controllers. In a match between brains both robots run under one cerebellum, so that a difference is a difference in the decisions. Ranks hold within a match: the numbers depend on who played.
+The high-level controllers. In a match between brains both robots run under one cerebellum, so that a difference is a difference in the decisions. Ranks hold within a match: the numbers depend on who played. Seconds an answer: the median time a model took; the simulation waits, so it does not count.
 
 ### Brains across cerebellums
 
-Wins of every brain under each cerebellum: tags as chaser plus escapes as evader, of the games that did not end in a fall. A brain whose rank holds from one column to the next owes it to its decisions, not to one body.
+Every brain's margin under each cerebellum, and its two abilities over all of them. A brain whose rank holds from one column to the next owes it to its decisions, not to one body.
 
-| brain (high-level controller) | under `wct_moves_robust_s2` (Match 1) | under `wct_walls_clean_s4` (Match 2) | all |
-|---|---|---|---|
-| **Claude Opus 5.5** | 18 of 32 | 17 of 31 | 35 of 63 |
-| **Claude Haiku 5.5** | 20 of 31 | 14 of 31 | 34 of 62 |
-| **Claude Sonnet 5.5** | 9 of 31 | 16 of 32 | 25 of 63 |
+| brain (high-level controller) | under `wct_moves_robust_s2` (Match 1) | under `wct_walls_clean_s4` (Match 2) | all | caught, as chaser | average chase time | escaped, as evader | average time free |
+|---|---|---|---|---|---|---|---|
+| **Claude Haiku 5.5** | +2.3 s | +1.3 s | **+1.8 s** | 11 of 32 (34 %) | 27.8 s | 23 of 32 (72 %) | 29.6 s |
+| **Claude Opus 5.5** | +0.4 s | -1.9 s | **-0.7 s** | 12 of 32 (38 %) | 28.2 s | 24 of 32 (75 %) | 27.5 s |
+| **Claude Sonnet 5.5** | -2.8 s | +0.6 s | **-1.1 s** | 7 of 32 (22 %) | 28.4 s | 19 of 32 (59 %) | 27.4 s |
 
 ### Match 3: track Global information, cerebellum `wct_moves_robust_s2`, arena WCT Quad
 
 Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 16 games. Records: [`records/match3_qwen_quad12`](records/match3_qwen_quad12).
 
-| rank | brain (high-level controller) | settings | wins | tags as chaser | not tagged as evader | own falls | invalid answers |
-|---|---|---|---|---|---|---|---|
-| 1 | **Qwen4-35B-A3B** | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 8 of 13 | 3 of 6 | 5 of 7 | 3 | 15 |
-| 2 | **Qwen3.8-27B** | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 5 of 13 | 2 of 7 | 3 of 6 | 0 | 16 |
+| rank | brain (high-level controller) | settings | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls | invalid answers | seconds an answer |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Qwen3.8-27B** | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | **+1.4 s** | 3 of 8 (38 %) | 27.8 s | 5 of 8 (62 %) | 29.2 s | +0 | 0 | 16 | 72.7 |
+| 2 | **Qwen4-35B-A3B** | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | **-1.4 s** | 3 of 8 (38 %) | 29.2 s | 5 of 8 (62 %) | 27.8 s | +0 | 3 | 15 | 7.7 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| Qwen3.8-27B against Qwen4-35B-A3B | 5 : 5 | 234 s : 222 s | Qwen3.8-27B | +1.4 s | 0.56 |
 
 ### Match 1: track Global information, cerebellum `wct_moves_robust_s2`, arena WCT Quad, version 3
 
 Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-21; 48 games. Records: [`records/match1_wct_arena`](records/match1_wct_arena).
 
-| rank | brain (high-level controller) | settings | wins | tags as chaser | not tagged as evader | own falls | invalid answers |
-|---|---|---|---|---|---|---|---|
-| 1 | **Claude Haiku 5.5** | medium effort, no tools, one model call per answer | 20 of 31 | 7 of 15 | 13 of 16 | 1 | 0 |
-| 2 | **Claude Opus 5.5** | medium effort, no tools, one model call per answer | 18 of 32 | 5 of 16 | 13 of 16 | 0 | 0 |
-| 3 | **Claude Sonnet 5.5** | medium effort, no tools, one model call per answer | 9 of 31 | 2 of 16 | 7 of 15 | 0 | 0 |
+| rank | brain (high-level controller) | settings | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls | invalid answers | seconds an answer |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Claude Haiku 5.5** | medium effort, no tools, one model call per answer | **+2.3 s** | 7 of 16 (44 %) | 27.3 s | 13 of 16 (81 %) | 29.6 s | +4 | 1 | 0 | 4.5 |
+| 2 | **Claude Opus 5.5** | medium effort, no tools, one model call per answer | **+0.4 s** | 5 of 16 (31 %) | 27.8 s | 13 of 16 (81 %) | 28.3 s | +2 | 0 | 0 | 5.5 |
+| 3 | **Claude Sonnet 5.5** | medium effort, no tools, one model call per answer | **-2.8 s** | 2 of 16 (12 %) | 29.3 s | 8 of 16 (50 %) | 26.5 s | -6 | 0 | 0 | 2.9 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| Claude Haiku 5.5 against Claude Opus 5.5 | 6 : 6 | 234 s : 224 s | Claude Haiku 5.5 | +1.3 s | 0.50 |
+| Claude Haiku 5.5 against Claude Sonnet 5.5 | 7 : 3 | 240 s : 213 s | Claude Haiku 5.5 | +3.3 s | 0.06 |
+| Claude Opus 5.5 against Claude Sonnet 5.5 | 7 : 5 | 229 s : 211 s | Claude Opus 5.5 | +2.2 s | 0.50 |
 
 ### Match 2: track Global information, cerebellum `wct_walls_clean_s4`, arena WCT Quad, version 3
 
 Round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Records: [`records/match2_walls_clean_s4`](records/match2_walls_clean_s4).
 
-| rank | brain (high-level controller) | settings | wins | tags as chaser | not tagged as evader | own falls | invalid answers |
-|---|---|---|---|---|---|---|---|
-| 1 | **Claude Opus 5.5** | medium effort, no tools, one model call per answer | 17 of 31 | 7 of 16 | 10 of 15 | 0 | 1 |
-| 2 | **Claude Sonnet 5.5** | medium effort, no tools, one model call per answer | 16 of 32 | 5 of 16 | 11 of 16 | 0 | 0 |
-| 3 | **Claude Haiku 5.5** | medium effort, no tools, one model call per answer | 14 of 31 | 4 of 15 | 10 of 16 | 1 | 0 |
+| rank | brain (high-level controller) | settings | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls | invalid answers | seconds an answer |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Claude Haiku 5.5** | medium effort, no tools, one model call per answer | **+1.3 s** | 4 of 16 (25 %) | 28.2 s | 10 of 16 (62 %) | 29.5 s | -2 | 1 | 0 | 3.8 |
+| 2 | **Claude Sonnet 5.5** | medium effort, no tools, one model call per answer | **+0.6 s** | 5 of 16 (31 %) | 27.6 s | 11 of 16 (69 %) | 28.2 s | +0 | 0 | 0 | 2.9 |
+| 3 | **Claude Opus 5.5** | medium effort, no tools, one model call per answer | **-1.9 s** | 7 of 16 (44 %) | 28.6 s | 11 of 16 (69 %) | 26.8 s | +2 | 0 | 1 | 5.6 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| Claude Opus 5.5 against Claude Haiku 5.5 | 6 : 4 | 222 s : 237 s | Claude Opus 5.5 | -1.9 s | 0.50 |
+| Claude Haiku 5.5 against Claude Sonnet 5.5 | 6 : 6 | 235 s : 230 s | Claude Haiku 5.5 | +0.6 s | 1.00 |
+| Claude Sonnet 5.5 against Claude Opus 5.5 | 5 : 5 | 221 s : 207 s | Claude Sonnet 5.5 | +1.8 s | 0.44 |
 
 ### Reference match against the fixed rules: track Global information
 
 Every brain can play this one, offline or not: both roles against the reference brain on seeds 0 to 7, arena with walls, 30 s (`--match BRAIN,rules --seeds 8`, 16 games). The same opponent and the same seeds for everyone.
 
-| brain (high-level controller) | cerebellum (low-level controller) | settings | tags as chaser, of 8 | not tagged as evader, of 8 | own falls | records |
-|---|---|---|---|---|---|---|
-| Fixed rules (the reference brain) against itself | `wct_moves_robust_s2` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 6 of 8 | 2 of 8 | 0 | [`data/wct_moves_robust_s2/quad12`](data/wct_moves_robust_s2/quad12) |
-| Fixed rules (the reference brain) against itself | `wct_walls_clean_s4` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 8 | 6 of 8 | 0 | [`data/wct_walls_clean_s4/quad12`](data/wct_walls_clean_s4/quad12) |
-| Fixed rules (the reference brain) against itself | Super Visual Mimic, released policy | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 1 of 1 | 0 of 1 | 7 | [`data/released_policy/quad12`](data/released_policy/quad12) |
-| **Qwen4-35B-A3B** | `wct_moves_robust_s2` | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 6 of 7 | 2 of 8 | 0 | [`records/qwen4_vs_rules`](records/qwen4_vs_rules) |
-| **Qwen3.8-27B** | `wct_moves_robust_s2` | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 6 of 7 | 4 of 7 | 1 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
+| brain (high-level controller) | cerebellum (low-level controller) | settings | caught, as chaser | average chase time | escaped, as evader | average time free | own falls | records |
+|---|---|---|---|---|---|---|---|---|
+| Fixed rules (the reference brain) against itself | `wct_moves_robust_s2` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 6 of 8 (75 %) | 21.7 s | 2 of 8 (25 %) | 21.7 s | 0 | [`data/wct_moves_robust_s2/quad12`](data/wct_moves_robust_s2/quad12) |
+| Fixed rules (the reference brain) against itself | `wct_walls_clean_s4` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 8 (25 %) | 27.2 s | 6 of 8 (75 %) | 27.2 s | 0 | [`data/wct_walls_clean_s4/quad12`](data/wct_walls_clean_s4/quad12) |
+| Fixed rules (the reference brain) against itself | Super Visual Mimic, released policy | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 5 of 8 (62 %) | 15.4 s | 3 of 8 (38 %) | 15.4 s | 7 | [`data/released_policy/quad12`](data/released_policy/quad12) |
+| **Qwen4-35B-A3B** | `wct_moves_robust_s2` | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 7 of 8 (88 %) | 21.2 s | 2 of 8 (25 %) | 26.7 s | 0 | [`records/qwen4_vs_rules`](records/qwen4_vs_rules) |
+| **Qwen3.8-27B** | `wct_moves_robust_s2` | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 6 of 8 (75 %) | 21.4 s | 5 of 8 (62 %) | 28.5 s | 1 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
 
 ### Reference match against the fixed rules: track Onboard RGB camera
 
 Every brain can play this one, offline or not: both roles against the reference brain on seeds 0 to 7, arena with walls, 30 s (`--match BRAIN,rules --seeds 8 --track rgb`, 16 games). The same opponent and the same seeds for everyone. The opponent knows where both robots are, as in the other track; the brain does not.
 
-| brain (high-level controller) | cerebellum (low-level controller) | settings | tags as chaser, of 8 | not tagged as evader, of 8 | own falls | records |
-|---|---|---|---|---|---|---|
-| **Seeker (the camera track's reference brain)** | `wct_moves_robust_s2` | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) | 0 of 8 | 1 of 8 | 0 | [`records/rgb_seeker_vs_rules_quad12`](records/rgb_seeker_vs_rules_quad12) |
-| **Seeker (the camera track's reference brain)** | `wct_moves_robust_s2` | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) | 0 of 8 | 1 of 8 | 0 | [`records/rgb_seeker_vs_rules`](records/rgb_seeker_vs_rules), played in the arena WCT Quad, version 3 |
+| brain (high-level controller) | cerebellum (low-level controller) | settings | caught, as chaser | average chase time | escaped, as evader | average time free | own falls | records |
+|---|---|---|---|---|---|---|---|---|
+| **Seeker (the camera track's reference brain)** | `wct_moves_robust_s2` | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) | 0 of 8 (0 %) | 30.0 s | 1 of 8 (12 %) | 14.6 s | 0 | [`records/rgb_seeker_vs_rules_quad12`](records/rgb_seeker_vs_rules_quad12) |
+| **Seeker (the camera track's reference brain)** | `wct_moves_robust_s2` | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) | 0 of 8 (0 %) | 30.0 s | 1 of 8 (12 %) | 21.8 s | 0 | [`records/rgb_seeker_vs_rules`](records/rgb_seeker_vs_rules), played in the arena WCT Quad, version 3 |
 
 ## Cerebellums
 
@@ -255,326 +291,331 @@ The same in the arena **WCT Quad, version 3** (`--arena quad`):
 
 ### Cerebellum match 6: cerebellum against cerebellum, arena WCT Quad
 
-Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_quad12`](records/cerebellums_fixed_rules_quad12).
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_quad12`](records/cerebellums_fixed_rules_quad12).
 
-| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+10.2 s** | 12 of 16 (75 %) | 17.6 s | 11 of 16 (69 %) | 27.8 s | +7 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+7.7 s** | 11 of 16 (69 %) | 19.8 s | 12 of 16 (75 %) | 27.5 s | +7 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-17.9 s** | 0 of 16 (0 %) | 30.0 s | 2 of 16 (12 %) | 12.1 s | -14 | 27 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 8 : 2 | 240 s : 112 s | `wct_moves_robust_s2` | +16.1 s | 0.03 |
+| `wct_moves_robust_s2` against `wct_walls_clean_s4` | 4 : 3 | 200 s : 205 s | `wct_moves_robust_s2` | -0.6 s | 0.75 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 8 : 0 | 240 s : 82 s | `wct_walls_clean_s4` | +19.8 s | 0.01 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
 |---|---|---|---|---|---|---|---|
-| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 23 of 32 | 6 of 16 | 4 of 16 | 13 | 1 |
-| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 23 of 32 | 6 of 16 | 3 of 16 | 14 | 0 |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 2 of 32 | 0 of 16 | 1 of 16 | 1 | 27 |
-
-Pair by pair, the same games:
-
-| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
-|---|---|---|---|---|---|---|
-| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 5 | 3 | 0 | 0 |
-| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 1 | 1 | 1 | 5 |
-| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 4 | 4 | 0 | 0 |
-| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 2 | 0 | 0 | 6 |
-| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 |
-| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 8 | 0 |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 4 | 4 | 0 | 0 | 25.0 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 2 | 0 | 0 | 6 | 10.2 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 5 | 3 | 0 | 0 | 25.6 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 1 | 1 | 1 | 5 | 13.9 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
 
 ### Cerebellum match 5: cerebellum against cerebellum, arena WCT 8 m Quad
 
-Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_quad8`](records/cerebellums_fixed_rules_quad8).
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_quad8`](records/cerebellums_fixed_rules_quad8).
 
-| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+9.6 s** | 14 of 16 (88 %) | 14.7 s | 9 of 16 (56 %) | 24.4 s | +7 | 2 |
+| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+9.3 s** | 15 of 16 (94 %) | 14.9 s | 9 of 16 (56 %) | 24.2 s | +8 | 0 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-19.0 s** | 0 of 16 (0 %) | 30.0 s | 1 of 16 (6 %) | 11.0 s | -15 | 24 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 8 : 1 | 240 s : 89 s | `wct_moves_robust_s2` | +18.9 s | 0.02 |
+| `wct_moves_robust_s2` against `wct_walls_clean_s4` | 1 : 1 | 150 s : 147 s | `wct_moves_robust_s2` | +0.4 s | 0.88 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 8 : 0 | 240 s : 87 s | `wct_walls_clean_s4` | +19.1 s | 0.01 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
 |---|---|---|---|---|---|---|---|
-| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 24 of 32 | 10 of 16 | 0 of 16 | 14 | 0 |
-| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 23 of 32 | 11 of 16 | 1 of 16 | 11 | 2 |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 1 of 32 | 0 of 16 | 0 of 16 | 1 | 24 |
-
-Pair by pair, the same games:
-
-| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
-|---|---|---|---|---|---|---|
-| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 7 | 1 | 0 | 0 |
-| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 0 | 0 | 5 |
-| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 7 | 0 | 1 | 0 |
-| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 0 | 1 | 3 |
-| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 8 | 0 |
-| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 7 | 0 | 1 | 0 | 18.4 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 0 | 1 | 3 | 11.1 s |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 7 | 1 | 0 | 0 | 18.8 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 0 | 0 | 5 | 10.9 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
 
 ### Cerebellum match 9: cerebellum against cerebellum, arena WCT Backyard, 2021
 
-Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_wct2021`](records/cerebellums_fixed_rules_wct2021).
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_wct2021`](records/cerebellums_fixed_rules_wct2021).
 
-| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+8.2 s** | 13 of 16 (81 %) | 17.1 s | 9 of 16 (56 %) | 25.2 s | +6 | 1 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+8.0 s** | 13 of 16 (81 %) | 17.9 s | 11 of 16 (69 %) | 25.9 s | +8 | 0 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-16.2 s** | 1 of 16 (6 %) | 29.9 s | 1 of 16 (6 %) | 13.8 s | -14 | 22 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 8 : 1 | 240 s : 122 s | `wct_moves_robust_s2` | +14.8 s | 0.02 |
+| `wct_moves_robust_s2` against `wct_walls_clean_s4` | 3 : 2 | 174 s : 165 s | `wct_moves_robust_s2` | +1.2 s | 0.62 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 7 : 0 | 239 s : 98 s | `wct_walls_clean_s4` | +17.6 s | 0.01 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
 |---|---|---|---|---|---|---|---|
-| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 24 of 32 | 10 of 16 | 3 of 16 | 11 | 0 |
-| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 22 of 32 | 9 of 16 | 2 of 16 | 11 | 1 |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 2 of 32 | 0 of 16 | 1 of 16 | 1 | 22 |
-
-Pair by pair, the same games:
-
-| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
-|---|---|---|---|---|---|---|
-| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 6 | 2 | 0 | 0 |
-| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 |
-| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 |
-| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 4 | 0 | 0 | 4 |
-| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 |
-| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 7 | 1 |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 | 21.8 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 4 | 0 | 0 | 4 | 12.3 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 6 | 2 | 0 | 0 | 20.6 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 | 15.2 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 7 | 1 | 29.9 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
 
 ### Cerebellum match 7: cerebellum against cerebellum, arena WCT 2 arena, 2017
 
-Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_wct2017`](records/cerebellums_fixed_rules_wct2017).
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_wct2017`](records/cerebellums_fixed_rules_wct2017).
 
-| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+7.1 s** | 12 of 16 (75 %) | 18.0 s | 11 of 16 (69 %) | 25.1 s | +7 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+4.7 s** | 10 of 16 (62 %) | 18.2 s | 7 of 16 (44 %) | 22.9 s | +1 | 2 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-11.9 s** | 6 of 16 (38 %) | 26.2 s | 2 of 16 (12 %) | 14.3 s | -8 | 14 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 4 : 1 | 198 s : 110 s | `wct_moves_robust_s2` | +11.0 s | 0.02 |
+| `wct_walls_clean_s4` against `wct_moves_robust_s2` | 5 : 3 | 181 s : 169 s | `wct_walls_clean_s4` | +1.5 s | 0.62 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 6 : 1 | 221 s : 119 s | `wct_walls_clean_s4` | +12.8 s | 0.03 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
 |---|---|---|---|---|---|---|---|
-| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 23 of 32 | 7 of 16 | 7 of 16 | 9 | 0 |
-| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 17 of 32 | 6 of 16 | 4 of 16 | 7 | 2 |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 8 of 32 | 6 of 16 | 2 of 16 | 0 | 14 |
-
-Pair by pair, the same games:
-
-| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
-|---|---|---|---|---|---|---|
-| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 4 | 3 | 0 | 1 |
-| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 1 | 0 | 4 |
-| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 3 | 4 | 1 | 0 |
-| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 3 | 1 | 0 | 4 |
-| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 2 | 3 | 3 | 0 |
-| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 4 | 1 | 3 | 0 |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 4 | 3 | 0 | 1 | 21.1 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 1 | 0 | 4 | 14.9 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 3 | 4 | 1 | 0 | 22.7 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 3 | 1 | 0 | 4 | 13.8 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 2 | 3 | 3 | 0 | 27.6 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 4 | 1 | 3 | 0 | 24.7 s |
 
 ### Cerebellum match 8: cerebellum against cerebellum, arena WCT arena, 2016
 
-Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_wct2016`](records/cerebellums_fixed_rules_wct2016).
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_wct2016`](records/cerebellums_fixed_rules_wct2016).
 
-| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+5.4 s** | 10 of 16 (62 %) | 21.5 s | 12 of 16 (75 %) | 26.9 s | +6 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+4.5 s** | 11 of 16 (69 %) | 20.4 s | 9 of 16 (56 %) | 24.9 s | +4 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-9.9 s** | 2 of 16 (12 %) | 28.4 s | 4 of 16 (25 %) | 18.5 s | -10 | 11 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 6 : 1 | 215 s : 136 s | `wct_moves_robust_s2` | +9.8 s | 0.02 |
+| `wct_walls_clean_s4` against `wct_moves_robust_s2` | 4 : 3 | 191 s : 184 s | `wct_walls_clean_s4` | +0.8 s | 0.88 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 8 : 3 | 240 s : 160 s | `wct_walls_clean_s4` | +10.0 s | 0.06 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
 |---|---|---|---|---|---|---|---|
-| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 22 of 32 | 8 of 16 | 9 of 16 | 5 | 0 |
-| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 20 of 32 | 8 of 16 | 6 of 16 | 6 | 1 |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 6 of 32 | 1 of 16 | 4 of 16 | 1 | 11 |
-
-Pair by pair, the same games:
-
-| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
-|---|---|---|---|---|---|---|
-| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 |
-| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 3 | 0 | 2 |
-| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 4 | 4 | 0 | 0 |
-| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 |
-| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 5 | 3 | 0 |
-| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 1 | 3 | 3 | 1 |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 | 23.1 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 3 | 0 | 2 | 20.0 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 4 | 4 | 0 | 0 | 23.8 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 | 17.1 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 5 | 3 | 0 | 30.0 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 1 | 3 | 3 | 1 | 26.8 s |
 
 ### Cerebellum match 2: cerebellum against cerebellum, arena Kabaddi court
 
-Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_kabaddi`](records/cerebellums_fixed_rules_kabaddi).
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_kabaddi`](records/cerebellums_fixed_rules_kabaddi).
 
-| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+7.8 s** | 12 of 16 (75 %) | 14.3 s | 10 of 16 (62 %) | 22.1 s | +6 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+2.0 s** | 10 of 16 (62 %) | 16.2 s | 6 of 16 (38 %) | 18.1 s | +0 | 3 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-9.7 s** | 7 of 16 (44 %) | 21.8 s | 3 of 16 (19 %) | 12.1 s | -6 | 15 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 3 : 2 | 150 s : 105 s | `wct_moves_robust_s2` | +5.6 s | 0.27 |
+| `wct_walls_clean_s4` against `wct_moves_robust_s2` | 4 : 3 | 154 s : 140 s | `wct_walls_clean_s4` | +1.7 s | 0.84 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 6 : 1 | 199 s : 89 s | `wct_walls_clean_s4` | +13.9 s | 0.02 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
 |---|---|---|---|---|---|---|---|
-| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 22 of 32 | 7 of 16 | 3 of 16 | 12 | 0 |
-| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 16 of 32 | 7 of 16 | 4 of 16 | 5 | 3 |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 10 of 32 | 7 of 16 | 2 of 16 | 1 | 15 |
-
-Pair by pair, the same games:
-
-| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
-|---|---|---|---|---|---|---|
-| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 |
-| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 2 | 1 | 0 | 5 |
-| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 4 | 2 | 2 | 0 |
-| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 3 | 1 | 1 | 3 |
-| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 2 | 1 | 5 | 0 |
-| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 5 | 1 | 2 | 0 |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 | 17.5 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 2 | 1 | 0 | 5 | 11.1 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 4 | 2 | 2 | 0 | 19.2 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 3 | 1 | 1 | 3 | 13.1 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 2 | 1 | 5 | 0 | 24.9 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 5 | 1 | 2 | 0 | 18.7 s |
 
 ### Cerebellum match 3: cerebellum against cerebellum, arena Kho-kho field
 
-Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_khokho`](records/cerebellums_fixed_rules_khokho).
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_khokho`](records/cerebellums_fixed_rules_khokho).
 
-| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+6.1 s** | 8 of 16 (50 %) | 23.2 s | 15 of 16 (94 %) | 29.3 s | +7 | 1 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+5.0 s** | 7 of 16 (44 %) | 22.3 s | 12 of 16 (75 %) | 27.3 s | +3 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-11.1 s** | 3 of 16 (19 %) | 27.6 s | 3 of 16 (19 %) | 16.4 s | -10 | 12 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 6 : 1 | 212 s : 117 s | `wct_moves_robust_s2` | +11.9 s | 0.03 |
+| `wct_walls_clean_s4` against `wct_moves_robust_s2` | 8 : 6 | 240 s : 225 s | `wct_walls_clean_s4` | +1.9 s | 0.50 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 7 : 2 | 229 s : 146 s | `wct_walls_clean_s4` | +10.3 s | 0.03 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
 |---|---|---|---|---|---|---|---|
-| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 23 of 32 | 2 of 16 | 13 of 16 | 8 | 1 |
-| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 19 of 32 | 4 of 16 | 9 of 16 | 6 | 1 |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 6 of 32 | 3 of 16 | 3 of 16 | 0 | 12 |
-
-Pair by pair, the same games:
-
-| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
-|---|---|---|---|---|---|---|
-| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 1 | 5 | 1 | 1 |
-| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 1 | 2 | 0 | 5 |
-| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 0 | 8 | 0 | 0 |
-| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 |
-| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 1 | 5 | 2 | 0 |
-| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 4 | 2 | 0 |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 1 | 5 | 1 | 1 | 28.1 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 1 | 2 | 0 | 5 | 18.3 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 0 | 8 | 0 | 0 | 30.0 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 | 14.6 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 1 | 5 | 2 | 0 | 28.6 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 4 | 2 | 0 | 26.5 s |
 
 ### Cerebellum match 4: cerebellum against cerebellum, arena Parkour park
 
-Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_parkour`](records/cerebellums_fixed_rules_parkour).
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_parkour`](records/cerebellums_fixed_rules_parkour).
 
-| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+7.5 s** | 9 of 16 (56 %) | 22.5 s | 16 of 16 (100 %) | 30.0 s | +9 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+7.0 s** | 7 of 16 (44 %) | 22.4 s | 15 of 16 (94 %) | 29.4 s | +6 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-14.5 s** | 0 of 16 (0 %) | 30.0 s | 1 of 16 (6 %) | 15.5 s | -15 | 16 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 8 : 1 | 240 s : 118 s | `wct_moves_robust_s2` | +15.2 s | 0.02 |
+| `wct_walls_clean_s4` against `wct_moves_robust_s2` | 8 : 7 | 240 s : 231 s | `wct_walls_clean_s4` | +1.1 s | 1.00 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 8 : 0 | 240 s : 129 s | `wct_walls_clean_s4` | +13.8 s | 0.01 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
 |---|---|---|---|---|---|---|---|
-| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 25 of 32 | 6 of 16 | 10 of 16 | 9 | 0 |
-| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 22 of 32 | 5 of 16 | 9 of 16 | 8 | 1 |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 1 of 32 | 0 of 16 | 1 of 16 | 0 | 16 |
-
-Pair by pair, the same games:
-
-| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
-|---|---|---|---|---|---|---|
-| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 1 | 7 | 0 | 0 |
-| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 5 | 0 | 0 | 3 |
-| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 0 | 7 | 1 | 0 |
-| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 5 | 1 | 0 | 2 |
-| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 3 | 5 | 0 |
-| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 2 | 6 | 0 |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 1 | 7 | 0 | 0 | 28.9 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 5 | 0 | 0 | 3 | 16.2 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 0 | 7 | 1 | 0 | 30.0 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 5 | 1 | 0 | 2 | 14.8 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 3 | 5 | 0 | 30.0 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 2 | 6 | 0 | 30.0 s |
 
 ### Cerebellum match 10: cerebellum against cerebellum, arena RoboMaster 2022 Battlefield
 
-Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules_rmua2022`](records/cerebellums_fixed_rules_rmua2022).
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_rmua2022`](records/cerebellums_fixed_rules_rmua2022).
 
-| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+4.1 s** | 15 of 16 (94 %) | 12.3 s | 4 of 16 (25 %) | 16.4 s | +3 | 1 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+3.5 s** | 14 of 16 (88 %) | 14.6 s | 6 of 16 (38 %) | 18.1 s | +4 | 2 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-7.6 s** | 6 of 16 (38 %) | 23.0 s | 3 of 16 (19 %) | 15.3 s | -7 | 14 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 6 : 2 | 199 s : 139 s | `wct_moves_robust_s2` | +7.6 s | 0.17 |
+| `wct_walls_clean_s4` against `wct_moves_robust_s2` | 0 : 0 | 95 s : 90 s | `wct_walls_clean_s4` | +0.6 s | 0.88 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 4 : 1 | 168 s : 106 s | `wct_walls_clean_s4` | +7.7 s | 0.16 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
 |---|---|---|---|---|---|---|---|
-| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 20 of 32 | 12 of 16 | 1 of 16 | 7 | 2 |
-| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 19 of 32 | 11 of 16 | 1 of 16 | 7 | 1 |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 9 of 32 | 6 of 16 | 0 of 16 | 3 | 14 |
-
-Pair by pair, the same games:
-
-| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
-|---|---|---|---|---|---|---|
-| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 8 | 0 | 0 | 0 |
-| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 0 | 2 | 2 |
-| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 8 | 0 | 0 | 0 |
-| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 0 | 1 | 4 |
-| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 1 | 5 | 0 |
-| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 4 | 1 | 3 | 0 |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 8 | 0 | 0 | 0 | 11.3 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 0 | 1 | 4 | 13.3 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 8 | 0 | 0 | 0 | 11.9 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 0 | 2 | 2 | 17.3 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 4 | 1 | 3 | 0 | 21.0 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 1 | 5 | 0 | 24.9 s |
 
 ### Cerebellum match 1: cerebellum against cerebellum, arena WCT Quad, version 3
 
-Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. A win is a tag as chaser, an escape as evader, or a fall of the other robot: here a fall is the loss of the cerebellum that fell. Records: [`records/cerebellums_fixed_rules`](records/cerebellums_fixed_rules).
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-22; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules`](records/cerebellums_fixed_rules).
 
-| rank | cerebellum (low-level controller) | brain on both sides | wins | tags as chaser | escapes as evader | won by the other's fall | own falls |
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+4.4 s** | 13 of 16 (81 %) | 23.5 s | 12 of 16 (75 %) | 27.9 s | +9 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+0.9 s** | 7 of 16 (44 %) | 25.4 s | 9 of 16 (56 %) | 26.3 s | +0 | 0 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-5.3 s** | 2 of 16 (12 %) | 29.1 s | 5 of 16 (31 %) | 23.8 s | -9 | 14 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 6 : 5 | 226 s : 200 s | `wct_moves_robust_s2` | +3.3 s | 0.38 |
+| `wct_walls_clean_s4` against `wct_moves_robust_s2` | 4 : 3 | 206 s : 194 s | `wct_walls_clean_s4` | +1.5 s | 0.31 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 8 : 0 | 240 s : 181 s | `wct_walls_clean_s4` | +7.4 s | 0.01 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
 |---|---|---|---|---|---|---|---|
-| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | 25 of 32 | 12 of 16 | 6 of 16 | 7 | 0 |
-| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | 16 of 32 | 6 of 16 | 3 of 16 | 7 | 0 |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | 7 of 32 | 2 of 16 | 5 of 16 | 0 | 14 |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 | 24.3 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 7 | 0 | 0 | 1 | 22.6 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 4 | 4 | 0 | 0 | 25.8 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 2 | 5 | 0 | 1 | 25.0 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 2 | 6 | 0 | 30.0 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 0 | 6 | 0 | 28.3 s |
 
-Pair by pair, the same games:
+## Under World Chase Tag's stricter rules
 
-| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell |
+There an athlete who touches the floor beyond the line loses the chase, and only a hand makes a tag. Here a robot may step over the line, up to the wall 1 m behind it, and any touch is a tag. In how many of the recorded games did a robot step over the line, how many would the line have decided otherwise, and how many tags were made with an arm ([`benchmark/strict.py`](benchmark/strict.py)):
+
+| match | arena | games | chaser out | evader out | the line would change | tags with an arm |
 |---|---|---|---|---|---|---|
-| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 3 | 0 | 0 |
-| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 7 | 0 | 0 | 1 |
-| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 4 | 4 | 0 | 0 |
-| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 2 | 5 | 0 | 1 |
-| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 2 | 6 | 0 |
-| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 0 | 6 | 0 |
+| Match 1 (brains) | WCT Quad, version 3 | 48 | 48 | 33 | 15 | 10 of 14 |
+| Match 2 (brains) | WCT Quad, version 3 | 48 | 48 | 35 | 16 | 13 of 16 |
+| Match 3 (brains) | WCT Quad | 16 | 14 | 15 | 9 | 4 of 5 |
+| Cerebellum match 1 (cerebellums) | WCT Quad, version 3 | 48 | 48 | 15 | 22 | 15 of 20 |
+| Cerebellum match 2 (cerebellums) | Kabaddi court | 48 | 38 | 48 | 12 | 12 of 21 |
+| Cerebellum match 3 (cerebellums) | Kho-kho field | 48 | 42 | 48 | 23 | 4 of 9 |
+| Cerebellum match 4 (cerebellums) | Parkour park | 48 | 42 | 43 | 26 | 9 of 11 |
+| Cerebellum match 5 (cerebellums) | WCT 8 m Quad | 48 | 47 | 42 | 10 | 13 of 21 |
+| Cerebellum match 6 (cerebellums) | WCT Quad | 48 | 38 | 42 | 21 | 9 of 12 |
+| Cerebellum match 7 (cerebellums) | WCT 2 arena, 2017 | 48 | 32 | 44 | 18 | 13 of 19 |
+| Cerebellum match 8 (cerebellums) | WCT arena, 2016 | 48 | 39 | 37 | 14 | 12 of 17 |
+| Cerebellum match 9 (cerebellums) | WCT Backyard, 2021 | 48 | 35 | 36 | 16 | 14 of 19 |
+| Cerebellum match 10 (cerebellums) | RoboMaster 2022 Battlefield | 48 | 0 | 0 | 0 | 22 of 29 |
 
 <!-- end of tables -->
 
-A win is a tag as chaser or an escape as evader. Between brains, a game that ends in a fall counts for neither side
-and is left out of both totals; between cerebellums, a fall is the loss of the one that fell. The full tables of a match, with intervals and tests, come from
-[`benchmark/analyse.py`](benchmark/analyse.py).
+The tables of a match with intervals and tests, in which games that ended in a fall are left out as a check on the decisions
+alone, come from [`benchmark/analyse.py`](benchmark/analyse.py).
 
 ## Enter a brain
 
-1. Make your brain a player program: it reads one JSON line per turn and writes one back
-   ([`benchmark/README.md`](benchmark/README.md)). [`examples/command_player.py`](examples/command_player.py) is a
-   complete one without a model; [`benchmark/seeker.py`](benchmark/seeker.py) is one for the onboard RGB camera track;
-   [`examples/openai_player.py`](examples/openai_player.py) is one for any model behind an OpenAI-compatible chat API.
-   Play on a processor without AVX-512 (`grep avx512 /proc/cpuinfo` finds nothing): games recorded on one that has it
-   do not replay on the others.
-2. Play the reference match, 16 games against the fixed rules:
-
-   ```bash
-   python benchmark/play.py --match NAME,rules --player "NAME=command:python my_brain.py" --seeds 8 --out records/NAME_vs_rules
-   ```
-
-   For the onboard RGB camera track add `--track rgb`: the brain then gets pictures in place of positions.
-
-3. If you can run other brains too, play them a round robin the same way (`--match NAME,OTHER,...`) into another folder
-   of `records/`.
-4. Add your brain to `brains` in [`leaderboard.json`](leaderboard.json), with its `source` (who makes the model, its
-   exact name and version, how it is called), and your folders to `reference` (and `matches`), then run
-   `python benchmark/leaderboard.py`.
-5. Open a pull request with the records, `leaderboard.json` and the rewritten `LEADERBOARD.md`. Say exactly what
-   answered: model and version, effort or sampling settings, tools, and anything it was given beyond the benchmark's
-   own system text and turns.
-
-A brain can be put on the human scale as well, on one of the board's cerebellums
-([`benchmark/README.md`](benchmark/README.md#the-human-scale)). `--search --keep --arena quad12 --seeds 4 --cerebellum moves-robust-s2
---out records/human_scale_brains` plays the 32 games that every brain in [the table](#brains-on-the-human-scale) has played.
-
-What gets checked: `python benchmark/play.py --replay records/NAME_vs_rules --out runs/verify` must replay every game
-exactly. That proves the recorded answers give the recorded games on the stated cerebellum: every record names the
-cerebellum of each robot. It cannot prove what
-produced the answers, so the description in step 5 matters.
+Sixteen games against the fixed rules, and a pull request: [how, step by step](CONTRIBUTING.md#enter-a-brain).
 
 ## Enter a cerebellum
 
-1. Export a policy for the same robot, camera and command set as [`policy/`](policy): `policy.onnx` and `meta.json`, as
-   Super Visual Mimic's exporter writes them.
-   It must turn on the spot (commands 12 and 13), as `policy/` does: the driver relies on it.
-2. Measure its moves and the crossings its driver can prove in the arena a game is played in, version 4 of the 12 m
-   WCT Quad, then play the reference games there, 64 without walls and 64 with them (these scripts take version 3
-   unless told):
-
-   ```bash
-   python humanoid/moves.py --out runs/NAME --policy DIR --seeds 4 --workers 16 --arena arena/wct_quad_v4.xml
-   python humanoid/doors.py --moves runs/NAME/moves.json --out runs/NAME --policy DIR --spot-turns --workers 16 --arena arena/wct_quad_v4.xml
-   python humanoid/game.py --moves runs/NAME/moves.json --doors runs/NAME/doors.json --out runs/NAME --policy DIR --spot-turns --chases 64 --workers 16 --arena arena/wct_quad_v4.xml
-   python humanoid/game.py --moves runs/NAME/moves.json --doors runs/NAME/doors.json --out runs/NAME --policy DIR --spot-turns --chases 64 --workers 16 --arena arena/wct_quad_v4_walls.xml
-   ```
-
-3. Put it in this folder: `policy.onnx` and `meta.json` into `policies/NAME/`, and `moves.json`, `doors.json` and the two
-   `game_rules_vs_rules_*.json` from `runs/NAME/` into `data/NAME/quad12/`. Add it to `cerebellums` in
-   [`leaderboard.json`](leaderboard.json), with `"policy": "policies/NAME"`, `"data": "data/NAME"`, `"spot_turns": true`,
-   as `play` the name it plays under (letters, digits and hyphens), its `source` (who trained it, with what code and
-   data) and the `licence` of its weights.
-4. Play it against the cerebellums on the board, each robot under its own and the reference brain on both sides, 8
-   seeds for every pair and way:
-
-   ```bash
-   python benchmark/play.py --match rules@NAME,rules@moves-robust-s2,rules@walls-clean-s4 --seeds 8 --out records/NAME_vs_cerebellums
-   ```
-
-   (`play.py` takes a cerebellum's measurements for the arena of the game from `data/NAME/<arena>/`; those of
-   version 3 of the 12 m arena, `--arena quad`, lie in `data/NAME/` itself.)
-
-   Add that folder to `duels` in `leaderboard.json`.
-5. Put it on [the human scale](#the-human-scale): measure its moves and crossings in World Chase Tag's other four arenas
-   too (step 2 with `arena/wct_quad8.xml`, `wct_2021.xml`, `wct_2017.xml`, `wct_2016.xml`, into `data/NAME/quad8/`,
-   `wct2021/`, `wct2017/`, `wct2016/`), then play the 1,200 games against the stand-in for an athlete. The tables of the
-   others stay as they are:
-
-   ```bash
-   python benchmark/human_scale.py --cerebellum NAME --arena quad12,quad8,wct2021,wct2017,wct2016 --out records/human_scale --workers 16
-   ```
-
-   Then run `python benchmark/leaderboard.py`, which writes every table of this page.
-6. Open a pull request. Add the weights if you may share them, or say where they are; a cerebellum whose weights
-   nobody can get is listed as such, and its matches cannot be replayed by others.
-
-Brains can then be played on it, `python benchmark/play.py --policy NAME ...`, and against a brain on another one,
-`--match mine@NAME,mine@moves-robust-s2`.
+Measure it, play it against the others, and open a pull request: [how, step by step](CONTRIBUTING.md#enter-a-cerebellum).
 
 ## Enter an arena
 
-An arena must be a place that exists, with a public source for its measures: a competition arena, the court of a
-sport, a park or a playground as built or as sold. An arena made up for the benchmark is not taken.
-
-1. Write it as `arena/NAME.xml` and `arena/NAME_walls.xml`, with what [`arena/README.md`](arena/README.md) asks of an
-   arena file, and say in the file where every number comes from.
-2. Add it to `ARENAS` in [`benchmark/play.py`](benchmark/play.py), to `SETTING` in
-   [`benchmark/brief.py`](benchmark/brief.py) (the two sentences a brain is told about it) and to `arenas` in
-   [`leaderboard.json`](leaderboard.json).
-3. Measure the cerebellums of the board in it, with the commands of [Enter a cerebellum](#enter-a-cerebellum), step 2,
-   and `--arena arena/NAME.xml` (`arena/NAME_walls.xml` for the games with walls), into `data/<cerebellum>/NAME/`.
-4. Play their round robin there, `python benchmark/play.py --arena NAME --match rules@moves-robust-s2,rules@walls-clean-s4,rules@released --seeds 8 --out records/cerebellums_fixed_rules_NAME`,
-   add it to `duels`, run `python benchmark/leaderboard.py` and open a pull request.
+A place that exists, in its real measures: [how, step by step](CONTRIBUTING.md#enter-an-arena).
 
 ## Rules for entries
 
-- An arena with its boundary walls (the 12 m WCT Quad in its present version unless another is named), the chaser
-  where the arena says, 30 s, an answer every 0.5 s, seeds 0 to 7.
-- Between brains both robots run under one cerebellum; between cerebellums both are steered by one brain. An entry that
-  changes both at once is welcome in `records/`, but it ranks neither layer.
-- A brain sees only what its track gives it. It may take as long as it likes: the simulation waits.
-- A turn without a valid answer counts as standing and as an invalid answer, whatever the reason on the brain's side: a
-  reply that cannot be read, or a request that the model's own service refused. A fault on the way (a network error, an
-  account's limit) is not an answer: such a call is made again.
-- Nothing is tuned on the seeds it is scored on.
-- An entry stays only as long as its records replay.
+They are the same for everyone: [the rules](CONTRIBUTING.md#the-rules), and [what happens to a pull request](CONTRIBUTING.md#what-happens-to-it).
