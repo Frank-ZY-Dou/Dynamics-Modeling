@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://frank-zy-dou.github.io/">Zhiyang Dou</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Evergreen0929">Jingdong Zhang</a> &nbsp;·&nbsp;
   <a href="https://people.csail.mit.edu/wojciech/">Wojciech Matusik</a>
 </p>
 
@@ -187,7 +188,7 @@ What we build on is cited in the text and listed in full in [References](docs/RE
 ```bibtex
 @misc{dou2026robotwct,
   title        = {{RobotWCT}: A World Chase Tag Benchmark for Humanoid Agents and Whole-Body Controllers},
-  author       = {Dou, Zhiyang and Matusik, Wojciech},
+  author       = {Dou, Zhiyang and Zhang, Jingdong and Matusik, Wojciech},
   year         = {2026},
   howpublished = {\url{https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/Benchmark_WCT}}
 }
