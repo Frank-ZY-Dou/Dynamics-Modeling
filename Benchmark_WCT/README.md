@@ -50,16 +50,18 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 <!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->
 
-| | brain | Q38 | QW4 | HAI | OPU | SON | RUL | won | rating |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| Q38 | **Qwen3.8-27B** |  | 🟩 +1.4 | · | · | · | 🟩 +7.1 | 2 of 2 | **+3.4 s** |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −1.4 |  | · | · | · | 🟩 +5.5 | 1 of 2 | **+1.9 s** |
-| HAI | **Claude Haiku 5.5** | · | · |  | 🟩 +1.3† | 🟩 +3.3† | 🟩 +3.3 | 3 of 3 | **+0.7 s** |
-| OPU | **Claude Opus 5.5** | · | · | 🟥 −1.3† |  | 🟩 +2.2† | 🟩 +1.7 | 2 of 3 | **−0.7 s** |
-| SON | **Claude Sonnet 5.5** | · | · | 🟥 −3.3† | 🟥 −2.2† |  | 🟩 +4.2 | 1 of 3 | **−1.6 s** |
-| RUL | **Fixed rules** | 🟥 −7.1 | 🟥 −5.5 | 🟥 −3.3 | 🟥 −1.7 | 🟥 −4.2 |  | 0 of 5 | **−3.6 s** |
+| | brain | Q38 | OPU | NEO | QW4 | SON | HAI | RUL | OSS | won | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
+| Q38 | **Qwen3.8-27B** |  | · | · | 🟩 +1.4 | · | · | 🟩 +7.1 | · | 2 of 2 | **+3.5 s** |
+| OPU | **Claude Opus 5.5** | · |  | 🟥 −0.6 | · | 🟩 +1.1 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 4 of 5 | **+1.3 s** |
+| NEO | **Gemini 4 Neon** | · | 🟩 +0.6 |  | · | 🟩 +1.3 | 🟩 +2.3 | 🟩 +3.0 | · | 4 of 4 | **+1.2 s** |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −1.4 | · | · |  | · | · | 🟩 +5.5 | 🟩 +1.1 | 2 of 3 | **+1.0 s** |
+| SON | **Claude Sonnet 5.5** | · | 🟥 −1.1 | 🟥 −1.3 | · |  | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 3 of 5 | **+0.1 s** |
+| HAI | **Claude Haiku 5.5** | · | 🟥 −1.3 | 🟥 −2.3 | · | 🟥 −1.9 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 5 | **−1.6 s** |
+| RUL | **Fixed rules** | 🟥 −7.1 | 🟥 −1.7 | 🟥 −3.0 | 🟥 −5.5 | 🟥 −4.2 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s** |
+| OSS | **gpt-oss-20b** | · | 🟥 **−9.1** | · | 🟥 −1.1 | 🟥 −1.6 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 5 | **−3.2 s** |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: by more than chance (p ≤ 0.05); ·: not played yet; †: played in version 3 of the arena. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 9 of 15 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 18 of 28 pairs played.
 
 <!-- end of who beats whom -->
 
@@ -90,7 +92,7 @@ No language model is ahead of them by more than chance yet: [brains on the human
 </p>
 <p align="center"><sub>The same exam for the cerebellums, under one brain: 16 chases against Moves-robust S2. Super Visual Mimic was not trained for tag.</sub></p>
 
-**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)) and Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)); Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)), which have met the fixed rules and each other but are not on the human scale yet.
+**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)), Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), and the open weights gpt-oss-20b ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)). The open weights are not on the human scale yet.
 
 Every match, every entry's source and the numbers behind them are in
 [`LEADERBOARD.md`](LEADERBOARD.md); what the results mean, and what limits them, in [`docs/RESULTS.md`](docs/RESULTS.md).

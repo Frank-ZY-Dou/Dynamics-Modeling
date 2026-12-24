@@ -135,6 +135,16 @@
     "colour": "#a76ef8"
    }
   },
+  "gptoss": {
+   "name": "gpt-oss-20b",
+   "settings": "`reasoning_effort` medium, sampling of the server (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[OpenAI](https://huggingface.co/openai/gpt-oss-20b) ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), open weights `openai/gpt-oss-20b` at revision `6cee5e8`, served in their own MXFP4 on one NVIDIA A100 by vLLM 0.11.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as gpt-oss`",
+   "card": {
+    "code": "OSS",
+    "maker": "OpenAI",
+    "colour": "#e8743b"
+   }
+  },
   "rules": {
    "name": "Fixed rules (the reference brain)",
    "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)",
@@ -233,6 +243,78 @@
    "arena": "quad12"
   }
  ],
+ "pairs": [
+  {
+   "records": "records/pairs/gptoss_vs_haiku",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/gptoss_vs_opus",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/gptoss_vs_qwen4",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/gptoss_vs_sonnet",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/haiku_vs_opus",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/haiku_vs_sonnet",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/neon_vs_haiku",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/neon_vs_opus",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/neon_vs_sonnet",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/opus_vs_sonnet",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  }
+ ],
  "reference": [
   {
    "brain": "qwen4",
@@ -265,6 +347,20 @@
   {
    "brain": "sonnet",
    "records": "records/sonnet_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "gptoss",
+   "records": "records/gptoss_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "neon",
+   "records": "records/neon_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12"

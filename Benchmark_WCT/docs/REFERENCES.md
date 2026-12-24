@@ -16,7 +16,7 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="harris2020"></a>Harris, C.R. et al. (2020) 'Array programming with NumPy', *Nature*, 585(7825), pp. 357–362. [doi:10.1038/s41586-020-2649-2](https://doi.org/10.1038/s41586-020-2649-2).<br><sub>Used for the arithmetic of the driver, the camera and the pictures.</sub>
 
-<a id="kwon2023"></a>Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C.H., Gonzalez, J., Zhang, H. and Stoica, I. (2023) 'Efficient Memory Management for Large Language Model Serving with PagedAttention', *Proceedings of the 29th Symposium on Operating Systems Principles*, Koblenz, Germany, pp. 611–626. [doi:10.1145/3600006.3613165](https://doi.org/10.1145/3600006.3613165).<br><sub>Used for vLLM, which served the two Qwen models.</sub>
+<a id="kwon2023"></a>Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C.H., Gonzalez, J., Zhang, H. and Stoica, I. (2023) 'Efficient Memory Management for Large Language Model Serving with PagedAttention', *Proceedings of the 29th Symposium on Operating Systems Principles*, Koblenz, Germany, pp. 611–626. [doi:10.1145/3600006.3613165](https://doi.org/10.1145/3600006.3613165).<br><sub>Used for vLLM, which served the open-weight models.</sub>
 
 <a id="todorov2012"></a>Todorov, E., Erez, T. and Tassa, Y. (2012) 'MuJoCo: A physics engine for model-based control', *2012 IEEE/RSJ International Conference on Intelligent Robots and Systems*, Vilamoura-Algarve, Portugal, pp. 5026–5033. [doi:10.1109/IROS.2012.6386109](https://doi.org/10.1109/IROS.2012.6386109).<br><sub>Used for the simulator of every game.</sub>
 
@@ -35,6 +35,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 <a id="anthropic2026c"></a>Anthropic (2026c) *System Card: Claude Sonnet 5.5*. 28 September. Available at: [anthropic.com/claude-sonnet-5-5-system-card](https://www.anthropic.com/claude-sonnet-5-5-system-card).<br><sub>Used for a brain on the board.</sub>
 
 <a id="google2026"></a>Google DeepMind (2026) *Gemini 4 Neon: Model Card*. 18 November. Available at: [deepmind.google/models/model-cards/gemini-4-neon](https://deepmind.google/models/model-cards/gemini-4-neon/).<br><sub>Used for a brain on the board.</sub>
+
+<a id="openai2025"></a>OpenAI (2025) 'gpt-oss-120b & gpt-oss-20b Model Card', by S. Agarwal and 123 others. arXiv:2508.10925. Available at: [arxiv.org/abs/2508.10925](https://arxiv.org/abs/2508.10925).<br><sub>Used for gpt-oss-20b, a brain on the board.</sub>
 
 <a id="qwen2026a"></a>Qwen Team (2026a) 'Qwen3.8-Max: A New Bar for Coding and Cowork', August. Available at: [qwen.ai/blog?id=qwen3.8](https://qwen.ai/blog?id=qwen3.8).<br><sub>Used for the report its authors name for Qwen3.8-27B, a brain on the board.</sub>
 

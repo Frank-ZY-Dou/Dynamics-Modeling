@@ -10,6 +10,9 @@
 | `haiku_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Claude Haiku 5.5 at medium effort, as in matches 1 and 2, against the fixed rules; `moves-robust-s2` | 16 |
 | `opus_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Claude Opus 5.5 at medium effort, as in matches 1 and 2, against the fixed rules; `moves-robust-s2` | 16 |
 | `sonnet_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Claude Sonnet 5.5 at medium effort, as in matches 1 and 2, against the fixed rules; `moves-robust-s2` | 16 |
+| `neon_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Gemini 4 Neon at medium effort, against the fixed rules; `moves-robust-s2` | 16 |
+| `gptoss_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | gpt-oss-20b at `reasoning_effort` medium, open weights served by vLLM, against the fixed rules; `moves-robust-s2` | 16 |
+| `pairs/` | brains, in version 4 of the 12 m Quad | a folder `<A>_vs_<B>/` for every two brains, each with the settings of its reference match; both robots under `moves-robust-s2`. With match 3 and the reference matches these are the cells of [who beats whom](../LEADERBOARD.md#who-beats-whom) | 16 each |
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
 | `cerebellums_fixed_rules_quad12/` | cerebellums, in version 4 of the 12 m Quad | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_quad8/` | cerebellums, in the 8 m Quad | the same three, the same way | 48 |
@@ -26,15 +29,15 @@
 | `human_scale/` | cerebellums, measured by people, in World Chase Tag's five arenas | the three cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 8,400 |
 | `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | Gemini 4 Neon, Claude Sonnet 5.5, Claude Opus 5.5, Claude Haiku 5.5 and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every model holds its games as in the matches: result, decisions with every reply, calls, states | 128 |
 
-Every match is a round robin in an arena with walls, version 3 of the 12 m WCT Quad unless the folder's name says
-otherwise (`quad12` is its version 4, see [`../arena/README.md`](../arena/README.md)): every pair
+Every match is a round robin in an arena with walls, version 3 of the 12 m WCT Quad unless the folder's name or the
+table above says otherwise (`quad12` is its version 4, see [`../arena/README.md`](../arena/README.md)): every pair
 both ways on seeds 0 to 7, 30 s a game, played seed by seed. A record names its arena, and a replay plays it there. For every game `gNN_<chaser>_vs_<evader>_seed<S>`:
 
 | file | contents |
 |---|---|
-| `.result.json` | the outcome, the time, the closest approach, invalid answers, the brain and the cerebellum of each robot, and for a model its effort, answers, seconds and tokens (in the three Qwen folders these are summed from the game's `.calls.jsonl` after the game: `play.py` does not see the calls of a player it runs as a command) |
+| `.result.json` | the outcome, the time, the closest approach, invalid answers, the brain and the cerebellum of each robot, and for a model its effort, answers, seconds and tokens (for the open weights and in `pairs/` these are summed from the game's `.calls.jsonl` after the game: `play.py` does not see the calls of a player it runs as a command) |
 | `.decisions.jsonl` | every decision: the observation, the raw reply, the answer read from it |
-| `.calls.jsonl` | matches 1 and 2, the reference matches of the Claude models and the brains' human scale: every call to a model: exit status, seconds, tokens, and what was done after a call that failed. A failed call was never taken for an answer; it was tried again. The three Qwen folders: every call of [`../examples/openai_player.py`](../examples/openai_player.py): model, effort, seconds, tokens (those of the thinking apart), why the model stopped, and the SHA-256 of the observation it was sent. A call that ended without a reply, most often at the limit of 16384 output tokens while thinking, is an invalid answer |
+| `.calls.jsonl` | matches 1 and 2, the reference matches of the Claude models and of Gemini 4 Neon, their games in `pairs/`, and the brains' human scale: every call to a model: exit status, seconds, tokens, and what was done after a call that failed. A failed call was never taken for an answer; it was tried again. The three Qwen folders, `gptoss_vs_rules/` and the open weights' games in `pairs/`: every call of [`../examples/openai_player.py`](../examples/openai_player.py): model, effort, seconds, tokens (those of the thinking apart), why the model stopped, and the SHA-256 of the observation it was sent. A call that ended without a reply, most often at the limit of 16384 output tokens while thinking, is an invalid answer |
 | `.npz` | the states of both robots at 25 a second (`qpos`, float32) |
 
 **Match 2 was played in two jobs.** In game `g28_sonnet_vs_opus_seed4` Opus once wrote its reasoning into a visible reply

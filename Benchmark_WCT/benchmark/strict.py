@@ -64,7 +64,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    folders = sorted(p.parent for p in (ROOT / "records").glob("*/wct.mjb"))
+    folders = sorted((p.parent for pattern in ("*/wct.mjb", "pairs/*/wct.mjb") for p in (ROOT / "records").glob(pattern)), key=lambda f: f.name)
     made = {f.name: judged(f) for f in folders}
     text = "{\n" + ",\n".join(f" {json.dumps(name)}: {{\n" + ",\n".join(f"  {json.dumps(label)}: {json.dumps(g)}" for label, g in games.items()) + "\n }"
                               for name, games in made.items()) + "\n}\n"

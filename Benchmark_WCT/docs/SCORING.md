@@ -59,7 +59,8 @@ however few there are. Two entrants are called level when p is above 0.05.
 roles exchanged, in the present version of the 12 m Quad, both robots on the same cerebellum.
 
 - **A cell** is the margin of that pair in seconds: how much longer the brain of the row stayed free than it let the other. Above zero the
-  row wins. Bold: p is at most 0.05 by the exact test above.
+  row wins. Bold: p is at most 0.05 by the exact test above. Every pair is tested for itself, so chance alone makes about one cell in twenty bold,
+  one or two in a table of 28 pairs: a single bold cell is a hint, not a proof. Eight starts cannot say more: the least p they can give is 2/256.
 - **The rating** makes one number of a row. The ratings are chosen so that their differences come as close as they can to all the
   margins at once, by least squares, with a mean of zero ([Massey, 1997](REFERENCES.md#massey1997), chapter 4). It is in seconds: of two brains
   3 s apart, the better is expected to stay free 3 s longer. While cells are open, a plain average would reward whoever happened to
@@ -123,8 +124,8 @@ the same order:
 
 | | World Chase Tag | here | why, and what hangs on it |
 |---|---|---|---|
-| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 632 of 704 recorded games a robot stepped over the line, and the line would have decided 254 of them otherwise (36 %) |
-| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 192 of 274 tags were made with an arm |
+| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 810 of 896 recorded games a robot stepped over the line, and the line would have decided 337 of them otherwise (38 %) |
+| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 239 of 361 tags were made with an arm |
 | **the time** | 20 s | 30 s | the robots run at about a third of an athlete's speed |
 | **a fall** | the athlete gets up | the robot is out | no policy here gets up again |
 | **the start** | the chaser on the Starter Plate | in the 12 m Quad on the floor behind the Frontline | a robot that only walks cannot vault the Frontline |

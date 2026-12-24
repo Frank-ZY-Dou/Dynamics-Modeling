@@ -188,7 +188,7 @@ def grid(entered):
             row.append(f"{'🟩' if c['more'] > 0 else '🟥' if c['more'] < 0 else '⬜'} {text}{'†' if c['old'] else ''}")
         lines.append(f"| {code(a)} | **{plain(a)}** | " + " | ".join(row) + f" | {sum(cells[a, b]['more'] > 0 for b in met)} of {len(met)} | **{signed(rating[a])} s** |")
     pairs, every = len(cells) // 2, len(names) * (len(names) - 1) // 2
-    marks = ["🟩 the row won, 🟥 it lost", "**bold**: by more than chance (p ≤ 0.05)"]
+    marks = ["🟩 the row won, 🟥 it lost", "**bold**: p ≤ 0.05, which chance alone gives one pair in twenty"]
     marks += ["·: not played yet"] if pairs < every else []
     marks += [f"†: played in version 3 of the arena"] if any(c["old"] for c in cells.values()) else []
     return lines + ["", f"Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. "

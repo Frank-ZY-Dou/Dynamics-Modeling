@@ -42,9 +42,9 @@ Every one of them is far below a person who only walks. All were measured by sea
 
 ## The exam: every brain against the same opponent
 
-Sixteen chases against the fixed rules, eight in each role, in version 4 of the 12 m Quad, both robots under `wct_moves_robust_s2`. Nobody
-meets anybody else, so the results of all brains can be laid side by side. [Their cards](../LEADERBOARD.md#the-brains-cards) show them as scores
-([what they mean](SCORING.md#the-card)):
+Sixteen chases against the fixed rules, eight in each role, in version 4 of the 12 m Quad, both robots under `wct_moves_robust_s2`. Everybody has the
+same opponent and the same starts here, so the results of all brains can be laid side by side. [Their cards](../LEADERBOARD.md#the-brains-cards) show them as
+scores ([what they mean](SCORING.md#the-card)):
 
 | brain | overall | chase | run | caught | average chase time | escaped | average time free | own falls | time for an answer | free longer than the rules by |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -52,17 +52,33 @@ meets anybody else, so the results of all brains can be laid side by side. [Thei
 | Qwen4-35B-A3B | **59** | 29 | 89 | 7 of 8 | 21.2 s | 2 of 8 | 26.7 s | 0 | 8.6 s | +5.5 s, p = 0.16 |
 | Claude Sonnet 5.5 | **57** | 20 | 94 | 3 of 8 | 23.9 s | 3 of 8 | 28.1 s | 4 | 3.8 s | +4.2 s, p = 0.25 |
 | Claude Haiku 5.5 | **56** | 23 | 88 | 5 of 8 | 23.1 s | 2 of 8 | 26.5 s | 3 | 4.6 s | +3.3 s, p = 0.31 |
+| Gemini 4 Neon | **55** | 32 | 78 | 7 of 8 | 20.3 s | 0 of 8 | 23.3 s | 1 | 17.0 s | +3.0 s, p = 0.30 |
 | Claude Opus 5.5 | **53** | 20 | 86 | 4 of 8 | 24.0 s | 3 of 8 | 25.8 s | 1 | 6.0 s | +1.7 s, p = 0.56 |
 | Fixed rules | **50** | 28 | 72 | 6 of 8 | 21.7 s | 2 of 8 | 21.7 s | 0 | – | – |
+| gpt-oss-20b | **41** | 16 | 66 | 4 of 8 | 25.2 s | 2 of 8 | 19.7 s | 1 | 14.9 s | −5.4 s, p = 0.32 |
 
-- **All five run better than the rules, and none is proven better over all.** They stay free for 25.8 to 28.5 s on average, the rules for 21.7 s. As
-  chasers they take 21.2 to 24.0 s, the rules 21.7 s. On eight starts no gap is beyond chance (exact test, the least p is 0.08).
-- **The cerebellum costs the brains.** Seven of their nine own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto one of
-  the low platforms there and goes down after 3.3 to 5.8 s (Sonnet 5.5 four times, Haiku 5.5 twice, Qwen3.8-27B once). A chaser that fell tags no one, so each costs the whole 30 s. On
-  the four starts on which Sonnet 5.5 kept its feet it was about as quick as the rules, 17.7 s against 17.4 s. A cerebellum that gets up again, or a brain that goes round
-  the middle, would gain at once.
-- **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.8 s. The simulation waits, so this costs nothing
-  here yet.
+- **Six of the seven stay free longer than they let the rules, gpt-oss-20b does not, and none of it is proven.** They stay free for 19.7 to 28.5 s on average, the rules for 21.7 s. As chasers they take 20.3 to 25.2 s, the rules
+  21.7 s. On eight starts no gap is beyond chance (exact test, the least p is 0.08).
+- **The cerebellum costs the brains.** Eight of their eleven own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto the low
+  platforms there, 0.6 m high, and goes down after 3.3 to 6.9 s (Sonnet 5.5 four times, Haiku 5.5 twice, Qwen3.8-27B once, gpt-oss-20b once). A chaser that fell tags no one, so each costs the whole 30 s.
+  A cerebellum that gets up again, or a brain that goes round the middle, would gain at once.
+- **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.8 s. The simulation waits, so this costs nothing here yet.
+
+## Everyone against everyone
+
+[Who beats whom](../LEADERBOARD.md#who-beats-whom) is one table for the models of all makers: every pair plays 16 chases in version 4 of the 12 m Quad, both robots
+under `wct_moves_robust_s2`. 18 of 28 pairs have met.
+
+- **The order so far**, as ratings fitted to all pairs at once ([Scoring](SCORING.md#everyone-against-everyone)): Qwen3.8-27B +3.5 s, Claude Opus 5.5 +1.3 s, Gemini 4 Neon +1.2 s, Qwen4-35B-A3B +1.0 s, Claude Sonnet 5.5 +0.1 s, Claude Haiku 5.5 −1.6 s, Fixed rules −2.4 s, gpt-oss-20b −3.2 s.
+- **One of the 18 pairs is beyond p = 0.05.** Claude Opus 5.5 stays free 9.1 s longer than gpt-oss-20b (p = 0.031). The others are within chance, and so may this one be: among 18 pairs chance alone makes about one look like that.
+- **Falls decide much of it.** In 60 of these 288 games a robot fell: Haiku 5.5's in 22 of 80, Sonnet 5.5's in 17 of 80, Qwen4-35B-A3B's in 6 of 48, gpt-oss-20b's in 8 of 80, Qwen3.8-27B's in 1 of 32, Opus 5.5's in 2 of 80, Gemini 4 Neon's in 1 of 64, that of the fixed rules in 3 of 112.
+  39 of them are the chaser's on the low platforms in the middle ([above](#the-exam-every-brain-against-the-same-opponent)). That is a weakness of the robot, for from the same start different brains go
+  down at the same spot in the same tenth of a second, Qwen4-35B-A3B, Sonnet 5.5 and Haiku 5.5 alike from start 8 after 3.8 s; but a brain can keep out of it:
+  Claude Opus 5.5 in 40 chases and Gemini 4 Neon in 32 chases never went down there.
+- **Some change their mind more than others.** As chaser gpt-oss-20b moves its goal by more than 3 m from one answer to the next in 18 % of its turns and Qwen4-35B-A3B in 11 %; the other models do so in at most 4 %, and the fixed rules never.
+- **Not a ladder.** One of the 18 triples that have all met goes round in a circle: the fixed rules beat gpt-oss-20b, gpt-oss-20b beats Haiku 5.5 and Haiku 5.5 beats the fixed rules. With gaps this close to chance some circles are to be expected.
+
+Every game can be watched from above on the [project page](https://frank-zy-dou.github.io/projects/RobotWCT/#leaderboard).
 
 ## Results: brains
 
@@ -75,8 +91,8 @@ starts and another cerebellum: match 1 under `wct_moves_robust_s2` ([`policy/`](
 > Both matches were played in version 3 of the arena, which is not the real one in one respect that matters. It had
 > the Sisters, two beams at the west edge, at 1.60 m instead of 1.10 m, so the chaser could walk from the Starter Plate
 > round the west and under them into the arena; a robot passed where a real Sister stands in 20 and 25 of the 48 games.
-> The matches stand as played and replay exactly, but they have not yet been played in version 4
-> ([Arenas](ARENAS.md)).
+> The matches stand as played and replay exactly ([Arenas](ARENAS.md)). In version 4 the three have met again:
+> [everyone against everyone](#everyone-against-everyone).
 
 | brain | margin, match 1 | match 2 | both | caught, as chaser | average chase time | escaped, as evader | average time free |
 |---|---|---|---|---|---|---|---|
