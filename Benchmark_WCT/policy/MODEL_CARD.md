@@ -13,7 +13,7 @@ Apache License 2.0, on motions made with tools under the same licence ([`../NOTI
 
 ## What it is
 
-The network of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) (SVM), retrained. Every 20 ms
+The network of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) (SVM; [Liu et al., 2026](../docs/REFERENCES.md#liu2026)), retrained. Every 20 ms
 it reads ten frames of proprioception (93 numbers each), a 58 x 87 depth image from the head camera, 60 to 80 ms old,
 and one of 15 direction commands, and answers with 29 joint targets. It decides by itself when to step, climb or vault.
 
@@ -31,7 +31,7 @@ and one of 15 direction commands, and answers with 29 joint targets. It decides 
 |---|---|
 | code | SVM's training code at commit `6db2a228973fe1f2b6962bb3fbda704062ad55df`, through [`../training/train_wct.py`](../training/train_wct.py) |
 | recipe | `robust`: SVM's own recipe, with a depth camera without noise, randomized motor gains, and pushes of up to 0.3 m/s every 1 to 3 s |
-| clips | `wct_moves`: SVM's `parkour16` clips with their terrain rebuilt to look and feel like the arena ([`make_clips.py`](../training/make_clips.py)), and moves the released policy lacks, made with PHP's motion matcher ([`php_moves.py`](../training/php_moves.py)) |
+| clips | `wct_moves`: SVM's `parkour16` clips with their terrain rebuilt to look and feel like the arena ([`make_clips.py`](../training/make_clips.py)), and moves the released policy lacks, made with the motion matcher of Perceptive Humanoid Parkour ([Wu et al., 2026](../docs/REFERENCES.md#wu2026)) ([`php_moves.py`](../training/php_moves.py)) |
 | run | seed 2, 100,000 iterations with 4,096 simulated robots, 14.4 h on one A100 80 GB, from scratch |
 
 ## Evaluation

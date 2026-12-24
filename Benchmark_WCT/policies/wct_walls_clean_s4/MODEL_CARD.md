@@ -12,7 +12,7 @@ License 2.0, on motions made with tools under the same licence ([`../../NOTICE`]
 
 ## What it is
 
-The same network and the same interface as [`wct_moves_robust_s2`](../../policy/MODEL_CARD.md): ten frames of
+The same network ([Liu et al., 2026](../../docs/REFERENCES.md#liu2026)) and the same interface as [`wct_moves_robust_s2`](../../policy/MODEL_CARD.md): ten frames of
 proprioception, a 58 x 87 depth image and one of 15 direction commands in, 29 joint targets out, every 20 ms. Either
 policy can drive either robot of a game, and the two can meet in one game, each at the controls of its own robot.
 

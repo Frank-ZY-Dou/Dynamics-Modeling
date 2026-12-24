@@ -4,62 +4,62 @@
    "name": "WCT Quad, version 3",
    "file": "wct_quad_walls",
    "what": "version 3 of the model of World Chase Tag's 12 m arena, superseded: its Sisters stand at 1.60 m, so a robot walks under them from the Starter Plate into the arena, which the real arena does not allow. Kept because matches 1 and 2 were played in it ([what version 4 corrects](arena/README.md#the-wct-quad))",
-   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md)",
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad))",
    "superseded": true
   },
   "quad12": {
    "name": "WCT Quad",
    "file": "wct_quad_v4_walls",
    "what": "the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m; version 4 of its model. The Frontline closes the south to a robot that only walks, so the chaser starts on the floor behind it",
-   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad), the drawings of an installed arena and, for the Sisters, broadcast frames of WCT 4; every number is traced in [`arena/README.md`](arena/README.md)"
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad), the drawings of an installed arena and, for the Sisters, broadcast frames of WCT 4; every number is traced in [`arena/README.md`](arena/README.md) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad), [2020](docs/REFERENCES.md#wct2020))"
   },
   "quad8": {
    "name": "WCT 8 m Quad",
    "file": "wct_quad8_walls",
    "what": "World Chase Tag's small arena, the Compact Quad: 8.1 x 8.1 m; two caged platforms and two frames of long boards, joined into a ring by four beams at about 1.15 m. It is built to be vaulted: a walking robot stays outside the ring, on the floor along its west and south",
-   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py)"
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad); [American Parkour, 2023](docs/REFERENCES.md#apk2023))"
   },
   "wct2021": {
    "name": "WCT Backyard, 2021",
    "file": "wct_2021_walls",
    "what": "the garden arena of World Chase Tag's Backyard Flight Club of 2021: 13.0 x 11.6 m, the 12 m Quad's kit in a layout of its own: two square tables, two towers with a sloping board between them, platforms in cages of tubes, a high beam with a ladder of rails, a row of beams along the hedge. Bars and struts between the structures close ways that an athlete steps through; the floor left to a walking robot is one long way round",
-   "source": "no drawing is public: measured from World Chase Tag's 4K video of the event ([BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80)), 748 readings in 23 frames, boards good to 2 to 3 cm; two frames kept out of the fit are foretold to 2.6 and 5.9 cm; see [`arena/make_wct2021.py`](arena/make_wct2021.py) and [`arena/README.md`](arena/README.md)"
+   "source": "no drawing is public: measured from World Chase Tag's 4K video of the event ([BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80)), 748 readings in 23 frames, boards good to 2 to 3 cm; two frames kept out of the fit are foretold to 2.6 and 5.9 cm; see [`arena/make_wct2021.py`](arena/make_wct2021.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2021](docs/REFERENCES.md#wct2021))"
   },
   "wct2017": {
    "name": "WCT 2 arena, 2017",
    "file": "wct_2017_walls",
    "what": "the arena World Chase Tag built for its second championship (York Hall, London, July 2017): 12.4 x 12.4 m, painted boards on scaffold tubes: a front line of beams, tables, two ramps, a high table with two posts of 2 m, a caged platform. Every structure is something to go round, and the floor is in one piece",
-   "source": "no drawing is public: measured from World Chase Tag's own videos of the event ([WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and three more), 262 readings in seven frames from two camera positions, good to 0.1 to 0.3 m; see [`arena/make_wct2017.py`](arena/make_wct2017.py) and [`arena/README.md`](arena/README.md)"
+   "source": "no drawing is public: measured from World Chase Tag's own videos of the event ([WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and three more), 262 readings in seven frames from two camera positions, good to 0.1 to 0.3 m; see [`arena/make_wct2017.py`](arena/make_wct2017.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2017c](docs/REFERENCES.md#wct2017c), [2018a](docs/REFERENCES.md#wct2018a), [2018b](docs/REFERENCES.md#wct2018b), [2018c](docs/REFERENCES.md#wct2018c))"
   },
   "wct2016": {
    "name": "WCT arena, 2016",
    "file": "wct_2016_walls",
    "what": "the arena of the first Chase Tag championship (\"The Storror Chase Off\", Trinity Buoy Wharf, London, December 2016): 13.5 x 13.0 m, dark boards on tube frames: a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms, two ramps. Every structure is something to go round, and the floor is in one piece",
-   "source": "World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md)"
+   "source": "World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016](docs/REFERENCES.md#wct2016), [2017a](docs/REFERENCES.md#wct2017a), [2017b](docs/REFERENCES.md#wct2017b))"
   },
   "kabaddi": {
    "name": "Kabaddi court",
    "file": "kabaddi_court_walls",
    "what": "the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor",
-   "source": "the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml)"
+   "source": "the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml) ([Wikipedia, 2026](docs/REFERENCES.md#wikipedia2026))"
   },
   "khokho": {
    "name": "Kho-kho field",
    "file": "khokho_court_walls",
    "what": "the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them",
-   "source": "the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml)"
+   "source": "the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml) ([Kho Kho World Cup India 2025, 2024](docs/REFERENCES.md#khokho2024))"
   },
   "parkour": {
    "name": "Parkour park",
    "file": "parkour_park_walls",
    "what": "Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round",
-   "source": "the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml)"
+   "source": "the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml) ([Lappset, no date](docs/REFERENCES.md#lappset))"
   },
   "rmua2022": {
    "name": "RoboMaster 2022 Battlefield",
    "file": "rmua_2022_walls",
    "what": "the field for autonomous ground robots at the RoboMaster 2022 University AI Challenge (Shenzhen, June 2022), 8.08 x 4.48 m with nine fixed blocks, a low perimeter wall that carries a fence of 2 m, and four corner frames",
-   "source": "chapter 2 of the [RoboMaster 2022 University AI Challenge Rules Manual V1.1](https://www.robomaster.com/en-US/resource/pages/announcement/1376) and the 3D model of the field that its page 9 links; what comes from which, and what is chosen here, is in [`arena/make_rmua2022.py`](arena/make_rmua2022.py)"
+   "source": "chapter 2 of the [RoboMaster 2022 University AI Challenge Rules Manual V1.1](https://www.robomaster.com/en-US/resource/pages/announcement/1376) and the 3D model of the field that its page 9 links; what comes from which, and what is chosen here, is in [`arena/make_rmua2022.py`](arena/make_rmua2022.py) ([RoboMaster Organizing Committee, 2022](docs/REFERENCES.md#robomaster2022))"
   }
  },
  "tracks": {
@@ -78,37 +78,72 @@
   "haiku": {
    "name": "Claude Haiku 5.5",
    "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Anthropic](https://www.anthropic.com), model `claude-haiku-5-5`, called through the Claude Code command-line client 2.1.310"
+   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a)), model `claude-haiku-5-5`, called through the Claude Code command-line client 2.1.310",
+   "card": {
+    "code": "HAI",
+    "maker": "Anthropic",
+    "colour": "#35b07a"
+   }
   },
   "sonnet": {
    "name": "Claude Sonnet 5.5",
    "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Anthropic](https://www.anthropic.com), model `claude-sonnet-5-5`, called through the Claude Code command-line client 2.1.310"
+   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026c](docs/REFERENCES.md#anthropic2026c)), model `claude-sonnet-5-5`, called through the Claude Code command-line client 2.1.310",
+   "card": {
+    "code": "SON",
+    "maker": "Anthropic",
+    "colour": "#f27ecb"
+   }
   },
   "opus": {
    "name": "Claude Opus 5.5",
    "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Anthropic](https://www.anthropic.com), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310"
+   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026b](docs/REFERENCES.md#anthropic2026b)), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310",
+   "card": {
+    "code": "OPU",
+    "maker": "Anthropic",
+    "colour": "#ffd166"
+   }
   },
   "neon": {
    "name": "Gemini 4 Neon",
    "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Google](https://deepmind.google/models/gemini/), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1"
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1",
+   "card": {
+    "code": "NEO",
+    "maker": "Google DeepMind",
+    "colour": "#5872d2"
+   }
   },
   "qwen4": {
    "name": "Qwen4-35B-A3B",
    "settings": "`reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
-   "source": "[Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py)"
+   "source": "[Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "QW4",
+    "maker": "Qwen",
+    "colour": "#1db8ce"
+   }
   },
   "qwen38": {
    "name": "Qwen3.8-27B",
    "settings": "`reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
-   "source": "[Qwen](https://huggingface.co/Qwen/Qwen3.8-27B), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0, called through [`examples/openai_player.py`](examples/openai_player.py)"
+   "source": "[Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a)), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "Q38",
+    "maker": "Qwen",
+    "colour": "#a76ef8"
+   }
   },
   "rules": {
    "name": "Fixed rules (the reference brain)",
    "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)",
-   "source": "this repository: [`humanoid/agents.py`](humanoid/agents.py)"
+   "source": "this repository: [`humanoid/agents.py`](humanoid/agents.py)",
+   "card": {
+    "code": "RUL",
+    "maker": "no model",
+    "colour": "#d9d6cf"
+   }
   },
   "seeker": {
    "name": "Seeker (the camera track's reference brain)",
@@ -125,7 +160,7 @@
    "play": "moves-robust-s2",
    "policy": "policy",
    "spot_turns": true,
-   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour)",
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
    "licence": "none chosen yet"
   },
   "wct_walls_clean_s4": {
@@ -136,7 +171,7 @@
    "policy": "policies/wct_walls_clean_s4",
    "spot_turns": true,
    "play": "walls-clean-s4",
-   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour)",
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
    "licence": "none chosen yet"
   },
   "svm_released": {
@@ -147,7 +182,7 @@
    "play": "released",
    "policy": null,
    "spot_turns": false,
-   "source": "the authors of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic): the policy of their web demo, [supervisualmimic.github.io](https://github.com/SuperVisualMimic/supervisualmimic.github.io) at commit `1cbf225`, not changed here",
+   "source": "the authors of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)): the policy of their web demo, [supervisualmimic.github.io](https://github.com/SuperVisualMimic/supervisualmimic.github.io) at commit `1cbf225`, not changed here",
    "licence": "Apache-2.0"
   }
  },
@@ -191,6 +226,27 @@
   {
    "brain": "qwen38",
    "records": "records/qwen38_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "haiku",
+   "records": "records/haiku_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "opus",
+   "records": "records/opus_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "sonnet",
+   "records": "records/sonnet_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12"

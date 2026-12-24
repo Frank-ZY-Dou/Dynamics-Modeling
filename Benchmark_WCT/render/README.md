@@ -10,6 +10,7 @@ model the game was played in, and every number on the picture from the record.
 | 2 | `venue.py` | Blender 4.2 to 4.5 | the hall, materials, lights and camera; one image per recorded state, in Cycles |
 | 3 | `overlay.py` | numpy, Pillow, imageio-ffmpeg | the broadcast graphics, a lens glow and vignette, and the MP4 |
 | | `director.py` | numpy, Pillow | before step 2, if wished: where several cameras stand, a few metres from the robots, and when the film cuts from one to the next |
+| | `cards.py` | numpy, Pillow | the brains' cards from the scores of `benchmark/leaderboard.py --cards`, with a portrait for each |
 | | `orbit.py` | Blender 4.2 to 4.5 | in place of step 2: a camera on a circle round the arena with the robots as they were at one state, or the two robots alone in a studio |
 
 ```bash
@@ -35,8 +36,8 @@ python render/overlay.py --scene runs/scene7 --frames runs/frames7 --film runs/b
 ```
 
 `--g1` takes the MJCF of a Unitree G1 with visual meshes, for example `unitree_g1/g1_mjx.xml` of
-[MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) or `asset_zoo/robots/unitree_g1/xmls/g1.xml` of
-[mjlab](https://github.com/mujocolab/mjlab) (the one used here). The meshes are Unitree's (BSD 3-Clause). The script
+[MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) ([Zakka, Tassa and MuJoCo Menagerie Contributors, 2022](../docs/REFERENCES.md#zakka2022)) or `asset_zoo/robots/unitree_g1/xmls/g1.xml` of
+[mjlab](https://github.com/mujocolab/mjlab) (the one used here; [Zakka et al., 2026](../docs/REFERENCES.md#zakka2026)). The meshes are Unitree's (BSD 3-Clause). The script
 fails unless every link frame and joint of that model equals the recorded robot's, so the shells sit exactly where the
 simulated robot was.
 

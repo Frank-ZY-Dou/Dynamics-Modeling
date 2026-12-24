@@ -24,7 +24,7 @@
   recorded state. <a href="media/benchmark_wct_qwen_g07.mp4?raw=1">Full-quality film</a></sub>
 </p>
 
-Two Unitree G1 humanoids play tag in simulation: one chases, one runs, for 30 seconds, in arenas rebuilt from World Chase
+Two Unitree G1 humanoids ([Unitree Robotics, 2024](docs/REFERENCES.md#unitree2024)) play tag in simulation ([Todorov, Erez and Tassa, 2012](docs/REFERENCES.md#todorov2012)): one chases, one runs, for 30 seconds, in arenas rebuilt from World Chase
 Tag's own. Each robot has a **brain**, the high-level controller that decides where to go, and a **cerebellum**, the
 low-level controller that moves its body. RobotWCT holds one fixed and measures the other.
 
@@ -46,7 +46,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 ## Leaderboard
 
-An entrant has two abilities, in the numbers World Chase Tag gives for its athletes: how often and how fast it catches, how
+An entrant has two abilities, in the numbers World Chase Tag gives for its athletes ([World Chase Tag, 2026a](docs/REFERENCES.md#wct2026a)): how often and how fast it catches, how
 often it escapes and how long it stays free ([Scoring](docs/SCORING.md)). Everybody in this table has met the same opponents, a stand-in for
 an athlete at 15 speeds from standing still to full pace, 1,200 games each in five arenas under the same fixed rules. A chase
 lasts 30 s at most. The human scale sets both abilities between somebody who never moves (0 %) and the athlete at full pace (100 %):
@@ -57,7 +57,7 @@ lasts 30 s at most. The human scale sets both abilities between somebody who nev
 | *a person who only walks, 1.4 m/s* | **36 % (35 to 37)** | 58 % | 17.9 s | 68 % | 22.8 s |
 | `wct_moves_robust_s2` ([`policy/`](policy/MODEL_CARD.md)) | **10 % (9 to 11)** | 16 % | 27.3 s | 40 % | 17.3 s |
 | `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | **8 % (7 to 10)** | 16 % | 27.4 s | 36 % | 16.9 s |
-| Super Visual Mimic's released policy | **0 % (-1 to 1)** | 5 % | 29.3 s | 15 % | 11.6 s |
+| Super Visual Mimic's released policy ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) | **0 % (-1 to 1)** | 5 % | 29.3 s | 15 % | 11.6 s |
 
 The brains on the same cerebellum, `wct_moves_robust_s2`, in the 12 m arena (32 games each, found by search):
 
@@ -71,7 +71,12 @@ The brains on the same cerebellum, `wct_moves_robust_s2`, in the 12 m arena (32 
 
 No language model is ahead of the fixed rules by more than chance yet.
 
-**Language models entered so far:** Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5 and Gemini 4 Neon; Qwen4-35B-A3B and Qwen3.8-27B, which have met the fixed rules and each other but are not on the human scale yet.
+<p align="center">
+  <a href="LEADERBOARD.md#the-brains-cards"><img src="media/cards.webp" width="880" alt="The brains' cards: for each its overall score and its scores for chase, run, thinking speed, valid answers and staying on its feet"></a>
+</p>
+<p align="center"><sub>Every brain takes the same exam, 16 chases against the fixed rules, which have 50 by construction. <a href="docs/SCORING.md#the-card">What the scores mean</a>.</sub></p>
+
+**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)) and Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)); Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)), which have met the fixed rules and each other but are not on the human scale yet.
 
 Every match, every entry's source and the numbers behind them are in
 [`LEADERBOARD.md`](LEADERBOARD.md); what the results mean, and what limits them, in [`docs/RESULTS.md`](docs/RESULTS.md).
@@ -137,6 +142,7 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 | [`docs/ARENAS.md`](docs/ARENAS.md) | every arena and where its measures come from |
 | [`docs/USAGE.md`](docs/USAGE.md) | replays, matches, the camera track, your own model or policy, rendering |
 | [`LEADERBOARD.md`](LEADERBOARD.md) | the board, and every entry's source |
+| [`docs/REFERENCES.md`](docs/REFERENCES.md) | the papers, reports, rules and drawings it all rests on, in full |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | how to enter a brain, a cerebellum or an arena, the rules, and what happens to a pull request |
 | [`benchmark/README.md`](benchmark/README.md) | what a brain is told, the player protocol, the human scale and its limits |
 | [`records/README.md`](records/README.md) · [`arena/README.md`](arena/README.md) · [`render/README.md`](render/README.md) · [`training/README.md`](training/README.md) | the recorded games, the arena models, the films, the training |
@@ -175,6 +181,8 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 An entry that is accepted puts its author on this list: [how to contribute](CONTRIBUTING.md).
 
 ## Citation
+
+What we build on is cited in the text and listed in full in [References](docs/REFERENCES.md). If RobotWCT helps your work:
 
 ```bibtex
 @misc{dou2026robotwct,

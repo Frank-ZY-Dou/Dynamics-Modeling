@@ -96,9 +96,14 @@ python benchmark/human_scale.py --brain NAME --player "NAME=command:..." --cereb
 ```json
 "brains":    {"NAME": {"name": "Full Name 1.0",
                        "source": "[Maker](https://...), model `exact-name` at revision or date, called through ...",
-                       "settings": "effort, temperature, top_p, output limit; tools or none; model calls per answer"}},
+                       "settings": "effort, temperature, top_p, output limit; tools or none; model calls per answer",
+                       "card": {"code": "ABC", "maker": "Maker", "colour": "#12ab9f"}}},
 "reference": [{"brain": "NAME", "records": "records/NAME_vs_rules", "cerebellum": "wct_moves_robust_s2", "track": "global", "arena": "quad12"}]
 ```
+
+The `card` is your livery: three letters and a colour of your own, for [your card](docs/SCORING.md#the-card) and your robot. We render the portrait from one of
+your games. If the model or the method has a paper or a report, cite it in `source`, (Author, year), and add it to [`docs/REFERENCES.md`](docs/REFERENCES.md) in the
+same style.
 
 A round robin goes into `matches`. For a language model keep, beside every game, its calls as `gNN_….calls.jsonl`, one line a call: model, settings,
 seconds, tokens, why it stopped, and what became of a call that failed ([what a record holds](records/README.md)). Then:

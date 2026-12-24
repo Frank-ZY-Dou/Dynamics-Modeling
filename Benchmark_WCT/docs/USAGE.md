@@ -6,7 +6,8 @@ This page: replays, matches, the camera track, a model or a policy of your own, 
 
 ## Quick start
 
-Python 3.11; tested on x86-64 Linux. `fetch_svm.py` needs git and the network once.
+Python 3.11; tested on x86-64 Linux. `fetch_svm.py` needs git and the network once. `requirements.txt` pins MuJoCo
+([Todorov, Erez and Tassa, 2012](REFERENCES.md#todorov2012)), ONNX Runtime, NumPy ([Harris et al., 2020](REFERENCES.md#harris2020)) and Pillow.
 
 ```bash
 pip install -r requirements.txt

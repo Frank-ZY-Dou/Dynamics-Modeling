@@ -1,0 +1,91 @@
+# References
+
+[RobotWCT](../README.md) &nbsp;·&nbsp; [How it works](HOW_IT_WORKS.md) &nbsp;·&nbsp; [Scoring](SCORING.md) &nbsp;·&nbsp; [Arenas](ARENAS.md) &nbsp;·&nbsp; [Leaderboard](../LEADERBOARD.md)
+
+The papers, reports, rules and drawings this benchmark rests on, in Harvard style: in the text (Author, year), here in full. Behind each: what it is used for. The licences of the parts that are included are in [`NOTICE`](../NOTICE).
+
+## Controllers and motions
+
+<a id="liao2026"></a>Liao, Q., Shao, Y., Long, J., Zakka, K., Horowitz, R., Abbeel, P. and Sreenath, K. (2026) 'SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model', *Conference on Robot Learning (CoRL 2026)*. arXiv:2610.28480. Available at: [arxiv.org/abs/2610.28480](https://arxiv.org/abs/2610.28480).<br><sub>Used for the code that Super Visual Mimic builds on.</sub>
+
+<a id="liu2026"></a>Liu, Y., You, H., Yu, X., Yu, E.Y., Ji, Y., Zhang, S., Fan, C. and Abraham, I. (2026) 'Super Visual Mimic: Learning Perceptive Humanoid Control in Hours', arXiv:2612.23596. Available at: [arxiv.org/abs/2612.23596](https://arxiv.org/abs/2612.23596).<br><sub>Used for the training code and the network of our two cerebellums, and the released policy beside them on the board.</sub>
+
+<a id="wu2026"></a>Wu, Z., Huang, X., Yang, L., Zhang, Y., Chen, X., Abbeel, P., Duan, R., Kanazawa, A., Sferrazza, C., Shi, G. and Liu, C.K. (2026) 'Perceptive Humanoid Parkour: Chaining Dynamic Human Skills via Motion Matching', *Robotics: Science and Systems (RSS 2026)*. arXiv:2602.15827. Available at: [arxiv.org/abs/2602.15827](https://arxiv.org/abs/2602.15827).<br><sub>Used for the motions our cerebellums learned from, and the motion matcher that made the turns on the spot.</sub>
+
+## Simulation and software
+
+<a id="harris2020"></a>Harris, C.R. et al. (2020) 'Array programming with NumPy', *Nature*, 585(7825), pp. 357–362. [doi:10.1038/s41586-020-2649-2](https://doi.org/10.1038/s41586-020-2649-2).<br><sub>Used for the arithmetic of the driver, the camera and the pictures.</sub>
+
+<a id="kwon2023"></a>Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C.H., Gonzalez, J., Zhang, H. and Stoica, I. (2023) 'Efficient Memory Management for Large Language Model Serving with PagedAttention', *Proceedings of the 29th Symposium on Operating Systems Principles*, Koblenz, Germany, pp. 611–626. [doi:10.1145/3600006.3613165](https://doi.org/10.1145/3600006.3613165).<br><sub>Used for vLLM, which served the two Qwen models.</sub>
+
+<a id="todorov2012"></a>Todorov, E., Erez, T. and Tassa, Y. (2012) 'MuJoCo: A physics engine for model-based control', *2012 IEEE/RSJ International Conference on Intelligent Robots and Systems*, Vilamoura-Algarve, Portugal, pp. 5026–5033. [doi:10.1109/IROS.2012.6386109](https://doi.org/10.1109/IROS.2012.6386109).<br><sub>Used for the simulator of every game.</sub>
+
+<a id="unitree2024"></a>Unitree Robotics (2024) *unitree_ros: the G1 robot description* [Computer software]. Available at: [github.com/unitreerobotics/unitree_ros](https://github.com/unitreerobotics/unitree_ros).<br><sub>Used for the robot.</sub>
+
+<a id="zakka2026"></a>Zakka, K., Liao, Q., Yi, B., Le Lay, L., Sreenath, K. and Abbeel, P. (2026) 'mjlab: A Lightweight Framework for GPU-Accelerated Robot Learning', arXiv:2601.22074. Available at: [arxiv.org/abs/2601.22074](https://arxiv.org/abs/2601.22074).<br><sub>Used for the framework the policies were trained in, and the robot's visual shells in our films.</sub>
+
+<a id="zakka2022"></a>Zakka, K., Tassa, Y. and MuJoCo Menagerie Contributors (2022) *MuJoCo Menagerie: A collection of high-quality simulation models for MuJoCo* [Computer software]. Available at: [github.com/google-deepmind/mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie).<br><sub>Used for the robot's visual shells, if they are taken from there for a film.</sub>
+
+## Language models
+
+<a id="anthropic2026a"></a>Anthropic (2026a) *System Card: Claude Haiku 5.5*. 7 October. Available at: [anthropic.com/claude-haiku-5-5-system-card](https://www.anthropic.com/claude-haiku-5-5-system-card).<br><sub>Used for a brain on the board.</sub>
+
+<a id="anthropic2026b"></a>Anthropic (2026b) *System Card: Claude Opus 5.5*. 22 September. Available at: [anthropic.com/claude-opus-5-5-system-card](https://www.anthropic.com/claude-opus-5-5-system-card).<br><sub>Used for a brain on the board.</sub>
+
+<a id="anthropic2026c"></a>Anthropic (2026c) *System Card: Claude Sonnet 5.5*. 28 September. Available at: [anthropic.com/claude-sonnet-5-5-system-card](https://www.anthropic.com/claude-sonnet-5-5-system-card).<br><sub>Used for a brain on the board.</sub>
+
+<a id="google2026"></a>Google DeepMind (2026) *Gemini 4 Neon: Model Card*. 18 November. Available at: [deepmind.google/models/model-cards/gemini-4-neon](https://deepmind.google/models/model-cards/gemini-4-neon/).<br><sub>Used for a brain on the board.</sub>
+
+<a id="qwen2026a"></a>Qwen Team (2026a) 'Qwen3.8-Max: A New Bar for Coding and Cowork', August. Available at: [qwen.ai/blog?id=qwen3.8](https://qwen.ai/blog?id=qwen3.8).<br><sub>Used for the report its authors name for Qwen3.8-27B, a brain on the board.</sub>
+
+<a id="qwen2026b"></a>Qwen Team (2026b) *Qwen4-35B-A3B*. Hugging Face, December. Available at: [huggingface.co/Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).<br><sub>Used for a brain on the board.</sub>
+
+## The game and how it is scored
+
+<a id="davis2000"></a>Davis, B., Bull, R., Roscoe, J. and Roscoe, D. (2000) *Physical Education and the Study of Sport*. 4th edn. Mosby. Its norms for the Illinois agility run as given by Topend Sports. Available at: [topendsports.com/testing/norms/illinois.htm](https://www.topendsports.com/testing/norms/illinois.htm) (Accessed: 23 December 2026).<br><sub>Used for the pace of the stand-in for an athlete.</sub>
+
+<a id="efron1979"></a>Efron, B. (1979) 'Bootstrap Methods: Another Look at the Jackknife', *The Annals of Statistics*, 7(1), pp. 1–26. [doi:10.1214/aos/1176344552](https://doi.org/10.1214/aos/1176344552).<br><sub>Used for the intervals of the human scale.</sub>
+
+<a id="fisher1935"></a>Fisher, R.A. (1935) *The Design of Experiments*. Edinburgh: Oliver and Boyd.<br><sub>Used for the exact test that says whether a difference is more than chance.</sub>
+
+<a id="mnih2015"></a>Mnih, V. et al. (2015) 'Human-level control through deep reinforcement learning', *Nature*, 518(7540), pp. 529–533. [doi:10.1038/nature14236](https://doi.org/10.1038/nature14236).<br><sub>Used for the idea of a score set between a player that does nothing and a person.</sub>
+
+<a id="wct2026a"></a>World Chase Tag (2026a) *Chasers*. Available at: [worldchasetag.com/chasers](https://www.worldchasetag.com/chasers) (Accessed: 23 December 2026).<br><sub>Used for the four numbers of an athlete, and how long chases between people last.</sub>
+
+<a id="wct2026b"></a>World Chase Tag (2026b) *World Chase Tag Sporting Regulations: WCT8 Season*. Last updated 20 July 2026. Available at: [worldchasetag.com/the-rulebook](https://www.worldchasetag.com/the-rulebook).<br><sub>Used for the rules of the game, of a match and of a tie.</sub>
+
+## Arenas
+
+<a id="apk2023"></a>American Parkour (2023) 'World Chase Tag Americas Offers New 8 Meter Quad', 24 July. Available at: [americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/).<br><sub>Used for the drawing of the 8 m Quad.</sub>
+
+<a id="khokho2024"></a>Kho Kho World Cup India 2025 (2024) *World Cup Rule Book*. Available at: [khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf).<br><sub>Used for the kho-kho field.</sub>
+
+<a id="lappset"></a>Lappset (no date) *Lappset Parkour Solutions*. Available at: [premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (Accessed: 22 December 2026).<br><sub>Used for the parkour park.</sub>
+
+<a id="robomaster2022"></a>RoboMaster Organizing Committee (2022) *RoboMaster 2022 University AI Challenge Rules Manual, V1.1*. 11 January. Available at: [robomaster.com/en-US/resource/pages/announcement/1376](https://www.robomaster.com/en-US/resource/pages/announcement/1376).<br><sub>Used for the RoboMaster 2022 Battlefield.</sub>
+
+<a id="wikipedia2026"></a>Wikipedia (2026) *Kabaddi*. Available at: [en.wikipedia.org/wiki/Kabaddi](https://en.wikipedia.org/wiki/Kabaddi) (Accessed: 22 December 2026).<br><sub>Used for the kabaddi court, after the International Kabaddi Federation's rules.</sub>
+
+<a id="wct2016"></a>World Chase Tag (2016) *Explanation of Team Chase-Off rules* [Video] 7 November. Available at: [youtube.com/watch?v=_xxfFsWpTuQ](https://www.youtube.com/watch?v=_xxfFsWpTuQ).<br><sub>Used for the plan of the arena of 2016.</sub>
+
+<a id="wct2017a"></a>World Chase Tag (2017a) *Chase Tag Championships - Highlights 2* [Video] 16 January. Available at: [youtube.com/watch?v=syj1OCHD7jc](https://www.youtube.com/watch?v=syj1OCHD7jc).<br><sub>Used for the arena of 2016.</sub>
+
+<a id="wct2017b"></a>World Chase Tag (2017b) *Chase Tag Championship Final: Evasion Compilation* [Video] 1 February. Available at: [youtube.com/watch?v=COJKU8s2pMw](https://www.youtube.com/watch?v=COJKU8s2pMw).<br><sub>Used for the arena of 2016.</sub>
+
+<a id="wct2017c"></a>World Chase Tag (2017c) *WCT 2 - Best Chase Compilation* [Video] 30 July. Available at: [youtube.com/watch?v=JQD8VCk1YMY](https://www.youtube.com/watch?v=JQD8VCk1YMY).<br><sub>Used for the arena of 2017.</sub>
+
+<a id="wct2018a"></a>World Chase Tag (2018a) *WCT 2 - Match 2 - Blacklist v Super Hunters* [Video] 17 February. Available at: [youtube.com/watch?v=B7enw5abAxQ](https://www.youtube.com/watch?v=B7enw5abAxQ).<br><sub>Used for the arena of 2017.</sub>
+
+<a id="wct2018b"></a>World Chase Tag (2018b) *WCT 2 - Match 3 - UGen v Fluidity* [Video] 29 March. Available at: [youtube.com/watch?v=NNWmfR43i_A](https://www.youtube.com/watch?v=NNWmfR43i_A).<br><sub>Used for the arena of 2017.</sub>
+
+<a id="wct2018c"></a>World Chase Tag (2018c) *WCT 2 - Match 4 - Super Hunters v PK Monsters* [Video] 26 August. Available at: [youtube.com/watch?v=D28gAjgfK3s](https://www.youtube.com/watch?v=D28gAjgfK3s).<br><sub>Used for the arena of 2017.</sub>
+
+<a id="wct2020"></a>World Chase Tag (2020) *WCT 4 - Best Chase Competition* [Video] 8 January. Available at: [youtube.com/watch?v=DYREcoSsHkc](https://www.youtube.com/watch?v=DYREcoSsHkc).<br><sub>Used for the 12 m Quad.</sub>
+
+<a id="wct2021"></a>World Chase Tag (2021) *[BYFC] - 1v1 Parkour Tag Finals* [Video] 14 September. Available at: [youtube.com/watch?v=hYAtiX-8p80](https://www.youtube.com/watch?v=hYAtiX-8p80).<br><sub>Used for the garden arena of 2021.</sub>
+
+<a id="wctquad"></a>World Chase Tag (no date) *The Quad*. Available at: [worldchasetag.com/quad](https://www.worldchasetag.com/quad) (Accessed: 22 December 2026).<br><sub>Used for the specification of the 12 m Quad.</sub>
+
+## The project page
+
+<a id="chen2026"></a>Chen, T. et al. (2026) 'RoboDojo: A Unified Sim-and-Real Benchmark for Comprehensive Evaluation of Generalist Robot Manipulation Policies', arXiv:2607.04434. Available at: [arxiv.org/abs/2607.04434](https://arxiv.org/abs/2607.04434).<br><sub>Used for the page that inspired ours.</sub>

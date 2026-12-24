@@ -19,19 +19,19 @@ Three more are grounds of other kinds, two of them open, where running and turni
 
 | arena | `--arena` | what it is in the world | size | source |
 |---|---|---|---|---|
-| **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: open floor | 13 x 10 m | the International Kabaddi Federation's rules, as given in Wikipedia ([`arena/kabaddi_court.xml`](../arena/kabaddi_court.xml)) |
-| **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: open floor and two posts | 22 x 16 m | the World Cup's rule book and its layout drawing ([`arena/khokho_court.xml`](../arena/khokho_court.xml)) |
-| **Parkour park** | `parkour` | a maker's example area of parkour equipment, Lappset's Parkour S: a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls | 13 x 10 m | the maker's data sheets for every size, the plan in its brochure for the places ([`arena/parkour_park.xml`](../arena/parkour_park.xml)) |
-| **RoboMaster 2022 Battlefield** | `rmua2022` | the field of the RoboMaster 2022 University AI Challenge, built for matches of autonomous ground robots: nine fixed blocks 0.15 to 0.40 m high inside a wall 0.20 m high that carries a fence of 2 m | 8.08 x 4.48 m | the organizers' rules manual, chapter 2, with its dimensioned drawings, and the 3D model the manual links ([`arena/make_rmua2022.py`](../arena/make_rmua2022.py)) |
+| **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: open floor | 13 x 10 m | the International Kabaddi Federation's rules, as given in Wikipedia ([Wikipedia, 2026](REFERENCES.md#wikipedia2026)) ([`arena/kabaddi_court.xml`](../arena/kabaddi_court.xml)) |
+| **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: open floor and two posts | 22 x 16 m | the World Cup's rule book and its layout drawing ([Kho Kho World Cup India 2025, 2024](REFERENCES.md#khokho2024)) ([`arena/khokho_court.xml`](../arena/khokho_court.xml)) |
+| **Parkour park** | `parkour` | a maker's example area of parkour equipment, Lappset's Parkour S: a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls | 13 x 10 m | the maker's data sheets for every size, the plan in its brochure for the places ([Lappset, no date](REFERENCES.md#lappset)) ([`arena/parkour_park.xml`](../arena/parkour_park.xml)) |
+| **RoboMaster 2022 Battlefield** | `rmua2022` | the field of the RoboMaster 2022 University AI Challenge, built for matches of autonomous ground robots: nine fixed blocks 0.15 to 0.40 m high inside a wall 0.20 m high that carries a fence of 2 m | 8.08 x 4.48 m | the organizers' rules manual, chapter 2, with its dimensioned drawings, and the 3D model the manual links ([RoboMaster Organizing Committee, 2022](REFERENCES.md#robomaster2022)) ([`arena/make_rmua2022.py`](../arena/make_rmua2022.py)) |
 
 World Chase Tag's own footage of its arenas: the 12 m Quad in
-[WCT 4 - Best Chase Competition](https://www.youtube.com/watch?v=DYREcoSsHkc), the garden arena of 2021 in
-[BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80), the arena of 2017 in
-[WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and the
-[WCT 2 - Best Chase Compilation](https://www.youtube.com/watch?v=JQD8VCk1YMY), the arena of 2016 in the
-[Chase Tag Championship Final: Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw) and, drawn as a plan
-by World Chase Tag itself, in [Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ). For
-the 8 m Quad the source is its licensee's drawing.
+[WCT 4 - Best Chase Competition](https://www.youtube.com/watch?v=DYREcoSsHkc) ([World Chase Tag, 2020](REFERENCES.md#wct2020)), the garden arena of 2021 in
+[BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80) ([World Chase Tag, 2021](REFERENCES.md#wct2021)), the arena of 2017 in
+[WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) ([World Chase Tag, 2018c](REFERENCES.md#wct2018c)) and the
+[WCT 2 - Best Chase Compilation](https://www.youtube.com/watch?v=JQD8VCk1YMY) ([World Chase Tag, 2017c](REFERENCES.md#wct2017c)), the arena of 2016 in the
+[Chase Tag Championship Final: Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw) ([World Chase Tag, 2017b](REFERENCES.md#wct2017b)) and, drawn as a plan
+by World Chase Tag itself, in [Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ) ([World Chase Tag, 2016](REFERENCES.md#wct2016)). For
+the 8 m Quad the source is its licensee's drawing ([American Parkour, 2023](REFERENCES.md#apk2023)).
 
 **The 12 m Quad is in its fourth version.** Version 3, in which matches 1 and 2 were played, had the Sisters, the two
 beams at the west edge, at 1.60 m and 0.8 to 1.1 m too far south: one reading on a drawing was wrong. Broadcast frames

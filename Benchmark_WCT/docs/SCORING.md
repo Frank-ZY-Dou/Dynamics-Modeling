@@ -22,7 +22,7 @@ fall counted for neither side.)
 ## Two abilities
 
 Every entrant chases and runs, on the same starts, and is judged in both. The four numbers are those that
-[World Chase Tag gives for its athletes](https://www.worldchasetag.com/chasers):
+World Chase Tag gives for its athletes ([World Chase Tag, 2026a](REFERENCES.md#wct2026a)):
 
 | | how often | how long |
 |---|---|---|
@@ -44,17 +44,42 @@ A short chase may only mean a weak evader. So nobody is judged by whom it happen
 
 **The margin** makes one number of the two abilities: average time free less average chase time, in other words how much longer an
 entrant stays free than it lets the others. Entrants of a match are ordered by it. It is the official Sudden Death, which the longer
-total time free decides ([rulebook](https://www.worldchasetag.com/the-rulebook) 1.1.7), played over many chases. The count goes beside it:
-**evasion difference**, evasions made less evasions allowed, by which World Chase Tag orders teams that are level in a group (8.3.1).
+total time free decides ([World Chase Tag, 2026b](REFERENCES.md#wct2026b), section 1.1.7), played over many chases. The count goes beside it:
+**evasion difference**, evasions made less evasions allowed, by which World Chase Tag orders teams that are level in a group (section 8.3.1).
 Scored as an official match of 16 chases, an evasion is a point, and at equal points the longer total time free wins.
 
 **Is a difference more than chance?** Each start gives one number: how much longer the one stayed free than the other when they exchanged roles. If
-it made no difference who ran, every such number could as well have the other sign. All ways to set the signs are tried, and p is the
+it made no difference who ran, every such number could as well have the other sign. All ways to set the signs are tried, as in a randomization test ([Fisher, 1935](REFERENCES.md#fisher1935)), and p is the
 share in which the mean lies at least as far from zero ([`benchmark/scoring.py`](../benchmark/scoring.py)). Unlike an interval drawn from eight starts this is exact,
 however few there are. Two entrants are called level when p is above 0.05.
 
 World Chase Tag does not rank its athletes one by one; its teams have an Elo rating. A rating needs entrants that have met, if only
 through others, and ours fall into groups that have not. Until they do, the human scale is what compares everyone.
+
+## The card
+
+Every brain that has taken the exam, the 16 chases against the fixed rules, has a card with scores from 0 to 100. Everyone meets the same
+opponent there from the same starts, so the cards can be laid side by side.
+
+| score | what it is | 0 | 100 |
+|---|---|---|---|
+| **chase** | the share of the 30 s it saves as chaser: 1 − average chase time / 30 s | catches nobody | would tag at once |
+| **run** | the share of the 30 s it stays free as evader: average time free / 30 s | caught at once | never caught |
+| **overall** | the mean of the two | | |
+| **thinking speed** | the speed of a live game that its median answer reaches: 0.5 s, the time between two answers, over the time it takes | far too slow to play live | answers within 0.5 s |
+| **valid answers** | the share of its turns with an answer that can be read | none | all |
+| **on its feet** | the share of its chases in which its own robot did not fall | fell in every one | never fell |
+
+- **Overall orders the brains as the margin does**: it is 50 plus the margin as a share of the clock, 50 points for 30 s. The fixed rules
+  meet themselves, so they have 50 by construction, and a brain above 50 is better than they are.
+- **Nothing is hidden in the overall.** Thinking speed, valid answers and falls stand beside it: what they cost on the clock is in chase and run
+  already.
+- **Mind the low end.** An evader that only stands still gets 42 for its run, because the chaser needs 12.7 s to reach it on average. The fixed
+  rules get 28 and 72, the marks on the bars.
+- **Eight starts are few.** Cards that lie a few points apart are not settled: the exact test beside the matches says which are.
+
+`python benchmark/leaderboard.py --cards cards.json` writes the numbers, [`render/cards.py`](../render/cards.py) draws the pictures. The robot on a card wears the colour
+its brain has on the board, in a stride it took in one of its own recorded games.
 
 ## How the board is checked
 
@@ -74,8 +99,8 @@ the same order:
 
 | | World Chase Tag | here | why, and what hangs on it |
 |---|---|---|---|
-| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 587 of 656 recorded games a robot stepped over the line, and the line would have decided 233 of them otherwise (36 %) |
-| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 176 of 248 tags were made with an arm |
+| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 632 of 704 recorded games a robot stepped over the line, and the line would have decided 254 of them otherwise (36 %) |
+| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 192 of 274 tags were made with an arm |
 | **the time** | 20 s | 30 s | the robots run at about a third of an athlete's speed |
 | **a fall** | the athlete gets up | the robot is out | no policy here gets up again |
 | **the start** | the chaser on the Starter Plate | in the 12 m Quad on the floor behind the Frontline | a robot that only walks cannot vault the Frontline |

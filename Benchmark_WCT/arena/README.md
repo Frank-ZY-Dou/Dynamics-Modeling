@@ -137,7 +137,7 @@ frame across their ends stand in the west.
 | `measure/views.py` | the fit itself: cameras, boards and tubes as named numbers, least squares on the pixels; numpy only |
 
 **No drawing of it is public; it is measured from the event's video**,
-[BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80) on World Chase Tag's channel, at
+[BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80) ([World Chase Tag, 2021](../docs/REFERENCES.md#wct2021)) on World Chase Tag's channel, at
 3840 x 2160. That footage is far better to measure from than that of 2016 and 2017: a small camera on a pole follows
 the players a good 3 m above the ground, on every side of the arena, and a camera on a stand films along the ground. 748
 pixels in 23 frames are fitted together, 25 boards with their turns, the tubes and every camera at once.
@@ -212,7 +212,8 @@ the west side) and lies on the structures there; one pole's foot was 0.4 m off a
 The frames themselves are World Chase Tag's and are not in this folder; the readings name the video and the second
 of each: [WCT 2 - Match 2](https://www.youtube.com/watch?v=B7enw5abAxQ),
 [Match 3](https://www.youtube.com/watch?v=NNWmfR43i_A), [Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and the
-[Best Chase Compilation](https://www.youtube.com/watch?v=JQD8VCk1YMY). One frame of the compilation shows the arena
+[Best Chase Compilation](https://www.youtube.com/watch?v=JQD8VCk1YMY)
+([World Chase Tag, 2018a](../docs/REFERENCES.md#wct2018a), [2018b](../docs/REFERENCES.md#wct2018b), [2018c](../docs/REFERENCES.md#wct2018c), [2017c](../docs/REFERENCES.md#wct2017c)). One frame of the compilation shows the arena
 on another day, without the high table and with one more table near the front line: only what the match frames
 confirm is taken from it. Not modelled: the banked border (the floor is flat to the lines, which are where the border
 begins), banners, the sandbags under the tables, and the plank that lay on the west one of the two long rails from the
@@ -247,7 +248,7 @@ of the north-west with its rails.
 | `measure/views.py` | the fit: cameras and the arena's coordinates as named numbers, least squares on the pixels; numpy only |
 
 **World Chase Tag drew this arena itself**, as a plan without measures, in
-[Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ) (November 2016). That drawing says
+[Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ) ([World Chase Tag, 2016](../docs/REFERENCES.md#wct2016)). That drawing says
 what stands where; every part of it is in the file but one beam in the south-east, which the footage of the event does
 not show. The measures come from the footage: pixels read by hand in seven frames from four camera places, the camera
 high behind the start (four frames, at different turns and zooms), a hand-held camera low in the south-west, another
@@ -282,7 +283,7 @@ the same kit measured in the arena of 2017. With it the two long beams whose end
 eighth that the fit had not used, and lies on the structures there. The frames themselves are World Chase Tag's and
 are not in this folder; the readings name the video and the second of each:
 [Chase Tag Championship Final: Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw) and
-[Chase Tag Championships - Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc). Not modelled: the fittings, the
+[Chase Tag Championships - Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc) ([World Chase Tag, 2017b](../docs/REFERENCES.md#wct2017b), [2017a](../docs/REFERENCES.md#wct2017a)). Not modelled: the fittings, the
 sandbags under the tables, the hall. No line marked where the arena ended: the file takes the floor as 13.5 x 13.0 m,
 a rectangle close round the outermost structures, as World Chase Tag's drawing frames the arena, and draws no line
 there.
@@ -337,7 +338,7 @@ is at the centre, x east along the long side, y north, z up.
 
 The two sources belong to DJI / RoboMaster. Chapter 2 of the
 [RoboMaster 2022 University AI Challenge Rules Manual V1.1](https://terra-1-g.djicdn.com/b2a076471c6c4b72b574a977334d3e05/RoboMaster%E8%B5%9B%E5%8A%A1%E8%B5%84%E6%96%99%E6%96%87%E4%BB%B6%E5%A4%B9/RoboMaster%202022%20University%20AI%20Challenge%20Rules%20Manual%20%20V1.1%20(20220111).pdf)
-(11 January 2022) gives nominal dimensions with a tolerance of ±5%. Page 9 links the
+([RoboMaster Organizing Committee, 2022](../docs/REFERENCES.md#robomaster2022)) gives nominal dimensions with a tolerance of ±5%. Page 9 links the
 [RMUA 2022 Battlefield 3D Model](https://terra-1-g.djicdn.com/b2a076471c6c4b72b574a977334d3e05/RoboMaster%E8%B5%9B%E5%8A%A1%E8%B5%84%E6%96%99%E6%96%87%E4%BB%B6%E5%A4%B9/RM2022/RMUA%202022%E5%9C%BA%E5%9C%B0%E4%B8%89%E7%BB%B4%E6%A8%A1%E5%9E%8B-0917.stp)
 (STEP, `00-AI1702-ZONGZHUANG_ASM`, 17 September 2021).
 

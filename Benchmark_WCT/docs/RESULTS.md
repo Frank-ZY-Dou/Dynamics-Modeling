@@ -2,7 +2,7 @@
 
 [RobotWCT](../README.md) &nbsp;·&nbsp; [How it works](HOW_IT_WORKS.md) &nbsp;·&nbsp; [Scoring](SCORING.md) &nbsp;·&nbsp; [Arenas](ARENAS.md) &nbsp;·&nbsp; [Usage](USAGE.md) &nbsp;·&nbsp; [Leaderboard](../LEADERBOARD.md)
 
-This page: how far the robots are from people, and the matches between brains and between cerebellums, with what limits them.
+This page: how far the robots are from people, the exam of the brains, and the matches between brains and between cerebellums, with what limits them.
 
 ## How far from people
 
@@ -39,6 +39,30 @@ Every one of them is far below a person who only walks. All were measured by sea
 | Fixed rules | **11.1 % (9.6 to 12.6)** | 6 % (2 to 8) | 16 % (12 to 22) | – |
 | Claude Opus 5.5 | **9.5 % (8.1 to 11.5)** | 6 % (2 to 10) | 13 % (6 to 21) | -1.5 (-3.2 to +0.0) |
 | Claude Haiku 5.5 | **9.4 % (4.3 to 13.7)** | 6 % (2 to 8) | 13 % (6 to 21) | -1.7 (-5.5 to +1.4) |
+
+## The exam: every brain against the same opponent
+
+Sixteen chases against the fixed rules, eight in each role, in version 4 of the 12 m Quad, both robots under `wct_moves_robust_s2`. Nobody
+meets anybody else, so the results of all brains can be laid side by side. [Their cards](../LEADERBOARD.md#the-brains-cards) show them as scores
+([what they mean](SCORING.md#the-card)):
+
+| brain | overall | chase | run | caught | average chase time | escaped | average time free | own falls | time for an answer | free longer than the rules by |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3.8-27B | **62** | 29 | 95 | 6 of 8 | 21.4 s | 5 of 8 | 28.5 s | 1 | 61.7 s | +7.1 s, p = 0.08 |
+| Qwen4-35B-A3B | **59** | 29 | 89 | 7 of 8 | 21.2 s | 2 of 8 | 26.7 s | 0 | 8.6 s | +5.5 s, p = 0.16 |
+| Claude Sonnet 5.5 | **57** | 20 | 94 | 3 of 8 | 23.9 s | 3 of 8 | 28.1 s | 4 | 3.8 s | +4.2 s, p = 0.25 |
+| Claude Haiku 5.5 | **56** | 23 | 88 | 5 of 8 | 23.1 s | 2 of 8 | 26.5 s | 3 | 4.6 s | +3.3 s, p = 0.31 |
+| Claude Opus 5.5 | **53** | 20 | 86 | 4 of 8 | 24.0 s | 3 of 8 | 25.8 s | 1 | 6.0 s | +1.7 s, p = 0.56 |
+| Fixed rules | **50** | 28 | 72 | 6 of 8 | 21.7 s | 2 of 8 | 21.7 s | 0 | – | – |
+
+- **All five run better than the rules, and none is proven better over all.** They stay free for 25.8 to 28.5 s on average, the rules for 21.7 s. As
+  chasers they take 21.2 to 24.0 s, the rules 21.7 s. On eight starts no gap is beyond chance (exact test, the least p is 0.08).
+- **The body costs the brains.** Seven of their nine own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto one of
+  the low platforms there and goes down after 3.3 to 5.8 s (Sonnet 5.5 four times, Haiku 5.5 twice, Qwen3.8-27B once). A chaser that fell tags no one, so each costs the whole 30 s. On
+  the four starts on which Sonnet 5.5 kept its feet it was about as quick as the rules, 17.7 s against 17.4 s. A cerebellum that gets up again, or a brain that goes round
+  the middle, would gain at once.
+- **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.8 s. The simulation waits, so this costs nothing
+  here yet.
 
 ## Results: brains
 
@@ -96,7 +120,7 @@ same seeds, are [`records/tables/match1_wct_arena.md`](../records/tables/match1_
 When they exchange roles with the fixed rules, Qwen3.8-27B stays free 7.1 s longer than they do (p = 0.08) and Qwen4-35B-A3B 5.5 s (p = 0.16);
 between the two it is 1.4 s (p = 0.56). On eight starts none of this is beyond chance. Nearly
 every turn without an answer is one in which the thinking reached the limit of 16,384 tokens. The Qwen models have not
-met the Claude models, so the two groups are not ranked together.
+met the Claude models, so the two groups are not ranked together; [the exam](#the-exam-every-brain-against-the-same-opponent) sets them side by side.
 
 <p align="center">
   <a href="../media/benchmark_wct_g34.mp4?raw=1"><img src="../media/tag_g34_t18.80s.jpg" width="880" alt="Close view of the tag: the red robot reaches the blue robot"></a>

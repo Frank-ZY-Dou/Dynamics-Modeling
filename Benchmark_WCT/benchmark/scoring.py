@@ -39,6 +39,7 @@ from itertools import combinations, product
 from pathlib import Path
 
 DRAWS = 20000
+STEP = 0.5                                                  # seconds between two answers of a game
 LIMIT = 30.0                                                # seconds; World Chase Tag's chases last 20, for people
 
 
@@ -76,6 +77,24 @@ def profiles(games, limit=LIMIT):
     names = sorted({n for key in games for n in key[:2]})
     made = {n: profile([g for k, g in games.items() if k[0] == n], [g for k, g in games.items() if k[1] == n], limit) for n in names}
     return dict(sorted(made.items(), key=lambda item: order(item[1])))
+
+
+def card(p, seconds=None, turns=None, invalid=0, limit=LIMIT):
+    """The scores on an entrant's card, 0 to 100, from its profile in the reference match, where everyone plays the same opponent.
+
+    chase       the share of the clock it saves as chaser: 0 catches nobody
+    run         the share of the clock it stays free as evader: 100 is never caught, and one that only stands gets 42
+    overall     the mean of the two, which is 50 and its margin as a share of the clock: the opponent itself has 50
+    thinking    the speed of a live game that its median answer reaches: 100 answers within the STEP between two answers
+    answers     turns with a valid answer
+    footing     games in which its own robot kept its feet
+
+    seconds: its median time for an answer, 0 for a program that needs none worth naming; None: not known."""
+    chase, run = 100 * (1 - p["chase_time"] / limit), 100 * p["free_time"] / limit
+    return {"overall": round((chase + run) / 2), "chase": round(chase), "run": round(run),
+            "thinking": None if seconds is None else 100 if seconds <= STEP else max(1, round(100 * STEP / seconds)),
+            "answers": round(100 * (1 - invalid / turns)) if turns else None,
+            "footing": round(100 * (1 - p["own_falls"] / (p["chases"] + p["runs"])))}
 
 
 def order(p):

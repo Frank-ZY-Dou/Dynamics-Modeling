@@ -69,6 +69,32 @@ def rows_of(games):
     return rows
 
 
+def cards(entered):
+    """The brains' cards, best first: what each scores in the reference match with global information, in the arena of the
+    present version, the reference brain against itself included.  A brain that has not played it has none."""
+    arenas = entered.get("arenas", {})
+    head = next((k for k in arenas if not arenas[k].get("superseded")), None)
+    made = []
+    for entry in entered["reference"]:
+        brain = entered["brains"][entry["brain"]]
+        if entry["track"] != "global" or entry.get("arena") != head or "card" not in brain:
+            continue
+        row = next(r for r in rows_of(analyse.load([str(ROOT / entry["records"])])) if r["brain"] == entry["brain"])
+        turns = 0
+        for path in sorted((ROOT / entry["records"]).glob("g*.decisions.jsonl")):
+            chaser, evader = path.name.split(".")[0].split("_", 1)[1].rsplit("_seed", 1)[0].split("_vs_")
+            side = "chaser" if chaser == entry["brain"] else "evader"
+            turns += sum(json.loads(line)["player"] == side for line in path.open())
+        made.append({"name": entry["brain"], **brain["card"], "title": brain["name"], **scoring.card(row, row["seconds"], turns, row["invalid"]),
+                     "facts": {**row, "turns": turns}, "records": entry["records"]})
+    rules = entered["brains"]["rules"]
+    folder = f"{next(iter(entered['cerebellums'].values()))['data']}/{head}"
+    base = baseline(folder, REFERENCE_SEEDS, arenas[head]["file"].removesuffix("_walls")).get("walls") if head else None
+    if base and "card" in rules:
+        made.append({"name": "rules", **rules["card"], "title": rules["name"], **scoring.card(base[3], 0.0, 1), "facts": {**base[3], "seconds": None}, "records": folder})
+    return sorted(made, key=lambda c: scoring.order(c["facts"]))
+
+
 def duel_rows(games):
     """The same for every competitor of a match between low-level controllers."""
     rows = []
@@ -317,6 +343,16 @@ def tables(entered):
             lines.append(f"| **{label(entry['brain'])}** | {cerebellums[entry['cerebellum']]['name']} | {settings(entry['brain'])} | {four(row)} | "
                          f"{row['own_falls']} | [`{entry['records']}`]({entry['records']}){elsewhere} |")
         lines.append("")
+        if key == "global" and cards(entered):
+            cell = lambda v: "–" if v is None else str(v)
+            lines += ["### The brains' cards", "",
+                      f"<p align=\"center\"><img src=\"media/cards.webp\" width=\"880\" alt=\"{'; '.join(c['title'].split(' (')[0] + ' ' + str(c['overall']) for c in cards(entered))}\"></p>", "",
+                      "The match above as scores of 100, one card a brain. Overall is the mean of chase and run: the fixed rules, whom "
+                      "everyone plays, have 50 by construction. [What each score means](docs/SCORING.md#the-card).", "",
+                      "| brain | overall | chase | run | thinking speed | valid answers | on its feet |", "|---|---|---|---|---|---|---|"]
+            for c in cards(entered):
+                lines.append(f"| **{c['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {cell(c['thinking'])} | {cell(c['answers'])} | {c['footing']} |")
+            lines.append("")
     lines.pop()
     lines += ["", "## Cerebellums", "",
               "The low-level controllers. A cerebellum is measured in two ways: alone, with the reference brain on both sides, and "
@@ -393,7 +429,12 @@ def by_the_line(entered, place):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--cards", metavar="CARDS.json", help="write what stands on the brains' cards, for render/cards.py")
     args = parser.parse_args()
+    if args.cards:
+        Path(args.cards).write_text(json.dumps(cards(json.loads((ROOT / "leaderboard.json").read_text())), indent=1, ensure_ascii=False) + "\n")
+        print("wrote", args.cards)
+        return 0
     page = ROOT / "LEADERBOARD.md"
     text = page.read_text()
     if START not in text or END not in text:

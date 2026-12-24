@@ -7,7 +7,7 @@ This page: what is measured, the two layers and the two tracks, and what happens
 ## What it measures
 
 A game puts two copies of the same robot in a 12 x 12 m arena of platforms, beams and tube frames, the layout of World
-Chase Tag. There an athlete starts on the Starter Plate and vaults the Frontline. A robot that only walks cannot, so
+Chase Tag ([World Chase Tag, 2026b](REFERENCES.md#wct2026b)). There an athlete starts on the Starter Plate and vaults the Frontline. A robot that only walks cannot, so
 here the chaser starts on the floor behind the Frontline; it has 30 s to touch the evader.
 
 Each robot is run by two controllers, and either one can be what is tested. Its **brain**, the high-level controller,
@@ -59,8 +59,9 @@ There are two tracks, by what a brain is given:
 
 Every brain and every cerebellum is listed with its source: who makes the model and how it was called, who trained the
 policy and with what ([entries and their sources](../LEADERBOARD.md#entries-and-their-sources)). So far the brains are
-Anthropic's Claude models, Google's Gemini models, two open-weight Qwen models and two programs of this repository;
-the cerebellums are two policies trained here with Super Visual Mimic's training code, and the policy its authors released.
+three Claude models ([Anthropic, 2026a](REFERENCES.md#anthropic2026a), [2026b](REFERENCES.md#anthropic2026b), [2026c](REFERENCES.md#anthropic2026c)), Gemini 4 Neon ([Google DeepMind, 2026](REFERENCES.md#google2026)), two open-weight Qwen models
+([Qwen Team, 2026a](REFERENCES.md#qwen2026a), [2026b](REFERENCES.md#qwen2026b)) and two programs of this repository; the cerebellums are two policies trained here with the training code
+of Super Visual Mimic ([Liu et al., 2026](REFERENCES.md#liu2026)), and the policy its authors released.
 
 [`LEADERBOARD.md`](../LEADERBOARD.md) keeps the board of both layers. For brains: the matches between them under each
 cerebellum, and a reference match against the fixed rules that any brain can play offline. For cerebellums: each one
@@ -78,7 +79,7 @@ records replay.
 | **brain** (the player) | reads the rules and the map once, then one observation every 0.5 s; answers `{"go": [x, y]}`, `{"go": [x, y], "gait": "walk"}` or `{"stand": true}` | [`benchmark/brief.py`](../benchmark/brief.py), [`humanoid/agents.py`](../humanoid/agents.py) |
 | driver | plans the way round the obstacles on a floor map, chooses walking or running, and climbs only where it has proven a crossing | [`humanoid/navigate.py`](../humanoid/navigate.py), [`humanoid/doors.py`](../humanoid/doors.py) |
 | **cerebellum** (the controller) | a depth-sensing policy, one for each robot ([`policy/`](../policy/MODEL_CARD.md) unless another is named), turns a direction command into 29 joint targets at 50 Hz | [`humanoid/svm.py`](../humanoid/svm.py) |
-| simulation | both robots in one MuJoCo world, each seeing the other in its depth image | [`humanoid/svm.py`](../humanoid/svm.py), [`arena/`](../arena) |
+| simulation | both robots in one MuJoCo world ([Todorov, Erez and Tassa, 2012](REFERENCES.md#todorov2012)), each seeing the other in its depth image | [`humanoid/svm.py`](../humanoid/svm.py), [`arena/`](../arena) |
 | referee | a touch is a tag; 30 s without one is an escape; a robot that falls loses; the line is not judged ([Scoring](SCORING.md)) | [`humanoid/game.py`](../humanoid/game.py) |
 
 A model sees, every turn: the time, both robots' positions, headings, speeds and footing, where its last answer is
@@ -89,7 +90,7 @@ or joint states. A point too close to an obstacle is moved clear of it, and the 
 
 With Super Visual Mimic's released policy, 50 of 64 games between the fixed rules ended in a fall once the arena, then
 in its version 3, had its boundary walls. A benchmark of decisions cannot be decided by falls. So the policy was
-retrained on clips made for the arena, with turns on the spot added, and the driver crosses a platform only where it
+retrained on clips made for the arena, with turns on the spot added by motion matching ([Wu et al., 2026](REFERENCES.md#wu2026)), and the driver crosses a platform only where it
 succeeded at least 90 % of the time in 24 trials from anywhere. In version 4 of the arena (the same games in version 3
 are in the two model cards):
 

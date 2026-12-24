@@ -62,7 +62,7 @@ is the robot's, carried along, so that a touch is a touch between the same two s
 runs at 4 m/s over the floor and crosses platforms, boards and frames at half of that, which no robot here can. 4 m/s is
 the pace of an excellent run round obstacles in a space of the arena's size: the Illinois agility course, about 60 m
 round cones, in 15 s (below 15.2 s is rated excellent for men:
-[norms](https://www.topendsports.com/testing/norms/illinois.htm), from Davis et al., 2000). As chaser it takes the
+[norms](https://www.topendsports.com/testing/norms/illinois.htm), [Davis et al., 2000](../docs/REFERENCES.md#davis2000)). As chaser it takes the
 quickest way to the robot; as evader it goes where it stays safe the longest. It stops only on floor that a robot can
 reach.
 
@@ -71,14 +71,14 @@ World Chase Tag's five arenas: 1,200 games an entrant, 30 s each. A tag as chase
 loses.
 
 **The score.** For each role, the area under the share of games won over the opponent's speed is the mean speed of the
-fastest athlete the entrant still beats. It is set between two entrants that play the same field: 0 % is a stand-in
+fastest athlete the entrant still beats. As the human-normalized scores of video games are ([Mnih et al., 2015](../docs/REFERENCES.md#mnih2015)), it is set between two entrants that play the same field: 0 % is a stand-in
 that never moves, 100 % the stand-in at full pace. The score is the mean of the two roles, with a 95 % interval from
-drawing the starts again.
+drawing the starts again ([Efron, 1979](../docs/REFERENCES.md#efron1979)).
 
 **Does it play like a person?** Its legs are set by the agility course and its mind by rules; none of its numbers was
 fitted to a game of tag. In the 12 m Quad two of them at full pace end a 20 s chase with a tag in 8 of 8, after 11.9 s in
 the mean. World Chase Tag's own statistics of the 12 athletes it features give 330 tags in 367 chases, which last 11.9 s
-in the mean ([worldchasetag.com/chasers](https://www.worldchasetag.com/chasers), read on 2026-12-23).
+in the mean ([World Chase Tag, 2026a](../docs/REFERENCES.md#wct2026a)).
 
 **A brain that costs something.** A language model answers up to 60 times a game, and one arena is 240 games. With
 `--search` it is 64: for each role and starting position the program looks for the fastest athlete the entrant still
