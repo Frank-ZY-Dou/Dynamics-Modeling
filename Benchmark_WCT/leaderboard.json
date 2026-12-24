@@ -90,6 +90,11 @@
    "settings": "medium effort, no tools, one model call per answer",
    "source": "[Anthropic](https://www.anthropic.com), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310"
   },
+  "neon": {
+   "name": "Gemini 4 Neon",
+   "settings": "medium effort, no tools, one model call per answer",
+   "source": "[Google](https://deepmind.google/models/gemini/), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1"
+  },
   "qwen4": {
    "name": "Qwen4-35B-A3B",
    "settings": "`reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
@@ -279,6 +284,7 @@
  ],
  "human_scale": {
   "records": "records/human_scale",
+  "brains": "records/human_scale_brains",
   "people": {
    "human-140": "a person who only walks, 1.4 m/s",
    "human-270": "a jogger, 2.7 m/s"

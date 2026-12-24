@@ -1,0 +1,141 @@
+# Arenas
+
+[RobotWCT](../README.md) &nbsp;·&nbsp; [How it works](HOW_IT_WORKS.md) &nbsp;·&nbsp; [Results](RESULTS.md) &nbsp;·&nbsp; [Usage](USAGE.md) &nbsp;·&nbsp; [Leaderboard](../LEADERBOARD.md)
+
+This page: every arena, what it is in the world, and where its measures come from.
+
+Every arena is a real one, today's or a past event's, in its real measures as closely as its source gives them, and
+the source is named: what is tried here can be built. Five are World Chase Tag's own:
+
+| arena | `--arena` | what it is in the world | size | source |
+|---|---|---|---|---|
+| **WCT Quad** | `quad12` | the competition arena of World Chase Tag, full of platforms, beams and tube frames; version 4 of its model | 12 x 12 m | World Chase Tag's specification, the drawings of an installed arena, and broadcast frames for the Sisters ([`arena/README.md`](../arena/README.md)) |
+| **WCT 8 m Quad** | `quad8` | World Chase Tag's small arena, the Compact Quad: two caged platforms and two frames of long boards, joined into a ring by beams | 8.1 x 8.1 m | World Chase Tag's specification for the size, the top view its licensee for the Americas shows for the layout ([`arena/make_quad8.py`](../arena/make_quad8.py)) |
+| **WCT Backyard, 2021** | `wct2021` | the garden arena of World Chase Tag's Backyard Flight Club: the 12 m Quad's kit in a layout of its own, two square tables, two towers with a sloping board between them, platforms in cages of tubes, a high beam with a ladder of rails, a row of beams along the hedge | 13.0 x 11.6 m | no drawing is public: measured from World Chase Tag's 4K video of the event, 748 readings in 23 frames, boards good to 2 to 3 cm ([`arena/make_wct2021.py`](../arena/make_wct2021.py)) |
+| **WCT 2 arena, 2017** | `wct2017` | the arena World Chase Tag built for its second championship (York Hall, London): painted boards on scaffold tubes, a front line of beams, tables, two ramps, a high table and a caged platform | 12.4 x 12.4 m | no drawing is public: measured from World Chase Tag's own match videos, 262 readings in seven frames from two camera positions ([`arena/make_wct2017.py`](../arena/make_wct2017.py)) |
+| **WCT arena, 2016** | `wct2016` | the arena of the first Chase Tag championship, "The Storror Chase Off" (Trinity Buoy Wharf, London): dark boards on tube frames, a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms and two ramps | 13.5 x 13.0 m | World Chase Tag's own plan of it for what stands where; the measures from its videos of the event, 175 readings in seven frames from four camera places ([`arena/make_wct2016.py`](../arena/make_wct2016.py)) |
+
+Three more are grounds of other kinds, two of them open, where running and turning is all that counts:
+
+| arena | `--arena` | what it is in the world | size | source |
+|---|---|---|---|---|
+| **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: open floor | 13 x 10 m | the International Kabaddi Federation's rules, as given in Wikipedia ([`arena/kabaddi_court.xml`](../arena/kabaddi_court.xml)) |
+| **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: open floor and two posts | 22 x 16 m | the World Cup's rule book and its layout drawing ([`arena/khokho_court.xml`](../arena/khokho_court.xml)) |
+| **Parkour park** | `parkour` | a maker's example area of parkour equipment, Lappset's Parkour S: a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls | 13 x 10 m | the maker's data sheets for every size, the plan in its brochure for the places ([`arena/parkour_park.xml`](../arena/parkour_park.xml)) |
+| **RoboMaster 2022 Battlefield** | `rmua2022` | the field of the RoboMaster 2022 University AI Challenge, built for matches of autonomous ground robots: nine fixed blocks 0.15 to 0.40 m high inside a wall 0.20 m high that carries a fence of 2 m | 8.08 x 4.48 m | the organizers' rules manual, chapter 2, with its dimensioned drawings, and the 3D model the manual links ([`arena/make_rmua2022.py`](../arena/make_rmua2022.py)) |
+
+World Chase Tag's own footage of its arenas: the 12 m Quad in
+[WCT 4 - Best Chase Competition](https://www.youtube.com/watch?v=DYREcoSsHkc), the garden arena of 2021 in
+[BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80), the arena of 2017 in
+[WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and the
+[WCT 2 - Best Chase Compilation](https://www.youtube.com/watch?v=JQD8VCk1YMY), the arena of 2016 in the
+[Chase Tag Championship Final: Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw) and, drawn as a plan
+by World Chase Tag itself, in [Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ). For
+the 8 m Quad the source is its licensee's drawing.
+
+**The 12 m Quad is in its fourth version.** Version 3, in which matches 1 and 2 were played, had the Sisters, the two
+beams at the west edge, at 1.60 m and 0.8 to 1.1 m too far south: one reading on a drawing was wrong. Broadcast frames
+of WCT 4 from three camera positions put their tops at 1.10 m. A robot 1.32 m tall cannot walk under the real ones, and
+with them the Frontline and the structures at its ends close the south of the arena, the Starter Plate included, to a
+robot that only walks, as they are built to: an athlete vaults the Frontline. So in version 4 the chaser starts on the
+floor behind the Frontline, and the game is played on the floor north of it, one long way round the structures from the
+court in the middle to the east side. Version 3 let the chaser walk from the Starter Plate round the west and under the
+Sisters. Its files and every game played in it are kept and replay exactly (`--arena quad`), but they are games in an
+arena that is not the real one ([`arena/README.md`](../arena/README.md)).
+
+<p align="center">
+  <img src="../media/arena_quad12.jpg" width="438" alt="The 12 m arena of World Chase Tag in a sports hall, seen from above its south-west corner: platforms, tables, long beams and tube frames inside clear walls, the Frontline's long line of beams across the south and the red Starter Plate outside it; at the west edge a blue robot and a red one stand at the two ends of a pair of low beams, the Sisters"> <img src="../media/arena_quad12_close.jpg" width="438" alt="The same moment from the ground at the west edge: a blue robot at the near end of a long beam whose board is level with its chest, a red robot at the far end, a second beam of the same height in the foreground and a ladder beside it">
+</p>
+<p align="center"><sub>WCT Quad, 12 x 12 m, version 4: the cerebellum <code>walls-clean-s4</code> (red) chases <code>moves-robust-s2</code> (blue), the fixed rules on both sides, seed 1, at 4.40 s. The two long beams in the right picture are the Sisters, 1.10 m high.</sub></p>
+
+<p align="center">
+  <img src="../media/arena_quad8.jpg" width="438" alt="World Chase Tag's 8 m arena in a sports hall, seen from above its north-west corner: two caged platforms and two frames of long boards joined into a ring by beams, clear walls round it, the red Starter Plate at the far edge; a blue robot runs along the west side towards the corner, a red one follows"> <img src="../media/arena_quad8_close.jpg" width="438" alt="The same moment from the ground at the north-west corner: the blue robot in front, the red one running up the way between the structures and the west wall, a caged platform with its plank on the left">
+</p>
+<p align="center"><sub>WCT 8 m Quad, 8.1 x 8.1 m: the cerebellum <code>walls-clean-s4</code> (red) chases <code>moves-robust-s2</code> (blue), the fixed rules on both sides, seed 5, at 9.00 s.</sub></p>
+
+<p align="center">
+  <img src="../media/arena_wct2021.jpg" width="438" alt="The garden arena of World Chase Tag's Backyard Flight Club of 2021 on a lawn in a sports hall, seen from above its south-west corner: dark boards on black tubes, two square tables and two towers with a sloping board in the middle, a platform in a cage of tubes on either side of them, a row of beams with a hoop at each end across the south, a platform with a light steel frame in the south-west and two parallel boards in the west; at the west edge a red robot runs after a blue one"> <img src="../media/arena_wct2021_close.jpg" width="438" alt="The same moment from the place of the event's camera on its pole: the red robot runs up the west side past the platform in its cage of tubes, the blue one ahead of it, a board leading from the cage up to the west tower at the right">
+</p>
+<p align="center"><sub>WCT Backyard of 2021, 13.0 x 11.6 m: the cerebellum <code>walls-clean-s4</code> (red) chases <code>moves-robust-s2</code> (blue), the fixed rules on both sides, seed 2, at 6.28 s. The right picture is taken from the place of the event's own camera, on its pole at 269.8 s of the <a href="https://www.youtube.com/watch?v=hYAtiX-8p80&t=269">video</a>.</sub></p>
+
+<p align="center">
+  <img src="../media/arena_wct2017.jpg" width="438" alt="The arena of World Chase Tag 2 of 2017 on a dark stage in a sports hall, seen from above its south-west corner: grey boards on galvanized tubes, a front line of three beams across the south with the Starter Plate before it, tables, two ramps, a high table with two posts in the middle and a caged platform at the back; a blue robot and a red one behind the front line's east half"> <img src="../media/arena_wct2017_close.jpg" width="438" alt="The same moment from the place of the event's camera behind the Starter Plate: the front line across the picture with its lower centre beam, a blue robot behind it and a red one at its east end, the high table and the other structures behind them">
+</p>
+<p align="center"><sub>WCT 2 arena of 2017, 12.4 x 12.4 m: the cerebellum <code>walls-clean-s4</code> (red) chases <code>moves-robust-s2</code> (blue), the fixed rules on both sides, seed 2, at 10.00 s. The right picture is taken from the place of the camera that stood behind the Starter Plate at the event.</sub></p>
+
+<p align="center">
+  <img src="../media/arena_wct2016.jpg" width="438" alt="The arena of the first Chase Tag championship of 2016 in a sports hall, seen from above its south-west corner: dark boards on dark tubes, a front line of two beams with a low board between them across the south, two low tables, two towers with a sloping board and a platform with a yellow board behind them, two beams, a ramp and two platforms along the west, a beam with a ramp in the east; a red robot runs after a blue one in the middle"> <img src="../media/arena_wct2016_close.jpg" width="438" alt="The same moment from the place of the camera that stood high behind the start in 2016: the red robot runs between the front line and the two low tables towards the blue one, the two towers and the sloping board behind them">
+</p>
+<p align="center"><sub>WCT arena of 2016, 13.5 x 13.0 m: the cerebellum <code>walls-clean-s4</code> (red) chases <code>moves-robust-s2</code> (blue), the fixed rules on both sides, seed 3, at 10.20 s. The right picture is taken from the place of the camera that stood high behind the start at the event.</sub></p>
+
+<p align="center">
+  <img src="../media/arena_kabaddi.jpg" width="438" alt="The kabaddi court from above a corner: a blue court with orange lobbies and white lines, two robots running in its middle"> <img src="../media/arena_kabaddi_close.jpg" width="438" alt="The same moment from the court's edge: a blue robot runs towards the camera, a red one behind it">
+</p>
+<p align="center"><sub>Kabaddi court, 13 x 10 m: the cerebellum <code>walls-clean-s4</code> (red) chases <code>moves-robust-s2</code> (blue), the fixed rules on both sides, seed 2, at 22.68 s.</sub></p>
+
+<p align="center">
+  <img src="../media/arena_khokho.jpg" width="438" alt="The kho-kho field from above a corner: a blue field with yellow lanes and a white post at each end, two robots running across the lanes"> <img src="../media/arena_khokho_close.jpg" width="438" alt="The same moment from the field's side: a red robot chases a blue one over the lanes, a post behind them">
+</p>
+<p align="center"><sub>Kho-kho field, 22 x 16 m: the same two cerebellums, seed 1, at 6.04 s.</sub></p>
+
+<p align="center">
+  <img src="../media/arena_parkour.jpg" width="438" alt="The parkour park from above a corner: a yellow surface with white dots and dashes; an info sign and vault rails in front, a cube standing on its corner in the middle, monkey bars on curved supports behind it, a climbing frame of tubes and balls on the right, two robots between the cube and the frame"> <img src="../media/arena_parkour_close.jpg" width="438" alt="The same moment from the ground, from the other side: a blue robot runs past balance bars, a red one follows beside a grey ball, behind them the climbing frame with its two platforms, the cube on its corner at the right">
+</p>
+<p align="center"><sub>Parkour park, 13 x 10 m: the same two cerebellums, seed 5, at 7.60 s. Every picture is a recorded state, rendered as the film above; full size: <a href="../media">media/</a>.</sub></p>
+
+<p align="center">
+  <img src="../media/arena_rmua2022.jpg" width="438" alt="The RoboMaster 2022 Battlefield in a sports hall, seen from above its south-west corner: a grey field inside a low wall that carries a fence of posts and rails, nine grey blocks, squares painted on the floor in yellow, red and blue, an outpost on its stand in each corner; a red robot and a blue one between the blocks"> <img src="../media/arena_rmua2022_close.jpg" width="438" alt="The same moment from inside the field at its south side: the red robot in front on the left, the blue one beyond a block on the right, the fence and the stands behind them">
+</p>
+<p align="center"><sub>RoboMaster 2022 Battlefield, 8.08 x 4.48 m: the same two cerebellums, seed 2, at 5.44 s. The clear panels of its fence are not drawn.</sub></p>
+
+The 8 m Quad is built to be vaulted: its boards and beams stand at about 1.15 m and close a ring, and a robot that
+only walks stays outside it. There the chaser starts on the floor in front of the Starter Plate, and a game is a chase
+along the floor round the ring's west and south, which ends blind: under the two trained cerebellums 47 to 55 of 64
+chases end in a tag, against 32 to 41 in the 12 m Quad. The garden arena of 2021 looks open and, for a robot, is not:
+bars and struts join its structures and close the ways that an athlete steps or slides through, so the lawn left to a
+walking robot, 63 m2, is one long way round, 32 m from end to end; there 30 to 48 of 64 chases end in a tag. It is
+measured from World Chase Tag's own 4K video, taken from every side, to centimetres
+([`arena/README.md`](../arena/README.md#the-garden-arena-of-the-backyard-flight-club-2021)). The arena of 2017 is an open
+one: each of its structures is something to go round, but its floor is one piece of 87 m2 and its front line can be
+passed at both ends; there too 32 to 41 of 64 chases end in a tag. No drawing of it is public either: it is measured
+from match videos taken from two places and is good to 0.1 to 0.3 m, not to centimetres
+([`arena/README.md`](../arena/README.md#the-arena-of-world-chase-tag-2-2017)). The arena of 2016, its predecessor, is
+measured the same way, with World Chase Tag's own plan of it as the guide
+([`arena/README.md`](../arena/README.md#the-arena-of-the-first-championship-2016)): a larger floor, 116 m2 in one piece,
+and again a front line to go round; there 20 to 31 of 64 chases end in a tag. The two courts are played as this
+benchmark's chase, not by the rules of their sports, and in the parkour park nothing is climbed: the robots go round
+its frames and under its monkey bars. All matches between language models so far were played in version 3 of the 12 m
+Quad. The three cerebellums have met in every arena, the fixed rules on both sides and each robot under its own, 48
+games an arena:
+
+| cerebellum | WCT Quad: wins, own falls | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 | Kabaddi court | Kho-kho field | Parkour park | RoboMaster 2022 Battlefield |
+|---|---|---|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | 23 of 32, 0 | 24 of 32, 0 | 22 of 32, 1 | 23 of 32, 0 | 22 of 32, 0 | 22 of 32, 0 | 23 of 32, 1 | 25 of 32, 0 | 19 of 32, 1 |
+| `wct_moves_robust_s2` | 23 of 32, 1 | 23 of 32, 2 | 24 of 32, 0 | 17 of 32, 2 | 20 of 32, 1 | 16 of 32, 3 | 19 of 32, 1 | 22 of 32, 1 | 20 of 32, 2 |
+| Super Visual Mimic's released policy | 2 of 32, 27 | 1 of 32, 24 | 2 of 32, 22 | 8 of 32, 14 | 6 of 32, 11 | 10 of 32, 15 | 6 of 32, 12 | 1 of 32, 16 | 9 of 32, 14 |
+
+The two trained cerebellums are level, or within two wins, in the 12 m Quad, in its small sister, in the arenas of
+2021 and 2016 and on the RoboMaster Battlefield, and `wct_walls_clean_s4` is ahead in the other four; the released
+policy is last everywhere. What
+separates the cerebellums on open floor is the wall round it: with both robots under one cerebellum and the walls in
+place, the policy trained with walls in its clips fell in 0, 1, 0, 0, 3, 1, 3 and 2 of 64 games (Quad, 8 m Quad, the
+arenas of 2021, 2017 and 2016, kabaddi, kho-kho, park), the one trained without them in 1, 6, 4, 3, 5, 8, 7 and 3, and
+the released policy in 56, 64, 60, 42, 40, 46, 36 and 47: in the 8 m Quad it must turn in a way a metre wide, cannot
+turn on the spot, and falls at the wall in every game. On the two courts without their walls nobody fell in more than
+4 of 64; in the park, where tubes and balls stand in the way, the three fell in 3, 6 and 16 of 64 without walls.
+The RoboMaster Battlefield has a fence of its own, 2 m high on the wall of 0.20 m at its lines: the benchmark's walls
+are never reached there, the games with and without them are the same, and the three fell in 0, 5 and 41 of 64. What
+trips a robot there lies below its knee, the blocks of 0.15 and 0.40 m: in each of the 5 falls of
+`wct_moves_robust_s2` the robot had touched one in its last second.
+Outside the 12 m Quad, `walls-clean-s4` is the cerebellum for a match between brains. Play there with:
+
+```bash
+python benchmark/play.py --arena quad8 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/quad8
+python benchmark/play.py --arena wct2021 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/wct2021
+python benchmark/play.py --arena wct2017 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/wct2017
+python benchmark/play.py --arena wct2016 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/wct2016
+python benchmark/play.py --arena kabaddi --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/kabaddi
+python benchmark/play.py --arena khokho --match rules@walls-clean-s4,rules@moves-robust-s2 --seeds 8 --out runs/khokho
+python benchmark/play.py --arena parkour --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/parkour
+python benchmark/play.py --arena rmua2022 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/rmua2022
+```

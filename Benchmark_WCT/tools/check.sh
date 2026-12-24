@@ -77,11 +77,12 @@ fi
 if "$PY" -I -B benchmark/leaderboard.py --check > /dev/null 2>&1; then say ok "LEADERBOARD.md is what the records give"
 else say FAIL "LEADERBOARD.md is out of date: run python benchmark/leaderboard.py"; fi
 
-if [ -d records/human_scale ]; then
-  if ! "$PY" -I -B -c 'import numpy' > /dev/null 2>&1; then echo "-      the human scale is left out: no numpy"
-  elif "$PY" -I -B benchmark/human_scale.py --check records/human_scale > /dev/null 2>&1; then say ok "the human scale is what its games give"
-  else say FAIL "records/human_scale/human_scale.json is not what its games give"; fi
-fi
+for scale in records/human_scale records/human_scale_brains; do
+  [ -d "$scale" ] || continue
+  if ! "$PY" -I -B -c 'import numpy' > /dev/null 2>&1; then echo "-      $scale is left out: no numpy"
+  elif "$PY" -I -B benchmark/human_scale.py --check "$scale" > /dev/null 2>&1; then say ok "$scale/human_scale.json is what its games give"
+  else say FAIL "$scale/human_scale.json is not what its games give"; fi
+done
 
 [ "$bad" -eq 0 ] && echo "all checks passed" || echo "$bad check(s) failed"
 [ "$bad" -eq 0 ]

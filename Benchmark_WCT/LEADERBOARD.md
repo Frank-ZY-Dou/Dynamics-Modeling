@@ -42,6 +42,20 @@ Arena by arena, both roles together:
 
 Method and limits: [`benchmark/README.md`](benchmark/README.md#the-human-scale). Records: [`records/human_scale`](records/human_scale).
 
+### Brains on the human scale
+
+What does a language model add to the same robot? Every brain here steers `wct_moves_robust_s2` in the arena WCT Quad. A model answers up to 60 times a game, so all of them, the fixed rules too, were measured by search (`human_scale.py --search`): 4 starting positions, 32 games a brain. A search finds about a point less than the full field: compare these scores with one another, not with those above.
+
+| brain (high-level controller) | human scale | as chaser | as evader | points over the fixed rules | own falls | invalid answers |
+|---|---|---|---|---|---|---|
+| **Gemini 4 Neon** | **15.4 % (10.7 to 20.5)** | 12.8 % (5.9 to 20.0) | 18.0 % (13.4 to 22.7) | +4.3 (-1.2 to +9.3) | 0 | 0 |
+| **Claude Sonnet 5.5** | **11.3 % (9.5 to 12.6)** | 3.1 % (1.2 to 5.0) | 19.5 % (15.6 to 22.7) | +0.3 (-0.9 to +1.6) | 2 | 0 |
+| **Fixed rules (the reference brain)** | **11.1 % (9.6 to 12.6)** | 5.6 % (2.5 to 8.1) | 16.5 % (11.8 to 21.5) | – | 2 | 0 |
+| **Claude Opus 5.5** | **9.5 % (8.1 to 11.5)** | 5.9 % (2.5 to 10.3) | 13.2 % (5.5 to 21.1) | -1.5 (-3.2 to +0.0) | 1 | 0 |
+| **Claude Haiku 5.5** | **9.4 % (4.3 to 13.7)** | 5.6 % (2.5 to 8.1) | 13.2 % (5.5 to 21.1) | -1.7 (-5.5 to +1.4) | 2 | 0 |
+
+No brain is ahead of the fixed rules, or behind them, by more than chance. 4 starting positions are few, and the intervals are rough. Records, with every answer: [`records/human_scale_brains`](records/human_scale_brains).
+
 ## Arenas
 
 Every arena is a real one, today's or a past event's: its measures are those of the real one as closely as its source gives them, and the source is named. Games are played in each with walls 1 m beyond its lines, which keep the robots in.
@@ -77,6 +91,7 @@ Where every brain and every cerebellum on this page comes from.
 | **Claude Haiku 5.5** | [Anthropic](https://www.anthropic.com), model `claude-haiku-5-5`, called through the Claude Code command-line client 2.1.310 | medium effort, no tools, one model call per answer |
 | **Claude Sonnet 5.5** | [Anthropic](https://www.anthropic.com), model `claude-sonnet-5-5`, called through the Claude Code command-line client 2.1.310 | medium effort, no tools, one model call per answer |
 | **Claude Opus 5.5** | [Anthropic](https://www.anthropic.com), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310 | medium effort, no tools, one model call per answer |
+| **Gemini 4 Neon** | [Google](https://deepmind.google/models/gemini/), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1 | medium effort, no tools, one model call per answer |
 | **Qwen4-35B-A3B** | [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Qwen3.8-27B** | [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Fixed rules (the reference brain)** | this repository: [`humanoid/agents.py`](humanoid/agents.py) | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) |
@@ -96,13 +111,11 @@ The high-level controllers. In a match between brains both robots run under one 
 
 Wins of every brain under each cerebellum: tags as chaser plus escapes as evader, of the games that did not end in a fall. A brain whose rank holds from one column to the next owes it to its decisions, not to one body.
 
-| brain (high-level controller) | under `wct_moves_robust_s2` (Match 1) | under `wct_walls_clean_s4` (Match 2) | under `wct_moves_robust_s2` (Match 3) | all |
-|---|---|---|---|---|
-| **Qwen4-35B-A3B** | – | – | 8 of 13 | 8 of 13 |
-| **Claude Opus 5.5** | 18 of 32 | 17 of 31 | – | 35 of 63 |
-| **Claude Haiku 5.5** | 20 of 31 | 14 of 31 | – | 34 of 62 |
-| **Claude Sonnet 5.5** | 9 of 31 | 16 of 32 | – | 25 of 63 |
-| **Qwen3.8-27B** | – | – | 5 of 13 | 5 of 13 |
+| brain (high-level controller) | under `wct_moves_robust_s2` (Match 1) | under `wct_walls_clean_s4` (Match 2) | all |
+|---|---|---|---|
+| **Claude Opus 5.5** | 18 of 32 | 17 of 31 | 35 of 63 |
+| **Claude Haiku 5.5** | 20 of 31 | 14 of 31 | 34 of 62 |
+| **Claude Sonnet 5.5** | 9 of 31 | 16 of 32 | 25 of 63 |
 
 ### Match 3: track Global information, cerebellum `wct_moves_robust_s2`, arena WCT Quad
 
@@ -460,7 +473,10 @@ and is left out of both totals; between cerebellums, a fall is the loss of the o
 
 1. Make your brain a player program: it reads one JSON line per turn and writes one back
    ([`benchmark/README.md`](benchmark/README.md)). [`examples/command_player.py`](examples/command_player.py) is a
-   complete one without a model; [`benchmark/seeker.py`](benchmark/seeker.py) is one for the onboard RGB camera track.
+   complete one without a model; [`benchmark/seeker.py`](benchmark/seeker.py) is one for the onboard RGB camera track;
+   [`examples/openai_player.py`](examples/openai_player.py) is one for any model behind an OpenAI-compatible chat API.
+   Play on a processor without AVX-512 (`grep avx512 /proc/cpuinfo` finds nothing): games recorded on one that has it
+   do not replay on the others.
 2. Play the reference match, 16 games against the fixed rules:
 
    ```bash
@@ -479,8 +495,8 @@ and is left out of both totals; between cerebellums, a fall is the loss of the o
    own system text and turns.
 
 A brain can be put on the human scale as well, on one of the board's cerebellums
-([`benchmark/README.md`](benchmark/README.md#the-human-scale)). For a model that takes its time, `--search --arena quad12`
-plays 64 games in place of 240; compare such a score with others found by search.
+([`benchmark/README.md`](benchmark/README.md#the-human-scale)). `--search --keep --arena quad12 --seeds 4 --cerebellum moves-robust-s2
+--out records/human_scale_brains` plays the 32 games that every brain in [the table](#brains-on-the-human-scale) has played.
 
 What gets checked: `python benchmark/play.py --replay records/NAME_vs_rules --out runs/verify` must replay every game
 exactly. That proves the recorded answers give the recorded games on the stated cerebellum: every record names the

@@ -129,8 +129,9 @@ def beaten(share, paces):
 
 
 def measure(rows, still, best, draws=4000, seed=0):
-    """The human scale of one entrant, with 95 % intervals over the starting positions.  still, best: the rows of the two
-    reference entrants; only what they played in the entrant's arenas and against its paces counts."""
+    """The human scale of one entrant, with 95 % intervals over the starting positions, and its score in every draw of them
+    (the same draws for all that played the same arenas and starts).  still, best: the rows of the two reference
+    entrants; only what they played in the entrant's arenas and against its paces counts."""
     wins, axes = wins_of(rows)
     arenas, roles, paces, starts = axes
     fits = lambda r: r["arena"] in arenas and r["pace"] in paces and r["seed"] in starts
@@ -160,7 +161,20 @@ def measure(rows, still, best, draws=4000, seed=0):
         parts = 100 * (o - l) / (h - l)
         each[arena] = {**{role: round(float(v), 1) for role, v in zip(roles, parts)}, "both": round(float(parts.mean()), 1)}
     fell = lambda role: sum(r["outcome"] == f"{role} fell" for r in rows if r["role"] == role)
-    return {**out, "by_arena": each, "falls": {role: fell(role) for role in roles}}
+    return {**out, "by_arena": each, "falls": {role: fell(role) for role in roles}}, scale[:, -1]
+
+
+def against_rules(entries, drawn):
+    """How far every other brain is from the fixed rules on the same cerebellum, over the same field: in points, with a 95 %
+    interval over the starting positions, drawn alike for both."""
+    for (brain, under), e in entries.items():
+        rules = entries.get(("rules", under))
+        if brain in ("rules", "person") or not rules or any(e.get(key) != rules.get(key) for key in ("arenas", "paces", "searched")):
+            continue
+        a, b = drawn[brain, under], drawn["rules", under]
+        if len(a) == len(b) and e["games"] == rules["games"]:
+            spread = np.percentile(a[1:] - b[1:], (2.5, 97.5))
+            e["over_rules"] = {"points": round(float(a[0] - b[0]), 1), "interval": [round(float(v), 1) for v in spread]}
 
 
 WHOSE = ("arena", "brain", "cerebellum", "searched")          # searched: the paces a search went over, if it was one
@@ -188,8 +202,10 @@ def report(folder, write=True):
     games = read(folder)
     if STILL not in games or BEST not in games:
         raise SystemExit(f"{folder} lacks the reference entrants")
-    entries = [{"brain": brain, "cerebellum": under, **measure(rows, games[STILL], games[BEST])} for (brain, under), rows in games.items()]
-    entries.sort(key=lambda e: -e["both"]["human"])
+    measured = {whose: measure(rows, games[STILL], games[BEST]) for whose, rows in games.items()}
+    entries = {(brain, under): {"brain": brain, "cerebellum": under, **found} for (brain, under), (found, _) in measured.items()}
+    against_rules(entries, {whose: drawn for whose, (_, drawn) in measured.items()})
+    entries = sorted(entries.values(), key=lambda e: -e["both"]["human"])
     line = lambda e, key: f"{e[key]['human']:.1f} % ({e[key]['interval'][0]:.1f} to {e[key]['interval'][1]:.1f})"
     print("| brain | cerebellum | human scale | as chaser | as evader | beats a person at, as chaser | as evader | falls | games |\n|" + "---|" * 9)
     for e in entries:

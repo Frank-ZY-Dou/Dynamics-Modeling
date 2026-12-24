@@ -20,6 +20,7 @@
 | `rgb_seeker_vs_rules_quad12/` | brains, onboard RGB camera track, in version 4 of the 12 m Quad | the track's brain without a model (`benchmark/seeker.py`) against the fixed rules; `moves-robust-s2` | 16 |
 | `rgb_seeker_vs_rules/` | brains, onboard RGB camera track, in version 3 | the same match | 16 |
 | `human_scale/` | cerebellums, measured by people, in World Chase Tag's five arenas | the three cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 8,400 |
+| `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | Gemini 4 Neon, Claude Sonnet 5.5, Claude Opus 5.5, Claude Haiku 5.5 and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every model holds its games as in the matches: result, decisions with every reply, calls, states | 128 |
 
 Every match is a round robin in an arena with walls, version 3 of the 12 m WCT Quad unless the folder's name says
 otherwise (`quad12` is its version 4, see [`../arena/README.md`](../arena/README.md)): every pair
@@ -29,7 +30,7 @@ both ways on seeds 0 to 7, 30 s a game, played seed by seed. A record names its 
 |---|---|
 | `.result.json` | the outcome, the time, the closest approach, invalid answers, the brain and the cerebellum of each robot, and for a model its effort, answers, seconds and tokens (in the three Qwen folders these are summed from the game's `.calls.jsonl` after the game: `play.py` does not see the calls of a player it runs as a command) |
 | `.decisions.jsonl` | every decision: the observation, the raw reply, the answer read from it |
-| `.calls.jsonl` | matches 1 and 2: every call to a model: exit status, seconds, tokens, and what was done after a call that failed. A failed call was never taken for an answer; it was tried again. The three Qwen folders: every call of [`../examples/openai_player.py`](../examples/openai_player.py): model, effort, seconds, tokens (those of the thinking apart), why the model stopped, and the SHA-256 of the observation it was sent. A call that ended without a reply, most often at the limit of 16384 output tokens while thinking, is an invalid answer |
+| `.calls.jsonl` | matches 1 and 2 and the brains' human scale: every call to a model: exit status, seconds, tokens, and what was done after a call that failed. A failed call was never taken for an answer; it was tried again. The three Qwen folders: every call of [`../examples/openai_player.py`](../examples/openai_player.py): model, effort, seconds, tokens (those of the thinking apart), why the model stopped, and the SHA-256 of the observation it was sent. A call that ended without a reply, most often at the limit of 16384 output tokens while thinking, is an invalid answer |
 | `.npz` | the states of both robots at 25 a second (`qpos`, float32) |
 
 **Match 2 was played in two jobs.** In game `g28_sonnet_vs_opus_seed4` Opus once wrote its reasoning into a visible reply
@@ -58,6 +59,7 @@ python benchmark/analyse.py records/match1_wct_arena --rules data/wct_moves_robu
 python benchmark/analyse.py records/match2_walls_clean_s4 --rules data/wct_walls_clean_s4/game_rules_vs_rules_plate_30s_wct_quad_walls.json
 python benchmark/analyse.py records/match3_qwen_quad12 --rules data/wct_moves_robust_s2/quad12/game_rules_vs_rules_plate_30s_wct_quad_v4_walls.json
 python benchmark/play.py --replay records/match1_wct_arena --out runs/replay       # every game again, checked state by state
+python benchmark/play.py --replay records/human_scale_brains/quad12/opus_on_moves-robust-s2 --out runs/replay_opus
 python benchmark/play.py --replay records/cerebellums_fixed_rules --out runs/replay_cerebellums
 python benchmark/film.py records/match1_wct_arena g34_sonnet_vs_opus_seed5          # a film of one game on the CPU
 ```

@@ -27,8 +27,9 @@ what is entered:
     duels         [{title, records, what, played, arena}]: recorded matches between cerebellums, both robots under one
                   brain.  A cerebellum's measurements in another arena than the first lie in <data>/<arena>/
     reference     [{brain, records, cerebellum, track}]: a brain's reference match, `--match BRAIN,rules --seeds 8`
-    human_scale   {records, people}: the folder benchmark/human_scale.py wrote, and what its stand-ins at a walker's and a
-                  jogger's pace are called: {name in the records: words}
+    human_scale   {records, people, brains}: the folder benchmark/human_scale.py wrote, what its stand-ins at a walker's and
+                  a jogger's pace are called: {name in the records: words}, and the folder of the brains it measured by
+                  search, all in one arena on one cerebellum
 
 Every number in the tables is counted here from those files; none is typed in.  Standard library only.
 """
@@ -86,15 +87,33 @@ def duel_rows(games):
     return sorted(rows, key=lambda r: (-r["wins"] / max(r["games"], 1), r["under"]))
 
 
+def met(entered, track):
+    """The matches of a track in groups, [(match, games)]: two matches belong together when a brain has played in both, so
+    that all brains of a group have met, if only through others."""
+    groups = []                                              # (the brains of a group, its matches)
+    for m in entered["matches"]:
+        if m["track"] == track:
+            games = analyse.load([str(ROOT / m["records"])])
+            names = {n for key in games for n in key[:2]}
+            joined = [g for g in groups if g[0] & names]
+            groups = [g for g in groups if not g[0] & names] + [(names.union(*(g[0] for g in joined)), [x for g in joined for x in g[1]] + [(m, games)])]
+    return [held for _, held in groups]
+
+
 def across(entered, track):
-    """Lines of the table of every brain's wins under each cerebellum, from the matches of one track; none if fewer
-    than two cerebellums have a match there."""
-    matches = [m for m in entered["matches"] if m["track"] == track]
-    if len({m["cerebellum"] for m in matches}) < 2:
-        return []
+    """Lines of the tables of every brain's wins under each cerebellum, from the matches of one track: a table for every group
+    of brains that have met.  A group that has played under one cerebellum only has none: its match says it all."""
+    lines = []
+    for held in met(entered, track):
+        if len({m["cerebellum"] for m, _ in held}) > 1:
+            lines += across_one(entered, held)
+    return lines
+
+
+def across_one(entered, held):
+    matches = [m for m, _ in held]
     brains, cerebellums, won = entered["brains"], entered["cerebellums"], {}
-    for m in matches:
-        games = analyse.load([str(ROOT / m["records"])])
+    for m, games in held:
         for r in rows_of(games, sorted({n for key in games for n in key[:2]})):
             won.setdefault(r["brain"], {})[m["title"]] = (r["wins"], r["scored"])
     total = lambda n: tuple(map(sum, zip(*won[n].values())))
@@ -172,7 +191,32 @@ def human_scale(entered, arenas):
     for e in robots + marks:
         name = f"**{names[e['cerebellum']]}**" if e in robots else f"*{people[e['cerebellum']]}*"
         lines.append(f"| {name} | " + " | ".join(f"{e['by_arena'][key]['both']:.0f} %" for key in where) + " |")
-    return lines + ["", f"Method and limits: [`benchmark/README.md`](benchmark/README.md#the-human-scale). Records: [`{folder}`]({folder}).", ""]
+    lines += ["", f"Method and limits: [`benchmark/README.md`](benchmark/README.md#the-human-scale). Records: [`{folder}`]({folder}).", ""]
+    return lines + (human_scale_brains(entered, arenas, part) if entered["human_scale"].get("brains") else [])
+
+
+def human_scale_brains(entered, arenas, part):
+    """The brains on the human scale, all by the same search on one cerebellum, and the fixed rules among them."""
+    folder = entered["human_scale"]["brains"]
+    made = json.loads((ROOT / folder / "human_scale.json").read_text())
+    brains = [e for e in made["entrants"] if e["brain"] in entered["brains"]]
+    (under,), (arena,) = {e["cerebellum"] for e in brains}, {a for e in brains for a in e["arenas"]}
+    tables = {e["brain"]: json.loads((ROOT / folder / arena / f"{e['brain']}_on_{under}.json").read_text()) for e in brains}
+    (starts,), games = {len({g["seed"] for g in t["games"]}) for t in tables.values()}, brains[0]["games"]
+    body = next(c["name"] for c in entered["cerebellums"].values() if c["play"] == under)
+    beyond = [e for e in brains if "over_rules" in e and not e["over_rules"]["interval"][0] <= 0 <= e["over_rules"]["interval"][1]]
+    lines = ["### Brains on the human scale", "",
+             f"What does a language model add to the same robot? Every brain here steers {body} in the arena {arenas[arena]['name']}. A model answers up to "
+             "60 times a game, so all of them, the fixed rules too, were measured by search (`human_scale.py --search`): "
+             f"{starts} starting positions, {games} games a brain. A search finds about a point less than the full field: compare these scores with one another, not with those above.", "",
+             "| brain (high-level controller) | human scale | as chaser | as evader | points over the fixed rules | own falls | invalid answers |", "|---|---|---|---|---|---|---|"]
+    for e in brains:
+        over = f"{e['over_rules']['points']:+.1f} ({e['over_rules']['interval'][0]:+.1f} to {e['over_rules']['interval'][1]:+.1f})" if "over_rules" in e else "–"
+        lines.append(f"| **{entered['brains'][e['brain']]['name']}** | **{part(e, 'both')}** | {part(e, 'chaser')} | {part(e, 'evader')} | {over} | {sum(e['falls'].values())} | "
+                     f"{sum(g['invalid'] for g in tables[e['brain']]['games'])} |")
+    found = ("No brain is ahead of the fixed rules, or behind them, by more than chance." if not beyond else
+             "Beyond chance only: " + ", ".join(f"{entered['brains'][e['brain']]['name']} ({'ahead of' if e['over_rules']['points'] > 0 else 'behind'} the fixed rules)" for e in beyond) + ".")
+    return lines + ["", f"{found} {starts} starting positions are few, and the intervals are rough. Records, with every answer: [`{folder}`]({folder}).", ""]
 
 
 def tables(entered):

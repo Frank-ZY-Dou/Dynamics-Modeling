@@ -80,11 +80,21 @@ in the mean ([worldchasetag.com/chasers](https://www.worldchasetag.com/chasers),
 **A brain that costs something.** A language model answers up to 60 times a game, and one arena is 240 games. With
 `--search` it is 64: for each role and starting position the program looks for the fastest athlete the entrant still
 beats by halving what is left of the speeds, 4 games in place of 15. That takes for granted that whoever beats an athlete
-beats every slower one, so the odd win against a fast one is missed. On the recorded games of the three controllers of
+beats every slower one, so the odd win against a fast one is missed. Nor is it always so: a slow athlete can hide where a
+robot does not reach, and a faster one runs out and is caught. In the full field of the three controllers a loss lies
+below a win in 68 of 240 columns of paces, so a search is a rough instrument, and one game can move it far. On the recorded games of the three controllers of
 the leaderboard it gives 8.6, 7.6 and −0.4 % in place of 10.0, 8.3 and 0.3 %: the same order, about a point lower. So
 compare a score found by search with others found by search. `--keep` keeps every game for `play.py --replay`, and a run
 that stopped goes on from the games it has. A brain that reads the rules as text (`system`, below) is told what this
-opponent is and what it can do that a robot cannot.
+opponent is and what it can do that a robot cannot. The brains on the [leaderboard](../LEADERBOARD.md#brains-on-the-human-scale)
+were measured this way on 4 starting positions, the fixed rules among them ([`../records/human_scale_brains`](../records/human_scale_brains)):
+
+```bash
+python benchmark/human_scale.py --brain mine --player "mine=command:python my_brain.py" --cerebellum moves-robust-s2 --arena quad12 --seeds 4 --search --keep --out records/human_scale_brains
+```
+
+The folder keeps the tables it has, and `human_scale.json` then says of every brain how many points it is over the fixed
+rules on the same cerebellum, with an interval over the starting positions drawn alike for both.
 
 **Limits.** It is a model, not a person: it turns at once, never tires, does not feint, and is as tall as the robot. A
 score says how an entrant fares against this stand-in. The field is the same for every entrant, so scores can be
