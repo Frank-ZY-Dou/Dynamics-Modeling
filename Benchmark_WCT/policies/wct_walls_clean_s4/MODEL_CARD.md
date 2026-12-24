@@ -2,8 +2,9 @@
 
 A second depth-sensing locomotion policy for the Unitree G1 (29 joints), trained for the World Chase Tag arena with its
 boundary walls. It is the second cerebellum (low-level controller) of this benchmark: `walls-clean-s4` after `@` in
-`benchmark/play.py`. No licence has been chosen yet for these weights; they were trained with code under the Apache
-License 2.0, on motions made with tools under the same licence ([`../../NOTICE`](../../NOTICE)).
+`benchmark/play.py`. The weights are under the [Apache License 2.0](../../LICENSE). They were trained with code
+under the same licence, on motions made with a tool and from motion databases that Amazon FAR released under it
+([`../../NOTICE`](../../NOTICE)).
 
 | file | bytes | sha256 |
 |---|---|---|

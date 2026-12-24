@@ -96,7 +96,8 @@ opponent there from the same starts, so the cards can be laid side by side. The 
   already.
 - **Mind the low end.** An evader that only stands still gets 42 for its run, because the chaser needs 12.7 s to reach it on average. The fixed
   rules get 28 and 72, the marks on the bars.
-- **Eight starts are few.** Cards that lie a few points apart are not settled: the exact test beside the matches says which are.
+- **Eight starts are few.** Cards that lie 10 or even 20 points apart are not settled: from [other starts](#how-the-board-is-checked) the three open models scored 46 to 52
+  in place of 41 to 62. The exact test beside the matches says what is settled.
 
 ### The cerebellum's card
 
@@ -130,6 +131,11 @@ the same order:
 more than chance on the board are all there again. Of the six it does not, three have the other sign now, as one would expect of chance. On the human scale
 in the 12 m Quad our two cerebellums, 10.8 % and 5.7 % on the board's starts, are level on fresh ones, 6.7 % and 6.9 %: which of the two is
 better is open, whatever their ranks ([the tables](../LEADERBOARD.md#on-starts-that-the-board-does-not-use)).
+
+**And the brains.** The three models whose weights are open have taken the exam again from 16 such starts, 32 chases each. On the board's eight starts they scored 62, 59 and
+41, from the others 48, 52 and 46, where the fixed rules have 50: Qwen3.8-27B led the rules by 7.1 s and is 1.4 s behind them now. None of these gaps, old or new, is beyond
+chance. Eight starts against one opponent are too few to order brains; the table of who beats whom, with seven opponents each, carries more
+([the table](../LEADERBOARD.md#the-brains-cards)).
 
 **Measured twice.** Both Qwen models were put on the human scale two times, by different people on different machines, with the same weights and settings. Qwen3.8-27B came to
 12.9 % (11.5 to 14.5) and 11.8 % (9.3 to 14.9), Qwen4-35B-A3B to 12.0 % (8.6 to 15.4) and 10.5 % (6.8 to 15.7). A score moves by a point or two from one
@@ -168,7 +174,7 @@ official ones. Game by game: [`records/strict.json`](../records/strict.json), wr
 
 - **Eight starts are few.** In the 8 m Quad the seeds 0 to 7 stand for 5 places, in version 3 of the 12 m Quad for 7; the others
   differ only in where the evader looks and in the noise of the policy. Intervals drawn over so few starts are rough. The cerebellums have been
-  checked on [other starts](#how-the-board-is-checked), the brains not yet.
+  checked on [other starts](#how-the-board-is-checked), of the brains only the three with open weights, and there the lead that Qwen3.8-27B had in the exam did not hold.
 - **A search is a rough instrument.** The language models were put on the human scale by 32 games each in place of 240, against speeds
   that depend on how their games went ([what a search can miss](../benchmark/README.md#the-human-scale)).
 - **The table of who beats whom has open cells.** Until a pair has met, the ratings of its brains rest on the opponents they share.

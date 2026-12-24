@@ -66,6 +66,7 @@ scores ([what they mean](SCORING.md#the-card)):
   platforms there, 0.6 m high, and goes down after 3.3 to 6.9 s (Sonnet 5.5 four times, Haiku 5.5 twice, Qwen3.8-27B once, gpt-oss-20b once). A chaser that fell tags no one, so each costs the whole 30 s.
   A cerebellum that gets up again, or a brain that goes round the middle, would gain at once.
 - **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.8 s. The simulation waits, so this costs nothing here yet.
+- **Asked again from 16 other starts, the open models stand close to the rules.** The three whose weights are open took the exam once more from starts that the board does not use ([the table](../LEADERBOARD.md#the-brains-cards)): Qwen3.8-27B came to 48 in place of 62, Qwen4-35B-A3B came to 52 in place of 59, gpt-oss-20b came to 46 in place of 41. The lead of Qwen3.8-27B, the best of the eight-start exam, is gone (+7.1 s became −1.4 s). Eight starts are too few to order brains by this exam alone: the table below, with every opponent in it, says more.
 
 ## Everyone against everyone
 
@@ -74,7 +75,7 @@ under `wct_moves_robust_s2`. 26 of 28 pairs have met.
 
 - **The order so far**, as ratings fitted to all pairs at once ([Scoring](SCORING.md#everyone-against-everyone)): Gemini 4 Neon +2.4 s, Claude Opus 5.5 +2.3 s, Qwen3.8-27B +1.2 s, Claude Sonnet 5.5 +1.0 s, Qwen4-35B-A3B +0.3 s, Claude Haiku 5.5 −1.0 s, Fixed rules −2.4 s, gpt-oss-20b −3.8 s.
 - **Two of the 26 pairs are beyond p = 0.05.** Gemini 4 Neon stays free 8.9 s longer than gpt-oss-20b (p = 0.031); Claude Opus 5.5 stays free 9.1 s longer than gpt-oss-20b (p = 0.031). The others are within chance, and so may some of these be: among 26 pairs chance alone makes about one look like that.
-- **What the models add is running, not chasing.** Each role for itself ([two tables](../LEADERBOARD.md#chasing-and-evading-apart)): as chaser only Gemini 4 Neon does better than the fixed rules, +1.8 s against +1.0 s. As evaders all seven do, six of them by 4.0 to 5.4 s and gpt-oss-20b by 0.4 s. The rules go straight for the other robot and flee to where their lead is greatest.
+- **What the models add is evading, not chasing.** Each role for itself ([two tables](../LEADERBOARD.md#chasing-and-evading-apart)): as chaser only Gemini 4 Neon does better than the fixed rules, +1.8 s against +1.0 s. As evaders all seven do, six of them by 4.0 to 5.4 s and gpt-oss-20b by 0.4 s. The rules go straight for the other robot and flee to where their lead is greatest.
 - **Falls decide much of it.** In 81 of these 416 games a robot fell: Haiku 5.5's in 26 of 112, Sonnet 5.5's in 25 of 112, Qwen4-35B-A3B's in 9 of 96, gpt-oss-20b's in 10 of 112, Qwen3.8-27B's in 4 of 96, Gemini 4 Neon's in 2 of 80, Opus 5.5's in 2 of 112, that of the fixed rules in 3 of 112.
   54 of them are the chaser's on the low platforms in the middle ([above](#the-exam-every-brain-against-the-same-opponent)). That is a weakness of the robot, for from the same start different brains go
   down at the same spot in the same tenth of a second, Qwen3.8-27B, Sonnet 5.5, Qwen4-35B-A3B and gpt-oss-20b alike from start 4 after 3.3 s; but a brain can keep out of it:

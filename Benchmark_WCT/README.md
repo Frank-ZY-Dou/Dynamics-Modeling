@@ -91,7 +91,7 @@ No language model is ahead of them by more than chance yet: [brains on the human
 <p align="center">
   <a href="LEADERBOARD.md#the-brains-cards"><img src="media/cards.webp" width="880" alt="The brains' cards: for each its overall score and its scores for chase, run, thinking speed, valid answers and staying on its feet"></a>
 </p>
-<p align="center"><sub>Every brain takes the same exam, 16 chases against the fixed rules, which have 50 by construction. <a href="docs/SCORING.md#the-card">What the scores mean</a>.</sub></p>
+<p align="center"><sub>Every brain takes the same exam, 16 chases against the fixed rules, which have 50 by construction. <a href="docs/SCORING.md#the-card">What the scores mean</a>. Eight starts are few: <a href="docs/SCORING.md#how-the-board-is-checked">from 16 others</a> the three open models scored 46 to 52.</sub></p>
 <p align="center">
   <a href="LEADERBOARD.md#the-cerebellums-cards"><img src="media/cards_cerebellums.webp" width="640" alt="The cerebellums' cards: Walls-clean S4 51, Moves-robust S2 50, Super Visual Mimic 23"></a>
 </p>
@@ -187,7 +187,7 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 | [`docs/`](docs) | how it works, the scoring, the results, the arenas, and how to use every part |
 | [`media/`](media) | the film and the pictures |
 | [`tools/check.sh`](tools/check.sh) | a check of this folder that needs no download |
-| [`LICENSES/`](LICENSES), [`NOTICE`](NOTICE) | the licence texts and notices of the parts that come from others |
+| [`LICENSE`](LICENSE), [`LICENSES/`](LICENSES), [`NOTICE`](NOTICE) | [the licences](#licence), and the notices of the parts that come from others |
 
 </details>
 
@@ -217,8 +217,11 @@ What we build on is cited in the text and listed in full in [References](docs/RE
 
 ## Licence
 
-No licence has been chosen yet for the original work in this folder, the policy weights included: its authors keep all
-rights. The parts that come from others keep their own terms. The two files adapted from Super Visual Mimic stay under
-the Apache License 2.0, and the robot model inside the `wct.mjb` files of `records/` is under Unitree's BSD 3-Clause
-licence. Both texts are in [`LICENSES/`](LICENSES), and every notice is in [`NOTICE`](NOTICE). World Chase Tag is a
-trademark of its owners; this benchmark is not affiliated with it.
+| what | licence |
+|---|---|
+| code, arena models, documentation, and the weights of Moves-robust S2 and Walls-clean S4 | [Apache License 2.0](LICENSE) |
+| game records, tables, pictures and films | [CC BY 4.0](LICENSES/CC-BY-4.0.txt): use them freely, and [say where they come from](#citation) |
+
+Parts that come from others keep their own terms: the two files adapted from Super Visual Mimic (Apache License 2.0) and
+the robot model inside the `wct.mjb` files of `records/` (Unitree, BSD 3-Clause). Every notice, and who contributed what,
+is in [`NOTICE`](NOTICE). World Chase Tag is a trademark of its owners; this benchmark is not affiliated with it.

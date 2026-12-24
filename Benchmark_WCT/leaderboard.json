@@ -171,7 +171,7 @@
    "policy": "policy",
    "spot_turns": true,
    "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
-   "licence": "none chosen yet",
+   "licence": "Apache-2.0",
    "card": {
     "code": "MOV",
     "maker": "RobotWCT",
@@ -188,7 +188,7 @@
    "spot_turns": true,
    "play": "walls-clean-s4",
    "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
-   "licence": "none chosen yet",
+   "licence": "Apache-2.0",
    "card": {
     "code": "WAL",
     "maker": "RobotWCT",
@@ -522,7 +522,21 @@
  ],
  "fresh_starts": {
   "records": "records/fresh_starts.json",
-  "human_scale": "records/human_scale_fresh"
+  "human_scale": "records/human_scale_fresh",
+  "exam": [
+   {
+    "brain": "gptoss",
+    "records": "records/exam_fresh/gptoss_vs_rules"
+   },
+   {
+    "brain": "qwen38",
+    "records": "records/exam_fresh/qwen38_vs_rules"
+   },
+   {
+    "brain": "qwen4",
+    "records": "records/exam_fresh/qwen4_vs_rules"
+   }
+  ]
  },
  "human_scale": {
   "records": "records/human_scale",

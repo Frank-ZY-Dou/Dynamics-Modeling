@@ -217,7 +217,7 @@ Title: `Benchmark_WCT: NAME as a brain` (or `as a cerebellum`, `as an arena`). C
 **Given beyond the benchmark's own text:** nothing / ...
 **Runs:** played once / N times, all in the pull request
 **Processor it was recorded on:** (cat /proc/cpuinfo | grep -m1 "model name"), no AVX-512
-**Licence and rights:** mine to give, others may use it under ... / belongs to ..., licence ...
+**Licence and rights:** mine to give, under the licences of this folder / belongs to ..., licence ...
 **Name and link for the list of contributors:**
 
 - [ ] one entry, or one change
@@ -250,8 +250,8 @@ mended and sent again. An entry comes off the board when its records stop replay
 ## Rights and credit
 
 - **You keep the rights to what you bring.** By opening the pull request you say that you may give it and that it may be published in this repository.
-- **No licence has been chosen for this folder yet** ([what holds until then](README.md#licence)). So say under which licence others may use your part, for
-  example Apache-2.0. For weights and data name the licences of what they were made from.
+- **It comes under the [licences of this folder](README.md#licence)**: Apache-2.0 for code, arenas and weights, CC BY 4.0 for records and pictures. If yours has to be another
+  one, say so in the pull request; it must let anybody use the part. For weights and data name the licences of what they were made from.
 - **Credit.** Your name, with a link if you like, stands among the [contributors](README.md#contributors) and beside your entry. If you use the benchmark in a
   paper, please [cite it](README.md#citation).
 

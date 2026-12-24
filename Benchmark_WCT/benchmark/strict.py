@@ -14,7 +14,7 @@ beyond the line, and takes from its result whether the tag was made with an arm:
     arm        true or false for a tag, null without one
     otherwise  whether the line would have changed who won: the robot that is out first loses the chase, as there
 
-Games with a stand-in for a person are not in it: only their outcomes are kept.  Needs MuJoCo; a minute or two."""
+Games with a stand-in for a person are not in it, nor are those from starts that the board does not use (records/exam_fresh).  Needs MuJoCo; a minute or two."""
 import argparse
 import json
 import sys

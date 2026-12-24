@@ -195,8 +195,8 @@ Where every brain and every cerebellum on this page comes from.
 
 | cerebellum (low-level controller) | name after `@` | source | weights | licence of the weights |
 |---|---|---|---|---|
-| **`wct_moves_robust_s2`** | `moves-robust-s2` | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | [`policy/`](policy) | none chosen yet |
-| **`wct_walls_clean_s4`** | `walls-clean-s4` | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4) | none chosen yet |
+| **`wct_moves_robust_s2`** | `moves-robust-s2` | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | [`policy/`](policy) | Apache-2.0 |
+| **`wct_walls_clean_s4`** | `walls-clean-s4` | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4) | Apache-2.0 |
 | **Super Visual Mimic, released policy** | `released` | the authors of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)): the policy of their web demo, [supervisualmimic.github.io](https://github.com/SuperVisualMimic/supervisualmimic.github.io) at commit `1cbf225`, not changed here | fetched by `humanoid/fetch_svm.py` | Apache-2.0 |
 
 ## Brains
@@ -301,6 +301,16 @@ The match above as scores of 100, one card a brain. Overall is the mean of chase
 | *walks from one random place to the next* | 32 | 0 | 64 | – | – | 44 |
 
 In italics what a score is worth: two programs that know nothing of the game took the same exam ([`records/still_vs_rules`](records/still_vs_rules), [`records/wander_vs_rules`](records/wander_vs_rules)). Neither ever caught anybody.
+
+**From starts that the board does not use.** The same exam from 16 starts that nobody can have prepared for (`--from-seed 1000`), 32 chases a brain, for the brains whose weights are open: they can be asked again at no one's cost.
+
+| brain | overall there | chase | run | free longer than the rules by | p | overall in the exam | free longer than the rules by |
+|---|---|---|---|---|---|---|---|
+| **Qwen4-35B-A3B** | **52** | 15 | 90 | +1.4 s | 0.58 | 59 | +5.5 s |
+| **Qwen3.8-27B** | **48** | 9 | 86 | −1.4 s | 0.52 | 62 | +7.1 s |
+| **gpt-oss-20b** | **46** | 6 | 86 | −2.3 s | 0.14 | 41 | −5.4 s |
+
+Records: [`records/exam_fresh/gptoss_vs_rules`](records/exam_fresh/gptoss_vs_rules), [`records/exam_fresh/qwen38_vs_rules`](records/exam_fresh/qwen38_vs_rules), [`records/exam_fresh/qwen4_vs_rules`](records/exam_fresh/qwen4_vs_rules).
 
 ### Reference match against the fixed rules: track Onboard RGB camera
 

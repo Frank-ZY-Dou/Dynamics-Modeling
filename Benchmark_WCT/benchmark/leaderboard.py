@@ -34,8 +34,9 @@ what is entered:
                   search, all in one arena on one cerebellum
     marks         [{brain, name, records}]: programs that know nothing of the game, and their reference match.  They stand beside the
                   brains in italics, without a rank, to show what a score is worth
-    fresh_starts  {records, human_scale}: the round robin of the cerebellums on starts that the board does not use, one line a game as
-                  `scoring.py --save` writes them, by arena, and their human scale on such starts
+    fresh_starts  {records, human_scale, exam}: the round robin of the cerebellums on starts that the board does not use, one line a game
+                  as `scoring.py --save` writes them, by arena; their human scale on such starts; and [{brain, records}]: the exam of
+                  the brains that have taken it from such starts too
 
 Every chase is scored by the clock (scoring.py, docs/SCORING.md).  records/strict.json (strict.py) says of every recorded game what
 World Chase Tag's own line would have made of it.  Every number in the tables is counted here from those files; none is
@@ -536,6 +537,7 @@ def tables(entered):
                 lines += ["", "In italics what a score is worth: two programs that know nothing of the game took the same exam ("
                           + ", ".join(f"[`{m['records']}`]({m['records']})" for m in entered["marks"]) + "). Neither ever caught anybody."]
                 assert all(not next(r for r in rows_of(analyse.load([str(ROOT / m["records"])])) if r["brain"] == m["brain"])["caught"] for m in entered["marks"])
+            lines += exam_elsewhere(entered)
             lines.append("")
     lines.pop()
     lines += ["", "## Cerebellums", "",
@@ -599,6 +601,24 @@ def tables(entered):
                     lines.append(f"| {shown.get(a['under'], a['under'])} | {shown.get(b['under'], b['under'])} | {len(pair)} | {count('tag')} | "
                                  f"{count('evaded')} | {count('chaser fell')} | {count('evader fell')} | {scoring.mean(map(scoring.free, pair)):.1f} s |")
     return "\n".join(lines + other_starts(entered, arenas) + by_the_line(entered, place)) + "\n"
+
+
+def exam_elsewhere(entered):
+    """The exam from starts that the board does not use, for the brains that have taken it there too."""
+    exams, board = entered.get("fresh_starts", {}).get("exam", []), {c["name"]: c for c in cards(entered)}
+    if not exams:
+        return []
+    made = []
+    for e in exams:
+        fresh, old = scoring.load(ROOT / e["records"]), scoring.load(ROOT / board[e["brain"]]["records"])
+        made.append((scoring.card(scoring.profiles(fresh)[e["brain"]]), board[e["brain"]], *scoring.longer(fresh, e["brain"], "rules"), scoring.longer(old, e["brain"], "rules")[1]))
+    (starts,) = {m[2] for m in made}
+    lines = ["", "**From starts that the board does not use.** " + f"The same exam from {starts} starts that nobody can have prepared for (`--from-seed 1000`), {2 * starts} chases a brain, "
+             "for the brains whose weights are open: they can be asked again at no one's cost.", "",
+             "| brain | overall there | chase | run | free longer than the rules by | p | overall in the exam | free longer than the rules by |", "|---|---|---|---|---|---|---|---|"]
+    for c, b, _, more, p, before in sorted(made, key=lambda m: -m[3]):
+        lines.append(f"| **{b['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {signed(more)} s | {p:.2f} | {b['overall']} | {signed(before)} s |")
+    return lines + ["", "Records: " + ", ".join(f"[`{e['records']}`]({e['records']})" for e in exams) + "."]
 
 
 def other_starts(entered, arenas):
