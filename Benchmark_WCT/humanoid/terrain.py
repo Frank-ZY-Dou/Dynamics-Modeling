@@ -79,13 +79,28 @@ def _interval(z0, z1, low, high):
     return (t0, t1) if t1 >= t0 else None
 
 
+def hypot(x, y):
+    """np.hypot to the last bit, but the same on every machine.
+
+    np.hypot asks the C library, and libraries differ in the last bit.  Where two cells are equally near, that bit decides which one a
+    robot is sent to (an answer of x = -4.35 lies exactly between two), so a game recorded on one machine need not replay on another.
+    This is the way of glibc 2.35, with which the first records were made, in basic operations, which are the same everywhere."""
+    x, y = np.abs(x), np.abs(y)
+    a, b = np.maximum(x, y), np.minimum(x, y)
+    h = np.sqrt(a * a + b * b)
+    p, q, near = h - b, h - a, h <= 2.0 * b
+    one = np.where(near, a * (2.0 * p - a), 2.0 * q * (a - 2.0 * b))
+    two = np.where(near, (p - 2.0 * (a - b)) * p, (4.0 * q - b) * b + q * q)
+    return np.where(b <= a * 2.0 ** -54, a + b, h - (one + two) / np.where(h > 0.0, 2.0 * h, 1.0))
+
+
 def _to_segment(cx, cy, a, b):
     """Distances (len(cx), len(cy)) from grid points to the plan of the segment a-b."""
     d = np.asarray(b[:2], float) - np.asarray(a[:2], float)
     span = float(d @ d)
     px, py = cx[:, None] - a[0], cy[None, :] - a[1]
     t = np.clip((px * d[0] + py * d[1]) / span, 0.0, 1.0) if span > 1e-12 else np.zeros_like(px * py)
-    return np.hypot(px - t * d[0], py - t * d[1])
+    return hypot(px - t * d[0], py - t * d[1])
 
 
 def platforms(model, parts, lowest=0.3, highest=1.1, narrowest=0.34):
@@ -173,6 +188,7 @@ class FloorMap:
         self.size = int(round(2 * half / cell)) + 1
         centre = -half + cell * np.arange(self.size)
         self.centre = centre
+        self.sent = {}                                                 # (x, y) -> which of two equally near points a recorded game went to
         self.room = np.full((self.size, self.size), np.inf)            # [ix, iy], metres to the nearest obstacle
         self.bar = np.full((self.size, self.size), np.inf)             # [ix, iy], metres to the nearest bar on the floor
         self.chest = np.full((self.size, self.size), np.inf)           # [ix, iy], metres to the nearest thing at chest height
@@ -196,13 +212,13 @@ class FloorMap:
             if 0.02 < high[2] < 0.10 and low[2] < 0.01:
                 gap_x = np.maximum(np.maximum(low[0] - centre, centre - high[0]), 0.0)[:, None]
                 gap_y = np.maximum(np.maximum(low[1] - centre, centre - high[1]), 0.0)[None, :]
-                self.bar = np.minimum(self.bar, np.hypot(gap_x, gap_y))
+                self.bar = np.minimum(self.bar, hypot(gap_x, gap_y))
                 continue
             if high[2] < 0.10 or low[2] > ROBOT_HEIGHT:
                 continue
             gap_x = np.maximum(np.maximum(low[0] - centre, centre - high[0]), 0.0)[:, None]
             gap_y = np.maximum(np.maximum(low[1] - centre, centre - high[1]), 0.0)[None, :]
-            far = np.hypot(gap_x, gap_y)
+            far = hypot(gap_x, gap_y)
             if low[2] >= CHEST:
                 self.chest = np.minimum(self.chest, far)
                 far = (far - CHEST_ROOM).clip(min=0.0)
@@ -256,10 +272,11 @@ class FloorMap:
             if cells is None:
                 cells = self._roomy[need] = np.argwhere(self.main & (self.room >= need[0]) & (self.chest >= need[1]))
             if len(cells):
-                far = np.hypot(cells[:, 0] - (x + self.half) / self.cell, cells[:, 1] - (y + self.half) / self.cell)
+                far = hypot(cells[:, 0] - (x + self.half) / self.cell, cells[:, 1] - (y + self.half) / self.cell)
                 k = int(np.argmin(far))
                 if far[k] * self.cell <= within:
-                    return self.point(cells[k])
+                    goal, told = self.point(cells[k]), self.sent.get((x, y))
+                    return told if told and abs(math.dist(told, (x, y)) - math.dist(goal, (x, y))) < 1e-9 else goal
         return self.point(self.index(x, y))
 
     def index(self, x, y):

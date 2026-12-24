@@ -20,7 +20,8 @@ state compared with the record (about 4 minutes on 16 cores). After `fetch_svm.p
 `requirements.txt`, the replay is exact on the x86-64 processors tried that have no AVX-512: AMD EPYC 7402, 7513 and 7J13.
 **It is not on those that have it**: on EPYC 9J14 none of the 48 games comes out, on EPYC 9J45 they part from the record
 too, after 5 to 7 s, in the last digits of a speed first ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4)). Probably
-the policy's network is computed by other kernels there. The replay reports the first decision where a game parts.
+the policy's network is computed by other kernels there. The replay reports the first decision where a game parts. An answer exactly
+between two cells used to go where the C library's rounding sent it; since 2026-12-24 it goes the same way on every machine.
 `grep avx512 /proc/cpuinfo` says which kind yours is. Each run needs a new `--out` folder:
 
 ```bash

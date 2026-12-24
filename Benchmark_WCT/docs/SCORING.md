@@ -120,12 +120,22 @@ the same order:
 | `wct_walls_clean_s4` | 8.3 % | 18.2 % | 9.1 % | 17.4 % |
 | Super Visual Mimic's released policy | 0.3 % | -1.9 % | 0.9 % | -2.8 % |
 
+**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So the three cerebellums have met again on 16 others in each of World Chase Tag's five arenas: from seed
+1000 on the evader starts anywhere on the floor that has room, drawn by the seed (`--from-seed 1000`). The nine differences that the exact test calls
+more than chance on the board are all there again. Of the six it does not, three have the other sign now, as one would expect of chance. On the human scale
+in the 12 m Quad our two cerebellums, 10.8 % and 5.7 % on the board's starts, are level on fresh ones, 6.7 % and 6.9 %: which of the two is
+better is open, whatever their ranks ([the tables](../LEADERBOARD.md#on-starts-that-the-board-does-not-use)).
+
+**Played without a thought.** Two programs that know nothing of the game have taken the brains' exam. One stands still and gets 21, the other walks from one random place to
+the next and gets 32; neither ever caught anybody, so all of it is time on the run. On the human scale they are at 0.0 % and -0.3 %. What a brain has above that, it has
+from what it decides (`--match wander,rules`).
+
 ## Where the game is looser than World Chase Tag
 
 | | World Chase Tag | here | why, and what hangs on it |
 |---|---|---|---|
-| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 929 of 1024 recorded games a robot stepped over the line, and the line would have decided 391 of them otherwise (38 %) |
-| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 266 of 418 tags were made with an arm |
+| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 950 of 1056 recorded games a robot stepped over the line, and the line would have decided 409 of them otherwise (39 %) |
+| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 273 of 428 tags were made with an arm |
 | **the time** | 20 s | 30 s | the robots run at about a third of an athlete's speed |
 | **a fall** | the athlete gets up | the robot is out | no policy here gets up again |
 | **the start** | the chaser on the Starter Plate | in the 12 m Quad on the floor behind the Frontline | a robot that only walks cannot vault the Frontline |
@@ -139,7 +149,7 @@ official ones. Game by game: [`records/strict.json`](../records/strict.json), wr
 | one could | against it |
 |---|---|
 | fall when a chase is being lost | a fall counts on the clock like a tag |
-| tune an entry on the eight starts | the rules forbid it; so far that is the entrant's word |
+| tune an entry on the eight starts | the rules forbid it, and a rank can be checked on starts drawn after the entry is in: from seed 1000 on the evader starts anywhere on the floor (`--from-seed`) |
 | play a match again until it goes well | the first complete run is the entry; one that was played more than once brings every run ([the rules](../CONTRIBUTING.md#the-rules)) |
 | think for minutes over every answer | allowed, and shown: the board gives the seconds an answer took |
 | have another model answer than the one named | a replay proves the game, not who answered. An open model can be asked again; for a closed one the entrant's word stands |
@@ -147,7 +157,8 @@ official ones. Game by game: [`records/strict.json`](../records/strict.json), wr
 ## What the numbers cannot say yet
 
 - **Eight starts are few.** In the 8 m Quad the seeds 0 to 7 stand for 5 places, in version 3 of the 12 m Quad for 7; the others
-  differ only in where the evader looks and in the noise of the policy. Intervals drawn over so few starts are rough.
+  differ only in where the evader looks and in the noise of the policy. Intervals drawn over so few starts are rough. The cerebellums have been
+  checked on [other starts](#how-the-board-is-checked), the brains not yet.
 - **A search is a rough instrument.** The language models were put on the human scale by 32 games each in place of 240, against speeds
   that depend on how their games went ([what a search can miss](../benchmark/README.md#the-human-scale)).
 - **The table of who beats whom has open cells.** Until a pair has met, the ratings of its brains rest on the opponents they share.

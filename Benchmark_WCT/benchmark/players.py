@@ -58,9 +58,13 @@ class Recorded:
 
 
 class Replayed(brief.BriefPlayer):
-    """A BriefPlayer that gives the recorded replies and checks what it sees."""
+    """A BriefPlayer that gives the recorded replies and checks what it sees.
+
+    A row may name the `goal` that its answer was moved to.  It counts where two points are equally near and the recording machine took the
+    other one (terrain.hypot)."""
 
     def __init__(self, rows, role, seconds, arena_map, floor, **setting):
+        floor.sent.update({tuple(float(v) for v in row["answer"]["go"]): tuple(row["goal"]) for row in rows if row.get("goal")})
         super().__init__(Recorded(rows), role, seconds, arena_map, floor, **setting)
 
     def act(self, observation):

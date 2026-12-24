@@ -114,6 +114,8 @@ What does a language model add to the same robot? Every brain here steers `wct_m
 | **Fixed rules (the reference brain)** | **11.1 % (9.6 to 12.6)** | 5.6 % (2.5 to 8.1) | 16.5 % (11.8 to 21.5) | – | 2 | 0 |
 | **Claude Opus 5.5** | **9.5 % (8.1 to 11.5)** | 5.9 % (2.5 to 10.3) | 13.2 % (5.5 to 21.1) | -1.5 (-3.2 to +0.0) | 1 | 0 |
 | **Claude Haiku 5.5** | **9.4 % (4.3 to 13.7)** | 5.6 % (2.5 to 8.1) | 13.2 % (5.5 to 21.1) | -1.7 (-5.5 to +1.4) | 2 | 0 |
+| *stands still, knows nothing of the game* | 0.0 % (0.0 to 0.0) | 0.0 % (0.0 to 0.0) | 0.0 % (0.0 to 0.0) | -11.1 (-12.6 to -9.6) | 0 | – |
+| *walks from one random place to the next, knows nothing of the game* | -0.3 % (-2.9 to 2.8) | 5.0 % (0.9 to 10.3) | -5.6 % (-6.8 to -4.5) | -11.4 (-13.8 to -7.4) | 19 | – |
 
 No brain is ahead of the fixed rules, or behind them, by more than chance. 4 starting positions are few, and the intervals are rough. Records, with every answer: [`records/human_scale_brains`](records/human_scale_brains).
 
@@ -263,6 +265,10 @@ The match above as scores of 100, one card a brain. Overall is the mean of chase
 | **Claude Opus 5.5** | **53** | 20 | 86 | 8 | 100 | 94 |
 | **Fixed rules (the reference brain)** | **50** | 28 | 72 | 100 | 100 | 100 |
 | **gpt-oss-20b** | **41** | 16 | 66 | 3 | 100 | 94 |
+| *stands still* | 21 | 0 | 42 | – | – | 100 |
+| *walks from one random place to the next* | 32 | 0 | 64 | – | – | 44 |
+
+In italics what a score is worth: two programs that know nothing of the game took the same exam ([`records/still_vs_rules`](records/still_vs_rules), [`records/wander_vs_rules`](records/wander_vs_rules)). Neither ever caught anybody.
 
 ### Reference match against the fixed rules: track Onboard RGB camera
 
@@ -660,6 +666,32 @@ How the games of every pair ended:
 | `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 2 | 5 | 0 | 1 | 25.0 s |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 2 | 6 | 0 | 30.0 s |
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 0 | 6 | 0 | 28.3 s |
+
+### On starts that the board does not use
+
+The board's games start from the seeds 0 to 7, which everybody knows. From seed 1000 on the evader starts anywhere on the floor that has room and lies far enough from the chaser, drawn by the seed (`--from-seed 1000`). The same round robin from 16 such starts, 96 games an arena: every cerebellum's margin there, and in brackets on the board's 8 starts.
+
+| arena | `wct_moves_robust_s2` | `wct_walls_clean_s4` | Super Visual Mimic, released policy |
+|---|---|---|---|
+| WCT Quad | **+5.9 s** (+7.7) | **+6.4 s** (+10.2) | **-12.4 s** (-17.9) |
+| WCT 8 m Quad | **+9.1 s** (+9.6) | **+9.4 s** (+9.3) | **-18.5 s** (-19.0) |
+| WCT Backyard, 2021 | **+6.6 s** (+8.0) | **+7.5 s** (+8.2) | **-14.1 s** (-16.2) |
+| WCT 2 arena, 2017 | **+2.9 s** (+4.7) | **+2.4 s** (+7.1) | **-5.3 s** (-11.9) |
+| WCT arena, 2016 | **+5.2 s** (+4.5) | **+1.4 s** (+5.4) | **-6.6 s** (-9.9) |
+
+Of the 9 differences that the board's 8 starts call more than chance (p ≤ 0.05), all are there again with the same winner; of the 6 others, 3.
+
+The human scale in the arena WCT Quad, 15 speeds in both roles from 8 fresh starts, and in the same arena from the board's:
+
+| who | fresh starts | the board's starts |
+|---|---|---|
+| *a jogger, 2.7 m/s* | 71.4 % (67.8 to 74.8) | 72.4 % |
+| *a person who only walks, 1.4 m/s* | 41.7 % (37.7 to 46.4) | 36.3 % |
+| **`wct_walls_clean_s4`** | 6.9 % (4.4 to 9.7) | 5.7 % |
+| **`wct_moves_robust_s2`** | 6.7 % (5.0 to 8.6) | 10.8 % |
+| **Super Visual Mimic, released policy** | -0.1 % (-2.5 to 2.4) | -2.0 % |
+
+Records, one line a game: [`records/fresh_starts.json`](records/fresh_starts.json), [`records/human_scale_fresh`](records/human_scale_fresh).
 
 ## Under World Chase Tag's stricter rules
 

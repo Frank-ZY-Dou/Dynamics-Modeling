@@ -67,10 +67,10 @@ anything else (another prompt, tools, a memory, several calls for one answer), t
 **2. Try it.** Two games, to see that it answers:
 
 ```bash
-python benchmark/play.py --match NAME,rules --player "NAME=command:python my_brain.py" --seeds 1 --out runs/try
+python benchmark/play.py --match NAME,rules --player "NAME=command:python my_brain.py" --seeds 1 --from-seed 1000 --out runs/try
 ```
 
-`runs/try/match.md` shows invalid answers and falls. Change what you like now, on seeds you will not be scored on.
+`runs/try/match.md` shows invalid answers and falls. Change what you like now, on seeds you will not be scored on: from 1000 on the evader starts anywhere on the floor.
 
 **3. Take the exam.** 16 games against the fixed rules, 8 starts in both roles, the same for every brain:
 
@@ -241,7 +241,7 @@ datasets, no compiled programs.
    model does not run here.
 2. **We play it again.** Every recorded game is replayed on our side and compared state for state.
 3. **We count it again.** The tables are made anew from the records, and the numbers in your description are held against them.
-4. **We ask**, in the pull request, if something does not fit. If your entry would take the first place, we may ask for more games.
+4. **We ask**, in the pull request, if something does not fit. If your entry would take the first place, we may ask for more games, on starts that the board does not use (`--from-seed`).
 5. **We merge it** as one commit with you as its author, and put it on the leaderboard, in the README and on the project page.
 
 It is not taken if its games do not replay, if it is not clear what answered, if somebody else's rights stand in the way, or if it breaks [a rule](#the-rules). It can be

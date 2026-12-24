@@ -127,6 +127,29 @@ class RuleChaser:
         return {"go": [obs["other"]["x"], obs["other"]["y"]]}
 
 
+class Still:
+    """Stand still, whatever happens: what a brain is worth that does nothing."""
+
+    def act(self, obs):
+        return {"stand": True}
+
+
+class Wanderer:
+    """Go from one random place to the next and take no notice of the other robot: what moving about is worth without a
+    thought."""
+
+    def __init__(self, floor, rng):
+        cells = floor.cells[(floor.cells % 3 == 0).all(axis=1)]
+        keep = (floor.room[tuple(cells.T)] > GOAL_ROOM) & (floor.chest[tuple(cells.T)] >= GOAL_CHEST)
+        self.floor, self.cells, self.rng, self.goal, self.since = floor, cells[keep], rng, None, 0.0
+
+    def act(self, obs):
+        if self.goal is None or math.dist((obs["me"]["x"], obs["me"]["y"]), self.goal) < 0.6 or obs["time"] - self.since >= 10.0:
+            cell = self.cells[int(self.rng.integers(len(self.cells)))]
+            self.goal, self.since = [round(v, 2) for v in self.floor.point(tuple(int(v) for v in cell))], obs["time"]
+        return {"go": list(self.goal)}
+
+
 class RuleEvader:
     """Make for the place where the lead over the chaser is greatest; keep it while it stays good."""
 

@@ -26,6 +26,10 @@ python benchmark/play.py --match rules@moves-robust-s2,rules@walls-clean-s4 --se
 python benchmark/play.py --match mine@walls-clean-s4,rules@walls-clean-s4 --player "mine=command:python my_brain.py" --seeds 8 --out runs/c
 ```
 
+**Starts.** `--seeds 8` plays the board's, the seeds 0 to 7. From seed 1000 on (`--seeds 16 --from-seed 1000`) the evader starts anywhere on the floor
+that has room and lies far enough from the chaser, drawn by the seed: places that nobody can have prepared for. Try an entry there, and check a rank there.
+Two brains that know nothing of the game, `still` and `wander`, show what a score is worth (`--match wander,rules`).
+
 The names after `@` are those of `cerebellums` in [`../leaderboard.json`](../leaderboard.json) (the field `play`):
 `moves-robust-s2`, `walls-clean-s4` and `released`. `--cerebellum NAME=POLICY_DIR,MOVES.json,DOORS.json` adds one of
 your own for a run. In a game each robot is driven by its own policy, and its driver climbs only the crossings proven

@@ -25,6 +25,7 @@ import mujoco
 import numpy as np
 
 import svm
+from terrain import hypot
 
 SLOWER = 2.0                     # over a structure a metre takes twice as long as on the floor
 REACH = 1.5                      # metres within which a chaser goes straight for the other, looking at every control step
@@ -56,7 +57,7 @@ class Ground:
         for name, (low, high) in parts.items():
             if name in tubes or not 0.10 < high[2] <= OVER:
                 continue
-            gap = np.hypot(np.maximum(np.maximum(low[0] - x, x - high[0]), 0.0), np.maximum(np.maximum(low[1] - y, y - high[1]), 0.0))
+            gap = hypot(np.maximum(np.maximum(low[0] - x, x - high[0]), 0.0), np.maximum(np.maximum(low[1] - y, y - high[1]), 0.0))
             self.top = np.maximum(self.top, high[2] * (1.0 - gap / STEP_UP).clip(min=0.0))
         self.over = self._neighbours(self.inside, self.slow)        # for a person: metres of floor that a step is worth
         self.on_foot = self._neighbours(floor.free, np.ones_like(self.slow), corners=False)       # for a robot: metres

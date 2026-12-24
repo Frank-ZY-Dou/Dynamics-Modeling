@@ -42,12 +42,19 @@ LINE = 6.05                       # metres: the official boundary (12.1 m equipm
                                   # stepped out there), and judging wall contact instead punished its arm swing (job
                                   # 2273458: 31 of 40).  So by default the walls, 1.0 m beyond the line, just hold robots in.
 
+FRESH = 1000                      # seeds from here on start the evader anywhere on the floor that has room and lies far enough
+                                  # from the chaser, drawn by the seed: places that no one can have prepared for
+
 # kind -> role -> make(floor, rng, context); floor: the map of that robot's controller; context: seconds, arena
 # (agents.describe of that map), the world, arena_name (the arena file's name), same_controller (both robots under one) and
 # person (whether the other robot is a stand-in for a person: person.py).
 PLAYERS = {
     "rules": {CHASER: lambda floor, rng, context: agents.RuleChaser(),
               EVADER: lambda floor, rng, context: agents.RuleEvader(floor, rng)},
+    # Two that know nothing of the game, to see what its scores are worth.
+    "still": {CHASER: lambda floor, rng, context: agents.Still(), EVADER: lambda floor, rng, context: agents.Still()},
+    "wander": {CHASER: lambda floor, rng, context: agents.Wanderer(floor, rng),
+               EVADER: lambda floor, rng, context: agents.Wanderer(floor, rng)},
     # The rules again, but through the text a language model gets and the parsing of its reply (llm.py): a free test
     # of the whole way from observation to answer.
     "echo": {CHASER: lambda floor, rng, context: llm.TextPlayer(llm.Echo(CHASER), CHASER, context["seconds"],
@@ -149,6 +156,10 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     if not roomy:
         raise ValueError("no place for the evader to start")
     ex, ey = roomy[seed % len(roomy)]
+    if seed >= FRESH:                             # by the arena alone, not by a controller's crossings: the same place whoever plays
+        on_foot = floor.field(cx, cy)
+        cells = np.argwhere((floor.room > 0.5) & np.isfinite(on_foot) & (on_foot >= APART))
+        ex, ey = (round(float(v), 3) for v in floor.point(tuple(int(v) for v in cells[np.random.default_rng([seed, FRESH]).integers(len(cells))])))
     world.place(CHASER, cx, cy, math.radians(cyaw), z=cz, seed=10 * seed)
     world.place(EVADER, ex, ey, rng.uniform(-math.pi, math.pi), seed=10 * seed + 1)
     world.settle()

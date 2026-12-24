@@ -32,6 +32,10 @@ what is entered:
     human_scale   {records, people, brains}: the folder benchmark/human_scale.py wrote, what its stand-ins at a walker's and
                   a jogger's pace are called: {name in the records: words}, and the folder of the brains it measured by
                   search, all in one arena on one cerebellum
+    marks         [{brain, name, records}]: programs that know nothing of the game, and their reference match.  They stand beside the
+                  brains in italics, without a rank, to show what a score is worth
+    fresh_starts  {records, human_scale}: the round robin of the cerebellums on starts that the board does not use, one line a game as
+                  `scoring.py --save` writes them, by arena, and their human scale on such starts
 
 Every chase is scored by the clock (scoring.py, docs/SCORING.md).  records/strict.json (strict.py) says of every recorded game what
 World Chase Tag's own line would have made of it.  Every number in the tables is counted here from those files; none is
@@ -372,6 +376,10 @@ def human_scale_brains(entered, arenas, part):
         over = f"{e['over_rules']['points']:+.1f} ({e['over_rules']['interval'][0]:+.1f} to {e['over_rules']['interval'][1]:+.1f})" if "over_rules" in e else "–"
         lines.append(f"| **{entered['brains'][e['brain']]['name']}** | **{part(e, 'both')}** | {part(e, 'chaser')} | {part(e, 'evader')} | {over} | {sum(e['falls'].values())} | "
                      f"{sum(g['invalid'] for g in tables[e['brain']]['games'])} |")
+    for m in entered.get("marks", []):
+        for e in (e for e in made["entrants"] if e["brain"] == m["brain"]):
+            over = f"{e['over_rules']['points']:+.1f} ({e['over_rules']['interval'][0]:+.1f} to {e['over_rules']['interval'][1]:+.1f})"
+            lines.append(f"| *{m['name']}, knows nothing of the game* | {part(e, 'both')} | {part(e, 'chaser')} | {part(e, 'evader')} | {over} | {sum(e['falls'].values())} | – |")
     found = ("No brain is ahead of the fixed rules, or behind them, by more than chance." if not beyond else
              "Beyond chance only: " + ", ".join(f"{entered['brains'][e['brain']]['name']} ({'ahead of' if e['over_rules']['points'] > 0 else 'behind'} the fixed rules)" for e in beyond) + ".")
     return lines + ["", f"{found} {starts} starting positions are few, and the intervals are rough. Records, with every answer: [`{folder}`]({folder}).", ""]
@@ -466,6 +474,13 @@ def tables(entered):
                       "| brain | overall | chase | run | thinking speed | valid answers | on its feet |", "|---|---|---|---|---|---|---|"]
             for c in cards(entered):
                 lines.append(f"| **{c['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {cell(c['thinking'])} | {cell(c['answers'])} | {c['footing']} |")
+            for m in entered.get("marks", []):
+                c = scoring.card(next(r for r in rows_of(analyse.load([str(ROOT / m["records"])])) if r["brain"] == m["brain"]))
+                lines.append(f"| *{m['name']}* | {c['overall']} | {c['chase']} | {c['run']} | – | – | {c['footing']} |")
+            if entered.get("marks"):
+                lines += ["", "In italics what a score is worth: two programs that know nothing of the game took the same exam ("
+                          + ", ".join(f"[`{m['records']}`]({m['records']})" for m in entered["marks"]) + "). Neither ever caught anybody."]
+                assert all(not next(r for r in rows_of(analyse.load([str(ROOT / m["records"])])) if r["brain"] == m["brain"])["caught"] for m in entered["marks"])
             lines.append("")
     lines.pop()
     lines += ["", "## Cerebellums", "",
@@ -528,7 +543,42 @@ def tables(entered):
                     count = lambda what: sum(end(r) == what for r in pair)
                     lines.append(f"| {shown.get(a['under'], a['under'])} | {shown.get(b['under'], b['under'])} | {len(pair)} | {count('tag')} | "
                                  f"{count('evaded')} | {count('chaser fell')} | {count('evader fell')} | {scoring.mean(map(scoring.free, pair)):.1f} s |")
-    return "\n".join(lines + by_the_line(entered, place)) + "\n"
+    return "\n".join(lines + other_starts(entered, arenas) + by_the_line(entered, place)) + "\n"
+
+
+def other_starts(entered, arenas):
+    """The cerebellums on starts that the board does not use: their round robin in every arena, and their human scale."""
+    if not entered.get("fresh_starts"):
+        return []
+    told, names = json.loads((ROOT / entered["fresh_starts"]["records"]).read_text()), {f"rules-on-{c['play']}": c["name"] for c in entered["cerebellums"].values()}
+    board = {d.get("arena"): scoring.load(ROOT / d["records"]) for d in entered["duels"]}
+    fresh = {key: {(g["chaser"], g["evader"], g["seed"]): g for g in told[f"fresh_{key}"]} for key in arenas if f"fresh_{key}" in told}
+    starts, games = {len({k[2] for k in g}) for g in fresh.values()}, {len(g) for g in fresh.values()}
+    (starts,), (games,) = starts, games
+    lines = ["", "### On starts that the board does not use", "",
+             "The board's games start from the seeds 0 to 7, which everybody knows. From seed 1000 on the evader starts anywhere on the floor that has room and lies far enough from the "
+             f"chaser, drawn by the seed (`--from-seed 1000`). The same round robin from {starts} such starts, {games} games an arena: every cerebellum's margin there, and in brackets on the "
+             "board's 8 starts.", "", "| arena | " + " | ".join(names.values()) + " |", "|---|" + "---|" * len(names)]
+    clear, unclear = [0, 0], [0, 0]                          # pairs beyond chance on the board, and the others: how many keep their winner, of how many
+    for key, some in fresh.items():
+        new, old = scoring.profiles(some), scoring.profiles(board[key])
+        lines.append(f"| {arenas[key]['name']} | " + " | ".join(f"**{new[n]['margin']:+.1f} s** ({old[n]['margin']:+.1f})" for n in names) + " |")
+        for a, b in combinations(names, 2):
+            (_, before, p), (_, now, _) = scoring.longer(board[key], a, b), scoring.longer(some, a, b)
+            kept = clear if p <= 0.05 else unclear
+            kept[0], kept[1] = kept[0] + (before * now > 0), kept[1] + 1
+    lines += ["", f"Of the {clear[1]} differences that the board's 8 starts call more than chance (p ≤ 0.05), {clear[0] if clear[0] < clear[1] else 'all'} are there again with the same winner; of the {unclear[1]} "
+              f"others, {unclear[0]}.", ""]
+    now, then = (json.loads((ROOT / f / "human_scale.json").read_text())["entrants"] for f in (entered["fresh_starts"]["human_scale"], entered["human_scale"]["records"]))
+    (key,), people = {a for e in now for a in e["arenas"]}, entered["human_scale"]["people"]
+    before = {e["cerebellum"]: e["by_arena"][key]["both"] for e in then}
+    lines += [f"The human scale in the arena {arenas[key]['name']}, 15 speeds in both roles from {len({g['seed'] for g in json.loads((ROOT / entered['fresh_starts']['human_scale'] / key / 'rules_on_moves-robust-s2.json').read_text())['games']})} "
+              "fresh starts, and in the same arena from the board's:", "", "| who | fresh starts | the board's starts |", "|---|---|---|"]
+    called = {**{c["play"]: f"**{c['name']}**" for c in entered["cerebellums"].values()}, **{k: f"*{v}*" for k, v in people.items()}}
+    for e in now:
+        if e["cerebellum"] in called:
+            lines.append(f"| {called[e['cerebellum']]} | {e['both']['human']:.1f} % ({e['both']['interval'][0]:.1f} to {e['both']['interval'][1]:.1f}) | {before[e['cerebellum']]:.1f} % |")
+    return lines + ["", f"Records, one line a game: [`{entered['fresh_starts']['records']}`]({entered['fresh_starts']['records']}), [`{entered['fresh_starts']['human_scale']}`]({entered['fresh_starts']['human_scale']})."]
 
 
 def by_the_line(entered, place):

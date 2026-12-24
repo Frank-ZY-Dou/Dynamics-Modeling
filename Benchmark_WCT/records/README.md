@@ -12,6 +12,7 @@
 | `sonnet_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Claude Sonnet 5.5 at medium effort, as in matches 1 and 2, against the fixed rules; `moves-robust-s2` | 16 |
 | `neon_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Gemini 4 Neon at medium effort, against the fixed rules; `moves-robust-s2` | 16 |
 | `gptoss_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | gpt-oss-20b at `reasoning_effort` medium, open weights served by vLLM, against the fixed rules; `moves-robust-s2` | 16 |
+| `still_vs_rules/`, `wander_vs_rules/` | no brains, in version 4 of the 12 m Quad | two programs that know nothing of the game, one stands still, one walks from one random place to the next, in the same reference match: what a score is worth | 16 each |
 | `pairs/` | brains, in version 4 of the 12 m Quad | a folder `<A>_vs_<B>/` for every two brains, each with the settings of its reference match; both robots under `moves-robust-s2`. With match 3 and the reference matches these are the cells of [who beats whom](../LEADERBOARD.md#who-beats-whom) | 16 each |
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
 | `cerebellums_fixed_rules_quad12/` | cerebellums, in version 4 of the 12 m Quad | the same three, the same way | 48 |
@@ -26,6 +27,8 @@
 | `rgb_seeker_vs_rules_quad12/` | brains, onboard RGB camera track, in version 4 of the 12 m Quad | the track's brain without a model (`benchmark/seeker.py`) against the fixed rules; `moves-robust-s2` | 16 |
 | `rgb_seeker_vs_rules/` | brains, onboard RGB camera track, in version 3 | the same match | 16 |
 | `strict.json` | every recorded game | when each robot first stepped over the line, whether a tag was made with an arm, and whether the line would have changed who won (`benchmark/strict.py`) | |
+| `fresh_starts.json` | cerebellums, in World Chase Tag's five arenas | the same three again from 16 starts that the board does not use (`benchmark/play.py --from-seed 1000`): outcomes only, one line a game; every game can be played again | 480 |
+| `human_scale_fresh/` | cerebellums, measured by people, in version 4 of the 12 m Quad | the same three, and four people for scale, from 8 such starts: outcomes only | 1,680 |
 | `human_scale/` | cerebellums, measured by people, in World Chase Tag's five arenas | the three cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 8,400 |
 | `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | Gemini 4 Neon, Claude Sonnet 5.5, gpt-oss-20b, Claude Opus 5.5, Claude Haiku 5.5 and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every model holds its games as in the matches: result, decisions with every reply, calls, states | 160 |
 

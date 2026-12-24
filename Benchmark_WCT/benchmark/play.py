@@ -14,8 +14,9 @@ how long a brain thinks changes nothing but what it decides.  Unless told otherw
 low-level controller of match 1: the policy in policy/ with the crossings its driver has proven
 (data/wct_moves_robust_s2/doors.json).
 
-Players (--match names them; a name of --player gives its kind, the names rules, echo and seeker need none):
+Players (--match names them; a name of --player gives its kind, the names below need none):
   rules              the fixed rules of humanoid/agents.py; they know where both robots are, in either track
+  still, wander      know nothing of the game: one stands where it is, one goes from one random place to the next
   echo               the same rules, but through the text a language model gets and the parsing of its reply
   seeker             --track rgb: looks for the other robot's colour in the picture (benchmark/seeker.py)
   NAME=command:CMD   a program of your own that gets what its track gives and answers (benchmark/players.py)
@@ -114,11 +115,14 @@ def label_of(index, chaser, evader, seed):
     return f"g{index:02d}_{chaser}_vs_{evader}_seed{seed}"
 
 
-def round_robin(names, seeds):
-    """Every pair, each way, on the same seeds: (chaser, evader, seed), in the order of match 1: seed by seed (so that a
+OWN = ("rules", "still", "wander")                                    # brains of humanoid/game.py that see the state itself
+
+
+def round_robin(names, seeds, first=0):
+    """Every pair, each way, on the same seeds, `first` and on: (chaser, evader, seed), in the order of match 1: seed by seed (so that a
     stopped match is still balanced), and within a seed pair by pair, each way.  Numbered from 0 by the caller."""
     games = [(a, b, seed) for i, one in enumerate(names) for two in names[i + 1:] for a, b in ((one, two), (two, one))
-             for seed in range(seeds)]
+             for seed in range(first, first + seeds)]
     return sorted(games, key=lambda game: game[2])
 
 
@@ -163,7 +167,7 @@ def game_job(job):
         elif recorded:
             make = lambda floor, rng, context: players.Replayed(rows[role], role, context["seconds"], context["arena"], floor,
                                                                 **told(context))
-        elif kind in ("rules", "person"):                    # a person decides for itself (humanoid/person.py)
+        elif kind in OWN or kind == "person":                # a person decides for itself (humanoid/person.py)
             return kind
         elif kind == "echo" and track == "global":
             make = lambda floor, rng, context: brief.BriefPlayer(llm.Echo(role, floor, rng), role, context["seconds"],
@@ -272,6 +276,8 @@ def main():
                         "controller of your own, to name after @ or for --policy (it must turn on the spot)")
     parser.add_argument("--player", action="append", default=[], help="NAME=KIND, for example mine=command:'python my.py'")
     parser.add_argument("--seeds", type=int, default=8, help="games of every pair and way")
+    parser.add_argument("--from-seed", type=int, default=0, help="the first seed; from 1000 on the evader starts anywhere on the "
+                        "floor, drawn by the seed, and not at one of the arena's own few places")
     parser.add_argument("--replay", help="a folder of recorded games (records/match1_wct_arena): play them again")
     parser.add_argument("--games", default="", help="with --replay: only these labels, comma separated")
     parser.add_argument("--assets", default=str(ASSETS), help="the files of humanoid/fetch_svm.py (third_party/svm/assets)")
@@ -384,16 +390,16 @@ def main():
         names = list(entered)
         if len(names) < 2 or len(names) != len(args.match.split(",")):
             parser.error("--match needs two or more different competitors")
-        if args.seeds < 1:
-            parser.error("--seeds must be at least 1")
-        given = ("rules", "echo") if args.track == "global" else ("rules", "seeker")
+        if args.seeds < 1 or args.from_seed < 0:
+            parser.error("--seeds must be at least 1, and --from-seed not negative")
+        given = OWN + (("echo",) if args.track == "global" else ("seeker",))
         unknown = sorted({e["brain"] for e in entered.values() if e["brain"] not in given and e["brain"] not in kinds})
         if unknown:
             parser.error(f"say what kind of player {', '.join(unknown)} is: --player NAME=command:CMD")
         jobs = [(str(out), label_of(i, c, e, s), i, c, e, s, kinds, None, settings,
                  {"brain": {"chaser": entered[c]["brain"], "evader": entered[e]["brain"]},
                   "cerebellum": {"chaser": entered[c]["cerebellum"], "evader": entered[e]["cerebellum"]}})
-                for i, (c, e, s) in enumerate(round_robin(names, args.seeds))]
+                for i, (c, e, s) in enumerate(round_robin(names, args.seeds, args.from_seed))]
     else:
         parser.error("give --match or --replay")
     with multiprocessing.get_context("spawn").Pool(max(1, min(args.workers, len(jobs)))) as pool:

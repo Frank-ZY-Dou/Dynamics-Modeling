@@ -19,6 +19,7 @@ import mujoco
 import numpy as np
 
 import g1
+from terrain import hypot
 
 ASSETS = Path(__file__).resolve().parent.parent / "third_party" / "svm" / "assets"
 STAND, WALK, RUN, ROLL = 0, 1, 6, 11
@@ -388,7 +389,7 @@ class World:
 
     def speed(self, name):
         at = self.pilots[name].at
-        return float(np.hypot(*self.data.qvel[at.root_dof: at.root_dof + 2]))
+        return float(hypot(*self.data.qvel[at.root_dof: at.root_dof + 2]))
 
 
 class OfficialScene(World):

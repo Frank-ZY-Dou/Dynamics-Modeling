@@ -227,7 +227,7 @@ def report(folder, write=True):
 
 def replay(args):
     """Play some recorded games again; returns how many do not come out as recorded."""
-    rows = [r for games in read(args.replay).values() for r in games if r["brain"] in ("rules", "person")]
+    rows = [r for games in read(args.replay).values() for r in games if r["brain"] in (*play.OWN, "person")]
     rng = np.random.default_rng(args.draw)
     chosen = [rows[k] for k in sorted(rng.choice(len(rows), min(args.sample, len(rows)), replace=False))]
     folder = Path(args.out)
@@ -253,13 +253,14 @@ def main():
     parser.add_argument("--replay", help="a folder of recorded games: play --sample of them again, into --out, and compare")
     parser.add_argument("--sample", type=int, default=60)
     parser.add_argument("--draw", type=int, default=0, help="which sample: the seed of the draw")
-    parser.add_argument("--brain", default="rules", help="the brains of the entrants, comma separated (default rules); others with --player")
+    parser.add_argument("--brain", default="rules", help=f"the brains of the entrants, comma separated: {', '.join(play.OWN)} (default rules); others with --player")
     parser.add_argument("--player", action="append", default=[], help="NAME=KIND, as for benchmark/play.py")
     parser.add_argument("--cerebellum", default="moves-robust-s2,walls-clean-s4,released", help="names of leaderboard.json, comma separated; "
                         "human-140 is a person who runs at 1.4 m/s, as a mark on the scale")
     parser.add_argument("--arena", default="quad12", help="arenas, comma separated")
     parser.add_argument("--paces", default=",".join(f"{p:g}" for p in PACES))
-    parser.add_argument("--seeds", type=int, default=8, help="starting positions")
+    parser.add_argument("--seeds", type=int, default=8, help="starts")
+    parser.add_argument("--from-seed", type=int, default=0, help="the first seed, as for benchmark/play.py")
     parser.add_argument("--seconds", type=float, default=30.0)
     parser.add_argument("--assets", default=str(play.ASSETS))
     parser.add_argument("--workers", type=int, default=4, help="games at a time")
@@ -275,9 +276,9 @@ def main():
     if args.replay:
         return 1 if replay(args) else 0
     paces, kinds = [float(p) for p in args.paces.split(",")], dict(spec.split("=", 1) for spec in args.player)
-    brains = args.brain.split(",")
+    brains, starts = args.brain.split(","), range(args.from_seed, args.from_seed + args.seeds)
     for brain in brains:
-        if brain != "rules" and brain not in kinds:
+        if brain not in play.OWN and brain not in kinds:
             parser.error(f"say what kind of player {brain} is: --player {brain}=command:CMD")
     jobs, files, waiting = [], {}, {}
     wanted = [("person" if name.startswith("human-") else brain, name) for brain in brains for name in args.cerebellum.split(",")]
@@ -295,8 +296,8 @@ def main():
             entrant = {"brain": brain, "cerebellum": under, "arena": arena, **({"searched": paces} if search else {})}
             files[arena, brain, under] = (target, folder)
             games = [job_for(entrant, role, pace, seed, index, folder, kinds, args) for index, (seed, pace, role) in
-                     enumerate((s, p, r) for s in range(args.seeds) for p in paces for r in ROLES)]
-            mine = [[g for g in games if g[3] == s and g[1] == r] for s in range(args.seeds) for r in ROLES] if search else [[g] for g in games]
+                     enumerate((s, p, r) for s in starts for p in paces for r in ROLES)]
+            mine = [[g for g in games if g[3] == s and g[1] == r] for s in starts for r in ROLES] if search else [[g] for g in games]
             waiting[arena, brain, under] = len(mine)
             jobs += mine
     rows, failed = {}, 0
