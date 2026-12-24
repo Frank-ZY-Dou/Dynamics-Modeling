@@ -30,7 +30,7 @@
 | `fresh_starts.json` | cerebellums, in World Chase Tag's five arenas | the same three again from 16 starts that the board does not use (`benchmark/play.py --from-seed 1000`): outcomes only, one line a game; every game can be played again | 480 |
 | `human_scale_fresh/` | cerebellums, measured by people, in version 4 of the 12 m Quad | the same three, and four people for scale, from 8 such starts: outcomes only | 1,680 |
 | `human_scale/` | cerebellums, measured by people, in World Chase Tag's five arenas | the three cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 8,400 |
-| `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | Gemini 4 Neon, Claude Sonnet 5.5, gpt-oss-20b, Claude Opus 5.5, Claude Haiku 5.5 and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every model holds its games as in the matches: result, decisions with every reply, calls, states | 160 |
+| `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | Gemini 4 Neon, Qwen3.8-27B, Qwen4-35B-A3B, Claude Sonnet 5.5, gpt-oss-20b, Claude Opus 5.5, Claude Haiku 5.5 and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every model holds its games as in the matches: result, decisions with every reply, calls, states | 224 |
 
 Every match is a round robin in an arena with walls, version 3 of the 12 m WCT Quad unless the folder's name or the
 table above says otherwise (`quad12` is its version 4, see [`../arena/README.md`](../arena/README.md)): every pair
@@ -65,6 +65,10 @@ the long games, in which nobody was caught yet. [`second_runs.json`](pairs/secon
 - The seeds 4 to 7 of the six pairs between the Claude models and the Qwen models were taken out of a batch that would not have ended in time, all
   of them, whatever their games had come to, and played anew in another. Seven of these 48 games were over by then.
 - Since then every answer is kept as it comes, and a game that is cut goes on from its last one.
+
+**One game names two goals.** In `g96_qwen4-on-moves-robust-s2_vs_human-030_seed3`, on the human scale, two answers lie exactly between two
+cells of the map, and the machine that recorded the game sent the robot to the other one than ours would have. Their rows name the point (`goal`), and a replay goes there.
+Everywhere else the point follows from the answer, on every machine alike (`hypot()` in [`../humanoid/terrain.py`](../humanoid/terrain.py)).
 
 A competitor named `rules-on-walls-clean-s4` is the brain `rules` on the cerebellum `walls-clean-s4`. In the camera
 track, a decision of the seeker has, under `shown`, what it was given: time, speed, the fate of its last answer and the

@@ -109,6 +109,8 @@ What does a language model add to the same robot? Every brain here steers `wct_m
 | brain (high-level controller) | human scale | as chaser | as evader | points over the fixed rules | own falls | invalid answers |
 |---|---|---|---|---|---|---|
 | **Gemini 4 Neon** | **15.4 % (10.7 to 20.5)** | 12.8 % (5.9 to 20.0) | 18.0 % (13.4 to 22.7) | +4.3 (-1.2 to +9.3) | 0 | 0 |
+| **Qwen3.8-27B** | **12.9 % (11.5 to 14.5)** | 6.2 % (3.1 to 8.8) | 19.5 % (15.6 to 22.7) | +1.8 (-0.9 to +4.4) | 1 | 25 |
+| **Qwen4-35B-A3B** | **12.0 % (8.6 to 15.4)** | 4.4 % (1.2 to 7.5) | 19.5 % (13.4 to 25.8) | +0.9 (-2.7 to +4.5) | 3 | 5 |
 | **Claude Sonnet 5.5** | **11.3 % (9.5 to 12.6)** | 3.1 % (1.2 to 5.0) | 19.5 % (15.6 to 22.7) | +0.3 (-0.9 to +1.6) | 2 | 0 |
 | **gpt-oss-20b** | **11.1 % (8.9 to 14.9)** | 7.2 % (2.5 to 14.1) | 15.0 % (13.4 to 16.7) | +0.0 (-3.1 to +4.8) | 3 | 0 |
 | **Fixed rules (the reference brain)** | **11.1 % (9.6 to 12.6)** | 5.6 % (2.5 to 8.1) | 16.5 % (11.8 to 21.5) | – | 2 | 0 |

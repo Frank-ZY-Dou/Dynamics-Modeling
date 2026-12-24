@@ -25,7 +25,7 @@ stands for: in the 12 m Quad two of them at full pace end a 20 s chase with a ta
 the 12 athletes World Chase Tag features take 11.9 s too ([their statistics](https://www.worldchasetag.com/chasers): 330
 tags in 367 chases). How it works and what it is not: [`benchmark/README.md`](../benchmark/README.md#the-human-scale).
 
-**Would another brain help?** It may. Five language models steered `wct_moves_robust_s2` against the same stand-in in the
+**Would another brain help?** It may. Seven language models steered `wct_moves_robust_s2` against the same stand-in in the
 12 m Quad. The fixed rules, which only chase the other robot or flee to where the lead is greatest, come to 11.1 %.
 Gemini 4 Neon comes to 15.4 %, above all as chaser: it caught the athlete at 0.4 to 0.8 m/s in 4 of 6 games, where the
 rules did so in 0 of 24 over the full field of this arena. On 4 starts its lead is still within chance (+4.3 points, -1.2 to +9.3).
@@ -35,6 +35,8 @@ Every one of them is far below a person who only walks. All were measured by sea
 | brain on `wct_moves_robust_s2` | human scale | as chaser | as evader | points over the fixed rules |
 |---|---|---|---|---|
 | Gemini 4 Neon | **15.4 % (10.7 to 20.5)** | 13 % (6 to 20) | 18 % (13 to 23) | +4.3 (-1.2 to +9.3) |
+| Qwen3.8-27B | **12.9 % (11.5 to 14.5)** | 6 % (3 to 9) | 20 % (16 to 23) | +1.8 (-0.9 to +4.4) |
+| Qwen4-35B-A3B | **12.0 % (8.6 to 15.4)** | 4 % (1 to 8) | 20 % (13 to 26) | +0.9 (-2.7 to +4.5) |
 | Claude Sonnet 5.5 | **11.3 % (9.5 to 12.6)** | 3 % (1 to 5) | 20 % (16 to 23) | +0.3 (-0.9 to +1.6) |
 | gpt-oss-20b | **11.1 % (8.9 to 14.9)** | 7 % (2 to 14) | 15 % (13 to 17) | +0.0 (-3.1 to +4.8) |
 | Fixed rules | **11.1 % (9.6 to 12.6)** | 6 % (2 to 8) | 16 % (12 to 22) | – |
