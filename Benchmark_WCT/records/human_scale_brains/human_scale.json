@@ -301,6 +301,107 @@
    }
   },
   {
+   "brain": "gptoss",
+   "cerebellum": "moves-robust-s2",
+   "games": 32,
+   "searched": true,
+   "arenas": [
+    "quad12"
+   ],
+   "paces": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    2.0,
+    2.4,
+    3.2,
+    4.0
+   ],
+   "chaser": {
+    "human": 7.2,
+    "interval": [
+     2.5,
+     14.1
+    ],
+    "beaten_pace": 0.288,
+    "share": [
+     1.0,
+     0.75,
+     0.5,
+     0.25,
+     0.25,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evader": {
+    "human": 15.0,
+    "interval": [
+     13.4,
+     16.7
+    ],
+    "beaten_pace": 0.7,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "human": 11.1,
+    "interval": [
+     8.9,
+     14.9
+    ]
+   },
+   "by_arena": {
+    "quad12": {
+     "chaser": 7.2,
+     "evader": 15.0,
+     "both": 11.1
+    }
+   },
+   "falls": {
+    "chaser": 3,
+    "evader": 0
+   },
+   "over_rules": {
+    "points": 0.0,
+    "interval": [
+     -3.1,
+     4.8
+    ]
+   }
+  },
+  {
    "brain": "rules",
    "cerebellum": "moves-robust-s2",
    "games": 32,

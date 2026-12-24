@@ -18,18 +18,18 @@ running its own, it is measured alone under the reference brain, and it is measu
 
 ## Who beats whom
 
-| | brain | Q38 | OPU | NEO | QW4 | SON | HAI | RUL | OSS | won | rating |
+| | brain | Q38 | NEO | OPU | QW4 | SON | HAI | RUL | OSS | won | rating |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| Q38 | **Qwen3.8-27B** |  | · | · | 🟩 +1.4 | · | · | 🟩 +7.1 | · | 2 of 2 | **+3.5 s** |
-| OPU | **Claude Opus 5.5** | · |  | 🟥 −0.6 | · | 🟩 +1.1 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 4 of 5 | **+1.3 s** |
-| NEO | **Gemini 4 Neon** | · | 🟩 +0.6 |  | · | 🟩 +1.3 | 🟩 +2.3 | 🟩 +3.0 | · | 4 of 4 | **+1.2 s** |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −1.4 | · | · |  | · | · | 🟩 +5.5 | 🟩 +1.1 | 2 of 3 | **+1.0 s** |
-| SON | **Claude Sonnet 5.5** | · | 🟥 −1.1 | 🟥 −1.3 | · |  | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 3 of 5 | **+0.1 s** |
-| HAI | **Claude Haiku 5.5** | · | 🟥 −1.3 | 🟥 −2.3 | · | 🟥 −1.9 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 5 | **−1.6 s** |
-| RUL | **Fixed rules** | 🟥 −7.1 | 🟥 −1.7 | 🟥 −3.0 | 🟥 −5.5 | 🟥 −4.2 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s** |
-| OSS | **gpt-oss-20b** | · | 🟥 **−9.1** | · | 🟥 −1.1 | 🟥 −1.6 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 5 | **−3.2 s** |
+| Q38 | **Qwen3.8-27B** |  | · | · | 🟩 +1.4 | · | · | 🟩 +7.1 | 🟩 +7.0 | 3 of 3 | **+3.3 s** |
+| NEO | **Gemini 4 Neon** | · |  | 🟩 +0.6 | · | 🟩 +1.3 | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | 5 of 5 | **+2.0 s** |
+| OPU | **Claude Opus 5.5** | · | 🟥 −0.6 |  | · | 🟩 +1.1 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 4 of 5 | **+1.4 s** |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −1.4 | · | · |  | · | · | 🟩 +5.5 | 🟩 +1.1 | 2 of 3 | **+0.8 s** |
+| SON | **Claude Sonnet 5.5** | · | 🟥 −1.3 | 🟥 −1.1 | · |  | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 3 of 5 | **+0.2 s** |
+| HAI | **Claude Haiku 5.5** | · | 🟥 −2.3 | 🟥 −1.3 | · | 🟥 −1.9 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 5 | **−1.5 s** |
+| RUL | **Fixed rules** | 🟥 −7.1 | 🟥 −3.0 | 🟥 −1.7 | 🟥 −5.5 | 🟥 −4.2 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s** |
+| OSS | **gpt-oss-20b** | 🟥 −7.0 | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −1.1 | 🟥 −1.6 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 7 | **−3.8 s** |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 18 of 28 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 20 of 28 pairs played.
 
 Pair by pair:
 
@@ -37,14 +37,16 @@ Pair by pair:
 |---|---|---|---|---|---|
 | **Qwen3.8-27B** against Qwen4-35B-A3B | +1.4 s | 0.56 | 5 of 8 | 5 of 8 | [`records/match3_qwen_quad12`](records/match3_qwen_quad12) |
 | **Qwen3.8-27B** against Fixed rules | +7.1 s | 0.08 | 5 of 8 | 2 of 8 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
+| **Qwen3.8-27B** against gpt-oss-20b | +7.0 s | 0.05 | 4 of 8 | 0 of 8 | [`records/pairs/gptoss_vs_qwen38`](records/pairs/gptoss_vs_qwen38) |
 | **Gemini 4 Neon** against Claude Opus 5.5 | +0.6 s | 0.78 | 4 of 8 | 3 of 8 | [`records/pairs/neon_vs_opus`](records/pairs/neon_vs_opus) |
+| **Gemini 4 Neon** against Claude Sonnet 5.5 | +1.3 s | 0.53 | 4 of 8 | 3 of 8 | [`records/pairs/neon_vs_sonnet`](records/pairs/neon_vs_sonnet) |
+| **Gemini 4 Neon** against Claude Haiku 5.5 | +2.3 s | 0.50 | 5 of 8 | 4 of 8 | [`records/pairs/neon_vs_haiku`](records/pairs/neon_vs_haiku) |
+| **Gemini 4 Neon** against Fixed rules | +3.0 s | 0.30 | 0 of 8 | 1 of 8 | [`records/neon_vs_rules`](records/neon_vs_rules) |
+| **Gemini 4 Neon** against gpt-oss-20b | +8.9 s | 0.03 | 7 of 8 | 1 of 8 | [`records/pairs/gptoss_vs_neon`](records/pairs/gptoss_vs_neon) |
 | **Claude Opus 5.5** against Claude Sonnet 5.5 | +1.1 s | 0.38 | 5 of 8 | 2 of 8 | [`records/pairs/opus_vs_sonnet`](records/pairs/opus_vs_sonnet) |
 | **Claude Opus 5.5** against Claude Haiku 5.5 | +1.3 s | 0.31 | 4 of 8 | 3 of 8 | [`records/pairs/haiku_vs_opus`](records/pairs/haiku_vs_opus) |
 | **Claude Opus 5.5** against Fixed rules | +1.7 s | 0.56 | 3 of 8 | 4 of 8 | [`records/opus_vs_rules`](records/opus_vs_rules) |
 | **Claude Opus 5.5** against gpt-oss-20b | +9.1 s | 0.03 | 7 of 8 | 2 of 8 | [`records/pairs/gptoss_vs_opus`](records/pairs/gptoss_vs_opus) |
-| **Gemini 4 Neon** against Claude Sonnet 5.5 | +1.3 s | 0.53 | 4 of 8 | 3 of 8 | [`records/pairs/neon_vs_sonnet`](records/pairs/neon_vs_sonnet) |
-| **Gemini 4 Neon** against Claude Haiku 5.5 | +2.3 s | 0.50 | 5 of 8 | 4 of 8 | [`records/pairs/neon_vs_haiku`](records/pairs/neon_vs_haiku) |
-| **Gemini 4 Neon** against Fixed rules | +3.0 s | 0.30 | 0 of 8 | 1 of 8 | [`records/neon_vs_rules`](records/neon_vs_rules) |
 | **Qwen4-35B-A3B** against Fixed rules | +5.5 s | 0.16 | 2 of 8 | 1 of 8 | [`records/qwen4_vs_rules`](records/qwen4_vs_rules) |
 | **Qwen4-35B-A3B** against gpt-oss-20b | +1.1 s | 0.75 | 4 of 8 | 5 of 8 | [`records/pairs/gptoss_vs_qwen4`](records/pairs/gptoss_vs_qwen4) |
 | **Claude Sonnet 5.5** against Claude Haiku 5.5 | +1.9 s | 0.50 | 6 of 8 | 6 of 8 | [`records/pairs/haiku_vs_sonnet`](records/pairs/haiku_vs_sonnet) |
@@ -102,6 +104,7 @@ What does a language model add to the same robot? Every brain here steers `wct_m
 |---|---|---|---|---|---|---|
 | **Gemini 4 Neon** | **15.4 % (10.7 to 20.5)** | 12.8 % (5.9 to 20.0) | 18.0 % (13.4 to 22.7) | +4.3 (-1.2 to +9.3) | 0 | 0 |
 | **Claude Sonnet 5.5** | **11.3 % (9.5 to 12.6)** | 3.1 % (1.2 to 5.0) | 19.5 % (15.6 to 22.7) | +0.3 (-0.9 to +1.6) | 2 | 0 |
+| **gpt-oss-20b** | **11.1 % (8.9 to 14.9)** | 7.2 % (2.5 to 14.1) | 15.0 % (13.4 to 16.7) | +0.0 (-3.1 to +4.8) | 3 | 0 |
 | **Fixed rules (the reference brain)** | **11.1 % (9.6 to 12.6)** | 5.6 % (2.5 to 8.1) | 16.5 % (11.8 to 21.5) | – | 2 | 0 |
 | **Claude Opus 5.5** | **9.5 % (8.1 to 11.5)** | 5.9 % (2.5 to 10.3) | 13.2 % (5.5 to 21.1) | -1.5 (-3.2 to +0.0) | 1 | 0 |
 | **Claude Haiku 5.5** | **9.4 % (4.3 to 13.7)** | 5.6 % (2.5 to 8.1) | 13.2 % (5.5 to 21.1) | -1.7 (-5.5 to +1.4) | 2 | 0 |

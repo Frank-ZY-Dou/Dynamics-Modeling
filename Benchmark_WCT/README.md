@@ -50,18 +50,18 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 <!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->
 
-| | brain | Q38 | OPU | NEO | QW4 | SON | HAI | RUL | OSS | won | rating |
+| | brain | Q38 | NEO | OPU | QW4 | SON | HAI | RUL | OSS | won | rating |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| Q38 | **Qwen3.8-27B** |  | · | · | 🟩 +1.4 | · | · | 🟩 +7.1 | · | 2 of 2 | **+3.5 s** |
-| OPU | **Claude Opus 5.5** | · |  | 🟥 −0.6 | · | 🟩 +1.1 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 4 of 5 | **+1.3 s** |
-| NEO | **Gemini 4 Neon** | · | 🟩 +0.6 |  | · | 🟩 +1.3 | 🟩 +2.3 | 🟩 +3.0 | · | 4 of 4 | **+1.2 s** |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −1.4 | · | · |  | · | · | 🟩 +5.5 | 🟩 +1.1 | 2 of 3 | **+1.0 s** |
-| SON | **Claude Sonnet 5.5** | · | 🟥 −1.1 | 🟥 −1.3 | · |  | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 3 of 5 | **+0.1 s** |
-| HAI | **Claude Haiku 5.5** | · | 🟥 −1.3 | 🟥 −2.3 | · | 🟥 −1.9 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 5 | **−1.6 s** |
-| RUL | **Fixed rules** | 🟥 −7.1 | 🟥 −1.7 | 🟥 −3.0 | 🟥 −5.5 | 🟥 −4.2 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s** |
-| OSS | **gpt-oss-20b** | · | 🟥 **−9.1** | · | 🟥 −1.1 | 🟥 −1.6 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 5 | **−3.2 s** |
+| Q38 | **Qwen3.8-27B** |  | · | · | 🟩 +1.4 | · | · | 🟩 +7.1 | 🟩 +7.0 | 3 of 3 | **+3.3 s** |
+| NEO | **Gemini 4 Neon** | · |  | 🟩 +0.6 | · | 🟩 +1.3 | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | 5 of 5 | **+2.0 s** |
+| OPU | **Claude Opus 5.5** | · | 🟥 −0.6 |  | · | 🟩 +1.1 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 4 of 5 | **+1.4 s** |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −1.4 | · | · |  | · | · | 🟩 +5.5 | 🟩 +1.1 | 2 of 3 | **+0.8 s** |
+| SON | **Claude Sonnet 5.5** | · | 🟥 −1.3 | 🟥 −1.1 | · |  | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 3 of 5 | **+0.2 s** |
+| HAI | **Claude Haiku 5.5** | · | 🟥 −2.3 | 🟥 −1.3 | · | 🟥 −1.9 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 5 | **−1.5 s** |
+| RUL | **Fixed rules** | 🟥 −7.1 | 🟥 −3.0 | 🟥 −1.7 | 🟥 −5.5 | 🟥 −4.2 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s** |
+| OSS | **gpt-oss-20b** | 🟥 −7.0 | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −1.1 | 🟥 −1.6 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 7 | **−3.8 s** |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 18 of 28 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 20 of 28 pairs played.
 
 <!-- end of who beats whom -->
 
@@ -80,7 +80,7 @@ lasts 30 s at most. The human scale sets both abilities between somebody who nev
 | `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | **8 % (7 to 10)** | 16 % | 27.4 s | 36 % | 16.9 s |
 | Super Visual Mimic's released policy ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) | **0 % (-1 to 1)** | 5 % | 29.3 s | 15 % | 11.6 s |
 
-Swap the brain on the same robot and it moves a little: Gemini 4 Neon, the best so far, takes it to 15 % (11 to 21) where the fixed rules reach 11 % (10 to 13).
+Swap the brain on the same robot and it moves a little: Gemini 4 Neon, the best so far, takes it to 15.4 % (10.7 to 20.5) where the fixed rules reach 11.1 % (9.6 to 12.6).
 No language model is ahead of them by more than chance yet: [brains on the human scale](LEADERBOARD.md#brains-on-the-human-scale).
 
 <p align="center">
@@ -92,7 +92,7 @@ No language model is ahead of them by more than chance yet: [brains on the human
 </p>
 <p align="center"><sub>The same exam for the cerebellums, under one brain: 16 chases against Moves-robust S2. Super Visual Mimic was not trained for tag.</sub></p>
 
-**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)), Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), and the open weights gpt-oss-20b ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)). The open weights are not on the human scale yet.
+**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)), Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), and the open weights gpt-oss-20b ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)). Qwen3.8-27B and Qwen4-35B-A3B are not on the human scale yet.
 
 Every match, every entry's source and the numbers behind them are in
 [`LEADERBOARD.md`](LEADERBOARD.md); what the results mean, and what limits them, in [`docs/RESULTS.md`](docs/RESULTS.md).

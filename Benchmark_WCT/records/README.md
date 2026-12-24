@@ -27,7 +27,7 @@
 | `rgb_seeker_vs_rules/` | brains, onboard RGB camera track, in version 3 | the same match | 16 |
 | `strict.json` | every recorded game | when each robot first stepped over the line, whether a tag was made with an arm, and whether the line would have changed who won (`benchmark/strict.py`) | |
 | `human_scale/` | cerebellums, measured by people, in World Chase Tag's five arenas | the three cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 8,400 |
-| `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | Gemini 4 Neon, Claude Sonnet 5.5, Claude Opus 5.5, Claude Haiku 5.5 and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every model holds its games as in the matches: result, decisions with every reply, calls, states | 128 |
+| `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | Gemini 4 Neon, Claude Sonnet 5.5, gpt-oss-20b, Claude Opus 5.5, Claude Haiku 5.5 and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every model holds its games as in the matches: result, decisions with every reply, calls, states | 160 |
 
 Every match is a round robin in an arena with walls, version 3 of the 12 m WCT Quad unless the folder's name or the
 table above says otherwise (`quad12` is its version 4, see [`../arena/README.md`](../arena/README.md)): every pair
@@ -50,6 +50,11 @@ missing answer to that observation, so it counts as an invalid answer and the ro
 where it had stopped, with the answers already given: decision 58 was refused three more times and counts as invalid,
 the last two decisions were answered, and the game ended as an escape. No other game of either match had a refusal.
 The 32 games finished before the rule are not touched by it.
+
+**Two games of `pairs/` are second runs.** `g15_opus_vs_neon_seed7` and `g14_gptoss_vs_opus_seed7` were cut after 19.0 s and 23.5 s of the
+chase, when an account had reached its limit of use, and were played again from the start: a tag after 25.3 s and one after 29.5 s. To play a cut
+game again is not quite fair, since a limit cuts the long games, in which nobody was caught yet. So from then on every answer was kept as it
+came, and a game that is cut goes on from its last one.
 
 A competitor named `rules-on-walls-clean-s4` is the brain `rules` on the cerebellum `walls-clean-s4`. In the camera
 track, a decision of the seeker has, under `shown`, what it was given: time, speed, the fate of its last answer and the

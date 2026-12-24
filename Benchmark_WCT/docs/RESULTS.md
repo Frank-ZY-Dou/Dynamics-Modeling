@@ -25,7 +25,7 @@ stands for: in the 12 m Quad two of them at full pace end a 20 s chase with a ta
 the 12 athletes World Chase Tag features take 11.9 s too ([their statistics](https://www.worldchasetag.com/chasers): 330
 tags in 367 chases). How it works and what it is not: [`benchmark/README.md`](../benchmark/README.md#the-human-scale).
 
-**Would another brain help?** It may. Four language models steered `wct_moves_robust_s2` against the same stand-in in the
+**Would another brain help?** It may. Five language models steered `wct_moves_robust_s2` against the same stand-in in the
 12 m Quad. The fixed rules, which only chase the other robot or flee to where the lead is greatest, come to 11.1 %.
 Gemini 4 Neon comes to 15.4 %, above all as chaser: it caught the athlete at 0.4 to 0.8 m/s in 4 of 6 games, where the
 rules did so in 0 of 24 over the full field of this arena. On 4 starts its lead is still within chance (+4.3 points, -1.2 to +9.3).
@@ -36,6 +36,7 @@ Every one of them is far below a person who only walks. All were measured by sea
 |---|---|---|---|---|
 | Gemini 4 Neon | **15.4 % (10.7 to 20.5)** | 13 % (6 to 20) | 18 % (13 to 23) | +4.3 (-1.2 to +9.3) |
 | Claude Sonnet 5.5 | **11.3 % (9.5 to 12.6)** | 3 % (1 to 5) | 20 % (16 to 23) | +0.3 (-0.9 to +1.6) |
+| gpt-oss-20b | **11.1 % (8.9 to 14.9)** | 7 % (2 to 14) | 15 % (13 to 17) | +0.0 (-3.1 to +4.8) |
 | Fixed rules | **11.1 % (9.6 to 12.6)** | 6 % (2 to 8) | 16 % (12 to 22) | – |
 | Claude Opus 5.5 | **9.5 % (8.1 to 11.5)** | 6 % (2 to 10) | 13 % (6 to 21) | -1.5 (-3.2 to +0.0) |
 | Claude Haiku 5.5 | **9.4 % (4.3 to 13.7)** | 6 % (2 to 8) | 13 % (6 to 21) | -1.7 (-5.5 to +1.4) |
@@ -67,16 +68,16 @@ scores ([what they mean](SCORING.md#the-card)):
 ## Everyone against everyone
 
 [Who beats whom](../LEADERBOARD.md#who-beats-whom) is one table for the models of all makers: every pair plays 16 chases in version 4 of the 12 m Quad, both robots
-under `wct_moves_robust_s2`. 18 of 28 pairs have met.
+under `wct_moves_robust_s2`. 20 of 28 pairs have met.
 
-- **The order so far**, as ratings fitted to all pairs at once ([Scoring](SCORING.md#everyone-against-everyone)): Qwen3.8-27B +3.5 s, Claude Opus 5.5 +1.3 s, Gemini 4 Neon +1.2 s, Qwen4-35B-A3B +1.0 s, Claude Sonnet 5.5 +0.1 s, Claude Haiku 5.5 −1.6 s, Fixed rules −2.4 s, gpt-oss-20b −3.2 s.
-- **One of the 18 pairs is beyond p = 0.05.** Claude Opus 5.5 stays free 9.1 s longer than gpt-oss-20b (p = 0.031). The others are within chance, and so may this one be: among 18 pairs chance alone makes about one look like that.
-- **Falls decide much of it.** In 60 of these 288 games a robot fell: Haiku 5.5's in 22 of 80, Sonnet 5.5's in 17 of 80, Qwen4-35B-A3B's in 6 of 48, gpt-oss-20b's in 8 of 80, Qwen3.8-27B's in 1 of 32, Opus 5.5's in 2 of 80, Gemini 4 Neon's in 1 of 64, that of the fixed rules in 3 of 112.
-  39 of them are the chaser's on the low platforms in the middle ([above](#the-exam-every-brain-against-the-same-opponent)). That is a weakness of the robot, for from the same start different brains go
-  down at the same spot in the same tenth of a second, Qwen4-35B-A3B, Sonnet 5.5 and Haiku 5.5 alike from start 8 after 3.8 s; but a brain can keep out of it:
-  Claude Opus 5.5 in 40 chases and Gemini 4 Neon in 32 chases never went down there.
-- **Some change their mind more than others.** As chaser gpt-oss-20b moves its goal by more than 3 m from one answer to the next in 18 % of its turns and Qwen4-35B-A3B in 11 %; the other models do so in at most 4 %, and the fixed rules never.
-- **Not a ladder.** One of the 18 triples that have all met goes round in a circle: the fixed rules beat gpt-oss-20b, gpt-oss-20b beats Haiku 5.5 and Haiku 5.5 beats the fixed rules. With gaps this close to chance some circles are to be expected.
+- **The order so far**, as ratings fitted to all pairs at once ([Scoring](SCORING.md#everyone-against-everyone)): Qwen3.8-27B +3.3 s, Gemini 4 Neon +2.0 s, Claude Opus 5.5 +1.4 s, Qwen4-35B-A3B +0.8 s, Claude Sonnet 5.5 +0.2 s, Claude Haiku 5.5 −1.5 s, Fixed rules −2.4 s, gpt-oss-20b −3.8 s.
+- **Two of the 20 pairs are beyond p = 0.05.** Gemini 4 Neon stays free 8.9 s longer than gpt-oss-20b (p = 0.031); Claude Opus 5.5 stays free 9.1 s longer than gpt-oss-20b (p = 0.031). The others are within chance, and so may some of these be: among 20 pairs chance alone makes about one look like that.
+- **Falls decide much of it.** In 63 of these 320 games a robot fell: Haiku 5.5's in 22 of 80, Sonnet 5.5's in 17 of 80, Qwen4-35B-A3B's in 6 of 48, gpt-oss-20b's in 10 of 112, Gemini 4 Neon's in 2 of 80, Opus 5.5's in 2 of 80, Qwen3.8-27B's in 1 of 48, that of the fixed rules in 3 of 112.
+  41 of them are the chaser's on the low platforms in the middle ([above](#the-exam-every-brain-against-the-same-opponent)). That is a weakness of the robot, for from the same start different brains go
+  down at the same spot in the same tenth of a second, Qwen3.8-27B, Sonnet 5.5 and gpt-oss-20b alike from start 4 after 3.3 s; but a brain can keep out of it:
+  Gemini 4 Neon in 40 chases and Claude Opus 5.5 in 40 chases never went down there.
+- **Some change their mind more than others.** As chaser gpt-oss-20b moves its goal by more than 3 m from one answer to the next in 20 % of its turns and Qwen4-35B-A3B in 11 %; the other models do so in at most 3 %, and the fixed rules never.
+- **Not a ladder.** One of the 24 triples that have all met goes round in a circle: the fixed rules beat gpt-oss-20b, gpt-oss-20b beats Haiku 5.5 and Haiku 5.5 beats the fixed rules. With gaps this close to chance some circles are to be expected.
 
 Every game can be watched from above on the [project page](https://frank-zy-dou.github.io/projects/RobotWCT/#leaderboard).
 
