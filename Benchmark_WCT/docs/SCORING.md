@@ -124,8 +124,8 @@ the same order:
 
 | | World Chase Tag | here | why, and what hangs on it |
 |---|---|---|---|
-| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 840 of 928 recorded games a robot stepped over the line, and the line would have decided 348 of them otherwise (38 %) |
-| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 250 of 380 tags were made with an arm |
+| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 929 of 1024 recorded games a robot stepped over the line, and the line would have decided 391 of them otherwise (38 %) |
+| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 266 of 418 tags were made with an arm |
 | **the time** | 20 s | 30 s | the robots run at about a third of an athlete's speed |
 | **a fall** | the athlete gets up | the robot is out | no policy here gets up again |
 | **the start** | the chaser on the Starter Plate | in the 12 m Quad on the floor behind the Frontline | a robot that only walks cannot vault the Frontline |
@@ -148,7 +148,6 @@ official ones. Game by game: [`records/strict.json`](../records/strict.json), wr
 
 - **Eight starts are few.** In the 8 m Quad the seeds 0 to 7 stand for 5 places, in version 3 of the 12 m Quad for 7; the others
   differ only in where the evader looks and in the noise of the policy. Intervals drawn over so few starts are rough.
-- **The Claude models have met only in version 3 of the 12 m Quad**, where two beams stood 0.5 m too high ([Arenas](ARENAS.md)).
 - **A search is a rough instrument.** The language models were put on the human scale by 32 games each in place of 240, against speeds
   that depend on how their games went ([what a search can miss](../benchmark/README.md#the-human-scale)).
 - **The table of who beats whom has open cells.** Until a pair has met, the ratings of its brains rest on the opponents they share.

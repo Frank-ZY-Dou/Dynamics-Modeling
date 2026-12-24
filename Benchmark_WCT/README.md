@@ -50,18 +50,18 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 <!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->
 
-| | brain | Q38 | NEO | OPU | QW4 | SON | HAI | RUL | OSS | won | rating |
+| | brain | NEO | OPU | Q38 | SON | QW4 | HAI | RUL | OSS | won | rating |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| Q38 | **Qwen3.8-27B** |  | · | · | 🟩 +1.4 | · | · | 🟩 +7.1 | 🟩 +7.0 | 3 of 3 | **+3.3 s** |
-| NEO | **Gemini 4 Neon** | · |  | 🟩 +0.6 | · | 🟩 +1.3 | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | 5 of 5 | **+2.0 s** |
-| OPU | **Claude Opus 5.5** | · | 🟥 −0.6 |  | · | 🟩 +1.1 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 4 of 5 | **+1.4 s** |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −1.4 | · | · |  | · | · | 🟩 +5.5 | 🟩 +1.1 | 2 of 3 | **+0.8 s** |
-| SON | **Claude Sonnet 5.5** | · | 🟥 −1.3 | 🟥 −1.1 | · |  | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 3 of 5 | **+0.2 s** |
-| HAI | **Claude Haiku 5.5** | · | 🟥 −2.3 | 🟥 −1.3 | · | 🟥 −1.9 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 5 | **−1.5 s** |
-| RUL | **Fixed rules** | 🟥 −7.1 | 🟥 −3.0 | 🟥 −1.7 | 🟥 −5.5 | 🟥 −4.2 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s** |
-| OSS | **gpt-oss-20b** | 🟥 −7.0 | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −1.1 | 🟥 −1.6 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 7 | **−3.8 s** |
+| NEO | **Gemini 4 Neon** |  | 🟩 +0.6 | · | 🟩 +1.3 | · | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | 5 of 5 | **+2.4 s** |
+| OPU | **Claude Opus 5.5** | 🟥 −0.6 |  | 🟩 +4.1 | 🟩 +1.1 | 🟩 +1.7 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 6 of 7 | **+2.3 s** |
+| Q38 | **Qwen3.8-27B** | · | 🟥 −4.1 |  | 🟥 −2.3 | 🟩 +1.4 | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | 4 of 6 | **+1.2 s** |
+| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | 🟥 −1.1 | 🟩 +2.3 |  | 🟩 +0.1 | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 5 of 7 | **+1.0 s** |
+| QW4 | **Qwen4-35B-A3B** | · | 🟥 −1.7 | 🟥 −1.4 | 🟥 −0.1 |  | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | 3 of 6 | **+0.3 s** |
+| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | 🟥 −1.3 | 🟥 −1.9 | 🟥 −1.9 | 🟥 −1.5 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 7 | **−1.0 s** |
+| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −7.1 | 🟥 −4.2 | 🟥 −5.5 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s** |
+| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −7.0 | 🟥 −1.6 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 7 | **−3.8 s** |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 20 of 28 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 26 of 28 pairs played.
 
 <!-- end of who beats whom -->
 

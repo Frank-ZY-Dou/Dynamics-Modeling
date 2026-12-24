@@ -51,10 +51,17 @@ where it had stopped, with the answers already given: decision 58 was refused th
 the last two decisions were answered, and the game ended as an escape. No other game of either match had a refusal.
 The 32 games finished before the rule are not touched by it.
 
-**Two games of `pairs/` are second runs.** `g15_opus_vs_neon_seed7` and `g14_gptoss_vs_opus_seed7` were cut after 19.0 s and 23.5 s of the
-chase, when an account had reached its limit of use, and were played again from the start: a tag after 25.3 s and one after 29.5 s. To play a cut
-game again is not quite fair, since a limit cuts the long games, in which nobody was caught yet. So from then on every answer was kept as it
-came, and a game that is cut goes on from its last one.
+**Some games of `pairs/` were begun more than once.** To play a game again because a time limit had cut it is not fair as it stands: a limit cuts
+the long games, in which nobody was caught yet. [`second_runs.json`](pairs/second_runs.json) says what became of every run.
+
+- `g15_opus_vs_neon_seed7` and `g14_gptoss_vs_opus_seed7` were cut after 19.0 s and 23.5 s, when an account had reached its limit of use, and were
+  played again from the start: a tag after 25.3 s and one after 29.5 s.
+- Six games of Qwen3.8-27B against the Claude models were cut at the time limit of their job, after 22.5 to 28.5 s. What is known of such a game is
+  that it lasts at least that long, and so must the one that takes its place. Each was played again four times from the same start, and the first of
+  the four, by number, that lasted as long as the cut one stands in the records.
+- The seeds 4 to 7 of the six pairs between the Claude models and the Qwen models were taken out of a batch that would not have ended in time, all
+  of them, whatever their games had come to, and played anew in another. Seven of these 48 games were over by then.
+- Since then every answer is kept as it comes, and a game that is cut goes on from its last one.
 
 A competitor named `rules-on-walls-clean-s4` is the brain `rules` on the cerebellum `walls-clean-s4`. In the camera
 track, a decision of the seeker has, under `shown`, what it was given: time, speed, the fate of its last answer and the

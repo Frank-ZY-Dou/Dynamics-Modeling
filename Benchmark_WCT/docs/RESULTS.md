@@ -68,16 +68,16 @@ scores ([what they mean](SCORING.md#the-card)):
 ## Everyone against everyone
 
 [Who beats whom](../LEADERBOARD.md#who-beats-whom) is one table for the models of all makers: every pair plays 16 chases in version 4 of the 12 m Quad, both robots
-under `wct_moves_robust_s2`. 20 of 28 pairs have met.
+under `wct_moves_robust_s2`. 26 of 28 pairs have met.
 
-- **The order so far**, as ratings fitted to all pairs at once ([Scoring](SCORING.md#everyone-against-everyone)): Qwen3.8-27B +3.3 s, Gemini 4 Neon +2.0 s, Claude Opus 5.5 +1.4 s, Qwen4-35B-A3B +0.8 s, Claude Sonnet 5.5 +0.2 s, Claude Haiku 5.5 −1.5 s, Fixed rules −2.4 s, gpt-oss-20b −3.8 s.
-- **Two of the 20 pairs are beyond p = 0.05.** Gemini 4 Neon stays free 8.9 s longer than gpt-oss-20b (p = 0.031); Claude Opus 5.5 stays free 9.1 s longer than gpt-oss-20b (p = 0.031). The others are within chance, and so may some of these be: among 20 pairs chance alone makes about one look like that.
-- **Falls decide much of it.** In 63 of these 320 games a robot fell: Haiku 5.5's in 22 of 80, Sonnet 5.5's in 17 of 80, Qwen4-35B-A3B's in 6 of 48, gpt-oss-20b's in 10 of 112, Gemini 4 Neon's in 2 of 80, Opus 5.5's in 2 of 80, Qwen3.8-27B's in 1 of 48, that of the fixed rules in 3 of 112.
-  41 of them are the chaser's on the low platforms in the middle ([above](#the-exam-every-brain-against-the-same-opponent)). That is a weakness of the robot, for from the same start different brains go
-  down at the same spot in the same tenth of a second, Qwen3.8-27B, Sonnet 5.5 and gpt-oss-20b alike from start 4 after 3.3 s; but a brain can keep out of it:
-  Gemini 4 Neon in 40 chases and Claude Opus 5.5 in 40 chases never went down there.
-- **Some change their mind more than others.** As chaser gpt-oss-20b moves its goal by more than 3 m from one answer to the next in 20 % of its turns and Qwen4-35B-A3B in 11 %; the other models do so in at most 3 %, and the fixed rules never.
-- **Not a ladder.** One of the 24 triples that have all met goes round in a circle: the fixed rules beat gpt-oss-20b, gpt-oss-20b beats Haiku 5.5 and Haiku 5.5 beats the fixed rules. With gaps this close to chance some circles are to be expected.
+- **The order so far**, as ratings fitted to all pairs at once ([Scoring](SCORING.md#everyone-against-everyone)): Gemini 4 Neon +2.4 s, Claude Opus 5.5 +2.3 s, Qwen3.8-27B +1.2 s, Claude Sonnet 5.5 +1.0 s, Qwen4-35B-A3B +0.3 s, Claude Haiku 5.5 −1.0 s, Fixed rules −2.4 s, gpt-oss-20b −3.8 s.
+- **Two of the 26 pairs are beyond p = 0.05.** Gemini 4 Neon stays free 8.9 s longer than gpt-oss-20b (p = 0.031); Claude Opus 5.5 stays free 9.1 s longer than gpt-oss-20b (p = 0.031). The others are within chance, and so may some of these be: among 26 pairs chance alone makes about one look like that.
+- **Falls decide much of it.** In 81 of these 416 games a robot fell: Haiku 5.5's in 26 of 112, Sonnet 5.5's in 25 of 112, Qwen4-35B-A3B's in 9 of 96, gpt-oss-20b's in 10 of 112, Qwen3.8-27B's in 4 of 96, Gemini 4 Neon's in 2 of 80, Opus 5.5's in 2 of 112, that of the fixed rules in 3 of 112.
+  54 of them are the chaser's on the low platforms in the middle ([above](#the-exam-every-brain-against-the-same-opponent)). That is a weakness of the robot, for from the same start different brains go
+  down at the same spot in the same tenth of a second, Qwen3.8-27B, Sonnet 5.5, Qwen4-35B-A3B and gpt-oss-20b alike from start 4 after 3.3 s; but a brain can keep out of it:
+  Gemini 4 Neon in 40 chases and Claude Opus 5.5 in 56 chases never went down there.
+- **Some change their mind more than others.** As chaser gpt-oss-20b moves its goal by more than 3 m from one answer to the next in 20 % of its turns and Qwen4-35B-A3B in 13 %; the other models do so in at most 5 %, and the fixed rules never.
+- **Not a ladder.** One of the 45 triples that have all met goes round in a circle: the fixed rules beat gpt-oss-20b, gpt-oss-20b beats Haiku 5.5 and Haiku 5.5 beats the fixed rules. With gaps this close to chance some circles are to be expected.
 
 Every game can be watched from above on the [project page](https://frank-zy-dou.github.io/projects/RobotWCT/#leaderboard).
 
@@ -136,8 +136,8 @@ same seeds, are [`records/tables/match1_wct_arena.md`](../records/tables/match1_
 
 When they exchange roles with the fixed rules, Qwen3.8-27B stays free 7.1 s longer than they do (p = 0.08) and Qwen4-35B-A3B 5.5 s (p = 0.16);
 between the two it is 1.4 s (p = 0.56). On eight starts none of this is beyond chance. Nearly
-every turn without an answer is one in which the thinking reached the limit of 16,384 tokens. The Qwen models have not
-met the Claude models, so the two groups are not ranked together; [the exam](#the-exam-every-brain-against-the-same-opponent) sets them side by side.
+every turn without an answer is one in which the thinking reached the limit of 16,384 tokens. Since then they have
+met the models of the other makers too: [everyone against everyone](#everyone-against-everyone).
 
 <p align="center">
   <a href="../media/benchmark_wct_g34.mp4?raw=1"><img src="../media/tag_g34_t18.80s.jpg" width="880" alt="Close view of the tag: the red robot reaches the blue robot"></a>
