@@ -186,9 +186,9 @@ An entry that is accepted puts its author on this list: [how to contribute](CONT
 What we build on is cited in the text and listed in full in [References](docs/REFERENCES.md). If RobotWCT helps your work:
 
 ```bibtex
-@misc{dou2026robotwct,
+@misc{robotwct2026,
   title        = {{RobotWCT}: A World Chase Tag Benchmark for Humanoid Agents and Whole-Body Controllers},
-  author       = {Dou, Zhiyang and Zhang, Jingdong and Matusik, Wojciech},
+  author       = {{RobotWCT Contributors}},
   year         = {2026},
   howpublished = {\url{https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/Benchmark_WCT}}
 }
