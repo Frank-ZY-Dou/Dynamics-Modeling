@@ -3,9 +3,7 @@
 <p align="center"><b>A World Chase Tag Benchmark for Humanoid Agents and Whole-Body Controllers</b></p>
 
 <p align="center">
-  <a href="https://frank-zy-dou.github.io/">Zhiyang Dou</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Evergreen0929">Jingdong Zhang</a> &nbsp;·&nbsp;
-  <a href="https://people.csail.mit.edu/wojciech/">Wojciech Matusik</a>
+  <a href="#contributors">RobotWCT Contributors</a>
 </p>
 
 <p align="center">
@@ -31,9 +29,10 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 ## Highlights
 
-- **Brain and body, tested apart.** A brain is any program that names a point every 0.5 s: a language model, an agent,
+- **Brain and cerebellum, tested apart.** A brain is any program that names a point every 0.5 s: a language model, an agent,
   a planner. A cerebellum is a whole-body policy. Same cerebellum and different brains compares decisions; same brain
-  and different cerebellums compares bodies.
+  and different cerebellums compares control.
+- **Everyone against everyone.** One table for the models of all makers, 16 chases a pair: [who beats whom](#who-beats-whom).
 - **Two abilities, by the clock.** Every entrant chases and runs from the same starts. A chaser is better the sooner it
   catches, an evader the longer it stays free, and no chase is left out.
 - **A human scale.** Entrants also play the same stand-in for an athlete, from standing still (0 %) to full pace (100 %). The
@@ -46,6 +45,25 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 - **Open to everyone.** A model behind any OpenAI-compatible API plays as it is. [Bring yours](CONTRIBUTING.md).
 
 ## Leaderboard
+
+### Who beats whom
+
+<!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->
+
+| | brain | Q38 | QW4 | HAI | OPU | SON | RUL | won | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
+| Q38 | **Qwen3.8-27B** |  | 🟩 +1.4 | · | · | · | 🟩 +7.1 | 2 of 2 | **+3.4 s** |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −1.4 |  | · | · | · | 🟩 +5.5 | 1 of 2 | **+1.9 s** |
+| HAI | **Claude Haiku 5.5** | · | · |  | 🟩 +1.3† | 🟩 +3.3† | 🟩 +3.3 | 3 of 3 | **+0.7 s** |
+| OPU | **Claude Opus 5.5** | · | · | 🟥 −1.3† |  | 🟩 +2.2† | 🟩 +1.7 | 2 of 3 | **−0.7 s** |
+| SON | **Claude Sonnet 5.5** | · | · | 🟥 −3.3† | 🟥 −2.2† |  | 🟩 +4.2 | 1 of 3 | **−1.6 s** |
+| RUL | **Fixed rules** | 🟥 −7.1 | 🟥 −5.5 | 🟥 −3.3 | 🟥 −1.7 | 🟥 −4.2 |  | 0 of 5 | **−3.6 s** |
+
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: by more than chance (p ≤ 0.05); ·: not played yet; †: played in version 3 of the arena. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 9 of 15 pairs played.
+
+<!-- end of who beats whom -->
+
+### How good are they?
 
 An entrant has two abilities, in the numbers World Chase Tag gives for its athletes ([World Chase Tag, 2026a](docs/REFERENCES.md#wct2026a)): how often and how fast it catches, how
 often it escapes and how long it stays free ([Scoring](docs/SCORING.md)). Everybody in this table has met the same opponents, a stand-in for
@@ -60,22 +78,17 @@ lasts 30 s at most. The human scale sets both abilities between somebody who nev
 | `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | **8 % (7 to 10)** | 16 % | 27.4 s | 36 % | 16.9 s |
 | Super Visual Mimic's released policy ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) | **0 % (-1 to 1)** | 5 % | 29.3 s | 15 % | 11.6 s |
 
-The brains on the same cerebellum, `wct_moves_robust_s2`, in the 12 m arena (32 games each, found by search):
-
-| brain | human scale | as chaser | as evader | points over the fixed rules |
-|---|---|---|---|---|
-| Gemini 4 Neon | **15.4 % (10.7 to 20.5)** | 13 % (6 to 20) | 18 % (13 to 23) | +4.3 (-1.2 to +9.3) |
-| Claude Sonnet 5.5 | **11.3 % (9.5 to 12.6)** | 3 % (1 to 5) | 20 % (16 to 23) | +0.3 (-0.9 to +1.6) |
-| Fixed rules | **11.1 % (9.6 to 12.6)** | 6 % (2 to 8) | 16 % (12 to 22) | – |
-| Claude Opus 5.5 | **9.5 % (8.1 to 11.5)** | 6 % (2 to 10) | 13 % (6 to 21) | -1.5 (-3.2 to +0.0) |
-| Claude Haiku 5.5 | **9.4 % (4.3 to 13.7)** | 6 % (2 to 8) | 13 % (6 to 21) | -1.7 (-5.5 to +1.4) |
-
-No language model is ahead of the fixed rules by more than chance yet.
+Swap the brain on the same robot and it moves a little: Gemini 4 Neon, the best so far, takes it to 15 % (11 to 21) where the fixed rules reach 11 % (10 to 13).
+No language model is ahead of them by more than chance yet: [brains on the human scale](LEADERBOARD.md#brains-on-the-human-scale).
 
 <p align="center">
   <a href="LEADERBOARD.md#the-brains-cards"><img src="media/cards.webp" width="880" alt="The brains' cards: for each its overall score and its scores for chase, run, thinking speed, valid answers and staying on its feet"></a>
 </p>
 <p align="center"><sub>Every brain takes the same exam, 16 chases against the fixed rules, which have 50 by construction. <a href="docs/SCORING.md#the-card">What the scores mean</a>.</sub></p>
+<p align="center">
+  <a href="LEADERBOARD.md#the-cerebellums-cards"><img src="media/cards_cerebellums.webp" width="640" alt="The cerebellums' cards: Walls-clean S4 51, Moves-robust S2 50, Super Visual Mimic 23"></a>
+</p>
+<p align="center"><sub>The same exam for the cerebellums, under one brain: 16 chases against Moves-robust S2. Super Visual Mimic was not trained for tag.</sub></p>
 
 **Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)) and Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)); Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)), which have met the fixed rules and each other but are not on the human scale yet.
 
@@ -178,6 +191,7 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 - [Jingdong Zhang](https://github.com/Evergreen0929): the brains Qwen4-35B-A3B and Qwen3.8-27B, the RoboMaster 2022
   Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
   ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4)).
+- [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).
 
 An entry that is accepted puts its author on this list: [how to contribute](CONTRIBUTING.md).
 

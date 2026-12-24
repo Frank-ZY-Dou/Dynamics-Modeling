@@ -130,6 +130,40 @@ def longer(games, a, b, limit=LIMIT):
     return len(gaps), sum(gaps) / len(gaps), sum(hits) / len(hits)
 
 
+def ratings(margins):
+    """entrant -> its rating in seconds, best first, from {(a, b): how much longer a stayed free than b}, one entry a pair.
+
+    The ratings whose differences come closest to all margins at once (least squares), so an entrant is not favoured by the pairs
+    that are still open; their mean is 0.  Once everyone has met everyone, a rating is the plain average of the entrant's margins
+    against the whole field, itself included with 0.  Entrants that have not met, not even through others, cannot be rated together."""
+    names = sorted({n for pair in margins for n in pair})
+    met, line = {names[0]} if names else set(), names[:1]
+    while line:
+        n = line.pop()
+        new = {b if a == n else a for a, b in margins if n in (a, b)} - met
+        met |= new
+        line += new
+    if met != set(names):
+        raise ValueError(f"no rating: {', '.join(sorted(set(names) - met))} has not met the others, not even through others")
+    size, at = len(names), {n: i for i, n in enumerate(names)}
+    rows = [[0.0] * size + [0.0] for _ in names]
+    for (a, b), more in margins.items():
+        for one, other, sign in ((at[a], at[b], 1), (at[b], at[a], -1)):
+            rows[one][one] += 1
+            rows[one][other] -= 1
+            rows[one][size] += sign * more
+    rows[-1] = [1.0] * size + [0.0]                         # the last equation follows from the others: the mean is 0 in its place
+    for k in range(size):
+        best = max(range(k, size), key=lambda r: abs(rows[r][k]))
+        rows[k], rows[best] = rows[best], rows[k]
+        for r in range(size):
+            if r != k and rows[r][k]:
+                share = rows[r][k] / rows[k][k]
+                rows[r] = [x - share * y for x, y in zip(rows[r], rows[k])]
+    made = {n: rows[i][size] / rows[i][i] for n, i in at.items()}
+    return dict(sorted(made.items(), key=lambda item: -round(item[1], 6)))
+
+
 def load(folder):
     """{(chaser, evader, start): record} of a folder of recorded games."""
     out = {}

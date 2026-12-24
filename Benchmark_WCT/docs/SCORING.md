@@ -53,13 +53,27 @@ it made no difference who ran, every such number could as well have the other si
 share in which the mean lies at least as far from zero ([`benchmark/scoring.py`](../benchmark/scoring.py)). Unlike an interval drawn from eight starts this is exact,
 however few there are. Two entrants are called level when p is above 0.05.
 
-World Chase Tag does not rank its athletes one by one; its teams have an Elo rating. A rating needs entrants that have met, if only
-through others, and ours fall into groups that have not. Until they do, the human scale is what compares everyone.
+## Everyone against everyone
+
+[Who beats whom](../LEADERBOARD.md#who-beats-whom) is one table for all brains: the row plays the column in 16 chases, 8 starts with the
+roles exchanged, in the present version of the 12 m Quad, both robots on the same cerebellum.
+
+- **A cell** is the margin of that pair in seconds: how much longer the brain of the row stayed free than it let the other. Above zero the
+  row wins. Bold: p is at most 0.05 by the exact test above.
+- **The rating** makes one number of a row. The ratings are chosen so that their differences come as close as they can to all the
+  margins at once, by least squares, with a mean of zero ([Massey, 1997](REFERENCES.md#massey1997), chapter 4). It is in seconds: of two brains
+  3 s apart, the better is expected to stay free 3 s longer. While cells are open, a plain average would reward whoever happened to
+  meet weak opponents first; the rating allows for that. In a full table it is the plain average of the row, the brain itself included with 0
+  ([`ratings()`](../benchmark/scoring.py)).
+- **Won by the clock, not by the count.** Two brains can share their escapes and still differ by seconds, and now and then the count and the clock
+  name different winners. The table goes by the clock, as the cards and every ranking here do; the escapes stand beside it, pair by pair.
+
+World Chase Tag does not rank its athletes one by one; its teams have an Elo rating. With only 16 chases a pair, seconds say more than wins.
 
 ## The card
 
 Every brain that has taken the exam, the 16 chases against the fixed rules, has a card with scores from 0 to 100. Everyone meets the same
-opponent there from the same starts, so the cards can be laid side by side.
+opponent there from the same starts, so the cards can be laid side by side. The cerebellums have cards of their own, [below](#the-cerebellums-card).
 
 | score | what it is | 0 | 100 |
 |---|---|---|---|
@@ -78,8 +92,18 @@ opponent there from the same starts, so the cards can be laid side by side.
   rules get 28 and 72, the marks on the bars.
 - **Eight starts are few.** Cards that lie a few points apart are not settled: the exact test beside the matches says which are.
 
-`python benchmark/leaderboard.py --cards cards.json` writes the numbers, [`render/cards.py`](../render/cards.py) draws the pictures. The robot on a card wears the colour
-its brain has on the board, in a stride it took in one of its own recorded games.
+### The cerebellum's card
+
+The same exam with the layers exchanged: the fixed rules steer both robots, and every cerebellum meets the reference cerebellum, `wct_moves_robust_s2`, which
+has 50 by construction. Chase, run, overall and on its feet are the scores above. In place of a brain's thinking and answers stand:
+
+| score | what it is |
+|---|---|
+| **inside the line** | the share of its games in that match, both roles and all opponents, in which its robot never stepped over the arena's boundary, as World Chase Tag asks |
+| **human scale** | its score on [the human scale](../benchmark/README.md#the-human-scale) under the fixed rules, over all arenas: 0 stands still, 100 is an athlete at full pace |
+
+`python benchmark/leaderboard.py --cards cards.json` writes the numbers (`--layer cerebellums` for the others), [`render/cards.py`](../render/cards.py) draws the pictures.
+The robot on a card wears the colour its entrant has on the board, in a stride it took in one of its own recorded games.
 
 ## How the board is checked
 
@@ -126,8 +150,7 @@ official ones. Game by game: [`records/strict.json`](../records/strict.json), wr
 - **The Claude models have met only in version 3 of the 12 m Quad**, where two beams stood 0.5 m too high ([Arenas](ARENAS.md)).
 - **A search is a rough instrument.** The language models were put on the human scale by 32 games each in place of 240, against speeds
   that depend on how their games went ([what a search can miss](../benchmark/README.md#the-human-scale)).
-- **Not every brain has met the same opponent.** The Qwen models have played the match against the fixed rules, the Claude and Gemini models have not
-  yet. Until they have, their chasing cannot be compared.
+- **The table of who beats whom has open cells.** Until a pair has met, the ratings of its brains rest on the opponents they share.
 - **The driver does much of the work.** It plans the way round the obstacles for every brain, so different answers often lead along the
   same route.
 - **The stand-in is a model of an athlete.** Its legs are those of an excellent runner round obstacles, its mind is a rule.

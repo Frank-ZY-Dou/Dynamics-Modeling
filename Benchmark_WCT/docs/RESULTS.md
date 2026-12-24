@@ -57,7 +57,7 @@ meets anybody else, so the results of all brains can be laid side by side. [Thei
 
 - **All five run better than the rules, and none is proven better over all.** They stay free for 25.8 to 28.5 s on average, the rules for 21.7 s. As
   chasers they take 21.2 to 24.0 s, the rules 21.7 s. On eight starts no gap is beyond chance (exact test, the least p is 0.08).
-- **The body costs the brains.** Seven of their nine own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto one of
+- **The cerebellum costs the brains.** Seven of their nine own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto one of
   the low platforms there and goes down after 3.3 to 5.8 s (Sonnet 5.5 four times, Haiku 5.5 twice, Qwen3.8-27B once). A chaser that fell tags no one, so each costs the whole 30 s. On
   the four starts on which Sonnet 5.5 kept its feet it was about as quick as the rules, 17.7 s against 17.4 s. A cerebellum that gets up again, or a brain that goes round
   the middle, would gain at once.
@@ -92,7 +92,7 @@ With those two games left out and only wins counted, the three models do differ 
 mainly as evaders (p = 0.005); as chasers they do not (p = 0.26). In match 2 they do not differ: p = 0.88 for wins, 0.63 as chasers, 1.00
 as evaders, and Sonnet, last in match 1, is level with the others. The order of match 1 did not
 carry over to another cerebellum. That is what the second layer is for: a difference between brains counts when it
-holds under more than one body. The full tables, with 95 % intervals, pairwise sign tests and the fixed rules on the
+holds under more than one cerebellum. The full tables, with 95 % intervals, pairwise sign tests and the fixed rules on the
 same seeds, are [`records/tables/match1_wct_arena.md`](../records/tables/match1_wct_arena.md) and
 [`records/tables/match2_walls_clean_s4.md`](../records/tables/match2_walls_clean_s4.md).
 

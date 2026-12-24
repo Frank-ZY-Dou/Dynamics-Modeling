@@ -10,7 +10,7 @@ model the game was played in, and every number on the picture from the record.
 | 2 | `venue.py` | Blender 4.2 to 4.5 | the hall, materials, lights and camera; one image per recorded state, in Cycles |
 | 3 | `overlay.py` | numpy, Pillow, imageio-ffmpeg | the broadcast graphics, a lens glow and vignette, and the MP4 |
 | | `director.py` | numpy, Pillow | before step 2, if wished: where several cameras stand, a few metres from the robots, and when the film cuts from one to the next |
-| | `cards.py` | numpy, Pillow | the brains' cards from the scores of `benchmark/leaderboard.py --cards`, with a portrait for each |
+| | `cards.py` | numpy, Pillow | the cards of the brains and of the cerebellums from the scores of `benchmark/leaderboard.py --cards`, with a portrait for each |
 | | `orbit.py` | Blender 4.2 to 4.5 | in place of step 2: a camera on a circle round the arena with the robots as they were at one state, or the two robots alone in a studio |
 
 ```bash

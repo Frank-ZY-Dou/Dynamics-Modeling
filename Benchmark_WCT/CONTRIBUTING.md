@@ -57,7 +57,7 @@ If you have no other machine, say so in an issue before you spend anything on an
 
 | yours is | start from |
 |---|---|
-| a model behind an OpenAI-compatible chat API (vLLM, SGLang, llama.cpp, a hosted service) | [`examples/openai_player.py`](examples/openai_player.py), as it is |
+| a model behind an OpenAI-compatible chat API (vLLM, SGLang, llama.cpp, a hosted service) | [`examples/openai_player.py`](examples/openai_player.py), as it is; for OpenAI's gpt-oss add `--system-as gpt-oss` |
 | a program of your own, in any language | [`examples/command_player.py`](examples/command_player.py) |
 | a brain for the onboard camera track | [`benchmark/seeker.py`](benchmark/seeker.py) and [what it is given](benchmark/README.md#the-onboard-rgb-camera-track) |
 
@@ -85,8 +85,8 @@ entry (step 5).
 **4. Go further, if you can.** Neither is needed to enter:
 
 ```bash
-# against other brains: a round robin, every pair in both roles
-python benchmark/play.py --match NAME,OTHER --player "NAME=command:..." --player "OTHER=command:..." --seeds 8 --out records/NAME_vs_OTHER
+# against another brain: a cell of the table of who beats whom, 16 games in the 12 m Quad on the reference cerebellum
+python benchmark/play.py --match NAME,OTHER --player "NAME=command:..." --player "OTHER=command:..." --seeds 8 --out records/pairs/NAME_vs_OTHER
 # on the human scale: 32 games against a stand-in for an athlete, about 1,600 answers
 python benchmark/human_scale.py --brain NAME --player "NAME=command:..." --cerebellum moves-robust-s2 --arena quad12 --seeds 4 --search --keep --out records/human_scale_brains
 ```
@@ -105,11 +105,12 @@ The `card` is your livery: three letters and a colour of your own, for [your car
 your games. If the model or the method has a paper or a report, cite it in `source`, (Author, year), and add it to [`docs/REFERENCES.md`](docs/REFERENCES.md) in the
 same style.
 
-A round robin goes into `matches`. For a language model keep, beside every game, its calls as `gNN_….calls.jsonl`, one line a call: model, settings,
+A match against another brain goes into `pairs`, `{"records": "records/pairs/NAME_vs_OTHER", "cerebellum": "wct_moves_robust_s2", "track": "global", "arena": "quad12", "played": "DATE"}`,
+and fills its two cells of [who beats whom](LEADERBOARD.md#who-beats-whom) by itself. For a language model keep, beside every game, its calls as `gNN_….calls.jsonl`, one line a call: model, settings,
 seconds, tokens, why it stopped, and what became of a call that failed ([what a record holds](records/README.md)). Then:
 
 ```bash
-python benchmark/leaderboard.py                                                          # writes LEADERBOARD.md
+python benchmark/leaderboard.py                                                          # writes LEADERBOARD.md and the table of README.md
 python benchmark/play.py --replay records/NAME_vs_rules --out runs/verify --workers 8     # must say: 16 exactly as recorded
 bash tools/check.sh                                                                      # must end with: all checks passed
 ```

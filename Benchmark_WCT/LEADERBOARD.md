@@ -16,6 +16,33 @@ running its own, it is measured alone under the reference brain, and it is measu
 
 <!-- tables: written by benchmark/leaderboard.py; do not edit by hand -->
 
+## Who beats whom
+
+| | brain | Q38 | QW4 | HAI | OPU | SON | RUL | won | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
+| Q38 | **Qwen3.8-27B** |  | 🟩 +1.4 | · | · | · | 🟩 +7.1 | 2 of 2 | **+3.4 s** |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −1.4 |  | · | · | · | 🟩 +5.5 | 1 of 2 | **+1.9 s** |
+| HAI | **Claude Haiku 5.5** | · | · |  | 🟩 +1.3† | 🟩 +3.3† | 🟩 +3.3 | 3 of 3 | **+0.7 s** |
+| OPU | **Claude Opus 5.5** | · | · | 🟥 −1.3† |  | 🟩 +2.2† | 🟩 +1.7 | 2 of 3 | **−0.7 s** |
+| SON | **Claude Sonnet 5.5** | · | · | 🟥 −3.3† | 🟥 −2.2† |  | 🟩 +4.2 | 1 of 3 | **−1.6 s** |
+| RUL | **Fixed rules** | 🟥 −7.1 | 🟥 −5.5 | 🟥 −3.3 | 🟥 −1.7 | 🟥 −4.2 |  | 0 of 5 | **−3.6 s** |
+
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: by more than chance (p ≤ 0.05); ·: not played yet; †: played in version 3 of the arena. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 9 of 15 pairs played.
+
+Pair by pair:
+
+| pair, the winner first | free longer by | p | escaped, the first | escaped, the other | records |
+|---|---|---|---|---|---|
+| **Qwen3.8-27B** against Qwen4-35B-A3B | +1.4 s | 0.56 | 5 of 8 | 5 of 8 | [`records/match3_qwen_quad12`](records/match3_qwen_quad12) |
+| **Qwen3.8-27B** against Fixed rules | +7.1 s | 0.08 | 5 of 8 | 2 of 8 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
+| **Qwen4-35B-A3B** against Fixed rules | +5.5 s | 0.16 | 2 of 8 | 1 of 8 | [`records/qwen4_vs_rules`](records/qwen4_vs_rules) |
+| **Claude Haiku 5.5** against Claude Opus 5.5† | +1.3 s | 0.50 | 6 of 8 | 6 of 8 | [`records/match1_wct_arena`](records/match1_wct_arena) |
+| **Claude Haiku 5.5** against Claude Sonnet 5.5† | +3.3 s | 0.06 | 7 of 8 | 3 of 8 | [`records/match1_wct_arena`](records/match1_wct_arena) |
+| **Claude Haiku 5.5** against Fixed rules | +3.3 s | 0.31 | 2 of 8 | 3 of 8 | [`records/haiku_vs_rules`](records/haiku_vs_rules) |
+| **Claude Opus 5.5** against Claude Sonnet 5.5† | +2.2 s | 0.50 | 7 of 8 | 5 of 8 | [`records/match1_wct_arena`](records/match1_wct_arena) |
+| **Claude Opus 5.5** against Fixed rules | +1.7 s | 0.56 | 3 of 8 | 4 of 8 | [`records/opus_vs_rules`](records/opus_vs_rules) |
+| **Claude Sonnet 5.5** against Fixed rules | +4.2 s | 0.25 | 3 of 8 | 5 of 8 | [`records/sonnet_vs_rules`](records/sonnet_vs_rules) |
+
 ## How a chase is scored
 
 By the clock: how long the evader stayed free. The chaser wants it short, the evader long. A chase without a tag counts with its 30 s. A robot does not get up again: an evader that falls is caught there, a chaser that falls tags no one. So every entrant has two abilities, as [World Chase Tag's athletes](https://www.worldchasetag.com/chasers) have: how often and how fast it catches, how often it escapes and how long it stays free. The two make the margin that orders a match: average time free less average chase time, how much longer an entrant stays free than it lets the others. The whole method, where it is looser than World Chase Tag, and what it cannot say yet: [`docs/SCORING.md`](docs/SCORING.md).
@@ -224,6 +251,18 @@ Every brain can play this one, offline or not: both roles against the reference 
 ## Cerebellums
 
 The low-level controllers. A cerebellum is measured in two ways: alone, with the reference brain on both sides, and against another cerebellum, each robot under its own and one brain on both sides.
+
+### The cerebellums' cards
+
+<p align="center"><img src="media/cards_cerebellums.webp" width="880" alt="Walls-clean S4 51; Moves-robust S2 50; Super Visual Mimic 23"></p>
+
+The brains' exam with the layers exchanged: the fixed rules steer both robots, and every cerebellum meets Moves-robust S2, 8 chases in each role in the arena WCT Quad, so Moves-robust S2 has 50 by construction. Inside the line: the share of its 32 games in that arena in which it never stepped over the boundary. Super Visual Mimic runs as its authors released it and was not trained for tag; the other two were trained with its code. [What each score means](docs/SCORING.md#the-card).
+
+| cerebellum | overall | chase | run | on its feet | inside the line | human scale |
+|---|---|---|---|---|---|---|
+| **Walls-clean S4** | **51** | 17 | 85 | 100 | 28 | 8 |
+| **Moves-robust S2** | **50** | 28 | 72 | 100 | 22 | 10 |
+| **Super Visual Mimic** | **23** | 0 | 46 | 19 | 0 | 0 |
 
 ### Each cerebellum under the reference brain
 

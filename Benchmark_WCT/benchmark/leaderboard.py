@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The leaderboard of both layers: brains and cerebellums, counted from the records in this folder.
 
-    python benchmark/leaderboard.py            write the tables into LEADERBOARD.md
-    python benchmark/leaderboard.py --check    exit 1 if LEADERBOARD.md is not what the records give
+    python benchmark/leaderboard.py            write the tables into LEADERBOARD.md, and who beats whom into README.md too
+    python benchmark/leaderboard.py --check    exit 1 if they are not what the records give
 
 A brain is the high-level controller: what decides, every 0.5 s, where a robot goes (a language model, an agent, any
 program).  A cerebellum is the low-level controller: the learned policy that moves the body there, with the crossings
@@ -27,6 +27,8 @@ what is entered:
     duels         [{title, records, what, played, arena}]: recorded matches between cerebellums, both robots under one
                   brain.  A cerebellum's measurements in another arena than the first lie in <data>/<arena>/
     reference     [{brain, records, cerebellum, track}]: a brain's reference match, `--match BRAIN,rules --seeds 8`
+    pairs         [{records, cerebellum, track, arena, played}]: two brains against each other, `--match A,B --seeds 8`.  With the
+                  matches and the reference matches of the same arena they fill the table of who beats whom
     human_scale   {records, people, brains}: the folder benchmark/human_scale.py wrote, what its stand-ins at a walker's and
                   a jogger's pace are called: {name in the records: words}, and the folder of the brains it measured by
                   search, all in one arena on one cerebellum
@@ -39,6 +41,7 @@ import argparse
 import json
 import statistics
 import sys
+from itertools import combinations
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -91,8 +94,119 @@ def cards(entered):
     folder = f"{next(iter(entered['cerebellums'].values()))['data']}/{head}"
     base = baseline(folder, REFERENCE_SEEDS, arenas[head]["file"].removesuffix("_walls")).get("walls") if head else None
     if base and "card" in rules:
-        made.append({"name": "rules", **rules["card"], "title": rules["name"], **scoring.card(base[3], 0.0, 1), "facts": {**base[3], "seconds": None}, "records": folder})
+        made.append({"name": "rules", "reference": True, **rules["card"], "title": rules["name"], **scoring.card(base[3], 0.0, 1), "facts": {**base[3], "seconds": None}, "records": folder})
     return sorted(made, key=lambda c: scoring.order(c["facts"]))
+
+
+def cards_of_cerebellums(entered):
+    """The cerebellums' cards, best first: the same exam with the layers exchanged.  The fixed rules steer both robots, and every
+    cerebellum meets the reference cerebellum, the first one entered, which therefore has 50 by construction.  Beside chase and run stand
+    the chases of these 16 in which it kept its feet, the share of all its games of that match in which it never stepped over the line
+    (strict.py), and its score on the human scale, over all arenas."""
+    arenas, bodies, made = entered.get("arenas", {}), list(entered["cerebellums"].values()), []
+    head = next((k for k in arenas if not arenas[k].get("superseded")), None)
+    duel = next((d for d in entered.get("duels", []) if d.get("arena") == head), None)
+    if duel is None:
+        return made
+    games, first, me = scoring.load(ROOT / duel["records"]), bodies[0], lambda c: f"rules-on-{c['play']}"
+    strict = json.loads((ROOT / "records/strict.json").read_text())[Path(duel["records"]).name]
+    scale = {e["cerebellum"]: e["both"]["human"] for e in json.loads((ROOT / entered["human_scale"]["records"] / "human_scale.json").read_text())["entrants"] if e["brain"] == "rules"}
+    for c in bodies:
+        if c is first:
+            records = f"{c['data']}/{head}"
+            facts = baseline(records, REFERENCE_SEEDS, arenas[head]["file"].removesuffix("_walls"))["walls"][3]
+        else:
+            records = duel["records"]
+            facts = scoring.profile([g for k, g in games.items() if k[:2] == (me(c), me(first))], [g for k, g in games.items() if k[:2] == (me(first), me(c))])
+        if "card" not in c or not facts["chases"]:
+            continue
+        mine = [strict[r["label"]]["out"][role] is None for k, r in games.items() for role, who in zip(("chaser", "evader"), k) if who == me(c)]
+        score = {k: v for k, v in scoring.card(facts).items() if k in ("overall", "chase", "run", "footing")}
+        made.append({"name": c["play"], "reference": c is first, **c["card"], **score, "line": round(100 * sum(mine) / len(mine)), "human": max(0, round(scale[c["play"]])),
+                     "small": [["footing", "On its feet"], ["line", "Inside the line"], ["human", "Human scale"]], "mark": "the reference cerebellum, whom all meet",
+                     "facts": {**facts, "inside": sum(mine), "games": len(mine), "human": scale[c["play"]]}, "records": records})
+    return sorted(made, key=lambda c: scoring.order(c["facts"]))
+
+
+def picture(made, file):
+    said = "; ".join(f"{c['title'].split(' (')[0]} {c['overall']}" for c in made)
+    return f'<p align="center"><img src="media/{file}" width="880" alt="{said}"></p>'
+
+
+def head_to_head(entered):
+    """Everyone against everyone: the brains with global information in the arena of the present version, both robots under the first
+    cerebellum.  The games are those of the matches, the reference matches and the pairs entered there.  A pair that has met only in a
+    superseded arena, under the same cerebellum, is taken from there and marked `old`.
+
+    -> (names, best first; {(a, b): {more, p, starts, evasions, caught, old, records}}, every pair from both sides; {name: rating})"""
+    arenas, body = entered.get("arenas", {}), next(iter(entered["cerebellums"]))
+    first, cells, margins = next(iter(arenas), None), {}, {}
+    entries = [e for e in entered["matches"] + entered.get("pairs", []) + entered["reference"] if e["track"] == "global" and e["cerebellum"] == body]
+    for old in (False, True):
+        for entry in entries:
+            if bool(arenas.get(entry.get("arena", first), {}).get("superseded")) != old:
+                continue
+            games = analyse.load([str(ROOT / entry["records"])])
+            for a, b in combinations(sorted({n for key in games for n in key[:2]}), 2):
+                pair = {k: r for k, r in games.items() if {a, b} == set(k[:2])}
+                if not pair or (old and (a, b) in cells):
+                    continue
+                if (a, b) in cells:
+                    raise SystemExit(f"{a} and {b} are entered twice: {cells[a, b]['records']} and {entry['records']}")
+                starts, more, p = scoring.longer(pair, a, b)
+                away = {n: sum(not scoring.caught(r) for k, r in pair.items() if k[1] == n) for n in (a, b)}
+                fact = {"starts": starts, "p": p, "old": old, "records": entry["records"]}
+                cells[a, b] = {"more": more, "evasions": (away[a], away[b]), **fact}
+                cells[b, a] = {"more": -more, "evasions": (away[b], away[a]), **fact}
+                margins[a, b] = more
+    rating = scoring.ratings(margins)
+    return list(rating), cells, rating
+
+
+GRID = "<!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->", "<!-- end of who beats whom -->"
+
+
+def signed(v):
+    return f"{'+' if round(v, 1) >= 0 else '−'}{abs(v):.1f}"
+
+
+def grid(entered):
+    """Lines: who beats whom, the N x N table of head_to_head(), best first, and how to read it."""
+    names, cells, rating = head_to_head(entered)
+    brains, arenas = entered["brains"], entered.get("arenas", {})
+    plain, code = lambda n: brains[n]["name"].split(" (")[0], lambda n: brains[n].get("card", {}).get("code", n)
+    head, first = next((k for k in arenas if not arenas[k].get("superseded")), None), next(iter(entered["cerebellums"].values()))
+    lines = ["| | brain | " + " | ".join(code(n) for n in names) + " | won | rating |", "|---|---|" + ":---:|" * len(names) + "---|---|"]
+    for a in names:
+        row, met = [], [b for b in names if (a, b) in cells]
+        for b in names:
+            c = cells.get((a, b))
+            if c is None:
+                row.append("" if a == b else "·")
+                continue
+            text = f"**{signed(c['more'])}**" if c["p"] <= 0.05 else signed(c["more"])
+            row.append(f"{'🟩' if c['more'] > 0 else '🟥' if c['more'] < 0 else '⬜'} {text}{'†' if c['old'] else ''}")
+        lines.append(f"| {code(a)} | **{plain(a)}** | " + " | ".join(row) + f" | {sum(cells[a, b]['more'] > 0 for b in met)} of {len(met)} | **{signed(rating[a])} s** |")
+    pairs, every = len(cells) // 2, len(names) * (len(names) - 1) // 2
+    marks = ["🟩 the row won, 🟥 it lost", "**bold**: by more than chance (p ≤ 0.05)"]
+    marks += ["·: not played yet"] if pairs < every else []
+    marks += [f"†: played in version 3 of the arena"] if any(c["old"] for c in cells.values()) else []
+    return lines + ["", f"Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. "
+                    f"{'; '.join(marks)}. Both robots run on {first.get('card', {}).get('title', first['name'])}, in the arena {arenas[head]['name']}, so only the decisions differ. "
+                    f"Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). {pairs} of {every} pairs played."]
+
+
+def pair_by_pair(entered):
+    """Lines: every pair of the N x N table with its numbers and its records, the winner first."""
+    names, cells, _ = head_to_head(entered)
+    label = lambda n: entered["brains"][n]["name"].split(" (")[0]
+    lines = ["| pair, the winner first | free longer by | p | escaped, the first | escaped, the other | records |", "|---|---|---|---|---|---|"]
+    for a, b in combinations(names, 2):
+        if (a, b) in cells:
+            a, b = (a, b) if cells[a, b]["more"] >= 0 else (b, a)
+            c = cells[a, b]
+            lines.append(f"| **{label(a)}** against {label(b)}{'†' if c['old'] else ''} | {signed(c['more'])} s | {c['p']:.2f} | {of(c['evasions'][0], c['starts'])} | {of(c['evasions'][1], c['starts'])} | [`{c['records']}`]({c['records']}) |")
+    return lines
 
 
 def duel_rows(games):
@@ -276,7 +390,8 @@ def tables(entered):
     place = lambda entry: arenas[entry.get("arena", first)]["name"] if arenas else "the World Chase Tag arena"
     # a cerebellum's measurements in an arena: (folder, the arena's file without _walls; None for the first arena's names)
     held = lambda c, key: (c["data"], None) if key in (first, None) else (f"{c['data']}/{key}", arenas[key]["file"].removesuffix("_walls"))
-    lines += ["## How a chase is scored", "",
+    lines += ["## Who beats whom", "", *grid(entered), "", "Pair by pair:", "", *pair_by_pair(entered), "",
+              "## How a chase is scored", "",
               "By the clock: how long the evader stayed free. The chaser wants it short, the evader long. A chase without a tag counts with its "
               "30 s. A robot does not get up again: an evader that falls is caught there, a chaser that falls tags no one. So every "
               "entrant has two abilities, as [World Chase Tag's athletes](https://www.worldchasetag.com/chasers) have: how often and how fast it catches, "
@@ -345,8 +460,7 @@ def tables(entered):
         lines.append("")
         if key == "global" and cards(entered):
             cell = lambda v: "–" if v is None else str(v)
-            lines += ["### The brains' cards", "",
-                      f"<p align=\"center\"><img src=\"media/cards.webp\" width=\"880\" alt=\"{'; '.join(c['title'].split(' (')[0] + ' ' + str(c['overall']) for c in cards(entered))}\"></p>", "",
+            lines += ["### The brains' cards", "", picture(cards(entered), "cards.webp"), "",
                       "The match above as scores of 100, one card a brain. Overall is the mean of chase and run: the fixed rules, whom "
                       "everyone plays, have 50 by construction. [What each score means](docs/SCORING.md#the-card).", "",
                       "| brain | overall | chase | run | thinking speed | valid answers | on its feet |", "|---|---|---|---|---|---|---|"]
@@ -365,6 +479,17 @@ def tables(entered):
               + (f" First in the arena **{arenas[head]['name']}** (`--arena {head}`):" if len(arenas) > 1 else ""), "",
               "| cerebellum (low-level controller) | name after `@` | what | no walls: tags / falls | with walls: tags / falls | crossings proven | weights |",
               "|---|---|---|---|---|---|---|"]
+    made = cards_of_cerebellums(entered)
+    if made:
+        at = lines.index("### Each cerebellum under the reference brain")
+        reference = next(c["title"] for c in made if c["reference"])
+        lines[at:at] = ["### The cerebellums' cards", "", picture(made, "cards_cerebellums.webp"), "",
+                        f"The brains' exam with the layers exchanged: the fixed rules steer both robots, and every cerebellum meets {reference}, 8 chases in each role in the arena "
+                        f"{arenas[head]['name']}, so {reference} has 50 by construction. Inside the line: the share of its {made[0]['facts']['games']} games in that arena in which it never stepped over the "
+                        "boundary. Super Visual Mimic runs as its authors released it and was not trained for tag; the other two were trained with its code. "
+                        "[What each score means](docs/SCORING.md#the-card).", "",
+                        "| cerebellum | overall | chase | run | on its feet | inside the line | human scale |", "|---|---|---|---|---|---|---|"]
+        lines[at + 8:at + 8] = [f"| **{c['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {c['footing']} | {c['line']} | {c['human']} |" for c in made] + [""]
     for name, c in cerebellums.items():
         folder, stem = held(c, head)
         base = baseline(folder, stem=stem)
@@ -429,22 +554,32 @@ def by_the_line(entered, place):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--cards", metavar="CARDS.json", help="write what stands on the brains' cards, for render/cards.py")
+    parser.add_argument("--cards", metavar="CARDS.json", help="write what stands on the cards, for render/cards.py")
+    parser.add_argument("--layer", choices=("brains", "cerebellums"), default="brains", help="with --cards: whose cards")
     args = parser.parse_args()
     if args.cards:
-        Path(args.cards).write_text(json.dumps(cards(json.loads((ROOT / "leaderboard.json").read_text())), indent=1, ensure_ascii=False) + "\n")
+        whose = {"brains": cards, "cerebellums": cards_of_cerebellums}[args.layer]
+        Path(args.cards).write_text(json.dumps(whose(json.loads((ROOT / "leaderboard.json").read_text())), indent=1, ensure_ascii=False) + "\n")
         print("wrote", args.cards)
         return 0
     page = ROOT / "LEADERBOARD.md"
     text = page.read_text()
     if START not in text or END not in text:
         raise SystemExit(f"LEADERBOARD.md has no table markers: {START} ... {END}")
-    made = text[: text.index(START) + len(START)] + "\n\n" + tables(json.loads((ROOT / "leaderboard.json").read_text())) + "\n" + text[text.index(END):]
+    entered = json.loads((ROOT / "leaderboard.json").read_text())
+    made = text[: text.index(START) + len(START)] + "\n\n" + tables(entered) + "\n" + text[text.index(END):]
+    front = ROOT / "README.md"                               # the front page shows the N x N table too
+    said = front.read_text()
+    if any(said.count(mark) != 1 for mark in GRID):
+        raise SystemExit(f"README.md has no table markers: {GRID[0]} ... {GRID[1]}")
+    face = said[: said.index(GRID[0]) + len(GRID[0])] + "\n\n" + "\n".join(grid(entered)) + "\n\n" + said[said.index(GRID[1]):]
     if args.check:
-        print("LEADERBOARD.md is up to date" if made == text else "LEADERBOARD.md is not what the records give: run benchmark/leaderboard.py")
-        return 0 if made == text else 1
+        stale = [name for name, now, then in (("LEADERBOARD.md", made, text), ("README.md", face, said)) if now != then]
+        print(f"{' and '.join(stale)} not what the records give: run benchmark/leaderboard.py" if stale else "LEADERBOARD.md and the table of README.md are up to date")
+        return 1 if stale else 0
     page.write_text(made)
-    print("wrote LEADERBOARD.md")
+    front.write_text(face)
+    print("wrote LEADERBOARD.md and the table of README.md")
     return 0
 
 

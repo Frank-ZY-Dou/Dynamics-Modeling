@@ -3,8 +3,10 @@
 OpenAI-compatible chat API: vLLM, SGLang, llama.cpp, or a hosted service.
 
 Every turn it sends `system` as the system message and `input` as the one user message, as the models of matches 1 and
-2 got them, and passes the model's visible reply on as it was written.  In the onboard RGB camera track the turn's
-picture goes with that message.  Sampling is the server's unless an option here says otherwise.
+2 got them, and passes the model's visible reply on as it was written.  OpenAI's open-weight models take their rules
+from another message, and vLLM's chat API does not move them there: ask gpt-oss with --system-as gpt-oss.  In the
+onboard RGB camera track the turn's picture goes with that message.  Sampling is the server's unless an option here
+says otherwise.
 
   python benchmark/play.py --match qwen,rules --seeds 8 --out runs/qwen \
       --player "qwen=command:python examples/openai_player.py --base-url http://127.0.0.1:8000/v1 --model Qwen3.8-27B"
@@ -27,12 +29,17 @@ import urllib.error
 import urllib.request
 
 
+SYSTEM_AS = {"system": ("system", "{}"), "developer": ("developer", "{}"),
+             "gpt-oss": ("developer", "# Instructions\n\n{}\n\n")}             # as the model's own chat template writes it
+
+
 def ask(args, system, text, image):
     """One reply of the model: (visible text, what the service said about the call)."""
     content = text if image is None else [{"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image}"}},
                                           {"type": "text", "text": text}]
+    role, form = SYSTEM_AS[args.system_as]
     body = {"model": args.model, "max_tokens": args.max_tokens,
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}]}
+            "messages": [{"role": role, "content": form.format(system)}, {"role": "user", "content": content}]}
     for key in ("temperature", "top_p"):
         if getattr(args, key) is not None:
             body[key] = getattr(args, key)
@@ -72,6 +79,8 @@ def main():
     parser.add_argument("--model", required=True, help="the model's name at that service")
     parser.add_argument("--api-key-env", default="OPENAI_API_KEY", help="the environment variable that holds the key")
     parser.add_argument("--max-tokens", type=int, default=16384, help="thinking and answer together")
+    parser.add_argument("--system-as", choices=tuple(SYSTEM_AS), default="system", help="the message that carries the rules: the "
+                        "system message; a developer message; or gpt-oss's own form of one, headed '# Instructions'")
     parser.add_argument("--temperature", type=float)
     parser.add_argument("--top-p", type=float)
     parser.add_argument("--extra-body", default="{}", help="JSON merged into every request, for example "

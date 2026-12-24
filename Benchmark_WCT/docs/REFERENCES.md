@@ -48,6 +48,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="fisher1935"></a>Fisher, R.A. (1935) *The Design of Experiments*. Edinburgh: Oliver and Boyd.<br><sub>Used for the exact test that says whether a difference is more than chance.</sub>
 
+<a id="massey1997"></a>Massey, K. (1997) *Statistical Models Applied to the Rating of Sports Teams*. Honors project in mathematics. Bluefield College. Available at: [masseyratings.com/theory/massey97.pdf](https://masseyratings.com/theory/massey97.pdf).<br><sub>Used for the rating of the table of who beats whom: least squares over all pairs at once (chapter 4).</sub>
+
 <a id="mnih2015"></a>Mnih, V. et al. (2015) 'Human-level control through deep reinforcement learning', *Nature*, 518(7540), pp. 529–533. [doi:10.1038/nature14236](https://doi.org/10.1038/nature14236).<br><sub>Used for the idea of a score set between a player that does nothing and a person.</sub>
 
 <a id="wct2026a"></a>World Chase Tag (2026a) *Chasers*. Available at: [worldchasetag.com/chasers](https://www.worldchasetag.com/chasers) (Accessed: 23 December 2026).<br><sub>Used for the four numbers of an athlete, and how long chases between people last.</sub>

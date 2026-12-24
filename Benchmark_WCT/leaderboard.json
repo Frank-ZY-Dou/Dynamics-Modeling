@@ -161,7 +161,13 @@
    "policy": "policy",
    "spot_turns": true,
    "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
-   "licence": "none chosen yet"
+   "licence": "none chosen yet",
+   "card": {
+    "code": "MOV",
+    "maker": "RobotWCT",
+    "colour": "#7cc4ff",
+    "title": "Moves-robust S2"
+   }
   },
   "wct_walls_clean_s4": {
    "name": "`wct_walls_clean_s4`",
@@ -172,7 +178,13 @@
    "spot_turns": true,
    "play": "walls-clean-s4",
    "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
-   "licence": "none chosen yet"
+   "licence": "none chosen yet",
+   "card": {
+    "code": "WAL",
+    "maker": "RobotWCT",
+    "colour": "#f4f1ea",
+    "title": "Walls-clean S4"
+   }
   },
   "svm_released": {
    "name": "Super Visual Mimic, released policy",
@@ -183,7 +195,13 @@
    "policy": null,
    "spot_turns": false,
    "source": "the authors of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)): the policy of their web demo, [supervisualmimic.github.io](https://github.com/SuperVisualMimic/supervisualmimic.github.io) at commit `1cbf225`, not changed here",
-   "licence": "Apache-2.0"
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "SVM",
+    "maker": "Liu et al., 2026",
+    "colour": "#8f7bff",
+    "title": "Super Visual Mimic"
+   }
   }
  },
  "matches": [

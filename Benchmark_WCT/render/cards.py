@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Draws the brains' cards: one picture each, and all of them side by side.
+"""Draws the cards of the brains or of the cerebellums: one picture each, and all of them side by side.
 
-    python benchmark/leaderboard.py --cards cards.json
+    python benchmark/leaderboard.py --cards cards.json [--layer cerebellums]
     python render/cards.py --data cards.json --portraits DIR --fonts DIR --out DIR [--sheet 3]
 
-A portrait is a picture with an alpha channel, DIR/<brain>.png: the robot in the brain's colour, in a stride it took in one of
-its recorded games.  A brain without one gets a card without a robot.  Fonts: Archivo.ttf and MartianMono.ttf, both under
+A portrait is a picture with an alpha channel, DIR/<name>.png: the robot in the entrant's colour, in a stride it took in one of
+its recorded games.  An entrant without one gets a card without a robot.  Fonts: Archivo.ttf and MartianMono.ttf, both under
 the SIL Open Font License, not part of this repository.
 """
 import argparse
@@ -160,14 +160,14 @@ def draw(entry, portrait, fonts, rules):
         card.text(x0 + w, 1176, str(entry[key]), 92, 780, 112, colour=INK, anchor="r", track=-0.03)
         card.bar(x0, 1206, w, 14, entry[key] / 100, c, rules[key] / 100)
     # and what else can be said of it
-    for k, (key, label) in enumerate(SMALL):
+    for k, (key, label) in enumerate(entry.get("small", SMALL)):
         x0, w, v = 62 + k * 332, 292, entry.get(key)
         card.text(x0, 1296, label, 32, 500, 98, colour=SOFT)
         card.text(x0, 1364, "–" if v is None else str(v), 62, 720, 110, colour=INK, track=-0.02)
         card.bar(x0, 1386, w, 9, (v or 0) / 100, mix(c, DARK, 0.18))
     card.over(lambda d: d.line([(62 * Z, 1440 * Z), ((W - 62) * Z, 1440 * Z)], fill=(*INK, 44), width=Z))
     card.over(lambda d: d.rounded_rectangle([62 * Z, 1474 * Z, 66 * Z, 1500 * Z], 2 * Z, fill=(*INK, 235)))
-    card.text(80, 1497, "the fixed rules, whom everyone plays", 27, 450, 100, colour=SOFT)
+    card.text(80, 1497, entry.get("mark", "the fixed rules, whom everyone plays"), 27, 450, 100, colour=SOFT)
     card.text(W - 62, 1497, "RobotWCT", 32, 760, 118, colour=INK, anchor="r", track=-0.01)
     # the edge
     edge = Image.new("L", card.im.size)
@@ -205,7 +205,7 @@ def main():
     p.add_argument("--only")
     args = p.parse_args()
     entries = json.loads(args.data.read_text())
-    rules = next(e for e in entries if e["name"] == "rules")
+    rules = next(e for e in entries if e.get("reference"))        # the one that has 50 by construction: the marks on the bars
     args.out.mkdir(parents=True, exist_ok=True)
     done = []
     for e in entries:
