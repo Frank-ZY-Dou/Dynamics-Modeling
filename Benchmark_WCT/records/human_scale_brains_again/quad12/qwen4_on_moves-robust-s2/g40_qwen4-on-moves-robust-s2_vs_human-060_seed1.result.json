@@ -1,0 +1,151 @@
+{
+ "label": "g40_qwen4-on-moves-robust-s2_vs_human-060_seed1",
+ "field": "wct",
+ "track": "global",
+ "index": 40,
+ "chaser": "qwen4-on-moves-robust-s2",
+ "evader": "human-060",
+ "seed": 1,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "qwen4",
+  "evader": "person"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "human-060",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true,
+   "pace": 0.6
+  }
+ },
+ "trials": {
+  "chaser": {
+   "model": "Qwen4-35B-A3B",
+   "effort": "low",
+   "answered": 60,
+   "not_answered": 0,
+   "seconds": 1596.8,
+   "median_seconds": 12.21,
+   "usage": {
+    "input_tokens": 176154,
+    "output_tokens": 138490,
+    "thinking_tokens": 137577
+   }
+  }
+ },
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "qwen4-on-moves-robust-s2",
+   "evader": "human-060"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.8,
+   1.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.39,
+    1.57,
+    0.76
+   ],
+   "evader": [
+    -2.3,
+    1.6,
+    0.86
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.31,
+   "evader": 0.31
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 5,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 1602.19,
+   "evader": 0.29
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": [
+    "a structure at (-2.3, 1.6)"
+   ]
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "line up",
+    "events": [
+     {
+      "step": 810,
+      "what": "door",
+      "where": "ltb_top E"
+     },
+     {
+      "step": 1311,
+      "what": "missed",
+      "where": [
+       1.25,
+       -0.15,
+       -1.82
+      ]
+     },
+     {
+      "step": 1470,
+      "what": "door",
+      "where": "ltb_top E"
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-2.3, 1.6)"
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.02
+ }
+}

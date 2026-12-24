@@ -31,7 +31,37 @@ running its own, it is measured alone under the reference brain, and it is measu
 
 Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 26 of 28 pairs played.
 
-Pair by pair:
+### Chasing and evading, apart
+
+The same chases in two tables, one for each role, 8 chases a cell. A chase without a tag counts with its 30 s. 🟩 better for the row than the average chase, 26.0 s, by more than 1 s, 🟥 worse by more than that, ⬜ in between. The last column is the part of the [rating](docs/SCORING.md#everyone-against-everyone) that comes from this role: the two add up to it. Unlike the averages beside it, which are over whomever a brain has met, it allows for how strong they were.
+
+**Chasing.** How many seconds the brain of the row takes to catch that of the column, on average. Less is better.
+
+| | brain | NEO | RUL | OPU | Q38 | QW4 | OSS | SON | HAI | caught | average chase time | chase |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| NEO | **Gemini 4 Neon** |  | 🟩 20.3 | 🟥 27.1 | · | · | 🟩 19.7 | ⬜ 26.2 | ⬜ 25.3 | 28 of 40 | 23.8 s | **+1.8 s** |
+| RUL | **Fixed rules** | 🟩 23.3 |  | ⬜ 25.8 | 🟥 28.5 | ⬜ 26.7 | 🟩 19.7 | 🟥 28.1 | ⬜ 26.5 | 39 of 56 | 25.5 s | **+1.0 s** |
+| OPU | **Claude Opus 5.5** | 🟥 27.7 | 🟩 24.0 |  | 🟩 24.9 | 🟩 23.3 | 🟩 20.9 | 🟥 27.3 | 🟥 27.4 | 38 of 56 | 25.1 s | **+0.7 s** |
+| Q38 | **Qwen3.8-27B** | · | 🟩 21.4 | 🟥 29.0 |  | 🟥 27.8 | 🟩 20.7 | 🟥 28.6 | ⬜ 26.8 | 25 of 48 | 25.7 s | **+0.0 s** |
+| QW4 | **Qwen4-35B-A3B** | · | 🟩 21.2 | ⬜ 25.1 | 🟥 29.2 |  | ⬜ 26.0 | ⬜ 26.3 | 🟥 28.3 | 24 of 48 | 26.0 s | **−0.2 s** |
+| OSS | **gpt-oss-20b** | 🟥 28.6 | ⬜ 25.2 | 🟥 29.9 | 🟥 27.7 | 🟥 27.1 |  | 🟥 28.9 | 🟩 23.4 | 21 of 56 | 27.3 s | **−0.8 s** |
+| SON | **Claude Sonnet 5.5** | 🟥 27.6 | 🟩 23.9 | 🟥 28.4 | ⬜ 26.3 | ⬜ 26.2 | 🟥 27.3 |  | 🟥 27.4 | 20 of 56 | 26.7 s | **−1.0 s** |
+| HAI | **Claude Haiku 5.5** | 🟥 27.6 | 🟩 23.1 | 🟥 28.7 | 🟥 28.7 | 🟥 29.8 | ⬜ 26.1 | 🟥 29.3 |  | 23 of 56 | 27.6 s | **−1.7 s** |
+
+**Evading.** How many seconds the brain of the row stays free from that of the column, on average. More is better.
+
+| | brain | SON | OPU | Q38 | HAI | NEO | QW4 | OSS | RUL | escaped | average time free | run |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| SON | **Claude Sonnet 5.5** |  | 🟩 27.3 | 🟩 28.6 | 🟩 29.3 | ⬜ 26.2 | ⬜ 26.3 | 🟩 28.9 | 🟩 28.1 | 30 of 56 | 27.8 s | **+1.9 s** |
+| OPU | **Claude Opus 5.5** | 🟩 28.4 |  | 🟩 29.0 | 🟩 28.7 | 🟩 27.1 | ⬜ 25.1 | 🟩 29.9 | ⬜ 25.8 | 31 of 56 | 27.7 s | **+1.6 s** |
+| Q38 | **Qwen3.8-27B** | ⬜ 26.3 | 🟥 24.9 |  | 🟩 28.7 | · | 🟩 29.2 | 🟩 27.7 | 🟩 28.5 | 27 of 48 | 27.5 s | **+1.2 s** |
+| HAI | **Claude Haiku 5.5** | 🟩 27.4 | 🟩 27.4 | ⬜ 26.8 |  | ⬜ 25.3 | 🟩 28.3 | 🟥 23.4 | ⬜ 26.5 | 28 of 56 | 26.4 s | **+0.6 s** |
+| NEO | **Gemini 4 Neon** | 🟩 27.6 | 🟩 27.7 | · | 🟩 27.6 |  | · | 🟩 28.6 | 🟥 23.3 | 20 of 40 | 27.0 s | **+0.6 s** |
+| QW4 | **Qwen4-35B-A3B** | ⬜ 26.2 | 🟥 23.3 | 🟩 27.8 | 🟩 29.8 | · |  | 🟩 27.1 | ⬜ 26.7 | 23 of 48 | 26.8 s | **+0.5 s** |
+| OSS | **gpt-oss-20b** | 🟩 27.3 | 🟥 20.9 | 🟥 20.7 | ⬜ 26.1 | 🟥 19.7 | ⬜ 26.0 |  | 🟥 19.7 | 19 of 56 | 22.9 s | **−3.0 s** |
+| RUL | **Fixed rules** | 🟥 23.9 | 🟥 24.0 | 🟥 21.4 | 🟥 23.1 | 🟥 20.3 | 🟥 21.2 | ⬜ 25.2 |  | 20 of 56 | 22.7 s | **−3.4 s** |
+
+### Pair by pair
 
 | pair, the winner first | free longer by | p | escaped, the first | escaped, the other | records |
 |---|---|---|---|---|---|

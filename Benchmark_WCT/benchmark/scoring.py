@@ -130,6 +130,21 @@ def longer(games, a, b, limit=LIMIT):
     return len(gaps), sum(gaps) / len(gaps), sum(hits) / len(hits)
 
 
+def solved(rows):
+    """The unknowns of as many linear equations, each a list of its coefficients with the right side at the end."""
+    size = len(rows)
+    for k in range(size):
+        best = max(range(k, size), key=lambda r: abs(rows[r][k]))
+        rows[k], rows[best] = rows[best], rows[k]
+        if abs(rows[k][k]) < 1e-9:
+            raise ValueError("the equations have no single solution")
+        for r in range(size):
+            if r != k and rows[r][k]:
+                share = rows[r][k] / rows[k][k]
+                rows[r] = [x - share * y for x, y in zip(rows[r], rows[k])]
+    return [rows[i][size] / rows[i][i] for i in range(size)]
+
+
 def ratings(margins):
     """entrant -> its rating in seconds, best first, from {(a, b): how much longer a stayed free than b}, one entry a pair.
 
@@ -153,15 +168,32 @@ def ratings(margins):
             rows[one][other] -= 1
             rows[one][size] += sign * more
     rows[-1] = [1.0] * size + [0.0]                         # the last equation follows from the others: the mean is 0 in its place
-    for k in range(size):
-        best = max(range(k, size), key=lambda r: abs(rows[r][k]))
-        rows[k], rows[best] = rows[best], rows[k]
-        for r in range(size):
-            if r != k and rows[r][k]:
-                share = rows[r][k] / rows[k][k]
-                rows[r] = [x - share * y for x, y in zip(rows[r], rows[k])]
-    made = {n: rows[i][size] / rows[i][i] for n, i in at.items()}
+    made = dict(zip(names, solved(rows)))
     return dict(sorted(made.items(), key=lambda item: -round(item[1], 6)))
+
+
+def abilities(times):
+    """(level, {entrant: (chase, run)}) from {(chaser, evader): seconds the evader stayed free on average}, every pair in both roles.
+
+    The two parts of a rating, in seconds: chase, how much sooner an entrant catches than the average one, and run, how much longer it
+    stays free, against the same opponents.  They are the parts for which level - chase of the chaser + run of the evader comes closest
+    to all times at once (least squares), each with a mean of 0.  Because every pair has met in both roles, chase + run is the entrant's
+    rating above: so a team's rating is split into its offense and its defense (Massey 1997, chapter 4)."""
+    names = sorted({n for pair in times for n in pair})
+    if {(e, c) for c, e in times} != set(times):
+        raise ValueError("a pair has met in one role only")
+    size, at = len(names), {n: i for i, n in enumerate(names)}
+    rows = [[0.0] * (2 * size + 2) for _ in range(2 * size + 1)]                   # unknowns: everyone's chase, everyone's run, the level
+    for (c, e), t in times.items():
+        parts = {at[c]: -1.0, size + at[e]: 1.0, 2 * size: 1.0}
+        for i, x in parts.items():
+            for j, y in parts.items():
+                rows[i][j] += x * y
+            rows[i][-1] += x * t
+    rows[size - 1] = [1.0] * size + [0.0] * (size + 2)                             # two equations follow from the others: the means are 0
+    rows[2 * size - 1] = [0.0] * size + [1.0] * size + [0.0, 0.0]
+    *made, level = solved(rows)
+    return level, {n: (made[i], made[size + i]) for n, i in at.items()}
 
 
 def load(folder):

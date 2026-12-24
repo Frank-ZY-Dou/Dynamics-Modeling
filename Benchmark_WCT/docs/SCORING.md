@@ -66,6 +66,11 @@ roles exchanged, in the present version of the 12 m Quad, both robots on the sam
   3 s apart, the better is expected to stay free 3 s longer. While cells are open, a plain average would reward whoever happened to
   meet weak opponents first; the rating allows for that. In a full table it is the plain average of the row, the brain itself included with 0
   ([`ratings()`](../benchmark/scoring.py)).
+- **Chasing and evading, apart.** Every pair plays 8 chases in each role, so each role has [a table of its own](../LEADERBOARD.md#chasing-and-evading-apart): how many seconds the
+  brain of the row takes to catch that of the column, and, the same chases seen from the other side, how many it stays free from it. The rating splits in the same way, by least
+  squares again, into a part for chasing and a part for evading, as a team's rating splits into its offense and its defense ([Massey, 1997](REFERENCES.md#massey1997), chapter 4): how
+  much sooner a brain catches, and how much longer it stays free, than the average brain would against the same opponents. The two add up to the rating
+  ([`abilities()`](../benchmark/scoring.py)). Nobody meets itself, so the plain averages beside them are over different opponents; the split allows for that.
 - **Won by the clock, not by the count.** Two brains can share their escapes and still differ by seconds, and now and then the count and the clock
   name different winners. The table goes by the clock, as the cards and every ranking here do; the escapes stand beside it, pair by pair.
 
@@ -125,6 +130,11 @@ the same order:
 more than chance on the board are all there again. Of the six it does not, three have the other sign now, as one would expect of chance. On the human scale
 in the 12 m Quad our two cerebellums, 10.8 % and 5.7 % on the board's starts, are level on fresh ones, 6.7 % and 6.9 %: which of the two is
 better is open, whatever their ranks ([the tables](../LEADERBOARD.md#on-starts-that-the-board-does-not-use)).
+
+**Measured twice.** Both Qwen models were put on the human scale two times, by different people on different machines, with the same weights and settings. Qwen3.8-27B came to
+12.9 % (11.5 to 14.5) and 11.8 % (9.3 to 14.9), Qwen4-35B-A3B to 12.0 % (8.6 to 15.4) and 10.5 % (6.8 to 15.7). A score moves by a point or two from one
+run to the next, less than its interval. The first complete run stands on the board, the second in
+[`records/human_scale_brains_again`](../records/human_scale_brains_again).
 
 **Played without a thought.** Two programs that know nothing of the game have taken the brains' exam. One stands still and gets 21, the other walks from one random place to
 the next and gets 32; neither ever caught anybody, so all of it is time on the run. On the human scale they are at 0.0 % and -0.3 %. What a brain has above that, it has

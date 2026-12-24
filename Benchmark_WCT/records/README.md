@@ -31,6 +31,7 @@
 | `human_scale_fresh/` | cerebellums, measured by people, in version 4 of the 12 m Quad | the same three, and four people for scale, from 8 such starts: outcomes only | 1,680 |
 | `human_scale/` | cerebellums, measured by people, in World Chase Tag's five arenas | the three cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 8,400 |
 | `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | Gemini 4 Neon, Qwen3.8-27B, Qwen4-35B-A3B, Claude Sonnet 5.5, gpt-oss-20b, Claude Opus 5.5, Claude Haiku 5.5 and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every model holds its games as in the matches: result, decisions with every reply, calls, states | 224 |
+| `human_scale_brains_again/` | brains, the same | Qwen3.8-27B and Qwen4-35B-A3B a second time, on other machines: how far a score moves from run to run | 64 |
 
 Every match is a round robin in an arena with walls, version 3 of the 12 m WCT Quad unless the folder's name or the
 table above says otherwise (`quad12` is its version 4, see [`../arena/README.md`](../arena/README.md)): every pair

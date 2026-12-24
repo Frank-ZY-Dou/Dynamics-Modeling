@@ -142,7 +142,8 @@ def head_to_head(entered):
     cerebellum.  The games are those of the matches, the reference matches and the pairs entered there.  A pair that has met only in a
     superseded arena, under the same cerebellum, is taken from there and marked `old`.
 
-    -> (names, best first; {(a, b): {more, p, starts, evasions, caught, old, records}}, every pair from both sides; {name: rating})"""
+    -> (names, best first; {(a, b): {more, p, starts, evasions, chase, old, records}}, every pair from both sides; {name: rating}).
+    chase: what a did as chaser of b, {time: how long b stayed free on average, caught, chases}"""
     arenas, body = entered.get("arenas", {}), next(iter(entered["cerebellums"]))
     first, cells, margins = next(iter(arenas), None), {}, {}
     entries = [e for e in entered["matches"] + entered.get("pairs", []) + entered["reference"] if e["track"] == "global" and e["cerebellum"] == body]
@@ -160,8 +161,12 @@ def head_to_head(entered):
                 starts, more, p = scoring.longer(pair, a, b)
                 away = {n: sum(not scoring.caught(r) for k, r in pair.items() if k[1] == n) for n in (a, b)}
                 fact = {"starts": starts, "p": p, "old": old, "records": entry["records"]}
-                cells[a, b] = {"more": more, "evasions": (away[a], away[b]), **fact}
-                cells[b, a] = {"more": -more, "evasions": (away[b], away[a]), **fact}
+                chase = {}
+                for c, e in ((a, b), (b, a)):
+                    mine = [r for k, r in pair.items() if k[:2] == (c, e)]
+                    chase[c] = {"time": scoring.mean(map(scoring.free, mine)), "caught": sum(map(scoring.caught, mine)), "chases": len(mine)}
+                cells[a, b] = {"more": more, "evasions": (away[a], away[b]), "chase": chase[a], **fact}
+                cells[b, a] = {"more": -more, "evasions": (away[b], away[a]), "chase": chase[b], **fact}
                 margins[a, b] = more
     rating = scoring.ratings(margins)
     return list(rating), cells, rating
@@ -198,6 +203,56 @@ def grid(entered):
     return lines + ["", f"Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. "
                     f"{'; '.join(marks)}. Both robots run on {first.get('card', {}).get('title', first['name'])}, in the arena {arenas[head]['name']}, so only the decisions differ. "
                     f"Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). {pairs} of {every} pairs played."]
+
+
+def by_role(entered):
+    """Chasing and evading, each for itself, from the games of head_to_head().
+
+    -> (cells of head_to_head(); level, the average time of a chase; {"chase": {name: seconds}, "run": {name: seconds}}, best first)"""
+    names, cells, rating = head_to_head(entered)
+    level, parts = scoring.abilities({pair: c["chase"]["time"] for pair, c in cells.items()})
+    if any(abs(sum(parts[n]) - rating[n]) > 1e-6 for n in names):
+        raise SystemExit("chase and run do not add up to the rating")
+    return cells, level, {role: dict(sorted(((n, parts[n][i]) for n in names), key=lambda x: -round(x[1], 6))) for i, role in enumerate(("chase", "run"))}
+
+
+CLEAR = 1.0                                                # seconds from the average chase on which a cell of these tables is coloured
+
+
+def roles(entered):
+    """Lines: the two N x N tables of by_role(), a cell of the one being that of the other seen from the other side."""
+    cells, level, parts = by_role(entered)
+    brains = entered["brains"]
+    plain, code = lambda n: brains[n]["name"].split(" (")[0], lambda n: brains[n].get("card", {}).get("code", n)
+    lines = ["### Chasing and evading, apart", "",
+             f"The same chases in two tables, one for each role, {next(iter(cells.values()))['chase']['chases']} chases a cell. A chase without a tag counts with its 30 s. 🟩 better for the row than the average chase, {level:.1f} s, by more than "
+             f"{CLEAR:g} s, 🟥 worse by more than that, ⬜ in between. The last column is the part of the [rating](docs/SCORING.md#everyone-against-everyone) that comes from this role: the two add up to it. "
+             "Unlike the averages beside it, which are over whomever a brain has met, it allows for how strong they were.", ""]
+    for role, what, total, mean_of in (("chase", "**Chasing.** How many seconds the brain of the row takes to catch that of the column, on average. Less is better.", "caught", "average chase time"),
+                                       ("run", "**Evading.** How many seconds the brain of the row stays free from that of the column, on average. More is better.", "escaped", "average time free")):
+        names = list(parts[role])
+        lines += [what, "", "| | brain | " + " | ".join(code(n) for n in names) + f" | {total} | {mean_of} | {role} |", "|---|---|" + ":---:|" * len(names) + "---|---|---|"]
+        for a in names:
+            row, mine = [], []
+            for b in names:
+                c = cells.get((a, b) if role == "chase" else (b, a))
+                if c is None:
+                    row.append("" if a == b else "·")
+                    continue
+                mine.append(c["chase"])
+                good = (level - c["chase"]["time"]) * (1 if role == "chase" else -1)
+                row.append(f"{'🟩' if good > CLEAR else '🟥' if good < -CLEAR else '⬜'} {c['chase']['time']:.1f}")
+            chases, caught = sum(c["chases"] for c in mine), sum(c["caught"] for c in mine)
+            lines.append(f"| {code(a)} | **{plain(a)}** | " + " | ".join(row) + f" | {caught if role == 'chase' else chases - caught} of {chases} | {scoring.mean(c['time'] for c in mine):.1f} s | **{signed(parts[role][a])} s** |")
+        lines.append("")
+    return lines
+
+
+def best_of_roles(entered, some=3):
+    """A line for the front page: who is best in each role, and where the two tables stand."""
+    _, _, parts = by_role(entered)
+    said = lambda role: ", ".join(f"{entered['brains'][n]['name'].split(' (')[0]} ({signed(v)} s)" for n, v in list(parts[role].items())[:some])
+    return f"Best at chasing: {said('chase')}. Best at evading: {said('run')}. [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart)."
 
 
 def pair_by_pair(entered):
@@ -398,7 +453,7 @@ def tables(entered):
     place = lambda entry: arenas[entry.get("arena", first)]["name"] if arenas else "the World Chase Tag arena"
     # a cerebellum's measurements in an arena: (folder, the arena's file without _walls; None for the first arena's names)
     held = lambda c, key: (c["data"], None) if key in (first, None) else (f"{c['data']}/{key}", arenas[key]["file"].removesuffix("_walls"))
-    lines += ["## Who beats whom", "", *grid(entered), "", "Pair by pair:", "", *pair_by_pair(entered), "",
+    lines += ["## Who beats whom", "", *grid(entered), "", *roles(entered), "### Pair by pair", "", *pair_by_pair(entered), "",
               "## How a chase is scored", "",
               "By the clock: how long the evader stayed free. The chaser wants it short, the evader long. A chase without a tag counts with its "
               "30 s. A robot does not get up again: an evader that falls is caught there, a chaser that falls tags no one. So every "
@@ -622,7 +677,7 @@ def main():
     said = front.read_text()
     if any(said.count(mark) != 1 for mark in GRID):
         raise SystemExit(f"README.md has no table markers: {GRID[0]} ... {GRID[1]}")
-    face = said[: said.index(GRID[0]) + len(GRID[0])] + "\n\n" + "\n".join(grid(entered)) + "\n\n" + said[said.index(GRID[1]):]
+    face = said[: said.index(GRID[0]) + len(GRID[0])] + "\n\n" + "\n".join(grid(entered)) + "\n\n" + best_of_roles(entered) + "\n\n" + said[said.index(GRID[1]):]
     if args.check:
         stale = [name for name, now, then in (("LEADERBOARD.md", made, text), ("README.md", face, said)) if now != then]
         print(f"{' and '.join(stale)} not what the records give: run benchmark/leaderboard.py" if stale else "LEADERBOARD.md and the table of README.md are up to date")

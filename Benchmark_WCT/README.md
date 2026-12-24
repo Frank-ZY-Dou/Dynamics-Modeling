@@ -41,8 +41,9 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
   books and footage, each with its source.
 - **Exact replays, offline.** A game is deterministic and needs no GPU. Every recorded game replays state for state,
   with no model, so every number on the board can be checked.
-- **Checked for luck.** Every clear gap between the cerebellums came out again from starts nobody had seen, and a robot that
-  only stands still gets 21 of 100: [how the board is checked](docs/SCORING.md#how-the-board-is-checked).
+- **Checked for luck.** Every clear gap between the cerebellums came out again from starts nobody had seen, a score measured
+  twice, by different people, moved by a point or two, and a robot that only stands still gets 21 of 100: [how the board is
+  checked](docs/SCORING.md#how-the-board-is-checked).
 - **Two tracks.** A brain is given the positions and the map, or only the picture from its robot's own camera.
 - **Open to everyone.** A model behind any OpenAI-compatible API plays as it is. [Bring yours](CONTRIBUTING.md).
 
@@ -64,6 +65,8 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 | OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −7.0 | 🟥 −1.6 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 7 | **−3.8 s** |
 
 Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 26 of 28 pairs played.
+
+Best at chasing: Gemini 4 Neon (+1.8 s), Fixed rules (+1.0 s), Claude Opus 5.5 (+0.7 s). Best at evading: Claude Sonnet 5.5 (+1.9 s), Claude Opus 5.5 (+1.6 s), Qwen3.8-27B (+1.2 s). [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart).
 
 <!-- end of who beats whom -->
 
