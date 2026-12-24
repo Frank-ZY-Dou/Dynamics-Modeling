@@ -15,7 +15,8 @@ the source is named: what is tried here can be built. Five are World Chase Tag's
 | **WCT 2 arena, 2017** | `wct2017` | the arena World Chase Tag built for its second championship (York Hall, London): painted boards on scaffold tubes, a front line of beams, tables, two ramps, a high table and a caged platform | 12.4 x 12.4 m | no drawing is public: measured from World Chase Tag's own match videos, 262 readings in seven frames from two camera positions ([`arena/make_wct2017.py`](../arena/make_wct2017.py)) |
 | **WCT arena, 2016** | `wct2016` | the arena of the first Chase Tag championship, "The Storror Chase Off" (Trinity Buoy Wharf, London): dark boards on tube frames, a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms and two ramps | 13.5 x 13.0 m | World Chase Tag's own plan of it for what stands where; the measures from its videos of the event, 175 readings in seven frames from four camera places ([`arena/make_wct2016.py`](../arena/make_wct2016.py)) |
 
-Three more are grounds of other kinds, two of them open, where running and turning is all that counts:
+Four more are grounds of other kinds: two of them open, where running and turning is all that counts, and one, the
+RoboMaster Battlefield, made for no chase at all but for matches of ground robots that fire at each other:
 
 | arena | `--arena` | what it is in the world | size | source |
 |---|---|---|---|---|
