@@ -90,7 +90,7 @@ No language model is ahead of them by more than chance yet: [brains on the human
 </p>
 <p align="center"><sub>The same exam for the cerebellums, under one brain: 16 chases against Moves-robust S2. Super Visual Mimic was not trained for tag.</sub></p>
 
-**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)) and Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)); Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)), which have met the fixed rules and each other but are not on the human scale yet.
+**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)) and Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)); Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)), which have met the fixed rules and each other. All six are on the human scale.
 
 Every match, every entry's source and the numbers behind them are in
 [`LEADERBOARD.md`](LEADERBOARD.md); what the results mean, and what limits them, in [`docs/RESULTS.md`](docs/RESULTS.md).

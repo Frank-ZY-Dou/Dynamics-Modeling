@@ -25,16 +25,20 @@ stands for: in the 12 m Quad two of them at full pace end a 20 s chase with a ta
 the 12 athletes World Chase Tag features take 11.9 s too ([their statistics](https://www.worldchasetag.com/chasers): 330
 tags in 367 chases). How it works and what it is not: [`benchmark/README.md`](../benchmark/README.md#the-human-scale).
 
-**Would another brain help?** It may. Four language models steered `wct_moves_robust_s2` against the same stand-in in the
+**Would another brain help?** It may. Six language models steered `wct_moves_robust_s2` against the same stand-in in the
 12 m Quad. The fixed rules, which only chase the other robot or flee to where the lead is greatest, come to 11.1 %.
 Gemini 4 Neon comes to 15.4 %, above all as chaser: it caught the athlete at 0.4 to 0.8 m/s in 4 of 6 games, where the
 rules did so in 0 of 24 over the full field of this arena. On 4 starts its lead is still within chance (+4.3 points, -1.2 to +9.3).
+The two models with open weights, Qwen3.8-27B and Qwen4-35B-A3B, come to 12.9 % and 12.0 %, within chance of the rules as well
+(+1.8 points, -0.9 to +4.4, and +0.9, -2.7 to +4.5).
 Every one of them is far below a person who only walks. All were measured by search, whose limits are in
 [`benchmark/README.md`](../benchmark/README.md#the-human-scale):
 
 | brain on `wct_moves_robust_s2` | human scale | as chaser | as evader | points over the fixed rules |
 |---|---|---|---|---|
 | Gemini 4 Neon | **15.4 % (10.7 to 20.5)** | 13 % (6 to 20) | 18 % (13 to 23) | +4.3 (-1.2 to +9.3) |
+| Qwen3.8-27B | **12.9 % (11.5 to 14.5)** | 6 % (3 to 9) | 20 % (16 to 23) | +1.8 (-0.9 to +4.4) |
+| Qwen4-35B-A3B | **12.0 % (8.6 to 15.4)** | 4 % (1 to 8) | 20 % (13 to 26) | +0.9 (-2.7 to +4.5) |
 | Claude Sonnet 5.5 | **11.3 % (9.5 to 12.6)** | 3 % (1 to 5) | 20 % (16 to 23) | +0.3 (-0.9 to +1.6) |
 | Fixed rules | **11.1 % (9.6 to 12.6)** | 6 % (2 to 8) | 16 % (12 to 22) | – |
 | Claude Opus 5.5 | **9.5 % (8.1 to 11.5)** | 6 % (2 to 10) | 13 % (6 to 21) | -1.5 (-3.2 to +0.0) |
@@ -120,7 +124,7 @@ same seeds, are [`records/tables/match1_wct_arena.md`](../records/tables/match1_
 When they exchange roles with the fixed rules, Qwen3.8-27B stays free 7.1 s longer than they do (p = 0.08) and Qwen4-35B-A3B 5.5 s (p = 0.16);
 between the two it is 1.4 s (p = 0.56). On eight starts none of this is beyond chance. Nearly
 every turn without an answer is one in which the thinking reached the limit of 16,384 tokens. The Qwen models have not
-met the Claude models, so the two groups are not ranked together; [the exam](#the-exam-every-brain-against-the-same-opponent) sets them side by side.
+met the Claude models, so the two groups are not ranked together; [the exam](#the-exam-every-brain-against-the-same-opponent) and the human scale above set them side by side.
 
 <p align="center">
   <a href="../media/benchmark_wct_g34.mp4?raw=1"><img src="../media/tag_g34_t18.80s.jpg" width="880" alt="Close view of the tag: the red robot reaches the blue robot"></a>
