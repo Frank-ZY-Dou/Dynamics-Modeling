@@ -1,0 +1,129 @@
+{
+ "label": "g36_mpc-on-moves-robust-s2_vs_human-030_seed1",
+ "field": "wct",
+ "track": "global",
+ "index": 36,
+ "chaser": "mpc-on-moves-robust-s2",
+ "evader": "human-030",
+ "seed": 1,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "mpc",
+  "evader": "person"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "human-030",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true,
+   "pace": 0.3
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "mpc-on-moves-robust-s2",
+   "evader": "human-030"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.8,
+   1.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -2.79,
+    1.56,
+    0.78
+   ],
+   "evader": [
+    -4.34,
+    2.5,
+    0.79
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.81,
+   "evader": 0.37
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 183,
+    "brake": 38,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 6.74,
+   "evader": 0.47
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": [
+    "a structure at (-4.7, 2.5)",
+    "a structure at (-3.2, 2.6)",
+    "a structure at (-3.3, 2.5)"
+   ]
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-4.7, 2.5)"
+     },
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-3.2, 2.6)"
+     },
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-3.3, 2.5)"
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.84
+ }
+}

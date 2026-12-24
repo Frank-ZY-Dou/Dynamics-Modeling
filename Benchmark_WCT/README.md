@@ -53,20 +53,21 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 <!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->
 
-| | brain | NEO | OPU | Q38 | SON | QW4 | HAI | RUL | OSS | won | rating |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| NEO | **Gemini 4 Neon** |  | 🟩 +0.6 | · | 🟩 +1.3 | · | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | 5 of 5 | **+2.4 s** |
-| OPU | **Claude Opus 5.5** | 🟥 −0.6 |  | 🟩 +4.1 | 🟩 +1.1 | 🟩 +1.7 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 6 of 7 | **+2.3 s** |
-| Q38 | **Qwen3.8-27B** | · | 🟥 −4.1 |  | 🟥 −2.3 | 🟩 +1.4 | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | 4 of 6 | **+1.2 s** |
-| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | 🟥 −1.1 | 🟩 +2.3 |  | 🟩 +0.1 | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 5 of 7 | **+1.0 s** |
-| QW4 | **Qwen4-35B-A3B** | · | 🟥 −1.7 | 🟥 −1.4 | 🟥 −0.1 |  | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | 3 of 6 | **+0.3 s** |
-| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | 🟥 −1.3 | 🟥 −1.9 | 🟥 −1.9 | 🟥 −1.5 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 7 | **−1.0 s** |
-| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −7.1 | 🟥 −4.2 | 🟥 −5.5 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s** |
-| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −7.0 | 🟥 −1.6 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 7 | **−3.8 s** |
+| | brain | MPC | NEO | OPU | Q38 | SON | QW4 | HAI | RUL | OSS | won | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
+| MPC | **MPC brain** |  | · | · | · | · | · | · | 🟩 **+10.9** | · | 1 of 1 | **+7.5 s** |
+| NEO | **Gemini 4 Neon** | · |  | 🟩 +0.6 | · | 🟩 +1.3 | · | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | 5 of 5 | **+1.5 s** |
+| OPU | **Claude Opus 5.5** | · | 🟥 −0.6 |  | 🟩 +4.1 | 🟩 +1.1 | 🟩 +1.7 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 6 of 7 | **+1.4 s** |
+| Q38 | **Qwen3.8-27B** | · | · | 🟥 −4.1 |  | 🟥 −2.3 | 🟩 +1.4 | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | 4 of 6 | **+0.3 s** |
+| SON | **Claude Sonnet 5.5** | · | 🟥 −1.3 | 🟥 −1.1 | 🟩 +2.3 |  | 🟩 +0.1 | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 5 of 7 | **+0.0 s** |
+| QW4 | **Qwen4-35B-A3B** | · | · | 🟥 −1.7 | 🟥 −1.4 | 🟥 −0.1 |  | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | 3 of 6 | **−0.6 s** |
+| HAI | **Claude Haiku 5.5** | · | 🟥 −2.3 | 🟥 −1.3 | 🟥 −1.9 | 🟥 −1.9 | 🟥 −1.5 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 7 | **−2.0 s** |
+| RUL | **Fixed rules** | 🟥 **−10.9** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −7.1 | 🟥 −4.2 | 🟥 −5.5 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 8 | **−3.4 s** |
+| OSS | **gpt-oss-20b** | · | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −7.0 | 🟥 −1.6 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 7 | **−4.8 s** |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 26 of 28 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 27 of 36 pairs played.
 
-Best at chasing: Gemini 4 Neon (+1.8 s), Fixed rules (+1.0 s), Claude Opus 5.5 (+0.7 s). Best at evading: Claude Sonnet 5.5 (+1.9 s), Claude Opus 5.5 (+1.6 s), Qwen3.8-27B (+1.2 s). [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart).
+Best at chasing: MPC brain (+4.2 s), Gemini 4 Neon (+1.3 s), Fixed rules (+0.5 s). Best at evading: MPC brain (+3.4 s), Claude Sonnet 5.5 (+1.5 s), Claude Opus 5.5 (+1.2 s). [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart).
 
 <!-- end of who beats whom -->
 
@@ -183,7 +184,7 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 | [`records/`](records) | every observation, answer, reply and state of the recorded matches, between brains and between cerebellums |
 | [`render/`](render) | the photographic replay |
 | [`training/`](training) | how the policies were trained |
-| [`examples/`](examples) | a player program for the command protocol, without a model |
+| [`examples/`](examples) | a player program for the command protocol, without a model; the MPC brain with its weights |
 | [`docs/`](docs) | how it works, the scoring, the results, the arenas, and how to use every part |
 | [`media/`](media) | the film and the pictures |
 | [`tools/check.sh`](tools/check.sh) | a check of this folder that needs no download |

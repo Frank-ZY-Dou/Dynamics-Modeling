@@ -75,6 +75,16 @@
   }
  },
  "brains": {
+  "mpc": {
+   "name": "MPC brain",
+   "settings": "no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core",
+   "source": "this repository: [`examples/mpc_brain.py`](examples/mpc_brain.py) with the weights `examples/mpc_brain.npz`, trained on games in the 12 m Quad on seeds that are not scored, mostly against the fixed rules",
+   "card": {
+    "code": "MPC",
+    "maker": "no language model",
+    "colour": "#12ab9f"
+   }
+  },
   "haiku": {
    "name": "Claude Haiku 5.5",
    "settings": "medium effort, no tools, one model call per answer",
@@ -373,6 +383,13 @@
  ],
  "reference": [
   {
+   "brain": "mpc",
+   "records": "records/mpc_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
    "brain": "qwen4",
    "records": "records/qwen4_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
@@ -524,6 +541,10 @@
   "records": "records/fresh_starts.json",
   "human_scale": "records/human_scale_fresh",
   "exam": [
+   {
+    "brain": "mpc",
+    "records": "records/exam_fresh/mpc_vs_rules"
+   },
    {
     "brain": "gptoss",
     "records": "records/exam_fresh/gptoss_vs_rules"
