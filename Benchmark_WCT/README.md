@@ -53,18 +53,19 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 <!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->
 
-| | brain | NEO | OPU | SON | Q38 | QW4 | HAI | RUL | OSS | won | rating |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| NEO | **Gemini 4 Neon** |  | 🟩 +0.6 | 🟩 +1.3 | 🟩 +6.5 | 🟩 +4.9 | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | 7 of 7 | **+3.4 s**<br><sub>+1.9 to +5.1</sub> |
-| OPU | **Claude Opus 5.5** | 🟥 −0.6 |  | 🟩 +1.1 | 🟩 +4.1 | 🟩 +1.7 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 6 of 7 | **+2.3 s**<br><sub>+1.4 to +3.2</sub> |
-| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | 🟥 −1.1 |  | 🟩 +2.3 | 🟩 +0.1 | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 5 of 7 | **+1.0 s**<br><sub>−1.1 to +3.2</sub> |
-| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | 🟥 −4.1 | 🟥 −2.3 |  | 🟩 +1.4 | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | 4 of 7 | **+0.6 s**<br><sub>−0.9 to +2.0</sub> |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | 🟥 −1.7 | 🟥 −0.1 | 🟥 −1.4 |  | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | 3 of 7 | **+0.0 s**<br><sub>−1.6 to +1.5</sub> |
-| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | 🟥 −1.3 | 🟥 −1.9 | 🟥 −1.9 | 🟥 −1.5 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 7 | **−1.0 s**<br><sub>−2.3 to +0.1</sub> |
-| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −5.5 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s**<br><sub>−5.5 to +0.7</sub> |
-| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −1.6 | 🟥 −7.0 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 7 | **−3.8 s**<br><sub>−5.9 to −1.7</sub> |
+| | brain | NEO | OPU | SON | Q38 | QW4 | HAI | RUL | OSS | MPC | won | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
+| NEO | **Gemini 4 Neon** |  | 🟩 +0.6 | 🟩 +1.3 | 🟩 +6.5 | 🟩 +4.9 | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | · | 7 of 7 | **+3.4 s**<br><sub>+1.9 to +5.1</sub> |
+| OPU | **Claude Opus 5.5** | 🟥 −0.6 |  | 🟩 +1.1 | 🟩 +4.1 | 🟩 +1.7 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | · | 6 of 7 | **+2.3 s**<br><sub>+1.4 to +3.2</sub> |
+| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | 🟥 −1.1 |  | 🟩 +2.3 | 🟩 +0.1 | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | · | 5 of 7 | **+1.0 s**<br><sub>−1.1 to +3.2</sub> |
+| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | 🟥 −4.1 | 🟥 −2.3 |  | 🟩 +1.4 | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | · | 4 of 7 | **+0.6 s**<br><sub>−0.9 to +2.0</sub> |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | 🟥 −1.7 | 🟥 −0.1 | 🟥 −1.4 |  | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | · | 3 of 7 | **+0.0 s**<br><sub>−1.6 to +1.5</sub> |
+| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | 🟥 −1.3 | 🟥 −1.9 | 🟥 −1.9 | 🟥 −1.5 |  | 🟩 +3.3 | 🟥 −2.6 | · | 1 of 7 | **−1.0 s**<br><sub>−2.3 to +0.1</sub> |
+| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −5.5 | 🟥 −3.3 |  | 🟩 +5.4 | 🟥 **−10.9** | 1 of 8 | **−2.4 s**<br><sub>−5.5 to +0.7</sub> |
+| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −1.6 | 🟥 −7.0 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | · | 1 of 7 | **−3.8 s**<br><sub>−5.9 to −1.7</sub> |
+| MPC | **MPC brain** | · | · | · | · | · | · | 🟩 **+10.9** | · |  | 1 of 1 | not yet |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 88 %, Claude Opus 5.5 leads 12 %, Qwen3.8-27B leads 0 %. 28 of 28 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet; not yet: rated once it has met 3 others. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 88 %, Claude Opus 5.5 leads 12 %, Qwen3.8-27B leads 0 %. 29 of 36 pairs played.
 
 Best at chasing: Gemini 4 Neon (+2.7 s), Fixed rules (+0.9 s), Claude Opus 5.5 (+0.6 s). Best at evading: Claude Sonnet 5.5 (+2.0 s), Claude Opus 5.5 (+1.7 s), Qwen3.8-27B (+1.0 s). [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart).
 
