@@ -34,7 +34,15 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="anthropic2026c"></a>Anthropic (2026c) *System Card: Claude Sonnet 5.5*. 28 September. Available at: [anthropic.com/claude-sonnet-5-5-system-card](https://www.anthropic.com/claude-sonnet-5-5-system-card).<br><sub>Used for a brain on the board.</sub>
 
+<a id="gemma2026"></a>Gemma Team (2026) 'Gemma 4 Technical Report', by S. El Abd et al. arXiv:2607.02770. Available at: [arxiv.org/abs/2607.02770](https://arxiv.org/abs/2607.02770).<br><sub>Used for Gemma 4 26B A4B, a brain on the board.</sub>
+
+<a id="glm2025"></a>GLM-4.5 Team (2025) 'GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models', by A. Zeng et al. arXiv:2508.06471. Available at: [arxiv.org/abs/2508.06471](https://arxiv.org/abs/2508.06471).<br><sub>Used for the family of GLM-4.7-Flash, a brain on the board.</sub>
+
 <a id="google2026"></a>Google DeepMind (2026) *Gemini 4 Neon: Model Card*. 18 November. Available at: [deepmind.google/models/model-cards/gemini-4-neon](https://deepmind.google/models/model-cards/gemini-4-neon/).<br><sub>Used for a brain on the board.</sub>
+
+<a id="liu2026ministral"></a>Liu, A.H. et al. (2026) 'Ministral 3', arXiv:2601.08584. Available at: [arxiv.org/abs/2601.08584](https://arxiv.org/abs/2601.08584).<br><sub>Used for Ministral 3 14B Reasoning, a brain on the board.</sub>
+
+<a id="nvidia2025"></a>NVIDIA (2025) 'Nemotron 3 Nano: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning', by A. Blakeman et al. arXiv:2512.20848. Available at: [arxiv.org/abs/2512.20848](https://arxiv.org/abs/2512.20848).<br><sub>Used for a brain on the board.</sub>
 
 <a id="openai2025"></a>OpenAI (2025) 'gpt-oss-120b & gpt-oss-20b Model Card', by S. Agarwal and 123 others. arXiv:2508.10925. Available at: [arxiv.org/abs/2508.10925](https://arxiv.org/abs/2508.10925).<br><sub>Used for gpt-oss-20b, a brain on the board.</sub>
 
@@ -42,7 +50,11 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="qwen2026b"></a>Qwen Team (2026b) *Qwen4-35B-A3B*. Hugging Face, December. Available at: [huggingface.co/Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).<br><sub>Used for a brain on the board.</sub>
 
+<a id="thinkingmachines2026"></a>Thinking Machines Lab (2026) *Introducing Inkling 2 Mini*. 20 November. Available at: [thinkingmachines.ai/news/inkling-2-mini](https://thinkingmachines.ai/news/inkling-2-mini) (Accessed: 25 December 2026).<br><sub>Used for a brain on the board.</sub>
+
 ## The game and how it is scored
+
+<a id="broadie2012"></a>Broadie, M. (2012) 'Assessing Golfer Performance on the PGA TOUR', *Interfaces*, 42(2), pp. 146–165. [doi:10.1287/inte.1120.0626](https://doi.org/10.1287/inte.1120.0626).<br><sub>Used for strokes gained, the idea behind our seconds gained.</sub>
 
 <a id="davis2000"></a>Davis, B., Bull, R., Roscoe, J. and Roscoe, D. (2000) *Physical Education and the Study of Sport*. 4th edn. Mosby. Its norms for the Illinois agility run as given by Topend Sports. Available at: [topendsports.com/testing/norms/illinois.htm](https://www.topendsports.com/testing/norms/illinois.htm) (Accessed: 23 December 2026).<br><sub>Used for the pace of the stand-in for an athlete.</sub>
 

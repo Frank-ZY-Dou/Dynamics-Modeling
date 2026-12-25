@@ -29,12 +29,15 @@ tags in 367 chases). How it works and what it is not: [`benchmark/README.md`](..
 12 m Quad. The fixed rules, which only chase the other robot or flee to where the lead is greatest, come to 11.1 %.
 Gemini 4 Neon comes to 15.4 %, above all as chaser: it caught the athlete at 0.4 to 0.8 m/s in 4 of 6 games, where the
 rules did so in 0 of 24 over the full field of this arena. On 4 starts its lead is still within chance (+4.3 points, -1.2 to +9.3).
+The one brain ahead of the rules beyond chance is no language model: the MPC brain, a planner with a learned critic, comes to 13.7 %
+(+2.6 points, +0.1 to +4.7). Many of its training games began from the board's own starting positions.
 Every one of them is far below a person who only walks. All were measured by search, whose limits are in
 [`benchmark/README.md`](../benchmark/README.md#the-human-scale):
 
 | brain on `wct_moves_robust_s2` | human scale | as chaser | as evader | points over the fixed rules |
 |---|---|---|---|---|
 | Gemini 4 Neon | **15.4 % (10.7 to 20.5)** | 13 % (6 to 20) | 18 % (13 to 23) | +4.3 (-1.2 to +9.3) |
+| MPC brain | **13.7 % (11.5 to 16.0)** | 8 % (2 to 14) | 20 % (18 to 21) | +2.6 (+0.1 to +4.7) |
 | Qwen3.8-27B | **12.9 % (11.5 to 14.5)** | 6 % (3 to 9) | 20 % (16 to 23) | +1.8 (-0.9 to +4.4) |
 | Qwen4-35B-A3B | **12.0 % (8.6 to 15.4)** | 4 % (1 to 8) | 20 % (13 to 26) | +0.9 (-2.7 to +4.5) |
 | Claude Sonnet 5.5 | **11.3 % (9.5 to 12.6)** | 3 % (1 to 5) | 20 % (16 to 23) | +0.3 (-0.9 to +1.6) |
@@ -51,40 +54,62 @@ scores ([what they mean](SCORING.md#the-card)):
 
 | brain | overall | chase | run | caught | average chase time | escaped | average time free | own falls | time for an answer | free longer than the rules by |
 |---|---|---|---|---|---|---|---|---|---|---|
+| MPC brain | **68** | 40 | 96 | 7 of 8 | 17.9 s | 5 of 8 | 28.8 s | 0 | – | +10.9 s, p = 0.02 |
 | Qwen3.8-27B | **62** | 29 | 95 | 6 of 8 | 21.4 s | 5 of 8 | 28.5 s | 1 | 61.7 s | +7.1 s, p = 0.08 |
 | Qwen4-35B-A3B | **59** | 29 | 89 | 7 of 8 | 21.2 s | 2 of 8 | 26.7 s | 0 | 8.6 s | +5.5 s, p = 0.16 |
 | Claude Sonnet 5.5 | **57** | 20 | 94 | 3 of 8 | 23.9 s | 3 of 8 | 28.1 s | 4 | 3.8 s | +4.2 s, p = 0.25 |
+| Gemma 4 26B A4B | **56** | 14 | 98 | 3 of 8 | 25.9 s | 6 of 8 | 29.3 s | 3 | 79.8 s | +3.4 s, p = 0.50 |
 | Claude Haiku 5.5 | **56** | 23 | 88 | 5 of 8 | 23.1 s | 2 of 8 | 26.5 s | 3 | 4.6 s | +3.3 s, p = 0.31 |
 | Gemini 4 Neon | **55** | 32 | 78 | 7 of 8 | 20.3 s | 0 of 8 | 23.3 s | 1 | 17.0 s | +3.0 s, p = 0.30 |
+| Planner | **53** | 14 | 92 | 3 of 8 | 25.8 s | 2 of 8 | 27.7 s | 0 | – | +1.9 s, p = 0.50 |
 | Claude Opus 5.5 | **53** | 20 | 86 | 4 of 8 | 24.0 s | 3 of 8 | 25.8 s | 1 | 6.0 s | +1.7 s, p = 0.56 |
 | Fixed rules | **50** | 28 | 72 | 6 of 8 | 21.7 s | 2 of 8 | 21.7 s | 0 | – | – |
+| Inkling 2 Mini | **46** | 13 | 78 | 2 of 8 | 26.0 s | 3 of 8 | 23.4 s | 7 | 69.2 s | −2.6 s, p = 0.59 |
 | gpt-oss-20b | **41** | 16 | 66 | 4 of 8 | 25.2 s | 2 of 8 | 19.7 s | 1 | 14.9 s | −5.4 s, p = 0.32 |
+| Nemotron 3 Nano 30B A3B | **38** | 13 | 62 | 2 of 8 | 26.0 s | 1 of 8 | 18.5 s | 3 | 128.9 s | −7.5 s, p = 0.11 |
 
-- **Six of the seven stay free longer than they let the rules, gpt-oss-20b does not, and none of it is proven.** They stay free for 19.7 to 28.5 s on average, the rules for 21.7 s. As chasers they take 20.3 to 25.2 s, the rules
-  21.7 s. On eight starts no gap is beyond chance (exact test, the least p is 0.08).
-- **The cerebellum costs the brains.** Eight of their eleven own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto the low
-  platforms there, 0.6 m high, and goes down after 3.3 to 6.9 s (Sonnet 5.5 four times, Haiku 5.5 twice, Qwen3.8-27B once, gpt-oss-20b once). A chaser that fell tags no one, so each costs the whole 30 s.
+- **Nine of the twelve stay free longer than they let the rules, Inkling 2 Mini, gpt-oss-20b and Nemotron 3 Nano 30B A3B do not, and only the lead of the MPC brain is beyond chance (p = 0.02).** They stay free for 18.5 to 29.3 s on average, the rules for 21.7 s. As chasers they take 17.9 to 26.0 s, the rules
+  21.7 s. On eight starts no other gap is beyond chance (exact test, the least p is 0.08).
+- **This exam flatters the MPC brain, and its author says so.** Its critic learned mostly from games against the fixed rules, many of them from these eight starts. From 96 starts that nobody had used its lead was 2.3 s
+  (standard error 0.8 s, p = 0.005; [our check](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8#issuecomment-8051733179)), all of it from evading.
+- **The cerebellum costs the brains.** 20 of their 24 own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto the low
+  platforms there, 0.6 m high, and goes down after 3.3 to 7.5 s (Inkling 2 Mini six times, Sonnet 5.5 four times, Gemma 4 26B A4B three times, Nemotron 3 Nano 30B A3B three times, Haiku 5.5 twice, Qwen3.8-27B once, gpt-oss-20b once). A chaser that fell tags no one, so each costs the whole 30 s.
   A cerebellum that gets up again, or a brain that goes round the middle, would gain at once.
 - **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.8 s. The simulation waits, so this costs nothing here yet.
-- **Asked again from 16 other starts, the open models stand close to the rules.** The three whose weights are open took the exam once more from starts that the board does not use ([the table](../LEADERBOARD.md#the-brains-cards)): Qwen3.8-27B came to 48 in place of 62, Qwen4-35B-A3B came to 52 in place of 59, gpt-oss-20b came to 46 in place of 41. The lead of Qwen3.8-27B, the best of the eight-start exam, is gone (+7.1 s became −1.4 s). Eight starts are too few to order brains by this exam alone: the table below, with every opponent in it, says more.
+- **Asked again from 16 other starts, no open model is ahead of the rules by more than chance.** The five whose weights are open took the exam once more from starts that the board does not use ([the table](../LEADERBOARD.md#the-brains-cards)): Qwen3.8-27B came to 48 in place of 62, Qwen4-35B-A3B came to 52 in place of 59, Inkling 2 Mini came to 44 in place of 46, gpt-oss-20b came to 46 in place of 41, Nemotron 3 Nano 30B A3B came to 41 in place of 38. Inkling 2 Mini (p = 0.025) and Nemotron 3 Nano 30B A3B (p = 0.002) are behind the rules beyond chance. The lead of Qwen3.8-27B, the best language model of the eight-start exam, is gone (+7.1 s became −1.4 s). The MPC brain, no language model, came to 57 in place of 68: +10.9 s became +4.0 s (p = 0.07). Eight starts are too few to order brains by this exam alone: the table below, with every opponent in it, says more.
 
 ## Everyone against everyone
 
 [Who beats whom](../LEADERBOARD.md#who-beats-whom) is one table for the models of all makers: every pair plays 16 chases in version 4 of the 12 m Quad, both robots
-under `wct_moves_robust_s2`. All 28 pairs have met.
+under `wct_moves_robust_s2`. 36 of 55 pairs have met.
 
-- **The order so far**, as ratings fitted to all pairs at once ([Scoring](SCORING.md#everyone-against-everyone)): Gemini 4 Neon +3.4 s, Claude Opus 5.5 +2.3 s, Claude Sonnet 5.5 +1.0 s, Qwen3.8-27B +0.6 s, Qwen4-35B-A3B +0.0 s, Claude Haiku 5.5 −1.0 s, Fixed rules −2.4 s, gpt-oss-20b −3.8 s.
-- **Who is first is open.** All pairs met from the same eight starts. Drawn again ([how](SCORING.md#everyone-against-everyone)), Gemini 4 Neon leads 88 % of the draws, Claude Opus 5.5 12 %, Qwen3.8-27B 0 %. Of Gemini 4 Neon and Claude Opus 5.5 the middle 95 % of the ratings lie above the average, of gpt-oss-20b below it; the others are not told apart from it.
-- **Two of the 28 pairs are beyond p = 0.05.** Gemini 4 Neon stays free 8.9 s longer than gpt-oss-20b (p = 0.031); Claude Opus 5.5 stays free 9.1 s longer than gpt-oss-20b (p = 0.031). The others are within chance, and so may some of these be: among 28 pairs chance alone makes about one look like that.
-- **What the models add is evading, not chasing.** Each role for itself ([two tables](../LEADERBOARD.md#chasing-and-evading-apart)): as chaser only Gemini 4 Neon does better than the fixed rules, +2.7 s against +0.9 s. As evaders all seven do, six of them by 3.2 to 5.4 s and gpt-oss-20b by 0.4 s. The rules go straight for the other robot and flee to where their lead is greatest.
-- **Falls decide much of it.** In 87 of these 448 games a robot fell: Haiku 5.5's in 26 of 112, Sonnet 5.5's in 25 of 112, Qwen4-35B-A3B's in 12 of 112, gpt-oss-20b's in 10 of 112, Qwen3.8-27B's in 5 of 112, Gemini 4 Neon's in 4 of 112, Opus 5.5's in 2 of 112, that of the fixed rules in 3 of 112.
-  56 of them are the chaser's on the low platforms in the middle ([above](#the-exam-every-brain-against-the-same-opponent)). That is a weakness of the robot, for from the same start different brains go
-  down at the same spot in the same tenth of a second, Sonnet 5.5, Qwen3.8-27B, Qwen4-35B-A3B and gpt-oss-20b alike from start 4 after 3.3 s; but a brain can keep out of it:
+- **The order so far**, as ratings fitted to all pairs at once and counted from the fixed rules ([Scoring](SCORING.md#everyone-against-everyone)): Gemini 4 Neon +6.1 s, Claude Opus 5.5 +4.9 s, Claude Sonnet 5.5 +3.6 s, Qwen3.8-27B +3.2 s, Gemma 4 26B A4B +2.5 s, Qwen4-35B-A3B +2.4 s, Claude Haiku 5.5 +1.6 s, Fixed rules 0, gpt-oss-20b −0.8 s, Nemotron 3 Nano 30B A3B −4.9 s, Inkling 2 Mini −5.8 s.
+- **Gemini 4 Neon leads, most likely.** All pairs met from the same eight starts. Drawn again ([how](SCORING.md#everyone-against-everyone)), Gemini 4 Neon leads 87 % of the draws, Claude Opus 5.5 12 %, Gemma 4 26B A4B 1 %. Of Gemini 4 Neon, Claude Opus 5.5 and Qwen3.8-27B the middle 95 % of the ratings lie above the fixed rules, of Inkling 2 Mini below them; the others are not told apart from them.
+- **Two of the 36 pairs are beyond p = 0.05.** Gemini 4 Neon stays free 8.9 s longer than gpt-oss-20b (p = 0.031); Claude Opus 5.5 stays free 9.1 s longer than gpt-oss-20b (p = 0.031). The others are within chance, and so may some of these be: among 36 pairs chance alone makes about two look like that.
+- **What the better models add is evading, not chasing.** Each role for itself ([two tables](../LEADERBOARD.md#chasing-and-evading-apart)), counted from the fixed rules: as chaser Gemini 4 Neon and Claude Opus 5.5 do better, by 0.1 to 2.1 s. As evaders Gemma 4 26B A4B, Claude Sonnet 5.5, Claude Opus 5.5, Qwen3.8-27B, Claude Haiku 5.5, Gemini 4 Neon and Qwen4-35B-A3B stay free 2.6 to 5.4 s longer; gpt-oss-20b, Inkling 2 Mini and Nemotron 3 Nano 30B A3B do not. The rules go straight for the other robot and flee to where their lead is greatest.
+- **Falls decide much of it.** In 129 of these 576 games a robot fell: Inkling 2 Mini's in 23 of 64, Haiku 5.5's in 26 of 112, Sonnet 5.5's in 25 of 112, Gemma 4 26B A4B's in 7 of 32, Nemotron 3 Nano 30B A3B's in 5 of 48, Qwen4-35B-A3B's in 12 of 128, gpt-oss-20b's in 15 of 160, Qwen3.8-27B's in 5 of 112, Gemini 4 Neon's in 4 of 112, Opus 5.5's in 2 of 112, that of the fixed rules in 5 of 160.
+  90 of them are the chaser's on the low platforms in the middle ([above](#the-exam-every-brain-against-the-same-opponent)). That is a weakness of the robot, for from the same start different brains go
+  down at the same spot in the same tenth of a second, Sonnet 5.5, Qwen3.8-27B, Qwen4-35B-A3B, gpt-oss-20b and Inkling 2 Mini alike from start 4 after 3.3 s; but a brain can keep out of it:
   Gemini 4 Neon in 56 chases and Claude Opus 5.5 in 56 chases never went down there.
-- **Some change their mind more than others.** As chaser gpt-oss-20b moves its goal by more than 3 m from one answer to the next in 20 % of its turns and Qwen4-35B-A3B in 14 %; the other models do so in at most 5 %, and the fixed rules never.
-- **Not a ladder.** One of the 56 triples that have all met goes round in a circle: the fixed rules beat gpt-oss-20b, gpt-oss-20b beats Haiku 5.5 and Haiku 5.5 beats the fixed rules. With gaps this close to chance some circles are to be expected.
+- **Some change their mind more than others.** As chaser gpt-oss-20b moves its goal by more than 3 m from one answer to the next in 19 % of its turns and Qwen4-35B-A3B in 13 %; the other models do so in at most 8 %, and the fixed rules never.
+- **Not a ladder.** One of the 63 triples that have all met goes round in a circle: the fixed rules beat gpt-oss-20b, gpt-oss-20b beats Haiku 5.5 and Haiku 5.5 beats the fixed rules. With gaps this close to chance some circles are to be expected.
 
 Every game can be watched from above on the [project page](https://frank-zy-dou.github.io/projects/RobotWCT/#leaderboard).
+
+## From the robot's own camera
+
+In the [camera track](../benchmark/README.md#the-onboard-rgb-camera-track) a brain is given one picture from its robot's chest every half second, and no positions and no map. Its opponent, the fixed
+rules, still knows where both are. Two open models have played its 16 games so far, beside the track's own program without a model, Seeker:
+
+| brain | caught | average chase time | escaped | average time free | own falls | free longer than the rules by | with positions and map |
+|---|---|---|---|---|---|---|---|
+| Qwen3.8-27B | 2 of 8 | 27.9 s | 6 of 8 | 24.4 s | 3 | −3.5 s, p = 0.50 | +7.1 s, p = 0.08 |
+| Qwen4-35B-A3B | 1 of 8 | 29.7 s | 1 of 8 | 14.7 s | 3 | −15.0 s, p = 0.016 | +5.5 s, p = 0.16 |
+| Seeker | 0 of 8 | 30.0 s | 1 of 8 | 14.6 s | 0 | −15.4 s, p = 0.016 | – |
+
+- **Without positions and map the models fall behind the rules** that they were ahead of with them.
+- **They do use the picture.** While the other robot stands within the picture's angle, 84 degrees, the direction that a chaser names goes along with the direction in which the other one stands: the correlation is 0.55 for Qwen3.8-27B and 0.33 for Qwen4-35B-A3B. While it stands outside, there is none: 0.00 for Qwen3.8-27B and −0.11 for Qwen4-35B-A3B.
+- **They lose sight of it.** The chaser has the other robot within that angle in only 33 % of the turns for Qwen3.8-27B and 22 % of the turns for Qwen4-35B-A3B; the evader, which looks where it runs, in 5 % for Qwen3.8-27B and 13 % for Qwen4-35B-A3B. Looking round costs time, and what a brain has seen before it must remember by itself.
 
 ## Results: brains
 

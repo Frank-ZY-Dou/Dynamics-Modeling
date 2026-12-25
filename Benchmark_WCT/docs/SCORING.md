@@ -62,9 +62,9 @@ roles exchanged, in the present version of the 12 m Quad, both robots on the sam
   row wins. Bold: p is at most 0.05 by the exact test above. Every pair is tested for itself, so chance alone makes about one cell in twenty bold,
   one or two in a table of 28 pairs: a single bold cell is a hint, not a proof. Eight starts cannot say more: the least p they can give is 2/256.
 - **The rating** makes one number of a row. The ratings are chosen so that their differences come as close as they can to all the
-  margins at once, by least squares, with a mean of zero ([Massey, 1997](REFERENCES.md#massey1997), chapter 4). It is in seconds: of two brains
-  3 s apart, the better is expected to stay free 3 s longer. While cells are open, a plain average would reward whoever happened to
-  meet weak opponents first; the rating allows for that. In a full table it is the plain average of the row, the brain itself included with 0
+  margins at once, by least squares ([Massey, 1997](REFERENCES.md#massey1997), chapter 4). The fixed rules stand at 0, so a rating says how many seconds
+  longer a brain is expected to stay free from the same opponents than the rules would, and it does not drift when strong or weak brains enter. Of two brains 3 s apart, the better
+  is expected to stay free 3 s longer than the other. While cells are open, a plain average would reward whoever happened to meet weak opponents first; the rating allows for that
   ([`ratings()`](../benchmark/scoring.py)).
 - **Who is rated.** An entrant is rated once it has met three others. Until then the table shows its pairs, "not yet" stands in place of its rating, and it does
   not move the ratings of the others. One pair says how well a brain does against one opponent, and some brains have been trained against that very opponent.
@@ -75,7 +75,7 @@ roles exchanged, in the present version of the 12 m Quad, both robots on the sam
 - **Chasing and evading, apart.** Every pair plays 8 chases in each role, so each role has [a table of its own](../LEADERBOARD.md#chasing-and-evading-apart): how many seconds the
   brain of the row takes to catch that of the column, and, the same chases seen from the other side, how many it stays free from it. The rating splits in the same way, by least
   squares again, into a part for chasing and a part for evading, as a team's rating splits into its offense and its defense ([Massey, 1997](REFERENCES.md#massey1997), chapter 4): how
-  much sooner a brain catches, and how much longer it stays free, than the average brain would against the same opponents. The two add up to the rating
+  much sooner a brain catches, and how much longer it stays free, than the fixed rules would against the same opponents. The two add up to the rating
   ([`abilities()`](../benchmark/scoring.py)). Nobody meets itself, so the plain averages beside them are over different opponents; the split allows for that.
 - **Won by the clock, not by the count.** Two brains can share their escapes and still differ by seconds, and now and then the count and the clock
   name different winners. The table goes by the clock, as the cards and every ranking here do; the escapes stand beside it, pair by pair.
@@ -138,10 +138,10 @@ more than chance on the board are all there again. Of the six it does not, three
 in the 12 m Quad our two cerebellums, 10.8 % and 5.7 % on the board's starts, are level on fresh ones, 6.7 % and 6.9 %: which of the two is
 better is open, whatever their ranks ([the tables](../LEADERBOARD.md#on-starts-that-the-board-does-not-use)).
 
-**And the brains.** The three models whose weights are open have taken the exam again from 16 such starts, 32 chases each. On the board's eight starts they scored 62, 59 and
-41, from the others 48, 52 and 46, where the fixed rules have 50: Qwen3.8-27B led the rules by 7.1 s and is 1.4 s behind them now. None of these gaps, old or new, is beyond
-chance. Eight starts against one opponent are too few to order brains; the table of who beats whom, with seven opponents each, carries more
-([the table](../LEADERBOARD.md#the-brains-cards)).
+**And the brains.** Five of the models whose weights are open have taken the exam again from 16 such starts, 32 chases each. On the board's eight starts they scored 62, 59, 46,
+41 and 38, from the others 48, 52, 44, 46 and 41, where the fixed rules have 50: Qwen3.8-27B led the rules by 7.1 s and is 1.4 s behind them now. From the board's starts no gap to
+the rules is beyond chance; from the others Inkling 2 Mini (p = 0.025) and Nemotron 3 Nano (p = 0.002) are behind them. Eight starts against one opponent are too few to order
+brains; the table of who beats whom, with up to ten opponents each, carries more ([the table](../LEADERBOARD.md#the-brains-cards)).
 
 **Measured twice.** Both Qwen models were put on the human scale two times, by different people on different machines, with the same weights and settings. Qwen3.8-27B came to
 12.9 % (11.5 to 14.5) and 11.8 % (9.3 to 14.9), Qwen4-35B-A3B to 12.0 % (8.6 to 15.4) and 10.5 % (6.8 to 15.7). A score moves by a point or two from one
@@ -156,8 +156,8 @@ from what it decides (`--match wander,rules`).
 
 | | World Chase Tag | here | why, and what hangs on it |
 |---|---|---|---|
-| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 981 of 1088 recorded games a robot stepped over the line, and the line would have decided 425 of them otherwise (39 %) |
-| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 276 of 440 tags were made with an arm |
+| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 1137 of 1264 recorded games a robot stepped over the line, and the line would have decided 508 of them otherwise (40 %) |
+| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 320 of 507 tags were made with an arm |
 | **the time** | 20 s | 30 s | the robots run at about a third of an athlete's speed |
 | **a fall** | the athlete gets up | the robot is out | no policy here gets up again |
 | **the start** | the chaser on the Starter Plate | in the 12 m Quad on the floor behind the Frontline | a robot that only walks cannot vault the Frontline |

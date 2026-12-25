@@ -29,6 +29,8 @@ python benchmark/play.py --match mine@walls-clean-s4,rules@walls-clean-s4 --play
 **Starts.** `--seeds 8` plays the board's, the seeds 0 to 7. From seed 1000 on (`--seeds 16 --from-seed 1000`) the evader starts anywhere on the floor
 that has room and lies far enough from the chaser, drawn by the seed: places that nobody can have prepared for. Try an entry there, and check a rank there.
 Two brains that know nothing of the game, `still` and `wander`, show what a score is worth (`--match wander,rules`).
+A third one needs no model either: `search` solves the chase on the map as a game of two and follows the best line of play ([`humanoid/search.py`](../humanoid/search.py)). Its settings were chosen
+on 112 starts from seed 1000 on, where it stays free up to 5.5 s longer than the fixed rules; from 48 starts that nothing was chosen on (`--from-seed 2000`) it is 0.6 s (p = 0.60): a reminder of what a tuned score is worth.
 
 The names after `@` are those of `cerebellums` in [`../leaderboard.json`](../leaderboard.json) (the field `play`):
 `moves-robust-s2`, `walls-clean-s4` and `released`. `--cerebellum NAME=POLICY_DIR,MOVES.json,DOORS.json` adds one of

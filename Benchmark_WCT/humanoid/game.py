@@ -30,6 +30,7 @@ import llm
 import navigate
 import person
 import render
+import search
 import svm
 import terrain
 from chase import touching
@@ -55,6 +56,8 @@ PLAYERS = {
     "still": {CHASER: lambda floor, rng, context: agents.Still(), EVADER: lambda floor, rng, context: agents.Still()},
     "wander": {CHASER: lambda floor, rng, context: agents.Wanderer(floor, rng),
                EVADER: lambda floor, rng, context: agents.Wanderer(floor, rng)},
+    # Plans on the map, without a model (search.py).
+    "search": {CHASER: lambda floor, rng, context: search.Searcher(CHASER, floor), EVADER: lambda floor, rng, context: search.Searcher(EVADER, floor)},
     # The rules again, but through the text a language model gets and the parsing of its reply (llm.py): a free test
     # of the whole way from observation to answer.
     "echo": {CHASER: lambda floor, rng, context: llm.TextPlayer(llm.Echo(CHASER), CHASER, context["seconds"],

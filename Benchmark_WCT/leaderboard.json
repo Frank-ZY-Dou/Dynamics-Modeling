@@ -75,16 +75,6 @@
   }
  },
  "brains": {
-  "mpc": {
-   "name": "MPC brain",
-   "settings": "no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core",
-   "source": "this repository: [`examples/mpc_brain.py`](examples/mpc_brain.py) with the weights `examples/mpc_brain.npz`, trained on games in the 12 m Quad, mostly against the fixed rules, which are also the exam's opponent; the final networks were trained without games on the exam's seeds, but many training and tuning games began from the exam's eight starting positions",
-   "card": {
-    "code": "MPC",
-    "maker": "no language model",
-    "colour": "#12ab9f"
-   }
-  },
   "haiku": {
    "name": "Claude Haiku 5.5",
    "settings": "medium effort, no tools, one model call per answer",
@@ -153,6 +143,56 @@
     "code": "OSS",
     "maker": "OpenAI",
     "colour": "#e8743b"
+   }
+  },
+  "inkling2": {
+   "name": "Inkling 2 Mini",
+   "settings": "`reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Thinking Machines Lab](https://huggingface.co/thinkingmachines/Inkling-2-Mini) ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)), open weights `thinkingmachines/Inkling-2-Mini` at revision `5703cc2`, served on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "INK",
+    "maker": "Thinking Machines Lab",
+    "colour": "#c98b5e"
+   }
+  },
+  "nemotron3": {
+   "name": "Nemotron 3 Nano 30B A3B",
+   "settings": "thinking on, as the model does by itself, sampling of the model's `generation_config.json` (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[NVIDIA](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8) ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)), open weights `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8` at revision `9bee194`, served in FP8 on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "NEM",
+    "maker": "NVIDIA",
+    "colour": "#9ccf2f"
+   }
+  },
+  "gemma4": {
+   "name": "Gemma 4 26B A4B",
+   "settings": "thinking on (`enable_thinking`), sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 64), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Google](https://huggingface.co/google/gemma-4-26B-A4B-it) ([Gemma Team, 2026](docs/REFERENCES.md#gemma2026)), open weights `google/gemma-4-26B-A4B-it` at revision `4d7ae49`, served in BF16 on two NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "GEM",
+    "maker": "Google DeepMind",
+    "colour": "#8fb3ff"
+   }
+  },
+  "search": {
+   "name": "Planner",
+   "settings": "no model: solves the chase on the map as a game of two and follows the best line of play (`humanoid/search.py`); one CPU core",
+   "source": "this repository: [`humanoid/search.py`](humanoid/search.py), its settings chosen on 112 starts that are not scored, against the fixed rules",
+   "card": {
+    "code": "PLN",
+    "maker": "no model",
+    "colour": "#a9b4c2"
+   }
+  },
+  "mpc": {
+   "name": "MPC brain",
+   "settings": "no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core",
+   "source": "this repository: [`examples/mpc_brain.py`](examples/mpc_brain.py) with the weights `examples/mpc_brain.npz`, trained on games in the 12 m Quad, mostly against the fixed rules, which are also the exam's opponent; the final networks were trained without games on the exam's seeds, but many training and tuning games began from the exam's eight starting positions",
+   "card": {
+    "code": "MPC",
+    "maker": "no language model",
+    "colour": "#12ab9f"
    }
   },
   "rules": {
@@ -255,6 +295,20 @@
  ],
  "pairs": [
   {
+   "records": "records/pairs/gemma4_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/gemma4_vs_search",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
    "records": "records/pairs/gptoss_vs_haiku",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
@@ -323,6 +377,34 @@
    "track": "global",
    "arena": "quad12",
    "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/inkling2_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/inkling2_vs_qwen4",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/nemotron3_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/nemotron3_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
   },
   {
    "records": "records/pairs/neon_vs_haiku",
@@ -397,13 +479,6 @@
  ],
  "reference": [
   {
-   "brain": "mpc",
-   "records": "records/mpc_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
    "brain": "qwen4",
    "records": "records/qwen4_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
@@ -450,6 +525,55 @@
    "records": "records/neon_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "inkling2",
+   "records": "records/inkling2_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "nemotron3",
+   "records": "records/nemotron3_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "gemma4",
+   "records": "records/gemma4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "search",
+   "records": "records/search_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "mpc",
+   "records": "records/mpc_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "qwen4",
+   "records": "records/rgb_qwen4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "qwen38",
+   "records": "records/rgb_qwen38_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
    "arena": "quad12"
   },
   {
@@ -556,12 +680,20 @@
   "human_scale": "records/human_scale_fresh",
   "exam": [
    {
+    "brain": "gptoss",
+    "records": "records/exam_fresh/gptoss_vs_rules"
+   },
+   {
+    "brain": "inkling2",
+    "records": "records/exam_fresh/inkling2_vs_rules"
+   },
+   {
     "brain": "mpc",
     "records": "records/exam_fresh/mpc_vs_rules"
    },
    {
-    "brain": "gptoss",
-    "records": "records/exam_fresh/gptoss_vs_rules"
+    "brain": "nemotron3",
+    "records": "records/exam_fresh/nemotron3_vs_rules"
    },
    {
     "brain": "qwen38",

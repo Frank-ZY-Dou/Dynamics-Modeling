@@ -151,12 +151,12 @@ def solved(rows):
     return [rows[i][size] / rows[i][i] for i in range(size)]
 
 
-def ratings(margins):
+def ratings(margins, zero=None):
     """entrant -> its rating in seconds, best first, from {(a, b): how much longer a stayed free than b}, one entry a pair.
 
     The ratings whose differences come closest to all margins at once (least squares), so an entrant is not favoured by the pairs
-    that are still open; their mean is 0.  Once everyone has met everyone, a rating is the plain average of the entrant's margins
-    against the whole field, itself included with 0.  Entrants that have not met, not even through others, cannot be rated together."""
+    that are still open.  `zero` stands at 0, so that a rating does not move when others enter; without it, or if it is not among them,
+    the mean is 0.  Entrants that have not met, not even through others, cannot be rated together."""
     names = sorted({n for pair in margins for n in pair})
     met, line = {names[0]} if names else set(), names[:1]
     while line:
@@ -175,10 +175,11 @@ def ratings(margins):
             rows[one][size] += sign * more
     rows[-1] = [1.0] * size + [0.0]                         # the last equation follows from the others: the mean is 0 in its place
     made = dict(zip(names, solved(rows)))
+    made = {n: r - made.get(zero, 0.0) for n, r in made.items()}
     return dict(sorted(made.items(), key=lambda item: -round(item[1], 6)))
 
 
-def spread(gaps, share=0.95):
+def spread(gaps, share=0.95, zero=None):
     """entrant -> (low, high, first), from {(a, b): by_start() of the pair}: how far the ratings hang on the starts that were drawn.
 
     The starts are drawn again, as many as there are, with replacement and the same draw for every pair, because all pairs met from the same starts.
@@ -186,7 +187,7 @@ def spread(gaps, share=0.95):
     in the margins, so the rating of a draw is the mean of the ratings from its single starts.  Up to 8 starts all draws there are are counted, each
     with its probability; beyond, 20,000 are drawn with a fixed seed."""
     (starts,) = {tuple(g) for g in gaps.values()}                                      # every pair from the same starts
-    each, n = [ratings({pair: g[s] for pair, g in gaps.items()}) for s in starts], len(starts)
+    each, n = [ratings({pair: g[s] for pair, g in gaps.items()}, zero) for s in starts], len(starts)
     if n <= 8:
         draws = [(math.factorial(n) / math.prod(map(math.factorial, w)) / n ** n, w) for w in shares(n, n)]
     else:
@@ -216,13 +217,13 @@ def shares(total, parts):
             yield (k, *rest)
 
 
-def abilities(times):
+def abilities(times, zero=None):
     """(level, {entrant: (chase, run)}) from {(chaser, evader): seconds the evader stayed free on average}, every pair in both roles.
 
     The two parts of a rating, in seconds: chase, how much sooner an entrant catches than the average one, and run, how much longer it
     stays free, against the same opponents.  They are the parts for which level - chase of the chaser + run of the evader comes closest
-    to all times at once (least squares), each with a mean of 0.  Because every pair has met in both roles, chase + run is the entrant's
-    rating above: so a team's rating is split into its offense and its defense (Massey 1997, chapter 4)."""
+    to all times at once (least squares), each with a mean of 0; with `zero` they are counted from that entrant's.  Because every pair has met in both roles, chase + run is the
+    entrant's rating above: so a team's rating is split into its offense and its defense (Massey 1997, chapter 4)."""
     names = sorted({n for pair in times for n in pair})
     if {(e, c) for c, e in times} != set(times):
         raise ValueError("a pair has met in one role only")
@@ -237,7 +238,8 @@ def abilities(times):
     rows[size - 1] = [1.0] * size + [0.0] * (size + 2)                             # two equations follow from the others: the means are 0
     rows[2 * size - 1] = [0.0] * size + [1.0] * size + [0.0, 0.0]
     *made, level = solved(rows)
-    return level, {n: (made[i], made[size + i]) for n, i in at.items()}
+    chase, run = (made[at[zero]], made[size + at[zero]]) if zero in at else (0.0, 0.0)
+    return level, {n: (made[i] - chase, made[size + i] - run) for n, i in at.items()}
 
 
 def load(folder):

@@ -139,6 +139,7 @@ def picture(made, file):
 
 
 MEETS = 3                                                  # opponents that an entrant must have met before it is rated
+ZERO = "rules"                                             # who stands at 0
 
 
 def head_to_head(entered):
@@ -177,7 +178,7 @@ def head_to_head(entered):
                 margins[a, b] = more
     met = {n: [b for a, b in cells if a == n] for n in {a for a, _ in cells}}
     rated = {n for n in met if len(met[n]) >= min(MEETS, len(met) - 1)}
-    rating = scoring.ratings({pair: more for pair, more in margins.items() if rated.issuperset(pair)})
+    rating = scoring.ratings({pair: more for pair, more in margins.items() if rated.issuperset(pair)}, ZERO)
     waiting = sorted(set(met) - rated, key=lambda n: -scoring.mean(cells[n, b]["more"] for b in met[n]))
     return list(rating) + waiting, cells, rating
 
@@ -191,7 +192,7 @@ def signed(v):
 
 def firmness(cells, rating):
     """scoring.spread() of the table of head_to_head(), for those that are rated."""
-    return scoring.spread({pair: c["gaps"] for pair, c in cells.items() if pair[0] < pair[1] and rating.keys() >= set(pair)})
+    return scoring.spread({pair: c["gaps"] for pair, c in cells.items() if pair[0] < pair[1] and rating.keys() >= set(pair)}, zero=ZERO)
 
 
 def grid(entered):
@@ -211,7 +212,7 @@ def grid(entered):
                 continue
             text = f"**{signed(c['more'])}**" if c["p"] <= 0.05 else signed(c["more"])
             row.append(f"{'🟩' if c['more'] > 0 else '🟥' if c['more'] < 0 else '⬜'} {text}{'†' if c['old'] else ''}")
-        lines.append(f"| {code(a)} | **{plain(a)}** | " + " | ".join(row) + f" | {sum(cells[a, b]['more'] > 0 for b in met)} of {len(met)} | " + (f"**{signed(rating[a])} s**<br><sub>{signed(firm[a][0])} to {signed(firm[a][1])}</sub> |" if a in rating else "not yet |"))
+        lines.append(f"| {code(a)} | **{plain(a)}** | " + " | ".join(row) + f" | {sum(cells[a, b]['more'] > 0 for b in met)} of {len(met)} | " + (f"**{signed(rating[a])} s**<br><sub>{signed(firm[a][0])} to {signed(firm[a][1])}</sub> |" if a in rating and a != ZERO else "0 |" if a in rating else "not yet |"))
     pairs, every = len(cells) // 2, len(names) * (len(names) - 1) // 2
     marks = ["🟩 the row won, 🟥 it lost", "**bold**: p ≤ 0.05, which chance alone gives one pair in twenty"]
     marks += ["·: not played yet"] if pairs < every else []
@@ -219,7 +220,7 @@ def grid(entered):
     marks += [f"not yet: rated once it has met {MEETS} others"] if len(rating) < len(names) else []
     return lines + ["", f"Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. "
                     f"{'; '.join(marks)}. Both robots run on {first.get('card', {}).get('title', first['name'])}, in the arena {arenas[head]['name']}, so only the decisions differ. "
-                    f"Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. "
+                    f"Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. "
                     + "Of such draws " + ", ".join(f"{plain(n)} leads {100 * firm[n][2]:.0f} %" for n in sorted(rating, key=lambda n: -firm[n][2])[:3]) + f". {pairs} of {every} pairs played."]
 
 
@@ -229,7 +230,7 @@ def by_role(entered):
     -> (cells of head_to_head(); level, the average time of a chase; {"chase": {name: seconds}, "run": {name: seconds}}, best first, of the rated ones;
         the names of those that are not rated yet)"""
     names, cells, rating = head_to_head(entered)
-    level, parts = scoring.abilities({pair: c["chase"]["time"] for pair, c in cells.items() if rating.keys() >= set(pair)})
+    level, parts = scoring.abilities({pair: c["chase"]["time"] for pair, c in cells.items() if rating.keys() >= set(pair)}, ZERO)
     if any(abs(sum(parts[n]) - rating[n]) > 1e-6 for n in rating):
         raise SystemExit("chase and run do not add up to the rating")
     return cells, level, {role: dict(sorted(((n, parts[n][i]) for n in rating), key=lambda x: -round(x[1], 6))) for i, role in enumerate(("chase", "run"))}, names[len(rating):]
@@ -245,7 +246,7 @@ def roles(entered):
     plain, code = lambda n: brains[n]["name"].split(" (")[0], lambda n: brains[n].get("card", {}).get("code", n)
     lines = ["### Chasing and evading, apart", "",
              f"The same chases in two tables, one for each role, {next(iter(cells.values()))['chase']['chases']} chases a cell. A chase without a tag counts with its 30 s. 🟩 better for the row than the average chase, {level:.1f} s, by more than "
-             f"{CLEAR:g} s, 🟥 worse by more than that, ⬜ in between. The last column is the part of the [rating](docs/SCORING.md#everyone-against-everyone) that comes from this role: the two add up to it. "
+             f"{CLEAR:g} s, 🟥 worse by more than that, ⬜ in between. The last column is the part of the [rating](docs/SCORING.md#everyone-against-everyone) that comes from this role, counted from the fixed rules too: the two add up to it. "
              "Unlike the averages beside it, which are over whomever a brain has met, it allows for how strong they were.", ""]
     for role, what, total, mean_of in (("chase", "**Chasing.** How many seconds the brain of the row takes to catch that of the column, on average. Less is better.", "caught", "average chase time"),
                                        ("run", "**Evading.** How many seconds the brain of the row stays free from that of the column, on average. More is better.", "escaped", "average time free")):
@@ -270,8 +271,10 @@ def roles(entered):
 def best_of_roles(entered, some=3):
     """A line for the front page: who is best in each role, and where the two tables stand."""
     _, _, parts, _ = by_role(entered)
-    said = lambda role: ", ".join(f"{entered['brains'][n]['name'].split(' (')[0]} ({signed(v)} s)" for n, v in list(parts[role].items())[:some])
-    return f"Best at chasing: {said('chase')}. Best at evading: {said('run')}. [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart)."
+    def said(role):
+        ahead = [f"{entered['brains'][n]['name'].split(' (')[0]} ({signed(v)} s)" for n, v in parts[role].items() if n != ZERO and round(v, 1) > 0]
+        return ", ".join(ahead[:some]) + (f" and {len(ahead) - some} more" if len(ahead) > some else "") if ahead else "nobody yet"
+    return f"Ahead of the fixed rules at chasing: {said('chase')}. At evading: {said('run')}. [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart)."
 
 
 def pair_by_pair(entered):
@@ -635,7 +638,7 @@ def exam_elsewhere(entered):
              "for the brains whose weights are open: they can be asked again at no one's cost.", "",
              "| brain | overall there | chase | run | free longer than the rules by | p | overall in the exam | free longer than the rules by |", "|---|---|---|---|---|---|---|---|"]
     for c, b, _, more, p, before in sorted(made, key=lambda m: -m[3]):
-        lines.append(f"| **{b['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {signed(more)} s | {p:.2f} | {b['overall']} | {signed(before)} s |")
+        lines.append(f"| **{b['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {signed(more)} s | {p:.{3 if p < 0.1 else 2}f} | {b['overall']} | {signed(before)} s |")
     return lines + ["", "Records: " + ", ".join(f"[`{e['records']}`]({e['records']})" for e in exams) + "."]
 
 

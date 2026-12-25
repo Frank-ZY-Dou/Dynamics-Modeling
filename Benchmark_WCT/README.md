@@ -44,7 +44,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 - **Checked for luck.** Every clear gap between the cerebellums came out again from starts nobody had seen, a score measured
   twice, by different people, moved by a point or two, and a robot that only stands still gets 21 of 100: [how the board is
   checked](docs/SCORING.md#how-the-board-is-checked).
-- **Two tracks.** A brain is given the positions and the map, or only the picture from its robot's own camera.
+- **Two tracks.** A brain is given the positions and the map, or only the picture from its robot's own camera ([first results](docs/RESULTS.md#from-the-robots-own-camera)).
 - **Open to everyone.** A model behind any OpenAI-compatible API plays as it is. [Bring yours](CONTRIBUTING.md).
 
 ## Leaderboard
@@ -53,21 +53,25 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 <!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->
 
-| | brain | NEO | OPU | SON | Q38 | QW4 | HAI | RUL | OSS | MPC | won | rating |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| NEO | **Gemini 4 Neon** |  | 🟩 +0.6 | 🟩 +1.3 | 🟩 +6.5 | 🟩 +4.9 | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | · | 7 of 7 | **+3.4 s**<br><sub>+1.9 to +5.1</sub> |
-| OPU | **Claude Opus 5.5** | 🟥 −0.6 |  | 🟩 +1.1 | 🟩 +4.1 | 🟩 +1.7 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | · | 6 of 7 | **+2.3 s**<br><sub>+1.4 to +3.2</sub> |
-| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | 🟥 −1.1 |  | 🟩 +2.3 | 🟩 +0.1 | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | · | 5 of 7 | **+1.0 s**<br><sub>−1.1 to +3.2</sub> |
-| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | 🟥 −4.1 | 🟥 −2.3 |  | 🟩 +1.4 | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | · | 4 of 7 | **+0.6 s**<br><sub>−0.9 to +2.0</sub> |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | 🟥 −1.7 | 🟥 −0.1 | 🟥 −1.4 |  | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | · | 3 of 7 | **+0.0 s**<br><sub>−1.6 to +1.5</sub> |
-| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | 🟥 −1.3 | 🟥 −1.9 | 🟥 −1.9 | 🟥 −1.5 |  | 🟩 +3.3 | 🟥 −2.6 | · | 1 of 7 | **−1.0 s**<br><sub>−2.3 to +0.1</sub> |
-| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −5.5 | 🟥 −3.3 |  | 🟩 +5.4 | 🟥 **−10.9** | 1 of 8 | **−2.4 s**<br><sub>−5.5 to +0.7</sub> |
-| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −1.6 | 🟥 −7.0 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | · | 1 of 7 | **−3.8 s**<br><sub>−5.9 to −1.7</sub> |
-| MPC | **MPC brain** | · | · | · | · | · | · | 🟩 **+10.9** | · |  | 1 of 1 | not yet |
+| | brain | NEO | OPU | SON | Q38 | GEM | QW4 | HAI | RUL | OSS | NEM | INK | MPC | PLN | won | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
+| NEO | **Gemini 4 Neon** |  | 🟩 +0.6 | 🟩 +1.3 | 🟩 +6.5 | · | 🟩 +4.9 | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | · | · | · | · | 7 of 7 | **+6.1 s**<br><sub>+1.9 to +10.6</sub> |
+| OPU | **Claude Opus 5.5** | 🟥 −0.6 |  | 🟩 +1.1 | 🟩 +4.1 | · | 🟩 +1.7 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | · | · | · | · | 6 of 7 | **+4.9 s**<br><sub>+1.4 to +8.1</sub> |
+| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | 🟥 −1.1 |  | 🟩 +2.3 | · | 🟩 +0.1 | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | · | · | · | · | 5 of 7 | **+3.6 s**<br><sub>−1.1 to +8.6</sub> |
+| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | 🟥 −4.1 | 🟥 −2.3 |  | · | 🟩 +1.4 | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | · | · | · | · | 4 of 7 | **+3.2 s**<br><sub>+0.2 to +6.2</sub> |
+| GEM | **Gemma 4 26B A4B** | · | · | · | · |  | · | · | 🟩 +3.4 | 🟩 +2.4 | · | · | · | 🟥 −3.9 | 2 of 3 | **+2.5 s**<br><sub>−2.0 to +7.8</sub> |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | 🟥 −1.7 | 🟥 −0.1 | 🟥 −1.4 | · |  | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | · | 🟩 +6.4 | · | · | 4 of 8 | **+2.4 s**<br><sub>−1.7 to +6.9</sub> |
+| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | 🟥 −1.3 | 🟥 −1.9 | 🟥 −1.9 | · | 🟥 −1.5 |  | 🟩 +3.3 | 🟥 −2.6 | · | · | · | · | 1 of 7 | **+1.6 s**<br><sub>−2.3 to +5.3</sub> |
+| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −3.4 | 🟥 −5.5 | 🟥 −3.3 |  | 🟩 +5.4 | 🟩 +7.5 | 🟩 +2.6 | 🟥 **−10.9** | 🟥 −1.9 | 3 of 12 | 0 |
+| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −1.6 | 🟥 −7.0 | 🟥 −2.4 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | 🟩 +7.2 | 🟩 +4.4 | · | · | 3 of 10 | **−0.8 s**<br><sub>−4.1 to +2.9</sub> |
+| NEM | **Nemotron 3 Nano 30B A3B** | · | · | · | · | · | · | · | 🟥 −7.5 | 🟥 −7.2 |  | 🟩 +6.4 | · | · | 1 of 3 | **−4.9 s**<br><sub>−10.4 to +0.2</sub> |
+| INK | **Inkling 2 Mini** | · | · | · | · | · | 🟥 −6.4 | · | 🟥 −2.6 | 🟥 −4.4 | 🟥 −6.4 |  | · | · | 0 of 4 | **−5.8 s**<br><sub>−10.4 to −0.6</sub> |
+| MPC | **MPC brain** | · | · | · | · | · | · | · | 🟩 **+10.9** | · | · | · |  | · | 1 of 1 | not yet |
+| PLN | **Planner** | · | · | · | · | 🟩 +3.9 | · | · | 🟩 +1.9 | · | · | · | · |  | 2 of 2 | not yet |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet; not yet: rated once it has met 3 others. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 88 %, Claude Opus 5.5 leads 12 %, Qwen3.8-27B leads 0 %. 29 of 36 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet; not yet: rated once it has met 3 others. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 87 %, Claude Opus 5.5 leads 12 %, Gemma 4 26B A4B leads 1 %. 39 of 78 pairs played.
 
-Best at chasing: Gemini 4 Neon (+2.7 s), Fixed rules (+0.9 s), Claude Opus 5.5 (+0.6 s). Best at evading: Claude Sonnet 5.5 (+2.0 s), Claude Opus 5.5 (+1.7 s), Qwen3.8-27B (+1.0 s). [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart).
+Ahead of the fixed rules at chasing: Gemini 4 Neon (+2.1 s), Claude Opus 5.5 (+0.1 s). At evading: Gemma 4 26B A4B (+5.4 s), Claude Sonnet 5.5 (+5.2 s), Claude Opus 5.5 (+4.9 s) and 5 more. [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart).
 
 <!-- end of who beats whom -->
 
@@ -98,7 +102,7 @@ No language model is ahead of them by more than chance yet: [brains on the human
 </p>
 <p align="center"><sub>The same exam for the cerebellums, under one brain: 16 chases against Moves-robust S2. Super Visual Mimic was not trained for tag.</sub></p>
 
-**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)), Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), and the open weights gpt-oss-20b ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)). All of them are on the human scale.
+**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)), Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), and the open weights gpt-oss-20b ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)), Gemma 4 26B A4B ([Gemma Team, 2026](docs/REFERENCES.md#gemma2026)), Nemotron 3 Nano 30B A3B ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)) and Inkling 2 Mini ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)). Inkling 2 Mini, Nemotron 3 Nano 30B A3B and Gemma 4 26B A4B are not on the human scale yet. Three programs without a language model play too: the fixed rules, a planner that solves the pursuit game on the floor map ([both](benchmark/README.md)), and the MPC brain, which plans with a critic learned from games ([`examples/mpc_brain.py`](examples/mpc_brain.py)).
 
 Every match, every entry's source and the numbers behind them are in
 [`LEADERBOARD.md`](LEADERBOARD.md); what the results mean, and what limits them, in [`docs/RESULTS.md`](docs/RESULTS.md).
@@ -199,6 +203,8 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 - [Jingdong Zhang](https://github.com/Evergreen0929): the brains Qwen4-35B-A3B and Qwen3.8-27B and their human scale, the RoboMaster 2022
   Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
   ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)).
+- [Dechen](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
+  ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)).
 - [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).
 
 An entry that is accepted puts its author on this list: [how to contribute](CONTRIBUTING.md).

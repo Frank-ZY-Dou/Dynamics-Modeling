@@ -228,6 +228,11 @@ starts on the floor in front of the Starter Plate, the evader at one of eight pl
 Of the crossings tried (`data/*/wct2017/doors.json`) `moves-robust-s2` makes three surely enough for a game (the table
 behind the front line from the south, the bench from the south, the platform with the rail from the east) and
 `walls-clean-s4` two (that table from the east, and past the short beam at the front line's east end from the north).
+Two of these five, looked at again on 24 December 2026, are no crossings: at the bench (`bench_top` from the south) and at the
+short beam (`fl_x_top` from the north) the robot comes out beyond the platform, but it went past beside it. The measurement
+asked only where the robot came out, not whether it was on top. The other 15 crossings proven in the five arenas do lead
+over their platforms, with the pelvis 0.75 m above the deck. The data stay as they were, because the recorded games were
+played with them.
 
 ## The arena of the first championship (2016)
 

@@ -12,7 +12,6 @@
 | `sonnet_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Claude Sonnet 5.5 at medium effort, as in matches 1 and 2, against the fixed rules; `moves-robust-s2` | 16 |
 | `neon_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Gemini 4 Neon at medium effort, against the fixed rules; `moves-robust-s2` | 16 |
 | `gptoss_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | gpt-oss-20b at `reasoning_effort` medium, open weights served by vLLM, against the fixed rules; `moves-robust-s2` | 16 |
-| `mpc_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | the MPC brain (`examples/mpc_brain.py`), sampling-based model predictive control without a language model, against the fixed rules; `moves-robust-s2` | 16 |
 | `still_vs_rules/`, `wander_vs_rules/` | no brains, in version 4 of the 12 m Quad | two programs that know nothing of the game, one stands still, one walks from one random place to the next, in the same reference match: what a score is worth | 16 each |
 | `pairs/` | brains, in version 4 of the 12 m Quad | a folder `<A>_vs_<B>/` for every two brains, each with the settings of its reference match; both robots under `moves-robust-s2`. With match 3 and the reference matches these are the cells of [who beats whom](../LEADERBOARD.md#who-beats-whom) | 16 each |
 | `neon_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Gemini 4 Neon at medium effort, against the fixed rules; `moves-robust-s2` | 16 |
@@ -72,10 +71,6 @@ the long games, in which nobody was caught yet. [`second_runs.json`](pairs/secon
 - The seeds 4 to 7 of the six pairs between the Claude models and the Qwen models were taken out of a batch that would not have ended in time, all
   of them, whatever their games had come to, and played anew in another. Seven of these 48 games were over by then.
 - Since then every answer is kept as it comes, and a game that is cut goes on from its last one.
-
-**One game names two goals.** In `g96_qwen4-on-moves-robust-s2_vs_human-030_seed3`, on the human scale, two answers lie exactly between two
-cells of the map, and the machine that recorded the game sent the robot to the other one than ours would have. Their rows name the point (`goal`), and a replay goes there.
-Everywhere else the point follows from the answer, on every machine alike (`hypot()` in [`../humanoid/terrain.py`](../humanoid/terrain.py)).
 
 A competitor named `rules-on-walls-clean-s4` is the brain `rules` on the cerebellum `walls-clean-s4`. In the camera
 track, a decision of the seeker has, under `shown`, what it was given: time, speed, the fate of its last answer and the

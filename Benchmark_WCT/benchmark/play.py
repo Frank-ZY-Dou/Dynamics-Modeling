@@ -16,6 +16,7 @@ low-level controller of match 1: the policy in policy/ with the crossings its dr
 
 Players (--match names them; a name of --player gives its kind, the names below need none):
   rules              the fixed rules of humanoid/agents.py; they know where both robots are, in either track
+  search             solves the chase on the map and follows the best line of play (humanoid/search.py); no model
   still, wander      know nothing of the game: one stands where it is, one goes from one random place to the next
   echo               the same rules, but through the text a language model gets and the parsing of its reply
   seeker             --track rgb: looks for the other robot's colour in the picture (benchmark/seeker.py)
@@ -115,7 +116,7 @@ def label_of(index, chaser, evader, seed):
     return f"g{index:02d}_{chaser}_vs_{evader}_seed{seed}"
 
 
-OWN = ("rules", "still", "wander")                                    # brains of humanoid/game.py that see the state itself
+OWN = ("rules", "search", "still", "wander")                          # brains of humanoid/game.py that see the state itself
 
 
 def round_robin(names, seeds, first=0):
