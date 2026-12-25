@@ -29,11 +29,11 @@ stands for: in the 12 m Quad two of them at full pace end a 20 s chase with a ta
 the 12 athletes World Chase Tag features take 11.9 s too ([their statistics](https://www.worldchasetag.com/chasers): 330
 tags in 367 chases). How it works and what it is not: [`benchmark/README.md`](../benchmark/README.md#the-human-scale).
 
-**Would another brain help?** It may. Nine language models steered `wct_moves_robust_s2` against the same stand-in in the
+**Would another brain help?** It may. Ten language models steered `wct_moves_robust_s2` against the same stand-in in the
 12 m Quad. The fixed rules, which only chase the other robot or flee to where the lead is greatest, come to 11.1 %.
 Gemini 4 Neon comes to 15.4 %, above all as chaser: it caught the athlete at 0.4 to 0.8 m/s in 4 of 6 games, where the
 rules did so in 0 of 24 over the full field of this arena. On 4 starts its lead is still within chance (+4.3 points, -1.2 to +9.3).
-The one brain ahead of the rules beyond chance is no language model: the MPC brain, a planner with a learned critic, comes to 13.7 %
+Nemotron 3 Nano 30B A3B is behind the rules by more than chance. Nemotron 3 Nano 30B A3B is behind the rules by more than chance. The one brain ahead of the rules beyond chance is no language model: the MPC brain, a planner with a learned critic, comes to 13.7 %
 (+2.6 points, +0.1 to +4.7). Many of its training games began from the board's own starting positions.
 Every one of them is far below a person who only walks. All were measured by search, whose limits are in
 [`benchmark/README.md`](../benchmark/README.md#the-human-scale):
@@ -51,6 +51,7 @@ Every one of them is far below a person who only walks. All were measured by sea
 | Inkling 2 Mini | **10.4 % (7.9 to 11.8)** | 1 % (0 to 3) | 20 % (16 to 23) | -0.7 (-4.1 to +1.9) |
 | Claude Opus 5.5 | **9.5 % (8.1 to 11.5)** | 6 % (2 to 10) | 13 % (6 to 21) | -1.5 (-3.2 to +0.0) |
 | Claude Haiku 5.5 | **9.4 % (4.3 to 13.7)** | 6 % (2 to 8) | 13 % (6 to 21) | -1.7 (-5.5 to +1.4) |
+| Nemotron 3 Nano 30B A3B | **6.2 % (5.6 to 6.8)** | 2 % (0 to 5) | 10 % (8 to 13) | -4.9 (-6.5 to -3.3) |
 
 ## The exam: every brain against the same opponent
 
@@ -196,7 +197,7 @@ Super Visual Mimic's policy ([Liu et al., 2026](REFERENCES.md#liu2026)). Every p
   is told, and fell in none of its 480 games. It is level with the two that were trained for this game, and nearest to people of all: 12.3 % on the human scale (11.1 to 13.5), `wct_moves_robust_s2` 10.0 %.
 - **A tracker of any human motion is as good as a specialist.** SONIC was not trained for tag and sees nothing. Its planner draws a walk or a run from the driver's command and its tracker makes the robot do it. It is level
   with the two that were trained for this game, and comes to 10.3 % on the human scale (8.7 to 11.7).
-- **What an arena asks for matters; who is first in it is open.** SONIC leads in the WCT Quad and the WCT arena, 2016, Moves-robust S2 in the WCT Backyard, 2021 and GR00T decoupled in the WCT 8 m Quad. In the WCT 2 arena, 2017 SONIC and GR00T decoupled are level. Among the four at the top these leads are small: with so many pairs in five arenas chance alone makes one or two look clear. What a body is good and bad at shows: the PHP student, which cannot turn on the spot, comes within 4 s of the best in the WCT Backyard, 2021 and is 18 s behind it in the WCT 8 m Quad, where every turn is tight.
+- **What an arena asks for matters; who is first in it is open.** SONIC leads in the WCT Quad and the WCT arena, 2016, Moves-robust S2 in the WCT Backyard, 2021 and GR00T decoupled in the WCT 8 m Quad. In the WCT 2 arena, 2017 SONIC and GR00T decoupled are level. From [16 other starts](SCORING.md#how-the-board-is-checked) another one of the four leads in two of the five: these leads are within chance. What holds is what a body is good and bad at: the PHP student, which cannot turn on the spot, comes within 4 s of the best in the WCT Backyard, 2021 and is 18 s behind it in the WCT 8 m Quad, where every turn is tight (from the other starts 2 and 12 s).
 - **Falls decide the rest.** Super Visual Mimic's policy, which never learned to turn on the spot, fell in 314 of its 480 games; the PHP student, which did not either, in 44, most of them in the 8 m Quad; `wct_moves_robust_s2` in 11, `wct_walls_clean_s4` in 1, SONIC in 3, Holosoma FastSAC in none.
 
 ### The first three in the 12 m Quad

@@ -132,9 +132,9 @@ the same order:
 | `wct_walls_clean_s4` | 8.3 % | 18.2 % | 9.1 % | 17.4 % |
 | Super Visual Mimic's released policy | 0.3 % | -1.9 % | 0.9 % | -2.8 % |
 
-**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So the first three cerebellums, our two and Super Visual Mimic's policy, have met again on 16 others in each of World Chase Tag's five arenas (the later ones have not yet): from seed
-1000 on the evader starts anywhere on the floor that has room, drawn by the seed (`--from-seed 1000`). The nine differences that the exact test calls
-more than chance on the board are all there again. Of the six it does not, three have the other sign now, as one would expect of chance. On the human scale
+**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So all seven cerebellums have met again, everyone against everyone, on 16 others in each of World Chase Tag's five arenas, 3,360 games: from seed
+1000 on the evader starts anywhere on the floor that has room, drawn by the seed (`--from-seed 1000`). The 46 differences that the exact test calls
+more than chance on the board are all there again. Of the 59 it does not, 36 keep their sign, as one would expect of chance. On the human scale
 in the 12 m Quad our two cerebellums, 10.8 % and 5.7 % on the board's starts, are level on fresh ones, 6.7 % and 6.9 %: which of the two is
 better is open, whatever their ranks ([the tables](../LEADERBOARD.md#on-starts-that-the-board-does-not-use)).
 
@@ -179,7 +179,7 @@ official ones. Game by game: [`records/strict.json`](../records/strict.json), wr
 ## What the numbers cannot say yet
 
 - **Eight starts are few.** In the 8 m Quad the seeds 0 to 7 stand for 5 places, in version 3 of the 12 m Quad for 7; the others
-  differ only in where the evader looks and in the noise of the policy. Intervals drawn over so few starts are rough. The first three cerebellums have been
+  differ only in where the evader looks and in the noise of the policy. Intervals drawn over so few starts are rough. The cerebellums have been
   checked on [other starts](#how-the-board-is-checked), of the brains only five with open weights, and there the lead that Qwen3.8-27B had in the exam did not hold.
 - **A search is a rough instrument.** The language models were put on the human scale by 32 games each in place of 240, against speeds
   that depend on how their games went ([what a search can miss](../benchmark/README.md#the-human-scale)).

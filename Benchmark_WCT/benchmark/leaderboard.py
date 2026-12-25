@@ -707,7 +707,8 @@ def other_starts(entered, arenas):
     if not entered.get("fresh_starts"):
         return []
     told, names = json.loads((ROOT / entered["fresh_starts"]["records"]).read_text()), {f"rules-on-{c['play']}": c["name"] for c in entered["cerebellums"].values()}
-    board = {d.get("arena"): scoring.load(ROOT / d["records"]) for d in entered["duels"]}
+    league_told = json.loads((ROOT / entered["league"]["records"]).read_text())
+    board = {key: {(f"rules-on-{c}", f"rules-on-{e}", seed): {"outcome": how, "seconds": t} for c, e, seed, how, t in some} for key, some in league_told.items()}
     fresh = {key: {(g["chaser"], g["evader"], g["seed"]): g for g in told[f"fresh_{key}"]} for key in arenas if f"fresh_{key}" in told}
     starts, games = {len({k[2] for k in g}) for g in fresh.values()}, {len(g) for g in fresh.values()}
     (starts,), (games,) = starts, games
@@ -726,6 +727,11 @@ def other_starts(entered, arenas):
             kept[0], kept[1] = kept[0] + (before * now > 0), kept[1] + 1
     lines += ["", f"Of the {clear[1]} differences that the board's 8 starts call more than chance (p ≤ 0.05), {clear[0] if clear[0] < clear[1] else 'all'} are there again with the same winner; of the {unclear[1]} "
               f"others, {unclear[0]}.", ""]
+    zero = f"rules-on-{next(iter(entered['cerebellums'].values()))['play']}"
+    whole = [{(c, e, (key, seed)): g for key in fresh for (c, e, seed), g in some[key].items()} for some in (fresh, board)]
+    now, then = (scoring.ratings({(a, b): scoring.longer(games, a, b)[1] for a, b in combinations(names, 2)}, zero) for games in whole)
+    lines += [f"Over the {len(fresh)} arenas together, as ratings counted from {names[zero]}:", "", "| cerebellum | from these starts | on the board |", "|---|---|---|"]
+    lines += [f"| {names[n]} | " + (f"**{signed(now[n])} s** | {signed(then[n])} s |" if n != zero else "0 | 0 |") for n in sorted(names, key=lambda n: -now[n])] + [""]
     now, then = (json.loads((ROOT / f / "human_scale.json").read_text())["entrants"] for f in (entered["fresh_starts"]["human_scale"], entered["human_scale"]["records"]))
     (key,), people = {a for e in now for a in e["arenas"]}, entered["human_scale"]["people"]
     before = {e["cerebellum"]: e["by_arena"][key]["both"] for e in then}

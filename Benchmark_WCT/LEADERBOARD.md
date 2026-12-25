@@ -205,10 +205,11 @@ What does a language model add to the same robot? Every brain here steers `wct_m
 | **Inkling 2 Mini** | **10.4 % (7.9 to 11.8)** | 1.2 % (0.0 to 2.8) | 19.5 % (15.6 to 22.7) | -0.7 (-4.1 to +1.9) | 8 | 12 |
 | **Claude Opus 5.5** | **9.5 % (8.1 to 11.5)** | 5.9 % (2.5 to 10.3) | 13.2 % (5.5 to 21.1) | -1.5 (-3.2 to +0.0) | 1 | 0 |
 | **Claude Haiku 5.5** | **9.4 % (4.3 to 13.7)** | 5.6 % (2.5 to 8.1) | 13.2 % (5.5 to 21.1) | -1.7 (-5.5 to +1.4) | 2 | 0 |
+| **Nemotron 3 Nano 30B A3B** | **6.2 % (5.6 to 6.8)** | 1.9 % (0.0 to 4.7) | 10.5 % (8.3 to 12.6) | -4.9 (-6.5 to -3.3) | 4 | 157 |
 | *stands still, knows nothing of the game* | 0.0 % (0.0 to 0.0) | 0.0 % (0.0 to 0.0) | 0.0 % (0.0 to 0.0) | -11.1 (-12.6 to -9.6) | 0 | – |
 | *walks from one random place to the next, knows nothing of the game* | -0.3 % (-2.9 to 2.8) | 5.0 % (0.9 to 10.3) | -5.6 % (-6.8 to -4.5) | -11.4 (-13.8 to -7.4) | 19 | – |
 
-Beyond chance only: MPC brain (ahead of the fixed rules). 4 starting positions are few, and the intervals are rough. Records, with every answer: [`records/human_scale_brains`](records/human_scale_brains).
+Beyond chance only: MPC brain (ahead of the fixed rules), Nemotron 3 Nano 30B A3B (behind the fixed rules). 4 starting positions are few, and the intervals are rough. Records, with every answer: [`records/human_scale_brains`](records/human_scale_brains).
 
 ## Arenas
 
@@ -878,17 +879,29 @@ How the games of every pair ended:
 
 ### On starts that the board does not use
 
-The board's games start from the seeds 0 to 7, which everybody knows. From seed 1000 on the evader starts anywhere on the floor that has room and lies far enough from the chaser, drawn by the seed (`--from-seed 1000`). The same round robin from 16 such starts, 96 games an arena: every cerebellum's margin there, and in brackets on the board's 8 starts.
+The board's games start from the seeds 0 to 7, which everybody knows. From seed 1000 on the evader starts anywhere on the floor that has room and lies far enough from the chaser, drawn by the seed (`--from-seed 1000`). The same round robin from 16 such starts, 672 games an arena: every cerebellum's margin there, and in brackets on the board's 8 starts.
 
-| arena | `wct_moves_robust_s2` | `wct_walls_clean_s4` | Super Visual Mimic, released policy |
-|---|---|---|---|
-| WCT Quad | **+5.9 s** (+7.7) | **+6.4 s** (+10.2) | **-12.4 s** (-17.9) |
-| WCT 8 m Quad | **+9.1 s** (+9.6) | **+9.4 s** (+9.3) | **-18.5 s** (-19.0) |
-| WCT Backyard, 2021 | **+6.6 s** (+8.0) | **+7.5 s** (+8.2) | **-14.1 s** (-16.2) |
-| WCT 2 arena, 2017 | **+2.9 s** (+4.7) | **+2.4 s** (+7.1) | **-5.3 s** (-11.9) |
-| WCT arena, 2016 | **+5.2 s** (+4.5) | **+1.4 s** (+5.4) | **-6.6 s** (-9.9) |
+| arena | `wct_moves_robust_s2` | `wct_walls_clean_s4` | Super Visual Mimic, released policy | GR00T decoupled | Holosoma FastSAC | PHP student | SONIC |
+|---|---|---|---|---|---|---|---|
+| WCT Quad | **+4.0 s** (+5.3) | **+4.3 s** (+4.2) | **-10.4 s** (-17.7) | **+1.2 s** (+4.9) | **-2.0 s** (+0.3) | **-0.8 s** (-2.8) | **+3.6 s** (+5.9) |
+| WCT 8 m Quad | **+6.4 s** (+6.1) | **+2.6 s** (+2.6) | **-16.0 s** (-15.7) | **+4.7 s** (+8.9) | **-0.0 s** (-0.7) | **-4.6 s** (-9.3) | **+7.0 s** (+7.9) |
+| WCT Backyard, 2021 | **+4.8 s** (+6.5) | **+4.3 s** (+3.6) | **-11.2 s** (-13.1) | **+1.4 s** (+1.4) | **-4.3 s** (-3.9) | **+2.9 s** (+2.6) | **+2.0 s** (+2.8) |
+| WCT 2 arena, 2017 | **+2.6 s** (+3.5) | **+2.4 s** (+4.6) | **-5.3 s** (-12.2) | **+2.5 s** (+5.0) | **-6.0 s** (-7.5) | **+0.6 s** (+1.6) | **+3.3 s** (+5.0) |
+| WCT arena, 2016 | **+2.8 s** (+1.3) | **+0.3 s** (+1.3) | **-5.9 s** (-8.8) | **+1.5 s** (+1.2) | **-4.7 s** (-3.7) | **+0.5 s** (+4.1) | **+5.6 s** (+4.6) |
 
-Of the 9 differences that the board's 8 starts call more than chance (p ≤ 0.05), all are there again with the same winner; of the 6 others, 3.
+Of the 46 differences that the board's 8 starts call more than chance (p ≤ 0.05), all are there again with the same winner; of the 59 others, 36.
+
+Over the 5 arenas together, as ratings counted from `wct_moves_robust_s2`:
+
+| cerebellum | from these starts | on the board |
+|---|---|---|
+| SONIC | **+0.2 s** | +0.6 s |
+| `wct_moves_robust_s2` | 0 | 0 |
+| `wct_walls_clean_s4` | **−1.1 s** | −1.1 s |
+| GR00T decoupled | **−1.6 s** | −0.2 s |
+| PHP student | **−3.8 s** | −4.5 s |
+| Holosoma FastSAC | **−6.4 s** | −6.6 s |
+| Super Visual Mimic, released policy | **−11.9 s** | −15.4 s |
 
 The human scale in the arena WCT Quad, 15 speeds in both roles from 8 fresh starts, and in the same arena from the board's:
 

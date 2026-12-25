@@ -1203,6 +1203,107 @@
    }
   },
   {
+   "brain": "nemotron3",
+   "cerebellum": "moves-robust-s2",
+   "games": 32,
+   "searched": true,
+   "arenas": [
+    "quad12"
+   ],
+   "paces": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    2.0,
+    2.4,
+    3.2,
+    4.0
+   ],
+   "chaser": {
+    "human": 1.9,
+    "interval": [
+     0.0,
+     4.7
+    ],
+    "beaten_pace": 0.075,
+    "share": [
+     0.5,
+     0.25,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evader": {
+    "human": 10.5,
+    "interval": [
+     8.3,
+     12.6
+    ],
+    "beaten_pace": 0.55,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "human": 6.2,
+    "interval": [
+     5.6,
+     6.8
+    ]
+   },
+   "by_arena": {
+    "quad12": {
+     "chaser": 1.9,
+     "evader": 10.5,
+     "both": 6.2
+    }
+   },
+   "falls": {
+    "chaser": 4,
+    "evader": 0
+   },
+   "over_rules": {
+    "points": -4.9,
+    "interval": [
+     -6.5,
+     -3.3
+    ]
+   }
+  },
+  {
    "brain": "person",
    "cerebellum": "human-000",
    "games": 120,
