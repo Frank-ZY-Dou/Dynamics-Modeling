@@ -1,0 +1,136 @@
+{
+ "label": "g02_neon_vs_qwen4_seed1",
+ "field": "wct",
+ "track": "global",
+ "index": 2,
+ "chaser": "neon",
+ "evader": "qwen4",
+ "seed": 1,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+ "brain": {
+  "chaser": "neon",
+  "evader": "qwen4"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {
+  "chaser": {
+   "model": "gemini-4-neon",
+   "effort": "medium",
+   "answered": 23,
+   "not_answered": 0,
+   "seconds": 308.3,
+   "median_seconds": 12.98,
+   "usage": {
+    "input_tokens": 73193,
+    "output_tokens": 34220,
+    "thinking_tokens": 33896,
+    "cache_read_tokens": 0
+   }
+  },
+  "evader": {
+   "model": "Qwen4-35B-A3B",
+   "effort": "low",
+   "answered": 22,
+   "not_answered": 1,
+   "seconds": 2238.2,
+   "median_seconds": 74.95,
+   "usage": {
+    "input_tokens": 63465,
+    "output_tokens": 95391,
+    "thinking_tokens": 95061
+   }
+  }
+ },
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "neon",
+   "evader": "qwen4"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.8,
+   1.6
+  ],
+  "outcome": "tag",
+  "seconds": 11.14,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 1
+  },
+  "ends": {
+   "chaser": [
+    -5.98,
+    4.95,
+    0.74
+   ],
+   "evader": [
+    -6.18,
+    5.19,
+    0.73
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.05,
+   "evader": 1.05
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 1
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 313.44,
+   "evader": 2243.35
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.0
+ }
+}

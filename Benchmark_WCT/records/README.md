@@ -15,6 +15,9 @@
 | `mpc_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | the MPC brain (`examples/mpc_brain.py`), sampling-based model predictive control without a language model, against the fixed rules; `moves-robust-s2` | 16 |
 | `still_vs_rules/`, `wander_vs_rules/` | no brains, in version 4 of the 12 m Quad | two programs that know nothing of the game, one stands still, one walks from one random place to the next, in the same reference match: what a score is worth | 16 each |
 | `pairs/` | brains, in version 4 of the 12 m Quad | a folder `<A>_vs_<B>/` for every two brains, each with the settings of its reference match; both robots under `moves-robust-s2`. With match 3 and the reference matches these are the cells of [who beats whom](../LEADERBOARD.md#who-beats-whom) | 16 each |
+| `neon_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Gemini 4 Neon at medium effort, against the fixed rules; `moves-robust-s2` | 16 |
+| `gptoss_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | gpt-oss-20b at `reasoning_effort` medium, open weights served by vLLM, against the fixed rules; `moves-robust-s2` | 16 |
+| `pairs/` | brains, in version 4 of the 12 m Quad | a folder `<A>_vs_<B>/` for every two brains, each with the settings of its reference match; both robots under `moves-robust-s2`. With match 3 and the reference matches these are the cells of [who beats whom](../LEADERBOARD.md#who-beats-whom) | 16 each |
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
 | `cerebellums_fixed_rules_quad12/` | cerebellums, in version 4 of the 12 m Quad | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_quad8/` | cerebellums, in the 8 m Quad | the same three, the same way | 48 |

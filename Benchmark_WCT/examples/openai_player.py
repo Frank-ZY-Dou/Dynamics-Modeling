@@ -4,8 +4,9 @@ OpenAI-compatible chat API: vLLM, SGLang, llama.cpp, or a hosted service.
 
 Every turn it sends `system` as the system message and `input` as the one user message, as the models of matches 1 and
 2 got them, and passes the model's visible reply on as it was written.  OpenAI's open-weight models take their rules
-from another message, and vLLM's chat API does not move them there: ask gpt-oss with --system-as gpt-oss.  In the
-onboard RGB camera track the turn's picture goes with that message.  Sampling is the server's unless an option here
+from another message, and vLLM's chat API does not move them there: ask gpt-oss with --system-as gpt-oss.  Mistral's
+reasoning models think only when the system message ends with their makers' own words on how: --system-as mistral-reasoning
+puts them there.  In the onboard RGB camera track the turn's picture goes with that message.  Sampling is the server's unless an option here
 says otherwise.
 
   python benchmark/play.py --match qwen,rules --seeds 8 --out runs/qwen \
@@ -30,7 +31,15 @@ import urllib.request
 
 
 SYSTEM_AS = {"system": ("system", "{}"), "developer": ("developer", "{}"),
-             "gpt-oss": ("developer", "# Instructions\n\n{}\n\n")}             # as the model's own chat template writes it
+             "gpt-oss": ("developer", "# Instructions\n\n{}\n\n"),             # as the model's own chat template writes it
+             "mistral-reasoning": ("system", "{}")}
+THINK = [                                                                # SYSTEM_PROMPT.txt of mistralai/Ministral-3-14B-Reasoning-2512 (Apache-2.0), which its model card asks to append
+    {"type": "text", "text": "\n\n# HOW YOU SHOULD THINK AND ANSWER\n\nFirst draft your thinking process (inner monologue) until you arrive at a response. "
+     "Format your response using Markdown, and use LaTeX for any mathematical equations. Write both your thoughts and the response in the same language as the input."
+     "\n\nYour thinking process must follow the template below:"},
+    {"type": "thinking", "thinking": "Your thoughts or/and draft, like working through an exercise on scratch paper. Be as casual and as long as you want until you are "
+     "confident to generate the response to the user.", "closed": True},
+    {"type": "text", "text": "Here, provide a self-contained response."}]
 
 
 def ask(args, system, text, image):
@@ -38,8 +47,11 @@ def ask(args, system, text, image):
     content = text if image is None else [{"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image}"}},
                                           {"type": "text", "text": text}]
     role, form = SYSTEM_AS[args.system_as]
+    rules = form.format(system)
+    if args.system_as == "mistral-reasoning":
+        rules = [{"type": "text", "text": rules + THINK[0]["text"]}, *THINK[1:]]
     body = {"model": args.model, "max_tokens": args.max_tokens,
-            "messages": [{"role": role, "content": form.format(system)}, {"role": "user", "content": content}]}
+            "messages": [{"role": role, "content": rules}, {"role": "user", "content": content}]}
     for key in ("temperature", "top_p"):
         if getattr(args, key) is not None:
             body[key] = getattr(args, key)
@@ -80,7 +92,8 @@ def main():
     parser.add_argument("--api-key-env", default="OPENAI_API_KEY", help="the environment variable that holds the key")
     parser.add_argument("--max-tokens", type=int, default=16384, help="thinking and answer together")
     parser.add_argument("--system-as", choices=tuple(SYSTEM_AS), default="system", help="the message that carries the rules: the "
-                        "system message; a developer message; or gpt-oss's own form of one, headed '# Instructions'")
+                        "system message; a developer message; gpt-oss's own form of one, headed '# Instructions'; or a system message that "
+                        "ends with Mistral's words on how to think")
     parser.add_argument("--temperature", type=float)
     parser.add_argument("--top-p", type=float)
     parser.add_argument("--extra-body", default="{}", help="JSON merged into every request, for example "

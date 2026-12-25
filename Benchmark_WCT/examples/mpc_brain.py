@@ -14,8 +14,9 @@ It uses only what every brain receives: the arena description in `system` and th
      of the rollouts, how many seconds the evader will remain free.  The chaser minimises this time, the evader
      maximises it, each with a penalty on the standard deviation of the ensemble.
 
-The weights in mpc_brain.npz were trained by regression on recorded games in the 12 m Quad, on seeds that are not scored
-and mostly against the fixed rules."""
+The weights in mpc_brain.npz were trained by regression on recorded games in the 12 m Quad, mostly against the fixed rules,
+which are also the opponent of the exam.  The final networks were trained without games on the exam's seeds, but many
+training and tuning games began from the exam's eight starting positions."""
 import json
 import math
 import sys

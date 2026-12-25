@@ -66,6 +66,12 @@ roles exchanged, in the present version of the 12 m Quad, both robots on the sam
   3 s apart, the better is expected to stay free 3 s longer. While cells are open, a plain average would reward whoever happened to
   meet weak opponents first; the rating allows for that. In a full table it is the plain average of the row, the brain itself included with 0
   ([`ratings()`](../benchmark/scoring.py)).
+- **Who is rated.** An entrant is rated once it has met three others. Until then the table shows its pairs, "not yet" stands in place of its rating, and it does
+  not move the ratings of the others. One pair says how well a brain does against one opponent, and some brains have been trained against that very opponent.
+- **How firm a rating is.** All pairs meet from the same eight starts, so the ratings hang on which eight these are. The starts are drawn again, eight out of
+  the eight with replacement, the same draw for every pair, and every draw gives new ratings; all 6,435 draws there are are counted, each with its
+  probability. The table gives the middle 95 % of them under every rating, and the share of the draws in which an entrant comes first
+  ([`spread()`](../benchmark/scoring.py)). Two entrants whose ranges overlap widely are not told apart yet. With eight starts such a range is rough itself, and rather too narrow.
 - **Chasing and evading, apart.** Every pair plays 8 chases in each role, so each role has [a table of its own](../LEADERBOARD.md#chasing-and-evading-apart): how many seconds the
   brain of the row takes to catch that of the column, and, the same chases seen from the other side, how many it stays free from it. The rating splits in the same way, by least
   squares again, into a part for chasing and a part for evading, as a team's rating splits into its offense and its defense ([Massey, 1997](REFERENCES.md#massey1997), chapter 4): how
@@ -150,8 +156,8 @@ from what it decides (`--match wander,rules`).
 
 | | World Chase Tag | here | why, and what hangs on it |
 |---|---|---|---|
-| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 950 of 1056 recorded games a robot stepped over the line, and the line would have decided 409 of them otherwise (39 %) |
-| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 273 of 428 tags were made with an arm |
+| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 981 of 1088 recorded games a robot stepped over the line, and the line would have decided 425 of them otherwise (39 %) |
+| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 276 of 440 tags were made with an arm |
 | **the time** | 20 s | 30 s | the robots run at about a third of an athlete's speed |
 | **a fall** | the athlete gets up | the robot is out | no policy here gets up again |
 | **the start** | the chaser on the Starter Plate | in the 12 m Quad on the floor behind the Frontline | a robot that only walks cannot vault the Frontline |

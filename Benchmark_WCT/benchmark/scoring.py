@@ -33,6 +33,7 @@ mean lies at least as far from zero.  Unlike an interval drawn from eight starts
 Standard library only."""
 import argparse
 import json
+import math
 import random
 import sys
 from itertools import combinations, product
@@ -118,9 +119,14 @@ def matches(games, limit=LIMIT):
     return out
 
 
+def by_start(games, a, b, limit=LIMIT):
+    """{start: how many seconds longer a stayed free than b} over the starts both ran from the other."""
+    return {s: free(games[b, a, s], limit) - free(games[a, b, s], limit) for s in sorted({k[2] for k in games}) if (a, b, s) in games and (b, a, s) in games}
+
+
 def longer(games, a, b, limit=LIMIT):
     """(starts, how many seconds longer a stayed free than b on average, p) over the starts both ran from the other."""
-    gaps = [free(games[b, a, s], limit) - free(games[a, b, s], limit) for s in sorted({k[2] for k in games}) if (a, b, s) in games and (b, a, s) in games]
+    gaps = list(by_start(games, a, b, limit).values())
     moved = [g for g in gaps if abs(g) > 1e-9]
     if not moved:
         return len(gaps), 0.0, 1.0
@@ -170,6 +176,44 @@ def ratings(margins):
     rows[-1] = [1.0] * size + [0.0]                         # the last equation follows from the others: the mean is 0 in its place
     made = dict(zip(names, solved(rows)))
     return dict(sorted(made.items(), key=lambda item: -round(item[1], 6)))
+
+
+def spread(gaps, share=0.95):
+    """entrant -> (low, high, first), from {(a, b): by_start() of the pair}: how far the ratings hang on the starts that were drawn.
+
+    The starts are drawn again, as many as there are, with replacement and the same draw for every pair, because all pairs met from the same starts.
+    low to high holds the middle 95 % of an entrant's ratings over the draws, first is the share of the draws in which it comes out on top.  A rating is linear
+    in the margins, so the rating of a draw is the mean of the ratings from its single starts.  Up to 8 starts all draws there are are counted, each
+    with its probability; beyond, 20,000 are drawn with a fixed seed."""
+    (starts,) = {tuple(g) for g in gaps.values()}                                      # every pair from the same starts
+    each, n = [ratings({pair: g[s] for pair, g in gaps.items()}) for s in starts], len(starts)
+    if n <= 8:
+        draws = [(math.factorial(n) / math.prod(map(math.factorial, w)) / n ** n, w) for w in shares(n, n)]
+    else:
+        rng, draws = random.Random(0), []
+        for _ in range(20000):
+            drawn = [rng.randrange(n) for _ in range(n)]
+            draws.append((1 / 20000, [drawn.count(k) for k in range(n)]))
+    made = [(p, {name: sum(k * r[name] for k, r in zip(w, each) if k) / n for name in each[0]}) for p, w in draws]
+    out = {}
+    for name in each[0]:
+        mine, below, ends = sorted((r[name], p) for p, r in made), 0.0, []
+        for value, p in mine:
+            below += p
+            if len(ends) < 1 and below >= (1 - share) / 2 or len(ends) == 1 and below >= (1 + share) / 2:
+                ends.append(value)
+        out[name] = (ends[0], ends[-1] if len(ends) > 1 else mine[-1][0], sum(p for p, r in made if max(r, key=r.get) == name))
+    return out
+
+
+def shares(total, parts):
+    """All ways to share `total` draws among `parts` starts."""
+    if parts == 1:
+        yield (total,)
+        return
+    for k in range(total + 1):
+        for rest in shares(total - k, parts - 1):
+            yield (k, *rest)
 
 
 def abilities(times):
