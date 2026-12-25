@@ -102,8 +102,8 @@ opponent there from the same starts, so the cards can be laid side by side. The 
   already.
 - **Mind the low end.** An evader that only stands still gets 42 for its run, because the chaser needs 12.7 s to reach it on average. The fixed
   rules get 28 and 72, the marks on the bars.
-- **Eight starts are few.** Cards that lie 10 or even 20 points apart are not settled: from [other starts](#how-the-board-is-checked) the three open models scored 46 to 52
-  in place of 41 to 62. The exact test beside the matches says what is settled.
+- **Eight starts are few.** Cards that lie 10 or even 20 points apart are not settled: from [other starts](#how-the-board-is-checked) five open models scored 41 to 52
+  in place of 38 to 62. The exact test beside the matches says what is settled.
 
 ### The cerebellum's card
 
@@ -132,7 +132,7 @@ the same order:
 | `wct_walls_clean_s4` | 8.3 % | 18.2 % | 9.1 % | 17.4 % |
 | Super Visual Mimic's released policy | 0.3 % | -1.9 % | 0.9 % | -2.8 % |
 
-**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So the three cerebellums have met again on 16 others in each of World Chase Tag's five arenas: from seed
+**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So the first three cerebellums, our two and Super Visual Mimic's policy, have met again on 16 others in each of World Chase Tag's five arenas (the later ones have not yet): from seed
 1000 on the evader starts anywhere on the floor that has room, drawn by the seed (`--from-seed 1000`). The nine differences that the exact test calls
 more than chance on the board are all there again. Of the six it does not, three have the other sign now, as one would expect of chance. On the human scale
 in the 12 m Quad our two cerebellums, 10.8 % and 5.7 % on the board's starts, are level on fresh ones, 6.7 % and 6.9 %: which of the two is
@@ -179,8 +179,8 @@ official ones. Game by game: [`records/strict.json`](../records/strict.json), wr
 ## What the numbers cannot say yet
 
 - **Eight starts are few.** In the 8 m Quad the seeds 0 to 7 stand for 5 places, in version 3 of the 12 m Quad for 7; the others
-  differ only in where the evader looks and in the noise of the policy. Intervals drawn over so few starts are rough. The cerebellums have been
-  checked on [other starts](#how-the-board-is-checked), of the brains only the three with open weights, and there the lead that Qwen3.8-27B had in the exam did not hold.
+  differ only in where the evader looks and in the noise of the policy. Intervals drawn over so few starts are rough. The first three cerebellums have been
+  checked on [other starts](#how-the-board-is-checked), of the brains only five with open weights, and there the lead that Qwen3.8-27B had in the exam did not hold.
 - **A search is a rough instrument.** The language models were put on the human scale by 32 games each in place of 240, against speeds
   that depend on how their games went ([what a search can miss](../benchmark/README.md#the-human-scale)).
 - **The table of who beats whom has open cells.** Until a pair has met, the ratings of its brains rest on the opponents they share.

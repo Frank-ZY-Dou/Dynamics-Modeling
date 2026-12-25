@@ -41,7 +41,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
   books and footage, each with its source.
 - **Exact replays, offline.** A game is deterministic and needs no GPU. Every recorded game replays state for state,
   with no model, so every number on the board can be checked.
-- **Checked for luck.** Every clear gap between the cerebellums came out again from starts nobody had seen, a score measured
+- **Checked for luck.** Every clear gap between the first three cerebellums came out again from starts nobody had seen, a score measured
   twice, by different people, moved by a point or two, and a robot that only stands still gets 21 of 100: [how the board is
   checked](docs/SCORING.md#how-the-board-is-checked).
 - **Two tracks.** A brain is given the positions and the map, or only the picture from its robot's own camera ([first results](docs/RESULTS.md#from-the-robots-own-camera)).
