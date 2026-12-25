@@ -1,0 +1,110 @@
+{
+ "label": "g264_rules-on-sonic_vs_rules-on-released_seed4",
+ "field": "wct",
+ "track": "global",
+ "index": 264,
+ "chaser": "rules-on-sonic",
+ "evader": "rules-on-released",
+ "seed": 4,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "sonic",
+   "policy": "policies/sonic",
+   "moves": "data/sonic/quad12/moves.json",
+   "doors": "data/sonic/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/quad12/moves.json",
+   "doors": "data/released_policy/quad12/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 4,
+  "players": {
+   "chaser": "rules-on-sonic",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.6,
+   4.0
+  ],
+  "outcome": "evader fell",
+  "seconds": 2.88,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -1.53,
+    0.37,
+    0.73
+   ],
+   "evader": [
+    -6.08,
+    3.4,
+    0.09
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "wall_w"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.39,
+   "evader": 1.05
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.84
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.2
+ }
+}

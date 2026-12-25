@@ -74,7 +74,7 @@ python benchmark/film.py records/match1_wct_arena g34_sonnet_vs_opus_seed5 --out
 
 ## Another cerebellum
 
-Six low-level controllers come with this folder. Each has a name to play under:
+Seven low-level controllers come with this folder. Each has a name to play under:
 
 | name | what | where |
 |---|---|---|
@@ -82,6 +82,7 @@ Six low-level controllers come with this folder. Each has a name to play under:
 | `walls-clean-s4` | the controller of match 2, trained with walls in its clips | [`policies/wct_walls_clean_s4/`](../policies/wct_walls_clean_s4), [`data/wct_walls_clean_s4`](../data/wct_walls_clean_s4) |
 | `released` | Super Visual Mimic's own policy; it never learned to turn on the spot | fetched by `fetch_svm.py`, [`data/released_policy`](../data/released_policy) |
 | `groot-decoupled` | the decoupled whole-body control of GR00T N1.5 and N1.6 for legs and waist, blind, with the arms held still | [`policies/groot_decoupled/`](../policies/groot_decoupled), [`data/groot_decoupled`](../data/groot_decoupled) |
+| `sonic` | NVIDIA's motion tracker with its planner: the planner draws a motion from a speed and a direction, the tracker follows it; blind | [`policies/sonic/`](../policies/sonic), [`data/sonic`](../data/sonic); its networks are fetched by [`humanoid/fetch_sonic.py`](../humanoid/fetch_sonic.py) |
 | `php-student` | the depth student of Perceptive Humanoid Parkour, as its authors released it: steps, climbs and runs; it does not turn on the spot | [`policies/php_student/`](../policies/php_student), [`data/php_student`](../data/php_student) |
 | `holosoma-fastsac` | Amazon FAR's walking policy for the G1, told a speed and a turning rate, blind | [`policies/holosoma_fastsac/`](../policies/holosoma_fastsac), [`data/holosoma_fastsac`](../data/holosoma_fastsac) |
 

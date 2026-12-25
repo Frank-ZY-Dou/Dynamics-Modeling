@@ -323,6 +323,23 @@
     "colour": "#ffb454",
     "title": "PHP student"
    }
+  },
+  "sonic": {
+   "name": "SONIC",
+   "what": "NVIDIA's motion tracker with its planner: the planner draws a motion from a speed and a direction, the tracker follows it; blind ([model card](policies/sonic/MODEL_CARD.md))",
+   "weights": "fetched by [`humanoid/fetch_sonic.py`](humanoid/fetch_sonic.py); settings in [`policies/sonic/`](policies/sonic)",
+   "data": "data/sonic",
+   "policy": "policies/sonic",
+   "spot_turns": true,
+   "play": "sonic",
+   "source": "NVIDIA: [GEAR-SONIC](https://huggingface.co/nvidia/GEAR-SONIC) ([Luo et al., 2025](docs/REFERENCES.md#luo2025)) at revision `6733128`, not changed; its networks (865 MB) are fetched by [`humanoid/fetch_sonic.py`](humanoid/fetch_sonic.py), not included",
+   "licence": "NVIDIA Open Model License",
+   "card": {
+    "code": "SNC",
+    "maker": "NVIDIA",
+    "colour": "#ff6b9a",
+    "title": "SONIC"
+   }
   }
  },
  "matches": [
@@ -357,6 +374,27 @@
  "pairs": [
   {
    "records": "records/pairs/gemma4_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/gemma4_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/gemma4_vs_mpc",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/gemma4_vs_nemotron3",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12",

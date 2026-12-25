@@ -1,0 +1,18 @@
+{
+ "family": "sonic",
+ "control_dt": 0.02,
+ "joint_names": ["left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint", "left_knee_joint", "left_ankle_pitch_joint", "left_ankle_roll_joint", "right_hip_pitch_joint", "right_hip_roll_joint", "right_hip_yaw_joint", "right_knee_joint", "right_ankle_pitch_joint", "right_ankle_roll_joint", "waist_yaw_joint", "waist_roll_joint", "waist_pitch_joint", "left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint", "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"],
+ "default_joint_pos": [-0.312, 0.0, 0.0, 0.669, -0.363, 0.0, -0.312, 0.0, 0.0, 0.669, -0.363, 0.0, 0.0, 0.0, 0.0, 0.2, 0.2, 0.0, 0.6, 0.0, 0.0, 0.0, 0.2, -0.2, 0.0, 0.6, 0.0, 0.0, 0.0],
+ "stiffness": [99.098428, 99.098428, 40.179239, 99.098428, 28.501246, 28.501246, 99.098428, 99.098428, 40.179239, 99.098428, 28.501246, 28.501246, 40.179239, 28.501246, 28.501246, 14.250623, 14.250623, 14.250623, 14.250623, 14.250623, 16.778327, 16.778327, 14.250623, 14.250623, 14.250623, 14.250623, 14.250623, 16.778327, 16.778327],
+ "damping": [6.308802, 6.308802, 2.55789, 6.308802, 1.814446, 1.814446, 6.308802, 6.308802, 2.55789, 6.308802, 1.814446, 1.814446, 2.55789, 1.814446, 1.814446, 0.907223, 0.907223, 0.907223, 0.907223, 0.907223, 1.068142, 1.068142, 0.907223, 0.907223, 0.907223, 0.907223, 0.907223, 1.068142, 1.068142],
+ "action_scale": [0.350661, 0.350661, 0.547546, 0.350661, 0.438577, 0.438577, 0.350661, 0.350661, 0.547546, 0.350661, 0.438577, 0.438577, 0.547546, 0.438577, 0.438577, 0.438577, 0.438577, 0.438577, 0.438577, 0.438577, 0.074501, 0.074501, 0.438577, 0.438577, 0.438577, 0.438577, 0.438577, 0.074501, 0.074501],
+ "network_joints": [0, 6, 12, 1, 7, 13, 2, 8, 14, 3, 9, 15, 22, 4, 10, 16, 23, 5, 11, 17, 24, 18, 25, 19, 26, 20, 27, 21, 28],
+ "obs_terms": ["base_ang_vel", "joint_pos", "joint_vel", "actions", "projected_gravity"],
+ "obs_dim": 93,
+ "history_length": 10,
+ "networks": {"model_decoder.onnx": 40900688, "model_encoder.onnx": 50100513, "planner_sonic.onnx": 773952989},
+ "planner": {"fps": 30, "every": 5, "ahead": 2, "fade": 8, "leash": 30.0},
+ "commands": ["stand", "walk forward", "walk left 45", "walk left 90", "walk right 45", "walk right 90", "run forward", "run left 45", "run left 90", "run right 45", "run right 90", "roll", "turn left on the spot", "turn right on the spot", "step back"],
+ "command_turn_rate": [0, 0, 45, 90, -45, -90, 0, 45, 90, -45, -90, 0, 90, -90, 0],
+ "command_plan": [[0, -1.0, 0.0, 0.0], [2, 0.65, 0.0, 0.0], [2, 0.65, 0.0, 20.0], [2, 0.65, 0.0, 40.0], [2, 0.65, 0.0, -20.0], [2, 0.65, 0.0, -40.0], [3, 2.5, 0.0, 0.0], [3, 2.5, 0.0, 20.0], [3, 2.5, 0.0, 40.0], [3, 2.5, 0.0, -20.0], [3, 2.5, 0.0, -40.0], [0, -1.0, 0.0, 0.0], [1, 0.1, 0.0, 40.0], [1, 0.1, 0.0, -40.0], [1, 0.4, 180.0, 0.0]]
+}

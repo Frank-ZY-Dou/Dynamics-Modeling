@@ -181,15 +181,16 @@ def turned(motion, angle):
 
 class SonicPolicy:
     """Three networks: a planner draws the next two seconds of motion, an encoder packs the first 0.9 s of them into 64
-    numbers, a decoder (`policy.onnx`) moves the robot along."""
+    numbers, a decoder moves the robot along.  They are fetched (fetch_sonic.py), not included."""
 
     def __init__(self, directory, meta):
-        self.decoder, self.encoder = network(directory / "policy.onnx"), network(directory / "encoder.onnx")
-        planner = Path(os.environ.get("SONIC_PLANNER", directory / meta["planner"]["file"]))
-        if not planner.is_file() or planner.stat().st_size != meta["planner"]["bytes"]:
-            raise FileNotFoundError(f"SONIC's planner (774 MB) does not come with this folder, and {planner} is not it: fetch "
-                                    f"{meta['planner']['source']}, or say in SONIC_PLANNER where it is")
-        self.planner = network(planner, outputs=2)
+        held = Path(os.environ.get("SONIC_FILES", Path(__file__).resolve().parent.parent / "third_party" / "sonic"))
+        for name, size in meta["networks"].items():
+            if not (held / name).is_file() or (held / name).stat().st_size != size:
+                raise FileNotFoundError(f"SONIC's networks (865 MB) do not come with this folder, and {held / name} is not one of them: "
+                                        "run python humanoid/fetch_sonic.py, or say in SONIC_FILES in which folder they are")
+        self.decoder, self.encoder = network(held / "model_decoder.onnx"), network(held / "model_encoder.onnx")
+        self.planner = network(held / "planner_sonic.onnx", outputs=2)
 
     def draw(self, context, mode, speed, way, facing):
         """A motion of 30 frames a second that goes on from the four frames of `context`: `speed` metres per second

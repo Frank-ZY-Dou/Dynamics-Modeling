@@ -43,6 +43,10 @@ GR00T-WholeBodyControl (https://github.com/NVlabs/GR00T-WholeBodyControl)
   Licensed by NVIDIA Corporation under the NVIDIA Open Model License: policies/groot_decoupled/LICENSE.
   - policies/groot_decoupled/ holds its two policies for legs and waist, not changed.
 
+GEAR-SONIC (https://huggingface.co/nvidia/GEAR-SONIC)
+  Licensed by NVIDIA Corporation under the NVIDIA Open Model License: policies/sonic/LICENSE.
+  - its networks are not included; humanoid/fetch_sonic.py fetches them. policies/sonic/ holds our settings for them.
+
 Unitree G1 robot description (https://github.com/unitreerobotics/unitree_ros)
   Copyright (c) 2016-2024 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics"). BSD 3-Clause License:
   LICENSES/BSD-3-Clause-Unitree.txt.

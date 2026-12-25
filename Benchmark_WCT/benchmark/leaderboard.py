@@ -231,7 +231,7 @@ def league_lines(entered):
               f"([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the {len(next(iter(cells.values()))['gaps'])} starts were drawn again. Of such draws " + ", ".join(f"{title(n)} leads {100 * firm[n][2]:.0f} %" for n in lead) + "."]
     if waiting:
         lines += ["", f"Not in the table yet, because it has not met everyone everywhere: {', '.join(title(n) for n in waiting)}."]
-    lines += ["", "It depends on the arena. Seconds that each stays free longer than it lets the others, on average over the others:", "",
+    lines += ["", "By arena, how many seconds longer each stays free than it lets the others, on average over the others:", "",
               "| cerebellum | " + " | ".join(arenas[a]["name"] for a in where) + " |", "|---|" + "---|" * len(where)]
     for n in names:
         lines.append(f"| **{title(n)}** | " + " | ".join(("**%s s**" if round(where[a][n], 1) == round(max(where[a].values()), 1) else "%s s") % signed(where[a][n]) for a in where) + " |")

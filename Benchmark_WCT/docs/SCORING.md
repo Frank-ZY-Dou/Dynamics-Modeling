@@ -156,8 +156,8 @@ from what it decides (`--match wander,rules`).
 
 | | World Chase Tag | here | why, and what hangs on it |
 |---|---|---|---|
-| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 1539 of 1696 recorded games a robot stepped over the line, and the line would have decided 746 of them otherwise (44 %) |
-| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 401 of 657 tags were made with an arm |
+| **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 1676 of 1840 recorded games a robot stepped over the line, and the line would have decided 825 of them otherwise (45 %) |
+| **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 425 of 712 tags were made with an arm |
 | **the time** | 20 s | 30 s | the robots run at about a third of an athlete's speed |
 | **a fall** | the athlete gets up | the robot is out | no policy here gets up again |
 | **the start** | the chaser on the Starter Plate | in the 12 m Quad on the floor behind the Frontline | a robot that only walks cannot vault the Frontline |
