@@ -138,12 +138,17 @@ def picture(made, file):
     return f'<p align="center"><img src="media/{file}" width="880" alt="{said}"></p>'
 
 
+MEETS = 3                                                  # opponents that an entrant must have met before it is rated
+
+
 def head_to_head(entered):
     """Everyone against everyone: the brains with global information in the arena of the present version, both robots under the first
     cerebellum.  The games are those of the matches, the reference matches and the pairs entered there.  A pair that has met only in a
-    superseded arena, under the same cerebellum, is taken from there and marked `old`.
+    superseded arena, under the same cerebellum, is taken from there and marked `old`.  Who has met fewer than MEETS others is not rated yet: a
+    rating from one pair would say how well a brain knows that one opponent, and an entrant may have been trained against it.
 
-    -> (names, best first; {(a, b): {more, p, starts, evasions, chase, old, records}}, every pair from both sides; {name: rating}).
+    -> (names, the rated ones first, best first; {(a, b): {more, p, starts, gaps, evasions, chase, old, records}}, every pair from both sides;
+        {name: rating} of the rated ones).
     chase: what a did as chaser of b, {time: how long b stayed free on average, caught, chases}"""
     arenas, body = entered.get("arenas", {}), next(iter(entered["cerebellums"]))
     first, cells, margins = next(iter(arenas), None), {}, {}
@@ -166,11 +171,15 @@ def head_to_head(entered):
                 for c, e in ((a, b), (b, a)):
                     mine = [r for k, r in pair.items() if k[:2] == (c, e)]
                     chase[c] = {"time": scoring.mean(map(scoring.free, mine)), "caught": sum(map(scoring.caught, mine)), "chases": len(mine)}
-                cells[a, b] = {"more": more, "evasions": (away[a], away[b]), "chase": chase[a], **fact}
-                cells[b, a] = {"more": -more, "evasions": (away[b], away[a]), "chase": chase[b], **fact}
+                gaps = scoring.by_start(pair, a, b)
+                cells[a, b] = {"more": more, "gaps": gaps, "evasions": (away[a], away[b]), "chase": chase[a], **fact}
+                cells[b, a] = {"more": -more, "gaps": {s: -g for s, g in gaps.items()}, "evasions": (away[b], away[a]), "chase": chase[b], **fact}
                 margins[a, b] = more
-    rating = scoring.ratings(margins)
-    return list(rating), cells, rating
+    met = {n: [b for a, b in cells if a == n] for n in {a for a, _ in cells}}
+    rated = {n for n in met if len(met[n]) >= min(MEETS, len(met) - 1)}
+    rating = scoring.ratings({pair: more for pair, more in margins.items() if rated.issuperset(pair)})
+    waiting = sorted(set(met) - rated, key=lambda n: -scoring.mean(cells[n, b]["more"] for b in met[n]))
+    return list(rating) + waiting, cells, rating
 
 
 GRID = "<!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->", "<!-- end of who beats whom -->"
@@ -180,9 +189,15 @@ def signed(v):
     return f"{'+' if round(v, 1) >= 0 else '−'}{abs(v):.1f}"
 
 
+def firmness(cells, rating):
+    """scoring.spread() of the table of head_to_head(), for those that are rated."""
+    return scoring.spread({pair: c["gaps"] for pair, c in cells.items() if pair[0] < pair[1] and rating.keys() >= set(pair)})
+
+
 def grid(entered):
     """Lines: who beats whom, the N x N table of head_to_head(), best first, and how to read it."""
     names, cells, rating = head_to_head(entered)
+    firm = firmness(cells, rating)
     brains, arenas = entered["brains"], entered.get("arenas", {})
     plain, code = lambda n: brains[n]["name"].split(" (")[0], lambda n: brains[n].get("card", {}).get("code", n)
     head, first = next((k for k in arenas if not arenas[k].get("superseded")), None), next(iter(entered["cerebellums"].values()))
@@ -196,25 +211,28 @@ def grid(entered):
                 continue
             text = f"**{signed(c['more'])}**" if c["p"] <= 0.05 else signed(c["more"])
             row.append(f"{'🟩' if c['more'] > 0 else '🟥' if c['more'] < 0 else '⬜'} {text}{'†' if c['old'] else ''}")
-        lines.append(f"| {code(a)} | **{plain(a)}** | " + " | ".join(row) + f" | {sum(cells[a, b]['more'] > 0 for b in met)} of {len(met)} | **{signed(rating[a])} s** |")
+        lines.append(f"| {code(a)} | **{plain(a)}** | " + " | ".join(row) + f" | {sum(cells[a, b]['more'] > 0 for b in met)} of {len(met)} | " + (f"**{signed(rating[a])} s**<br><sub>{signed(firm[a][0])} to {signed(firm[a][1])}</sub> |" if a in rating else "not yet |"))
     pairs, every = len(cells) // 2, len(names) * (len(names) - 1) // 2
     marks = ["🟩 the row won, 🟥 it lost", "**bold**: p ≤ 0.05, which chance alone gives one pair in twenty"]
     marks += ["·: not played yet"] if pairs < every else []
     marks += [f"†: played in version 3 of the arena"] if any(c["old"] for c in cells.values()) else []
+    marks += [f"not yet: rated once it has met {MEETS} others"] if len(rating) < len(names) else []
     return lines + ["", f"Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. "
                     f"{'; '.join(marks)}. Both robots run on {first.get('card', {}).get('title', first['name'])}, in the arena {arenas[head]['name']}, so only the decisions differ. "
-                    f"Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). {pairs} of {every} pairs played."]
+                    f"Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. "
+                    + "Of such draws " + ", ".join(f"{plain(n)} leads {100 * firm[n][2]:.0f} %" for n in sorted(rating, key=lambda n: -firm[n][2])[:3]) + f". {pairs} of {every} pairs played."]
 
 
 def by_role(entered):
     """Chasing and evading, each for itself, from the games of head_to_head().
 
-    -> (cells of head_to_head(); level, the average time of a chase; {"chase": {name: seconds}, "run": {name: seconds}}, best first)"""
+    -> (cells of head_to_head(); level, the average time of a chase; {"chase": {name: seconds}, "run": {name: seconds}}, best first, of the rated ones;
+        the names of those that are not rated yet)"""
     names, cells, rating = head_to_head(entered)
-    level, parts = scoring.abilities({pair: c["chase"]["time"] for pair, c in cells.items()})
-    if any(abs(sum(parts[n]) - rating[n]) > 1e-6 for n in names):
+    level, parts = scoring.abilities({pair: c["chase"]["time"] for pair, c in cells.items() if rating.keys() >= set(pair)})
+    if any(abs(sum(parts[n]) - rating[n]) > 1e-6 for n in rating):
         raise SystemExit("chase and run do not add up to the rating")
-    return cells, level, {role: dict(sorted(((n, parts[n][i]) for n in names), key=lambda x: -round(x[1], 6))) for i, role in enumerate(("chase", "run"))}
+    return cells, level, {role: dict(sorted(((n, parts[n][i]) for n in rating), key=lambda x: -round(x[1], 6))) for i, role in enumerate(("chase", "run"))}, names[len(rating):]
 
 
 CLEAR = 1.0                                                # seconds from the average chase on which a cell of these tables is coloured
@@ -222,7 +240,7 @@ CLEAR = 1.0                                                # seconds from the av
 
 def roles(entered):
     """Lines: the two N x N tables of by_role(), a cell of the one being that of the other seen from the other side."""
-    cells, level, parts = by_role(entered)
+    cells, level, parts, waiting = by_role(entered)
     brains = entered["brains"]
     plain, code = lambda n: brains[n]["name"].split(" (")[0], lambda n: brains[n].get("card", {}).get("code", n)
     lines = ["### Chasing and evading, apart", "",
@@ -231,7 +249,7 @@ def roles(entered):
              "Unlike the averages beside it, which are over whomever a brain has met, it allows for how strong they were.", ""]
     for role, what, total, mean_of in (("chase", "**Chasing.** How many seconds the brain of the row takes to catch that of the column, on average. Less is better.", "caught", "average chase time"),
                                        ("run", "**Evading.** How many seconds the brain of the row stays free from that of the column, on average. More is better.", "escaped", "average time free")):
-        names = list(parts[role])
+        names = list(parts[role]) + waiting
         lines += [what, "", "| | brain | " + " | ".join(code(n) for n in names) + f" | {total} | {mean_of} | {role} |", "|---|---|" + ":---:|" * len(names) + "---|---|---|"]
         for a in names:
             row, mine = [], []
@@ -244,14 +262,14 @@ def roles(entered):
                 good = (level - c["chase"]["time"]) * (1 if role == "chase" else -1)
                 row.append(f"{'🟩' if good > CLEAR else '🟥' if good < -CLEAR else '⬜'} {c['chase']['time']:.1f}")
             chases, caught = sum(c["chases"] for c in mine), sum(c["caught"] for c in mine)
-            lines.append(f"| {code(a)} | **{plain(a)}** | " + " | ".join(row) + f" | {caught if role == 'chase' else chases - caught} of {chases} | {scoring.mean(c['time'] for c in mine):.1f} s | **{signed(parts[role][a])} s** |")
+            lines.append(f"| {code(a)} | **{plain(a)}** | " + " | ".join(row) + f" | {caught if role == 'chase' else chases - caught} of {chases} | {scoring.mean(c['time'] for c in mine):.1f} s | " + (f"**{signed(parts[role][a])} s** |" if a in parts[role] else "not yet |"))
         lines.append("")
     return lines
 
 
 def best_of_roles(entered, some=3):
     """A line for the front page: who is best in each role, and where the two tables stand."""
-    _, _, parts = by_role(entered)
+    _, _, parts, _ = by_role(entered)
     said = lambda role: ", ".join(f"{entered['brains'][n]['name'].split(' (')[0]} ({signed(v)} s)" for n, v in list(parts[role].items())[:some])
     return f"Best at chasing: {said('chase')}. Best at evading: {said('run')}. [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart)."
 

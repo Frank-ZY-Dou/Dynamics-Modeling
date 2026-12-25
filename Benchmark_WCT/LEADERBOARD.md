@@ -18,48 +18,48 @@ running its own, it is measured alone under the reference brain, and it is measu
 
 ## Who beats whom
 
-| | brain | NEO | OPU | Q38 | SON | QW4 | HAI | RUL | OSS | won | rating |
+| | brain | NEO | OPU | SON | Q38 | QW4 | HAI | RUL | OSS | won | rating |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| NEO | **Gemini 4 Neon** |  | 🟩 +0.6 | · | 🟩 +1.3 | · | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | 5 of 5 | **+2.4 s** |
-| OPU | **Claude Opus 5.5** | 🟥 −0.6 |  | 🟩 +4.1 | 🟩 +1.1 | 🟩 +1.7 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 6 of 7 | **+2.3 s** |
-| Q38 | **Qwen3.8-27B** | · | 🟥 −4.1 |  | 🟥 −2.3 | 🟩 +1.4 | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | 4 of 6 | **+1.2 s** |
-| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | 🟥 −1.1 | 🟩 +2.3 |  | 🟩 +0.1 | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 5 of 7 | **+1.0 s** |
-| QW4 | **Qwen4-35B-A3B** | · | 🟥 −1.7 | 🟥 −1.4 | 🟥 −0.1 |  | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | 3 of 6 | **+0.3 s** |
-| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | 🟥 −1.3 | 🟥 −1.9 | 🟥 −1.9 | 🟥 −1.5 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 7 | **−1.0 s** |
-| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −7.1 | 🟥 −4.2 | 🟥 −5.5 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s** |
-| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −7.0 | 🟥 −1.6 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 7 | **−3.8 s** |
+| NEO | **Gemini 4 Neon** |  | 🟩 +0.6 | 🟩 +1.3 | 🟩 +6.5 | 🟩 +4.9 | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | 7 of 7 | **+3.4 s**<br><sub>+1.9 to +5.1</sub> |
+| OPU | **Claude Opus 5.5** | 🟥 −0.6 |  | 🟩 +1.1 | 🟩 +4.1 | 🟩 +1.7 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | 6 of 7 | **+2.3 s**<br><sub>+1.4 to +3.2</sub> |
+| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | 🟥 −1.1 |  | 🟩 +2.3 | 🟩 +0.1 | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | 5 of 7 | **+1.0 s**<br><sub>−1.1 to +3.2</sub> |
+| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | 🟥 −4.1 | 🟥 −2.3 |  | 🟩 +1.4 | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | 4 of 7 | **+0.6 s**<br><sub>−0.9 to +2.0</sub> |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | 🟥 −1.7 | 🟥 −0.1 | 🟥 −1.4 |  | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | 3 of 7 | **+0.0 s**<br><sub>−1.6 to +1.5</sub> |
+| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | 🟥 −1.3 | 🟥 −1.9 | 🟥 −1.9 | 🟥 −1.5 |  | 🟩 +3.3 | 🟥 −2.6 | 1 of 7 | **−1.0 s**<br><sub>−2.3 to +0.1</sub> |
+| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −5.5 | 🟥 −3.3 |  | 🟩 +5.4 | 1 of 7 | **−2.4 s**<br><sub>−5.5 to +0.7</sub> |
+| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −1.6 | 🟥 −7.0 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | 1 of 7 | **−3.8 s**<br><sub>−5.9 to −1.7</sub> |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)). 26 of 28 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: a brain's strength in seconds, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 88 %, Claude Opus 5.5 leads 12 %, Qwen3.8-27B leads 0 %. 28 of 28 pairs played.
 
 ### Chasing and evading, apart
 
-The same chases in two tables, one for each role, 8 chases a cell. A chase without a tag counts with its 30 s. 🟩 better for the row than the average chase, 26.0 s, by more than 1 s, 🟥 worse by more than that, ⬜ in between. The last column is the part of the [rating](docs/SCORING.md#everyone-against-everyone) that comes from this role: the two add up to it. Unlike the averages beside it, which are over whomever a brain has met, it allows for how strong they were.
+The same chases in two tables, one for each role, 8 chases a cell. A chase without a tag counts with its 30 s. 🟩 better for the row than the average chase, 25.9 s, by more than 1 s, 🟥 worse by more than that, ⬜ in between. The last column is the part of the [rating](docs/SCORING.md#everyone-against-everyone) that comes from this role: the two add up to it. Unlike the averages beside it, which are over whomever a brain has met, it allows for how strong they were.
 
 **Chasing.** How many seconds the brain of the row takes to catch that of the column, on average. Less is better.
 
-| | brain | NEO | RUL | OPU | Q38 | QW4 | OSS | SON | HAI | caught | average chase time | chase |
+| | brain | NEO | RUL | OPU | QW4 | Q38 | OSS | SON | HAI | caught | average chase time | chase |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
-| NEO | **Gemini 4 Neon** |  | 🟩 20.3 | 🟥 27.1 | · | · | 🟩 19.7 | ⬜ 26.2 | ⬜ 25.3 | 28 of 40 | 23.8 s | **+1.8 s** |
-| RUL | **Fixed rules** | 🟩 23.3 |  | ⬜ 25.8 | 🟥 28.5 | ⬜ 26.7 | 🟩 19.7 | 🟥 28.1 | ⬜ 26.5 | 39 of 56 | 25.5 s | **+1.0 s** |
-| OPU | **Claude Opus 5.5** | 🟥 27.7 | 🟩 24.0 |  | 🟩 24.9 | 🟩 23.3 | 🟩 20.9 | 🟥 27.3 | 🟥 27.4 | 38 of 56 | 25.1 s | **+0.7 s** |
-| Q38 | **Qwen3.8-27B** | · | 🟩 21.4 | 🟥 29.0 |  | 🟥 27.8 | 🟩 20.7 | 🟥 28.6 | ⬜ 26.8 | 25 of 48 | 25.7 s | **+0.0 s** |
-| QW4 | **Qwen4-35B-A3B** | · | 🟩 21.2 | ⬜ 25.1 | 🟥 29.2 |  | ⬜ 26.0 | ⬜ 26.3 | 🟥 28.3 | 24 of 48 | 26.0 s | **−0.2 s** |
-| OSS | **gpt-oss-20b** | 🟥 28.6 | ⬜ 25.2 | 🟥 29.9 | 🟥 27.7 | 🟥 27.1 |  | 🟥 28.9 | 🟩 23.4 | 21 of 56 | 27.3 s | **−0.8 s** |
-| SON | **Claude Sonnet 5.5** | 🟥 27.6 | 🟩 23.9 | 🟥 28.4 | ⬜ 26.3 | ⬜ 26.2 | 🟥 27.3 |  | 🟥 27.4 | 20 of 56 | 26.7 s | **−1.0 s** |
-| HAI | **Claude Haiku 5.5** | 🟥 27.6 | 🟩 23.1 | 🟥 28.7 | 🟥 28.7 | 🟥 29.8 | ⬜ 26.1 | 🟥 29.3 |  | 23 of 56 | 27.6 s | **−1.7 s** |
+| NEO | **Gemini 4 Neon** |  | 🟩 20.3 | 🟥 27.1 | 🟩 20.1 | 🟩 23.1 | 🟩 19.7 | ⬜ 26.2 | ⬜ 25.3 | 38 of 56 | 23.1 s | **+2.7 s** |
+| RUL | **Fixed rules** | 🟩 23.3 |  | ⬜ 25.8 | ⬜ 26.7 | 🟥 28.5 | 🟩 19.7 | 🟥 28.1 | ⬜ 26.5 | 39 of 56 | 25.5 s | **+0.9 s** |
+| OPU | **Claude Opus 5.5** | 🟥 27.7 | 🟩 24.0 |  | 🟩 23.3 | 🟩 24.9 | 🟩 20.9 | 🟥 27.3 | 🟥 27.4 | 38 of 56 | 25.1 s | **+0.6 s** |
+| QW4 | **Qwen4-35B-A3B** | ⬜ 25.0 | 🟩 21.2 | ⬜ 25.1 |  | 🟥 29.2 | ⬜ 26.0 | ⬜ 26.3 | 🟥 28.3 | 28 of 56 | 25.9 s | **+0.1 s** |
+| Q38 | **Qwen3.8-27B** | 🟥 29.6 | 🟩 21.4 | 🟥 29.0 | 🟥 27.8 |  | 🟩 20.7 | 🟥 28.6 | ⬜ 26.8 | 27 of 56 | 26.3 s | **−0.5 s** |
+| OSS | **gpt-oss-20b** | 🟥 28.6 | ⬜ 25.2 | 🟥 29.9 | 🟥 27.1 | 🟥 27.7 |  | 🟥 28.9 | 🟩 23.4 | 21 of 56 | 27.3 s | **−0.9 s** |
+| SON | **Claude Sonnet 5.5** | 🟥 27.6 | 🟩 23.9 | 🟥 28.4 | ⬜ 26.2 | ⬜ 26.3 | 🟥 27.3 |  | 🟥 27.4 | 20 of 56 | 26.7 s | **−1.1 s** |
+| HAI | **Claude Haiku 5.5** | 🟥 27.6 | 🟩 23.1 | 🟥 28.7 | 🟥 29.8 | 🟥 28.7 | ⬜ 26.1 | 🟥 29.3 |  | 23 of 56 | 27.6 s | **−1.8 s** |
 
 **Evading.** How many seconds the brain of the row stays free from that of the column, on average. More is better.
 
 | | brain | SON | OPU | Q38 | HAI | NEO | QW4 | OSS | RUL | escaped | average time free | run |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
-| SON | **Claude Sonnet 5.5** |  | 🟩 27.3 | 🟩 28.6 | 🟩 29.3 | ⬜ 26.2 | ⬜ 26.3 | 🟩 28.9 | 🟩 28.1 | 30 of 56 | 27.8 s | **+1.9 s** |
-| OPU | **Claude Opus 5.5** | 🟩 28.4 |  | 🟩 29.0 | 🟩 28.7 | 🟩 27.1 | ⬜ 25.1 | 🟩 29.9 | ⬜ 25.8 | 31 of 56 | 27.7 s | **+1.6 s** |
-| Q38 | **Qwen3.8-27B** | ⬜ 26.3 | 🟥 24.9 |  | 🟩 28.7 | · | 🟩 29.2 | 🟩 27.7 | 🟩 28.5 | 27 of 48 | 27.5 s | **+1.2 s** |
-| HAI | **Claude Haiku 5.5** | 🟩 27.4 | 🟩 27.4 | ⬜ 26.8 |  | ⬜ 25.3 | 🟩 28.3 | 🟥 23.4 | ⬜ 26.5 | 28 of 56 | 26.4 s | **+0.6 s** |
-| NEO | **Gemini 4 Neon** | 🟩 27.6 | 🟩 27.7 | · | 🟩 27.6 |  | · | 🟩 28.6 | 🟥 23.3 | 20 of 40 | 27.0 s | **+0.6 s** |
-| QW4 | **Qwen4-35B-A3B** | ⬜ 26.2 | 🟥 23.3 | 🟩 27.8 | 🟩 29.8 | · |  | 🟩 27.1 | ⬜ 26.7 | 23 of 48 | 26.8 s | **+0.5 s** |
-| OSS | **gpt-oss-20b** | 🟩 27.3 | 🟥 20.9 | 🟥 20.7 | ⬜ 26.1 | 🟥 19.7 | ⬜ 26.0 |  | 🟥 19.7 | 19 of 56 | 22.9 s | **−3.0 s** |
-| RUL | **Fixed rules** | 🟥 23.9 | 🟥 24.0 | 🟥 21.4 | 🟥 23.1 | 🟥 20.3 | 🟥 21.2 | ⬜ 25.2 |  | 20 of 56 | 22.7 s | **−3.4 s** |
+| SON | **Claude Sonnet 5.5** |  | 🟩 27.3 | 🟩 28.6 | 🟩 29.3 | ⬜ 26.2 | ⬜ 26.3 | 🟩 28.9 | 🟩 28.1 | 30 of 56 | 27.8 s | **+2.0 s** |
+| OPU | **Claude Opus 5.5** | 🟩 28.4 |  | 🟩 29.0 | 🟩 28.7 | 🟩 27.1 | ⬜ 25.1 | 🟩 29.9 | ⬜ 25.8 | 31 of 56 | 27.7 s | **+1.7 s** |
+| Q38 | **Qwen3.8-27B** | ⬜ 26.3 | 🟥 24.9 |  | 🟩 28.7 | 🟥 23.1 | 🟩 29.2 | 🟩 27.7 | 🟩 28.5 | 30 of 56 | 26.9 s | **+1.0 s** |
+| HAI | **Claude Haiku 5.5** | 🟩 27.4 | 🟩 27.4 | ⬜ 26.8 |  | ⬜ 25.3 | 🟩 28.3 | 🟥 23.4 | ⬜ 26.5 | 28 of 56 | 26.4 s | **+0.8 s** |
+| NEO | **Gemini 4 Neon** | 🟩 27.6 | 🟩 27.7 | 🟩 29.6 | 🟩 27.6 |  | ⬜ 25.0 | 🟩 28.6 | 🟥 23.3 | 30 of 56 | 27.1 s | **+0.7 s** |
+| QW4 | **Qwen4-35B-A3B** | ⬜ 26.2 | 🟥 23.3 | 🟩 27.8 | 🟩 29.8 | 🟥 20.1 |  | 🟩 27.1 | ⬜ 26.7 | 26 of 56 | 25.9 s | **−0.1 s** |
+| OSS | **gpt-oss-20b** | 🟩 27.3 | 🟥 20.9 | 🟥 20.7 | ⬜ 26.1 | 🟥 19.7 | ⬜ 26.0 |  | 🟥 19.7 | 19 of 56 | 22.9 s | **−2.9 s** |
+| RUL | **Fixed rules** | 🟥 23.9 | 🟥 24.0 | 🟥 21.4 | 🟥 23.1 | 🟥 20.3 | 🟥 21.2 | ⬜ 25.2 |  | 20 of 56 | 22.7 s | **−3.3 s** |
 
 ### Pair by pair
 
@@ -67,24 +67,26 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 |---|---|---|---|---|---|
 | **Gemini 4 Neon** against Claude Opus 5.5 | +0.6 s | 0.78 | 4 of 8 | 3 of 8 | [`records/pairs/neon_vs_opus`](records/pairs/neon_vs_opus) |
 | **Gemini 4 Neon** against Claude Sonnet 5.5 | +1.3 s | 0.53 | 4 of 8 | 3 of 8 | [`records/pairs/neon_vs_sonnet`](records/pairs/neon_vs_sonnet) |
+| **Gemini 4 Neon** against Qwen3.8-27B | +6.5 s | 0.06 | 6 of 8 | 3 of 8 | [`records/pairs/neon_vs_qwen38`](records/pairs/neon_vs_qwen38) |
+| **Gemini 4 Neon** against Qwen4-35B-A3B | +4.9 s | 0.28 | 4 of 8 | 3 of 8 | [`records/pairs/neon_vs_qwen4`](records/pairs/neon_vs_qwen4) |
 | **Gemini 4 Neon** against Claude Haiku 5.5 | +2.3 s | 0.50 | 5 of 8 | 4 of 8 | [`records/pairs/neon_vs_haiku`](records/pairs/neon_vs_haiku) |
 | **Gemini 4 Neon** against Fixed rules | +3.0 s | 0.30 | 0 of 8 | 1 of 8 | [`records/neon_vs_rules`](records/neon_vs_rules) |
 | **Gemini 4 Neon** against gpt-oss-20b | +8.9 s | 0.03 | 7 of 8 | 1 of 8 | [`records/pairs/gptoss_vs_neon`](records/pairs/gptoss_vs_neon) |
-| **Claude Opus 5.5** against Qwen3.8-27B | +4.1 s | 0.12 | 5 of 8 | 3 of 8 | [`records/pairs/opus_vs_qwen38`](records/pairs/opus_vs_qwen38) |
 | **Claude Opus 5.5** against Claude Sonnet 5.5 | +1.1 s | 0.38 | 5 of 8 | 2 of 8 | [`records/pairs/opus_vs_sonnet`](records/pairs/opus_vs_sonnet) |
+| **Claude Opus 5.5** against Qwen3.8-27B | +4.1 s | 0.12 | 5 of 8 | 3 of 8 | [`records/pairs/opus_vs_qwen38`](records/pairs/opus_vs_qwen38) |
 | **Claude Opus 5.5** against Qwen4-35B-A3B | +1.7 s | 0.60 | 4 of 8 | 0 of 8 | [`records/pairs/opus_vs_qwen4`](records/pairs/opus_vs_qwen4) |
 | **Claude Opus 5.5** against Claude Haiku 5.5 | +1.3 s | 0.31 | 4 of 8 | 3 of 8 | [`records/pairs/haiku_vs_opus`](records/pairs/haiku_vs_opus) |
 | **Claude Opus 5.5** against Fixed rules | +1.7 s | 0.56 | 3 of 8 | 4 of 8 | [`records/opus_vs_rules`](records/opus_vs_rules) |
 | **Claude Opus 5.5** against gpt-oss-20b | +9.1 s | 0.03 | 7 of 8 | 2 of 8 | [`records/pairs/gptoss_vs_opus`](records/pairs/gptoss_vs_opus) |
 | **Claude Sonnet 5.5** against Qwen3.8-27B | +2.3 s | 0.38 | 6 of 8 | 5 of 8 | [`records/pairs/qwen38_vs_sonnet`](records/pairs/qwen38_vs_sonnet) |
-| **Qwen3.8-27B** against Qwen4-35B-A3B | +1.4 s | 0.56 | 5 of 8 | 5 of 8 | [`records/match3_qwen_quad12`](records/match3_qwen_quad12) |
-| **Qwen3.8-27B** against Claude Haiku 5.5 | +1.9 s | 0.38 | 5 of 8 | 5 of 8 | [`records/pairs/haiku_vs_qwen38`](records/pairs/haiku_vs_qwen38) |
-| **Qwen3.8-27B** against Fixed rules | +7.1 s | 0.08 | 5 of 8 | 2 of 8 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
-| **Qwen3.8-27B** against gpt-oss-20b | +7.0 s | 0.05 | 4 of 8 | 0 of 8 | [`records/pairs/gptoss_vs_qwen38`](records/pairs/gptoss_vs_qwen38) |
 | **Claude Sonnet 5.5** against Qwen4-35B-A3B | +0.1 s | 0.97 | 3 of 8 | 5 of 8 | [`records/pairs/qwen4_vs_sonnet`](records/pairs/qwen4_vs_sonnet) |
 | **Claude Sonnet 5.5** against Claude Haiku 5.5 | +1.9 s | 0.50 | 6 of 8 | 6 of 8 | [`records/pairs/haiku_vs_sonnet`](records/pairs/haiku_vs_sonnet) |
 | **Claude Sonnet 5.5** against Fixed rules | +4.2 s | 0.25 | 3 of 8 | 5 of 8 | [`records/sonnet_vs_rules`](records/sonnet_vs_rules) |
 | **Claude Sonnet 5.5** against gpt-oss-20b | +1.6 s | 0.75 | 7 of 8 | 6 of 8 | [`records/pairs/gptoss_vs_sonnet`](records/pairs/gptoss_vs_sonnet) |
+| **Qwen3.8-27B** against Qwen4-35B-A3B | +1.4 s | 0.56 | 5 of 8 | 5 of 8 | [`records/match3_qwen_quad12`](records/match3_qwen_quad12) |
+| **Qwen3.8-27B** against Claude Haiku 5.5 | +1.9 s | 0.38 | 5 of 8 | 5 of 8 | [`records/pairs/haiku_vs_qwen38`](records/pairs/haiku_vs_qwen38) |
+| **Qwen3.8-27B** against Fixed rules | +7.1 s | 0.08 | 5 of 8 | 2 of 8 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
+| **Qwen3.8-27B** against gpt-oss-20b | +7.0 s | 0.05 | 4 of 8 | 0 of 8 | [`records/pairs/gptoss_vs_qwen38`](records/pairs/gptoss_vs_qwen38) |
 | **Qwen4-35B-A3B** against Claude Haiku 5.5 | +1.5 s | 0.50 | 7 of 8 | 6 of 8 | [`records/pairs/haiku_vs_qwen4`](records/pairs/haiku_vs_qwen4) |
 | **Qwen4-35B-A3B** against Fixed rules | +5.5 s | 0.16 | 2 of 8 | 1 of 8 | [`records/qwen4_vs_rules`](records/qwen4_vs_rules) |
 | **Qwen4-35B-A3B** against gpt-oss-20b | +1.1 s | 0.75 | 4 of 8 | 5 of 8 | [`records/pairs/gptoss_vs_qwen4`](records/pairs/gptoss_vs_qwen4) |
