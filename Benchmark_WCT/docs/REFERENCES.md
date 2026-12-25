@@ -6,9 +6,13 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 ## Controllers and motions
 
+<a id="holosoma2025"></a>Amazon FAR, et al. (2025) *Holosoma*. Software. Available at: [github.com/amazon-far/holosoma](https://github.com/amazon-far/holosoma) (Accessed: 25 December 2026).<br><sub>Used for a cerebellum on the board, its FastSAC walking policy.</sub>
+
 <a id="liao2026"></a>Liao, Q., Shao, Y., Long, J., Zakka, K., Horowitz, R., Abbeel, P. and Sreenath, K. (2026) 'SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model', *Conference on Robot Learning (CoRL 2026)*. arXiv:2610.28480. Available at: [arxiv.org/abs/2610.28480](https://arxiv.org/abs/2610.28480).<br><sub>Used for the code that Super Visual Mimic builds on.</sub>
 
 <a id="liu2026"></a>Liu, Y., You, H., Yu, X., Yu, E.Y., Ji, Y., Zhang, S., Fan, C. and Abraham, I. (2026) 'Super Visual Mimic: Learning Perceptive Humanoid Control in Hours', arXiv:2612.23596. Available at: [arxiv.org/abs/2612.23596](https://arxiv.org/abs/2612.23596).<br><sub>Used for the training code and the network of our two cerebellums, and the released policy beside them on the board.</sub>
+
+<a id="luo2025"></a>Luo, Z. et al. (2025) 'SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control', arXiv:2511.07820. Available at: [arxiv.org/abs/2511.07820](https://arxiv.org/abs/2511.07820).<br><sub>Used for a cerebellum on the board, its motion tracker with the planner.</sub>
 
 <a id="wu2026"></a>Wu, Z., Huang, X., Yang, L., Zhang, Y., Chen, X., Abbeel, P., Duan, R., Kanazawa, A., Sferrazza, C., Shi, G. and Liu, C.K. (2026) 'Perceptive Humanoid Parkour: Chaining Dynamic Human Skills via Motion Matching', *Robotics: Science and Systems (RSS 2026)*. arXiv:2602.15827. Available at: [arxiv.org/abs/2602.15827](https://arxiv.org/abs/2602.15827).<br><sub>Used for the motions our cerebellums learned from, and the motion matcher that made the turns on the spot.</sub>
 

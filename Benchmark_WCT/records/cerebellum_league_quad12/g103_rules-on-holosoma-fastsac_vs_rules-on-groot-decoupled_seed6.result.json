@@ -1,0 +1,108 @@
+{
+ "label": "g103_rules-on-holosoma-fastsac_vs_rules-on-groot-decoupled_seed6",
+ "field": "wct",
+ "track": "global",
+ "index": 103,
+ "chaser": "rules-on-holosoma-fastsac",
+ "evader": "rules-on-groot-decoupled",
+ "seed": 6,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "holosoma-fastsac",
+   "policy": "policies/holosoma_fastsac",
+   "moves": "data/holosoma_fastsac/quad12/moves.json",
+   "doors": "data/holosoma_fastsac/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "groot-decoupled",
+   "policy": "policies/groot_decoupled",
+   "moves": "data/groot_decoupled/quad12/moves.json",
+   "doors": "data/groot_decoupled/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 6,
+  "players": {
+   "chaser": "rules-on-holosoma-fastsac",
+   "evader": "rules-on-groot-decoupled"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.4,
+   5.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    1.53,
+    4.53,
+    0.79
+   ],
+   "evader": [
+    3.85,
+    5.05,
+    0.75
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.23,
+   "evader": 0.66
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 126,
+    "brake": 4,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 6.64
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 1.23
+ }
+}

@@ -5,6 +5,8 @@
 | `fetch_svm.py` | fetches Super Visual Mimic's compiled G1 model, released policy and source at pinned commits into `third_party/svm/`, each file checked |
 | `g1.py`, `svm.py` | the G1 of that model in our own scenes; the policy at its controls at 50 Hz, with its depth image ray-cast in closed form; several robots in one world, each seeing the others |
 | `check_svm.py` | accepts our port against the authors' recorded states, then measures the policy on their clips |
+| `guests.py` | controllers of other makers behind the same fifteen commands (`policies/`: those whose `meta.json` names a `family`), each shown the robot as its maker shows it, with its own motor gains |
+| `check_guest.py` | what a controller makes of each command, alone on a flat floor: speeds, turning rates, falls, changes of command |
 | `camera.py` | the picture of a robot's own camera, for the onboard RGB camera track: ray-cast in closed form, no OpenGL |
 | `terrain.py` | the floor map of an arena: where a robot can stand, the platforms and their edges |
 | `navigate.py` | the driver: plans the way on the floor map, chooses walking or running, lines up and crosses platforms |

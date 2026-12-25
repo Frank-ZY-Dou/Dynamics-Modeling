@@ -120,7 +120,9 @@ bash tools/check.sh                                                             
 ## Enter a cerebellum
 
 **1. Export the policy** for the same robot, camera and command set as [`policy/`](policy): `policy.onnx` and `meta.json`, as Super Visual
-Mimic's exporter writes them. It must turn on the spot (commands 12 and 13): the driver relies on it.
+Mimic's exporter writes them. It should turn on the spot (commands 12 and 13): without that the driver has to walk its robot round every corner. A controller that is
+built otherwise, with other inputs, gains or files, comes in through a pilot of its own in [`humanoid/guests.py`](humanoid/guests.py), which shows it the robot as its
+maker does: those of GR00T, Holosoma and Perceptive Humanoid Parkour are there to copy from.
 
 **2. Measure it** in version 4 of the 12 m Quad: its moves, the crossings its driver can prove, then the reference games, 64 without walls and 64 with
 them (these scripts take version 3 unless told):

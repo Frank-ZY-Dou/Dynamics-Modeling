@@ -17,6 +17,11 @@
 | `neon_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Gemini 4 Neon at medium effort, against the fixed rules; `moves-robust-s2` | 16 |
 | `gptoss_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | gpt-oss-20b at `reasoning_effort` medium, open weights served by vLLM, against the fixed rules; `moves-robust-s2` | 16 |
 | `pairs/` | brains, in version 4 of the 12 m Quad | a folder `<A>_vs_<B>/` for every two brains, each with the settings of its reference match; both robots under `moves-robust-s2`. With match 3 and the reference matches these are the cells of [who beats whom](../LEADERBOARD.md#who-beats-whom) | 16 each |
+| `cerebellum_league.json` | cerebellums, in World Chase Tag's five arenas | six cerebellums, everyone against everyone under the fixed rules, from the board's 8 starts: outcomes only, one line a game; every game can be played again | 1,200 |
+| `cerebellum_league_quad12/` | cerebellums, in version 4 of the 12 m Quad | the games of the league in that arena that are not in `cerebellums_fixed_rules_quad12/`, whole | 192 |
+| `neon_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | Gemini 4 Neon at medium effort, against the fixed rules; `moves-robust-s2` | 16 |
+| `gptoss_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | gpt-oss-20b at `reasoning_effort` medium, open weights served by vLLM, against the fixed rules; `moves-robust-s2` | 16 |
+| `pairs/` | brains, in version 4 of the 12 m Quad | a folder `<A>_vs_<B>/` for every two brains, each with the settings of its reference match; both robots under `moves-robust-s2`. With match 3 and the reference matches these are the cells of [who beats whom](../LEADERBOARD.md#who-beats-whom) | 16 each |
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
 | `cerebellums_fixed_rules_quad12/` | cerebellums, in version 4 of the 12 m Quad | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_quad8/` | cerebellums, in the 8 m Quad | the same three, the same way | 48 |
@@ -34,7 +39,7 @@
 | `exam_fresh/` | brains, in version 4 of the 12 m Quad | a folder `<BRAIN>_vs_rules/` for every brain that has taken the exam again from 16 starts that the board does not use, the same settings | 32 each |
 | `exam_fresh/mpc_vs_qwen4/` | brains, in version 4 of the 12 m Quad | the MPC brain and Qwen4-35B-A3B against each other from the same 16 starts, both on `moves-robust-s2`; Qwen4 with the settings of its exam. An additional match, not a cell of the board | 32 |
 | `human_scale_fresh/` | cerebellums, measured by people, in version 4 of the 12 m Quad | the same three, and four people for scale, from 8 such starts: outcomes only | 1,680 |
-| `human_scale/` | cerebellums, measured by people, in World Chase Tag's five arenas | the three cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 8,400 |
+| `human_scale/` | cerebellums, measured by people, in World Chase Tag's five arenas | the six cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 12,000 |
 | `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | Gemini 4 Neon, Qwen3.8-27B, Qwen4-35B-A3B, Claude Sonnet 5.5, gpt-oss-20b, Claude Opus 5.5, Claude Haiku 5.5, the MPC brain and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every model holds its games as in the matches: result, decisions with every reply, calls, states | 256 |
 | `human_scale_brains_again/` | brains, the same | Qwen3.8-27B and Qwen4-35B-A3B a second time, on other machines: how far a score moves from run to run | 64 |
 

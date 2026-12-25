@@ -1,0 +1,121 @@
+{
+ "label": "g93_rules-on-php-student_vs_rules-on-released_seed0",
+ "field": "wct",
+ "track": "global",
+ "index": 93,
+ "chaser": "rules-on-php-student",
+ "evader": "rules-on-released",
+ "seed": 0,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "php-student",
+   "policy": "policies/php_student",
+   "moves": "data/php_student/quad12/moves.json",
+   "doors": "data/php_student/quad12/doors.json",
+   "spot_turns": false
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/quad12/moves.json",
+   "doors": "data/released_policy/quad12/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 0,
+  "players": {
+   "chaser": "rules-on-php-student",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.8,
+   0.4
+  ],
+  "outcome": "evader fell",
+  "seconds": 5.92,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.57,
+    0.65,
+    0.76
+   ],
+   "evader": [
+    -6.68,
+    1.05,
+    0.12
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "ltb_south"
+   ],
+   "evader": [
+    "wall_w"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.22,
+   "evader": 0.24
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.15
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 1,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "get away",
+    "events": [
+     {
+      "step": 221,
+      "what": "stuck",
+      "where": [
+       -1.0324582548402805,
+       0.47713376086514764
+      ]
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.52
+ }
+}

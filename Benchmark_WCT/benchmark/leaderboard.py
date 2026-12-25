@@ -114,16 +114,20 @@ def cards_of_cerebellums(entered):
     if duel is None:
         return made
     games, first, me = scoring.load(ROOT / duel["records"]), bodies[0], lambda c: f"rules-on-{c['play']}"
-    strict = json.loads((ROOT / "records/strict.json").read_text())[Path(duel["records"]).name]
+    line = json.loads((ROOT / "records/strict.json").read_text())
+    whole = entered.get("league", {}).get("whole")          # the controllers that came later met the reference cerebellum in the league
+    more = scoring.load(ROOT / whole) if whole else {}
+    strict = {**line[Path(duel["records"]).name], **(line[Path(whole).name] if whole else {})}
+    of_duel, games = set(games), {**games, **more}
     scale = {e["cerebellum"]: e["both"]["human"] for e in json.loads((ROOT / entered["human_scale"]["records"] / "human_scale.json").read_text())["entrants"] if e["brain"] == "rules"}
     for c in bodies:
         if c is first:
             records = f"{c['data']}/{head}"
             facts = baseline(records, REFERENCE_SEEDS, arenas[head]["file"].removesuffix("_walls"))["walls"][3]
         else:
-            records = duel["records"]
+            records = duel["records"] if any(me(c) in k for k in of_duel) else whole
             facts = scoring.profile([g for k, g in games.items() if k[:2] == (me(c), me(first))], [g for k, g in games.items() if k[:2] == (me(first), me(c))])
-        if "card" not in c or not facts["chases"]:
+        if "card" not in c or not facts["chases"] or c["play"] not in scale:
             continue
         mine = [strict[r["label"]]["out"][role] is None for k, r in games.items() for role, who in zip(("chaser", "evader"), k) if who == me(c)]
         score = {k: v for k, v in scoring.card(facts).items() if k in ("overall", "chase", "run", "footing")}
@@ -181,6 +185,59 @@ def head_to_head(entered):
     rating = scoring.ratings({pair: more for pair, more in margins.items() if rated.issuperset(pair)}, ZERO)
     waiting = sorted(set(met) - rated, key=lambda n: -scoring.mean(cells[n, b]["more"] for b in met[n]))
     return list(rating) + waiting, cells, rating
+
+
+def league(entered):
+    """Cerebellum against cerebellum in World Chase Tag's own arenas, the fixed rules steering both robots: records/cerebellum_league.json, one line a game.
+
+    Only those that have met all the others in every arena.  -> (names, best first; {(a, b): {more, p, gaps, time, chases}}, every pair from both sides, over all arenas at once;
+    {name: rating}, counted from the reference cerebellum, the first one entered; {name: (low, high, share of the draws in which it leads)}; {name: (chase, run)}; {arena: {name: margin}}; those who wait)"""
+    told, play = json.loads((ROOT / entered["league"]["records"]).read_text()), {c["play"]: n for n, c in entered["cerebellums"].items()}
+    games = {(play[c], play[e], (arena, seed)): {"summary": {"outcome": how, "seconds": t}} for arena, some in told.items() for c, e, seed, how, t in some}
+    count = {n: sum(n in k[:2] for k in games) for n in play.values()}
+    names = [n for n in play.values() if count[n] == max(count.values())]
+    games = {k: g for k, g in games.items() if k[0] in names and k[1] in names}
+    zero, cells = next(iter(entered["cerebellums"])), {}
+    for a, b in combinations(names, 2):
+        _, more, p = scoring.longer(games, a, b)
+        gaps = scoring.by_start(games, a, b)
+        for x, y, sign in ((a, b, 1), (b, a, -1)):
+            mine = [g for k, g in games.items() if k[:2] == (x, y)]
+            cells[x, y] = {"more": sign * more, "p": p, "gaps": {s: sign * g for s, g in gaps.items()}, "time": scoring.mean(map(scoring.free, mine)), "chases": len(mine)}
+    half = {q: c for q, c in cells.items() if names.index(q[0]) < names.index(q[1])}
+    rating = scoring.ratings({q: c["more"] for q, c in half.items()}, zero)
+    parts = scoring.abilities({q: c["time"] for q, c in cells.items()}, zero)[1]
+    where = {arena: {n: q["margin"] for n, q in scoring.profiles({k: g for k, g in games.items() if k[2][0] == arena}).items()} for arena in told}
+    return list(rating), cells, rating, scoring.spread({q: c["gaps"] for q, c in half.items()}, zero=zero), parts, where, [n for n in play.values() if n not in names]
+
+
+def league_lines(entered):
+    """The league as tables: who beats whom, and where."""
+    names, cells, rating, firm, parts, where, waiting = league(entered)
+    bodies, arenas, zero = entered["cerebellums"], entered["arenas"], next(iter(entered["cerebellums"]))
+    title, code = lambda n: bodies[n]["card"]["title"], lambda n: bodies[n]["card"]["code"]
+    lines = ["### Who beats whom: cerebellum against cerebellum", "",
+             f"The fixed rules steer both robots and each runs under its own cerebellum, so only the bodies differ. Every pair meets from the board's 8 starts in {len(where)} arenas of World Chase Tag, both ways, "
+             f"{2 * next(iter(cells.values()))['chases']} chases a pair.", "",
+             "| | cerebellum | " + " | ".join(code(n) for n in names) + " | rating | as chaser | as evader |", "|---|---|" + ":---:|" * len(names) + "---|---|---|"]
+    for a in names:
+        row = []
+        for b in names:
+            c = cells.get((a, b))
+            row.append("" if c is None else "⬜ 0.0" if abs(c["more"]) < 0.05 else f"{'🟩' if c['more'] > 0 else '🟥'} " + (f"**{signed(c['more'])}**" if c["p"] <= 0.05 else signed(c["more"])))
+        lines.append(f"| {code(a)} | **{title(a)}** | " + " | ".join(row) + (" | 0 | 0 | 0 |" if a == zero else f" | **{signed(rating[a])} s**<br><sub>{signed(firm[a][0])} to {signed(firm[a][1])}</sub> | {signed(parts[a][0])} s | {signed(parts[a][1])} s |"))
+    lead = sorted(names, key=lambda n: -firm[n][2])[:2]
+    lines += ["", f"Row against column: how many seconds longer the row stayed free than it let the other. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05. Rating: seconds stronger than {title(zero)}, from all pairs at once "
+              f"([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the {len(next(iter(cells.values()))['gaps'])} starts were drawn again. Of such draws " + ", ".join(f"{title(n)} leads {100 * firm[n][2]:.0f} %" for n in lead) + "."]
+    if waiting:
+        lines += ["", f"Not in the table yet, because it has not met everyone everywhere: {', '.join(title(n) for n in waiting)}."]
+    lines += ["", "It depends on the arena. Seconds that each stays free longer than it lets the others, on average over the others:", "",
+              "| cerebellum | " + " | ".join(arenas[a]["name"] for a in where) + " |", "|---|" + "---|" * len(where)]
+    for n in names:
+        lines.append(f"| **{title(n)}** | " + " | ".join(("**%s s**" if round(where[a][n], 1) == round(max(where[a].values()), 1) else "%s s") % signed(where[a][n]) for a in where) + " |")
+    e = entered["league"]
+    return lines + ["", f"Played {e['played']}. Records: [`{e['records']}`]({e['records']}), one line a game, each of which can be played again; the games of the {arenas[next(iter(where))]['name']} whole, state by state: "
+                    f"[`{e['whole']}`]({e['whole']}) and [`records/cerebellums_fixed_rules_quad12`](records/cerebellums_fixed_rules_quad12).", ""]
 
 
 GRID = "<!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->", "<!-- end of who beats whom -->"
@@ -579,9 +636,12 @@ def tables(entered):
         lines[at:at] = ["### The cerebellums' cards", "", picture(made, "cards_cerebellums.webp"), "",
                         f"The brains' exam with the layers exchanged: the fixed rules steer both robots, and every cerebellum meets {reference}, 8 chases in each role in the arena "
                         f"{arenas[head]['name']}, so {reference} has 50 by construction. Inside the line: the share of its {made[0]['facts']['games']} games in that arena in which it never stepped over the "
-                        "boundary. Super Visual Mimic runs as its authors released it and was not trained for tag; the other two were trained with its code. "
+                        "boundary. Moves-robust S2 and Walls-clean S4 were trained for this benchmark; the others run as their makers released them and were not trained for tag. "
                         "[What each score means](docs/SCORING.md#the-card).", "",
                         "| cerebellum | overall | chase | run | on its feet | inside the line | human scale |", "|---|---|---|---|---|---|---|"]
+        if entered.get("league"):
+            lines[at:at] = league_lines(entered)
+            at += len(league_lines(entered))
         lines[at + 8:at + 8] = [f"| **{c['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {c['footing']} | {c['line']} | {c['human']} |" for c in made] + [""]
     for name, c in cerebellums.items():
         folder, stem = held(c, head)
@@ -651,6 +711,7 @@ def other_starts(entered, arenas):
     fresh = {key: {(g["chaser"], g["evader"], g["seed"]): g for g in told[f"fresh_{key}"]} for key in arenas if f"fresh_{key}" in told}
     starts, games = {len({k[2] for k in g}) for g in fresh.values()}, {len(g) for g in fresh.values()}
     (starts,), (games,) = starts, games
+    names = {n: words for n, words in names.items() if all(any(n in k[:2] for k in g) for g in fresh.values())}          # those that have played there
     lines = ["", "### On starts that the board does not use", "",
              "The board's games start from the seeds 0 to 7, which everybody knows. From seed 1000 on the evader starts anywhere on the floor that has room and lies far enough from the "
              f"chaser, drawn by the seed (`--from-seed 1000`). The same round robin from {starts} such starts, {games} games an arena: every cerebellum's margin there, and in brackets on the "

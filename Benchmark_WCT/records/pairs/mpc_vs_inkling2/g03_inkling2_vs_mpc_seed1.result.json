@@ -1,0 +1,145 @@
+{
+ "label": "g03_inkling2_vs_mpc_seed1",
+ "field": "wct",
+ "track": "global",
+ "index": 3,
+ "chaser": "inkling2",
+ "evader": "mpc",
+ "seed": 1,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+ "brain": {
+  "chaser": "inkling2",
+  "evader": "mpc"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {
+  "chaser": {
+   "model": "Inkling-2-Mini",
+   "effort": "medium",
+   "answered": 58,
+   "not_answered": 2,
+   "seconds": 6002.7,
+   "median_seconds": 63.24,
+   "usage": {
+    "input_tokens": 231608,
+    "output_tokens": 326961,
+    "thinking_tokens": 325595
+   }
+  }
+ },
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "inkling2",
+   "evader": "mpc"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.8,
+   1.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 2,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.11,
+    1.35,
+    0.72
+   ],
+   "evader": [
+    -5.73,
+    3.22,
+    0.73
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "tcn_plank",
+    "tcn_rim_n"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.05,
+   "evader": 0.88
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 5,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 469,
+    "brake": 1,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 6015.12,
+   "evader": 18.05
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 1,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "line up",
+    "events": [
+     {
+      "step": 790,
+      "what": "door",
+      "where": "ltb_top E"
+     },
+     {
+      "step": 1291,
+      "what": "missed",
+      "where": [
+       0.5,
+       0.36,
+       -2.26
+      ]
+     },
+     {
+      "step": 1450,
+      "what": "door",
+      "where": "ltb_top E"
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.0
+ }
+}

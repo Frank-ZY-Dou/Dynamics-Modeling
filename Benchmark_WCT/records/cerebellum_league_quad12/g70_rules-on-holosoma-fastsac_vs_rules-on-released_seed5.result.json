@@ -1,0 +1,127 @@
+{
+ "label": "g70_rules-on-holosoma-fastsac_vs_rules-on-released_seed5",
+ "field": "wct",
+ "track": "global",
+ "index": 70,
+ "chaser": "rules-on-holosoma-fastsac",
+ "evader": "rules-on-released",
+ "seed": 5,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "holosoma-fastsac",
+   "policy": "policies/holosoma_fastsac",
+   "moves": "data/holosoma_fastsac/quad12/moves.json",
+   "doors": "data/holosoma_fastsac/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/quad12/moves.json",
+   "doors": "data/released_policy/quad12/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 5,
+  "players": {
+   "chaser": "rules-on-holosoma-fastsac",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.6,
+   5.6
+  ],
+  "outcome": "evader fell",
+  "seconds": 14.08,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.42,
+    2.55,
+    0.79
+   ],
+   "evader": [
+    -6.84,
+    5.82,
+    0.14
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "wall_w"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.76,
+   "evader": 1.05
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.7
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 2
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "get away",
+    "events": [
+     {
+      "step": 434,
+      "what": "stuck",
+      "where": [
+       -6.117205074909067,
+       6.349688966463831
+      ]
+     },
+     {
+      "step": 629,
+      "what": "stuck",
+      "where": [
+       -6.498488520604189,
+       6.4150916958941835
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 1.04
+ }
+}

@@ -106,7 +106,7 @@ measured the same way, with World Chase Tag's own plan of it as the guide
 and again a front line to go round; there 20 to 31 of 64 chases end in a tag. The two courts are played as this
 benchmark's chase, not by the rules of their sports, and in the parkour park nothing is climbed: the robots go round
 its frames and under its monkey bars. The brains have met in version 4 of the 12 m Quad, and the Claude models before that
-in version 3. The three cerebellums have met in every arena, the fixed rules on both sides and each robot under its own, 48
+in version 3. The first three cerebellums have met in every arena, the fixed rules on both sides and each robot under its own, 48
 games an arena. Wins are evaders caught as chaser and escapes as evader ([Scoring](SCORING.md)):
 
 | cerebellum | WCT Quad: wins, own falls | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 | Kabaddi court | Kho-kho field | Parkour park | RoboMaster 2022 Battlefield |

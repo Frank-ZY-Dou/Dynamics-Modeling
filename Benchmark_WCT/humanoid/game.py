@@ -124,7 +124,7 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     release, moves, spot_turns, proven = both(release), both(moves), both(spot_turns), both(proven)
     world, _ = svm.build(release[CHASER], arena, (CHASER, EVADER), "training")
     for name in (CHASER, EVADER):                 # the same robot and camera for every policy (svm.Release checks it)
-        world.pilots[name].policy = release[name].policy
+        world.hand_over(name, release[name])
     parts, pipes = terrain.arena(world.model, (CHASER, EVADER))
     walled = any(name.startswith(agents.WALL) for name in parts)
     bounds = terrain.extent(world.model)          # half the area's length and width: 6 m and 6 m in the World Chase Tag arena

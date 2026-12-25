@@ -18,23 +18,24 @@ running its own, it is measured alone under the reference brain, and it is measu
 
 ## Who beats whom
 
-| | brain | NEO | OPU | SON | Q38 | GEM | QW4 | HAI | RUL | OSS | NEM | INK | MPC | PLN | won | rating |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| NEO | **Gemini 4 Neon** |  | 🟩 +0.6 | 🟩 +1.3 | 🟩 +6.5 | · | 🟩 +4.9 | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | · | · | · | · | 7 of 7 | **+6.1 s**<br><sub>+1.9 to +10.6</sub> |
-| OPU | **Claude Opus 5.5** | 🟥 −0.6 |  | 🟩 +1.1 | 🟩 +4.1 | · | 🟩 +1.7 | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | · | · | · | · | 6 of 7 | **+4.9 s**<br><sub>+1.4 to +8.1</sub> |
-| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | 🟥 −1.1 |  | 🟩 +2.3 | · | 🟩 +0.1 | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | · | · | · | · | 5 of 7 | **+3.6 s**<br><sub>−1.1 to +8.6</sub> |
-| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | 🟥 −4.1 | 🟥 −2.3 |  | · | 🟩 +1.4 | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | · | · | · | · | 4 of 7 | **+3.2 s**<br><sub>+0.2 to +6.2</sub> |
-| GEM | **Gemma 4 26B A4B** | · | · | · | · |  | · | · | 🟩 +3.4 | 🟩 +2.4 | · | · | · | 🟥 −3.9 | 2 of 3 | **+2.5 s**<br><sub>−2.0 to +7.8</sub> |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | 🟥 −1.7 | 🟥 −0.1 | 🟥 −1.4 | · |  | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | · | 🟩 +6.4 | · | · | 4 of 8 | **+2.4 s**<br><sub>−1.7 to +6.9</sub> |
-| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | 🟥 −1.3 | 🟥 −1.9 | 🟥 −1.9 | · | 🟥 −1.5 |  | 🟩 +3.3 | 🟥 −2.6 | · | · | · | · | 1 of 7 | **+1.6 s**<br><sub>−2.3 to +5.3</sub> |
-| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −3.4 | 🟥 −5.5 | 🟥 −3.3 |  | 🟩 +5.4 | 🟩 +7.5 | 🟩 +2.6 | 🟥 **−10.9** | 🟥 −1.9 | 3 of 12 | 0 |
-| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 −1.6 | 🟥 −7.0 | 🟥 −2.4 | 🟥 −1.1 | 🟩 +2.6 | 🟥 −5.4 |  | 🟩 +7.2 | 🟩 +4.4 | · | · | 3 of 10 | **−0.8 s**<br><sub>−4.1 to +2.9</sub> |
-| NEM | **Nemotron 3 Nano 30B A3B** | · | · | · | · | · | · | · | 🟥 −7.5 | 🟥 −7.2 |  | 🟩 +6.4 | · | · | 1 of 3 | **−4.9 s**<br><sub>−10.4 to +0.2</sub> |
-| INK | **Inkling 2 Mini** | · | · | · | · | · | 🟥 −6.4 | · | 🟥 −2.6 | 🟥 −4.4 | 🟥 −6.4 |  | · | · | 0 of 4 | **−5.8 s**<br><sub>−10.4 to −0.6</sub> |
-| MPC | **MPC brain** | · | · | · | · | · | · | · | 🟩 **+10.9** | · | · | · |  | · | 1 of 1 | not yet |
-| PLN | **Planner** | · | · | · | · | 🟩 +3.9 | · | · | 🟩 +1.9 | · | · | · | · |  | 2 of 2 | not yet |
+| | brain | NEO | OPU | PLN | MPC | SON | Q38 | QW4 | GEM | HAI | RUL | OSS | MIN | INK | NEM | won | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
+| NEO | **Gemini 4 Neon** |  | 🟩 +0.6 | · | · | 🟩 +1.3 | 🟩 +6.5 | 🟩 +4.9 | · | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | · | · | · | 7 of 7 | **+6.5 s**<br><sub>+2.6 to +10.7</sub> |
+| OPU | **Claude Opus 5.5** | 🟥 −0.6 |  | · | · | 🟩 +1.1 | 🟩 +4.1 | 🟩 +1.7 | · | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | · | · | · | 6 of 7 | **+5.3 s**<br><sub>+2.2 to +8.3</sub> |
+| PLN | **Planner** | · | · |  | 🟥 −0.1 | · | · | · | 🟩 +3.9 | · | 🟩 +1.9 | 🟩 **+9.1** | 🟩 **+10.2** | 🟩 **+10.5** | 🟩 +8.5 | 6 of 7 | **+5.3 s**<br><sub>+1.5 to +9.5</sub> |
+| MPC | **MPC brain** | · | · | 🟩 +0.1 |  | · | · | · | · | · | 🟩 **+10.9** | 🟥 −1.3 | · | 🟩 **+6.8** | 🟩 **+12.8** | 4 of 5 | **+5.0 s**<br><sub>+1.7 to +8.5</sub> |
+| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | 🟥 −1.1 | · | · |  | 🟩 +2.3 | 🟩 +0.1 | · | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | · | · | · | 5 of 7 | **+4.0 s**<br><sub>−0.4 to +8.8</sub> |
+| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | 🟥 −4.1 | · | · | 🟥 −2.3 |  | 🟩 +1.4 | · | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | · | · | · | 4 of 7 | **+3.6 s**<br><sub>+0.9 to +6.4</sub> |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | 🟥 −1.7 | · | · | 🟥 −0.1 | 🟥 −1.4 |  | · | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | · | 🟩 +6.4 | · | 4 of 8 | **+2.9 s**<br><sub>−1.1 to +7.1</sub> |
+| GEM | **Gemma 4 26B A4B** | · | · | 🟥 −3.9 | · | · | · | · |  | · | 🟩 +3.4 | 🟩 +2.4 | · | · | · | 2 of 3 | **+2.4 s**<br><sub>−1.8 to +7.3</sub> |
+| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | 🟥 −1.3 | · | · | 🟥 −1.9 | 🟥 −1.9 | 🟥 −1.5 | · |  | 🟩 +3.3 | 🟥 −2.6 | · | · | · | 1 of 7 | **+2.0 s**<br><sub>−1.5 to +5.4</sub> |
+| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.7 | 🟥 −1.9 | 🟥 **−10.9** | 🟥 −4.2 | 🟥 −7.1 | 🟥 −5.5 | 🟥 −3.4 | 🟥 −3.3 |  | 🟩 +5.4 | 🟩 +3.1 | 🟩 +2.6 | 🟩 +7.5 | 4 of 13 | 0 |
+| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 **−9.1** | 🟩 +1.3 | 🟥 −1.6 | 🟥 −7.0 | 🟥 −1.1 | 🟥 −2.4 | 🟩 +2.6 | 🟥 −5.4 |  | 🟩 +6.2 | 🟩 +4.4 | 🟩 +7.2 | 5 of 13 | **+0.0 s**<br><sub>−2.8 to +3.1</sub> |
+| MIN | **Ministral 3 14B Reasoning** | · | · | 🟥 **−10.2** | · | · | · | · | · | · | 🟥 −3.1 | 🟥 −6.2 |  | · | · | 0 of 3 | **−4.7 s**<br><sub>−7.1 to −2.0</sub> |
+| INK | **Inkling 2 Mini** | · | · | 🟥 **−10.5** | 🟥 **−6.8** | · | · | 🟥 −6.4 | · | · | 🟥 −2.6 | 🟥 −4.4 | · |  | 🟥 −6.4 | 0 of 6 | **−4.8 s**<br><sub>−8.7 to −0.5</sub> |
+| NEM | **Nemotron 3 Nano 30B A3B** | · | · | 🟥 −8.5 | 🟥 **−12.8** | · | · | · | · | · | 🟥 −7.5 | 🟥 −7.2 | · | 🟩 +6.4 |  | 1 of 5 | **−4.8 s**<br><sub>−8.5 to −0.6</sub> |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet; not yet: rated once it has met 3 others. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 87 %, Claude Opus 5.5 leads 12 %, Gemma 4 26B A4B leads 1 %. 39 of 78 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 73 %, Planner leads 10 %, MPC brain leads 9 %. 49 of 91 pairs played.
 
 ### Chasing and evading, apart
 
@@ -42,39 +43,41 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 
 **Chasing.** How many seconds the brain of the row takes to catch that of the column, on average. Less is better.
 
-| | brain | NEO | OPU | RUL | QW4 | OSS | Q38 | NEM | SON | HAI | GEM | INK | MPC | PLN | caught | average chase time | chase |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
-| NEO | **Gemini 4 Neon** |  | 🟥 27.1 | 🟩 20.3 | 🟩 20.1 | 🟩 19.7 | 🟩 23.1 | · | ⬜ 26.2 | ⬜ 25.3 | · | · | · | · | 38 of 56 | 23.1 s | **+2.1 s** |
-| OPU | **Claude Opus 5.5** | 🟥 27.7 |  | 🟩 24.0 | 🟩 23.3 | 🟩 20.9 | 🟩 24.9 | · | 🟥 27.3 | 🟥 27.4 | · | · | · | · | 38 of 56 | 25.1 s | **+0.1 s** |
-| RUL | **Fixed rules** | 🟩 23.3 | ⬜ 25.8 |  | ⬜ 26.7 | 🟩 19.7 | 🟥 28.5 | 🟩 18.5 | 🟥 28.1 | ⬜ 26.5 | 🟥 29.3 | 🟩 23.4 | 🟥 28.8 | 🟥 27.7 | 62 of 96 | 25.5 s | **+0.0 s** |
-| QW4 | **Qwen4-35B-A3B** | 🟩 25.0 | ⬜ 25.1 | 🟩 21.2 |  | ⬜ 26.0 | 🟥 29.2 | · | ⬜ 26.3 | 🟥 28.3 | · | 🟩 21.2 | · | · | 35 of 64 | 25.3 s | **−0.2 s** |
-| OSS | **gpt-oss-20b** | 🟥 28.6 | 🟥 29.9 | ⬜ 25.2 | 🟥 27.1 |  | 🟥 27.7 | 🟩 16.6 | 🟥 28.9 | 🟩 23.4 | 🟥 27.2 | 🟩 25.0 | · | · | 34 of 80 | 26.0 s | **−1.0 s** |
-| Q38 | **Qwen3.8-27B** | 🟥 29.6 | 🟥 29.0 | 🟩 21.4 | 🟥 27.8 | 🟩 20.7 |  | · | 🟥 28.6 | ⬜ 26.8 | · | · | · | · | 27 of 56 | 26.3 s | **−1.0 s** |
-| NEM | **Nemotron 3 Nano 30B A3B** | · | · | ⬜ 26.0 | · | 🟩 23.8 | · |  | · | · | · | 🟩 21.9 | · | · | 9 of 24 | 23.9 s | **−1.6 s** |
-| SON | **Claude Sonnet 5.5** | 🟥 27.6 | 🟥 28.4 | 🟩 23.9 | ⬜ 26.2 | 🟥 27.3 | ⬜ 26.3 | · |  | 🟥 27.4 | · | · | · | · | 20 of 56 | 26.7 s | **−1.6 s** |
-| HAI | **Claude Haiku 5.5** | 🟥 27.6 | 🟥 28.7 | 🟩 23.1 | 🟥 29.8 | ⬜ 26.1 | 🟥 28.7 | · | 🟥 29.3 |  | · | · | · | · | 23 of 56 | 27.6 s | **−2.3 s** |
-| GEM | **Gemma 4 26B A4B** | · | · | ⬜ 25.9 | · | 🟩 24.8 | · | · | · | · |  | · | · | 🟥 28.7 | 10 of 24 | 26.5 s | **−2.9 s** |
-| INK | **Inkling 2 Mini** | · | · | ⬜ 26.0 | 🟥 27.5 | 🟥 29.4 | · | 🟥 28.3 | · | · | · |  | · | · | 8 of 32 | 27.8 s | **−5.6 s** |
-| MPC | **MPC brain** | · | · | 🟩 17.9 | · | · | · | · | · | · | · | · |  | · | 7 of 8 | 17.9 s | not yet |
-| PLN | **Planner** | · | · | ⬜ 25.8 | · | · | · | · | · | · | 🟩 24.8 | · | · |  | 8 of 16 | 25.3 s | not yet |
+| | brain | NEO | PLN | OPU | QW4 | MPC | RUL | NEM | Q38 | OSS | SON | HAI | GEM | INK | MIN | caught | average chase time | chase |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| NEO | **Gemini 4 Neon** |  | · | 🟥 27.1 | 🟩 20.1 | · | 🟩 20.3 | · | 🟩 23.1 | 🟩 19.7 | ⬜ 26.2 | ⬜ 25.3 | · | · | · | 38 of 56 | 23.1 s | **+2.9 s** |
+| PLN | **Planner** | · |  | · | · | 🟥 28.6 | ⬜ 25.8 | 🟩 15.1 | · | 🟩 20.9 | · | · | 🟩 24.8 | 🟩 19.5 | 🟩 19.7 | 39 of 56 | 22.1 s | **+1.8 s** |
+| OPU | **Claude Opus 5.5** | 🟥 27.7 | · |  | 🟩 23.3 | · | 🟩 24.0 | · | 🟩 24.9 | 🟩 20.9 | 🟥 27.3 | 🟥 27.4 | · | · | · | 38 of 56 | 25.1 s | **+0.8 s** |
+| QW4 | **Qwen4-35B-A3B** | 🟩 25.0 | · | ⬜ 25.1 |  | · | 🟩 21.2 | · | 🟥 29.2 | ⬜ 26.0 | ⬜ 26.3 | 🟥 28.3 | · | 🟩 21.2 | · | 35 of 64 | 25.3 s | **+0.5 s** |
+| MPC | **MPC brain** | · | 🟥 28.5 | · | · |  | 🟩 17.9 | 🟩 16.8 | · | 🟥 27.1 | · | · | · | 🟩 22.8 | · | 29 of 40 | 22.6 s | **+0.4 s** |
+| RUL | **Fixed rules** | 🟩 23.3 | 🟥 27.7 | ⬜ 25.8 | ⬜ 26.7 | 🟥 28.8 |  | 🟩 18.5 | 🟥 28.5 | 🟩 19.7 | 🟥 28.1 | ⬜ 26.5 | 🟥 29.3 | 🟩 23.4 | ⬜ 26.9 | 66 of 104 | 25.6 s | **+0.0 s** |
+| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟩 23.7 | · | · | 🟥 29.6 | ⬜ 26.0 |  | · | 🟩 23.8 | · | · | · | 🟩 21.9 | · | 14 of 40 | 25.0 s | **−0.1 s** |
+| Q38 | **Qwen3.8-27B** | 🟥 29.6 | · | 🟥 29.0 | 🟥 27.8 | · | 🟩 21.4 | · |  | 🟩 20.7 | 🟥 28.6 | ⬜ 26.8 | · | · | · | 27 of 56 | 26.3 s | **−0.2 s** |
+| OSS | **gpt-oss-20b** | 🟥 28.6 | 🟥 30.0 | 🟥 29.9 | 🟥 27.1 | ⬜ 25.8 | ⬜ 25.2 | 🟩 16.6 | 🟥 27.7 |  | 🟥 28.9 | 🟩 23.4 | 🟥 27.2 | 🟩 25.0 | 🟩 23.1 | 44 of 104 | 26.0 s | **−0.4 s** |
+| SON | **Claude Sonnet 5.5** | 🟥 27.6 | · | 🟥 28.4 | ⬜ 26.2 | · | 🟩 23.9 | · | ⬜ 26.3 | 🟥 27.3 |  | 🟥 27.4 | · | · | · | 20 of 56 | 26.7 s | **−0.8 s** |
+| HAI | **Claude Haiku 5.5** | 🟥 27.6 | · | 🟥 28.7 | 🟥 29.8 | · | 🟩 23.1 | · | 🟥 28.7 | ⬜ 26.1 | 🟥 29.3 |  | · | · | · | 23 of 56 | 27.6 s | **−1.5 s** |
+| GEM | **Gemma 4 26B A4B** | · | 🟥 28.7 | · | · | · | ⬜ 25.9 | · | · | 🟩 24.8 | · | · |  | · | · | 10 of 24 | 26.5 s | **−1.9 s** |
+| INK | **Inkling 2 Mini** | · | 🟥 30.0 | · | 🟥 27.5 | 🟥 29.6 | ⬜ 26.0 | 🟥 28.3 | · | 🟥 29.4 | · | · | · |  | · | 10 of 48 | 28.5 s | **−4.2 s** |
+| MIN | **Ministral 3 14B Reasoning** | · | 🟥 29.9 | · | · | · | 🟥 30.0 | · | · | 🟥 29.3 | · | · | · | · |  | 2 of 24 | 29.7 s | **−5.2 s** |
 
 **Evading.** How many seconds the brain of the row stays free from that of the column, on average. More is better.
 
-| | brain | GEM | SON | OPU | Q38 | HAI | NEO | QW4 | OSS | RUL | INK | NEM | MPC | PLN | escaped | average time free | run |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
-| GEM | **Gemma 4 26B A4B** |  | · | · | · | · | · | · | 🟩 27.2 | 🟩 29.3 | · | · | · | 🟥 24.8 | 13 of 24 | 27.1 s | **+5.4 s** |
-| SON | **Claude Sonnet 5.5** | · |  | 🟩 27.3 | 🟩 28.6 | 🟩 29.3 | ⬜ 26.2 | ⬜ 26.3 | 🟩 28.9 | 🟩 28.1 | · | · | · | · | 30 of 56 | 27.8 s | **+5.2 s** |
-| OPU | **Claude Opus 5.5** | · | 🟩 28.4 |  | 🟩 29.0 | 🟩 28.7 | 🟩 27.1 | ⬜ 25.1 | 🟩 29.9 | ⬜ 25.8 | · | · | · | · | 31 of 56 | 27.7 s | **+4.9 s** |
-| Q38 | **Qwen3.8-27B** | · | ⬜ 26.3 | 🟥 24.9 |  | 🟩 28.7 | 🟥 23.1 | 🟩 29.2 | 🟩 27.7 | 🟩 28.5 | · | · | · | · | 30 of 56 | 26.9 s | **+4.2 s** |
-| HAI | **Claude Haiku 5.5** | · | 🟩 27.4 | 🟩 27.4 | ⬜ 26.8 |  | ⬜ 25.3 | 🟩 28.3 | 🟥 23.4 | ⬜ 26.5 | · | · | · | · | 28 of 56 | 26.4 s | **+3.9 s** |
-| NEO | **Gemini 4 Neon** | · | 🟩 27.6 | 🟩 27.7 | 🟩 29.6 | 🟩 27.6 |  | 🟥 25.0 | 🟩 28.6 | 🟥 23.3 | · | · | · | · | 30 of 56 | 27.1 s | **+3.9 s** |
-| QW4 | **Qwen4-35B-A3B** | · | ⬜ 26.2 | 🟥 23.3 | 🟩 27.8 | 🟩 29.8 | 🟥 20.1 |  | 🟩 27.1 | ⬜ 26.7 | 🟩 27.5 | · | · | · | 32 of 64 | 26.1 s | **+2.6 s** |
-| OSS | **gpt-oss-20b** | 🟥 24.8 | 🟩 27.3 | 🟥 20.9 | 🟥 20.7 | ⬜ 26.1 | 🟥 19.7 | ⬜ 26.0 |  | 🟥 19.7 | 🟩 29.4 | 🟥 23.8 | · | · | 34 of 80 | 23.8 s | **+0.2 s** |
-| RUL | **Fixed rules** | ⬜ 25.9 | 🟥 23.9 | 🟥 24.0 | 🟥 21.4 | 🟥 23.1 | 🟥 20.3 | 🟥 21.2 | ⬜ 25.2 |  | ⬜ 26.0 | ⬜ 26.0 | 🟥 17.9 | ⬜ 25.8 | 43 of 96 | 23.4 s | **+0.0 s** |
-| INK | **Inkling 2 Mini** | · | · | · | · | · | · | 🟥 21.2 | 🟥 25.0 | 🟥 23.4 |  | 🟥 21.9 | · | · | 13 of 32 | 22.9 s | **−0.1 s** |
-| NEM | **Nemotron 3 Nano 30B A3B** | · | · | · | · | · | · | · | 🟥 16.6 | 🟥 18.5 | 🟩 28.3 |  | · | · | 9 of 24 | 21.1 s | **−3.4 s** |
-| MPC | **MPC brain** | · | · | · | · | · | · | · | · | 🟩 28.8 | · | · |  | · | 5 of 8 | 28.8 s | not yet |
-| PLN | **Planner** | 🟩 28.7 | · | · | · | · | · | · | · | 🟩 27.7 | · | · | · |  | 7 of 16 | 28.2 s | not yet |
+| | brain | SON | MPC | OPU | GEM | Q38 | HAI | NEO | PLN | QW4 | MIN | OSS | RUL | INK | NEM | escaped | average time free | run |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| SON | **Claude Sonnet 5.5** |  | · | 🟩 27.3 | · | 🟩 28.6 | 🟩 29.3 | ⬜ 26.2 | · | ⬜ 26.3 | · | 🟩 28.9 | 🟩 28.1 | · | · | 30 of 56 | 27.8 s | **+4.8 s** |
+| MPC | **MPC brain** | · |  | · | · | · | · | · | 🟩 28.6 | · | · | ⬜ 25.8 | 🟩 28.8 | 🟩 29.6 | 🟩 29.6 | 25 of 40 | 28.5 s | **+4.6 s** |
+| OPU | **Claude Opus 5.5** | 🟩 28.4 | · |  | · | 🟩 29.0 | 🟩 28.7 | 🟩 27.1 | · | ⬜ 25.1 | · | 🟩 29.9 | ⬜ 25.8 | · | · | 31 of 56 | 27.7 s | **+4.5 s** |
+| GEM | **Gemma 4 26B A4B** | · | · | · |  | · | · | · | 🟥 24.8 | · | · | 🟩 27.2 | 🟩 29.3 | · | · | 13 of 24 | 27.1 s | **+4.3 s** |
+| Q38 | **Qwen3.8-27B** | ⬜ 26.3 | · | 🟥 24.9 | · |  | 🟩 28.7 | 🟥 23.1 | · | 🟩 29.2 | · | 🟩 27.7 | 🟩 28.5 | · | · | 30 of 56 | 26.9 s | **+3.8 s** |
+| HAI | **Claude Haiku 5.5** | 🟩 27.4 | · | 🟩 27.4 | · | ⬜ 26.8 |  | ⬜ 25.3 | · | 🟩 28.3 | · | 🟥 23.4 | ⬜ 26.5 | · | · | 28 of 56 | 26.4 s | **+3.6 s** |
+| NEO | **Gemini 4 Neon** | 🟩 27.6 | · | 🟩 27.7 | · | 🟩 29.6 | 🟩 27.6 |  | · | 🟥 25.0 | · | 🟩 28.6 | 🟥 23.3 | · | · | 30 of 56 | 27.1 s | **+3.5 s** |
+| PLN | **Planner** | · | 🟩 28.5 | · | 🟩 28.7 | · | · | · |  | · | 🟩 29.9 | 🟩 30.0 | 🟩 27.7 | 🟩 30.0 | 🟥 23.7 | 37 of 56 | 28.3 s | **+3.4 s** |
+| QW4 | **Qwen4-35B-A3B** | ⬜ 26.2 | · | 🟥 23.3 | · | 🟩 27.8 | 🟩 29.8 | 🟥 20.1 | · |  | · | 🟩 27.1 | ⬜ 26.7 | 🟩 27.5 | · | 32 of 64 | 26.1 s | **+2.4 s** |
+| MIN | **Ministral 3 14B Reasoning** | · | · | · | · | · | · | · | 🟥 19.7 | · |  | 🟥 23.1 | ⬜ 26.9 | · | · | 9 of 24 | 23.2 s | **+0.4 s** |
+| OSS | **gpt-oss-20b** | 🟩 27.3 | 🟩 27.1 | 🟥 20.9 | 🟥 24.8 | 🟥 20.7 | ⬜ 26.1 | 🟥 19.7 | 🟥 20.9 | ⬜ 26.0 | 🟩 29.3 |  | 🟥 19.7 | 🟩 29.4 | 🟥 23.8 | 47 of 104 | 24.3 s | **+0.4 s** |
+| RUL | **Fixed rules** | 🟥 23.9 | 🟥 17.9 | 🟥 24.0 | ⬜ 25.9 | 🟥 21.4 | 🟥 23.1 | 🟥 20.3 | ⬜ 25.8 | 🟥 21.2 | 🟩 30.0 | ⬜ 25.2 |  | ⬜ 26.0 | ⬜ 26.0 | 51 of 104 | 23.9 s | **+0.0 s** |
+| INK | **Inkling 2 Mini** | · | 🟥 22.8 | · | · | · | · | · | 🟥 19.5 | 🟥 21.2 | · | 🟥 25.0 | 🟥 23.4 |  | 🟥 21.9 | 17 of 48 | 22.3 s | **−0.6 s** |
+| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟥 16.8 | · | · | · | · | · | 🟥 15.1 | · | · | 🟥 16.6 | 🟥 18.5 | 🟩 28.3 |  | 9 of 40 | 19.1 s | **−4.7 s** |
 
 ### Pair by pair
 
@@ -93,6 +96,17 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 | **Claude Opus 5.5** against Claude Haiku 5.5 | +1.3 s | 0.31 | 4 of 8 | 3 of 8 | [`records/pairs/haiku_vs_opus`](records/pairs/haiku_vs_opus) |
 | **Claude Opus 5.5** against Fixed rules | +1.7 s | 0.56 | 3 of 8 | 4 of 8 | [`records/opus_vs_rules`](records/opus_vs_rules) |
 | **Claude Opus 5.5** against gpt-oss-20b | +9.1 s | 0.03 | 7 of 8 | 2 of 8 | [`records/pairs/gptoss_vs_opus`](records/pairs/gptoss_vs_opus) |
+| **MPC brain** against Planner | +0.1 s | 0.97 | 4 of 8 | 3 of 8 | [`records/pairs/mpc_vs_search`](records/pairs/mpc_vs_search) |
+| **Planner** against Gemma 4 26B A4B | +3.9 s | 0.22 | 5 of 8 | 3 of 8 | [`records/pairs/gemma4_vs_search`](records/pairs/gemma4_vs_search) |
+| **Planner** against Fixed rules | +1.9 s | 0.50 | 2 of 8 | 5 of 8 | [`records/search_vs_rules`](records/search_vs_rules) |
+| **Planner** against gpt-oss-20b | +9.1 s | 0.02 | 7 of 8 | 1 of 8 | [`records/pairs/search_vs_gptoss`](records/pairs/search_vs_gptoss) |
+| **Planner** against Ministral 3 14B Reasoning | +10.2 s | 0.03 | 7 of 8 | 2 of 8 | [`records/pairs/ministral3_vs_search`](records/pairs/ministral3_vs_search) |
+| **Planner** against Inkling 2 Mini | +10.5 s | 0.03 | 8 of 8 | 2 of 8 | [`records/pairs/search_vs_inkling2`](records/pairs/search_vs_inkling2) |
+| **Planner** against Nemotron 3 Nano 30B A3B | +8.5 s | 0.07 | 5 of 8 | 0 of 8 | [`records/pairs/search_vs_nemotron3`](records/pairs/search_vs_nemotron3) |
+| **MPC brain** against Fixed rules | +10.9 s | 0.02 | 5 of 8 | 1 of 8 | [`records/mpc_vs_rules`](records/mpc_vs_rules) |
+| **gpt-oss-20b** against MPC brain | +1.3 s | 0.56 | 5 of 8 | 4 of 8 | [`records/pairs/mpc_vs_gptoss`](records/pairs/mpc_vs_gptoss) |
+| **MPC brain** against Inkling 2 Mini | +6.8 s | 0.03 | 6 of 8 | 2 of 8 | [`records/pairs/mpc_vs_inkling2`](records/pairs/mpc_vs_inkling2) |
+| **MPC brain** against Nemotron 3 Nano 30B A3B | +12.8 s | 0.01 | 6 of 8 | 0 of 8 | [`records/pairs/mpc_vs_nemotron3`](records/pairs/mpc_vs_nemotron3) |
 | **Claude Sonnet 5.5** against Qwen3.8-27B | +2.3 s | 0.38 | 6 of 8 | 5 of 8 | [`records/pairs/qwen38_vs_sonnet`](records/pairs/qwen38_vs_sonnet) |
 | **Claude Sonnet 5.5** against Qwen4-35B-A3B | +0.1 s | 0.97 | 3 of 8 | 5 of 8 | [`records/pairs/qwen4_vs_sonnet`](records/pairs/qwen4_vs_sonnet) |
 | **Claude Sonnet 5.5** against Claude Haiku 5.5 | +1.9 s | 0.50 | 6 of 8 | 6 of 8 | [`records/pairs/haiku_vs_sonnet`](records/pairs/haiku_vs_sonnet) |
@@ -102,22 +116,21 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 | **Qwen3.8-27B** against Claude Haiku 5.5 | +1.9 s | 0.38 | 5 of 8 | 5 of 8 | [`records/pairs/haiku_vs_qwen38`](records/pairs/haiku_vs_qwen38) |
 | **Qwen3.8-27B** against Fixed rules | +7.1 s | 0.08 | 5 of 8 | 2 of 8 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
 | **Qwen3.8-27B** against gpt-oss-20b | +7.0 s | 0.05 | 4 of 8 | 0 of 8 | [`records/pairs/gptoss_vs_qwen38`](records/pairs/gptoss_vs_qwen38) |
-| **Gemma 4 26B A4B** against Fixed rules | +3.4 s | 0.50 | 6 of 8 | 5 of 8 | [`records/gemma4_vs_rules`](records/gemma4_vs_rules) |
-| **Gemma 4 26B A4B** against gpt-oss-20b | +2.4 s | 0.38 | 4 of 8 | 4 of 8 | [`records/pairs/gemma4_vs_gptoss`](records/pairs/gemma4_vs_gptoss) |
-| **Planner** against Gemma 4 26B A4B | +3.9 s | 0.22 | 5 of 8 | 3 of 8 | [`records/pairs/gemma4_vs_search`](records/pairs/gemma4_vs_search) |
 | **Qwen4-35B-A3B** against Claude Haiku 5.5 | +1.5 s | 0.50 | 7 of 8 | 6 of 8 | [`records/pairs/haiku_vs_qwen4`](records/pairs/haiku_vs_qwen4) |
 | **Qwen4-35B-A3B** against Fixed rules | +5.5 s | 0.16 | 2 of 8 | 1 of 8 | [`records/qwen4_vs_rules`](records/qwen4_vs_rules) |
 | **Qwen4-35B-A3B** against gpt-oss-20b | +1.1 s | 0.75 | 4 of 8 | 5 of 8 | [`records/pairs/gptoss_vs_qwen4`](records/pairs/gptoss_vs_qwen4) |
 | **Qwen4-35B-A3B** against Inkling 2 Mini | +6.4 s | 0.12 | 6 of 8 | 1 of 8 | [`records/pairs/inkling2_vs_qwen4`](records/pairs/inkling2_vs_qwen4) |
+| **Gemma 4 26B A4B** against Fixed rules | +3.4 s | 0.50 | 6 of 8 | 5 of 8 | [`records/gemma4_vs_rules`](records/gemma4_vs_rules) |
+| **Gemma 4 26B A4B** against gpt-oss-20b | +2.4 s | 0.38 | 4 of 8 | 4 of 8 | [`records/pairs/gemma4_vs_gptoss`](records/pairs/gemma4_vs_gptoss) |
 | **Claude Haiku 5.5** against Fixed rules | +3.3 s | 0.31 | 2 of 8 | 3 of 8 | [`records/haiku_vs_rules`](records/haiku_vs_rules) |
 | **gpt-oss-20b** against Claude Haiku 5.5 | +2.6 s | 0.20 | 3 of 8 | 2 of 8 | [`records/pairs/gptoss_vs_haiku`](records/pairs/gptoss_vs_haiku) |
 | **Fixed rules** against gpt-oss-20b | +5.4 s | 0.32 | 4 of 8 | 2 of 8 | [`records/gptoss_vs_rules`](records/gptoss_vs_rules) |
-| **Fixed rules** against Nemotron 3 Nano 30B A3B | +7.5 s | 0.11 | 6 of 8 | 1 of 8 | [`records/nemotron3_vs_rules`](records/nemotron3_vs_rules) |
+| **Fixed rules** against Ministral 3 14B Reasoning | +3.1 s | 0.12 | 8 of 8 | 4 of 8 | [`records/ministral3_vs_rules`](records/ministral3_vs_rules) |
 | **Fixed rules** against Inkling 2 Mini | +2.6 s | 0.59 | 6 of 8 | 3 of 8 | [`records/inkling2_vs_rules`](records/inkling2_vs_rules) |
-| **MPC brain** against Fixed rules | +10.9 s | 0.02 | 5 of 8 | 1 of 8 | [`records/mpc_vs_rules`](records/mpc_vs_rules) |
-| **Planner** against Fixed rules | +1.9 s | 0.50 | 2 of 8 | 5 of 8 | [`records/search_vs_rules`](records/search_vs_rules) |
-| **gpt-oss-20b** against Nemotron 3 Nano 30B A3B | +7.2 s | 0.19 | 5 of 8 | 2 of 8 | [`records/pairs/nemotron3_vs_gptoss`](records/pairs/nemotron3_vs_gptoss) |
+| **Fixed rules** against Nemotron 3 Nano 30B A3B | +7.5 s | 0.11 | 6 of 8 | 1 of 8 | [`records/nemotron3_vs_rules`](records/nemotron3_vs_rules) |
+| **gpt-oss-20b** against Ministral 3 14B Reasoning | +6.2 s | 0.06 | 7 of 8 | 3 of 8 | [`records/pairs/ministral3_vs_gptoss`](records/pairs/ministral3_vs_gptoss) |
 | **gpt-oss-20b** against Inkling 2 Mini | +4.4 s | 0.38 | 6 of 8 | 5 of 8 | [`records/pairs/inkling2_vs_gptoss`](records/pairs/inkling2_vs_gptoss) |
+| **gpt-oss-20b** against Nemotron 3 Nano 30B A3B | +7.2 s | 0.19 | 5 of 8 | 2 of 8 | [`records/pairs/nemotron3_vs_gptoss`](records/pairs/nemotron3_vs_gptoss) |
 | **Nemotron 3 Nano 30B A3B** against Inkling 2 Mini | +6.4 s | 0.12 | 6 of 8 | 4 of 8 | [`records/pairs/nemotron3_vs_inkling2`](records/pairs/nemotron3_vs_inkling2) |
 
 ## How a chase is scored
@@ -132,9 +145,12 @@ How good is a robot at tag, measured by people? A win rate between robots says w
 
 | rank | cerebellum (low-level controller) | brain | human scale | as chaser | as evader | own falls | catches an athlete at | escapes an athlete at |
 |---|---|---|---|---|---|---|---|---|
-| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **10.0 % (8.7 to 11.3)** | 5.8 % (4.7 to 6.8) | 14.2 % (11.8 to 16.5) | 31 of 1,200 | 0.22 m/s | 0.75 m/s |
-| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **8.3 % (7.0 to 9.6)** | 6.2 % (5.2 to 7.3) | 10.4 % (8.1 to 12.6) | 19 of 1,200 | 0.24 m/s | 0.62 m/s |
-| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **0.3 % (-0.8 to 1.4)** | 1.7 % (1.1 to 2.2) | -1.1 % (-3.1 to 1.0) | 633 of 1,200 | 0.06 m/s | 0.25 m/s |
+| 1 | **GR00T decoupled** | Fixed rules (the reference brain) | **12.3 % (11.1 to 13.5)** | 12.7 % (12.0 to 13.5) | 11.9 % (9.6 to 14.1) | 2 of 1,200 | 0.49 m/s | 0.67 m/s |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **10.0 % (8.7 to 11.3)** | 5.8 % (4.7 to 6.8) | 14.2 % (11.8 to 16.5) | 31 of 1,200 | 0.22 m/s | 0.75 m/s |
+| 3 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **8.3 % (7.0 to 9.6)** | 6.2 % (5.2 to 7.3) | 10.4 % (8.1 to 12.6) | 19 of 1,200 | 0.24 m/s | 0.62 m/s |
+| 4 | **Holosoma FastSAC** | Fixed rules (the reference brain) | **7.5 % (6.5 to 8.6)** | 7.0 % (6.4 to 7.6) | 8.1 % (6.2 to 10.0) | 7 of 1,200 | 0.27 m/s | 0.55 m/s |
+| 5 | **PHP student** | Fixed rules (the reference brain) | **7.1 % (5.9 to 8.3)** | 4.3 % (3.5 to 5.1) | 10.0 % (7.7 to 12.2) | 117 of 1,200 | 0.16 m/s | 0.61 m/s |
+| 6 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **0.3 % (-0.8 to 1.4)** | 1.7 % (1.1 to 2.2) | -1.1 % (-3.1 to 1.0) | 633 of 1,200 | 0.06 m/s | 0.25 m/s |
 | – | *a jogger, 2.7 m/s* | the stand-in's | 72.3 % (71.0 to 73.6) | 72.5 % (70.1 to 74.8) | 72.2 % (70.4 to 73.9) | 0 of 1,200 | 2.77 m/s | 2.64 m/s |
 | – | *a person who only walks, 1.4 m/s* | the stand-in's | 36.1 % (35.4 to 36.7) | 32.8 % (32.1 to 33.5) | 39.3 % (38.1 to 40.5) | 0 of 1,200 | 1.25 m/s | 1.57 m/s |
 
@@ -142,8 +158,11 @@ The same games in the four numbers World Chase Tag gives for an athlete. Everybo
 
 | who | caught, as chaser | average chase time | escaped, as evader | average time free |
 |---|---|---|---|---|
+| **GR00T decoupled** | 152 of 600 (25 %) | 25.9 s | 226 of 600 (38 %) | 16.9 s |
 | **`wct_moves_robust_s2`** | 95 of 600 (16 %) | 27.3 s | 242 of 600 (40 %) | 17.3 s |
 | **`wct_walls_clean_s4`** | 96 of 600 (16 %) | 27.4 s | 217 of 600 (36 %) | 16.9 s |
+| **Holosoma FastSAC** | 95 of 600 (16 %) | 28.0 s | 201 of 600 (34 %) | 15.8 s |
+| **PHP student** | 75 of 600 (12 %) | 28.1 s | 211 of 600 (35 %) | 16.7 s |
 | **Super Visual Mimic, released policy** | 32 of 600 (5 %) | 29.3 s | 91 of 600 (15 %) | 11.6 s |
 | *a jogger, 2.7 m/s* | 516 of 600 (86 %) | 8.6 s | 507 of 600 (84 %) | 26.6 s |
 | *a person who only walks, 1.4 m/s* | 351 of 600 (58 %) | 17.9 s | 405 of 600 (68 %) | 22.8 s |
@@ -152,8 +171,11 @@ Arena by arena, both roles together:
 
 | cerebellum (low-level controller) | WCT Quad | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 |
 |---|---|---|---|---|---|
+| **GR00T decoupled** | 6 % | 26 % | 11 % | 6 % | 10 % |
 | **`wct_moves_robust_s2`** | 11 % | 10 % | 10 % | 6 % | 13 % |
 | **`wct_walls_clean_s4`** | 6 % | 10 % | 10 % | 5 % | 10 % |
+| **Holosoma FastSAC** | 5 % | 15 % | 6 % | 4 % | 7 % |
+| **PHP student** | 6 % | 2 % | 11 % | 6 % | 10 % |
 | **Super Visual Mimic, released policy** | -2 % | -3 % | 0 % | 1 % | 4 % |
 | *a jogger, 2.7 m/s* | 72 % | 82 % | 68 % | 70 % | 70 % |
 | *a person who only walks, 1.4 m/s* | 36 % | 40 % | 35 % | 34 % | 36 % |
@@ -224,6 +246,7 @@ Where every brain and every cerebellum on this page comes from.
 | **Gemma 4 26B A4B** | [Google](https://huggingface.co/google/gemma-4-26B-A4B-it) ([Gemma Team, 2026](docs/REFERENCES.md#gemma2026)), open weights `google/gemma-4-26B-A4B-it` at revision `4d7ae49`, served in BF16 on two NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | thinking on (`enable_thinking`), sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 64), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Planner** | this repository: [`humanoid/search.py`](humanoid/search.py), its settings chosen on 112 starts that are not scored, against the fixed rules | no model: solves the chase on the map as a game of two and follows the best line of play (`humanoid/search.py`); one CPU core |
 | **MPC brain** | this repository: [`examples/mpc_brain.py`](examples/mpc_brain.py) with the weights `examples/mpc_brain.npz`, trained on games in the 12 m Quad, mostly against the fixed rules, which are also the exam's opponent; the final networks were trained without games on the exam's seeds, but many training and tuning games began from the exam's eight starting positions | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core |
+| **Ministral 3 14B Reasoning** | [Mistral AI](https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512) ([Liu, A.H. et al., 2026](docs/REFERENCES.md#liu2026ministral)), open weights `mistralai/Ministral-3-14B-Reasoning-2512` at revision `5d85865`, served in BF16 on two NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as mistral-reasoning` | thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Fixed rules (the reference brain)** | this repository: [`humanoid/agents.py`](humanoid/agents.py) | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) |
 | **Seeker (the camera track's reference brain)** | this repository: [`benchmark/seeker.py`](benchmark/seeker.py) | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) |
 
@@ -232,6 +255,9 @@ Where every brain and every cerebellum on this page comes from.
 | **`wct_moves_robust_s2`** | `moves-robust-s2` | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | [`policy/`](policy) | Apache-2.0 |
 | **`wct_walls_clean_s4`** | `walls-clean-s4` | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4) | Apache-2.0 |
 | **Super Visual Mimic, released policy** | `released` | the authors of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)): the policy of their web demo, [supervisualmimic.github.io](https://github.com/SuperVisualMimic/supervisualmimic.github.io) at commit `1cbf225`, not changed here | fetched by `humanoid/fetch_svm.py` | Apache-2.0 |
+| **GR00T decoupled** | `groot-decoupled` | NVIDIA: [GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) at commit `1e1ec4f`, not changed | [`policies/groot_decoupled/`](policies/groot_decoupled) | NVIDIA Open Model License |
+| **Holosoma FastSAC** | `holosoma-fastsac` | Amazon FAR: [Holosoma](https://github.com/amazon-far/holosoma) ([Amazon FAR et al., 2025](docs/REFERENCES.md#holosoma2025)) at commit `efd7676`, not changed | [`policies/holosoma_fastsac/`](policies/holosoma_fastsac) | Apache-2.0 |
+| **PHP student** | `php-student` | the authors of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)): their release `student-assets-v1`, not changed | [`policies/php_student/`](policies/php_student) | Apache-2.0 |
 
 ## Brains
 
@@ -307,6 +333,9 @@ Every brain can play this one, offline or not: both roles against the reference 
 | Fixed rules (the reference brain) against itself | `wct_moves_robust_s2` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 6 of 8 (75 %) | 21.7 s | 2 of 8 (25 %) | 21.7 s | 0 | [`data/wct_moves_robust_s2/quad12`](data/wct_moves_robust_s2/quad12) |
 | Fixed rules (the reference brain) against itself | `wct_walls_clean_s4` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 8 (25 %) | 27.2 s | 6 of 8 (75 %) | 27.2 s | 0 | [`data/wct_walls_clean_s4/quad12`](data/wct_walls_clean_s4/quad12) |
 | Fixed rules (the reference brain) against itself | Super Visual Mimic, released policy | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 5 of 8 (62 %) | 15.4 s | 3 of 8 (38 %) | 15.4 s | 7 | [`data/released_policy/quad12`](data/released_policy/quad12) |
+| Fixed rules (the reference brain) against itself | GR00T decoupled | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 1 of 8 (12 %) | 28.4 s | 7 of 8 (88 %) | 28.4 s | 0 | [`data/groot_decoupled/quad12`](data/groot_decoupled/quad12) |
+| Fixed rules (the reference brain) against itself | Holosoma FastSAC | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 1 of 8 (12 %) | 29.2 s | 7 of 8 (88 %) | 29.2 s | 0 | [`data/holosoma_fastsac/quad12`](data/holosoma_fastsac/quad12) |
+| Fixed rules (the reference brain) against itself | PHP student | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 8 (25 %) | 26.0 s | 6 of 8 (75 %) | 26.0 s | 2 | [`data/php_student/quad12`](data/php_student/quad12) |
 | **Qwen4-35B-A3B** | `wct_moves_robust_s2` | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 7 of 8 (88 %) | 21.2 s | 2 of 8 (25 %) | 26.7 s | 0 | [`records/qwen4_vs_rules`](records/qwen4_vs_rules) |
 | **Qwen3.8-27B** | `wct_moves_robust_s2` | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 6 of 8 (75 %) | 21.4 s | 5 of 8 (62 %) | 28.5 s | 1 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
 | **Claude Haiku 5.5** | `wct_moves_robust_s2` | medium effort, no tools, one model call per answer | 5 of 8 (62 %) | 23.1 s | 2 of 8 (25 %) | 26.5 s | 3 | [`records/haiku_vs_rules`](records/haiku_vs_rules) |
@@ -319,10 +348,11 @@ Every brain can play this one, offline or not: both roles against the reference 
 | **Gemma 4 26B A4B** | `wct_moves_robust_s2` | thinking on (`enable_thinking`), sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 64), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 3 of 8 (38 %) | 25.9 s | 6 of 8 (75 %) | 29.3 s | 3 | [`records/gemma4_vs_rules`](records/gemma4_vs_rules) |
 | **Planner** | `wct_moves_robust_s2` | no model: solves the chase on the map as a game of two and follows the best line of play (`humanoid/search.py`); one CPU core | 3 of 8 (38 %) | 25.8 s | 2 of 8 (25 %) | 27.7 s | 0 | [`records/search_vs_rules`](records/search_vs_rules) |
 | **MPC brain** | `wct_moves_robust_s2` | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core | 7 of 8 (88 %) | 17.9 s | 5 of 8 (62 %) | 28.8 s | 0 | [`records/mpc_vs_rules`](records/mpc_vs_rules) |
+| **Ministral 3 14B Reasoning** | `wct_moves_robust_s2` | thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 0 of 8 (0 %) | 30.0 s | 4 of 8 (50 %) | 26.9 s | 3 | [`records/ministral3_vs_rules`](records/ministral3_vs_rules) |
 
 ### The brains' cards
 
-<p align="center"><img src="media/cards.webp" width="880" alt="MPC brain 68; Qwen3.8-27B 62; Qwen4-35B-A3B 59; Claude Sonnet 5.5 57; Gemma 4 26B A4B 56; Claude Haiku 5.5 56; Gemini 4 Neon 55; Planner 53; Claude Opus 5.5 53; Fixed rules 50; Inkling 2 Mini 46; gpt-oss-20b 41; Nemotron 3 Nano 30B A3B 38"></p>
+<p align="center"><img src="media/cards.webp" width="880" alt="MPC brain 68; Qwen3.8-27B 62; Qwen4-35B-A3B 59; Claude Sonnet 5.5 57; Gemma 4 26B A4B 56; Claude Haiku 5.5 56; Gemini 4 Neon 55; Planner 53; Claude Opus 5.5 53; Fixed rules 50; Inkling 2 Mini 46; Ministral 3 14B Reasoning 45; gpt-oss-20b 41; Nemotron 3 Nano 30B A3B 38"></p>
 
 The match above as scores of 100, one card a brain. Overall is the mean of chase and run: the fixed rules, whom everyone plays, have 50 by construction. [What each score means](docs/SCORING.md#the-card).
 
@@ -339,6 +369,7 @@ The match above as scores of 100, one card a brain. Overall is the mean of chase
 | **Claude Opus 5.5** | **53** | 20 | 86 | 8 | 100 | 94 |
 | **Fixed rules (the reference brain)** | **50** | 28 | 72 | 100 | 100 | 100 |
 | **Inkling 2 Mini** | **46** | 13 | 78 | 1 | 100 | 56 |
+| **Ministral 3 14B Reasoning** | **45** | 0 | 90 | 1 | 85 | 81 |
 | **gpt-oss-20b** | **41** | 16 | 66 | 3 | 100 | 94 |
 | **Nemotron 3 Nano 30B A3B** | **38** | 13 | 62 | 1 | 90 | 81 |
 | *stands still* | 21 | 0 | 42 | – | – | 100 |
@@ -365,6 +396,9 @@ Every brain can play this one, offline or not: both roles against the reference 
 
 | brain (high-level controller) | cerebellum (low-level controller) | settings | caught, as chaser | average chase time | escaped, as evader | average time free | own falls | records |
 |---|---|---|---|---|---|---|---|---|
+| **Ministral 3 14B Reasoning** | `wct_moves_robust_s2` | thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 3 of 8 (38 %) | 26.6 s | 0 of 8 (0 %) | 11.5 s | 2 | [`records/rgb_ministral3_vs_rules`](records/rgb_ministral3_vs_rules) |
+| **Inkling 2 Mini** | `wct_moves_robust_s2` | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 2 of 8 (25 %) | 27.1 s | 1 of 8 (12 %) | 17.2 s | 2 | [`records/rgb_inkling2_vs_rules`](records/rgb_inkling2_vs_rules) |
+| **Gemma 4 26B A4B** | `wct_moves_robust_s2` | thinking on (`enable_thinking`), sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 64), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 2 of 8 (25 %) | 25.9 s | 5 of 8 (62 %) | 26.5 s | 4 | [`records/rgb_gemma4_vs_rules`](records/rgb_gemma4_vs_rules) |
 | **Qwen4-35B-A3B** | `wct_moves_robust_s2` | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 1 of 8 (12 %) | 29.7 s | 1 of 8 (12 %) | 14.7 s | 3 | [`records/rgb_qwen4_vs_rules`](records/rgb_qwen4_vs_rules) |
 | **Qwen3.8-27B** | `wct_moves_robust_s2` | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 2 of 8 (25 %) | 27.9 s | 6 of 8 (75 %) | 24.4 s | 3 | [`records/rgb_qwen38_vs_rules`](records/rgb_qwen38_vs_rules) |
 | **Seeker (the camera track's reference brain)** | `wct_moves_robust_s2` | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) | 0 of 8 (0 %) | 30.0 s | 1 of 8 (12 %) | 14.6 s | 0 | [`records/rgb_seeker_vs_rules_quad12`](records/rgb_seeker_vs_rules_quad12) |
@@ -374,17 +408,48 @@ Every brain can play this one, offline or not: both roles against the reference 
 
 The low-level controllers. A cerebellum is measured in two ways: alone, with the reference brain on both sides, and against another cerebellum, each robot under its own and one brain on both sides.
 
+### Who beats whom: cerebellum against cerebellum
+
+The fixed rules steer both robots and each runs under its own cerebellum, so only the bodies differ. Every pair meets from the board's 8 starts in 5 arenas of World Chase Tag, both ways, 80 chases a pair.
+
+| | cerebellum | MOV | GRT | WAL | PHP | HOL | SVM | rating | as chaser | as evader |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| MOV | **Moves-robust S2** |  | ⬜ 0.0 | 🟥 −0.3 | 🟩 **+4.7** | 🟩 **+8.5** | 🟩 **+14.1** | 0 | 0 | 0 |
+| GRT | **GR00T decoupled** | ⬜ 0.0 |  | 🟩 +2.6 | 🟩 **+3.5** | 🟩 **+5.5** | 🟩 **+13.7** | **−0.3 s**<br><sub>−1.8 to +1.3</sub> | −2.4 s | +2.2 s |
+| WAL | **Walls-clean S4** | 🟩 +0.3 | 🟥 −2.6 |  | 🟩 **+4.4** | 🟩 **+2.7** | 🟩 **+15.8** | **−1.1 s**<br><sub>−2.7 to +0.6</sub> | −2.0 s | +0.9 s |
+| PHP | **PHP student** | 🟥 **−4.7** | 🟥 **−3.5** | 🟥 **−4.4** |  | 🟩 +2.7 | 🟩 **+11.9** | **−4.2 s**<br><sub>−6.4 to −2.0</sub> | −4.5 s | +0.4 s |
+| HOL | **Holosoma FastSAC** | 🟥 **−8.5** | 🟥 **−5.5** | 🟥 **−2.7** | 🟥 −2.7 |  | 🟩 **+10.4** | **−6.0 s**<br><sub>−7.7 to −4.3</sub> | −6.0 s | +0.0 s |
+| SVM | **Super Visual Mimic** | 🟥 **−14.1** | 🟥 **−13.7** | 🟥 **−15.8** | 🟥 **−11.9** | 🟥 **−10.4** |  | **−15.5 s**<br><sub>−18.0 to −13.0</sub> | −8.0 s | −7.5 s |
+
+Row against column: how many seconds longer the row stayed free than it let the other. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05. Rating: seconds stronger than Moves-robust S2, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 40 starts were drawn again. Of such draws Moves-robust S2 leads 62 %, GR00T decoupled leads 34 %.
+
+It depends on the arena. Seconds that each stays free longer than it lets the others, on average over the others:
+
+| cerebellum | WCT Quad | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 |
+|---|---|---|---|---|---|
+| **Moves-robust S2** | **+6.4 s** | +7.7 s | **+7.1 s** | +4.6 s | +1.3 s |
+| **GR00T decoupled** | +5.7 s | **+10.5 s** | +1.5 s | **+5.6 s** | +2.0 s |
+| **Walls-clean S4** | +5.4 s | +3.3 s | +3.8 s | **+5.6 s** | +2.5 s |
+| **PHP student** | −2.2 s | −7.4 s | +3.7 s | +2.9 s | **+5.0 s** |
+| **Holosoma FastSAC** | +2.1 s | +0.8 s | −3.0 s | −6.6 s | −2.4 s |
+| **Super Visual Mimic** | −17.4 s | −14.9 s | −13.1 s | −12.3 s | −8.3 s |
+
+Played 2026-12-25. Records: [`records/cerebellum_league.json`](records/cerebellum_league.json), one line a game, each of which can be played again; the games of the WCT Quad whole, state by state: [`records/cerebellum_league_quad12`](records/cerebellum_league_quad12) and [`records/cerebellums_fixed_rules_quad12`](records/cerebellums_fixed_rules_quad12).
+
 ### The cerebellums' cards
 
-<p align="center"><img src="media/cards_cerebellums.webp" width="880" alt="Walls-clean S4 51; Moves-robust S2 50; Super Visual Mimic 23"></p>
+<p align="center"><img src="media/cards_cerebellums.webp" width="880" alt="GR00T decoupled 53; Walls-clean S4 51; Moves-robust S2 50; Holosoma FastSAC 40; PHP student 30; Super Visual Mimic 23"></p>
 
-The brains' exam with the layers exchanged: the fixed rules steer both robots, and every cerebellum meets Moves-robust S2, 8 chases in each role in the arena WCT Quad, so Moves-robust S2 has 50 by construction. Inside the line: the share of its 32 games in that arena in which it never stepped over the boundary. Super Visual Mimic runs as its authors released it and was not trained for tag; the other two were trained with its code. [What each score means](docs/SCORING.md#the-card).
+The brains' exam with the layers exchanged: the fixed rules steer both robots, and every cerebellum meets Moves-robust S2, 8 chases in each role in the arena WCT Quad, so Moves-robust S2 has 50 by construction. Inside the line: the share of its 80 games in that arena in which it never stepped over the boundary. Moves-robust S2 and Walls-clean S4 were trained for this benchmark; the others run as their makers released them and were not trained for tag. [What each score means](docs/SCORING.md#the-card).
 
 | cerebellum | overall | chase | run | on its feet | inside the line | human scale |
 |---|---|---|---|---|---|---|
-| **Walls-clean S4** | **51** | 17 | 85 | 100 | 28 | 8 |
-| **Moves-robust S2** | **50** | 28 | 72 | 100 | 22 | 10 |
-| **Super Visual Mimic** | **23** | 0 | 46 | 19 | 0 | 0 |
+| **GR00T decoupled** | **53** | 13 | 94 | 100 | 22 | 12 |
+| **Walls-clean S4** | **51** | 17 | 85 | 100 | 14 | 8 |
+| **Moves-robust S2** | **50** | 28 | 72 | 100 | 12 | 10 |
+| **Holosoma FastSAC** | **40** | 6 | 73 | 100 | 32 | 8 |
+| **PHP student** | **30** | 0 | 60 | 100 | 38 | 7 |
+| **Super Visual Mimic** | **23** | 0 | 46 | 19 | 1 | 0 |
 
 ### Each cerebellum under the reference brain
 
@@ -395,6 +460,9 @@ The fixed rules on both sides, both robots under the same cerebellum, the chaser
 | **`wct_moves_robust_s2`** | `moves-robust-s2` | Super Visual Mimic's network retrained for this arena, with turns on the spot ([model card](policy/MODEL_CARD.md)) | 32 / 3 of 64 | 39 / 1 of 64 | 3 of 26 | [`policy/`](policy) |
 | **`wct_walls_clean_s4`** | `walls-clean-s4` | the same network trained on clips with walls beside the way, without randomized motor gains and pushes ([model card](policies/wct_walls_clean_s4/MODEL_CARD.md)) | 41 / 0 of 64 | 32 / 0 of 64 | 0 of 23 | [`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4) |
 | **Super Visual Mimic, released policy** | `released` | as its authors released it; it does not turn on the spot | 16 / 5 of 64 | 7 / 56 of 64 | 0 of 22 | fetched by `humanoid/fetch_svm.py` |
+| **GR00T decoupled** | `groot-decoupled` | the decoupled whole-body control of GR00T N1.5 and N1.6 for legs and waist, blind, with the arms held still ([model card](policies/groot_decoupled/MODEL_CARD.md)) | 8 / 0 of 64 | 8 / 0 of 64 | 0 of 10 | [`policies/groot_decoupled/`](policies/groot_decoupled) |
+| **Holosoma FastSAC** | `holosoma-fastsac` | Amazon FAR's walking policy for the G1, told a speed and a turning rate, blind ([model card](policies/holosoma_fastsac/MODEL_CARD.md)) | 7 / 0 of 64 | 8 / 0 of 64 | 0 of 1 | [`policies/holosoma_fastsac/`](policies/holosoma_fastsac) |
+| **PHP student** | `php-student` | the depth student of Perceptive Humanoid Parkour, as its authors released it: steps, climbs and runs; it does not turn on the spot ([model card](policies/php_student/MODEL_CARD.md)) | 9 / 5 of 64 | 11 / 13 of 64 | 0 of 22 | [`policies/php_student/`](policies/php_student) |
 
 The same in the arena **WCT 8 m Quad** (`--arena quad8`):
 
@@ -403,6 +471,9 @@ The same in the arena **WCT 8 m Quad** (`--arena quad8`):
 | **`wct_moves_robust_s2`** | 55 / 2 of 64 | 50 / 6 of 64 | 0 of 15 |
 | **`wct_walls_clean_s4`** | 48 / 0 of 64 | 47 / 1 of 64 | 0 of 16 |
 | **Super Visual Mimic, released policy** | 24 / 11 of 64 | 0 / 64 of 64 | 0 of 15 |
+| **GR00T decoupled** | 57 / 0 of 64 | 57 / 0 of 64 | 0 of 11 |
+| **Holosoma FastSAC** | 44 / 0 of 64 | 42 / 0 of 64 | 0 of 7 |
+| **PHP student** | 55 / 5 of 64 | 6 / 26 of 64 | 0 of 13 |
 
 The same in the arena **WCT Backyard, 2021** (`--arena wct2021`):
 
@@ -411,6 +482,9 @@ The same in the arena **WCT Backyard, 2021** (`--arena wct2021`):
 | **`wct_moves_robust_s2`** | 30 / 6 of 64 | 41 / 4 of 64 | 1 of 8 |
 | **`wct_walls_clean_s4`** | 48 / 0 of 64 | 48 / 0 of 64 | 0 of 12 |
 | **Super Visual Mimic, released policy** | 29 / 4 of 64 | 4 / 60 of 64 | 0 of 9 |
+| **GR00T decoupled** | 49 / 0 of 64 | 48 / 0 of 64 | 0 of 2 |
+| **Holosoma FastSAC** | 8 / 0 of 64 | 8 / 0 of 64 | – |
+| **PHP student** | 33 / 0 of 64 | 33 / 2 of 64 | 0 of 8 |
 
 The same in the arena **WCT 2 arena, 2017** (`--arena wct2017`):
 
@@ -419,6 +493,9 @@ The same in the arena **WCT 2 arena, 2017** (`--arena wct2017`):
 | **`wct_moves_robust_s2`** | 32 / 1 of 64 | 35 / 3 of 64 | 3 of 14 |
 | **`wct_walls_clean_s4`** | 41 / 2 of 64 | 34 / 0 of 64 | 2 of 18 |
 | **Super Visual Mimic, released policy** | 28 / 7 of 64 | 19 / 42 of 64 | 0 of 10 |
+| **GR00T decoupled** | 58 / 0 of 64 | 59 / 0 of 64 | 0 of 5 |
+| **Holosoma FastSAC** | 12 / 0 of 64 | 12 / 0 of 64 | – |
+| **PHP student** | 46 / 1 of 64 | 40 / 0 of 64 | 0 of 13 |
 
 The same in the arena **WCT arena, 2016** (`--arena wct2016`):
 
@@ -427,6 +504,9 @@ The same in the arena **WCT arena, 2016** (`--arena wct2016`):
 | **`wct_moves_robust_s2`** | 31 / 3 of 64 | 20 / 5 of 64 | 5 of 16 |
 | **`wct_walls_clean_s4`** | 21 / 1 of 64 | 20 / 3 of 64 | 1 of 16 |
 | **Super Visual Mimic, released policy** | 25 / 4 of 64 | 7 / 40 of 64 | 0 of 13 |
+| **GR00T decoupled** | 22 / 0 of 64 | 23 / 0 of 64 | 0 of 3 |
+| **Holosoma FastSAC** | 18 / 0 of 64 | 18 / 0 of 64 | – |
+| **PHP student** | 24 / 1 of 64 | 29 / 3 of 64 | 0 of 11 |
 
 The same in the arena **Kabaddi court** (`--arena kabaddi`):
 
@@ -435,6 +515,9 @@ The same in the arena **Kabaddi court** (`--arena kabaddi`):
 | **`wct_moves_robust_s2`** | 30 / 2 of 64 | 28 / 8 of 64 | – |
 | **`wct_walls_clean_s4`** | 31 / 0 of 64 | 21 / 1 of 64 | – |
 | **Super Visual Mimic, released policy** | 27 / 0 of 64 | 17 / 46 of 64 | – |
+| **GR00T decoupled** | – | – | – |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
 
 The same in the arena **Kho-kho field** (`--arena khokho`):
 
@@ -443,6 +526,9 @@ The same in the arena **Kho-kho field** (`--arena khokho`):
 | **`wct_moves_robust_s2`** | 17 / 2 of 64 | 17 / 7 of 64 | – |
 | **`wct_walls_clean_s4`** | 18 / 4 of 64 | 8 / 3 of 64 | – |
 | **Super Visual Mimic, released policy** | 16 / 1 of 64 | 13 / 36 of 64 | – |
+| **GR00T decoupled** | – | – | – |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
 
 The same in the arena **Parkour park** (`--arena parkour`):
 
@@ -451,6 +537,9 @@ The same in the arena **Parkour park** (`--arena parkour`):
 | **`wct_moves_robust_s2`** | 20 / 6 of 64 | 15 / 3 of 64 | – |
 | **`wct_walls_clean_s4`** | 15 / 3 of 64 | 10 / 2 of 64 | – |
 | **Super Visual Mimic, released policy** | 16 / 16 of 64 | 14 / 47 of 64 | – |
+| **GR00T decoupled** | – | – | – |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
 
 The same in the arena **RoboMaster 2022 Battlefield** (`--arena rmua2022`):
 
@@ -459,6 +548,9 @@ The same in the arena **RoboMaster 2022 Battlefield** (`--arena rmua2022`):
 | **`wct_moves_robust_s2`** | 54 / 5 of 64 | 54 / 5 of 64 | – |
 | **`wct_walls_clean_s4`** | 62 / 0 of 64 | 62 / 0 of 64 | – |
 | **Super Visual Mimic, released policy** | 22 / 41 of 64 | 22 / 41 of 64 | – |
+| **GR00T decoupled** | – | – | – |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
 
 The same in the arena **WCT Quad, version 3** (`--arena quad`):
 
@@ -467,6 +559,9 @@ The same in the arena **WCT Quad, version 3** (`--arena quad`):
 | **`wct_moves_robust_s2`** | 26 / 0 of 64 | 31 / 1 of 64 | 3 of 23 |
 | **`wct_walls_clean_s4`** | 35 / 1 of 64 | 38 / 0 of 64 | 2 of 22 |
 | **Super Visual Mimic, released policy** | 19 / 11 of 64 | 7 / 50 of 64 | 0 of 21 |
+| **GR00T decoupled** | – | – | – |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
 
 ### Cerebellum match 6: cerebellum against cerebellum, arena WCT Quad
 

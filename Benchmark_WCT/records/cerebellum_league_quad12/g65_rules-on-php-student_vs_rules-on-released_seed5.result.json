@@ -1,0 +1,139 @@
+{
+ "label": "g65_rules-on-php-student_vs_rules-on-released_seed5",
+ "field": "wct",
+ "track": "global",
+ "index": 65,
+ "chaser": "rules-on-php-student",
+ "evader": "rules-on-released",
+ "seed": 5,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "php-student",
+   "policy": "policies/php_student",
+   "moves": "data/php_student/quad12/moves.json",
+   "doors": "data/php_student/quad12/doors.json",
+   "spot_turns": false
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/quad12/moves.json",
+   "doors": "data/released_policy/quad12/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 5,
+  "players": {
+   "chaser": "rules-on-php-student",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.6,
+   5.6
+  ],
+  "outcome": "evader fell",
+  "seconds": 11.06,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.41,
+    0.67,
+    0.77
+   ],
+   "evader": [
+    -6.76,
+    5.83,
+    0.1
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "ltb_south",
+    "tcn_plank",
+    "tcn_rim_s"
+   ],
+   "evader": [
+    "wall_w"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.16,
+   "evader": 1.05
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.29
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 4,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 288,
+      "what": "stuck",
+      "where": [
+       -1.1267245595214486,
+       0.6356564334963402
+      ]
+     },
+     {
+      "step": 363,
+      "what": "stuck",
+      "where": [
+       -1.1159178204079232,
+       0.6416364581665622
+      ]
+     },
+     {
+      "step": 438,
+      "what": "stuck",
+      "where": [
+       -1.0830682374209777,
+       0.6437952798218881
+      ]
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.7
+ }
+}

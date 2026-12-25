@@ -213,7 +213,8 @@ def same(a, b):
 class Release:
     """The files written by fetch_svm.py, perhaps with another policy for the same robot.
 
-    policy: a directory written by `svm export` (policy.onnx and meta.json)."""
+    policy: a directory written by `svm export` (policy.onnx and meta.json), or one whose meta.json names the `family` of
+    another maker's controller (guests.py)."""
 
     MUST_AGREE = ("joint_names", "default_joint_pos", "action_scale", "obs_dim", "history_length", "control_dt",
                   "camera", "capsules", "commands")
@@ -221,15 +222,18 @@ class Release:
     def __init__(self, directory=ASSETS, policy=None):
         self.dir = Path(directory)
         self.meta = json.loads((self.dir / "meta.json").read_text())
+        guest = None
         if policy is not None:
             other = json.loads((Path(policy) / "meta.json").read_text())
-            differ = [key for key in self.MUST_AGREE if not same(self.meta[key], other[key])]
-            if differ:
+            if "family" in other:
+                import guests
+                self.meta, guest = guests.load(policy, other, self.meta)
+            elif differ := [key for key in self.MUST_AGREE if not same(self.meta[key], other[key])]:
                 raise ValueError(f"the policy in {policy} was made for another robot or camera: {differ}")
         if mujoco.__version__ != self.meta["mujoco"]:
             raise RuntimeError(f"model.mjb needs MuJoCo {self.meta['mujoco']}, this is {mujoco.__version__}")
         self.template = g1.Template(self.scene(), self.meta["root_body"], self.meta["gyro_adr"])
-        self.policy = Policy(Path(policy or self.dir) / "policy.onnx", len(self.meta["commands"]))
+        self.policy = guest or Policy(Path(policy or self.dir) / "policy.onnx", len(self.meta["commands"]))
         self.courses = {c["name"]: Course.read(c)
                         for c in json.loads((self.dir / "courses.json").read_text())["courses"]}
         self.stance = next(iter(self.courses.values())).qpos      # every clip starts from the same standing pose
@@ -237,6 +241,16 @@ class Release:
     def scene(self):
         """A fresh copy of the authors' compiled scene."""
         return mujoco.MjModel.from_binary_path(str(self.dir / "model.mjb"))
+
+    def pilot(self, model, address, terrain, seed=0):
+        """The pilot of the robot at `address`, its motors with the gains that this release's policy was trained with."""
+        if "family" in self.meta:
+            import guests
+            return guests.pilot(self, model, address, terrain, seed)
+        own, mine = self.template.model, np.array(self.meta["joint_actuator"])
+        model.actuator_gainprm[address.actuator] = own.actuator_gainprm[mine]
+        model.actuator_biasprm[address.actuator] = own.actuator_biasprm[mine]
+        return Pilot(self, address, terrain, seed)
 
 
 # ------------------------------------------------------------------------------------------- one robot
@@ -354,6 +368,10 @@ class World:
         w, i, j, k = self.stance[3:7]
         self.stance_yaw = math.atan2(2 * (w * k + i * j), 1 - 2 * (j * j + k * k))
 
+    def hand_over(self, name, release):
+        """Put robot `name` under the policy of another release."""
+        self.pilots[name] = release.pilot(self.model, self.pilots[name].at, self.pilots[name].terrain)
+
     def clear(self):
         mujoco.mj_resetData(self.model, self.data)
 
@@ -401,7 +419,7 @@ class OfficialScene(World):
         groups = {int(model.geom_group[g]) for g in (*self.slots["geoms"], *release.template.planes)}
         self.boxes = BoxTerrain()
         terrain = self.boxes if closed_form else GeomTerrain(model, groups)
-        super().__init__(release, model, {"g1": Pilot(release, Address.official(release.meta), terrain)})
+        super().__init__(release, model, {"g1": release.pilot(model, Address.official(release.meta), terrain)})
 
     def set_boxes(self, boxes):
         """Arrange the pool; boxes that are not given are parked underground."""
@@ -482,6 +500,6 @@ def build(release, spec, robots, surface="training", timestep=None, seed=0):
         others = [FIRST_ROBOT_GROUP + k for k in range(len(robots)) if k != i]
         address = Address.find(model, f"{name}/", template, release.meta)
         seen = GeomTerrain(model, [TERRAIN_GROUP, *LIMB_GROUPS[: len(robots)], *others], shows_limbs=True)
-        pilots[name] = Pilot(release, address, seen, seed + i)
+        pilots[name] = release.pilot(model, address, seen, seed + i)
     report = {"restored": changed, "derived": {name: template.derived_gap(model, f"{name}/") for name in robots}}
     return World(release, model, pilots), report

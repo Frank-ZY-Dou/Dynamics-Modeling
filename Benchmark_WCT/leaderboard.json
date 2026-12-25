@@ -195,6 +195,16 @@
     "colour": "#12ab9f"
    }
   },
+  "ministral3": {
+   "name": "Ministral 3 14B Reasoning",
+   "settings": "thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Mistral AI](https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512) ([Liu, A.H. et al., 2026](docs/REFERENCES.md#liu2026ministral)), open weights `mistralai/Ministral-3-14B-Reasoning-2512` at revision `5d85865`, served in BF16 on two NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as mistral-reasoning`",
+   "card": {
+    "code": "MIN",
+    "maker": "Mistral AI",
+    "colour": "#ff7d86"
+   }
+  },
   "rules": {
    "name": "Fixed rules (the reference brain)",
    "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)",
@@ -261,6 +271,57 @@
     "maker": "Liu et al., 2026",
     "colour": "#8f7bff",
     "title": "Super Visual Mimic"
+   }
+  },
+  "groot_decoupled": {
+   "name": "GR00T decoupled",
+   "what": "the decoupled whole-body control of GR00T N1.5 and N1.6 for legs and waist, blind, with the arms held still ([model card](policies/groot_decoupled/MODEL_CARD.md))",
+   "weights": "[`policies/groot_decoupled/`](policies/groot_decoupled)",
+   "data": "data/groot_decoupled",
+   "policy": "policies/groot_decoupled",
+   "spot_turns": true,
+   "play": "groot-decoupled",
+   "source": "NVIDIA: [GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) at commit `1e1ec4f`, not changed",
+   "licence": "NVIDIA Open Model License",
+   "card": {
+    "code": "GRT",
+    "maker": "NVIDIA",
+    "colour": "#76b900",
+    "title": "GR00T decoupled"
+   }
+  },
+  "holosoma_fastsac": {
+   "name": "Holosoma FastSAC",
+   "what": "Amazon FAR's walking policy for the G1, told a speed and a turning rate, blind ([model card](policies/holosoma_fastsac/MODEL_CARD.md))",
+   "weights": "[`policies/holosoma_fastsac/`](policies/holosoma_fastsac)",
+   "data": "data/holosoma_fastsac",
+   "policy": "policies/holosoma_fastsac",
+   "spot_turns": true,
+   "play": "holosoma-fastsac",
+   "source": "Amazon FAR: [Holosoma](https://github.com/amazon-far/holosoma) ([Amazon FAR et al., 2025](docs/REFERENCES.md#holosoma2025)) at commit `efd7676`, not changed",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "HOL",
+    "maker": "Amazon FAR",
+    "colour": "#5ad1a5",
+    "title": "Holosoma FastSAC"
+   }
+  },
+  "php_student": {
+   "name": "PHP student",
+   "what": "the depth student of Perceptive Humanoid Parkour, as its authors released it: steps, climbs and runs; it does not turn on the spot ([model card](policies/php_student/MODEL_CARD.md))",
+   "weights": "[`policies/php_student/`](policies/php_student)",
+   "data": "data/php_student",
+   "policy": "policies/php_student",
+   "spot_turns": false,
+   "play": "php-student",
+   "source": "the authors of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)): their release `student-assets-v1`, not changed",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "PHP",
+    "maker": "Wu et al., 2026",
+    "colour": "#ffb454",
+    "title": "PHP student"
    }
   }
  },
@@ -393,6 +454,48 @@
    "played": "2026-12-25"
   },
   {
+   "records": "records/pairs/ministral3_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/ministral3_vs_search",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/mpc_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/mpc_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/mpc_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/mpc_vs_search",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
    "records": "records/pairs/nemotron3_vs_gptoss",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
@@ -475,6 +578,27 @@
    "track": "global",
    "arena": "quad12",
    "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/search_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/search_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/search_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
   }
  ],
  "reference": [
@@ -560,6 +684,34 @@
    "records": "records/mpc_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "ministral3",
+   "records": "records/ministral3_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "ministral3",
+   "records": "records/rgb_ministral3_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "inkling2",
+   "records": "records/rgb_inkling2_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "gemma4",
+   "records": "records/rgb_gemma4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
    "arena": "quad12"
   },
   {
@@ -712,5 +864,10 @@
    "human-140": "a person who only walks, 1.4 m/s",
    "human-270": "a jogger, 2.7 m/s"
   }
+ },
+ "league": {
+  "records": "records/cerebellum_league.json",
+  "whole": "records/cerebellum_league_quad12",
+  "played": "2026-12-25"
  }
 }

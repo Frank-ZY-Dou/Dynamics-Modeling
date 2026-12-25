@@ -61,7 +61,7 @@ Every brain and every cerebellum is listed with its source: who makes the model 
 policy and with what ([entries and their sources](../LEADERBOARD.md#entries-and-their-sources)). So far the brains are
 three Claude models ([Anthropic, 2026a](REFERENCES.md#anthropic2026a), [2026b](REFERENCES.md#anthropic2026b), [2026c](REFERENCES.md#anthropic2026c)), Gemini 4 Neon ([Google DeepMind, 2026](REFERENCES.md#google2026)), the open weights gpt-oss-20b ([OpenAI, 2025](REFERENCES.md#openai2025))
 and two Qwen models ([Qwen Team, 2026a](REFERENCES.md#qwen2026a), [2026b](REFERENCES.md#qwen2026b)), and two programs of this repository; the cerebellums are two policies trained here with the training code
-of Super Visual Mimic ([Liu et al., 2026](REFERENCES.md#liu2026)), and the policy its authors released.
+of Super Visual Mimic ([Liu et al., 2026](REFERENCES.md#liu2026)), the policy its authors released, and GR00T decoupled, PHP student and Holosoma FastSAC as their makers released them.
 
 [`LEADERBOARD.md`](../LEADERBOARD.md) keeps the board of both layers. For brains: the matches between them under each
 cerebellum, and a reference match against the fixed rules that any brain can play offline. For cerebellums: each one

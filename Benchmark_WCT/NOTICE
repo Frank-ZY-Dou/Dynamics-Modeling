@@ -2,8 +2,8 @@ RobotWCT (this folder, Benchmark_WCT)
 
 Copyright 2026 RobotWCT Contributors
 
-  - Code, arena models, documentation, measured data and the weights in policy/ and policies/: Apache License,
-    Version 2.0 (LICENSE).
+  - Code, arena models, documentation, measured data and the weights in policy/ and policies/wct_walls_clean_s4/:
+    Apache License, Version 2.0 (LICENSE).
   - Game records, tables, pictures and films (records/, media/, LEADERBOARD.md): Creative Commons Attribution 4.0
     International (LICENSES/CC-BY-4.0.txt). Name RobotWCT and link to this folder.
     What a language model answered is given as it came. The licence covers the rights that the contributors hold in it;
@@ -24,15 +24,24 @@ Super Visual Mimic (https://github.com/SuperVisualMimic/SuperVisualMimic)
   - humanoid/svm.py and humanoid/check_svm.py contain code adapted from src/supervisualmimic/scripts/sim2sim.py and
     from the crossing rule and self-test of its web demo, and remain under that licence. Changed here: ported to numpy
     without the training code; terrain of any geom type; several robots in one model; robots attached to other arenas.
-  - The policies in policy/ and policies/ were trained with its training code, which derives from SuperMimic
+  - The policies in policy/ and policies/wct_walls_clean_s4/ were trained with its training code, which derives from SuperMimic
     (https://github.com/HybridRobotics/supermimic, Apache License, Version 2.0), and run in its compiled robot model.
   - humanoid/fetch_svm.py fetches its released policy, robot model and source at pinned commits; they are not included
     here and keep their own licence files.
 
 Perceptive Humanoid Parkour (https://github.com/amazon-far/php_parkour)
   Copyright Amazon.com, Inc. or its affiliates. Apache License, Version 2.0: LICENSES/Apache-2.0.txt.
-  The motions the policies in policy/ and policies/ learned from were generated with its motion matcher from its
-  released motion databases. No motion data is included here.
+  The motions the policies in policy/ and policies/wct_walls_clean_s4/ learned from were generated with its motion matcher
+  from its released motion databases. No motion data is included here.
+  - policies/php_student/ holds its released depth student (policy.onnx, depth_backbone.onnx), not changed.
+
+Holosoma (https://github.com/amazon-far/holosoma)
+  Copyright Amazon.com, Inc. or its affiliates. Apache License, Version 2.0: LICENSES/Apache-2.0.txt.
+  - policies/holosoma_fastsac/policy.onnx is its locomotion policy for the G1, not changed.
+
+GR00T-WholeBodyControl (https://github.com/NVlabs/GR00T-WholeBodyControl)
+  Licensed by NVIDIA Corporation under the NVIDIA Open Model License: policies/groot_decoupled/LICENSE.
+  - policies/groot_decoupled/ holds its two policies for legs and waist, not changed.
 
 Unitree G1 robot description (https://github.com/unitreerobotics/unitree_ros)
   Copyright (c) 2016-2024 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics"). BSD 3-Clause License:

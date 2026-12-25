@@ -1,0 +1,117 @@
+{
+ "label": "g74_rules-on-holosoma-fastsac_vs_rules-on-php-student_seed5",
+ "field": "wct",
+ "track": "global",
+ "index": 74,
+ "chaser": "rules-on-holosoma-fastsac",
+ "evader": "rules-on-php-student",
+ "seed": 5,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "holosoma-fastsac",
+   "policy": "policies/holosoma_fastsac",
+   "moves": "data/holosoma_fastsac/quad12/moves.json",
+   "doors": "data/holosoma_fastsac/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "php-student",
+   "policy": "policies/php_student",
+   "moves": "data/php_student/quad12/moves.json",
+   "doors": "data/php_student/quad12/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 5,
+  "players": {
+   "chaser": "rules-on-holosoma-fastsac",
+   "evader": "rules-on-php-student"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.6,
+   5.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    0.71,
+    4.82,
+    0.79
+   ],
+   "evader": [
+    3.6,
+    5.41,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.58,
+   "evader": 0.45
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 39,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 24,
+    "slow": 15
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 6.63
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 1
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 526,
+      "what": "stuck",
+      "where": [
+       -5.306964813326324,
+       6.786032164654901
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.74
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "family": "holosoma_velocity",
+ "control_dt": 0.02,
+ "joint_names": ["left_hip_pitch_joint", "left_hip_roll_joint", "left_hip_yaw_joint", "left_knee_joint", "left_ankle_pitch_joint", "left_ankle_roll_joint", "right_hip_pitch_joint", "right_hip_roll_joint", "right_hip_yaw_joint", "right_knee_joint", "right_ankle_pitch_joint", "right_ankle_roll_joint", "waist_yaw_joint", "waist_roll_joint", "waist_pitch_joint", "left_shoulder_pitch_joint", "left_shoulder_roll_joint", "left_shoulder_yaw_joint", "left_elbow_joint", "left_wrist_roll_joint", "left_wrist_pitch_joint", "left_wrist_yaw_joint", "right_shoulder_pitch_joint", "right_shoulder_roll_joint", "right_shoulder_yaw_joint", "right_elbow_joint", "right_wrist_roll_joint", "right_wrist_pitch_joint", "right_wrist_yaw_joint"],
+ "default_joint_pos": [-0.312, 0.0, 0.0, 0.669, -0.363, 0.0, -0.312, 0.0, 0.0, 0.669, -0.363, 0.0, 0.0, 0.0, 0.0, 0.2, 0.2, 0.0, 0.6, 0.0, 0.0, 0.0, 0.2, -0.2, 0.0, 0.6, 0.0, 0.0, 0.0],
+ "stiffness": [40.179238471, 99.098427777, 40.179238471, 99.098427777, 28.501246196, 28.501246196, 40.179238471, 99.098427777, 40.179238471, 99.098427777, 28.501246196, 28.501246196, 40.179238471, 28.501246196, 28.501246196, 14.250623098, 14.250623098, 14.250623098, 14.250623098, 14.250623098, 16.778327481, 16.778327481, 14.250623098, 14.250623098, 14.250623098, 14.250623098, 14.250623098, 16.778327481, 16.778327481],
+ "damping": [2.557889765, 6.308801854, 2.557889765, 6.308801854, 1.814445687, 1.814445687, 2.557889765, 6.308801854, 2.557889765, 6.308801854, 1.814445687, 1.814445687, 2.557889765, 1.814445687, 1.814445687, 0.907222843, 0.907222843, 0.907222843, 0.907222843, 0.907222843, 1.068141502, 1.068141502, 0.907222843, 0.907222843, 0.907222843, 0.907222843, 0.907222843, 1.068141502, 1.068141502],
+ "action_scale": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25],
+ "gait_period": 1.0,
+ "obs_terms": ["actions", "base_ang_vel", "command_ang_vel", "command_lin_vel", "cos_phase", "joint_pos", "joint_vel", "projected_gravity", "sin_phase"],
+ "obs_scale": {"base_ang_vel": 0.25, "joint_vel": 0.05},
+ "obs_dim": 100,
+ "history_length": 1,
+ "commands": ["stand", "walk forward", "walk left 45", "walk left 90", "walk right 45", "walk right 90", "run forward", "run left 45", "run left 90", "run right 45", "run right 90", "roll", "turn left on the spot", "turn right on the spot", "step back"],
+ "command_turn_rate": [0, 0, 45, 57, -45, -57, 0, 45, 57, -45, -57, 0, 57, -57, 0],
+ "command_velocity": [[0.0, 0.0, 0.0], [0.8, 0.0, 0.0], [0.8, 0.0, 0.785], [0.8, 0.0, 1.0], [0.8, 0.0, -0.785], [0.8, 0.0, -1.0], [1.0, 0.0, 0.0], [1.0, 0.0, 0.785], [1.0, 0.0, 1.0], [1.0, 0.0, -0.785], [1.0, 0.0, -1.0], [0.0, 0.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, -1.0], [-0.6, 0.0, 0.0]]
+}
