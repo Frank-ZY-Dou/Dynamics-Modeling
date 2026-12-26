@@ -411,10 +411,18 @@ In every other table the world waits while a brain thinks. Here it does not: bot
 
 | brain | overall | free longer than the rules by | p | the same when the world waits | tokens an answer (median) | they take | answers a chase |
 |---|---|---|---|---|---|---|---|
-| **gpt-oss-20b, low effort** | **37** | −7.7 s | 0.023 | · | 108 | 0.1 s | 48 |
+| **Gemma 4 26B A4B** | **41** | −5.2 s | 0.31 | +3.4 s | 2,863 | 2.9 s | 7 |
+| **Gemma 4 26B A4B, no thinking** | **38** | −7.3 s | 0.16 | −1.7 s | 20 | 0.0 s | 42 |
+| **gpt-oss-20b, low effort** | **37** | −7.7 s | 0.023 | −4.1 s | 108 | 0.1 s | 48 |
+| **Inkling 2 Mini, low effort** | **36** | −8.5 s | 0.031 | −4.8 s | 474 | 0.5 s | 31 |
+| **Ministral 3 14B Reasoning, no thinking** | **32** | −10.8 s | 0.039 | −7.8 s | 18 | 0.0 s | 36 |
+| **Inkling 2 Mini** | **28** | −13.0 s | 0.039 | −2.6 s | 1,699 | 1.7 s | 9 |
+| **Nemotron 3 Nano 30B A3B, no thinking** | **27** | −14.0 s | 0.031 | −14.3 s | 14 | 0.0 s | 46 |
 | **gpt-oss-20b** | **25** | −14.9 s | 0.008 | −5.4 s | 1,584 | 1.6 s | 10 |
+| **Ministral 3 14B Reasoning** | **24** | −15.7 s | 0.016 | −3.1 s | 7,281 | 7.3 s | 3 |
+| **Nemotron 3 Nano 30B A3B** | **19** | −18.8 s | 0.008 | −7.5 s | 4,065 | 4.1 s | 4 |
 
-·: not played. Records: [`records/clock1000/gptoss_vs_rules`](records/clock1000/gptoss_vs_rules), [`records/clock1000/gptoss-low_vs_rules`](records/clock1000/gptoss-low_vs_rules).
+·: not played. Records: [`records/clock1000/gptoss_vs_rules`](records/clock1000/gptoss_vs_rules), [`records/clock1000/gptoss-low_vs_rules`](records/clock1000/gptoss-low_vs_rules), [`records/clock1000/gemma4_vs_rules`](records/clock1000/gemma4_vs_rules), [`records/clock1000/gemma4-off_vs_rules`](records/clock1000/gemma4-off_vs_rules), [`records/clock1000/inkling2_vs_rules`](records/clock1000/inkling2_vs_rules), [`records/clock1000/inkling2-low_vs_rules`](records/clock1000/inkling2-low_vs_rules), [`records/clock1000/nemotron3_vs_rules`](records/clock1000/nemotron3_vs_rules), [`records/clock1000/nemotron3-off_vs_rules`](records/clock1000/nemotron3-off_vs_rules), [`records/clock1000/ministral3_vs_rules`](records/clock1000/ministral3_vs_rules), [`records/clock1000/ministral3-off_vs_rules`](records/clock1000/ministral3-off_vs_rules).
 
 ### Reference match against the fixed rules: track Onboard RGB camera
 

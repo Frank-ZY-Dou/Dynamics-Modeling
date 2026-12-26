@@ -91,15 +91,16 @@ scores ([what they mean](SCORING.md#the-card)):
 ## On the thinking clock
 
 The same sixteen chases, but the world no longer waits: both brains think at once, in the time of the game, and every 1,000 tokens that a brain writes take a second of it
-([the rule](SCORING.md#the-thinking-clock)). The first model to take this exam is gpt-oss-20b, as it stands on the board and with its reasoning effort set to low ([the table](../LEADERBOARD.md#on-the-thinking-clock)):
+([the rule](SCORING.md#the-thinking-clock)). Five open models have taken this exam, each as it stands on the board and once more told to reason little or not at all
+([the table](../LEADERBOARD.md#on-the-thinking-clock)):
 
-- **Thinking costs it nearly 10 s a chase.** With its usual effort it writes about 1,600 tokens an answer, once as many as the 16,384 it may, so in 30 s it decides 12 times and not 60. While it
-  thinks its robot goes on to a point that was right when it was asked. It catches nobody, and is caught in all eight of its runs: the rules stay free 14.9 s longer than it does (p = 0.008), against 5.4 s when
-  the world waits.
-- **Thinking less, it keeps up.** At low effort an answer takes about 110 tokens, a tenth of a second, so it decides 60 times in 30 s as if the world waited. It catches the rules twice, escapes them once, and
-  is 7.7 s behind them (p = 0.023).
+- **Thinking costs every one of them 8.6 to 12.6 s a chase.** With their usual reasoning they write 1,600 to 7,300 tokens an answer (medians), so in 30 s they decide 4 to 12
+  times and not 60. While they think, their robots go on to points that were right when they were asked: Gemma 4 26B A4B falls from +3.4 s to −5.2 s, gpt-oss-20b falls from −5.4 s to −14.9 s, Inkling 2 Mini falls from −2.6 s to −13.0 s, Nemotron 3 Nano 30B A3B falls from −7.5 s to −18.8 s and Ministral 3 14B Reasoning falls from −3.1 s to −15.7 s against the fixed rules.
+- **None keeps up with the fixed rules**, which write nothing and so answer at once. The nearest comes within 5.2 s.
+- **Against themselves with less reasoning they lose.** On the clock every one of the five meets itself, 16 chases, once with its usual reasoning and once with little or none, and the one that thinks more stays free for a
+  shorter time: gpt-oss-20b by 14.0 s (p = 0.008), Ministral 3 14B Reasoning by 12.6 s (p = 0.016), Inkling 2 Mini by 10.1 s (p = 0.047), Nemotron 3 Nano 30B A3B by 7.9 s (p = 0.062) and Gemma 4 26B A4B by 3.7 s (p = 0.42). For three of them that is more than chance.
 
-Six more open models are on their way. The clock is part of [the exam for every new brain](../CONTRIBUTING.md#enter-a-brain).
+The clock is part of [the exam for every new brain](../CONTRIBUTING.md#enter-a-brain).
 
 ## Everyone against everyone
 

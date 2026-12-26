@@ -797,7 +797,80 @@
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/gptoss-low_vs_rules"
+  },
+  {
+   "brain": "gemma4",
+   "records": "records/clock1000/gemma4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
    "clock": 1000
+  },
+  {
+   "brain": "gemma4-off",
+   "title": "Gemma 4 26B A4B, no thinking",
+   "records": "records/clock1000/gemma4-off_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/gemma4-off_vs_rules"
+  },
+  {
+   "brain": "inkling2",
+   "records": "records/clock1000/inkling2_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "inkling2-low",
+   "title": "Inkling 2 Mini, low effort",
+   "records": "records/clock1000/inkling2-low_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/inkling2-low_vs_rules"
+  },
+  {
+   "brain": "nemotron3",
+   "records": "records/clock1000/nemotron3_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "nemotron3-off",
+   "title": "Nemotron 3 Nano 30B A3B, no thinking",
+   "records": "records/clock1000/nemotron3-off_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/nemotron3-off_vs_rules"
+  },
+  {
+   "brain": "ministral3",
+   "records": "records/clock1000/ministral3_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "ministral3-off",
+   "title": "Ministral 3 14B Reasoning, no thinking",
+   "records": "records/clock1000/ministral3-off_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/ministral3-off_vs_rules"
   }
  ],
  "marks": [
