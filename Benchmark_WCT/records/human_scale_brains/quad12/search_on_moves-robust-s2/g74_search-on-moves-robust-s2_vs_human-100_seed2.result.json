@@ -1,0 +1,142 @@
+{
+ "label": "g74_search-on-moves-robust-s2_vs_human-100_seed2",
+ "field": "wct",
+ "track": "global",
+ "index": 74,
+ "chaser": "search-on-moves-robust-s2",
+ "evader": "human-100",
+ "seed": 2,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "search",
+  "evader": "person"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "human-100",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true,
+   "pace": 1.0
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 2,
+  "players": {
+   "chaser": "search-on-moves-robust-s2",
+   "evader": "human-100"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   2.0
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    0.58,
+    5.41,
+    0.74
+   ],
+   "evader": [
+    3.2,
+    -1.6,
+    0.79
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "mt_E_leg_nw",
+    "mt_E_mid_n"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.28,
+   "evader": 0.38
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.71,
+   "evader": 0.41
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": [
+    "a structure at (-2.0, 2.5)",
+    "a structure at (-0.4, 2.1)",
+    "a structure at (2.4, 1.1)",
+    "a structure at (3.2, -1.5)"
+   ]
+  },
+  "stuck": {
+   "chaser": 1,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 357,
+      "what": "stuck",
+      "where": [
+       -2.379286789059269,
+       1.728015356714359
+      ]
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-0.4, 2.1)"
+     },
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (2.4, 1.1)"
+     },
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (3.2, -1.5)"
+     }
+    ]
+   }
+  },
+  "real_time_factor": 2.11
+ }
+}

@@ -694,8 +694,9 @@ def exam_elsewhere(entered):
         fresh, old = scoring.load(ROOT / e["records"]), scoring.load(ROOT / board[e["brain"]]["records"])
         made.append((scoring.card(scoring.profiles(fresh)[e["brain"]]), board[e["brain"]], *scoring.longer(fresh, e["brain"], "rules"), scoring.longer(old, e["brain"], "rules")[1]))
     (starts,) = {m[2] for m in made}
+    tuned = " Planner's settings were chosen on 112 starts from seed 1000 on, so for it these starts are not unseen." if any(e["brain"] == "search" for e in exams) else ""
     lines = ["", "**From starts that the board does not use.** " + f"The same exam from {starts} starts that nobody can have prepared for (`--from-seed 1000`), {2 * starts} chases a brain, "
-             "for the brains whose weights are open: they can be asked again at no one's cost.", "",
+             "for the brains whose weights are open: they can be asked again at no one's cost." + tuned, "",
              "| brain | overall there | chase | run | free longer than the rules by | p | overall in the exam | free longer than the rules by |", "|---|---|---|---|---|---|---|---|"]
     for c, b, _, more, p, before in sorted(made, key=lambda m: -m[3]):
         lines.append(f"| **{b['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {signed(more)} s | {p:.{3 if p < 0.1 else 2}f} | {b['overall']} | {signed(before)} s |")
