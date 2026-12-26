@@ -60,3 +60,11 @@ The generator uses the fitted joints for three rail frames. It estimates the
 legs, hidden connections and bracing. Some small clamps, braces and feet are
 omitted. The fit tests only the measured landmarks. The equipment colours,
 robot starts and invisible safety walls are simulation choices.
+
+The east beam is clearest in A, C and D, all from the same position.
+Its height comes from aligning the top with the visible feet on the floor.
+The rear of the high frame uses the spacing and height of its front posts.
+These two single-view estimates need a clearer view from the opposite side.
+The chaser starts facing up the western aisle. In short walking tests the
+southern centre start led the chaser back across the south line. Even with
+the western start the fixed rules can still carry a robot beyond the lines.

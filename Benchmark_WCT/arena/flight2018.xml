@@ -26,7 +26,7 @@
     <geom name="line_east" type="box" size="0.025 4.127 0.001" pos="4.1626 0 0.001" material="blue" group="2" contype="0" conaffinity="0" />
     <geom name="line_west" type="box" size="0.025 4.127 0.001" pos="-4.1626 0 0.001" material="blue" group="2" contype="0" conaffinity="0" />
     <body name="equipment" pos="1.5891 -1.263 0">
-      <!-- FIT level boards. EST thickness, rims and inset legs. -->
+      <!-- FIT level boards except the ONE east beam, scaled from its feet. EST thickness, rims and inset legs. -->
       <geom name="spine" type="box" pos="0 0 1.097" size="0.18135 1.22 0.009" material="beam" euler="0 0 0" />
       <geom name="spine_rim_w" type="capsule" material="steel" size="0.024" fromto="-0.15735 -1.196 1.064 -0.15735 1.196 1.064" />
       <geom name="spine_sw" type="capsule" material="steel" size="0.024" fromto="-0.15735 -1.196 0.024 -0.15735 -1.196 1.064" />
@@ -105,7 +105,7 @@
       <geom name="ramp_e" type="capsule" material="steel" size="0.024" fromto="-2.6485 0.2376 1.403 -2.6485 1.8656 1.8092" />
       <geom name="ramp_heel_e" type="capsule" material="steel" size="0.024" fromto="-2.6485 0.2376 1.403 -2.6485 0.3327 1.3859" />
       <geom name="ramp_head_e" type="capsule" material="steel" size="0.024" fromto="-2.6485 1.8656 1.8092 -2.6485 2.223 1.8092" />
-      <!-- FIT rail joints over CHAT, ARCADES and the east beam. EST connections and feet. -->
+      <!-- FIT rail joints. ONE back of east frame shares its height and width with the front. EST connections and feet. -->
       <geom name="chat_front" type="capsule" material="steel" size="0.024" fromto="-4.3294 -1.5092 2.2611 -1.8578 -1.5092 2.2611" />
       <geom name="chat_back" type="capsule" material="steel" size="0.024" fromto="-4.3294 0.3327 1.3859 -1.8578 0.3327 1.3859" />
       <geom name="chat_sw" type="capsule" material="steel" size="0.024" fromto="-4.3294 -1.5092 0.024 -4.3294 -1.5092 2.2611" />

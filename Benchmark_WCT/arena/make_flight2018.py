@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate Blacklist Flight Club from the fit documented in measure/flight2018.md.
 
-FIT denotes quantities read in multiple frames, LOOSE the perimeter placed
+FIT uses multiple viewpoints. ONE uses a single camera position.
+LOOSE marks the perimeter placed
 after the fit. EST denotes construction details and simulator conventions.
 """
 import argparse
@@ -49,7 +50,7 @@ def board(world, name, x, y, width, depth, south, north):
 def structures(body):
     # The fit uses the middle T as origin. Only the simulator needs a centred floor.
     world = ET.SubElement(body, "body", name="equipment", pos=numbers(-V["floor.x"], -V["floor.y"], 0))
-    world.append(ET.Comment(" FIT level boards. EST thickness, rims and inset legs. "))
+    world.append(ET.Comment(" FIT level boards except the ONE east beam, scaled from its feet. EST thickness, rims and inset legs. "))
     for name, keys in BOARDS.items():
         if name == "floor":
             continue
@@ -77,7 +78,7 @@ def structures(body):
         tube(world, "ramp_heel_" + end, (x, s, low - T - R), (x, V["chat.back"], V["chat.low"]))
         tube(world, "ramp_head_" + end, (x, n, high - T - R), (x, V["west.y"], high - T - R))
 
-    world.append(ET.Comment(" FIT rail joints over CHAT, ARCADES and the east beam. EST connections and feet. "))
+    world.append(ET.Comment(" FIT rail joints. ONE back of east frame shares its height and width with the front. EST connections and feet. "))
     for name, front, back in (("chat", "high", "low"), ("cage", "low", "high"), ("high", "z", "z")):
         w, e, s, n, zs, zn = (V[name + "." + k] for k in ("left", "right", "front", "back", front, back))
         tube(world, name + "_front", (w, s, zs), (e, s, zs))
