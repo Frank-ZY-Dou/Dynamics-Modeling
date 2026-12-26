@@ -86,6 +86,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="lappset"></a>Lappset (no date) *Lappset Parkour Solutions*. Available at: [premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (Accessed: 22 December 2026).<br><sub>Used for the parkour park.</sub>
 
+<a id="quadside2026"></a>Quadside (2026) *WCT8 France LIVE | Day 1 Group Stage | The Superteam Debuts, 1 Ticket to Worlds* [Video] 25 October. Available at: [youtube.com/watch?v=4-k6xHMNsZ0](https://www.youtube.com/watch?v=4-k6xHMNsZ0).<br><sub>Group stage views of the WCT8 France arena at UBC40.</sub>
+
 <a id="robomaster2022"></a>RoboMaster Organizing Committee (2022) *RoboMaster 2022 University AI Challenge Rules Manual, V1.1*. 11 January. Available at: [robomaster.com/en-US/resource/pages/announcement/1376](https://www.robomaster.com/en-US/resource/pages/announcement/1376).<br><sub>Used for the RoboMaster 2022 Battlefield.</sub>
 
 <a id="wikipedia2026"></a>Wikipedia (2026) *Kabaddi*. Available at: [en.wikipedia.org/wiki/Kabaddi](https://en.wikipedia.org/wiki/Kabaddi) (Accessed: 22 December 2026).<br><sub>Used for the kabaddi court, after the International Kabaddi Federation's rules.</sub>
@@ -107,6 +109,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 <a id="wct2020"></a>World Chase Tag (2020) *WCT 4 - Best Chase Competition* [Video] 8 January. Available at: [youtube.com/watch?v=DYREcoSsHkc](https://www.youtube.com/watch?v=DYREcoSsHkc).<br><sub>Used for the 12 m Quad.</sub>
 
 <a id="wct2021"></a>World Chase Tag (2021) *[BYFC] - 1v1 Parkour Tag Finals* [Video] 14 September. Available at: [youtube.com/watch?v=hYAtiX-8p80](https://www.youtube.com/watch?v=hYAtiX-8p80).<br><sub>Used for the garden arena of 2021.</sub>
+
+<a id="wct2026c"></a>World Chase Tag (2026c) *WCT8 France LIVE | Day 2 Knockouts | The 30-Chase Format Debuts, Winner Goes to Worlds* [Video] 25 October. Available at: [youtube.com/watch?v=j24g90Ji0M4](https://www.youtube.com/watch?v=j24g90Ji0M4).<br><sub>Views of the WCT8 France arena from different sides of the Quad, including 28:30, 28:40 and 31:50.</sub>
 
 <a id="wctquad"></a>World Chase Tag (no date) *The Quad*. Available at: [worldchasetag.com/quad](https://www.worldchasetag.com/quad) (Accessed: 22 December 2026).<br><sub>Used for the specification of the 12 m Quad.</sub>
 
