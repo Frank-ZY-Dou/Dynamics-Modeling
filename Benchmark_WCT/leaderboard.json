@@ -215,6 +215,16 @@
     "colour": "#ff7d86"
    }
   },
+  "astra": {
+   "name": "GPT-6.3 Astra",
+   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 4,836 answers the model called a tool first and answered in a second model call; every other answer was one model call",
+   "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026](docs/REFERENCES.md#openai2026)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "card": {
+    "code": "AST",
+    "maker": "OpenAI",
+    "colour": "#9ccc3c"
+   }
+  },
   "rules": {
    "name": "Fixed rules (the reference brain)",
    "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)",
@@ -798,6 +808,13 @@
    "arena": "quad12"
   },
   {
+   "brain": "astra",
+   "records": "records/astra_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
    "brain": "seeker",
    "records": "records/rgb_seeker_vs_rules_quad12",
    "cerebellum": "wct_moves_robust_s2",
@@ -928,6 +945,14 @@
    "arena": "quad12",
    "clock": 1000,
    "waits": "records/clock0/qwen4-off_vs_rules"
+  },
+  {
+   "brain": "astra",
+   "records": "records/clock1000/astra_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
   }
  ],
  "clocked_pairs": [
@@ -1108,6 +1133,10 @@
   "records": "records/fresh_starts.json",
   "human_scale": "records/human_scale_fresh",
   "exam": [
+   {
+    "brain": "astra",
+    "records": "records/exam_fresh/astra_vs_rules"
+   },
    {
     "brain": "gptoss",
     "records": "records/exam_fresh/gptoss_vs_rules"
