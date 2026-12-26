@@ -20,11 +20,14 @@ client's process alone: it runs in a private mount namespace where an empty file
 A fault on the way (the client fails, times out, or the service's limit is reached) is not an answer: the call is made
 again.  With --log DIR every call is written to DIR/calls-<pid>-<role>.jsonl with the fields of
 examples/openai_player.py, and `items`: what the thread held besides thinking and the reply, [] when the model made
-one reply and nothing else; `faults` holds what went wrong in the tries that failed.  Beside every reply the program
-says how many tokens the model wrote for it, thinking included, for a game on the thinking clock.  Standard library only.
+one reply and nothing else (`held`: those items as the client wrote them down); `faults` holds what went wrong in the
+tries that failed.  Beside every reply the program
+says how many tokens the model wrote for it, thinking included, for a game on the thinking clock.  In the onboard RGB
+camera track the turn's picture goes to the client as a file (`--image`), which puts it before the text.  Standard library only.
 """
 import argparse
 import atexit
+import base64
 import ctypes
 import hashlib
 import json
@@ -109,7 +112,7 @@ def mask_prefix(base):
 
 def events(stdout):
     """The client's stream of one thread: the reply, the tokens, a fault, and whatever else the thread held."""
-    out = {"reply": None, "usage": {}, "fault": None, "items": [], "replies": 0}
+    out = {"reply": None, "usage": {}, "fault": None, "items": [], "replies": 0, "held": []}
     for line in stdout.splitlines():
         try:
             event = json.loads(line)
@@ -121,6 +124,7 @@ def events(stdout):
             out["replies"] += 1
         elif kind == "item.completed" and item.get("type") != "reasoning" and item.get("severity") != "warning":
             out["items"].append(str(item.get("type")))          # anything but thinking: a tool of the client at work
+            out["held"].append(json.dumps(item)[:1200])         # and what it was, as the client wrote it down
         elif kind == "turn.completed":
             out["usage"] = event.get("usage") or {}
         elif kind == "turn.failed":
@@ -143,12 +147,22 @@ class Client:
         self.env = {k: v for k, v in os.environ.items()
                     if k not in drop and not k.startswith(("CLAUDE_CODE_", "CLAUDE_PLUGIN_"))}
 
-    def command(self, system, extra=()):
+    def picture(self, image):
+        """The turn's picture of the camera track as a file, for the client's --image; None in the other track."""
+        if not image:
+            return None
+        path = os.path.join(self.base, "files", "picture.png")       # one name for every turn: the client tells the model the file's path
+        open(path, "wb").write(base64.b64decode(image))
+        return path
+
+    def command(self, system, extra=(), picture=None):
         path = os.path.join(self.base, "files", "system-" + hashlib.sha1(system.encode()).hexdigest()[:16] + ".md")
         if not os.path.exists(path):
             open(path, "w").write(system)
         words = self.prefix + [self.binary, "exec", "--json", "--skip-git-repo-check", "--ignore-user-config",
-                               "--ignore-rules", "--ephemeral", "-m", self.args.model,
+                               "--ignore-rules", "--ephemeral", "-m", self.args.model]
+        words += [f"--image={picture}"] if picture else []         # "=": the option takes no further words; the client puts it before the text
+        words += [
                                "-c", "model_instructions_file=" + json.dumps(path),
                                "-c", "sqlite_home=" + json.dumps(os.path.join(self.base, "sqlite")),
                                "-c", "model_reasoning_effort=" + json.dumps(self.args.effort)]
@@ -158,9 +172,13 @@ class Client:
             words += ["--disable", feature]
         return words + ["--sandbox", "read-only", "-C", os.path.join(self.base, "cwd"), "-"]
 
-    def ask(self, system, text):
+    def ask(self, system, text, image=None):
         """One reply of the model: (visible text, what the client said about the call)."""
-        command, tries, began, faults = self.command(system), 0, time.time(), []
+        picture = self.picture(image)
+        return self.answer(self.command(system, picture=picture), text)
+
+    def answer(self, command, text):
+        tries, began, faults = 0, time.time(), []
         while True:
             tries += 1
             try:
@@ -170,7 +188,7 @@ class Client:
                 if not out["fault"] and out["usage"]:
                     return out["reply"] or "", {"tries": tries, "finish": "stop" if out["reply"] else "no reply",
                                                 "usage": out["usage"], "items": out["items"], "replies": out["replies"],
-                                                **({"faults": faults} if faults else {})}
+                                                **({"held": out["held"]} if out["held"] else {}), **({"faults": faults} if faults else {})}
                 fault = out["fault"] or done.stderr.strip()[-400:] or f"no reply (exit {done.returncode})"
             except subprocess.TimeoutExpired:
                 fault = f"the client timed out after {self.args.timeout:.0f} s"
@@ -182,7 +200,7 @@ class Client:
             time.sleep(300.0 if limit else min(60.0, 5.0 * tries))
 
 
-def capture(client, system, text, out):
+def capture(client, system, text, out, image=None):
     """Write to `out` the request the client sends for one turn: it is sent to a server of this program that keeps it
     and answers with an error, so no model is asked.  The login's header is not written."""
     import http.server
@@ -212,7 +230,7 @@ def capture(client, system, text, out):
     root = f"http://127.0.0.1:{server.server_address[1]}/v1"
     extra = ('model_providers.capture={name="capture", base_url=' + json.dumps(root) + ', wire_api="responses", requires_openai_auth=true}',
              'model_provider="capture"')
-    done = subprocess.run(client.command(system, extra), cwd=os.path.join(client.base, "cwd"), env=client.env, input=text,
+    done = subprocess.run(client.command(system, extra, client.picture(image)), cwd=os.path.join(client.base, "cwd"), env=client.env, input=text,
                           capture_output=True, text=True, timeout=180)
     server.shutdown()
     json.dump(bodies, open(out, "w"), indent=1)
@@ -235,13 +253,11 @@ def main():
     client, log = Client(args), None
     for line in sys.stdin:
         turn = json.loads(line)
-        if turn.get("image"):
-            raise SystemExit("codex_player: the camera track is not carried by this program")
         if args.capture:
-            capture(client, turn["system"], turn["input"], args.capture)
+            capture(client, turn["system"], turn["input"], args.capture, turn.get("image"))
             return
         began = time.time()
-        reply, call = client.ask(turn["system"], turn["input"])
+        reply, call = client.ask(turn["system"], turn["input"], turn.get("image"))
         if args.log:
             if log is None:
                 os.makedirs(args.log, exist_ok=True)

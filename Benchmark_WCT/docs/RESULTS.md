@@ -134,20 +134,22 @@ Every game can be watched from above on the [project page](https://frank-zy-dou.
 ## From the robot's own camera
 
 In the [camera track](../benchmark/README.md#the-onboard-rgb-camera-track) a brain is given one picture from its robot's chest every half second, and no positions and no map. Its opponent, the fixed
-rules, still knows where both are. Five open models have played its 16 games so far, beside the track's own program without a model, Seeker:
+rules, still knows where both are. Six models have played its 16 games so far, five of them with open weights, beside the track's own program without a model, Seeker:
 
 | brain | caught | average chase time | escaped | average time free | own falls | free longer than the rules by | with positions and map |
 |---|---|---|---|---|---|---|---|
 | Gemma 4 26B A4B | 2 of 8 | 25.9 s | 5 of 8 | 26.5 s | 4 | +0.6 s, p = 1.00 | +3.4 s, p = 0.50 |
+| GPT-6.3 Astra (Codex) | 2 of 8 | 27.1 s | 5 of 8 | 26.1 s | 1 | −1.0 s, p = 0.75 | +5.5 s, p = 0.12 |
 | Qwen3.8-27B | 2 of 8 | 27.9 s | 6 of 8 | 24.4 s | 3 | −3.5 s, p = 0.50 | +7.1 s, p = 0.08 |
 | Inkling 2 Mini | 2 of 8 | 27.1 s | 1 of 8 | 17.2 s | 2 | −9.9 s, p = 0.047 | −2.6 s, p = 0.59 |
 | Qwen4-35B-A3B | 1 of 8 | 29.7 s | 1 of 8 | 14.7 s | 3 | −15.0 s, p = 0.016 | +5.5 s, p = 0.16 |
 | Ministral 3 14B Reasoning | 3 of 8 | 26.6 s | 0 of 8 | 11.5 s | 2 | −15.1 s, p = 0.023 | −3.1 s, p = 0.12 |
 | Seeker | 0 of 8 | 30.0 s | 1 of 8 | 14.6 s | 0 | −15.4 s, p = 0.016 | – |
 
-- **With their own eyes alone all five do worse than with positions and map,** by 3 to 20 s. Gemma 4 26B A4B still keeps level with the rules, who see everything; the others fall behind.
-- **Four of the five use the picture.** While the other robot stands within the picture's angle, 84 degrees, the direction that a chaser names goes along with the direction in which the other one stands: the correlation is 0.62 for Gemma 4 26B A4B, 0.57 for Inkling 2 Mini, 0.55 for Qwen3.8-27B and 0.33 for Qwen4-35B-A3B. It is −0.19 for Ministral 3 14B Reasoning: its answers do not point to the robot that is in view. While the other robot stands outside, nobody's answers point to it.
-- **They lose sight of it.** The chaser has the other robot within that angle in only 22 to 33 % of its turns; the evader, which looks where it runs, in 5 to 19 %. Looking round costs time, and what a brain has seen before it must remember by itself.
+- **With their own eyes alone all six do worse than with positions and map,** by 3 to 20 s. Gemma 4 26B A4B and GPT-6.3 Astra (Codex) still keep level with the rules, who see everything; the others fall behind.
+- **Five of the six use the picture.** While the other robot stands within the picture's angle, 84 degrees, the direction that a chaser names goes along with the direction in which the other one stands: the correlation is 0.80 for GPT-6.3 Astra (Codex), 0.62 for Gemma 4 26B A4B, 0.57 for Inkling 2 Mini, 0.55 for Qwen3.8-27B and 0.33 for Qwen4-35B-A3B. It is −0.19 for Ministral 3 14B Reasoning: its answers do not point to the robot that is in view.
+- **One of them remembers which way it went.** While the other robot stands outside the picture, the answers of GPT-6.3 Astra (Codex) still go along with its direction (0.66); the answers of the others do not (−0.11 to 0.10).
+- **They lose sight of it.** The chaser has the other robot within that angle in only 22 to 36 % of its turns; the evader, which looks where it runs, in 5 to 19 %. Looking round costs time, and what a brain has seen before it must remember by itself.
 
 ## Results: brains
 

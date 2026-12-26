@@ -137,7 +137,7 @@
   },
   "astra": {
    "name": "GPT-6.3 Astra (Codex)",
-   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 4,836 answers the model called a tool first and answered in a second model call; every other answer was one model call",
+   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 5,673 answers the model called a tool first and answered in a second model call; every other answer was one model call",
    "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026](docs/REFERENCES.md#openai2026)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
    "card": {
     "code": "AST",
@@ -803,6 +803,13 @@
   {
    "brain": "qwen38",
    "records": "records/rgb_qwen38_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "astra",
+   "records": "records/rgb_astra_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "rgb",
    "arena": "quad12"

@@ -29,6 +29,7 @@
 | `cerebellums_fixed_rules_khokho/` | cerebellums, on the kho-kho field | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_parkour/` | cerebellums, in the parkour park | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_rmua2022/` | cerebellums, on the RoboMaster 2022 Battlefield | the same three, the same way | 48 |
+| `rgb_astra_vs_rules/` | brains, onboard RGB camera track, in version 4 of the 12 m Quad | GPT-6.3 Astra through the Codex client, with the picture from its robot's camera and nothing else of the game, against the fixed rules; `moves-robust-s2` | 16 |
 | `rgb_seeker_vs_rules_quad12/` | brains, onboard RGB camera track, in version 4 of the 12 m Quad | the track's brain without a model (`benchmark/seeker.py`) against the fixed rules; `moves-robust-s2` | 16 |
 | `rgb_seeker_vs_rules/` | brains, onboard RGB camera track, in version 3 | the same match | 16 |
 | `rgb_gemma4_vs_rules/`, `rgb_inkling2_vs_rules/`, `rgb_ministral3_vs_rules/`, `rgb_qwen38_vs_rules/`, `rgb_qwen4_vs_rules/` | brains, onboard RGB camera track, in version 4 of the 12 m Quad | the open models that can see, each with the picture from its robot's camera and nothing else, against the fixed rules; `moves-robust-s2` | 16 each |
