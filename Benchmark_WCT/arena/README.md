@@ -44,7 +44,8 @@ metres. Every element carries a comment with the source of its numbers.
 | `verify_arena.py` | acceptance of version 3: the static check, loading in MuJoCo, probe drops, and pictures (needs matplotlib) |
 
 The numbers come from the published specification (12 x 12 m area, 12.1 m equipment envelope, tallest obstacle
-1.85 m, 18 mm boards), from a top-view drawing for the layout and scale, from an oblique drawing through a pinhole
+1.85 m, 18 mm boards), from a top-view drawing for the layout and scale, from an oblique drawing (both are
+[Chase Alphen's](../docs/MATERIALS.md)) through a pinhole
 camera fitted to 107 corners and feet (median miss 1.4 px) for the heights, and, for the Sisters, from three broadcast
 frames of WCT 4. Heights are good to about 5 %, positions to about 0.2 m; what no picture shows (the far sides of
 closed boxes, the spacing of posts) is estimated and marked so. The drawings and the broadcast frames belong to others

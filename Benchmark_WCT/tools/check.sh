@@ -54,6 +54,8 @@ if [ -f arena/make_parkour_park.py ]; then
   if "$PY" -I -B arena/make_parkour_park.py --check > /dev/null 2>&1; then say ok "the parkour park's files are what arena/make_parkour_park.py writes"
   else say FAIL "arena/parkour_park.xml or parkour_park_walls.xml is not what arena/make_parkour_park.py writes"; fi
 fi
+if found=$("$PY" -I -B tools/materials.py --check 2>&1); then say ok "every source that an arena names is on the list of materials ($found)"
+else say FAIL "the list of materials: $found"; fi
 if [ -f arena/make_rmua2022.py ]; then
   if "$PY" -I -B arena/make_rmua2022.py --check > /dev/null 2>&1; then say ok "RMUA 2022 geometry and generated arena files"
   else say FAIL "RMUA 2022 arena check failed (run arena/make_rmua2022.py --check)"; fi

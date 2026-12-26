@@ -9,7 +9,7 @@ the source is named: what is tried here can be built. Five are World Chase Tag's
 
 | arena | `--arena` | what it is in the world | size | source |
 |---|---|---|---|---|
-| **WCT Quad** | `quad12` | the competition arena of World Chase Tag, full of platforms, beams and tube frames; version 4 of its model | 12 x 12 m | World Chase Tag's specification, the drawings of an installed arena, and broadcast frames for the Sisters ([`arena/README.md`](../arena/README.md)) |
+| **WCT Quad** | `quad12` | the competition arena of World Chase Tag, full of platforms, beams and tube frames; version 4 of its model | 12 x 12 m | World Chase Tag's specification, two drawings of an installed arena (Chase Alphen's), and broadcast frames for the Sisters ([`arena/README.md`](../arena/README.md)) |
 | **WCT 8 m Quad** | `quad8` | World Chase Tag's small arena, the Compact Quad: two caged platforms and two frames of long boards, joined into a ring by beams | 8.1 x 8.1 m | World Chase Tag's specification for the size, the top view its licensee for the Americas shows for the layout ([`arena/make_quad8.py`](../arena/make_quad8.py)) |
 | **WCT Backyard, 2021** | `wct2021` | the garden arena of World Chase Tag's Backyard Flight Club: the 12 m Quad's kit in a layout of its own, two square tables, two towers with a sloping board between them, platforms in cages of tubes, a high beam with a ladder of rails, a row of beams along the hedge | 13.0 x 11.6 m | no drawing is public: measured from World Chase Tag's 4K video of the event, 748 readings in 23 frames, boards good to 2 to 3 cm ([`arena/make_wct2021.py`](../arena/make_wct2021.py)) |
 | **WCT 2 arena, 2017** | `wct2017` | the arena World Chase Tag built for its second championship (York Hall, London): painted boards on scaffold tubes, a front line of beams, tables, two ramps, a high table and a caged platform | 12.4 x 12.4 m | no drawing is public: measured from World Chase Tag's own match videos, 262 readings in seven frames from two camera positions ([`arena/make_wct2017.py`](../arena/make_wct2017.py)) |
@@ -25,7 +25,8 @@ RoboMaster Battlefield, made for no chase at all but for matches of ground robot
 | **Parkour park** | `parkour` | a maker's example area of parkour equipment, Lappset's Parkour S: a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls | 13 x 10 m | the maker's data sheets for every size, the plan in its brochure for the places ([Lappset, no date](REFERENCES.md#lappset)) ([`arena/parkour_park.xml`](../arena/parkour_park.xml)) |
 | **RoboMaster 2022 Battlefield** | `rmua2022` | the field of the RoboMaster 2022 University AI Challenge, built for matches of autonomous ground robots: nine fixed blocks 0.15 to 0.40 m high inside a wall 0.20 m high that carries a fence of 2 m | 8.08 x 4.48 m | the organizers' rules manual, chapter 2, with its dimensioned drawings, and the 3D model the manual links ([RoboMaster Organizing Committee, 2022](REFERENCES.md#robomaster2022)) ([`arena/make_rmua2022.py`](../arena/make_rmua2022.py)) |
 
-World Chase Tag's own footage of its arenas: the 12 m Quad in
+Every video, drawing and page that the arenas were made from, with its owner and what was read from it: [the materials](MATERIALS.md). World Chase Tag's own
+footage of its arenas: the 12 m Quad in
 [WCT 4 - Best Chase Competition](https://www.youtube.com/watch?v=DYREcoSsHkc) ([World Chase Tag, 2020](REFERENCES.md#wct2020)), the garden arena of 2021 in
 [BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80) ([World Chase Tag, 2021](REFERENCES.md#wct2021)), the arena of 2017 in
 [WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) ([World Chase Tag, 2018c](REFERENCES.md#wct2018c)) and the

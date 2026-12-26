@@ -37,6 +37,7 @@ Doubts are as welcome: replays on processors we have not tried ([which were](doc
 |---|---|
 | [the leaderboard](LEADERBOARD.md) | brains, cerebellums, which pairs have met, who has been on the clock, on the human scale, on the camera track |
 | [the arenas](docs/ARENAS.md) | every arena that is in, and which event it was |
+| [the materials](docs/MATERIALS.md) | every video, drawing and page that something here was made from, with its link |
 | [the records](records/README.md) | everything that was played, second runs and additional matches included |
 | [the pull requests, open and closed](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pulls?q=is%3Apr+Benchmark_WCT), and [the issues](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/issues) | what somebody is working on now, and what was tried and not taken |
 
@@ -50,6 +51,7 @@ Without news for two weeks it is free again.
 
 - **A brain or a cerebellum needs no permission.** Play its games and open the pull request.
 - **Ask in the issue first** about a new arena, a change to how games are played or scored, a new dependency, and anything over 50 MB. The repository holds other projects too: begin the title with `[RobotWCT]`.
+- **An issue is for the question, the pull request for everything else.** Files, sources and progress go into the pull request.
 - **One pull request, one thing.** An entry and a change to the code go into two.
 
 ## The same setting for everybody
@@ -221,6 +223,9 @@ needs, [make it better](arena/measure/README.md#make-it-better), in a pull reque
 **1. Measure it**: `arena/measure/NAME_readings.py` with its source, its scale and two frames that the fit has not seen, and `NAME_readings.fit.json`. An arena whose maker has published its drawings may be taken from
 them; draw it into a photograph or a broadcast frame all the same.
 
+**List its materials**: every video, picture, drawing and document by others that you used goes onto [the list of materials](docs/MATERIALS.md#add-yours), with its link, its owner and what you read from it
+(which seconds, which page), so that the owner can be asked. The material itself stays out of the pull request.
+
 **2. Write it**: `arena/make_NAME.py` takes its numbers from the fit and writes `arena/NAME.xml` and `arena/NAME_walls.xml`, with what [`arena/README.md`](arena/README.md) asks of an arena file, and marks how sure every part is.
 Register it in `ARENAS` in [`benchmark/play.py`](benchmark/play.py), in `SETTING` in [`benchmark/brief.py`](benchmark/brief.py) (the two sentences a brain is told about it) and in `arenas` in [`leaderboard.json`](leaderboard.json).
 
@@ -281,6 +286,7 @@ Title: `Benchmark_WCT: NAME as a brain` (or `as a cerebellum`, `as an arena`). C
 - [ ] every game of every run is there: `.result.json`, `.decisions.jsonl`, `.npz`, `wct.mjb`, and `.calls.jsonl` for a language model
 - [ ] `play.py --replay` says that every game is exactly as recorded
 - [ ] a brain has taken the exam twice, in a world that waits and on the thinking clock (`--clock 1000`), and says the tokens of every reply
+- [ ] every video, picture, drawing and document by others that I used is on the list of materials (`docs/materials.json`), and none of them is in the pull request
 - [ ] an arena was measured with `arena/measure/`: its readings, its fit and two frames that the fit has not seen are there
 - [ ] `python benchmark/leaderboard.py` was run and `LEADERBOARD.md` is in the pull request
 - [ ] `bash tools/check.sh` ends with "all checks passed"

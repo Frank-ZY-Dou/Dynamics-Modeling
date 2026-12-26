@@ -176,6 +176,7 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 | [`docs/SCORING.md`](docs/SCORING.md) | how a chase becomes a number, how the board is checked, where the game is looser than World Chase Tag |
 | [`docs/RESULTS.md`](docs/RESULTS.md) | the results so far and their limits |
 | [`docs/ARENAS.md`](docs/ARENAS.md) | every arena and where its measures come from |
+| [`docs/MATERIALS.md`](docs/MATERIALS.md) | every video, drawing and page the arenas were made from, with its link and its owner |
 | [`docs/USAGE.md`](docs/USAGE.md) | replays, matches, the camera track, your own model or policy, rendering |
 | [`LEADERBOARD.md`](LEADERBOARD.md) | the board, and every entry's source |
 | [`docs/REFERENCES.md`](docs/REFERENCES.md) | the papers, reports, rules and drawings it all rests on, in full |
