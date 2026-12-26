@@ -83,8 +83,21 @@ scores ([what they mean](SCORING.md#the-card)):
 - **The cerebellum costs the brains.** 23 of their 27 own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto the low
   platforms there, 0.6 m high, and goes down after 3.3 to 9.1 s (Inkling 2 Mini six times, Sonnet 5.5 four times, Gemma 4 26B A4B three times, Ministral 3 14B Reasoning three times, Nemotron 3 Nano 30B A3B three times, Haiku 5.5 twice, Qwen3.8-27B once, gpt-oss-20b once). A chaser that fell tags no one, so each costs the whole 30 s.
   A cerebellum that gets up again, or a brain that goes round the middle, would gain at once.
-- **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.8 s. The simulation waits, so this costs nothing here yet.
-- **Asked again from 16 other starts, no open model is ahead of the rules by more than chance.** The five whose weights are open took the exam once more from starts that the board does not use ([the table](../LEADERBOARD.md#the-brains-cards)): Qwen3.8-27B came to 48 in place of 62, Qwen4-35B-A3B came to 52 in place of 59, Inkling 2 Mini came to 44 in place of 46, gpt-oss-20b came to 46 in place of 41, Nemotron 3 Nano 30B A3B came to 41 in place of 38. Inkling 2 Mini (p = 0.025) and Nemotron 3 Nano 30B A3B (p = 0.002) are behind the rules beyond chance. The lead of Qwen3.8-27B, the best language model of the eight-start exam, is gone (+7.1 s became −1.4 s). The MPC brain, no language model, came to 57 in place of 68: +10.9 s became +4.0 s (p = 0.07). Eight starts are too few to order brains by this exam alone: the table below, with every opponent in it, says more.
+- **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.8 s. The simulation waits, so this costs nothing here. It does [on the thinking clock](#on-the-thinking-clock).
+- **Asked again from 16 other starts, no open model is ahead of the rules by more than chance.** The five whose weights are open took the exam once more from starts that the board does not use ([the table](../LEADERBOARD.md#the-brains-cards)): Qwen3.8-27B came to 48 in place of 62, Qwen4-35B-A3B came to 52 in place of 59, Inkling 2 Mini came to 44 in place of 46, gpt-oss-20b came to 46 in place of 41, Nemotron 3 Nano 30B A3B came to 41 in place of 38. Inkling 2 Mini (p = 0.025) and Nemotron 3 Nano 30B A3B (p = 0.002) are behind the rules beyond chance. The lead of Qwen3.8-27B, the best language model of the eight-start exam, is gone (+7.1 s became −1.4 s). The MPC brain, no language model, came to 57 in place of 68: +10.9 s became +4.0 s (p = 0.07). Much of this comes from where the sixteen starts lie: from eleven of them the evader begins 35 m or more from the chaser on foot, and there the rules themselves stay free for 28 to 30 of the 30 seconds, so nobody can be ahead of them. From the five that are as near as the board's (7 to 21 m) the order of the board comes back: the MPC brain is 15.4 s ahead of the rules, Qwen4-35B-A3B 5.7 and Qwen3.8-27B 3.2, gpt-oss-20b is 2.7 behind, Inkling 2 Mini 5.2 and Nemotron 3 Nano 30B A3B 6.0. Five starts are few, and eight are too few to order brains by this exam alone: the table below, with every opponent in it, says more.
+
+## On the thinking clock
+
+The same sixteen chases, but the world no longer waits: both brains think at once, in the time of the game, and every 1,000 tokens that a brain writes take a second of it
+([the rule](SCORING.md#the-thinking-clock)). The first model to take this exam is gpt-oss-20b, as it stands on the board and with its reasoning effort set to low ([the table](../LEADERBOARD.md#on-the-thinking-clock)):
+
+- **Thinking costs it nearly 10 s a chase.** With its usual effort it writes about 1,600 tokens an answer, once as many as the 16,384 it may, so in 30 s it decides 12 times and not 60. While it
+  thinks its robot goes on to a point that was right when it was asked. It catches nobody, and is caught in all eight of its runs: the rules stay free 14.9 s longer than it does (p = 0.008), against 5.4 s when
+  the world waits.
+- **Thinking less, it keeps up.** At low effort an answer takes about 110 tokens, a tenth of a second, so it decides 60 times in 30 s as if the world waited. It catches the rules twice, escapes them once, and
+  is 7.7 s behind them (p = 0.023).
+
+Six more open models are on their way. The clock is part of [the exam for every new brain](../CONTRIBUTING.md#enter-a-brain).
 
 ## Everyone against everyone
 
@@ -132,7 +145,7 @@ starts and another cerebellum: match 1 under `wct_moves_robust_s2` ([`policy/`](
 > [!WARNING]
 > Both matches were played in version 3 of the arena, which is not the real one in one respect that matters. It had
 > the Sisters, two beams at the west edge, at 1.60 m instead of 1.10 m, so the chaser could walk from the Starter Plate
-> round the west and under them into the arena; a robot passed where a real Sister stands in 20 and 25 of the 48 games.
+> round the west and under them into the arena; a robot passed where a real Sister stands in 20 and 24 of the 48 games.
 > The matches stand as played and replay exactly ([Arenas](ARENAS.md)). In version 4 the three have met again:
 > [everyone against everyone](#everyone-against-everyone).
 
@@ -199,8 +212,6 @@ Super Visual Mimic's policy ([Liu et al., 2026](REFERENCES.md#liu2026)). Every p
   with the two that were trained for this game, and comes to 10.3 % on the human scale (8.7 to 11.7).
 - **What an arena asks for matters; who is first in it is open.** SONIC leads in the WCT Quad and the WCT arena, 2016, Moves-robust S2 in the WCT Backyard, 2021 and GR00T decoupled in the WCT 8 m Quad. In the WCT 2 arena, 2017 SONIC and GR00T decoupled are level. From [16 other starts](SCORING.md#how-the-board-is-checked) another one of the four leads in two of the five: these leads are within chance. What holds is what a body is good and bad at: the PHP student, which cannot turn on the spot, comes within 4 s of the best in the WCT Backyard, 2021 and is 18 s behind it in the WCT 8 m Quad, where every turn is tight (from the other starts 2 and 12 s).
 - **Falls decide the rest.** Super Visual Mimic's policy, which never learned to turn on the spot, fell in 314 of its 480 games; the PHP student, which did not either, in 44, most of them in the 8 m Quad; `wct_moves_robust_s2` in 11, `wct_walls_clean_s4` in 1, SONIC in 3, Holosoma FastSAC in none.
-
-### The first three in the 12 m Quad
 
 ### The first three in the 12 m Quad
 

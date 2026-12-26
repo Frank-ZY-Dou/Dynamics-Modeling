@@ -130,6 +130,15 @@ the newest observation last; `input` is the same written as one text. The game r
 `{"go": [x, y]}`, `{"go": [x, y], "gait": "walk"}` or `{"stand": true}`; anything else counts as standing and as an
 invalid answer. The simulation waits for the reply.
 
+**On [the thinking clock](../docs/SCORING.md#the-thinking-clock)** (`--clock N`) it does not wait: every `N` tokens that a brain writes, thinking included, take one second
+of the game, at the same rate for both sides. The line then also says how many it wrote, `{"reply": "...", "tokens": 812}`,
+or `"tokens": 0` from a program that writes none. Until an answer counts the robot goes on to its last point, before the
+first one it stands; and the brain is asked again at the first half second after that. The rules that a model gets say so,
+and every observation then has a field `thought`, the seconds that the last answer took. The clock runs on tokens and not on
+seconds because seconds belong to the computer that serves a model and to how many it serves at once, not to the model.
+Both brains think at the same time in the time of the game, and neither waits for the other. `--clock a=45,b=120` gives brains
+speeds of their own, for example what each writes in a second on the same computer.
+
 A reply comes back to the brain in `messages` as it was written, so keep it to the one JSON object. In match 2 a model
 once wrote its reasoning into a visible reply; the next prompts carried that text, and the safety classifier of the
 model's API refused some of them ([`../records/README.md`](../records/README.md)). A request that a model's service

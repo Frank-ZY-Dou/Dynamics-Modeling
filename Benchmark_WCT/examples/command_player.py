@@ -28,7 +28,7 @@ def main():
     for line in sys.stdin:
         turn = json.loads(line)
         observation = json.loads(turn["messages"][-1]["content"])
-        print(json.dumps({"reply": json.dumps(answer(turn["role"], observation))}), flush=True)
+        print(json.dumps({"reply": json.dumps(answer(turn["role"], observation)), "tokens": 0}), flush=True)
 
 
 if __name__ == "__main__":

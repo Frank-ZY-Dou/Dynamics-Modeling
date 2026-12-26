@@ -65,6 +65,12 @@ the [leaderboard](../LEADERBOARD.md). A program that calls a model gives it `sys
 python benchmark/play.py --match mine,rules --player "mine=command:python examples/command_player.py" --seeds 8 --out runs/mine
 ```
 
+With `--clock 1000`, [the thinking clock](SCORING.md#the-thinking-clock), the game no longer waits: every 1,000 tokens that a brain writes, thinking included, take a second of
+it, for both sides alike, and its robot goes on to the last point until the new answer is there.
+
+**Play yourself.** `python examples/human_brain.py --name YOUR_NAME` opens a page that draws what a language model is told;
+you click where the robot shall go. Your games go to `records/YOUR_NAME_vs_rules` and are scored like everybody's.
+
 Every run writes, for every game, its result, every observation and answer, and the states at 25 Hz, then `match.md`
 with the tables. **Film a game** on the CPU, for any recorded game:
 

@@ -35,6 +35,8 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 - **Everyone against everyone.** One table for the models of all makers, 16 chases a pair: [who beats whom](#who-beats-whom).
 - **Two abilities, by the clock.** Every entrant chases and runs from the same starts. A chaser is better the sooner it
   catches, an evader the longer it stays free, and no chase is left out.
+- **Thinking takes time.** A brain takes the exam twice: in a world that waits while it thinks, and in one that does not. There both
+  brains think in the time of the game, and every 1,000 tokens take a second of it, for both alike: [the thinking clock](docs/SCORING.md#the-thinking-clock).
 - **A human scale.** Entrants also play the same stand-in for an athlete, from standing still (0 %) to full pace (100 %). The
   best cerebellum so far is at 12 %, a person who only walks at 36 %.
 - **Arenas that exist.** Five of World Chase Tag's own arenas and four other grounds, built from public drawings, rule
@@ -140,7 +142,7 @@ rendering: [`docs/USAGE.md`](docs/USAGE.md).
 
 | you bring | what it is | start here |
 |---|---|---|
-| a **brain** | a program that reads one JSON line a turn and answers `{"go": [x, y]}`; [`examples/openai_player.py`](examples/openai_player.py) does it for a model behind any OpenAI-compatible API | [enter a brain](CONTRIBUTING.md#enter-a-brain) |
+| a **brain** | a program that reads one JSON line a turn and answers `{"go": [x, y]}`; [`examples/openai_player.py`](examples/openai_player.py) does it for a model behind any OpenAI-compatible API, and with [`examples/human_brain.py`](examples/human_brain.py) you play yourself, in the browser | [enter a brain](CONTRIBUTING.md#enter-a-brain) |
 | a **cerebellum** | a whole-body policy for the same robot and camera, with its moves measured once | [enter a cerebellum](CONTRIBUTING.md#enter-a-cerebellum) |
 | an **arena** | a ground that exists, in its real measures, with its source named | [enter an arena](CONTRIBUTING.md#enter-an-arena) |
 
@@ -193,7 +195,7 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 | [`records/`](records) | every observation, answer, reply and state of the recorded matches, between brains and between cerebellums |
 | [`render/`](render) | the photographic replay |
 | [`training/`](training) | how the policies were trained |
-| [`examples/`](examples) | a player program for the command protocol, without a model |
+| [`examples/`](examples) | brains to start from: a program without a model, one for any model behind an API, the MPC brain, and the page on which a person plays |
 | [`docs/`](docs) | how it works, the scoring, the results, the arenas, and how to use every part |
 | [`media/`](media) | the film and the pictures |
 | [`tools/check.sh`](tools/check.sh) | a check of this folder that needs no download |
@@ -208,7 +210,7 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 - [Jingdong Zhang](https://github.com/Evergreen0929): the brains Qwen4-35B-A3B and Qwen3.8-27B and their human scale, the RoboMaster 2022
   Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
   ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)).
-- [Dechen](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
+- [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)).
 - [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).
 

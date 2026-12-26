@@ -335,7 +335,7 @@ def main():
     for line in sys.stdin:
         turn = json.loads(line)
         brain = brain or Brain(turn["system"], turn["role"])
-        print(json.dumps({"reply": json.dumps(brain.act(json.loads(turn["messages"][-1]["content"])))}), flush=True)
+        print(json.dumps({"reply": json.dumps(brain.act(json.loads(turn["messages"][-1]["content"]))), "tokens": 0}), flush=True)
 
 
 if __name__ == "__main__":

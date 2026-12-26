@@ -114,7 +114,8 @@ def main():
             observation = turn["messages"][-1]["content"]
             log.write(json.dumps({"role": turn["role"], "observation_sha256": hashlib.sha256(observation.encode()).hexdigest(),
                                   "seconds": round(time.time() - began, 3), "reply_chars": len(reply), **call}) + "\n")
-        print(json.dumps({"reply": reply}), flush=True)
+        tokens = (call.get("usage") or {}).get("completion_tokens")      # thinking and answer; a request that was turned down wrote none
+        print(json.dumps({"reply": reply, "tokens": 0 if "refused" in call else tokens}), flush=True)
 
 
 if __name__ == "__main__":

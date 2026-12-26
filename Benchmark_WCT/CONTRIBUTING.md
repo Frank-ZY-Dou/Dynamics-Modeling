@@ -59,6 +59,7 @@ If you have no other machine, say so in an issue before you spend anything on an
 |---|---|
 | a model behind an OpenAI-compatible chat API (vLLM, SGLang, llama.cpp, a hosted service) | [`examples/openai_player.py`](examples/openai_player.py), as it is; for OpenAI's gpt-oss add `--system-as gpt-oss` |
 | a program of your own, in any language | [`examples/command_player.py`](examples/command_player.py) |
+| you | [`examples/human_brain.py`](examples/human_brain.py): a page in your browser shows what a language model is told, and you click where the robot shall go. Four chases to practise and the sixteen of the exam take about half an hour; the world waits whenever you press space |
 | a brain for the onboard camera track | [`benchmark/seeker.py`](benchmark/seeker.py) and [what it is given](benchmark/README.md#the-onboard-rgb-camera-track) |
 
 Give a language model `system` as the system prompt and `input` as the one message, unchanged, and pass on what it says. If yours gets
@@ -72,12 +73,22 @@ python benchmark/play.py --match NAME,rules --player "NAME=command:python my_bra
 
 `runs/try/match.md` shows invalid answers and falls. Change what you like now, on seeds you will not be scored on: from 1000 on the evader starts anywhere on the floor.
 
-**3. Take the exam.** 16 games against the fixed rules, 8 starts in both roles, the same for every brain:
+**3. Take the exam, twice.** 16 games against the fixed rules, 8 starts in both roles, the same for every brain; once in a world that waits while
+your brain thinks, and once on [the thinking clock](docs/SCORING.md#the-thinking-clock), where thinking takes time:
 
 ```bash
 python benchmark/play.py --match NAME,rules --player "NAME=command:python my_brain.py" --seeds 8 --out records/NAME_vs_rules
+python benchmark/play.py --match NAME,rules --player "NAME=command:python my_brain.py" --seeds 8 --clock 1000 --out records/clock1000/NAME_vs_rules
 python benchmark/scoring.py records/NAME_vs_rules            # its two abilities, and the exact test against the rules
 ```
+
+**For the clock your program says how many tokens it wrote**, thinking included, beside every reply: `{"reply": "...", "tokens": 812}`.
+
+- Take the number that the model's service reports: `usage.completion_tokens` of an OpenAI-compatible API, `usage.output_tokens` of Anthropic's,
+  `thoughtsTokenCount` plus `candidatesTokenCount` of Gemini's. [`examples/openai_player.py`](examples/openai_player.py) does it already.
+- If one answer takes several calls, or several agents, add up those that follow each other; of those that run side by side the longest line counts.
+- A program that writes no tokens says `"tokens": 0`, and its entry says how long one decision takes it on one core.
+- The same brain with less thinking, or none, is an entrant of its own (`NAME-low`, `NAME-off`): on the clock, thinking less may pay.
 
 For the camera track add `--track rgb`. With `examples/openai_player.py` add `--log DIR` to the player's command: the calls belong to the
 entry (step 5).
@@ -98,7 +109,8 @@ python benchmark/human_scale.py --brain NAME --player "NAME=command:..." --cereb
                        "source": "[Maker](https://...), model `exact-name` at revision or date, called through ...",
                        "settings": "effort, temperature, top_p, output limit; tools or none; model calls per answer",
                        "card": {"code": "ABC", "maker": "Maker", "colour": "#12ab9f"}}},
-"reference": [{"brain": "NAME", "records": "records/NAME_vs_rules", "cerebellum": "wct_moves_robust_s2", "track": "global", "arena": "quad12"}]
+"reference": [{"brain": "NAME", "records": "records/NAME_vs_rules", "cerebellum": "wct_moves_robust_s2", "track": "global", "arena": "quad12"}],
+"clocked":   [{"brain": "NAME", "records": "records/clock1000/NAME_vs_rules", "cerebellum": "wct_moves_robust_s2", "arena": "quad12", "clock": 1000}]
 ```
 
 The `card` is your livery: three letters and a colour of your own, for [your card](docs/SCORING.md#the-card) and your robot. We render the portrait from one of
@@ -199,7 +211,8 @@ They keep the board fair, and every entry on it follows them.
    every 0.5 s, seeds 0 to 7.
 2. **One layer at a time.** Between brains both robots run under one cerebellum; between cerebellums both are steered by one brain. An entry that changes both is
    welcome in `records/`, but it ranks neither layer.
-3. **A brain sees what its track gives it**, and nothing else of the simulation. It may take as long as it likes: the simulation waits, and the board shows the time.
+3. **A brain sees what its track gives it**, and nothing else of the simulation. In its first exam it may think as long as it likes, for the simulation waits.
+   In the second its thinking is paid for on [the thinking clock](docs/SCORING.md#the-thinking-clock): by its tokens, at one rate for both sides, in the same time that both robots move in.
 4. **Every turn counts.** No valid answer counts as standing and as an invalid answer, whatever the reason on the brain's side: a reply that cannot be read, or a request
    that the model's own service refused. A fault on the way (a network error, an account's limit) is not an answer: that call is made again.
 5. **Every chase counts.** A fall counts on the clock like a tag ([Scoring](docs/SCORING.md)).
@@ -225,6 +238,7 @@ Title: `Benchmark_WCT: NAME as a brain` (or `as a cerebellum`, `as an arena`). C
 - [ ] one entry, or one change
 - [ ] every game of every run is there: `.result.json`, `.decisions.jsonl`, `.npz`, `wct.mjb`, and `.calls.jsonl` for a language model
 - [ ] `play.py --replay` says that every game is exactly as recorded
+- [ ] a brain has taken the exam twice, in a world that waits and on the thinking clock (`--clock 1000`), and says the tokens of every reply
 - [ ] `python benchmark/leaderboard.py` was run and `LEADERBOARD.md` is in the pull request
 - [ ] `bash tools/check.sh` ends with "all checks passed"
 - [ ] no keys, account names, e-mail addresses, home folders or private prompts in any file

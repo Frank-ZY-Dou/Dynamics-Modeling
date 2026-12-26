@@ -1,5 +1,5 @@
 """Readings for the arena of "The Storror Chase Off" (Trinity Buoy Wharf, London, 18 December 2016), the first Chase
-Tag championship: pixels read by hand in seven frames of World Chase Tag's own videos, from which
+Tag championship: pixels read one by one in seven frames of World Chase Tag's own videos, from which
 arena/make_wct2016.py takes its numbers.
 
     python arena/measure/views.py arena/measure/wct2016_readings.py      # fits, prints, writes wct2016_readings.fit.json

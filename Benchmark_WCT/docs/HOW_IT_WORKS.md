@@ -24,7 +24,7 @@ the obstacles.
 - **Exact replays.** A game is deterministic: the same seed and the same answers give the same game, state for state.
   The records here replay exactly, offline, with no model, on x86-64 processors without AVX-512; on those that have it
   they do not ([which were tried](USAGE.md#quick-start)).
-- **Thinking time is free.** The simulation waits for both answers; how long a model thinks changes only what it
+- **Thinking time is free, unless a match is played on [the thinking clock](SCORING.md#the-thinking-clock)** (`--clock`). The simulation waits for both answers; how long a model thinks changes only what it
   decides.
 - **Every chase is one number, and none is left out.** How long the evader stayed free: a fall ends an evader's run, and a
   chaser that fell tags no one ([Scoring](SCORING.md)). The two cerebellums trained

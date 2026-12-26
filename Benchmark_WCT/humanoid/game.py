@@ -114,12 +114,17 @@ def both(value):
 
 
 def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, arena=ARENA, judge_line=False, proven=None,
-         pace=None):
+         pace=None, clock=None):
     """One chase.  proven: doors.json of doors.py; the moves over platforms are then those the driver itself has proven,
     in place of the best of `moves`.  release, moves, spot_turns and proven describe one low-level controller for both
     robots, or as {robot: its own} one for each: then each robot runs under its own policy and uses its own crossings.
     pace: {robot: metres per second or None}: a robot with a pace is a stand-in for a person who runs at it, crosses the
     structures and never falls (person.py); it decides for itself, whatever `kinds` says of it.
+    clock: None, and the world waits while a brain thinks; or tokens per second (one number for both, or {robot: its own}),
+    and it does not: an answer of n tokens, thinking included, counts from n / clock seconds after its question on.  Until
+    then the robot goes on to its last point (before the first answer it stands), and its brain is asked again at the first
+    half second after that.  Both brains think at the same time in the time of the game: neither waits for the other, and
+    how long a computer really takes changes nothing.  A brain that writes no tokens (the fixed rules) answers at once.
     Returns (summary, world, the states at 25 Hz, the decisions)."""
     release, moves, spot_turns, proven = both(release), both(moves), both(spot_turns), both(proven)
     world, _ = svm.build(release[CHASER], arena, (CHASER, EVADER), "training")
@@ -169,7 +174,8 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     maps = {id(f): agents.describe(f, parts, world.model, judge_line=judge_line) for f in floors.values()}
     alike = floors[CHASER] is floors[EVADER] and release[CHASER].policy is release[EVADER].policy
     contexts = {name: {"seconds": seconds, "arena": maps[id(floors[name])], "world": world, "arena_name": Path(arena).stem,
-                       "same_controller": alike, "person": any(other in people for other in floors if other != name)}
+                       "same_controller": alike, "person": any(other in people for other in floors if other != name),
+                       "clock": both(clock)[name]}
                 for name in (CHASER, EVADER)}
     players = {name: people.get(name) or PLAYERS[kinds[name]][name](floors[name], rng, contexts[name]) for name in (CHASER, EVADER)}
     drivers = {name: people.get(name) or navigate.Driver(floors[name], spot_turns=spot_turns[name]) for name in players}
@@ -177,24 +183,44 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     invalid, thinking, decisions = dict.fromkeys(players, 0), dict.fromkeys(players, 0.0), []
     down, states, outcome, steps = dict.fromkeys(players, 0), [], None, round(seconds / world.dt)
     floor_geom, recent = world.model.geom("floor").id, {name: [] for name in players}
-    began = time.perf_counter()
+    began, coming = time.perf_counter(), {}                 # coming, under a clock: robot -> the answer its brain is still at
+
+    def take(name, goal, gait):
+        goals[name], gaits[name], marks[name] = goal, gait, len(drivers[name].log)
     for step in range(steps):
         pose = {name: world.pose(name) for name in players}
         here = {name: (float(p[0]), float(p[1])) for name, p in pose.items()}
-        if step % agents.DECIDE_EVERY == 0:
+        for name in [n for n in coming if step >= coming[n][0]]:
+            _, goal, gait, row = coming.pop(name)
+            take(name, goal, gait)
+            row["counts_from"] = step
+        if step % agents.DECIDE_EVERY == 0 and len(coming) < len(players):
             gap, seen = float(floor.reach(*here[CHASER])[floor.index(*here[EVADER])]), {}
             for name, other in ((CHASER, EVADER), (EVADER, CHASER)):
+                if name in coming:                          # it is still thinking
+                    continue
                 if step:
                     last[name] = outcome_of(drivers[name], marks[name], goals[name], here[name])
                 seen[name] = agents.observe(world, floors[name], parts, name, other, step, steps, last[name], gap)
-            for name, (answer, seconds_taken) in ask_all(players, seen).items():
+            for name, (answer, seconds_taken) in ask_all({n: players[n] for n in seen}, seen).items():
                 thinking[name] += seconds_taken
-                goals[name], gaits[name], valid = agents.read(answer, floors[name], *((0.0, 0.0) if name in people else ()))
+                goal, gait, valid = agents.read(answer, floors[name], *((0.0, 0.0) if name in people else ()))
                 invalid[name] += not valid
-                marks[name] = len(drivers[name].log)
                 decisions.append({"step": step, "player": name, "observation": seen[name], "answer": answer, "valid": valid})
                 if getattr(players[name], "replies", None):
                     decisions[-1]["reply"] = players[name].replies[-1]
+                wait, rate = 0, both(clock)[name]
+                if rate:
+                    tokens = getattr(players[name], "tokens", None) if hasattr(players[name], "reply") else 0
+                    if tokens is None:
+                        raise ValueError(f"the {name}'s program does not say how many tokens it wrote: under a clock its "
+                                         "line needs \"tokens\" beside \"reply\" (0 for a program that writes none)")
+                    wait = math.ceil(round(tokens / rate / world.dt, 6))
+                    decisions[-1].update(tokens=tokens, counts_from=step if not wait else None)
+                if wait:
+                    coming[name] = step + wait, goal, gait, decisions[-1]
+                else:
+                    take(name, goal, gait)
         for name in players:
             drivers[name].gait = gaits[name]
             if goals[name] is None:

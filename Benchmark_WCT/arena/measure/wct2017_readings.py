@@ -1,4 +1,4 @@
-"""Readings for the arena of World Chase Tag 2 (York Hall, London, July 2017): pixels read by hand in seven frames of
+"""Readings for the arena of World Chase Tag 2 (York Hall, London, July 2017): pixels read one by one in seven frames of
 World Chase Tag's own videos, from which arena/make_wct2017.py takes its numbers.
 
     python arena/measure/views.py arena/measure/wct2017_readings.py      # fits, prints, writes wct2017_readings.fit.json

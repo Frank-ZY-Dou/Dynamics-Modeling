@@ -5,7 +5,7 @@
     python arena/make_wct2017.py --check    writes nothing; fails unless the two files are what it would write and the
                                             numbers below are those of the fit, to the centimetre
 
-No drawing of this arena is public.  It is measured from World Chase Tag's own match videos: pixels read by hand in
+No drawing of this arena is public.  It is measured from World Chase Tag's own match videos: pixels read one by one in
 seven frames from two camera positions (the camera behind the Starter Plate and the high camera on the north side),
 fitted together with arena/measure/views.py.  The readings are arena/measure/wct2017_readings.py, the
 numbers of the fit wct2017_readings.fit.json: 262 readings, median miss 4 pixels.  PARTS below holds those numbers,
@@ -231,7 +231,7 @@ HEADER = """<!--
 
   Source: no drawing of this arena is public.  It is measured from World Chase Tag's own videos of the event
   (youtube.com/@WorldChaseTag: "WCT 2 - Match 2", "Match 3", "Match 4", "WCT 2 - Best Chase Compilation"): pixels
-  read by hand in seven frames from two camera positions and fitted together; make_wct2017.py names every number.
+  read one by one in seven frames from two camera positions and fitted together; make_wct2017.py names every number.
     [FIT]  fitted from two camera positions, or from one with the thing's feet on the floor in view.
     [ONE]  seen from one camera position; its height taken from the things beside it.
     [EST]  not in view in any frame used.

@@ -6,7 +6,7 @@
 
 World Chase Tag's video of the event is the source, "[BYFC] - 1v1 Parkour Tag Finals" (youtu.be/hYAtiX-8p80), at
 3840 x 2160: a small camera on a pole follows the players a good 3 m above the ground, on every side of the arena, and a
-camera on a stand films along the ground.  No drawing of this arena is public.  748 pixels read by hand in 23 frames are
+camera on a stand films along the ground.  No drawing of this arena is public.  748 pixels read one by one in 23 frames are
 fitted together by arena/measure/views.py (median miss 9.5 pixels, 2 cm at the thing); the readings are
 arena/measure/wct2021_readings.py, the numbers of the fit wct2021_readings.fit.json.  This script takes its numbers from
 that file, rounded to the centimetre, and moves them to the middle of the floor.
@@ -300,7 +300,7 @@ HEAD = """<!--
   and degrees.  The garden's own bearings are not known.
 
   Source: World Chase Tag's video of the event, "[BYFC] - 1v1 Parkour Tag Finals" (youtu.be/hYAtiX-8p80), at 3840 x 2160:
-  748 pixels read by hand in 23 frames, from above and along the ground, fitted together (arena/measure/).  Boards are
+  748 pixels read one by one in 23 frames, from above and along the ground, fitted together (arena/measure/).  Boards are
   good to 2 or 3 cm, tubes to about 5 cm; make_wct2021.py marks what was read in one direction only and what is estimated.
   Scale: from the kit, whose parts the 12 m Quad's drawings give.
   Build: dark boards on black scaffold tubes with clamp fittings, some tubes plain galvanized steel, on a lawn.

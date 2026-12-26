@@ -401,6 +401,19 @@ In italics what a score is worth: two programs that know nothing of the game too
 
 Records: [`records/exam_fresh/gptoss_vs_rules`](records/exam_fresh/gptoss_vs_rules), [`records/exam_fresh/inkling2_vs_rules`](records/exam_fresh/inkling2_vs_rules), [`records/exam_fresh/mpc_vs_rules`](records/exam_fresh/mpc_vs_rules), [`records/exam_fresh/nemotron3_vs_rules`](records/exam_fresh/nemotron3_vs_rules), [`records/exam_fresh/qwen38_vs_rules`](records/exam_fresh/qwen38_vs_rules), [`records/exam_fresh/qwen4_vs_rules`](records/exam_fresh/qwen4_vs_rules).
 
+### On the thinking clock
+
+In every other table the world waits while a brain thinks. Here it does not: both brains think at once, in the time of the game, and an answer of *n* tokens, thinking included, counts *n* / clock seconds after its question; until then the robot goes on to its last point ([the rule](docs/SCORING.md#the-thinking-clock)). It is the same exam, 16 chases against the fixed rules, which write nothing and so answer at once.
+
+**1,000 tokens a second**
+
+| brain | overall | free longer than the rules by | p | the same when the world waits | tokens an answer (median) | they take | answers a chase |
+|---|---|---|---|---|---|---|---|
+| **gpt-oss-20b, low effort** | **37** | −7.7 s | 0.023 | · | 108 | 0.1 s | 48 |
+| **gpt-oss-20b** | **25** | −14.9 s | 0.008 | −5.4 s | 1,584 | 1.6 s | 10 |
+
+·: not played. Records: [`records/clock1000/gptoss_vs_rules`](records/clock1000/gptoss_vs_rules), [`records/clock1000/gptoss-low_vs_rules`](records/clock1000/gptoss-low_vs_rules).
+
 ### Reference match against the fixed rules: track Onboard RGB camera
 
 Every brain can play this one, offline or not: both roles against the reference brain on seeds 0 to 7, arena with walls, 30 s (`--match BRAIN,rules --seeds 8 --track rgb`, 16 games). The same opponent and the same seeds for everyone. The opponent knows where both robots are, as in the other track; the brain does not.
@@ -942,7 +955,7 @@ alone, come from [`benchmark/analyse.py`](benchmark/analyse.py).
 
 ## Enter a brain
 
-Sixteen games against the fixed rules, and a pull request: [how, step by step](CONTRIBUTING.md#enter-a-brain).
+Sixteen games against the fixed rules, the same sixteen on [the thinking clock](docs/SCORING.md#the-thinking-clock), and a pull request: [how, step by step](CONTRIBUTING.md#enter-a-brain).
 
 ## Enter a cerebellum
 

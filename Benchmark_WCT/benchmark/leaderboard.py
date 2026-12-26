@@ -34,6 +34,10 @@ what is entered:
                   search, all in one arena on one cerebellum
     marks         [{brain, name, records}]: programs that know nothing of the game, and their reference match.  They stand beside the
                   brains in italics, without a rank, to show what a score is worth
+    clocked       [{brain, records, cerebellum, arena, clock, title, waits}]: a brain's exam in a game that does not wait for it (`--clock`,
+                  docs/SCORING.md).  clock: tokens a second; title: what the table calls it, for a brain that is not in `brains`, such as one
+                  of them with less thinking; waits: the records of its exam in a world that waits, for the same case.  They stand in a
+                  table of their own and count for no other
     fresh_starts  {records, human_scale, exam}: the round robin of the cerebellums on starts that the board does not use, one line a game
                   as `scoring.py --save` writes them, by arena; their human scale on such starts; and [{brain, records}]: the exam of
                   the brains that have taken it from such starts too
@@ -615,7 +619,7 @@ def tables(entered):
                 lines += ["", "In italics what a score is worth: two programs that know nothing of the game took the same exam ("
                           + ", ".join(f"[`{m['records']}`]({m['records']})" for m in entered["marks"]) + "). Neither ever caught anybody."]
                 assert all(not next(r for r in rows_of(analyse.load([str(ROOT / m["records"])])) if r["brain"] == m["brain"])["caught"] for m in entered["marks"])
-            lines += exam_elsewhere(entered)
+            lines += exam_elsewhere(entered) + on_the_thinking_clock(entered)
             lines.append("")
     lines.pop()
     lines += ["", "## Cerebellums", "",
@@ -742,6 +746,34 @@ def other_starts(entered, arenas):
         if e["cerebellum"] in called:
             lines.append(f"| {called[e['cerebellum']]} | {e['both']['human']:.1f} % ({e['both']['interval'][0]:.1f} to {e['both']['interval'][1]:.1f}) | {before[e['cerebellum']]:.1f} % |")
     return lines + ["", f"Records, one line a game: [`{entered['fresh_starts']['records']}`]({entered['fresh_starts']['records']}), [`{entered['fresh_starts']['human_scale']}`]({entered['fresh_starts']['human_scale']})."]
+
+
+def on_the_thinking_clock(entered):
+    """The exam in a game that does not wait: a brain's thinking takes game time, by the tokens it wrote (play.py --clock)."""
+    entries, board, made = entered.get("clocked", []), {c["name"]: c for c in cards(entered)}, []
+    if not entries:
+        return []
+    for e in entries:
+        folder, name, tokens, asked = ROOT / e["records"], e["brain"], [], []
+        games = scoring.load(folder)
+        _, more, p = scoring.longer(games, name, "rules")
+        for f in sorted(folder.glob("g*.decisions.jsonl")):                         # gNN_<chaser>_vs_<evader>_seedS
+            role = "chaser" if f.name.split("_", 1)[1].startswith(f"{name}_vs_") else "evader"
+            wrote = [r["tokens"] for r in map(json.loads, open(f)) if r["player"] == role]
+            tokens, asked = tokens + wrote, asked + [len(wrote)]
+        free = e.get("waits") or (board[name]["records"] if name in board else None)
+        made.append((e["clock"], more, p, e.get("title") or board[name]["title"], scoring.longer(scoring.load(ROOT / free), name, "rules")[1] if free else None,
+                     scoring.card(scoring.profiles(games)[name]), statistics.median(tokens), statistics.mean(asked)))
+    lines = ["", "### On the thinking clock", "",
+             "In every other table the world waits while a brain thinks. Here it does not: both brains think at once, in the time of the game, and an answer of *n* tokens, thinking included, counts "
+             "*n* / clock seconds after its question; until then the robot goes on to its last point ([the rule](docs/SCORING.md#the-thinking-clock)). It is the same exam, 16 chases against the "
+             "fixed rules, which write nothing and so answer at once."]
+    for clock in sorted({m[0] for m in made}, reverse=True):
+        lines += ["", f"**{clock:,.0f} tokens a second**", "", "| brain | overall | free longer than the rules by | p | the same when the world waits | tokens an answer (median) | they take | answers a chase |",
+                  "|---|---|---|---|---|---|---|---|"]
+        for _, more, p, title, free, card, tokens, asked in sorted((m for m in made if m[0] == clock), key=lambda m: -m[1]):
+            lines.append(f"| **{title}** | **{card['overall']}** | {signed(more)} s | {p:.{3 if p < 0.1 else 2}f} | {'·' if free is None else signed(free) + ' s'} | {tokens:,.0f} | {tokens / clock:.1f} s | {asked:.0f} |")
+    return lines + ["", "·: not played. Records: " + ", ".join(f"[`{e['records']}`]({e['records']})" for e in entries) + "."]
 
 
 def by_the_line(entered, place):

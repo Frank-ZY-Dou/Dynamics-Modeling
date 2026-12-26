@@ -118,6 +118,43 @@ has 50 by construction. Chase, run, overall and on its feet are the scores above
 `python benchmark/leaderboard.py --cards cards.json` writes the numbers (`--layer cerebellums` for the others), [`render/cards.py`](../render/cards.py) draws the pictures.
 The robot on a card wears the colour its entrant has on the board, in a stride it took in one of its own recorded games.
 
+## The thinking clock
+
+A brain that thinks for 10,000 tokens and one that thinks for 100 meet on equal terms only if the thinking is paid for in the same time that
+their robots move in. So every brain takes the exam twice. Once the world waits for it: that says who decides better. Once it does not
+(`--clock 1000`): that says who plays better. The two never share a table ([the second](../LEADERBOARD.md#on-the-thinking-clock)).
+
+<p align="center">
+  <img src="thinking_clock.png" width="900" alt="Time line of a chase of 14 seconds. The chaser, the fixed rules, answers every half second. The evader, gpt-oss-20b, writes 676, 1,489, 235, 1,152, 5,280, 996 and 4,805 tokens and is caught while it is still at the last answer.">
+</p>
+<p align="center"><sub>A recorded game, <a href="../records/clock1000/gptoss_vs_rules">game 9 of this match</a>. Pale: a brain is at its answer, for as long as the tokens take. Dark line: the answer begins to count. The
+robots run on all the while: gpt-oss-20b is caught before its last answer is there.</sub></p>
+
+**The rule.**
+
+1. **One time.** Both brains think in the time of the game, at once, and neither waits for the other.
+2. **Thinking is paid in tokens.** An answer for which a brain wrote *n* tokens, thinking included, counts from *n* / 1,000 seconds after its
+   question on. The rate is the same for both sides.
+3. **The robot does not stop.** Until the answer counts it goes on to its last point; before the first answer it stands. At the first half
+   second after that its brain is asked again, so nobody is asked more than twice a second.
+4. **All that was written counts.** If one answer takes several calls of a model, or several agents, calls one after the other add up, and of
+   calls side by side the longest line of them counts.
+5. **Nothing else does.** Reading is free, for everybody reads the same. The seconds that a computer, a network or a queue took change
+   nothing: while a real answer is on its way the simulation stands still. So a game comes out the same on every computer, and replays exactly.
+6. **The brain is told.** The rules that a model gets say how it pays, and every observation says how long its last answer took. It may think
+   less, or aim at where the robots will be.
+7. **A program that writes no tokens pays nothing** and says so (`"tokens": 0`). Its entry says how long one decision takes it on one core.
+
+Why tokens: seconds are a property of the computer that serves a model and of how many it serves at once, tokens are the model's own. Why 1,000:
+it is a round number; other rates can be played beside it. A token of a large model costs more to compute than one of a small model, and the
+common rate forgives that. For the other view, brains on the same computer, give each its own speed, measured alone: `--clock a=45,b=120`.
+
+A world that goes on while a model thinks, with its time counted in tokens, is not our invention: Wen et al. ([2026](REFERENCES.md#wen2026)) put single agents into games of that kind, and Tang et al.
+([2026](REFERENCES.md#tang2026)) set such a token clock beside a paused clock and a real one. Here two brains think against each other on one clock, and it is robots that run on meanwhile.
+
+What thinking costs is known from players that are made to answer late, the fixed rules with a delay: four seconds cost the chaser 3.8 s of a
+chase and the evader 5.3 s.
+
 ## How the board is checked
 
 **Counted another way.** The human scale counts games won, and a step of the opponent's speed by its width. Both are choices. The same
@@ -158,7 +195,7 @@ from what it decides (`--match wander,rules`).
 |---|---|---|---|
 | **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 1676 of 1840 recorded games a robot stepped over the line, and the line would have decided 825 of them otherwise (45 %) |
 | **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 425 of 712 tags were made with an arm |
-| **the time** | 20 s | 30 s | the robots run at about a third of an athlete's speed |
+| **the time** | 20 s | 30 s | the robots are less than half as fast as the athlete of the human scale: 1.9 m/s or more in one twentieth of a chase, against 4 m/s |
 | **a fall** | the athlete gets up | the robot is out | no policy here gets up again |
 | **the start** | the chaser on the Starter Plate | in the 12 m Quad on the floor behind the Frontline | a robot that only walks cannot vault the Frontline |
 
@@ -180,7 +217,7 @@ official ones. Game by game: [`records/strict.json`](../records/strict.json), wr
 
 - **Eight starts are few.** In the 8 m Quad the seeds 0 to 7 stand for 5 places, in version 3 of the 12 m Quad for 7; the others
   differ only in where the evader looks and in the noise of the policy. Intervals drawn over so few starts are rough. The cerebellums have been
-  checked on [other starts](#how-the-board-is-checked), of the brains only five with open weights, and there the lead that Qwen3.8-27B had in the exam did not hold.
+  checked on [other starts](#how-the-board-is-checked), of the brains only five with open weights and the MPC brain, and most of those starts lie so far from the chaser that nobody can gain much there ([what came of it](RESULTS.md)).
 - **A search is a rough instrument.** The language models were put on the human scale by 32 games each in place of 240, against speeds
   that depend on how their games went ([what a search can miss](../benchmark/README.md#the-human-scale)).
 - **The table of who beats whom has open cells.** Until a pair has met, the ratings of its brains rest on the opponents they share.

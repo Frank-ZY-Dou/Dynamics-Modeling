@@ -781,6 +781,25 @@
    "arena": "quad"
   }
  ],
+ "clocked": [
+  {
+   "brain": "gptoss",
+   "records": "records/clock1000/gptoss_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "gptoss-low",
+   "title": "gpt-oss-20b, low effort",
+   "records": "records/clock1000/gptoss-low_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  }
+ ],
  "marks": [
   {
    "brain": "still",

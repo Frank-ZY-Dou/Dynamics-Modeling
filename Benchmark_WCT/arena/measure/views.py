@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure an arena from pixels read by hand in several pictures of it, when no drawing exists.
+"""Measure an arena from pixels read one by one in several pictures of it, when no drawing exists.
 
     python arena/measure/views.py READINGS.py            # fit, print the numbers, write READINGS.fit.json
     python arena/measure/views.py --selftest             # a made-up scene, to check the method itself

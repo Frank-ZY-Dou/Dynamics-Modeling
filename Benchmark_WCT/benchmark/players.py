@@ -10,7 +10,9 @@ gets one observation a turn, and its reply is read for the first JSON object in 
              which decision and how.
   Command    a program of your own, started once per player and game.  For every turn it reads one JSON line
              {"role": ..., "system": ..., "messages": [...], "input": ...} on its standard input and writes one JSON
-             line {"reply": "..."} to its standard output.  messages are the last turns, {"role": "user" or
+             line {"reply": "..."} to its standard output; for a game under a clock (play.py --clock) the line also
+             says "tokens": how many it wrote for this reply, thinking included, and 0 if it is a program that writes
+             none.  messages are the last turns, {"role": "user" or
              "assistant", "content": ...}, the newest observation last; input is the same turns written as one text,
              as the models of match 1 got them (input_text).  examples/command_player.py is one such program.
              In the onboard RGB camera track (rgb.py) a turn also has "image": this turn's picture, a PNG in base64;
@@ -42,7 +44,7 @@ class Recorded:
     """reply(system, messages) from a recorded game: the replies of one player, decision by decision."""
 
     def __init__(self, rows):
-        self.rows, self.turn = rows, 0
+        self.rows, self.turn, self.tokens = rows, 0, None
 
     def check(self, observation):
         if self.turn >= len(self.rows):
@@ -54,6 +56,7 @@ class Recorded:
     def __call__(self, system, messages, picture=None):
         row = self.rows[self.turn]
         self.turn += 1
+        self.tokens = row.get("tokens")
         return row["reply"] if "reply" in row else json.dumps(row["answer"])
 
 
@@ -94,7 +97,7 @@ class Command:
     """reply(system, messages) by a program of your own; see the top of this file."""
 
     def __init__(self, command, role):
-        self.role = role
+        self.role, self.tokens = role, None
         self.process = subprocess.Popen(shlex.split(command), stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True,
                                         bufsize=1)
 
@@ -107,7 +110,9 @@ class Command:
         line = self.process.stdout.readline()
         if not line:
             raise RuntimeError(f"the program of the {self.role} ended (exit {self.process.poll()})")
-        return json.loads(line).get("reply", "")
+        said = json.loads(line)
+        self.tokens = said.get("tokens")
+        return said.get("reply", "")
 
     def close(self):
         if self.process.poll() is None:

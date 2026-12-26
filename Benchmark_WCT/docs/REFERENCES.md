@@ -70,6 +70,10 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="mnih2015"></a>Mnih, V. et al. (2015) 'Human-level control through deep reinforcement learning', *Nature*, 518(7540), pp. 529–533. [doi:10.1038/nature14236](https://doi.org/10.1038/nature14236).<br><sub>Used for the idea of a score set between a player that does nothing and a person.</sub>
 
+<a id="tang2026"></a>Tang, J., Yang, X., Zhang, Z., Wang, Z., Cheng, Q., Zhao, H., Li, M., Li, W., Xia, X. and Pei, J. (2026) 'Realtime-Bench: Can Frontier Models Solve Real-time Interactive Problems?', arXiv:2610.22155. Available at: [arxiv.org/abs/2610.22155](https://arxiv.org/abs/2610.22155).<br><sub>Used for the thinking clock: a paused clock, a wall clock and a token clock side by side.</sub>
+
+<a id="wen2026"></a>Wen, Y., Ye, Y., Zhang, Y., Yang, D. and Zhu, H. (2026) 'Real-Time Reasoning Agents in Evolving Environments', *International Conference on Learning Representations (ICLR 2026)*. arXiv:2511.04898. Available at: [arxiv.org/abs/2511.04898](https://arxiv.org/abs/2511.04898).<br><sub>Used for the thinking clock: a world that goes on while a model thinks, its time counted in tokens.</sub>
+
 <a id="wct2026a"></a>World Chase Tag (2026a) *Chasers*. Available at: [worldchasetag.com/chasers](https://www.worldchasetag.com/chasers) (Accessed: 23 December 2026).<br><sub>Used for the four numbers of an athlete, and how long chases between people last.</sub>
 
 <a id="wct2026b"></a>World Chase Tag (2026b) *World Chase Tag Sporting Regulations: WCT8 Season*. Last updated 20 July 2026. Available at: [worldchasetag.com/the-rulebook](https://www.worldchasetag.com/the-rulebook).<br><sub>Used for the rules of the game, of a match and of a tie.</sub>

@@ -67,7 +67,7 @@ Ridge and the Bench at its east close the south of the arena all the way across,
 starts on the Starter Plate and vaults the Frontline. The floor a walking robot can stand on is then in two pieces,
 42.5 m2 north of that line and 27.6 m2 south of it, with no way between them on foot. In version 3 it is one piece of
 73.5 m2: the chaser walks from the Starter Plate round the west, under the Sisters, into the arena, and a robot's
-centre passed where a real Sister stands in 20 of the 48 games of match 1, 25 of 48 of match 2, 36 of 48 of the
+centre passed where a real Sister stands in 20 of the 48 games of match 1, 24 of 48 of match 2, 36 of 48 of the
 cerebellums' round robin and 8 of 16 of the camera track. Those records stay as they are and replay in version 3.
 
 So in version 4 the chaser starts on the floor behind the Frontline's centre, where an athlete lands, and the evader
@@ -189,8 +189,8 @@ posts of 2 m; in the north are a platform with a rail, more beams, an L of two l
 | `measure/wct2017_readings.py` | the 262 readings: which video, which second, which pixel shows which corner |
 | `measure/views.py` | the fit: cameras and the arena's coordinates as named numbers, least squares on the pixels; numpy only |
 
-**No drawing of this arena is public.** It is measured from World Chase Tag's own videos of the event: pixels read by
-hand in seven frames from two camera positions, the camera behind the Starter Plate and a high camera on the north
+**No drawing of this arena is public.** It is measured from World Chase Tag's own videos of the event: pixels read one
+by one in seven frames from two camera positions, the camera behind the Starter Plate and a high camera on the north
 side, fitted together. A point seen from both positions is fixed in all three directions; a point seen from one is
 fixed only if its foot on the floor is in view too. The generator marks every part accordingly:
 
@@ -255,7 +255,7 @@ of the north-west with its rails.
 **World Chase Tag drew this arena itself**, as a plan without measures, in
 [Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ) ([World Chase Tag, 2016](../docs/REFERENCES.md#wct2016)). That drawing says
 what stands where; every part of it is in the file but one beam in the south-east, which the footage of the event does
-not show. The measures come from the footage: pixels read by hand in seven frames from four camera places, the camera
+not show. The measures come from the footage: pixels read one by one in seven frames from four camera places, the camera
 high behind the start (four frames, at different turns and zooms), a hand-held camera low in the south-west, another
 low in the south-east, and a long lens in the south-west corner that looks across the arena, fitted together. The
 generator marks every part:
@@ -272,7 +272,7 @@ python arena/make_wct2016.py --check                              # the two file
 ```
 
 **What carries the depth.** The high camera looks through a long lens from 11 m away, and alone it cannot tell
-distance: fitted without the others it can stand anywhere from 10 to 20 m off, all within two pixels. The three other
+distance: fitted without the others it can stand anywhere from 9 to 21 m off, with a median miss under three pixels. The three other
 cameras settle it. One check uses no reading at all: a sponsor's print lying flat on a table is foreshortened by the
 angle of view, and its true proportions are on the videos' end card; it gives 15.2 +- 1 degrees at the low tables,
 the fit 14.1. So distances from south to north are the weaker ones here. How much a single camera can mislead showed

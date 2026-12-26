@@ -10,7 +10,8 @@ A game: the arena with its boundary walls (--arena; by default the 12 m WCT Quad
 arena/wct_quad_v4_walls.xml), the chaser at the arena's start, 30 s, and an answer from each brain every 0.5 s of
 simulated time.  Matches 1 and 2 were played in version 3 of that arena (--arena quad), from the Starter Plate; a
 replay plays every record in the arena it names.  The simulation waits for both answers, so
-how long a brain thinks changes nothing but what it decides.  Unless told otherwise both robots run under the
+how long a brain thinks changes nothing but what it decides; with --clock N it does not wait: every N tokens that a
+brain writes, thinking included, take one second of the game.  Unless told otherwise both robots run under the
 low-level controller of match 1: the policy in policy/ with the crossings its driver has proven
 (data/wct_moves_robust_s2/doors.json).
 
@@ -137,6 +138,14 @@ def named(path):
         return str(path)
 
 
+def pace_of(clock, brains):
+    """The clock of one game: a number for both robots, or {robot: tokens a second} by the brains' names, None for one that has none
+    (it writes no tokens).  A record already has it by robot."""
+    if not isinstance(clock, dict) or set(clock) == {"chaser", "evader"}:
+        return clock
+    return {role: clock.get(name) for role, name in brains.items()}
+
+
 def game_job(job):
     """Play one game and write what became of it; returns its result."""
     import brief
@@ -154,7 +163,7 @@ def game_job(job):
             row = json.loads(line)
             rows.setdefault(row["player"], []).append(row)
     programs, made = [], {}
-    told = lambda context: {"arena": context["arena_name"], **{key: context[key] for key in ("same_controller", "person")}}   # for the rules' text
+    told = lambda context: {"arena": context["arena_name"], **{key: context[key] for key in ("same_controller", "person", "clock")}}   # for the rules' text
 
     def register(role, lens):
         name = entry["brain"][role]
@@ -197,6 +206,7 @@ def game_job(job):
                       **({"pace": c["pace"]} if c.get("pace") is not None else {})}
     result = {"label": label, "field": "wct", "track": track, "index": index, "chaser": chaser, "evader": evader, "seed": seed,
               "brief": 2 if track == "global" else None, "arena": Path(settings["arena"]).stem,
+              **({"clock": pace_of(settings["clock"], entry["brain"])} if settings.get("clock") else {}),
               "policy": kept(sides["chaser"])["policy"] if one else None, "doors": kept(sides["chaser"])["doors"] if one else None,
               "brain": entry["brain"], "cerebellum": {role: kept(side) for role, side in sides.items()}, "trials": {}}
     try:
@@ -211,7 +221,8 @@ def game_job(job):
         summary, world, states, decisions = game.play(release, each("moves"), seed, roles, "plate", 0.30, settings["seconds"],
                                                       spot_turns=each("spot_turns"), arena=settings["arena"],
                                                       proven=each("doors"),
-                                                      pace={role: sides[role].get("pace") for role in sides})
+                                                      pace={role: sides[role].get("pace") for role in sides},
+                                                      clock=result.get("clock"))
         for role, player in made.items():                   # what a brain of the camera track was given, turn by turn
             if hasattr(player, "shown"):
                 for row, shown in zip([r for r in decisions if r["player"] == role], player.shown, strict=True):
@@ -297,6 +308,9 @@ def main():
     parser.add_argument("--seconds", type=float, default=30.0)
     parser.add_argument("--track", choices=("global", "rgb"), default="global", help="what a brain is given: where both robots "
                         "are and the map (global), or only the picture from its robot's own camera (rgb)")
+    parser.add_argument("--clock", help="the game does not wait for the brains: this many tokens, thinking included, take a second of "
+                        "it.  One number for all, or NAME=NUMBER,NAME=NUMBER for brains with a speed of their own, for example what "
+                        "each writes in a second on the same computer (default: it waits)")
     parser.add_argument("--keep-pictures", action="store_true", help="--track rgb: write every picture a brain got to OUT/pictures")
     parser.add_argument("--workers", type=int, default=4, help="games at a time")
     args = parser.parse_args()
@@ -314,8 +328,17 @@ def main():
         parser.error(f"--arena: one of {', '.join(ARENAS)}")
     if args.track == "rgb" and args.arena not in CAMERA_TRACK and not args.replay:
         parser.error("--track rgb is played only in World Chase Tag's 12 m arena so far (--arena quad12)")
+    clock = None
+    if args.clock is not None:
+        try:
+            clock = {n: float(v) for n, v in (part.split("=") for part in args.clock.split(","))} if "=" in args.clock else float(args.clock)
+        except ValueError:
+            clock = -1.0
+        if min(clock.values() if isinstance(clock, dict) else [clock]) <= 0 or args.track == "rgb" or args.replay:
+            parser.error("--clock is a number of tokens a second, or NAME=NUMBER,..., for --match in the global track; a replay takes it "
+                         "from its record")
     settings = {"assets": args.assets, "track": args.track, "keep_pictures": args.keep_pictures,
-                "arena": str(ROOT / "arena" / f"{ARENAS[args.arena]}.xml"), "seconds": args.seconds}
+                "arena": str(ROOT / "arena" / f"{ARENAS[args.arena]}.xml"), "seconds": args.seconds, "clock": clock}
     registry, given = registered(args.arena), {}
     for spec in args.cerebellum:
         name, _, files = spec.partition("=")
@@ -369,7 +392,7 @@ def main():
             if not field.is_file():
                 parser.error(f"{f.name}: no arena {field.name} in arena/")
             jobs.append((str(out), r["label"], int(r["index"]), r["chaser"], r["evader"], int(r["seed"]), {}, args.replay,
-                         dict(settings, arena=str(field)), entry))
+                         dict(settings, arena=str(field), clock=r.get("clock")), entry))
         missing = chosen - {job[1] for job in jobs}
         if missing:
             parser.error(f"not in {args.replay}: {', '.join(sorted(missing))}")
@@ -397,6 +420,11 @@ def main():
         unknown = sorted({e["brain"] for e in entered.values() if e["brain"] not in given and e["brain"] not in kinds})
         if unknown:
             parser.error(f"say what kind of player {', '.join(unknown)} is: --player NAME=command:CMD")
+        if isinstance(clock, dict):                          # everybody who may write tokens needs a speed, and nobody else has one
+            brains = {e["brain"] for e in entered.values()}
+            wrong = sorted((set(clock) - brains) | {b for b in brains - set(clock) if kinds.get(b, "").startswith("command:")})
+            if wrong:
+                parser.error(f"--clock: a speed for every program of --player in the match and for nobody else (see {', '.join(wrong)})")
         jobs = [(str(out), label_of(i, c, e, s), i, c, e, s, kinds, None, settings,
                  {"brain": {"chaser": entered[c]["brain"], "evader": entered[e]["brain"]},
                   "cerebellum": {"chaser": entered[c]["cerebellum"], "evader": entered[e]["cerebellum"]}})

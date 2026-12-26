@@ -8,7 +8,7 @@
 
 World Chase Tag drew this arena itself, as a plan without measures, in "Explanation of Team Chase-Off rules"
 (youtu.be/_xxfFsWpTuQ, November 2016): that drawing says what stands where.  The measures come from the event's
-footage on World Chase Tag's own channel: pixels read by hand in seven frames from four camera places (the camera high
+footage on World Chase Tag's own channel: pixels read one by one in seven frames from four camera places (the camera high
 behind the start, a hand-held one low in the south-west, another low in the south-east, and a long lens in the
 south-west corner that looks across the arena), fitted together with arena/measure/views.py.  The readings are arena/measure/wct2016_readings.py, the numbers of the fit
 wct2016_readings.fit.json: 120 readings fit the cameras and the middle of the arena (median miss 5.5 pixels), 55
@@ -238,7 +238,7 @@ HEADER = """<!--
   Source: World Chase Tag's own plan of this arena, without measures, in "Explanation of Team Chase-Off rules"
   (youtu.be/_xxfFsWpTuQ), for what stands where; for the measures, the event's footage on World Chase Tag's channel
   ("Chase Tag Championship Final: Evasion Compilation", youtu.be/COJKU8s2pMw; "Chase Tag Championships - Highlights 2",
-  youtu.be/syj1OCHD7jc): pixels read by hand in seven frames from four camera places and fitted together;
+  youtu.be/syj1OCHD7jc): pixels read one by one in seven frames from four camera places and fitted together;
   make_wct2016.py names every number.
     [FIT]  fitted from at least two camera places: the two low tables, the sloping board, the two towers, the platform
            with the yellow board and its rails, the rail of the north-west, the east beam with its ramp and its rail.
