@@ -48,6 +48,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import hashlib
 import json
 import multiprocessing
 import os
@@ -229,7 +230,7 @@ def game_job(job):
                 for row, shown in zip([r for r in decisions if r["player"] == role], player.shown, strict=True):
                     row["shown"] = shown
         summary["players"] = {"chaser": chaser, "evader": evader}
-        result["summary"] = summary
+        result["summary"], result["states_sha256"] = summary, digest(states)
         if not (out / "wct.mjb").exists():                  # the model the games were played in, the same for all: for film.py
             import mujoco
             part = out / f".wct.{os.getpid()}.mjb"
@@ -263,12 +264,20 @@ def game_apart(job):
                                               "of this machine on long or busy processes?)"}
 
 
+def digest(states):
+    """The SHA-256 of the states as the .npz holds them: a record without its .npz can still say whether a replay is exact."""
+    return hashlib.sha256(states.astype("<f4").tobytes()).hexdigest()
+
+
 def compare(recorded, label, summary, states):
     """What is the same as in the record: outcome, seconds, and every state."""
-    record = json.loads((recorded / f"{label}.result.json").read_text())["summary"]
+    whole = json.loads((recorded / f"{label}.result.json").read_text())
+    record = whole["summary"]
     same = {"outcome": summary["outcome"] == record["outcome"], "seconds": summary["seconds"] == record["seconds"]}
     saved = recorded / f"{label}.npz"
-    if not saved.exists():
+    if not saved.exists() and whole.get("states_sha256"):     # a record that keeps the sum of its states and not the states
+        same["states"] = "identical" if digest(states) == whole["states_sha256"] else "differ (the record holds only their SHA-256)"
+    elif not saved.exists():
         same["states"] = "not in the record"                  # nothing to compare: not counted as exact
     else:
         with np.load(saved) as record_file:

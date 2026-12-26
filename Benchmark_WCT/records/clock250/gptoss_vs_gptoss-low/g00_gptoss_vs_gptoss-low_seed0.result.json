@@ -1,0 +1,135 @@
+{
+ "label": "g00_gptoss_vs_gptoss-low_seed0",
+ "field": "wct",
+ "track": "global",
+ "index": 0,
+ "chaser": "gptoss",
+ "evader": "gptoss-low",
+ "seed": 0,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "clock": 250.0,
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+ "brain": {
+  "chaser": "gptoss",
+  "evader": "gptoss-low"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {
+  "chaser": {
+   "model": "gpt-oss-20b",
+   "effort": "medium",
+   "answered": 3,
+   "not_answered": 0,
+   "seconds": 220.8,
+   "median_seconds": 26.7,
+   "usage": {
+    "input_tokens": 6703,
+    "output_tokens": 9716
+   }
+  },
+  "evader": {
+   "model": "gpt-oss-20b",
+   "effort": "low",
+   "answered": 38,
+   "not_answered": 0,
+   "seconds": 123.9,
+   "median_seconds": 2.8,
+   "usage": {
+    "input_tokens": 109978,
+    "output_tokens": 5229
+   }
+  }
+ },
+ "summary": {
+  "seed": 0,
+  "players": {
+   "chaser": "gptoss",
+   "evader": "gptoss-low"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.8,
+   0.4
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 1
+  },
+  "ends": {
+   "chaser": [
+    -3.02,
+    1.7,
+    0.78
+   ],
+   "evader": [
+    -6.28,
+    5.72,
+    0.71
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.89,
+   "evader": 1.05
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 878,
+    "brake": 27,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 25
+   }
+  },
+  "thinking_s": {
+   "chaser": 223.18,
+   "evader": 131.39
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.07
+ },
+ "states_sha256": "082b0ae79620e209adf9546a311c9d7dc9740f7414ec46f5a39316e1e2385f9c"
+}

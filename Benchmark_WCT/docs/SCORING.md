@@ -71,7 +71,7 @@ roles exchanged, in the present version of the 12 m Quad, both robots on the sam
 - **How firm a rating is.** All pairs meet from the same eight starts, so the ratings hang on which eight these are. The starts are drawn again, eight out of
   the eight with replacement, the same draw for every pair, and every draw gives new ratings; all 6,435 draws there are are counted, each with its
   probability. The table gives the middle 95 % of them under every rating, and the share of the draws in which an entrant comes first
-  ([`spread()`](../benchmark/scoring.py)). Two entrants whose ranges overlap widely are not told apart yet. With eight starts such a range is rough itself, and rather too narrow.
+  ([`spread()`](../benchmark/scoring.py)). The cerebellums meet in five arenas, and there the starts are drawn again within each arena. Two entrants whose ranges overlap widely are not told apart yet. With eight starts such a range is rough itself, and rather too narrow.
 - **Chasing and evading, apart.** Every pair plays 8 chases in each role, so each role has [a table of its own](../LEADERBOARD.md#chasing-and-evading-apart): how many seconds the
   brain of the row takes to catch that of the column, and, the same chases seen from the other side, how many it stays free from it. The rating splits in the same way, by least
   squares again, into a part for chasing and a part for evading, as a team's rating splits into its offense and its defense ([Massey, 1997](REFERENCES.md#massey1997), chapter 4): how

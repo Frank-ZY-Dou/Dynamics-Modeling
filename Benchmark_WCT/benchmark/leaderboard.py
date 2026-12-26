@@ -212,7 +212,7 @@ def league(entered):
     rating = scoring.ratings({q: c["more"] for q, c in half.items()}, zero)
     parts = scoring.abilities({q: c["time"] for q, c in cells.items()}, zero)[1]
     where = {arena: {n: q["margin"] for n, q in scoring.profiles({k: g for k, g in games.items() if k[2][0] == arena}).items()} for arena in told}
-    return list(rating), cells, rating, scoring.spread({q: c["gaps"] for q, c in half.items()}, zero=zero), parts, where, [n for n in play.values() if n not in names]
+    return list(rating), cells, rating, scoring.spread({q: c["gaps"] for q, c in half.items()}, zero=zero, group=lambda s: s[0]), parts, where, [n for n in play.values() if n not in names]
 
 
 def league_lines(entered):
@@ -232,7 +232,7 @@ def league_lines(entered):
         lines.append(f"| {code(a)} | **{title(a)}** | " + " | ".join(row) + (" | 0 | 0 | 0 |" if a == zero else f" | **{signed(rating[a])} s**<br><sub>{signed(firm[a][0])} to {signed(firm[a][1])}</sub> | {signed(parts[a][0])} s | {signed(parts[a][1])} s |"))
     lead = sorted(names, key=lambda n: -firm[n][2])[:2]
     lines += ["", f"Row against column: how many seconds longer the row stayed free than it let the other. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05. Rating: seconds stronger than {title(zero)}, from all pairs at once "
-              f"([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the {len(next(iter(cells.values()))['gaps'])} starts were drawn again. Of such draws " + ", ".join(f"{title(n)} leads {100 * firm[n][2]:.0f} %" for n in lead) + "."]
+              f"([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the {len(next(iter(cells.values()))['gaps'])} starts were drawn again, within each arena. Of such draws " + ", ".join(f"{title(n)} leads {100 * firm[n][2]:.0f} %" for n in lead) + "."]
     if waiting:
         lines += ["", f"Not in the table yet, because it has not met everyone everywhere: {', '.join(title(n) for n in waiting)}."]
     lines += ["", "By arena, how many seconds longer each stays free than it lets the others, on average over the others:", "",
@@ -774,7 +774,45 @@ def on_the_thinking_clock(entered):
                   "|---|---|---|---|---|---|---|---|"]
         for _, more, p, title, free, card, tokens, asked in sorted((m for m in made if m[0] == clock), key=lambda m: -m[1]):
             lines.append(f"| **{title}** | **{card['overall']}** | {signed(more)} s | {p:.{3 if p < 0.1 else 2}f} | {'·' if free is None else signed(free) + ' s'} | {tokens:,.0f} | {tokens / clock:.1f} s | {asked:.0f} |")
-    return lines + ["", "·: not played. Records: " + ", ".join(f"[`{e['records']}`]({e['records']})" for e in entries) + "."]
+    lines += ["", "·: not played. Records: " + ", ".join(f"[`{e['records']}`]({e['records']})" for e in entries) + "."]
+    return lines + against_each_other_on_the_clock(entered)
+
+
+def against_each_other_on_the_clock(entered):
+    """Who beats whom when thinking takes time: the pairs that have met on the thinking clock, and those of the exam on it."""
+    pairs, title = entered.get("clocked_pairs", []), {e["brain"]: e["title"] for e in entered.get("clocked", []) if "title" in e}
+    if not pairs:
+        return []
+    brains, lines = entered["brains"], []
+    plain = lambda n: title.get(n) or brains[n]["name"].split(" (")[0]
+    code = lambda n: brains[n]["card"]["code"] if n in brains else f"{brains[n.rsplit('-', 1)[0]]['card']['code']} {n.rsplit('-', 1)[1]}"
+    for clock in sorted({e["clock"] for e in pairs}, reverse=True):
+        cells = {}
+        for e in [e for e in entered.get("clocked", []) + pairs if e["clock"] == clock]:
+            games = scoring.load(ROOT / e["records"])
+            a, b = sorted({n for k in games for n in k[:2]})
+            if (a, b) in cells:
+                raise SystemExit(f"{a} and {b} are entered twice on the thinking clock")
+            _, more, p = scoring.longer(games, a, b)
+            gaps = scoring.by_start(games, a, b)
+            cells[a, b], cells[b, a] = {"more": more, "p": p, "gaps": gaps}, {"more": -more, "p": p, "gaps": {s: -g for s, g in gaps.items()}}
+        met = {n: [b for a, b in cells if a == n] for n in {a for a, _ in cells}}
+        rated = {n for n in met if len(met[n]) >= MEETS}
+        half = {q: c for q, c in cells.items() if q[0] < q[1] and rated.issuperset(q)}
+        rating = scoring.ratings({q: c["more"] for q, c in half.items()}, ZERO) if len(rated) > MEETS and ZERO in rated else {}
+        firm = scoring.spread({q: c["gaps"] for q, c in half.items()}, zero=ZERO) if rating else {}
+        names = list(rating) + sorted(set(met) - set(rating), key=lambda n: -scoring.mean(cells[n, b]["more"] for b in met[n]))
+        lines += ["", f"**Against each other, {clock:,.0f} tokens a second**", "", "| | brain | " + " | ".join(map(code, names)) + (" | rating |" if rating else " |"), "|---|---|" + ":---:|" * len(names) + ("---|" if rating else "")]
+        for a in names:
+            row = []
+            for b in names:
+                c = cells.get((a, b))
+                row.append(("" if a == b else "·") if c is None else f"{'🟩' if c['more'] > 0 else '🟥' if c['more'] < 0 else '⬜'} " + (f"**{signed(c['more'])}**" if c["p"] <= 0.05 else signed(c["more"])))
+            told = [] if not rating else ["not yet"] if a not in rating else ["0"] if a == ZERO else [f"**{signed(rating[a])} s**<br><sub>{signed(firm[a][0])} to {signed(firm[a][1])}</sub>"]
+            lines.append(f"| {code(a)} | **{plain(a)}** | " + " | ".join(row + told) + " |")
+        lines += ["", "Row against column, 16 chases a pair: how many seconds longer the brain of the row stayed free than it let the other, both paying for their tokens at the same rate. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05; ·: not played yet."
+                  + (f" Rating: seconds stronger than the fixed rules, once a brain has met {MEETS} others." if rating else "") + " Records: " + ", ".join(f"[`{e['records']}`]({e['records']})" for e in pairs if e["clock"] == clock) + "."]
+    return lines
 
 
 def by_the_line(entered, place):

@@ -197,7 +197,7 @@
   },
   "mpcmap": {
    "name": "Map-based MPC brain",
-   "settings": "no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core",
+   "settings": "no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core, 0.13 s a decision (median) and some seconds for the first of a game, in which it solves the map",
    "source": "this repository: [`examples/mpc_map_brain.py`](examples/mpc_map_brain.py) with the weights `examples/mpc_map_brain.npz`, fitted to recorded games in six arenas (`quad12`, `quad8`, `wct2021`, `kabaddi`, `khokho`, `rmua2022`), about 12 % of the decisions against the fixed rules, which are also the exam's opponent",
    "card": {
     "code": "MAP",
@@ -910,6 +910,114 @@
    "track": "global",
    "arena": "quad12",
    "clock": 1000
+  },
+  {
+   "brain": "qwen4",
+   "records": "records/clock1000/qwen4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "qwen4-off",
+   "title": "Qwen4-35B-A3B, no thinking",
+   "records": "records/clock1000/qwen4-off_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/qwen4-off_vs_rules"
+  }
+ ],
+ "clocked_pairs": [
+  {
+   "records": "records/clock1000/gemma4_vs_gemma4-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gptoss_vs_gptoss-low",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/inkling2_vs_inkling2-low",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/ministral3_vs_ministral3-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/nemotron3_vs_nemotron3-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/qwen4_vs_qwen4-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gemma4_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gemma4_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gptoss_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gptoss_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/inkling2_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
   }
  ],
  "marks": [

@@ -179,21 +179,24 @@ def ratings(margins, zero=None):
     return dict(sorted(made.items(), key=lambda item: -round(item[1], 6)))
 
 
-def spread(gaps, share=0.95, zero=None):
+def spread(gaps, share=0.95, zero=None, group=None):
     """entrant -> (low, high, first), from {(a, b): by_start() of the pair}: how far the ratings hang on the starts that were drawn.
 
     The starts are drawn again, as many as there are, with replacement and the same draw for every pair, because all pairs met from the same starts.
     low to high holds the middle 95 % of an entrant's ratings over the draws, first is the share of the draws in which it comes out on top.  A rating is linear
     in the margins, so the rating of a draw is the mean of the ratings from its single starts.  Up to 8 starts all draws there are are counted, each
-    with its probability; beyond, 20,000 are drawn with a fixed seed."""
+    with its probability; beyond, 20,000 are drawn with a fixed seed.  group: a function from a start to the arena it lies in; the starts are then drawn
+    again within each arena, as many as it has, so that every arena keeps its weight."""
     (starts,) = {tuple(g) for g in gaps.values()}                                      # every pair from the same starts
     each, n = [ratings({pair: g[s] for pair, g in gaps.items()}, zero) for s in starts], len(starts)
     if n <= 8:
         draws = [(math.factorial(n) / math.prod(map(math.factorial, w)) / n ** n, w) for w in shares(n, n)]
     else:
-        rng, draws = random.Random(0), []
+        rng, draws, places = random.Random(0), [], {}
+        for k, s in enumerate(starts):
+            places.setdefault(group(s) if group else None, []).append(k)
         for _ in range(20000):
-            drawn = [rng.randrange(n) for _ in range(n)]
+            drawn = [place[rng.randrange(len(place))] for place in places.values() for _ in place]
             draws.append((1 / 20000, [drawn.count(k) for k in range(n)]))
     made = [(p, {name: sum(k * r[name] for k, r in zip(w, each) if k) / n for name in each[0]}) for p, w in draws]
     out = {}

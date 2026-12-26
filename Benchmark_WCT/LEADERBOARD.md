@@ -263,7 +263,7 @@ Where every brain and every cerebellum on this page comes from.
 | **Gemma 4 26B A4B** | [Google](https://huggingface.co/google/gemma-4-26B-A4B-it) ([Gemma Team, 2026](docs/REFERENCES.md#gemma2026)), open weights `google/gemma-4-26B-A4B-it` at revision `4d7ae49`, served in BF16 on two NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | thinking on (`enable_thinking`), sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 64), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Planner** | this repository: [`humanoid/search.py`](humanoid/search.py), its settings chosen on 112 starts that are not scored, against the fixed rules | no model: solves the chase on the map as a game of two and follows the best line of play (`humanoid/search.py`); one CPU core |
 | **MPC brain** | this repository: [`examples/mpc_brain.py`](examples/mpc_brain.py) with the weights `examples/mpc_brain.npz`, trained on games in the 12 m Quad, mostly against the fixed rules, which are also the exam's opponent; the final networks were trained without games on the exam's seeds, but many training and tuning games began from the exam's eight starting positions | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core |
-| **Map-based MPC brain** | this repository: [`examples/mpc_map_brain.py`](examples/mpc_map_brain.py) with the weights `examples/mpc_map_brain.npz`, fitted to recorded games in six arenas (`quad12`, `quad8`, `wct2021`, `kabaddi`, `khokho`, `rmua2022`), about 12 % of the decisions against the fixed rules, which are also the exam's opponent | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core |
+| **Map-based MPC brain** | this repository: [`examples/mpc_map_brain.py`](examples/mpc_map_brain.py) with the weights `examples/mpc_map_brain.npz`, fitted to recorded games in six arenas (`quad12`, `quad8`, `wct2021`, `kabaddi`, `khokho`, `rmua2022`), about 12 % of the decisions against the fixed rules, which are also the exam's opponent | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core, 0.13 s a decision (median) and some seconds for the first of a game, in which it solves the map |
 | **Ministral 3 14B Reasoning** | [Mistral AI](https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512) ([Liu, A.H. et al., 2026](docs/REFERENCES.md#liu2026ministral)), open weights `mistralai/Ministral-3-14B-Reasoning-2512` at revision `5d85865`, served in BF16 on two NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as mistral-reasoning` | thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Fixed rules (the reference brain)** | this repository: [`humanoid/agents.py`](humanoid/agents.py) | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) |
 | **Seeker (the camera track's reference brain)** | this repository: [`benchmark/seeker.py`](benchmark/seeker.py) | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) |
@@ -368,7 +368,7 @@ Every brain can play this one, offline or not: both roles against the reference 
 | **Gemma 4 26B A4B** | `wct_moves_robust_s2` | thinking on (`enable_thinking`), sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 64), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 3 of 8 (38 %) | 25.9 s | 6 of 8 (75 %) | 29.3 s | 3 | [`records/gemma4_vs_rules`](records/gemma4_vs_rules) |
 | **Planner** | `wct_moves_robust_s2` | no model: solves the chase on the map as a game of two and follows the best line of play (`humanoid/search.py`); one CPU core | 3 of 8 (38 %) | 25.8 s | 2 of 8 (25 %) | 27.7 s | 0 | [`records/search_vs_rules`](records/search_vs_rules) |
 | **MPC brain** | `wct_moves_robust_s2` | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core | 7 of 8 (88 %) | 17.9 s | 5 of 8 (62 %) | 28.8 s | 0 | [`records/mpc_vs_rules`](records/mpc_vs_rules) |
-| **Map-based MPC brain** | `wct_moves_robust_s2` | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core | 5 of 8 (62 %) | 23.6 s | 5 of 8 (62 %) | 28.2 s | 0 | [`records/mpcmap_vs_rules`](records/mpcmap_vs_rules) |
+| **Map-based MPC brain** | `wct_moves_robust_s2` | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core, 0.13 s a decision (median) and some seconds for the first of a game, in which it solves the map | 5 of 8 (62 %) | 23.6 s | 5 of 8 (62 %) | 28.2 s | 0 | [`records/mpcmap_vs_rules`](records/mpcmap_vs_rules) |
 | **Ministral 3 14B Reasoning** | `wct_moves_robust_s2` | thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 0 of 8 (0 %) | 30.0 s | 4 of 8 (50 %) | 26.9 s | 3 | [`records/ministral3_vs_rules`](records/ministral3_vs_rules) |
 
 ### The brains' cards
@@ -424,8 +424,10 @@ In every other table the world waits while a brain thinks. Here it does not: bot
 |---|---|---|---|---|---|---|---|
 | **Map-based MPC brain** | **58** | +4.6 s | 0.23 | +4.6 s | 0 | 0.0 s | 52 |
 | **Gemma 4 26B A4B** | **41** | −5.2 s | 0.31 | +3.4 s | 2,863 | 2.9 s | 7 |
+| **Qwen4-35B-A3B, no thinking** | **39** | −6.6 s | 0.17 | −3.7 s | 14 | 0.0 s | 40 |
 | **Gemma 4 26B A4B, no thinking** | **38** | −7.3 s | 0.16 | −1.7 s | 20 | 0.0 s | 42 |
 | **gpt-oss-20b, low effort** | **37** | −7.7 s | 0.023 | −4.1 s | 108 | 0.1 s | 48 |
+| **Qwen4-35B-A3B** | **37** | −8.1 s | 0.12 | +5.5 s | 374 | 0.4 s | 18 |
 | **Inkling 2 Mini, low effort** | **36** | −8.5 s | 0.031 | −4.8 s | 474 | 0.5 s | 31 |
 | **Ministral 3 14B Reasoning, no thinking** | **32** | −10.8 s | 0.039 | −7.8 s | 18 | 0.0 s | 36 |
 | **Inkling 2 Mini** | **28** | −13.0 s | 0.039 | −2.6 s | 1,699 | 1.7 s | 9 |
@@ -434,7 +436,28 @@ In every other table the world waits while a brain thinks. Here it does not: bot
 | **Ministral 3 14B Reasoning** | **24** | −15.7 s | 0.016 | −3.1 s | 7,281 | 7.3 s | 3 |
 | **Nemotron 3 Nano 30B A3B** | **19** | −18.8 s | 0.008 | −7.5 s | 4,065 | 4.1 s | 4 |
 
-·: not played. Records: [`records/clock1000/gptoss_vs_rules`](records/clock1000/gptoss_vs_rules), [`records/clock1000/gptoss-low_vs_rules`](records/clock1000/gptoss-low_vs_rules), [`records/clock1000/gemma4_vs_rules`](records/clock1000/gemma4_vs_rules), [`records/clock1000/gemma4-off_vs_rules`](records/clock1000/gemma4-off_vs_rules), [`records/clock1000/inkling2_vs_rules`](records/clock1000/inkling2_vs_rules), [`records/clock1000/inkling2-low_vs_rules`](records/clock1000/inkling2-low_vs_rules), [`records/clock1000/nemotron3_vs_rules`](records/clock1000/nemotron3_vs_rules), [`records/clock1000/nemotron3-off_vs_rules`](records/clock1000/nemotron3-off_vs_rules), [`records/clock1000/ministral3_vs_rules`](records/clock1000/ministral3_vs_rules), [`records/clock1000/ministral3-off_vs_rules`](records/clock1000/ministral3-off_vs_rules), [`records/clock1000/mpcmap_vs_rules`](records/clock1000/mpcmap_vs_rules).
+·: not played. Records: [`records/clock1000/gptoss_vs_rules`](records/clock1000/gptoss_vs_rules), [`records/clock1000/gptoss-low_vs_rules`](records/clock1000/gptoss-low_vs_rules), [`records/clock1000/gemma4_vs_rules`](records/clock1000/gemma4_vs_rules), [`records/clock1000/gemma4-off_vs_rules`](records/clock1000/gemma4-off_vs_rules), [`records/clock1000/inkling2_vs_rules`](records/clock1000/inkling2_vs_rules), [`records/clock1000/inkling2-low_vs_rules`](records/clock1000/inkling2-low_vs_rules), [`records/clock1000/nemotron3_vs_rules`](records/clock1000/nemotron3_vs_rules), [`records/clock1000/nemotron3-off_vs_rules`](records/clock1000/nemotron3-off_vs_rules), [`records/clock1000/ministral3_vs_rules`](records/clock1000/ministral3_vs_rules), [`records/clock1000/ministral3-off_vs_rules`](records/clock1000/ministral3-off_vs_rules), [`records/clock1000/mpcmap_vs_rules`](records/clock1000/mpcmap_vs_rules), [`records/clock1000/qwen4_vs_rules`](records/clock1000/qwen4_vs_rules), [`records/clock1000/qwen4-off_vs_rules`](records/clock1000/qwen4-off_vs_rules).
+
+**Against each other, 1,000 tokens a second**
+
+| | brain | RUL | GEM | OSS | INK | NEM | MAP | OSS low | MIN off | INK low | QW4 off | GEM off | NEM off | QW4 | MIN | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| RUL | **Fixed rules** |  | 🟩 +5.2 | 🟩 **+14.9** | 🟩 **+13.0** | 🟩 **+18.8** | 🟥 −4.6 | 🟩 **+7.7** | 🟩 **+10.8** | 🟩 **+8.5** | 🟩 +6.6 | 🟩 +7.3 | 🟩 **+14.0** | 🟩 +8.1 | 🟩 **+15.7** | 0 |
+| GEM | **Gemma 4 26B A4B** | 🟥 −5.2 |  | 🟩 +2.2 | 🟩 +7.4 | · | · | · | · | · | · | 🟥 −3.7 | · | · | · | **−7.3 s**<br><sub>−13.3 to −1.7</sub> |
+| OSS | **gpt-oss-20b** | 🟥 **−14.9** | 🟥 −2.2 |  | 🟩 +4.3 | 🟩 **+5.2** | · | 🟥 **−14.0** | · | · | · | · | · | · | · | **−12.0 s**<br><sub>−16.0 to −7.3</sub> |
+| INK | **Inkling 2 Mini** | 🟥 **−13.0** | 🟥 −7.4 | 🟥 −4.3 |  | 🟩 +4.2 | · | · | · | 🟥 **−10.1** | · | · | · | · | · | **−14.5 s**<br><sub>−20.0 to −8.4</sub> |
+| NEM | **Nemotron 3 Nano 30B A3B** | 🟥 **−18.8** | · | 🟥 **−5.2** | 🟥 −4.2 |  | · | · | · | · | · | · | 🟥 −7.9 | · | · | **−18.2 s**<br><sub>−22.8 to −14.1</sub> |
+| MAP | **Map-based MPC brain** | 🟩 +4.6 | · | · | · | · |  | · | · | · | · | · | · | · | · | not yet |
+| OSS low | **gpt-oss-20b, low effort** | 🟥 **−7.7** | · | 🟩 **+14.0** | · | · | · |  | · | · | · | · | · | · | · | not yet |
+| MIN off | **Ministral 3 14B Reasoning, no thinking** | 🟥 **−10.8** | · | · | · | · | · | · |  | · | · | · | · | · | 🟩 **+12.6** | not yet |
+| INK low | **Inkling 2 Mini, low effort** | 🟥 **−8.5** | · | · | 🟩 **+10.1** | · | · | · | · |  | · | · | · | · | · | not yet |
+| QW4 off | **Qwen4-35B-A3B, no thinking** | 🟥 −6.6 | · | · | · | · | · | · | · | · |  | · | · | 🟩 **+6.9** | · | not yet |
+| GEM off | **Gemma 4 26B A4B, no thinking** | 🟥 −7.3 | 🟩 +3.7 | · | · | · | · | · | · | · | · |  | · | · | · | not yet |
+| NEM off | **Nemotron 3 Nano 30B A3B, no thinking** | 🟥 **−14.0** | · | · | · | 🟩 +7.9 | · | · | · | · | · | · |  | · | · | not yet |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −8.1 | · | · | · | · | · | · | · | · | 🟥 **−6.9** | · | · |  | · | not yet |
+| MIN | **Ministral 3 14B Reasoning** | 🟥 **−15.7** | · | · | · | · | · | · | 🟥 **−12.6** | · | · | · | · | · |  | not yet |
+
+Row against column, 16 chases a pair: how many seconds longer the brain of the row stayed free than it let the other, both paying for their tokens at the same rate. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05; ·: not played yet. Rating: seconds stronger than the fixed rules, once a brain has met 3 others. Records: [`records/clock1000/gemma4_vs_gemma4-off`](records/clock1000/gemma4_vs_gemma4-off), [`records/clock1000/gptoss_vs_gptoss-low`](records/clock1000/gptoss_vs_gptoss-low), [`records/clock1000/inkling2_vs_inkling2-low`](records/clock1000/inkling2_vs_inkling2-low), [`records/clock1000/ministral3_vs_ministral3-off`](records/clock1000/ministral3_vs_ministral3-off), [`records/clock1000/nemotron3_vs_nemotron3-off`](records/clock1000/nemotron3_vs_nemotron3-off), [`records/clock1000/qwen4_vs_qwen4-off`](records/clock1000/qwen4_vs_qwen4-off), [`records/clock1000/gemma4_vs_gptoss`](records/clock1000/gemma4_vs_gptoss), [`records/clock1000/gemma4_vs_inkling2`](records/clock1000/gemma4_vs_inkling2), [`records/clock1000/gptoss_vs_inkling2`](records/clock1000/gptoss_vs_inkling2), [`records/clock1000/gptoss_vs_nemotron3`](records/clock1000/gptoss_vs_nemotron3), [`records/clock1000/inkling2_vs_nemotron3`](records/clock1000/inkling2_vs_nemotron3).
 
 ### Reference match against the fixed rules: track Onboard RGB camera
 
@@ -460,15 +483,15 @@ The fixed rules steer both robots and each runs under its own cerebellum, so onl
 
 | | cerebellum | SNC | MOV | GRT | WAL | PHP | HOL | SVM | rating | as chaser | as evader |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
-| SNC | **SONIC** |  | 🟥 −0.2 | 🟥 −0.4 | 🟩 +1.0 | 🟩 **+6.6** | 🟩 **+9.5** | 🟩 **+15.0** | **+0.6 s**<br><sub>−0.9 to +2.1</sub> | +0.3 s | +0.3 s |
+| SNC | **SONIC** |  | 🟥 −0.2 | 🟥 −0.4 | 🟩 +1.0 | 🟩 **+6.6** | 🟩 **+9.5** | 🟩 **+15.0** | **+0.6 s**<br><sub>−0.8 to +2.0</sub> | +0.3 s | +0.3 s |
 | MOV | **Moves-robust S2** | 🟩 +0.2 |  | ⬜ 0.0 | 🟥 −0.3 | 🟩 **+4.7** | 🟩 **+8.5** | 🟩 **+14.1** | 0 | 0 | 0 |
-| GRT | **GR00T decoupled** | 🟩 +0.4 | ⬜ 0.0 |  | 🟩 +2.6 | 🟩 **+3.5** | 🟩 **+5.5** | 🟩 **+13.7** | **−0.2 s**<br><sub>−1.7 to +1.3</sub> | −2.3 s | +2.1 s |
+| GRT | **GR00T decoupled** | 🟩 +0.4 | ⬜ 0.0 |  | 🟩 +2.6 | 🟩 **+3.5** | 🟩 **+5.5** | 🟩 **+13.7** | **−0.2 s**<br><sub>−1.5 to +1.0</sub> | −2.3 s | +2.1 s |
 | WAL | **Walls-clean S4** | 🟥 −1.0 | 🟩 +0.3 | 🟥 −2.6 |  | 🟩 **+4.4** | 🟩 **+2.7** | 🟩 **+15.8** | **−1.1 s**<br><sub>−2.4 to +0.2</sub> | −2.0 s | +0.9 s |
-| PHP | **PHP student** | 🟥 **−6.6** | 🟥 **−4.7** | 🟥 **−3.5** | 🟥 **−4.4** |  | 🟩 +2.7 | 🟩 **+11.9** | **−4.5 s**<br><sub>−6.7 to −2.4</sub> | −4.6 s | +0.1 s |
-| HOL | **Holosoma FastSAC** | 🟥 **−9.5** | 🟥 **−8.5** | 🟥 **−5.5** | 🟥 **−2.7** | 🟥 −2.7 |  | 🟩 **+10.4** | **−6.6 s**<br><sub>−8.0 to −5.1</sub> | −6.0 s | −0.6 s |
-| SVM | **Super Visual Mimic** | 🟥 **−15.0** | 🟥 **−14.1** | 🟥 **−13.7** | 🟥 **−15.8** | 🟥 **−11.9** | 🟥 **−10.4** |  | **−15.4 s**<br><sub>−17.9 to −13.1</sub> | −8.1 s | −7.3 s |
+| PHP | **PHP student** | 🟥 **−6.6** | 🟥 **−4.7** | 🟥 **−3.5** | 🟥 **−4.4** |  | 🟩 +2.7 | 🟩 **+11.9** | **−4.5 s**<br><sub>−6.0 to −3.2</sub> | −4.6 s | +0.1 s |
+| HOL | **Holosoma FastSAC** | 🟥 **−9.5** | 🟥 **−8.5** | 🟥 **−5.5** | 🟥 **−2.7** | 🟥 −2.7 |  | 🟩 **+10.4** | **−6.6 s**<br><sub>−7.9 to −5.3</sub> | −6.0 s | −0.6 s |
+| SVM | **Super Visual Mimic** | 🟥 **−15.0** | 🟥 **−14.1** | 🟥 **−13.7** | 🟥 **−15.8** | 🟥 **−11.9** | 🟥 **−10.4** |  | **−15.4 s**<br><sub>−17.5 to −13.4</sub> | −8.1 s | −7.3 s |
 
-Row against column: how many seconds longer the row stayed free than it let the other. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05. Rating: seconds stronger than Moves-robust S2, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 40 starts were drawn again. Of such draws SONIC leads 71 %, Moves-robust S2 leads 19 %.
+Row against column: how many seconds longer the row stayed free than it let the other. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05. Rating: seconds stronger than Moves-robust S2, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 40 starts were drawn again, within each arena. Of such draws SONIC leads 75 %, Moves-robust S2 leads 17 %.
 
 By arena, how many seconds longer each stays free than it lets the others, on average over the others:
 

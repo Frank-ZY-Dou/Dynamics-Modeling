@@ -98,8 +98,8 @@ lasts 30 s at most. The human scale sets both abilities between somebody who nev
 | PHP student ([`policies/php_student/`](policies/php_student/MODEL_CARD.md)) | **7 % (6 to 8)** | 12 % | 28.1 s | 35 % | 16.7 s |
 | Super Visual Mimic's released policy ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) | **0 % (-1 to 1)** | 5 % | 29.3 s | 15 % | 11.6 s |
 
-Swap the brain on the same robot and it moves a little: Gemini 4 Neon, the best so far, takes it to 15.4 % (10.7 to 20.5) where the fixed rules reach 11.1 % (9.6 to 12.6).
-No language model is ahead of them by more than chance yet: [brains on the human scale](LEADERBOARD.md#brains-on-the-human-scale).
+Swap the brain on the same robot and it moves a little: the Map-based MPC brain, the best so far, takes it to 16.9 % (15.4 to 19.5) where the fixed rules reach 11.1 % (9.6 to 12.6).
+No language model is ahead of them by more than chance yet; the best, Gemini 4 Neon, comes to 15.4 % (10.7 to 20.5): [brains on the human scale](LEADERBOARD.md#brains-on-the-human-scale).
 
 <p align="center">
   <a href="LEADERBOARD.md#the-brains-cards"><img src="media/cards.webp" width="880" alt="The brains' cards: for each its overall score and its scores for chase, run, thinking speed, valid answers and staying on its feet"></a>
@@ -212,10 +212,11 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
 - [Jingdong Zhang](https://github.com/Evergreen0929): the brains Qwen4-35B-A3B and Qwen3.8-27B and their human scale, the RoboMaster 2022
   Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
   ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)).
-- [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, the map-based MPC brain, and its match against Qwen4-35B-A3B
-  ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)).
+- [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
+  ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)); the Map-based MPC brain, which plans on the floor map of any arena ([#10](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/10)).
 - [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
   ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
+- [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)).
 - [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).
 
 An entry that is accepted puts its author on this list: [how to contribute](CONTRIBUTING.md).
