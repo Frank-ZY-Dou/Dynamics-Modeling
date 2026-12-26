@@ -196,3 +196,32 @@ joint("chat.right", "chat.front", "chat.high", B=(687, 290), A=(88, 277),
 joint("chat.left", "chat.back", "chat.low", E=(55, 350), J=(95, 281), L=(301, 230))
 joint("chat.right", "chat.back", "chat.low", B=(1253, 505),
       E=(539, 310), J=(541, 181), L=(741, 197))
+
+# Neither view contributes to the solution above. views.py fits a new
+# camera on the other points of that frame for every prediction.
+camera("G", -0.96, 0.20, 1720)
+corners("G", "spine", ne=(1182, 694), nw=(1105, 675))
+corners("G", "cross", (476, 641), nw=(552, 617))
+corners("G", "east", ne=(1742, 845), nw=(1639, 799))
+corners("G", "south", None, (154, 845), (575, 755))
+corners("G", "north", (1421, 691))
+corners("G", "bridge", (1334, 593), (1415, 604), (1687, 530))
+corners("G", "west", (662, 356), (950, 380), (1010, 375), (732, 345))
+corners("G", "rear", (1007, 337), (1302, 352), (1348, 350))
+joint("high.left", "high.front", "high.z", G=(270, 281))
+joint("high.right", "high.front", "high.z", G=(598, 281))
+joint("high.right", "high.back", "high.z", G=(1660, 224))
+joint("high.left", "high.back", "high.z", G=(1211, 236))
+joint("chat.right", "chat.front", "chat.high", G=(43, 373))
+
+camera("H", 0.53, 0.53, 1510)
+corners("H", "spine", (638, 382), None, (494, 213), (445, 224))
+corners("H", "spine", ne=(501, 354), nw=(456, 367), feet=True)
+corners("H", "cross", (263, 375), (548, 314), (511, 284), (242, 344))
+corners("H", "north", (347, 199), (584, 144))
+corners("H", "north", (364, 279), (589, 218), None, (298, 226), feet=True)
+corners("H", "west", se=(108, 133), ne=(96, 112))
+corners("H", "bridge", (530, 146), (576, 133), (464, 78), (425, 89))
+joint("high.left", "high.front", "high.z", H=(709, 121))
+joint("high.right", "high.front", "high.z", H=(939, 66))
+joint("chat.right", "chat.front", "chat.high", H=(318, 284))
