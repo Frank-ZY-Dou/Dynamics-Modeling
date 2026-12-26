@@ -47,6 +47,7 @@ then match.md, the tables of benchmark/analyse.py, and wct.mjb, the model the ga
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import json
 import multiprocessing
 import os
@@ -251,6 +252,17 @@ def game_job(job):
     return result
 
 
+def game_apart(job):
+    """game_job in a process of its own.  If that process is killed (out of memory, a limit of the machine) only its game is lost, and
+    said to be; a multiprocessing.Pool would put a new process in its place and wait for the lost game for ever."""
+    with concurrent.futures.ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn")) as pool:
+        try:
+            return pool.submit(game_job, job).result()
+        except concurrent.futures.process.BrokenProcessPool:
+            return {"label": job[1], "error": "not finished: the process of this game was killed or crashed (out of memory, or a limit "
+                                              "of this machine on long or busy processes?)"}
+
+
 def compare(recorded, label, summary, states):
     """What is the same as in the record: outcome, seconds, and every state."""
     record = json.loads((recorded / f"{label}.result.json").read_text())["summary"]
@@ -431,8 +443,8 @@ def main():
                 for i, (c, e, s) in enumerate(round_robin(names, args.seeds, args.from_seed))]
     else:
         parser.error("give --match or --replay")
-    with multiprocessing.get_context("spawn").Pool(max(1, min(args.workers, len(jobs)))) as pool:
-        results = pool.map(game_job, jobs, chunksize=1)
+    with concurrent.futures.ThreadPoolExecutor(max(1, min(args.workers, len(jobs)))) as pool:
+        results = list(pool.map(game_apart, jobs))
     failed = [r for r in results if "error" in r]
     for r in results:
         s = r.get("summary", {})
