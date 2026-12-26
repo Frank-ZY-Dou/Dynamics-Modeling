@@ -145,6 +145,16 @@
     "colour": "#e23b5a"
    }
   },
+  "sol62": {
+   "name": "GPT-6.2 Sol (Codex)",
+   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 17 of its 2,397 answers the model called a tool first and answered in a second model call; every other answer was one model call",
+   "source": "[OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol), model `gpt-6.2-sol`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "card": {
+    "code": "SOL",
+    "maker": "OpenAI",
+    "colour": "#b8860b"
+   }
+  },
   "gptoss": {
    "name": "gpt-oss-20b",
    "settings": "`reasoning_effort` medium, sampling of the server (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
@@ -815,6 +825,13 @@
    "arena": "quad12"
   },
   {
+   "brain": "sol62",
+   "records": "records/rgb_sol62_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
    "brain": "seeker",
    "records": "records/rgb_seeker_vs_rules_quad12",
    "cerebellum": "wct_moves_robust_s2",
@@ -831,6 +848,13 @@
   {
    "brain": "astra",
    "records": "records/astra_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "sol62",
+   "records": "records/sol62_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12"
@@ -956,6 +980,14 @@
   {
    "brain": "astra",
    "records": "records/clock1000/astra_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "sol62",
+   "records": "records/clock1000/sol62_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12",
