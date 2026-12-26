@@ -35,7 +35,7 @@ running its own, it is measured alone under the reference brain, and it is measu
 | MIN | **Ministral 3 14B Reasoning** | · | 🟥 **−10.2** | · | · | · | · | · | · | · | · | 🟥 −3.1 | 🟥 −6.2 |  | · | · | · | 0 of 3 | **−4.7 s**<br><sub>−7.0 to −2.2</sub> |
 | NEM | **Nemotron 3 Nano 30B A3B** | · | 🟥 −8.5 | · | 🟥 **−12.8** | · | · | · | · | 🟥 −7.8 | · | 🟥 −7.5 | 🟥 −7.2 | · |  | 🟩 +6.4 | · | 1 of 6 | **−4.9 s**<br><sub>−8.6 to −1.0</sub> |
 | INK | **Inkling 2 Mini** | · | 🟥 **−10.5** | · | 🟥 **−6.8** | · | · | · | 🟥 −6.4 | 🟥 **−10.5** | · | 🟥 −2.6 | 🟥 −4.4 | · | 🟥 −6.4 |  | · | 0 of 7 | **−5.2 s**<br><sub>−8.5 to −1.6</sub> |
-| AST | **GPT-6.3 Astra** | · | · | · | · | · | · | · | · | · | · | 🟩 +5.5 | · | · | · | · |  | 1 of 1 | not yet |
+| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · | · | · | · | · | · | · | 🟩 +5.5 | · | · | · | · |  | 1 of 1 | not yet |
 
 Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet; not yet: rated once it has met 3 others. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 68 %, Map-based MPC brain leads 10 %, Claude Opus 5.5 leads 9 %. 56 of 120 pairs played.
 
@@ -62,7 +62,7 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 | HAI | **Claude Haiku 5.5** | 🟥 27.6 | · | 🟥 28.7 | · | 🟥 29.8 | 🟩 23.1 | 🟥 28.7 | · | · | ⬜ 26.1 | 🟥 29.3 | · |  | · | · | · | 23 of 56 | 27.6 s | **−1.5 s** |
 | INK | **Inkling 2 Mini** | · | 🟥 30.0 | · | 🟥 29.6 | 🟥 27.5 | ⬜ 26.0 | · | 🟥 28.3 | · | 🟥 29.4 | · | 🟥 30.0 | · |  | · | · | 10 of 56 | 28.7 s | **−3.9 s** |
 | MIN | **Ministral 3 14B Reasoning** | · | 🟥 29.9 | · | · | · | 🟥 30.0 | · | · | · | 🟥 29.3 | · | · | · | · |  | · | 2 of 24 | 29.7 s | **−5.0 s** |
-| AST | **GPT-6.3 Astra** | · | · | · | · | · | 🟩 20.7 | · | · | · | · | · | · | · | · | · |  | 6 of 8 | 20.7 s | not yet |
+| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · | · | 🟩 20.7 | · | · | · | · | · | · | · | · | · |  | 6 of 8 | 20.7 s | not yet |
 
 **Evading.** How many seconds the brain of the row stays free from that of the column, on average. More is better.
 
@@ -83,7 +83,7 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 | RUL | **Fixed rules** | 🟥 23.6 | 🟥 23.9 | 🟥 17.9 | 🟥 24.0 | 🟥 21.4 | ⬜ 25.8 | ⬜ 25.9 | 🟥 23.1 | 🟥 20.3 | 🟥 21.2 | ⬜ 25.2 | 🟩 30.0 |  | ⬜ 26.0 | ⬜ 26.0 | 🟥 20.7 | 56 of 120 | 23.7 s | **+0.0 s** |
 | INK | **Inkling 2 Mini** | · | · | 🟥 22.8 | · | · | 🟥 19.5 | 🟥 19.5 | · | · | 🟥 21.2 | 🟥 25.0 | · | 🟥 23.4 |  | 🟥 21.9 | · | 19 of 56 | 21.9 s | **−1.3 s** |
 | NEM | **Nemotron 3 Nano 30B A3B** | · | · | 🟥 16.8 | · | · | 🟥 15.1 | 🟥 20.1 | · | · | · | 🟥 16.6 | · | 🟥 18.5 | 🟩 28.3 |  | · | 12 of 48 | 19.3 s | **−4.6 s** |
-| AST | **GPT-6.3 Astra** | · | · | · | · | · | · | · | · | · | · | · | · | ⬜ 26.1 | · | · |  | 2 of 8 | 26.1 s | not yet |
+| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · | · | · | · | · | · | · | · | · | ⬜ 26.1 | · | · |  | 2 of 8 | 26.1 s | not yet |
 
 ### Pair by pair
 
@@ -140,7 +140,7 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 | **Fixed rules** against Ministral 3 14B Reasoning | +3.1 s | 0.12 | 8 of 8 | 4 of 8 | [`records/ministral3_vs_rules`](records/ministral3_vs_rules) |
 | **Fixed rules** against Nemotron 3 Nano 30B A3B | +7.5 s | 0.11 | 6 of 8 | 1 of 8 | [`records/nemotron3_vs_rules`](records/nemotron3_vs_rules) |
 | **Fixed rules** against Inkling 2 Mini | +2.6 s | 0.59 | 6 of 8 | 3 of 8 | [`records/inkling2_vs_rules`](records/inkling2_vs_rules) |
-| **GPT-6.3 Astra** against Fixed rules | +5.5 s | 0.12 | 2 of 8 | 2 of 8 | [`records/astra_vs_rules`](records/astra_vs_rules) |
+| **GPT-6.3 Astra (Codex)** against Fixed rules | +5.5 s | 0.12 | 2 of 8 | 2 of 8 | [`records/astra_vs_rules`](records/astra_vs_rules) |
 | **gpt-oss-20b** against Ministral 3 14B Reasoning | +6.2 s | 0.06 | 7 of 8 | 3 of 8 | [`records/pairs/ministral3_vs_gptoss`](records/pairs/ministral3_vs_gptoss) |
 | **gpt-oss-20b** against Nemotron 3 Nano 30B A3B | +7.2 s | 0.19 | 5 of 8 | 2 of 8 | [`records/pairs/nemotron3_vs_gptoss`](records/pairs/nemotron3_vs_gptoss) |
 | **gpt-oss-20b** against Inkling 2 Mini | +4.4 s | 0.38 | 6 of 8 | 5 of 8 | [`records/pairs/inkling2_vs_gptoss`](records/pairs/inkling2_vs_gptoss) |
@@ -204,7 +204,7 @@ What does a language model add to the same robot? Every brain here steers `wct_m
 
 | brain (high-level controller) | human scale | as chaser | as evader | points over the fixed rules | own falls | invalid answers |
 |---|---|---|---|---|---|---|
-| **GPT-6.3 Astra** | **17.4 % (13.5 to 21.4)** | 15.3 % (7.2 to 21.2) | 19.5 % (15.6 to 22.7) | +6.3 (+1.6 to +10.5) | 0 | 0 |
+| **GPT-6.3 Astra (Codex)** | **17.4 % (13.5 to 21.4)** | 15.3 % (7.2 to 21.2) | 19.5 % (15.6 to 22.7) | +6.3 (+1.6 to +10.5) | 0 | 0 |
 | **Map-based MPC brain** | **16.9 % (15.4 to 19.5)** | 12.8 % (9.7 to 16.2) | 21.1 % (19.4 to 22.7) | +5.8 (+3.9 to +7.6) | 0 | 0 |
 | **Gemini 4 Neon** | **15.4 % (10.7 to 20.5)** | 12.8 % (5.9 to 20.0) | 18.0 % (13.4 to 22.7) | +4.3 (-1.2 to +9.3) | 0 | 0 |
 | **MPC brain** | **13.7 % (11.5 to 16.0)** | 7.8 % (2.5 to 14.1) | 19.5 % (18.0 to 21.2) | +2.6 (+0.1 to +4.7) | 0 | 0 |
@@ -222,7 +222,7 @@ What does a language model add to the same robot? Every brain here steers `wct_m
 | *stands still, knows nothing of the game* | 0.0 % (0.0 to 0.0) | 0.0 % (0.0 to 0.0) | 0.0 % (0.0 to 0.0) | -11.1 (-12.6 to -9.6) | 0 | – |
 | *walks from one random place to the next, knows nothing of the game* | -0.3 % (-2.9 to 2.8) | 5.0 % (0.9 to 10.3) | -5.6 % (-6.8 to -4.5) | -11.4 (-13.8 to -7.4) | 19 | – |
 
-Beyond chance only: GPT-6.3 Astra (ahead of the fixed rules), Map-based MPC brain (ahead of the fixed rules), MPC brain (ahead of the fixed rules), Nemotron 3 Nano 30B A3B (behind the fixed rules). 4 starting positions are few, and the intervals are rough. Records, with every answer: [`records/human_scale_brains`](records/human_scale_brains).
+Beyond chance only: GPT-6.3 Astra (Codex) (ahead of the fixed rules), Map-based MPC brain (ahead of the fixed rules), MPC brain (ahead of the fixed rules), Nemotron 3 Nano 30B A3B (behind the fixed rules). 4 starting positions are few, and the intervals are rough. Records, with every answer: [`records/human_scale_brains`](records/human_scale_brains).
 
 ## Arenas
 
@@ -262,6 +262,7 @@ Where every brain and every cerebellum on this page comes from.
 | **Gemini 4 Neon** | [Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1 | medium effort, no tools, one model call per answer |
 | **Qwen4-35B-A3B** | [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Qwen3.8-27B** | [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a)), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
+| **GPT-6.3 Astra (Codex)** | [OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026](docs/REFERENCES.md#openai2026)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 4,836 answers the model called a tool first and answered in a second model call; every other answer was one model call |
 | **gpt-oss-20b** | [OpenAI](https://huggingface.co/openai/gpt-oss-20b) ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), open weights `openai/gpt-oss-20b` at revision `6cee5e8`, served in their own MXFP4 on one NVIDIA A100 by vLLM 0.11.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as gpt-oss` | `reasoning_effort` medium, sampling of the server (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Inkling 2 Mini** | [Thinking Machines Lab](https://huggingface.co/thinkingmachines/Inkling-2-Mini) ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)), open weights `thinkingmachines/Inkling-2-Mini` at revision `5703cc2`, served on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Nemotron 3 Nano 30B A3B** | [NVIDIA](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8) ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)), open weights `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8` at revision `9bee194`, served in FP8 on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | thinking on, as the model does by itself, sampling of the model's `generation_config.json` (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
@@ -270,7 +271,6 @@ Where every brain and every cerebellum on this page comes from.
 | **MPC brain** | this repository: [`examples/mpc_brain.py`](examples/mpc_brain.py) with the weights `examples/mpc_brain.npz`, trained on games in the 12 m Quad, mostly against the fixed rules, which are also the exam's opponent; the final networks were trained without games on the exam's seeds, but many training and tuning games began from the exam's eight starting positions | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core |
 | **Map-based MPC brain** | this repository: [`examples/mpc_map_brain.py`](examples/mpc_map_brain.py) with the weights `examples/mpc_map_brain.npz`, fitted to recorded games in six arenas (`quad12`, `quad8`, `wct2021`, `kabaddi`, `khokho`, `rmua2022`), about 12 % of the decisions against the fixed rules, which are also the exam's opponent | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core, 0.13 s a decision (median) and some seconds for the first of a game, in which it solves the map |
 | **Ministral 3 14B Reasoning** | [Mistral AI](https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512) ([Liu, A.H. et al., 2026](docs/REFERENCES.md#liu2026ministral)), open weights `mistralai/Ministral-3-14B-Reasoning-2512` at revision `5d85865`, served in BF16 on two NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as mistral-reasoning` | thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
-| **GPT-6.3 Astra** | [OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026](docs/REFERENCES.md#openai2026)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 4,836 answers the model called a tool first and answered in a second model call; every other answer was one model call |
 | **Fixed rules (the reference brain)** | this repository: [`humanoid/agents.py`](humanoid/agents.py) | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) |
 | **Seeker (the camera track's reference brain)** | this repository: [`benchmark/seeker.py`](benchmark/seeker.py) | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) |
 
@@ -376,7 +376,7 @@ Every brain can play this one, offline or not: both roles against the reference 
 | **MPC brain** | `wct_moves_robust_s2` | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core | 7 of 8 (88 %) | 17.9 s | 5 of 8 (62 %) | 28.8 s | 0 | [`records/mpc_vs_rules`](records/mpc_vs_rules) |
 | **Map-based MPC brain** | `wct_moves_robust_s2` | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core, 0.13 s a decision (median) and some seconds for the first of a game, in which it solves the map | 5 of 8 (62 %) | 23.6 s | 5 of 8 (62 %) | 28.2 s | 0 | [`records/mpcmap_vs_rules`](records/mpcmap_vs_rules) |
 | **Ministral 3 14B Reasoning** | `wct_moves_robust_s2` | thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 0 of 8 (0 %) | 30.0 s | 4 of 8 (50 %) | 26.9 s | 3 | [`records/ministral3_vs_rules`](records/ministral3_vs_rules) |
-| **GPT-6.3 Astra** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 4,836 answers the model called a tool first and answered in a second model call; every other answer was one model call | 6 of 8 (75 %) | 20.7 s | 2 of 8 (25 %) | 26.1 s | 0 | [`records/astra_vs_rules`](records/astra_vs_rules) |
+| **GPT-6.3 Astra (Codex)** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 4,836 answers the model called a tool first and answered in a second model call; every other answer was one model call | 6 of 8 (75 %) | 20.7 s | 2 of 8 (25 %) | 26.1 s | 0 | [`records/astra_vs_rules`](records/astra_vs_rules) |
 
 ### The brains' cards
 
@@ -389,7 +389,7 @@ The match above as scores of 100, one card a brain. Overall is the mean of chase
 | **MPC brain** | **68** | 40 | 96 | – | 100 | 100 |
 | **Qwen3.8-27B** | **62** | 29 | 95 | 1 | 98 | 94 |
 | **Qwen4-35B-A3B** | **59** | 29 | 89 | 6 | 98 | 100 |
-| **GPT-6.3 Astra** | **59** | 31 | 87 | 15 | 100 | 100 |
+| **GPT-6.3 Astra (Codex)** | **59** | 31 | 87 | 15 | 100 | 100 |
 | **Map-based MPC brain** | **58** | 21 | 94 | – | 100 | 100 |
 | **Claude Sonnet 5.5** | **57** | 20 | 94 | 13 | 100 | 75 |
 | **Gemma 4 26B A4B** | **56** | 14 | 98 | 1 | 100 | 81 |
@@ -407,12 +407,12 @@ The match above as scores of 100, one card a brain. Overall is the mean of chase
 
 In italics what a score is worth: two programs that know nothing of the game took the same exam ([`records/still_vs_rules`](records/still_vs_rules), [`records/wander_vs_rules`](records/wander_vs_rules)). Neither ever caught anybody.
 
-**From starts that the board does not use.** The same exam from 16 starts that nobody can have prepared for (`--from-seed 1000`), 32 chases a brain, for the brains whose weights are open: they can be asked again at no one's cost. Planner's settings were chosen on 112 starts from seed 1000 on, so for it these starts are not unseen.
+**From starts that the board does not use.** The same exam from 16 starts that nobody can have prepared for (`--from-seed 1000`), 32 chases a brain, for the brains whose weights are open, which can be asked again at no one's cost, and for GPT-6.3 Astra (Codex), asked again by whoever brought it. Planner's settings were chosen on 112 starts from seed 1000 on, so for it these starts are not unseen.
 
 | brain | overall there | chase | run | free longer than the rules by | p | overall in the exam | free longer than the rules by |
 |---|---|---|---|---|---|---|---|
 | **MPC brain** | **57** | 19 | 94 | +4.0 s | 0.074 | 68 | +10.9 s |
-| **GPT-6.3 Astra** | **56** | 21 | 91 | +3.8 s | 0.020 | 59 | +5.5 s |
+| **GPT-6.3 Astra (Codex)** | **56** | 21 | 91 | +3.8 s | 0.020 | 59 | +5.5 s |
 | **Map-based MPC brain** | **54** | 15 | 93 | +2.5 s | 0.16 | 58 | +4.6 s |
 | **Planner** | **53** | 17 | 89 | +1.8 s | 0.38 | 53 | +1.9 s |
 | **Qwen4-35B-A3B** | **52** | 15 | 90 | +1.4 s | 0.58 | 59 | +5.5 s |
@@ -421,7 +421,7 @@ In italics what a score is worth: two programs that know nothing of the game too
 | **Inkling 2 Mini** | **44** | 8 | 80 | −3.7 s | 0.025 | 46 | −2.6 s |
 | **Nemotron 3 Nano 30B A3B** | **41** | 4 | 77 | −5.6 s | 0.002 | 38 | −7.5 s |
 
-Records: [`records/exam_fresh/astra_vs_rules`](records/exam_fresh/astra_vs_rules), [`records/exam_fresh/gptoss_vs_rules`](records/exam_fresh/gptoss_vs_rules), [`records/exam_fresh/inkling2_vs_rules`](records/exam_fresh/inkling2_vs_rules), [`records/exam_fresh/mpc_vs_rules`](records/exam_fresh/mpc_vs_rules), [`records/exam_fresh/mpcmap_vs_rules`](records/exam_fresh/mpcmap_vs_rules), [`records/exam_fresh/nemotron3_vs_rules`](records/exam_fresh/nemotron3_vs_rules), [`records/exam_fresh/qwen38_vs_rules`](records/exam_fresh/qwen38_vs_rules), [`records/exam_fresh/qwen4_vs_rules`](records/exam_fresh/qwen4_vs_rules), [`records/exam_fresh/search_vs_rules`](records/exam_fresh/search_vs_rules).
+Records: [`records/exam_fresh/gptoss_vs_rules`](records/exam_fresh/gptoss_vs_rules), [`records/exam_fresh/inkling2_vs_rules`](records/exam_fresh/inkling2_vs_rules), [`records/exam_fresh/mpc_vs_rules`](records/exam_fresh/mpc_vs_rules), [`records/exam_fresh/mpcmap_vs_rules`](records/exam_fresh/mpcmap_vs_rules), [`records/exam_fresh/nemotron3_vs_rules`](records/exam_fresh/nemotron3_vs_rules), [`records/exam_fresh/qwen38_vs_rules`](records/exam_fresh/qwen38_vs_rules), [`records/exam_fresh/qwen4_vs_rules`](records/exam_fresh/qwen4_vs_rules), [`records/exam_fresh/search_vs_rules`](records/exam_fresh/search_vs_rules), [`records/exam_fresh/astra_vs_rules`](records/exam_fresh/astra_vs_rules).
 
 ### On the thinking clock
 
@@ -432,7 +432,7 @@ In every other table the world waits while a brain thinks. Here it does not: bot
 | brain | overall | free longer than the rules by | p | the same when the world waits | tokens an answer (median) | they take | answers a chase |
 |---|---|---|---|---|---|---|---|
 | **Map-based MPC brain** | **58** | +4.6 s | 0.23 | +4.6 s | 0 | 0.0 s | 52 |
-| **GPT-6.3 Astra** | **56** | +3.4 s | 0.23 | +5.5 s | 16 | 0.0 s | 52 |
+| **GPT-6.3 Astra (Codex)** | **56** | +3.4 s | 0.23 | +5.5 s | 16 | 0.0 s | 52 |
 | **Gemma 4 26B A4B** | **41** | −5.2 s | 0.31 | +3.4 s | 2,863 | 2.9 s | 7 |
 | **Qwen4-35B-A3B, no thinking** | **39** | −6.6 s | 0.17 | −3.7 s | 14 | 0.0 s | 40 |
 | **Gemma 4 26B A4B, no thinking** | **38** | −7.3 s | 0.16 | −1.7 s | 20 | 0.0 s | 42 |
@@ -458,7 +458,7 @@ In every other table the world waits while a brain thinks. Here it does not: bot
 | INK | **Inkling 2 Mini** | 🟥 **−13.0** | 🟥 −7.4 | 🟥 −4.3 |  | 🟩 +4.2 | · | · | · | · | 🟥 **−10.1** | · | · | · | · | · | **−14.5 s**<br><sub>−20.0 to −8.4</sub> |
 | NEM | **Nemotron 3 Nano 30B A3B** | 🟥 **−18.8** | · | 🟥 **−5.2** | 🟥 −4.2 |  | · | · | · | · | · | · | · | 🟥 −7.9 | · | · | **−18.2 s**<br><sub>−22.8 to −14.1</sub> |
 | MAP | **Map-based MPC brain** | 🟩 +4.6 | · | · | · | · |  | · | · | · | · | · | · | · | · | · | not yet |
-| AST | **GPT-6.3 Astra** | 🟩 +3.4 | · | · | · | · | · |  | · | · | · | · | · | · | · | · | not yet |
+| AST | **GPT-6.3 Astra (Codex)** | 🟩 +3.4 | · | · | · | · | · |  | · | · | · | · | · | · | · | · | not yet |
 | OSS low | **gpt-oss-20b, low effort** | 🟥 **−7.7** | · | 🟩 **+14.0** | · | · | · | · |  | · | · | · | · | · | · | · | not yet |
 | MIN off | **Ministral 3 14B Reasoning, no thinking** | 🟥 **−10.8** | · | · | · | · | · | · | · |  | · | · | · | · | · | 🟩 **+12.6** | not yet |
 | INK low | **Inkling 2 Mini, low effort** | 🟥 **−8.5** | · | · | 🟩 **+10.1** | · | · | · | · | · |  | · | · | · | · | · | not yet |

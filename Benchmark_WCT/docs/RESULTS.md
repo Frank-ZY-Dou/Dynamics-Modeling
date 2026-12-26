@@ -29,12 +29,13 @@ stands for: in the 12 m Quad two of them at full pace end a 20 s chase with a ta
 the 12 athletes World Chase Tag features take 11.9 s too ([their statistics](https://www.worldchasetag.com/chasers): 330
 tags in 367 chases). How it works and what it is not: [`benchmark/README.md`](../benchmark/README.md#the-human-scale).
 
-**Would another brain help?** It may. Ten language models steered `wct_moves_robust_s2` against the same stand-in in the
+**Would another brain help?** It may. Eleven language models steered `wct_moves_robust_s2` against the same stand-in in the
 12 m Quad. The fixed rules, which only chase the other robot or flee to where the lead is greatest, come to 11.1 %.
-The best of the models, Gemini 4 Neon, comes to 15.4 %, above all as chaser: it caught the athlete at 0.4 to 0.8 m/s in 4 of 6 games, where the
+One of the models is ahead of them by more than chance: GPT-6.3 Astra (Codex) comes to 17.4 % (+6.3 points, +1.6 to +10.5). It is an agent, whose client adds the definitions of ten tools and two notes to every question, so it is asked not quite like the others.
+The best of the others, Gemini 4 Neon, comes to 15.4 %, above all as chaser: it caught the athlete at 0.4 to 0.8 m/s in 4 of 6 games, where the
 rules did so in 0 of 24 over the full field of this arena. On 4 starts its lead is still within chance (+4.3 points, -1.2 to +9.3).
 Nemotron 3 Nano 30B A3B is behind the rules by more than chance.
-The two brains ahead of the rules beyond chance are no language models: the Map-based MPC brain, which tries plans and values them by the chase solved on the floor map, with 16.9 % (+5.8 points, +3.9 to +7.6) and the MPC brain, a planner with a learned critic, with 13.7 % (+2.6 points, +0.1 to +4.7).
+Two programs are ahead of the rules beyond chance too: the Map-based MPC brain, which tries plans and values them by the chase solved on the floor map, with 16.9 % (+5.8 points, +3.9 to +7.6) and the MPC brain, a planner with a learned critic, with 13.7 % (+2.6 points, +0.1 to +4.7).
 Many of the MPC brain's training games began from the board's own starting positions.
 The Planner, which solves the chase on the map, comes to 10.5 % (-0.6 points, -5.0 to +5.1).
 Every one of them is far below a person who only walks. All were measured by search, whose limits are in
@@ -42,6 +43,7 @@ Every one of them is far below a person who only walks. All were measured by sea
 
 | brain on `wct_moves_robust_s2` | human scale | as chaser | as evader | points over the fixed rules |
 |---|---|---|---|---|
+| GPT-6.3 Astra (Codex) | **17.4 % (13.5 to 21.4)** | 15 % (7 to 21) | 20 % (16 to 23) | +6.3 (+1.6 to +10.5) |
 | Map-based MPC brain | **16.9 % (15.4 to 19.5)** | 13 % (10 to 16) | 21 % (19 to 23) | +5.8 (+3.9 to +7.6) |
 | Gemini 4 Neon | **15.4 % (10.7 to 20.5)** | 13 % (6 to 20) | 18 % (13 to 23) | +4.3 (-1.2 to +9.3) |
 | MPC brain | **13.7 % (11.5 to 16.0)** | 8 % (2 to 14) | 20 % (18 to 21) | +2.6 (+0.1 to +4.7) |
@@ -68,6 +70,7 @@ scores ([what they mean](SCORING.md#the-card)):
 | MPC brain | **68** | 40 | 96 | 7 of 8 | 17.9 s | 5 of 8 | 28.8 s | 0 | – | +10.9 s, p = 0.02 |
 | Qwen3.8-27B | **62** | 29 | 95 | 6 of 8 | 21.4 s | 5 of 8 | 28.5 s | 1 | 61.7 s | +7.1 s, p = 0.08 |
 | Qwen4-35B-A3B | **59** | 29 | 89 | 7 of 8 | 21.2 s | 2 of 8 | 26.7 s | 0 | 8.6 s | +5.5 s, p = 0.16 |
+| GPT-6.3 Astra (Codex) | **59** | 31 | 87 | 6 of 8 | 20.7 s | 2 of 8 | 26.1 s | 0 | 3.4 s | +5.5 s, p = 0.12 |
 | Map-based MPC brain | **58** | 21 | 94 | 5 of 8 | 23.6 s | 5 of 8 | 28.2 s | 0 | – | +4.6 s, p = 0.23 |
 | Claude Sonnet 5.5 | **57** | 20 | 94 | 3 of 8 | 23.9 s | 3 of 8 | 28.1 s | 4 | 3.8 s | +4.2 s, p = 0.25 |
 | Gemma 4 26B A4B | **56** | 14 | 98 | 3 of 8 | 25.9 s | 6 of 8 | 29.3 s | 3 | 79.8 s | +3.4 s, p = 0.50 |
@@ -81,15 +84,15 @@ scores ([what they mean](SCORING.md#the-card)):
 | gpt-oss-20b | **41** | 16 | 66 | 4 of 8 | 25.2 s | 2 of 8 | 19.7 s | 1 | 14.9 s | −5.4 s, p = 0.32 |
 | Nemotron 3 Nano 30B A3B | **38** | 13 | 62 | 2 of 8 | 26.0 s | 1 of 8 | 18.5 s | 3 | 128.9 s | −7.5 s, p = 0.11 |
 
-- **Ten of the 14 stay free longer than they let the rules, Inkling 2 Mini, Ministral 3 14B Reasoning, gpt-oss-20b and Nemotron 3 Nano 30B A3B do not, and only the lead of the MPC brain is beyond chance (p = 0.02).** They stay free for 18.5 to 29.3 s on average, the rules for 21.7 s. As chasers they take 17.9 to 30.0 s, the rules
+- **Eleven of the 15 stay free longer than they let the rules, Inkling 2 Mini, Ministral 3 14B Reasoning, gpt-oss-20b and Nemotron 3 Nano 30B A3B do not, and only the lead of the MPC brain is beyond chance (p = 0.02).** They stay free for 18.5 to 29.3 s on average, the rules for 21.7 s. As chasers they take 17.9 to 30.0 s, the rules
   21.7 s. On eight starts no other gap is beyond chance (exact test, the least p is 0.08).
 - **This exam flatters the MPC brain, and its author says so.** Its critic learned mostly from games against the fixed rules, many of them from these eight starts. From 96 starts that nobody had used its lead was 2.3 s
   (standard error 0.8 s, p = 0.005; [our check](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8#issuecomment-8051733179)), all of it from evading.
 - **The cerebellum costs the brains.** 23 of their 27 own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto the low
   platforms there, 0.6 m high, and goes down after 3.3 to 9.1 s (Inkling 2 Mini six times, Sonnet 5.5 four times, Gemma 4 26B A4B three times, Ministral 3 14B Reasoning three times, Nemotron 3 Nano 30B A3B three times, Haiku 5.5 twice, Qwen3.8-27B once, gpt-oss-20b once). A chaser that fell tags no one, so each costs the whole 30 s.
   A cerebellum that gets up again, or a brain that goes round the middle, would gain at once.
-- **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.8 s. The simulation waits, so this costs nothing here yet.
-- **Asked again from 16 other starts, no open model is ahead of the rules by more than chance.** The five whose weights are open took the exam once more from starts that the board does not use ([the table](../LEADERBOARD.md#the-brains-cards)): Qwen3.8-27B came to 48 in place of 62, Qwen4-35B-A3B came to 52 in place of 59, Inkling 2 Mini came to 44 in place of 46, gpt-oss-20b came to 46 in place of 41, Nemotron 3 Nano 30B A3B came to 41 in place of 38. Inkling 2 Mini (p = 0.025) and Nemotron 3 Nano 30B A3B (p = 0.002) are behind the rules beyond chance. The lead of Qwen3.8-27B, the best language model of the eight-start exam, is gone (+7.1 s became −1.4 s). The MPC brain, no language model, came to 57 in place of 68: +10.9 s became +4.0 s (p = 0.07). The Map-based MPC brain came to 54 in place of 58: +4.6 s became +2.5 s (p = 0.16). The Planner, whose settings were chosen on 112 starts from seed 1000 on, came to 53 in place of 53: +1.9 s became +1.8 s (p = 0.38). Eight starts are too few to order brains by this exam alone: the table below, with every opponent in it, says more.
+- **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.4 s. The simulation waits, so this costs nothing here yet.
+- **Asked again from 16 other starts, no open model is ahead of the rules by more than chance.** The five whose weights are open took the exam once more from starts that the board does not use ([the table](../LEADERBOARD.md#the-brains-cards)): Qwen3.8-27B came to 48 in place of 62, Qwen4-35B-A3B came to 52 in place of 59, Inkling 2 Mini came to 44 in place of 46, gpt-oss-20b came to 46 in place of 41, Nemotron 3 Nano 30B A3B came to 41 in place of 38. Inkling 2 Mini (p = 0.025) and Nemotron 3 Nano 30B A3B (p = 0.002) are behind the rules beyond chance. The lead of Qwen3.8-27B, the best language model of the eight-start exam, is gone (+7.1 s became −1.4 s). GPT-6.3 Astra (Codex), asked again there too, stays ahead of the rules by more than chance: +5.5 s became +3.8 s (p = 0.02), 56 in place of 59. The MPC brain, no language model, came to 57 in place of 68: +10.9 s became +4.0 s (p = 0.07). The Map-based MPC brain came to 54 in place of 58: +4.6 s became +2.5 s (p = 0.16). The Planner, whose settings were chosen on 112 starts from seed 1000 on, came to 53 in place of 53: +1.9 s became +1.8 s (p = 0.38). Eight starts are too few to order brains by this exam alone: the table below, with every opponent in it, says more.
 
 ## On the thinking clock
 
@@ -99,7 +102,8 @@ The same sixteen chases, but the world no longer waits: both brains think at onc
 
 - **Thinking costs every one of them 8.6 to 13.6 s a chase.** With their usual reasoning they write 400 to 7,300 tokens an answer (medians), so in 30 s they decide 4 to 29
   times and not 60. While they think, their robots go on to points that were right when they were asked: Gemma 4 26B A4B falls from +3.4 s to −5.2 s, gpt-oss-20b falls from −5.4 s to −14.9 s, Inkling 2 Mini falls from −2.6 s to −13.0 s, Nemotron 3 Nano 30B A3B falls from −7.5 s to −18.8 s, Ministral 3 14B Reasoning falls from −3.1 s to −15.7 s and Qwen4-35B-A3B falls from +5.5 s to −8.1 s against the fixed rules.
-- **None keeps up with the fixed rules**, which write nothing and so answer at once. The nearest comes within 5.2 s.
+- **None of them keeps up with the fixed rules**, which write nothing and so answer at once. The nearest comes within 5.2 s.
+- **A model that hardly thinks does.** GPT-6.3 Astra (Codex), an agent and no open model, writes 16 tokens an answer (median) at medium effort. On the clock it stays free 3.4 s longer than the rules (p = 0.23), 5.5 s when the world waits.
 - **Against themselves with less reasoning they lose.** On the clock every one of the six meets itself, 16 chases, once with its usual reasoning and once with little or none, and the one that thinks more stays free for a
   shorter time: gpt-oss-20b by 14.0 s (p = 0.008), Ministral 3 14B Reasoning by 12.6 s (p = 0.016), Inkling 2 Mini by 10.1 s (p = 0.047), Nemotron 3 Nano 30B A3B by 7.9 s (p = 0.062), Qwen4-35B-A3B by 6.9 s (p = 0.047) and Gemma 4 26B A4B by 3.7 s (p = 0.42). For four of them that is more than chance.
 - **When the world waits, more reasoning gains little.** The same matches, each model against itself, with thinking free: over the six together the one that thinks more stays free 2.9 s a chase longer, ± 1.8 s, which may be chance (p = 0.16).

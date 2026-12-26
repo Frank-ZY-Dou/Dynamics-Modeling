@@ -149,7 +149,7 @@ def draw(entry, portrait, fonts, rules):
     card.text(50, 300, str(entry["overall"]), 252, 850, 116, colour=INK, track=-0.045)
     card.text(W - 62, 92, entry["maker"].upper(), 27, 500, 100, True, SOFT, anchor="r", track=0.04)
     # the name, without what stands in brackets behind it
-    name, size = entry["title"].split(" (")[0], 104
+    name, size = entry["title"].split(" (the ")[0], 104
     while card.wide(name, size, 800, 118, track=-0.022) > W - 124:
         size -= 2
     card.text(60, 1078, name, size, 800, 118, colour=INK, track=-0.022)

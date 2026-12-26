@@ -135,6 +135,16 @@
     "colour": "#a76ef8"
    }
   },
+  "astra": {
+   "name": "GPT-6.3 Astra (Codex)",
+   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 4,836 answers the model called a tool first and answered in a second model call; every other answer was one model call",
+   "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026](docs/REFERENCES.md#openai2026)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "card": {
+    "code": "AST",
+    "maker": "OpenAI",
+    "colour": "#e23b5a"
+   }
+  },
   "gptoss": {
    "name": "gpt-oss-20b",
    "settings": "`reasoning_effort` medium, sampling of the server (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
@@ -213,16 +223,6 @@
     "code": "MIN",
     "maker": "Mistral AI",
     "colour": "#ff7d86"
-   }
-  },
-  "astra": {
-   "name": "GPT-6.3 Astra",
-   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 4,836 answers the model called a tool first and answered in a second model call; every other answer was one model call",
-   "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026](docs/REFERENCES.md#openai2026)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
-   "card": {
-    "code": "AST",
-    "maker": "OpenAI",
-    "colour": "#9ccc3c"
    }
   },
   "rules": {
@@ -808,13 +808,6 @@
    "arena": "quad12"
   },
   {
-   "brain": "astra",
-   "records": "records/astra_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
    "brain": "seeker",
    "records": "records/rgb_seeker_vs_rules_quad12",
    "cerebellum": "wct_moves_robust_s2",
@@ -827,6 +820,13 @@
    "cerebellum": "wct_moves_robust_s2",
    "track": "rgb",
    "arena": "quad"
+  },
+  {
+   "brain": "astra",
+   "records": "records/astra_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
   }
  ],
  "clocked": [
@@ -1134,10 +1134,6 @@
   "human_scale": "records/human_scale_fresh",
   "exam": [
    {
-    "brain": "astra",
-    "records": "records/exam_fresh/astra_vs_rules"
-   },
-   {
     "brain": "gptoss",
     "records": "records/exam_fresh/gptoss_vs_rules"
    },
@@ -1168,6 +1164,10 @@
    {
     "brain": "search",
     "records": "records/exam_fresh/search_vs_rules"
+   },
+   {
+    "brain": "astra",
+    "records": "records/exam_fresh/astra_vs_rules"
    }
   ]
  },

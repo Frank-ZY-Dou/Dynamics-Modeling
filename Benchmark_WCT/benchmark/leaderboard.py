@@ -261,7 +261,7 @@ def grid(entered):
     names, cells, rating = head_to_head(entered)
     firm = firmness(cells, rating)
     brains, arenas = entered["brains"], entered.get("arenas", {})
-    plain, code = lambda n: brains[n]["name"].split(" (")[0], lambda n: brains[n].get("card", {}).get("code", n)
+    plain, code = lambda n: brains[n]["name"].split(" (the ")[0], lambda n: brains[n].get("card", {}).get("code", n)
     head, first = next((k for k in arenas if not arenas[k].get("superseded")), None), next(iter(entered["cerebellums"].values()))
     lines = ["| | brain | " + " | ".join(code(n) for n in names) + " | won | rating |", "|---|---|" + ":---:|" * len(names) + "---|---|"]
     for a in names:
@@ -304,7 +304,7 @@ def roles(entered):
     """Lines: the two N x N tables of by_role(), a cell of the one being that of the other seen from the other side."""
     cells, level, parts, waiting = by_role(entered)
     brains = entered["brains"]
-    plain, code = lambda n: brains[n]["name"].split(" (")[0], lambda n: brains[n].get("card", {}).get("code", n)
+    plain, code = lambda n: brains[n]["name"].split(" (the ")[0], lambda n: brains[n].get("card", {}).get("code", n)
     lines = ["### Chasing and evading, apart", "",
              f"The same chases in two tables, one for each role, {next(iter(cells.values()))['chase']['chases']} chases a cell. A chase without a tag counts with its 30 s. 🟩 better for the row than the average chase, {level:.1f} s, by more than "
              f"{CLEAR:g} s, 🟥 worse by more than that, ⬜ in between. The last column is the part of the [rating](docs/SCORING.md#everyone-against-everyone) that comes from this role, counted from the fixed rules too: the two add up to it. "
@@ -341,7 +341,7 @@ def best_of_roles(entered, some=3):
 def pair_by_pair(entered):
     """Lines: every pair of the N x N table with its numbers and its records, the winner first."""
     names, cells, _ = head_to_head(entered)
-    label = lambda n: entered["brains"][n]["name"].split(" (")[0]
+    label = lambda n: entered["brains"][n]["name"].split(" (the ")[0]
     lines = ["| pair, the winner first | free longer by | p | escaped, the first | escaped, the other | records |", "|---|---|---|---|---|---|"]
     for a, b in combinations(names, 2):
         if (a, b) in cells:
@@ -698,9 +698,10 @@ def exam_elsewhere(entered):
         fresh, old = scoring.load(ROOT / e["records"]), scoring.load(ROOT / board[e["brain"]]["records"])
         made.append((scoring.card(scoring.profiles(fresh)[e["brain"]]), board[e["brain"]], *scoring.longer(fresh, e["brain"], "rules"), scoring.longer(old, e["brain"], "rules")[1]))
     (starts,) = {m[2] for m in made}
+    closed = [m[1]["title"] for m in made if "open weights" not in entered["brains"][m[1]["name"]]["source"] and "this repository" not in entered["brains"][m[1]["name"]]["source"]]
     tuned = " Planner's settings were chosen on 112 starts from seed 1000 on, so for it these starts are not unseen." if any(e["brain"] == "search" for e in exams) else ""
     lines = ["", "**From starts that the board does not use.** " + f"The same exam from {starts} starts that nobody can have prepared for (`--from-seed 1000`), {2 * starts} chases a brain, "
-             "for the brains whose weights are open: they can be asked again at no one's cost." + tuned, "",
+             "for the brains whose weights are open, which can be asked again at no one's cost" + (f", and for {', '.join(closed)}, asked again by whoever brought it" if closed else "") + "." + tuned, "",
              "| brain | overall there | chase | run | free longer than the rules by | p | overall in the exam | free longer than the rules by |", "|---|---|---|---|---|---|---|---|"]
     for c, b, _, more, p, before in sorted(made, key=lambda m: -m[3]):
         lines.append(f"| **{b['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {signed(more)} s | {p:.{3 if p < 0.1 else 2}f} | {b['overall']} | {signed(before)} s |")
@@ -784,7 +785,7 @@ def against_each_other_on_the_clock(entered):
     if not pairs:
         return []
     brains, lines = entered["brains"], []
-    plain = lambda n: title.get(n) or brains[n]["name"].split(" (")[0]
+    plain = lambda n: title.get(n) or brains[n]["name"].split(" (the ")[0]
     code = lambda n: brains[n]["card"]["code"] if n in brains else f"{brains[n.rsplit('-', 1)[0]]['card']['code']} {n.rsplit('-', 1)[1]}"
     for clock in sorted({e["clock"] for e in pairs}, reverse=True):
         cells = {}

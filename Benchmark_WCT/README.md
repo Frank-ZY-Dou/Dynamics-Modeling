@@ -72,7 +72,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 | MIN | **Ministral 3 14B Reasoning** | · | 🟥 **−10.2** | · | · | · | · | · | · | · | · | 🟥 −3.1 | 🟥 −6.2 |  | · | · | · | 0 of 3 | **−4.7 s**<br><sub>−7.0 to −2.2</sub> |
 | NEM | **Nemotron 3 Nano 30B A3B** | · | 🟥 −8.5 | · | 🟥 **−12.8** | · | · | · | · | 🟥 −7.8 | · | 🟥 −7.5 | 🟥 −7.2 | · |  | 🟩 +6.4 | · | 1 of 6 | **−4.9 s**<br><sub>−8.6 to −1.0</sub> |
 | INK | **Inkling 2 Mini** | · | 🟥 **−10.5** | · | 🟥 **−6.8** | · | · | · | 🟥 −6.4 | 🟥 **−10.5** | · | 🟥 −2.6 | 🟥 −4.4 | · | 🟥 −6.4 |  | · | 0 of 7 | **−5.2 s**<br><sub>−8.5 to −1.6</sub> |
-| AST | **GPT-6.3 Astra** | · | · | · | · | · | · | · | · | · | · | 🟩 +5.5 | · | · | · | · |  | 1 of 1 | not yet |
+| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · | · | · | · | · | · | · | 🟩 +5.5 | · | · | · | · |  | 1 of 1 | not yet |
 
 Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet; not yet: rated once it has met 3 others. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 68 %, Map-based MPC brain leads 10 %, Claude Opus 5.5 leads 9 %. 56 of 120 pairs played.
 
@@ -99,8 +99,8 @@ lasts 30 s at most. The human scale sets both abilities between somebody who nev
 | PHP student ([`policies/php_student/`](policies/php_student/MODEL_CARD.md)) | **7 % (6 to 8)** | 12 % | 28.1 s | 35 % | 16.7 s |
 | Super Visual Mimic's released policy ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) | **0 % (-1 to 1)** | 5 % | 29.3 s | 15 % | 11.6 s |
 
-Swap the brain on the same robot and it moves a little: the Map-based MPC brain, the best so far, takes it to 16.9 % (15.4 to 19.5) where the fixed rules reach 11.1 % (9.6 to 12.6).
-No language model is ahead of them by more than chance yet; the best, Gemini 4 Neon, comes to 15.4 % (10.7 to 20.5): [brains on the human scale](LEADERBOARD.md#brains-on-the-human-scale).
+Swap the brain on the same robot and it moves a little: GPT-6.3 Astra (Codex), the best so far, takes it to 17.4 % (13.5 to 21.4) where the fixed rules reach 11.1 % (9.6 to 12.6).
+It is the one language model ahead of them by more than chance, and two programs are too, the Map-based MPC brain (16.9 %) and the MPC brain (13.7 %): [brains on the human scale](LEADERBOARD.md#brains-on-the-human-scale).
 
 <p align="center">
   <a href="LEADERBOARD.md#the-brains-cards"><img src="media/cards.webp" width="880" alt="The brains' cards: for each its overall score and its scores for chase, run, thinking speed, valid answers and staying on its feet"></a>
@@ -212,7 +212,8 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
   scale and records.
 - [Jingdong Zhang](https://github.com/Evergreen0929): the brains Qwen4-35B-A3B and Qwen3.8-27B and their human scale, the RoboMaster 2022
   Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
-  ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)).
+  ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)); GPT-6.3 Astra and the player program for the Codex client
+  ([#12](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/12)).
 - [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)); the Map-based MPC brain, which plans on the floor map of any arena ([#10](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/10)).
 - [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
