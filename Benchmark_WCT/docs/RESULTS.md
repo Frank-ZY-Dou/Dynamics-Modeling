@@ -73,8 +73,10 @@ scores ([what they mean](SCORING.md#the-card)):
 | GPT-6.3 Astra (Codex) | **59** | 31 | 87 | 6 of 8 | 20.7 s | 2 of 8 | 26.1 s | 0 | 3.4 s | +5.5 s, p = 0.12 |
 | Map-based MPC brain | **58** | 21 | 94 | 5 of 8 | 23.6 s | 5 of 8 | 28.2 s | 0 | – | +4.6 s, p = 0.23 |
 | Claude Sonnet 5.5 | **57** | 20 | 94 | 3 of 8 | 23.9 s | 3 of 8 | 28.1 s | 4 | 3.8 s | +4.2 s, p = 0.25 |
+| GPT-6.2 Sol (Codex) | **57** | 27 | 87 | 5 of 8 | 21.8 s | 4 of 8 | 26.0 s | 1 | 3.8 s | +4.2 s, p = 0.31 |
 | Gemma 4 26B A4B | **56** | 14 | 98 | 3 of 8 | 25.9 s | 6 of 8 | 29.3 s | 3 | 79.8 s | +3.4 s, p = 0.50 |
 | Claude Haiku 5.5 | **56** | 23 | 88 | 5 of 8 | 23.1 s | 2 of 8 | 26.5 s | 3 | 4.6 s | +3.3 s, p = 0.31 |
+| GPT-6.1 Terra (Codex) | **55** | 28 | 83 | 6 of 8 | 21.6 s | 5 of 8 | 24.8 s | 1 | 3.1 s | +3.2 s, p = 0.31 |
 | Gemini 4 Neon | **55** | 32 | 78 | 7 of 8 | 20.3 s | 0 of 8 | 23.3 s | 1 | 17.0 s | +3.0 s, p = 0.30 |
 | Planner | **53** | 14 | 92 | 3 of 8 | 25.8 s | 2 of 8 | 27.7 s | 0 | – | +1.9 s, p = 0.50 |
 | Claude Opus 5.5 | **53** | 20 | 86 | 4 of 8 | 24.0 s | 3 of 8 | 25.8 s | 1 | 6.0 s | +1.7 s, p = 0.56 |
@@ -84,14 +86,14 @@ scores ([what they mean](SCORING.md#the-card)):
 | gpt-oss-20b | **41** | 16 | 66 | 4 of 8 | 25.2 s | 2 of 8 | 19.7 s | 1 | 14.9 s | −5.4 s, p = 0.32 |
 | Nemotron 3 Nano 30B A3B | **38** | 13 | 62 | 2 of 8 | 26.0 s | 1 of 8 | 18.5 s | 3 | 128.9 s | −7.5 s, p = 0.11 |
 
-- **Eleven of the 15 stay free longer than they let the rules, Inkling 2 Mini, Ministral 3 14B Reasoning, gpt-oss-20b and Nemotron 3 Nano 30B A3B do not, and only the lead of the MPC brain is beyond chance (p = 0.02).** They stay free for 18.5 to 29.3 s on average, the rules for 21.7 s. As chasers they take 17.9 to 30.0 s, the rules
+- **Thirteen of the seventeen stay free longer than they let the rules, Inkling 2 Mini, Ministral 3 14B Reasoning, gpt-oss-20b and Nemotron 3 Nano 30B A3B do not, and only the lead of the MPC brain is beyond chance (p = 0.02).** They stay free for 18.5 to 29.3 s on average, the rules for 21.7 s. As chasers they take 17.9 to 30.0 s, the rules
   21.7 s. On eight starts no other gap is beyond chance (exact test, the least p is 0.08).
 - **This exam flatters the MPC brain, and its author says so.** Its critic learned mostly from games against the fixed rules, many of them from these eight starts. From 96 starts that nobody had used its lead was 2.3 s
   (standard error 0.8 s, p = 0.005; [our check](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8#issuecomment-8051733179)), all of it from evading.
-- **The cerebellum costs the brains.** 23 of their 27 own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto the low
+- **The cerebellum costs the brains.** 23 of their 29 own falls are of one kind: the chaser runs at full speed into the middle of the arena, gets onto the low
   platforms there, 0.6 m high, and goes down after 3.3 to 9.1 s (Inkling 2 Mini six times, Sonnet 5.5 four times, Gemma 4 26B A4B three times, Ministral 3 14B Reasoning three times, Nemotron 3 Nano 30B A3B three times, Haiku 5.5 twice, Qwen3.8-27B once, gpt-oss-20b once). A chaser that fell tags no one, so each costs the whole 30 s.
   A cerebellum that gets up again, or a brain that goes round the middle, would gain at once.
-- **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.4 s. The simulation waits, so this costs nothing here yet.
+- **None could play live.** A game asks for an answer every 0.5 s of simulated time; the quickest model takes 3.1 s. The simulation waits, so this costs nothing here yet.
 - **Asked again from 16 other starts, no open model is ahead of the rules by more than chance.** The five whose weights are open took the exam once more from starts that the board does not use ([the table](../LEADERBOARD.md#the-brains-cards)): Qwen3.8-27B came to 48 in place of 62, Qwen4-35B-A3B came to 52 in place of 59, Inkling 2 Mini came to 44 in place of 46, gpt-oss-20b came to 46 in place of 41, Nemotron 3 Nano 30B A3B came to 41 in place of 38. Inkling 2 Mini (p = 0.025) and Nemotron 3 Nano 30B A3B (p = 0.002) are behind the rules beyond chance. The lead of Qwen3.8-27B, the best language model of the eight-start exam, is gone (+7.1 s became −1.4 s). GPT-6.3 Astra (Codex), asked again there too, stays ahead of the rules by more than chance: +5.5 s became +3.8 s (p = 0.02), 56 in place of 59. The MPC brain, no language model, came to 57 in place of 68: +10.9 s became +4.0 s (p = 0.07). The Map-based MPC brain came to 54 in place of 58: +4.6 s became +2.5 s (p = 0.16). The Planner, whose settings were chosen on 112 starts from seed 1000 on, came to 53 in place of 53: +1.9 s became +1.8 s (p = 0.38). Eight starts are too few to order brains by this exam alone: the table below, with every opponent in it, says more.
 
 ## On the thinking clock
@@ -103,7 +105,8 @@ The same sixteen chases, but the world no longer waits: both brains think at onc
 - **Thinking costs every one of them 8.6 to 13.6 s a chase.** With their usual reasoning they write 400 to 7,300 tokens an answer (medians), so in 30 s they decide 4 to 29
   times and not 60. While they think, their robots go on to points that were right when they were asked: Gemma 4 26B A4B falls from +3.4 s to −5.2 s, gpt-oss-20b falls from −5.4 s to −14.9 s, Inkling 2 Mini falls from −2.6 s to −13.0 s, Nemotron 3 Nano 30B A3B falls from −7.5 s to −18.8 s, Ministral 3 14B Reasoning falls from −3.1 s to −15.7 s and Qwen4-35B-A3B falls from +5.5 s to −8.1 s against the fixed rules.
 - **None of them keeps up with the fixed rules**, which write nothing and so answer at once. The nearest comes within 5.2 s.
-- **A model that hardly thinks does.** GPT-6.3 Astra (Codex), an agent and no open model, writes 16 tokens an answer (median) at medium effort. On the clock it stays free 3.4 s longer than the rules (p = 0.23), 5.5 s when the world waits.
+- **Of three models that hardly think, two do.** GPT-6.3 Astra (Codex), GPT-6.2 Sol (Codex) and GPT-6.1 Terra (Codex), agents and no open models, write 16 tokens an answer (median) at medium effort. On the clock GPT-6.3 Astra (Codex) stays free 3.4 s longer than the rules (p = 0.23), GPT-6.2 Sol (Codex) 2.5 s longer (p = 0.35) and GPT-6.1 Terra (Codex) 4.2 s shorter (p = 0.33); each of the three may be chance.
+  When the world waits they stay free 5.5, 4.2 and 3.2 s longer.
 - **Against themselves with less reasoning they lose.** On the clock every one of the six meets itself, 16 chases, once with its usual reasoning and once with little or none, and the one that thinks more stays free for a
   shorter time: gpt-oss-20b by 14.0 s (p = 0.008), Ministral 3 14B Reasoning by 12.6 s (p = 0.016), Inkling 2 Mini by 10.1 s (p = 0.047), Nemotron 3 Nano 30B A3B by 7.9 s (p = 0.062), Qwen4-35B-A3B by 6.9 s (p = 0.047) and Gemma 4 26B A4B by 3.7 s (p = 0.42). For four of them that is more than chance.
 - **When the world waits, more reasoning gains little.** The same matches, each model against itself, with thinking free: over the six together the one that thinks more stays free 2.9 s a chase longer, ± 1.8 s, which may be chance (p = 0.16).
@@ -134,21 +137,23 @@ Every game can be watched from above on the [project page](https://frank-zy-dou.
 ## From the robot's own camera
 
 In the [camera track](../benchmark/README.md#the-onboard-rgb-camera-track) a brain is given one picture from its robot's chest every half second, and no positions and no map. Its opponent, the fixed
-rules, still knows where both are. Six models have played its 16 games so far, five of them with open weights, beside the track's own program without a model, Seeker:
+rules, still knows where both are. Eight models have played its 16 games so far, five of them with open weights, beside the track's own program without a model, Seeker:
 
 | brain | caught | average chase time | escaped | average time free | own falls | free longer than the rules by | with positions and map |
 |---|---|---|---|---|---|---|---|
 | Gemma 4 26B A4B | 2 of 8 | 25.9 s | 5 of 8 | 26.5 s | 4 | +0.6 s, p = 1.00 | +3.4 s, p = 0.50 |
 | GPT-6.3 Astra (Codex) | 2 of 8 | 27.1 s | 5 of 8 | 26.1 s | 1 | −1.0 s, p = 0.75 | +5.5 s, p = 0.12 |
+| GPT-6.2 Sol (Codex) | 2 of 8 | 28.4 s | 4 of 8 | 25.1 s | 3 | −3.3 s, p = 0.38 | +4.2 s, p = 0.31 |
 | Qwen3.8-27B | 2 of 8 | 27.9 s | 6 of 8 | 24.4 s | 3 | −3.5 s, p = 0.50 | +7.1 s, p = 0.08 |
 | Inkling 2 Mini | 2 of 8 | 27.1 s | 1 of 8 | 17.2 s | 2 | −9.9 s, p = 0.047 | −2.6 s, p = 0.59 |
+| GPT-6.1 Terra (Codex) | 0 of 8 | 30.0 s | 0 of 8 | 16.4 s | 3 | −13.6 s, p = 0.008 | +3.2 s, p = 0.31 |
 | Qwen4-35B-A3B | 1 of 8 | 29.7 s | 1 of 8 | 14.7 s | 3 | −15.0 s, p = 0.016 | +5.5 s, p = 0.16 |
 | Ministral 3 14B Reasoning | 3 of 8 | 26.6 s | 0 of 8 | 11.5 s | 2 | −15.1 s, p = 0.023 | −3.1 s, p = 0.12 |
 | Seeker | 0 of 8 | 30.0 s | 1 of 8 | 14.6 s | 0 | −15.4 s, p = 0.016 | – |
 
-- **With their own eyes alone all six do worse than with positions and map,** by 3 to 20 s. Gemma 4 26B A4B and GPT-6.3 Astra (Codex) still keep level with the rules, who see everything; the others fall behind.
-- **Five of the six use the picture.** While the other robot stands within the picture's angle, 84 degrees, the direction that a chaser names goes along with the direction in which the other one stands: the correlation is 0.80 for GPT-6.3 Astra (Codex), 0.62 for Gemma 4 26B A4B, 0.57 for Inkling 2 Mini, 0.55 for Qwen3.8-27B and 0.33 for Qwen4-35B-A3B. It is −0.19 for Ministral 3 14B Reasoning: its answers do not point to the robot that is in view.
-- **One of them remembers which way it went.** While the other robot stands outside the picture, the answers of GPT-6.3 Astra (Codex) still go along with its direction (0.66); the answers of the others do not (−0.11 to 0.10).
+- **With their own eyes alone all eight do worse than with positions and map,** by 3 to 20 s. Gemma 4 26B A4B and GPT-6.3 Astra (Codex) still keep level with the rules, who see everything; the others fall behind.
+- **Seven of the eight use the picture.** While the other robot stands within the picture's angle, 84 degrees, the direction that a chaser names goes along with the direction in which the other one stands: the correlation is 0.80 for GPT-6.3 Astra (Codex), 0.67 for GPT-6.2 Sol (Codex), 0.62 for Gemma 4 26B A4B, 0.57 for Inkling 2 Mini, 0.55 for Qwen3.8-27B, 0.54 for GPT-6.1 Terra (Codex) and 0.33 for Qwen4-35B-A3B. It is −0.19 for Ministral 3 14B Reasoning: its answers do not point to the robot that is in view.
+- **One of them remembers which way it went.** While the other robot stands outside the picture, the answers of GPT-6.3 Astra (Codex) still go along with its direction (0.66); the answers of the others hardly do (−0.11 to 0.16).
 - **They lose sight of it.** The chaser has the other robot within that angle in only 22 to 36 % of its turns; the evader, which looks where it runs, in 5 to 19 %. Looking round costs time, and what a brain has seen before it must remember by itself.
 
 ## Results: brains

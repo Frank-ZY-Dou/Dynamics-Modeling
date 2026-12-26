@@ -50,7 +50,11 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="openai2025"></a>OpenAI (2025) 'gpt-oss-120b & gpt-oss-20b Model Card', by S. Agarwal and 123 others. arXiv:2508.10925. Available at: [arxiv.org/abs/2508.10925](https://arxiv.org/abs/2508.10925).<br><sub>Used for gpt-oss-20b, a brain on the board.</sub>
 
-<a id="openai2026"></a>OpenAI (2026) *GPT-6.3 Astra System Card*. 11 December. Available at: [deploymentsafety.openai.com/gpt-6-3-astra](https://deploymentsafety.openai.com/gpt-6-3-astra).<br><sub>Used for a brain on the board.</sub>
+<a id="openai2026a"></a>OpenAI (2026a) *Addendum to GPT-6 Astra System Card: GPT-6.1 Terra*. 26 October. Available at: [deploymentsafety.openai.com/gpt-6-1-terra](https://deploymentsafety.openai.com/gpt-6-1-terra).<br><sub>Used for a brain on the board.</sub>
+
+<a id="openai2026b"></a>OpenAI (2026b) *GPT-6.2 System Card*. 17 November. Available at: [deploymentsafety.openai.com/gpt-6-2-astra-sol](https://deploymentsafety.openai.com/gpt-6-2-astra-sol).<br><sub>Used for a brain on the board.</sub>
+
+<a id="openai2026c"></a>OpenAI (2026c) *GPT-6.3 Astra System Card*. 11 December. Available at: [deploymentsafety.openai.com/gpt-6-3-astra](https://deploymentsafety.openai.com/gpt-6-3-astra).<br><sub>Used for a brain on the board.</sub>
 
 <a id="qwen2026a"></a>Qwen Team (2026a) 'Qwen3.8-Max: A New Bar for Coding and Cowork', August. Available at: [qwen.ai/blog?id=qwen3.8](https://qwen.ai/blog?id=qwen3.8).<br><sub>Used for the report its authors name for Qwen3.8-27B, a brain on the board.</sub>
 

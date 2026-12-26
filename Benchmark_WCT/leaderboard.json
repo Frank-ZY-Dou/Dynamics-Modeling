@@ -138,7 +138,7 @@
   "astra": {
    "name": "GPT-6.3 Astra (Codex)",
    "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 5,673 answers the model called a tool first and answered in a second model call; every other answer was one model call",
-   "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026](docs/REFERENCES.md#openai2026)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026c](docs/REFERENCES.md#openai2026c)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
    "card": {
     "code": "AST",
     "maker": "OpenAI",
@@ -148,11 +148,21 @@
   "sol62": {
    "name": "GPT-6.2 Sol (Codex)",
    "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 17 of its 2,397 answers the model called a tool first and answered in a second model call; every other answer was one model call",
-   "source": "[OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol), model `gpt-6.2-sol`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "source": "[OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol) ([OpenAI, 2026b](docs/REFERENCES.md#openai2026b)), model `gpt-6.2-sol`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
    "card": {
     "code": "SOL",
     "maker": "OpenAI",
     "colour": "#b8860b"
+   }
+  },
+  "terra61": {
+   "name": "GPT-6.1 Terra (Codex)",
+   "settings": "medium effort. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 2,224 answers did the model call a tool: every answer was one model call",
+   "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-1-terra/) ([OpenAI, 2026a](docs/REFERENCES.md#openai2026a)), model `gpt-6.1-terra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "card": {
+    "code": "TER",
+    "maker": "OpenAI",
+    "colour": "#8a4f2a"
    }
   },
   "gptoss": {
@@ -832,6 +842,13 @@
    "arena": "quad12"
   },
   {
+   "brain": "terra61",
+   "records": "records/rgb_terra61_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
    "brain": "seeker",
    "records": "records/rgb_seeker_vs_rules_quad12",
    "cerebellum": "wct_moves_robust_s2",
@@ -855,6 +872,13 @@
   {
    "brain": "sol62",
    "records": "records/sol62_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "terra61",
+   "records": "records/terra61_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12"
@@ -988,6 +1012,14 @@
   {
    "brain": "sol62",
    "records": "records/clock1000/sol62_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "terra61",
+   "records": "records/clock1000/terra61_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12",
