@@ -8,30 +8,65 @@ home. The games need no GPU. Every entry is played again here, game by game, and
 |---|---|---|
 | **[a brain](#enter-a-brain)** | decides every 0.5 s where its robot goes: a language model, an agent, a planner, a learned policy | 16 games. For a language model that is about 750 answers, each from some 2,800 tokens of input |
 | **[a cerebellum](#enter-a-cerebellum)** | a whole-body policy for the Unitree G1 that goes where it is told | its moves and crossings measured, then its games against the others; CPU only |
-| **[an arena](#enter-an-arena)** | a place that exists, in its real measures | its model and its sources, and the cerebellums of the board measured in it |
+| **[an arena](#enter-an-arena)** | a real arena of World Chase Tag, or one of its kind, measured from its video with [our method](arena/measure/README.md) | its readings and its fit, and the cerebellums of the board measured in it |
+| **[a better method](arena/measure/README.md#make-it-better)** | a step forward in how arenas are measured | the arenas that are here come out again, at least as well |
 | **[a change to the code](#change-the-code)** | a fix, a test, a tool, a clearer sentence | a small pull request |
 | **[a doubt](#report-a-problem)** | a number you cannot reproduce, a rule that can be gamed | an issue |
 
-### Wanted most
+### What we want
 
-- **Brains that are not on the board**, closed or open, of any maker; agents that plan ahead; learned high-level policies.
-- **A brain for the onboard camera track.** So far only a program that looks for a colour plays from its robot's own eyes.
-- **Cerebellums that can do what these cannot**: keep their feet inside the line, get up after a fall, cross the boards.
-- **Matches between brains that have not met**, and brains on the [human scale](benchmark/README.md#the-human-scale).
-- **Arenas of World Chase Tag and other places that exist**, with drawings or measures anybody can look up.
-- **Replays on processors we have not tried** ([which were](docs/USAGE.md#quick-start)), and doubts about [the scoring](docs/SCORING.md).
+1. **More arenas, of World Chase Tag's class: as many as there are.** Real ones, dense with boards, beams, tubes and platforms, like the five that are here; courts and open floors we have enough of.
+   They are measured with [one method](arena/measure/README.md), in which a language-model agent looks, reads, writes, fits and doubts. If it falls short on your footage, make the method better, and every
+   arena after yours gains. Please do not start a pipeline of your own beside it.
+2. **More brains and more cerebellums: the more, the more fully tested and the newer, the better.** A model that came out last week tells more than one that everybody has tried; agents that plan ahead,
+   learned high-level policies, whole-body controllers that can do what these cannot (keep their feet inside the line, get up after a fall, cross the boards). And what is on the board already is not done:
+   [pairs that have not met](LEADERBOARD.md#who-beats-whom), the [thinking clock](LEADERBOARD.md#on-the-thinking-clock), the [human scale](benchmark/README.md#the-human-scale), the onboard camera track.
+3. **Fair comparisons, and only those.** Everybody plays under [the same setting](#the-same-setting-for-everybody), and the time a brain takes to think is counted in the simulation, by one clock for both sides.
 
-**On this page:** [Before you start](#before-you-start) · [Set up](#set-up) · [Enter a brain](#enter-a-brain) · [Enter a cerebellum](#enter-a-cerebellum) ·
+Doubts are as welcome: replays on processors we have not tried ([which were](docs/USAGE.md#quick-start)), and holes in [the scoring](docs/SCORING.md).
+
+**On this page:** [Before you start](#before-you-start) · [The same setting for everybody](#the-same-setting-for-everybody) · [Set up](#set-up) · [Enter a brain](#enter-a-brain) · [Enter a cerebellum](#enter-a-cerebellum) ·
 [Enter an arena](#enter-an-arena) · [Change the code](#change-the-code) · [The rules](#the-rules) · [The pull request](#the-pull-request) ·
 [What happens to it](#what-happens-to-it) · [Rights and credit](#rights-and-credit) · [Report a problem](#report-a-problem) · [Conduct](#conduct)
 
 ## Before you start
 
+**1. Look whether it has been done.** Always, and before you spend anything on it. The same sixteen games a second time help nobody.
+
+| look here | for |
+|---|---|
+| [the leaderboard](LEADERBOARD.md) | brains, cerebellums, which pairs have met, who has been on the clock, on the human scale, on the camera track |
+| [the arenas](docs/ARENAS.md) | every arena that is in, and which event it was |
+| [the records](records/README.md) | everything that was played, second runs and additional matches included |
+| [the pull requests, open and closed](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pulls?q=is%3Apr+Benchmark_WCT), and [the issues](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/issues) | what somebody is working on now, and what was tried and not taken |
+
+If it is there, take what is missing beside it: another opponent, the clock, the human scale, the next arena. To play something again is worth a pull request if it answers a question (a newer version of the
+model, other starts, another machine), and then the pull request says which.
+
+**2. Say that you are at it.** Open a draft pull request, `Benchmark_WCT: NAME as a brain (in progress)`, or an [issue](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/issues), `[RobotWCT] NAME as a brain`, so that nobody else begins the same.
+Without news for two weeks it is free again.
+
+**3. Then:**
+
 - **A brain or a cerebellum needs no permission.** Play its games and open the pull request.
-- **Open an [issue](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/issues) first** for a new arena, for a change to how games are played or
-  scored, for a new dependency, and for anything over 50 MB. The repository holds other projects too: begin the title with `[RobotWCT]`.
+- **Ask in the issue first** about a new arena, a change to how games are played or scored, a new dependency, and anything over 50 MB. The repository holds other projects too: begin the title with `[RobotWCT]`.
 - **One pull request, one thing.** An entry and a change to the code go into two.
-- **Have a look at the [open pull requests](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pulls)**: somebody may be entering the same model.
+
+## The same setting for everybody
+
+Two numbers may stand side by side only if they were made in the same way. So these are the same for all, and an entry that differs in one of them says so and gets a table of its own:
+
+| what | the setting |
+|---|---|
+| the arena | version 4 of the 12 m WCT Quad with its walls, unless another is named; 30 s a chase |
+| the starts and the roles | seeds 0 to 7, every start played twice with the roles exchanged, against the same opponent |
+| the other layer | brains: both robots under `wct_moves_robust_s2`; cerebellums: both steered by the fixed rules |
+| what a brain is told | the benchmark's own text and nothing else, the same for both sides, every 0.5 s of the game |
+| **the time to think** | in the first exam the world waits, for everybody. In the second it does not: [on the thinking clock](docs/SCORING.md#the-thinking-clock) both brains think at once while both robots run on, and an answer counts one second later for every 1,000 tokens written, the hidden reasoning included, at the same rate for both sides |
+| the settings of a model | the same in every game it plays, and written on the board. The same model with less thinking is an entrant of its own |
+| attempts | the first complete run counts; nothing is tuned on the starts that are scored |
+
+Tokens and not seconds, because how long a server or a network takes says nothing about the brain and changes from day to day; so the game is the same on every machine and replays exactly.
 
 ## Set up
 
@@ -174,17 +209,21 @@ Brains can then be played on it, `python benchmark/play.py --policy NAME ...`.
 
 ## Enter an arena
 
-An arena is a place that exists, with a public source for its measures: a competition arena, the court of a sport, a park or a
-playground as built or as sold. An arena made up for the benchmark is not taken. Open an issue with the source first.
+**Which.** An arena of World Chase Tag that is not here yet: its videos show championships and smaller events, some of them in layouts of their own. Or one of the same class: a real arena, built for chases or
+parkour, with boards, beams, tubes and platforms so dense that the way decides the chase, and with a video, photographs or a drawing that anybody can look up. Not taken: an arena made up for the benchmark or by a
+generator, and an open court or field (two are here already). [Look first](#before-you-start) whether it is here or under way, then open an issue with the source.
 
-**1. Write it** as `arena/NAME.xml` and `arena/NAME_walls.xml`, with what [`arena/README.md`](arena/README.md) asks of an arena file, and say in the file where
-every number comes from and how sure it is. Check it against a second source if there is one: a photograph, a broadcast.
+**How: with our method**, [`arena/measure/`](arena/measure/README.md), and no other. A language-model agent looks for sharp frames, reads pixels in enlargements, writes the arena as a program of boards and tubes with
+unknown numbers, fits it together with all cameras, and draws it into frames that it has not used, to prove itself wrong. The page has the tools, the format and a brief for your agent. If the method cannot do what your footage
+needs, [make it better](arena/measure/README.md#make-it-better), in a pull request of its own.
 
-**2. Register it** in `ARENAS` in [`benchmark/play.py`](benchmark/play.py), in `SETTING` in [`benchmark/brief.py`](benchmark/brief.py) (the two sentences a
-brain is told about it) and in `arenas` in [`leaderboard.json`](leaderboard.json).
+**1. Measure it**: `arena/measure/NAME_readings.py` with its source, its scale and two frames that the fit has not seen, and `NAME_readings.fit.json`. An arena whose maker has published its drawings may be taken from
+them; draw it into a photograph or a broadcast frame all the same.
 
-**3. Measure the cerebellums of the board in it**: step 2 of [Enter a cerebellum](#enter-a-cerebellum) with `--arena arena/NAME.xml` (`arena/NAME_walls.xml` for the games
-with walls), into `data/<cerebellum>/NAME/`.
+**2. Write it**: `arena/make_NAME.py` takes its numbers from the fit and writes `arena/NAME.xml` and `arena/NAME_walls.xml`, with what [`arena/README.md`](arena/README.md) asks of an arena file, and marks how sure every part is.
+Register it in `ARENAS` in [`benchmark/play.py`](benchmark/play.py), in `SETTING` in [`benchmark/brief.py`](benchmark/brief.py) (the two sentences a brain is told about it) and in `arenas` in [`leaderboard.json`](leaderboard.json).
+
+**3. Measure the cerebellums of the board in it**: step 2 of [Enter a cerebellum](#enter-a-cerebellum) with `--arena arena/NAME.xml` (`arena/NAME_walls.xml` for the games with walls), into `data/<cerebellum>/NAME/`.
 
 **4. Play their round robin there**, add it to `duels`, run `python benchmark/leaderboard.py` and `bash tools/check.sh`, and open [the pull request](#the-pull-request):
 
@@ -235,10 +274,13 @@ Title: `Benchmark_WCT: NAME as a brain` (or `as a cerebellum`, `as an arena`). C
 **Licence and rights:** mine to give, under the licences of this folder / belongs to ..., licence ...
 **Name and link for the list of contributors:**
 
+- [ ] I have looked at the leaderboard, the records and the pull requests, open and closed: nobody has done this, or it says here what is new about it
 - [ ] one entry, or one change
+- [ ] the same setting as everybody's, or it says here what differs
 - [ ] every game of every run is there: `.result.json`, `.decisions.jsonl`, `.npz`, `wct.mjb`, and `.calls.jsonl` for a language model
 - [ ] `play.py --replay` says that every game is exactly as recorded
 - [ ] a brain has taken the exam twice, in a world that waits and on the thinking clock (`--clock 1000`), and says the tokens of every reply
+- [ ] an arena was measured with `arena/measure/`: its readings, its fit and two frames that the fit has not seen are there
 - [ ] `python benchmark/leaderboard.py` was run and `LEADERBOARD.md` is in the pull request
 - [ ] `bash tools/check.sh` ends with "all checks passed"
 - [ ] no keys, account names, e-mail addresses, home folders or private prompts in any file
@@ -260,7 +302,7 @@ datasets, no compiled programs.
 4. **We ask**, in the pull request, if something does not fit. If your entry would take the first place, we may ask for more games, on starts that the board does not use (`--from-seed`).
 5. **We merge it** as one commit with you as its author, and put it on the leaderboard, in the README and on the project page.
 
-It is not taken if its games do not replay, if it is not clear what answered, if somebody else's rights stand in the way, or if it breaks [a rule](#the-rules). It can be
+It is not taken if the same thing is here already, if its games do not replay, if it is not clear what answered, if somebody else's rights stand in the way, or if it breaks [a rule](#the-rules). It can be
 mended and sent again. An entry comes off the board when its records stop replaying, when what was said of it turns out to be wrong, or when its author asks.
 
 ## Rights and credit

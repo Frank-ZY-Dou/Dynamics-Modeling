@@ -1,5 +1,7 @@
 # arena: the arenas in MuJoCo
 
+How an arena is measured from its video, with the tools and a brief for an agent: [`measure/`](measure/README.md).
+
 Every arena here is a real one, today's or a past event's, in its real measures as closely as its source gives them,
 and each file says where its numbers come from.
 

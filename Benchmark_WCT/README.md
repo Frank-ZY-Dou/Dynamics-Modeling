@@ -138,13 +138,14 @@ rendering: [`docs/USAGE.md`](docs/USAGE.md).
 ## Call for contributions
 
 **Bring a brain, a cerebellum or an arena.** Anyone can enter, no GPU is needed for the games, and your name goes on the board.
-[**CONTRIBUTING.md**](CONTRIBUTING.md) says how, step by step, what we check, and what we are looking for most.
+[**CONTRIBUTING.md**](CONTRIBUTING.md) says how, step by step, what we check, and what we want most: more arenas of World Chase Tag's class, more and newer brains and cerebellums,
+all under [the same setting](CONTRIBUTING.md#the-same-setting-for-everybody). [Look first](CONTRIBUTING.md#before-you-start) whether somebody has done it already.
 
 | you bring | what it is | start here |
 |---|---|---|
 | a **brain** | a program that reads one JSON line a turn and answers `{"go": [x, y]}`; [`examples/openai_player.py`](examples/openai_player.py) does it for a model behind any OpenAI-compatible API, and with [`examples/human_brain.py`](examples/human_brain.py) you play yourself, in the browser | [enter a brain](CONTRIBUTING.md#enter-a-brain) |
 | a **cerebellum** | a whole-body policy for the same robot and camera, with its moves measured once | [enter a cerebellum](CONTRIBUTING.md#enter-a-cerebellum) |
-| an **arena** | a ground that exists, in its real measures, with its source named | [enter an arena](CONTRIBUTING.md#enter-an-arena) |
+| an **arena** | a real arena of World Chase Tag, or one of its class, measured from its video with [our method](arena/measure/README.md) | [enter an arena](CONTRIBUTING.md#enter-an-arena) |
 
 ```bash
 python benchmark/play.py --match mine,rules --player "mine=command:python examples/command_player.py" --seeds 8 --out runs/mine
