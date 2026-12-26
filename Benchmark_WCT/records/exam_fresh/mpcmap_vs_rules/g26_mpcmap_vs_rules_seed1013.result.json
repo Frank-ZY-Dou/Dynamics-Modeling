@@ -1,0 +1,108 @@
+{
+ "label": "g26_mpcmap_vs_rules_seed1013",
+ "field": "wct",
+ "track": "global",
+ "index": 26,
+ "chaser": "mpcmap",
+ "evader": "rules",
+ "seed": 1013,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+ "brain": {
+  "chaser": "mpcmap",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 1013,
+  "players": {
+   "chaser": "mpcmap",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -0.5,
+   5.0
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -2.46,
+    0.48,
+    0.75
+   ],
+   "evader": [
+    1.34,
+    -1.18,
+    0.68
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.59,
+   "evader": 0.99
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 7,
+    "brake": 9,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 15,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 11.79,
+   "evader": 4.11
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.5
+ }
+}

@@ -195,6 +195,16 @@
     "colour": "#12ab9f"
    }
   },
+  "mpcmap": {
+   "name": "Map-based MPC brain",
+   "settings": "no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core",
+   "source": "this repository: [`examples/mpc_map_brain.py`](examples/mpc_map_brain.py) with the weights `examples/mpc_map_brain.npz`, fitted to recorded games in six arenas (`quad12`, `quad8`, `wct2021`, `kabaddi`, `khokho`, `rmua2022`), about 12 % of the decisions against the fixed rules, which are also the exam's opponent",
+   "card": {
+    "code": "MAP",
+    "maker": "no language model",
+    "colour": "#c3e04a"
+   }
+  },
   "ministral3": {
    "name": "Ministral 3 14B Reasoning",
    "settings": "thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
@@ -534,6 +544,20 @@
    "played": "2026-12-25"
   },
   {
+   "records": "records/pairs/mpcmap_vs_mpc",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/pairs/mpcmap_vs_search",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-26"
+  },
+  {
    "records": "records/pairs/nemotron3_vs_gptoss",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
@@ -725,6 +749,13 @@
    "arena": "quad12"
   },
   {
+   "brain": "mpcmap",
+   "records": "records/mpcmap_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
    "brain": "ministral3",
    "records": "records/ministral3_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
@@ -871,6 +902,14 @@
    "arena": "quad12",
    "clock": 1000,
    "waits": "records/clock0/ministral3-off_vs_rules"
+  },
+  {
+   "brain": "mpcmap",
+   "records": "records/clock1000/mpcmap_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
   }
  ],
  "marks": [
@@ -972,6 +1011,10 @@
    {
     "brain": "mpc",
     "records": "records/exam_fresh/mpc_vs_rules"
+   },
+   {
+    "brain": "mpcmap",
+    "records": "records/exam_fresh/mpcmap_vs_rules"
    },
    {
     "brain": "nemotron3",

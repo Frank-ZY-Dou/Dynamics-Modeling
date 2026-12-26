@@ -1,0 +1,127 @@
+{
+ "label": "g15_rules_vs_mpcmap_seed1007",
+ "field": "wct",
+ "track": "global",
+ "index": 15,
+ "chaser": "rules",
+ "evader": "mpcmap",
+ "seed": 1007,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+ "brain": {
+  "chaser": "rules",
+  "evader": "mpcmap"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 1007,
+  "players": {
+   "chaser": "rules",
+   "evader": "mpcmap"
+  },
+  "start": "plate",
+  "evader_start": [
+   -0.1,
+   4.5
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    1.76,
+    4.59,
+    0.71
+   ],
+   "evader": [
+    1.98,
+    5.82,
+    0.64
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "mt_ramp"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.33,
+   "evader": 0.22
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 31,
+    "brake": 21,
+    "slow": 4
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 11.09
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 2
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 451,
+      "what": "stuck",
+      "where": [
+       3.9208756168978773,
+       4.499087035776931
+      ]
+     },
+     {
+      "step": 859,
+      "what": "stuck",
+      "where": [
+       2.6871768730562353,
+       5.5867990738837605
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.5
+ }
+}
