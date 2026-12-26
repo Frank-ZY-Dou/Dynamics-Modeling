@@ -143,14 +143,14 @@ def document(walls):
     if not walls:
         structures(body)
         body.append(ET.Comment(" EST robot starts on free floor. "))
-        ET.SubElement(body, "site", name="spawn_chaser", pos="0 -3.45 0", size=".1", rgba="1 .2 .2 0")
+        ET.SubElement(body, "site", name="spawn_chaser", pos="-3.35 -2.65 0", size=".1", rgba="1 .2 .2 0")
         for i, (x, y) in enumerate(EVADERS):
             ET.SubElement(body, "site", name=f"evader_start_{i}", pos=numbers(x, y, 0), size=".1", rgba=".1 .2 1 0")
     ET.indent(root)
     return ET.tostring(root, encoding="unicode") + "\n"
 
 
-EVADERS = [(-3.5, -2), (-3.5, -.5), (-2.5, 0), (-1, 0), (0, .5), (.5, 1.5), (.5, 2.5), (-1.5, 3.5)]
+EVADERS = [(-1.5, 0), (-.5, 0), (.5, .5), (1, 1), (.5, 2), (.5, 3), (-1, 3.5), (-1.5, 3.5)]
 
 
 if __name__ == "__main__":
