@@ -21,3 +21,42 @@ the ARCADES platform. Positive x runs to the right when facing that way. No dime
 was available. As in [the 2017 reconstruction](wct2017_readings.py), the provisional scale
 takes a long straight board to be 2.44 m. Here it is the stem of the middle T.
 Any scale error applies to the whole layout.
+
+## Repeat the measurement
+
+Extract at the times in the table from the corresponding full-resolution upload.
+For example, the low view at 4.5 seconds can be read with the following commands.
+
+```sh
+ffmpeg -ss 4.5 -i volume2.mp4 -frames:v 1 -q:v 1 B.jpg
+python arena/measure/look.py grid B.jpg 990 803 B-grid.png
+python arena/measure/views.py arena/measure/flight2018_readings.py
+python arena/measure/look.py draw arena/measure/flight2018_readings.py B B.jpg B-overlay.png
+python arena/make_flight2018.py --check
+python arena/verify_flight2018.py
+```
+
+The fit uses 244 readings across ten frames. The median residual is 8.63 px.
+With the cameras held fixed, ten more readings along the foot of the banners
+give a rectangular floor about 8.3 m east to west by 8.2 m south to north.
+The east line is the least certain, with just two readings. The XML shifts
+the origin to the centre of this rectangle.
+
+For each point below, `views.py` estimated the camera from the other points
+in the same frame and predicted the omitted point with the geometry frozen.
+
+| Frame | Points | Median | Worst | Median at fitted distance | Worst at fitted distance |
+|---|---:|---:|---:|---:|---:|
+| G | 24 | 11.9 px | 28.0 px | 3.8 cm | 14.2 cm |
+| H | 23 | 8.8 px | 22.9 px | 6.7 cm | 18.7 cm |
+
+The centimetres convert image residuals using fitted focal length and range.
+A uniform scale change leaves all pixel predictions unchanged. An independently
+known length is needed to check absolute dimensions.
+
+The nine surfaces are the central T, the east beam, the two large decks,
+the western T including its inclined arm, the rear beam and the short bridge.
+The generator uses the fitted joints for three rail frames. It estimates the
+legs, hidden connections and bracing. Some small clamps, braces and feet are
+omitted. The fit tests only the measured landmarks. The equipment colours,
+robot starts and invisible safety walls are simulation choices.
