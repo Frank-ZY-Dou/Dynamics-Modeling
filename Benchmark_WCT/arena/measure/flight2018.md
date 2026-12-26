@@ -12,8 +12,8 @@ light, spectators and television graphics are outside the model.
 | [BlackList Parkour, LCI report](https://www.youtube.com/watch?v=Tjr6Ow0-TDg) | 1280 × 720 | E 69.0, F 71.5, J 74.0, K 76.0, L 67.5, M 72.3 | [H 73.0](https://youtu.be/Tjr6Ow0-TDg?t=73) |
 
 Times run from the start of each upload. Use the first frame at or after the given time,
-at the original video size, including the broadcast graphics. The two recordings give
-two camera positions. Panning and zooming within either recording do not add camera positions.
+at the original video size, including the broadcast graphics. The low camera in
+A through D shares one position. The overhead camera moves and each shot has its own position.
 The two checks come from the same cameras and test the fit on other frames.
 
 The centre of the stem of the middle T is the origin while fitting. Positive y runs towards
