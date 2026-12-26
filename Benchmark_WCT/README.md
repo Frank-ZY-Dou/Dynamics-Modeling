@@ -212,6 +212,8 @@ World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other
   ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)).
 - [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)).
+- [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
+  ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
 - [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).
 
 An entry that is accepted puts its author on this list: [how to contribute](CONTRIBUTING.md).

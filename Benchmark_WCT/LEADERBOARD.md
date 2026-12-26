@@ -202,6 +202,7 @@ What does a language model add to the same robot? Every brain here steers `wct_m
 | **Claude Sonnet 5.5** | **11.3 % (9.5 to 12.6)** | 3.1 % (1.2 to 5.0) | 19.5 % (15.6 to 22.7) | +0.3 (-0.9 to +1.6) | 2 | 0 |
 | **gpt-oss-20b** | **11.1 % (8.9 to 14.9)** | 7.2 % (2.5 to 14.1) | 15.0 % (13.4 to 16.7) | +0.0 (-3.1 to +4.8) | 3 | 0 |
 | **Fixed rules (the reference brain)** | **11.1 % (9.6 to 12.6)** | 5.6 % (2.5 to 8.1) | 16.5 % (11.8 to 21.5) | – | 2 | 0 |
+| **Planner** | **10.5 % (6.5 to 14.6)** | 5.9 % (2.5 to 10.3) | 15.0 % (9.2 to 20.6) | -0.6 (-5.0 to +5.1) | 1 | 0 |
 | **Inkling 2 Mini** | **10.4 % (7.9 to 11.8)** | 1.2 % (0.0 to 2.8) | 19.5 % (15.6 to 22.7) | -0.7 (-4.1 to +1.9) | 8 | 12 |
 | **Claude Opus 5.5** | **9.5 % (8.1 to 11.5)** | 5.9 % (2.5 to 10.3) | 13.2 % (5.5 to 21.1) | -1.5 (-3.2 to +0.0) | 1 | 0 |
 | **Claude Haiku 5.5** | **9.4 % (4.3 to 13.7)** | 5.6 % (2.5 to 8.1) | 13.2 % (5.5 to 21.1) | -1.7 (-5.5 to +1.4) | 2 | 0 |
@@ -388,18 +389,19 @@ The match above as scores of 100, one card a brain. Overall is the mean of chase
 
 In italics what a score is worth: two programs that know nothing of the game took the same exam ([`records/still_vs_rules`](records/still_vs_rules), [`records/wander_vs_rules`](records/wander_vs_rules)). Neither ever caught anybody.
 
-**From starts that the board does not use.** The same exam from 16 starts that nobody can have prepared for (`--from-seed 1000`), 32 chases a brain, for the brains whose weights are open: they can be asked again at no one's cost.
+**From starts that the board does not use.** The same exam from 16 starts that nobody can have prepared for (`--from-seed 1000`), 32 chases a brain, for the brains whose weights are open: they can be asked again at no one's cost. Planner's settings were chosen on 112 starts from seed 1000 on, so for it these starts are not unseen.
 
 | brain | overall there | chase | run | free longer than the rules by | p | overall in the exam | free longer than the rules by |
 |---|---|---|---|---|---|---|---|
 | **MPC brain** | **57** | 19 | 94 | +4.0 s | 0.074 | 68 | +10.9 s |
+| **Planner** | **53** | 17 | 89 | +1.8 s | 0.38 | 53 | +1.9 s |
 | **Qwen4-35B-A3B** | **52** | 15 | 90 | +1.4 s | 0.58 | 59 | +5.5 s |
 | **Qwen3.8-27B** | **48** | 9 | 86 | −1.4 s | 0.52 | 62 | +7.1 s |
 | **gpt-oss-20b** | **46** | 6 | 86 | −2.3 s | 0.14 | 41 | −5.4 s |
 | **Inkling 2 Mini** | **44** | 8 | 80 | −3.7 s | 0.025 | 46 | −2.6 s |
 | **Nemotron 3 Nano 30B A3B** | **41** | 4 | 77 | −5.6 s | 0.002 | 38 | −7.5 s |
 
-Records: [`records/exam_fresh/gptoss_vs_rules`](records/exam_fresh/gptoss_vs_rules), [`records/exam_fresh/inkling2_vs_rules`](records/exam_fresh/inkling2_vs_rules), [`records/exam_fresh/mpc_vs_rules`](records/exam_fresh/mpc_vs_rules), [`records/exam_fresh/nemotron3_vs_rules`](records/exam_fresh/nemotron3_vs_rules), [`records/exam_fresh/qwen38_vs_rules`](records/exam_fresh/qwen38_vs_rules), [`records/exam_fresh/qwen4_vs_rules`](records/exam_fresh/qwen4_vs_rules).
+Records: [`records/exam_fresh/gptoss_vs_rules`](records/exam_fresh/gptoss_vs_rules), [`records/exam_fresh/inkling2_vs_rules`](records/exam_fresh/inkling2_vs_rules), [`records/exam_fresh/mpc_vs_rules`](records/exam_fresh/mpc_vs_rules), [`records/exam_fresh/nemotron3_vs_rules`](records/exam_fresh/nemotron3_vs_rules), [`records/exam_fresh/qwen38_vs_rules`](records/exam_fresh/qwen38_vs_rules), [`records/exam_fresh/qwen4_vs_rules`](records/exam_fresh/qwen4_vs_rules), [`records/exam_fresh/search_vs_rules`](records/exam_fresh/search_vs_rules).
 
 ### On the thinking clock
 

@@ -900,6 +900,107 @@
    }
   },
   {
+   "brain": "search",
+   "cerebellum": "moves-robust-s2",
+   "games": 32,
+   "searched": true,
+   "arenas": [
+    "quad12"
+   ],
+   "paces": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    2.0,
+    2.4,
+    3.2,
+    4.0
+   ],
+   "chaser": {
+    "human": 5.9,
+    "interval": [
+     2.5,
+     10.3
+    ],
+    "beaten_pace": 0.238,
+    "share": [
+     1.0,
+     0.75,
+     0.5,
+     0.25,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evader": {
+    "human": 15.0,
+    "interval": [
+     9.2,
+     20.6
+    ],
+    "beaten_pace": 0.7,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.5,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "human": 10.5,
+    "interval": [
+     6.5,
+     14.6
+    ]
+   },
+   "by_arena": {
+    "quad12": {
+     "chaser": 5.9,
+     "evader": 15.0,
+     "both": 10.5
+    }
+   },
+   "falls": {
+    "chaser": 0,
+    "evader": 1
+   },
+   "over_rules": {
+    "points": -0.6,
+    "interval": [
+     -5.0,
+     5.1
+    ]
+   }
+  },
+  {
    "brain": "inkling2",
    "cerebellum": "moves-robust-s2",
    "games": 32,
