@@ -1,0 +1,152 @@
+{
+ "label": "g66_astra-on-moves-robust-s2_vs_human-030_seed2",
+ "field": "wct",
+ "track": "global",
+ "index": 66,
+ "chaser": "astra-on-moves-robust-s2",
+ "evader": "human-030",
+ "seed": 2,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "astra",
+  "evader": "person"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "human-030",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true,
+   "pace": 0.3
+  }
+ },
+ "trials": {
+  "chaser": {
+   "model": "gpt-6.3-astra",
+   "effort": "medium",
+   "answered": 60,
+   "not_answered": 0,
+   "seconds": 217.6,
+   "median_seconds": 3.39,
+   "usage": {
+    "input_tokens": 393075,
+    "cached_input_tokens": 318208,
+    "output_tokens": 1572,
+    "thinking_tokens": 538
+   }
+  }
+ },
+ "summary": {
+  "seed": 2,
+  "players": {
+   "chaser": "astra-on-moves-robust-s2",
+   "evader": "human-030"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   2.0
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -3.45,
+    1.7,
+    0.77
+   ],
+   "evader": [
+    -4.19,
+    2.5,
+    0.79
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.71,
+   "evader": 0.37
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 37,
+    "slow": 48
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 220.96,
+   "evader": 0.46
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": [
+    "a structure at (-4.8, 2.6)",
+    "a structure at (-4.9, 2.7)",
+    "a structure at (-5.0, 2.8)",
+    "a structure at (-4.9, 2.7)",
+    "a structure at (-4.8, 2.6)",
+    "a structure at (-4.7, 2.5)",
+    "a structure at (-4.8, 2.6)",
+    "a structure at (-4.9, 2.7)",
+    "a structure at (-4.9, 2.7)",
+    "a structure at (-4.8, 2.6)",
+    "a structure at (-4.7, 2.5)"
+   ]
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-4.9, 2.7)"
+     },
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-4.8, 2.6)"
+     },
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-4.7, 2.5)"
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.12
+ }
+}
