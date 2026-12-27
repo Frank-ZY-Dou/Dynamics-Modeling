@@ -5,7 +5,7 @@
 | `wct_moves_robust_s2/` | the policy of [`../policy`](../policy), which played match 1 | `moves-robust-s2` (the default) |
 | `wct_walls_clean_s4/` | the policy of [`../policies/wct_walls_clean_s4`](../policies/wct_walls_clean_s4), which played match 2 | `walls-clean-s4` |
 | `released_policy/` | Super Visual Mimic's own policy | `released` |
-| `wct_platforms/` | the policy of [`../policies/wct_platforms`](../policies/wct_platforms), measured in World Chase Tag's eight arenas | `platforms` |
+| `wct_platforms/` | the policy of [`../policies/wct_platforms`](../policies/wct_platforms), with single-robot measurements in all nine World Chase Tag arenas | `platforms` |
 
 The files directly in a folder are the measurements in version 3 of the 12 m WCT Quad (`--arena quad`), in which
 matches 1 and 2 were played. Below each folder, `quad12/` holds the same four files for version 4, where a game is
@@ -28,11 +28,14 @@ policy and for `moves-robust-s2`; `crossings_<name>.json`, the same for five oth
 
 ## Blacklist Flight Club, 2018
 
-Each of the seven controllers has a `flight2018/` folder with 80 trials onto a platform,
-80 over and 40 down. Across the five approaches, four controllers produced ten crossing
-candidates between them. In 24 trials per candidate, the best result was 12 crossings
-and 10 falls with `walls-clean-s4`. None met the thresholds above, so the driver plans
-around the platforms.
+Each of the eight controllers has a `flight2018/` folder with 80 trials onto a platform,
+80 over and 40 down. Five controllers produced 16 candidate crossings across five
+approaches. Each candidate was then tested 24 times from varied starts.
+
+The most successful candidate was `platforms` walking at the south deck from the east
+with a 1.3 m run-up. It crossed 20 times and fell four times. A usable crossing needs
+at least 22 successes and at most one fall in 24 trials. None qualified, so the driver
+plans around the platforms.
 
 These single-robot trials ran on Intel Xeon Platinum 8480C processors with AVX-512.
 The folders contain no game records. Games for submission require a machine
