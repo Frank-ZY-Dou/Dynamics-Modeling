@@ -97,6 +97,7 @@ lasts 30 s at most. The human scale sets both abilities between somebody who nev
 | SONIC ([`policies/sonic/`](policies/sonic/MODEL_CARD.md)) | **10 % (9 to 12)** | 22 % | 26.4 s | 37 % | 17.1 s |
 | `wct_moves_robust_s2` ([`policy/`](policy/MODEL_CARD.md)) | **10 % (9 to 11)** | 16 % | 27.3 s | 40 % | 17.3 s |
 | `wct_platforms` ([`policies/wct_platforms/`](policies/wct_platforms/MODEL_CARD.md)) | **9 % (8 to 10)** | 14 % | 27.6 s | 39 % | 17.4 s |
+| `wct_platforms_getup` ([`policies/wct_platforms_getup/`](policies/wct_platforms_getup/MODEL_CARD.md)) | **9 % (8 to 10)** | 14 % | 27.6 s | 39 % | 17.2 s |
 | `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | **8 % (7 to 10)** | 16 % | 27.4 s | 36 % | 16.9 s |
 | Holosoma FastSAC ([`policies/holosoma_fastsac/`](policies/holosoma_fastsac/MODEL_CARD.md)) | **8 % (6 to 9)** | 16 % | 28.0 s | 34 % | 15.8 s |
 | PHP student ([`policies/php_student/`](policies/php_student/MODEL_CARD.md)) | **7 % (6 to 8)** | 12 % | 28.1 s | 35 % | 16.7 s |
@@ -201,7 +202,7 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 | [`benchmark/`](benchmark) | players, matches and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |
 | [`policy/`](policy) | the default cerebellum, the controller of match 1, with its [model card](policy/MODEL_CARD.md) |
-| [`policies/`](policies) | further cerebellums, each with its model card and licence: two trained here, the others as their makers released them |
+| [`policies/`](policies) | further cerebellums, each with its model card and licence: three trained here, the others as their makers released them |
 | [`data/`](data) | the moves and proven crossings of every cerebellum, and its games between the fixed rules |
 | [`records/`](records) | every observation, answer, reply and state of the recorded matches, between brains and between cerebellums |
 | [`render/`](render) | the photographic replay |
@@ -224,7 +225,8 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
   ([#12](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/12)).
 - [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)); the Map-based MPC brain, which plans on the floor map of any arena ([#10](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/10)); the cerebellum
-  `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)).
+  `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)); and `wct_platforms_getup`, trained
+  further to get up after a fall.
 - [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
   ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
 - [Zhengming Yu](https://github.com/Yzmblog): the Blacklist Flight Club arena of 2018, measured from two recordings
@@ -251,7 +253,7 @@ What we build on is cited in the text and listed in full in [References](docs/RE
 
 | what | licence |
 |---|---|
-| code, arena models, documentation, and the weights of Moves-robust S2, Walls-clean S4 and Platforms | [Apache License 2.0](LICENSE) |
+| code, arena models, documentation, and the weights of Moves-robust S2, Walls-clean S4, Platforms and Platforms Get-up | [Apache License 2.0](LICENSE) |
 | game records, tables, pictures and films | [CC BY 4.0](LICENSES/CC-BY-4.0.txt): use them freely, and [say where they come from](#citation) |
 
 Parts that come from others keep their own terms: the two files adapted from Super Visual Mimic and the policies of Holosoma and

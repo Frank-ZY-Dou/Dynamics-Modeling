@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A snapshot whose policy is the mean of the policies of several snapshots of one run.
+"""A snapshot whose policy is the mean of the policies of several snapshots, of one run or of runs from the same start.
 
     python training/average_snapshots.py OUT SNAPSHOT_DIR SNAPSHOT_DIR ...
 

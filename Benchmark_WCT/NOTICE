@@ -2,8 +2,8 @@ RobotWCT (this folder, Benchmark_WCT)
 
 Copyright 2026 RobotWCT Contributors
 
-  - Code, arena models, documentation, measured data and the weights in policy/, policies/wct_walls_clean_s4/ and
-    policies/wct_platforms/:
+  - Code, arena models, documentation, measured data and the weights in policy/, policies/wct_walls_clean_s4/,
+    policies/wct_platforms/ and policies/wct_platforms_getup/:
     Apache License, Version 2.0 (LICENSE).
   - Game records, tables, pictures and films (records/, media/, LEADERBOARD.md): Creative Commons Attribution 4.0
     International (LICENSES/CC-BY-4.0.txt). Name RobotWCT and link to this folder.
@@ -25,15 +25,16 @@ Super Visual Mimic (https://github.com/SuperVisualMimic/SuperVisualMimic)
   - humanoid/svm.py and humanoid/check_svm.py contain code adapted from src/supervisualmimic/scripts/sim2sim.py and
     from the crossing rule and self-test of its web demo, and remain under that licence. Changed here: ported to numpy
     without the training code; terrain of any geom type; several robots in one model; robots attached to other arenas.
-  - The policies in policy/, policies/wct_walls_clean_s4/ and policies/wct_platforms/ were trained with its training code, which derives from SuperMimic
+  - The policies in policy/, policies/wct_walls_clean_s4/, policies/wct_platforms/ and policies/wct_platforms_getup/ were trained with its training code, which derives from SuperMimic
     (https://github.com/HybridRobotics/supermimic, Apache License, Version 2.0), and run in its compiled robot model.
   - humanoid/fetch_svm.py fetches its released policy, robot model and source at pinned commits; they are not included
     here and keep their own licence files.
 
 Perceptive Humanoid Parkour (https://github.com/amazon-far/php_parkour)
   Copyright Amazon.com, Inc. or its affiliates. Apache License, Version 2.0: LICENSES/Apache-2.0.txt.
-  The motions the policies in policy/, policies/wct_walls_clean_s4/ and policies/wct_platforms/ learned from were generated with its motion matcher
-  from its released motion databases. No motion data is included here.
+  The motions the policies in policy/, policies/wct_walls_clean_s4/, policies/wct_platforms/ and policies/wct_platforms_getup/ learned from were generated with its motion matcher
+  from its released motion databases. Only the motions of getting up, for policies/wct_platforms_getup/, come from elsewhere: from an
+  expert policy trained here in simulation (training/getup_expert.py). No motion data is included here.
   - policies/php_student/ holds its released depth student (policy.onnx, depth_backbone.onnx), not changed.
 
 Holosoma (https://github.com/amazon-far/holosoma)
@@ -57,7 +58,7 @@ Unitree G1 robot description (https://github.com/unitreerobotics/unitree_ros)
   description it uses. The visual meshes used by render/ come from a copy of the same description (MuJoCo Menagerie
   or mjlab) and are not included here.
 
-Libraries used, not included: MuJoCo (Apache License, Version 2.0), ONNX Runtime (MIT), NumPy (BSD), Pillow (MIT-CMU),
+Libraries used, not included: MuJoCo and mjlab (Apache License, Version 2.0), RSL-RL (BSD 3-Clause), ONNX Runtime (MIT), NumPy (BSD), Pillow (MIT-CMU),
 imageio-ffmpeg (BSD 2-Clause) with its FFmpeg binary (LGPL/GPL), Blender (GPL) for render/venue.py, and the Lato fonts
 (SIL Open Font License 1.1) for the pictures.
 
