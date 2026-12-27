@@ -4,6 +4,9 @@
     python arena/measure/suggest.py arena/measure/flight2018_readings.py --top 5
     python arena/measure/suggest.py arena/measure/flight2018_readings.py --next --top 5
 
+With --next, look for known points in other fitting frames. Check the pictures
+yourself. Use --exclude FRAME LEFT TOP RIGHT BOTTOM for a blocked rectangle.
+
 Read the fit beside the readings. Report the largest formal error of a length or
 coordinate per name prefix. A turn, a fraction along a tube and a focal length
 cannot be compared in centimetres. Neither the fit nor the pictures are changed.
@@ -25,13 +28,19 @@ def problem(data, readings, values):
     return Problem(data.SIZE, cameras, readings, data.FIXED, values, getattr(data, "PIXEL", 2.0), **options(data))
 
 
-def candidates(data, readings, values):
+def candidates(data, readings, values, exclude=()):
     """Look for the same named point in another fitting picture. A free
     place on a line or ring need not be the same point in two pictures."""
     seen = {tuple(r[:-2]) for r in readings}
     frames = sorted({r[0] for r in readings})
     if set(frames) & {r[0] for r in getattr(data, "CHECKS", [])}:
         raise ValueError("a check picture was included in the fit")
+    blocked = defaultdict(list)
+    for frame, left, top, right, bottom in exclude:
+        x0, y0, x1, y1 = map(float, (left, top, right, bottom))
+        if frame not in frames or not (x0 < x1 and y0 < y1):
+            raise ValueError(f"invalid exclusion for {frame}. Use a fitting picture and left top right bottom")
+        blocked[frame].append((x0, y0, x1, y1))
     points = dict.fromkeys(tuple(r[1:-2]) for r in readings if "?" not in r[1:-2])
     missing = [(p, *point, 0, 0) for p in frames for point in points if (p, *point) not in seen]
     if not missing:
@@ -42,7 +51,9 @@ def candidates(data, readings, values):
     proposals = []
     for row, (u, v), distance in zip(trial.readings, pixels, depth):
         w, h = data.SIZE[row[0]]
-        if distance > 1e-6 and 0 <= u < w and 0 <= v < h:
+        if not (distance > 1e-6 and 0 <= u < w and 0 <= v < h):
+            continue
+        if not any(x0 <= u <= x1 and y0 <= v <= y1 for x0, y0, x1, y1 in blocked[row[0]]):
             proposals.append((*row[:-2], u, v))
     return proposals
 
@@ -127,8 +138,8 @@ def recommend(data, readings, values, proposals, count):
         yield trial.readings[i], gain
 
 
-def show_next(data, values, top):
-    proposed = candidates(data, data.READINGS, values)
+def show_next(data, values, top, exclude):
+    proposed = candidates(data, data.READINGS, values, exclude)
     chosen = list(recommend(data, data.READINGS, values, proposed, top))
     if not chosen:
         print("No further named points to suggest in the fitting pictures.")
@@ -152,7 +163,7 @@ def ranked(pictures, fit):
     return sorted((min(names, key=order) for names in parts.values()), key=order)
 
 
-def report(data, fit, top, next_points=False):
+def report(data, fit, top, next_points=False, exclude=()):
     loose = getattr(data, "LOOSE", [])
     if len(data.READINGS) != fit["readings"] or len(loose) != fit.get("loose_readings", 0):
         raise ValueError("reading counts differ from the saved fit")
@@ -172,7 +183,7 @@ def report(data, fit, top, next_points=False):
             raise ValueError(f"invalid value or formal error for {name}")
 
     if next_points:
-        return show_next(data, fit["values"], top)
+        return show_next(data, fit["values"], top, exclude)
 
     for title, pictures in (("Joint fit", joint), ("Placed afterwards with the first fit held", later)):
         if not pictures:
@@ -190,14 +201,20 @@ def main():
     parser.add_argument("readings", type=Path, help="the NAME_readings.py used by views.py")
     parser.add_argument("--top", type=int, default=10, help="parts per fit or proposed readings to show (default: 10)")
     parser.add_argument("--next", action="store_true", help="rank new observations of known points in the fitting pictures")
+    parser.add_argument("--exclude", nargs=5, action="append", default=[], metavar=("FRAME", "LEFT", "TOP", "RIGHT", "BOTTOM"),
+                        help="skip points inside this rectangle in pixels before ranking (repeatable)")
     args = parser.parse_args()
+    if args.exclude and not args.next:
+        parser.error("--exclude requires --next")
     if args.top < 1:
         parser.error("--top must be positive")
     try:
         fit = json.loads(args.readings.with_suffix(".fit.json").read_text())
-        report(load(args.readings), fit, args.top, args.next)
-    except (OSError, KeyError, ValueError, TypeError) as error:
+        report(load(args.readings), fit, args.top, args.next, args.exclude)
+    except (OSError, KeyError) as error:
         parser.error(f"{error}. Check the readings and run views.py to refresh their fit.")
+    except (ValueError, TypeError, np.linalg.LinAlgError) as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":
