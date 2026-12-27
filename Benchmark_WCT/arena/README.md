@@ -238,8 +238,8 @@ python -I -B arena/make_flight2018.py --check
 python arena/verify_flight2018.py
 ```
 
-The arena key is `flight2018`. For games, each controller needs its [measurements](../CONTRIBUTING.md#enter-an-arena)
-in `data/<controller>/flight2018/`.
+The arena key is `flight2018`. All seven controllers have [single-robot measurements](../data/README.md#blacklist-flight-club-2018)
+in `data/<controller>/flight2018/`. None passed the crossing test on this layout.
 
 ## The arena of World Chase Tag 2 (2017)
 

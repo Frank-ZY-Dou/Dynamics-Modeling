@@ -20,3 +20,15 @@ run-ups, and `routes`, the summary a planner uses. `doors.json` (from `humanoid/
 itself made from anywhere, 24 trials each; a game uses only those with at least 90 % success and at most 5 % falls.
 `game_rules_vs_rules_*.json` are 64 games of the fixed rules on both sides, both robots under this cerebellum, without
 and with walls: the baseline on the same seeds, and the cerebellum's own line on the leaderboard.
+
+## Blacklist Flight Club, 2018
+
+Each of the seven controllers has a `flight2018/` folder with 80 trials onto a platform,
+80 over and 40 down. Across the five approaches, four controllers produced ten crossing
+candidates between them. In 24 trials per candidate, the best result was 12 crossings
+and 10 falls with `walls-clean-s4`. None met the thresholds above, so the driver plans
+around the platforms.
+
+These single-robot trials ran on Intel Xeon Platinum 8480C processors with AVX-512.
+The folders contain no game records. Games for submission require a machine
+[without AVX-512](../CONTRIBUTING.md).
