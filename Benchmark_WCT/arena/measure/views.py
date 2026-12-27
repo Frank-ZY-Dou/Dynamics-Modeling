@@ -402,6 +402,11 @@ def load(path):
     return module
 
 
+def options(data):
+    return {"boards": getattr(data, "BOARDS", None), "roll": getattr(data, "ROLL", None), "tubes": getattr(data, "TUBES", None), "grain": getattr(data, "GRAIN", 0.0),
+            "rings": getattr(data, "RINGS", None), "fine": getattr(data, "FINE", None), "last": getattr(data, "LAST_STAGE", False)}
+
+
 def check(data, held, start, more):
     """How well the fitted arena foretells pictures that the fit never saw: {picture: misses in pixels and centimetres}."""
     pixel, out = getattr(data, "PIXEL", 2.0), {}
@@ -669,8 +674,7 @@ def main():
         raise SystemExit(0 if all([selftest(), selftest_boards(), selftest_carried(), selftest_fisheye()]) else 1)
     path = Path(sys.argv[1])
     data = load(path)
-    more = {"boards": getattr(data, "BOARDS", None), "roll": getattr(data, "ROLL", None), "tubes": getattr(data, "TUBES", None), "grain": getattr(data, "GRAIN", 0.0),
-            "rings": getattr(data, "RINGS", None), "fine": getattr(data, "FINE", None), "last": getattr(data, "LAST_STAGE", False)}
+    more = options(data)
     kept_out = {r[0] for r in getattr(data, "CHECKS", [])}
     cameras = {p: names for p, names in data.CAMERAS.items() if p not in kept_out}
     problem = Problem(data.SIZE, cameras, data.READINGS, data.FIXED, data.START, getattr(data, "PIXEL", 2.0), **more)

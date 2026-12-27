@@ -13,7 +13,35 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-from views import load, offset
+from views import Problem, load, offset, options
+
+
+def problem(data, readings, values):
+    """Use the same named dimensions, lenses and pixel errors as the fit."""
+    cameras = {r[0]: data.CAMERAS[r[0]] for r in readings}
+    return Problem(data.SIZE, cameras, readings, data.FIXED, values, getattr(data, "PIXEL", 2.0), **options(data))
+
+
+def candidates(data, readings, values):
+    """Look for the same named point in another fitting picture. A free
+    place on a line or ring need not be the same point in two pictures."""
+    seen = {tuple(r[:-2]) for r in readings}
+    frames = sorted({r[0] for r in readings})
+    if set(frames) & {r[0] for r in getattr(data, "CHECKS", [])}:
+        raise ValueError("a check picture was included in the fit")
+    points = dict.fromkeys(tuple(r[1:-2]) for r in readings if "?" not in r[1:-2])
+    missing = [(p, *point, 0, 0) for p in frames for point in points if (p, *point) not in seen]
+    if not missing:
+        return []
+    trial = problem(data, missing, values)
+    rows = trial.rows(trial.start)
+    pixels, depth = trial.seen(rows)
+    proposals = []
+    for row, (u, v), distance in zip(trial.readings, pixels, depth):
+        w, h = data.SIZE[row[0]]
+        if distance > 1e-6 and 0 <= u < w and 0 <= v < h:
+            proposals.append((*row[:-2], u, v))
+    return proposals
 
 
 def lengths(data, row):
