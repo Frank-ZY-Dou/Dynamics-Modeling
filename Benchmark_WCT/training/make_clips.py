@@ -62,7 +62,6 @@ Reads the robot from third_party/svm/assets.  MuJoCo 3.16.0 and numpy only.
 import argparse
 import json
 import math
-import multiprocessing
 import os
 import sys
 import time
@@ -72,6 +71,9 @@ from pathlib import Path
 
 import mujoco
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "humanoid"))
+import processes  # noqa: E402
 
 ASSETS = Path(__file__).resolve().parent.parent / "third_party" / "svm" / "assets"
 POOL, VERSIONS = 16, 10
@@ -606,8 +608,8 @@ def add_moves(args):
 def run(jobs, args):
     """Rebuild the clips of `jobs` on a pool, write the report and check it."""
     began = time.perf_counter()
-    with multiprocessing.get_context("spawn").Pool(args.workers, start_worker, (args.low_decks,)) as pool:
-        rows = [row for group in pool.imap_unordered(rebuild, jobs, chunksize=4) for row in group]
+    with processes.pool(args.workers, start_worker, (args.low_decks,)) as pool:
+        rows = [row for group in pool.map(rebuild, jobs, chunksize=4) for row in group]
     print(f"{len(jobs)} clips read, {len(rows)} written in {time.perf_counter() - began:.0f} s")
     failed = [r for r in rows if "error" in r]
     for r in failed[:3]:

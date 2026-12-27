@@ -27,7 +27,6 @@ import collections
 import hashlib
 import json
 import math
-import multiprocessing
 import sys
 from pathlib import Path
 
@@ -38,6 +37,7 @@ sys.path[:0] = [str(ROOT / "humanoid"), str(ROOT / "benchmark")]
 
 import doors  # noqa: E402
 import game  # noqa: E402
+import processes  # noqa: E402
 import svm  # noqa: E402
 import terrain  # noqa: E402
 
@@ -89,8 +89,8 @@ def play_trials(jobs, args):
     """Results as letters, in the order of jobs: (side, gait, run-up, seed)."""
     told = [(str(svm.ASSETS), args.policy, {**d, "gait": gait, "run_up": run_up}, seed, not args.no_spot_turns, str(ARENA))
             for d, gait, run_up, seed in jobs]
-    with multiprocessing.get_context("spawn").Pool(args.workers) as pool:
-        made = pool.map(trial, told, chunksize=2)
+    with processes.pool(args.workers) as pool:
+        made = list(pool.map(trial, told, chunksize=2))
     for r in made:
         if len(r) > 1:
             raise RuntimeError(r)
@@ -141,8 +141,8 @@ def chase(job):
 
 
 def chases(args):
-    with multiprocessing.get_context("spawn").Pool(args.workers) as pool:
-        rows = pool.map(chase, [(args.policy, args.doors, seed, not args.no_spot_turns) for seed in range(args.first, args.first + args.count)], chunksize=1)
+    with processes.pool(args.workers) as pool:
+        rows = list(pool.map(chase, [(args.policy, args.doors, seed, not args.no_spot_turns) for seed in range(args.first, args.first + args.count)]))
     save(args.out, {"policy_sha256": digest(Path(args.policy) / "policy.onnx"), "doors_sha256": digest(args.doors),
                     "columns": ["seed", "outcome", "seconds", "crossings"], "chases": rows})
 

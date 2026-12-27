@@ -22,7 +22,6 @@ navigate.proven_doors uses those that are over in at least PROVEN of the trials 
 import argparse
 import json
 import math
-import multiprocessing
 import sys
 import time
 import traceback
@@ -32,6 +31,7 @@ from pathlib import Path
 import numpy as np
 
 import navigate
+import processes
 import svm
 import terrain
 from match import ARENA, DOWN
@@ -131,8 +131,8 @@ def main():
     doors, began = candidates(args.moves, parts), time.time()
     jobs = [(args.assets, args.policy, door, seed, args.spot_turns, str(args.arena)) for door in doors for seed in range(args.trials)]
     print(f"doors to try: {len(doors)}, {args.trials} trials each", flush=True)
-    with multiprocessing.get_context("spawn").Pool(args.workers) as pool:
-        results = pool.map(trial, jobs, chunksize=2)
+    with processes.pool(args.workers) as pool:
+        results = list(pool.map(trial, jobs, chunksize=2))
     kept, rows, errors = {}, [], 0
     for k, door in enumerate(doors):
         mine = results[k * args.trials: (k + 1) * args.trials]

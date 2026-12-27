@@ -23,7 +23,6 @@ import argparse
 import itertools
 import json
 import math
-import multiprocessing
 import sys
 import time
 import traceback
@@ -32,6 +31,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+import processes
 import svm
 import terrain
 
@@ -303,7 +303,7 @@ def work(job):
 
 def run_jobs(pool, kind, jobs):
     began = time.perf_counter()
-    rows = pool.map(work, [(kind, job) for job in jobs], chunksize=1)
+    rows = list(pool.map(work, [(kind, job) for job in jobs]))
     failed = [row for row in rows if "error" in row]
     print(f"  {len(rows)} runs in {time.perf_counter() - began:.0f} s, {len(failed)} errors")
     if failed:
@@ -412,7 +412,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     start_worker(args.assets, args.policy)
     wanted, verdicts = args.parts.split(","), {}
-    with multiprocessing.get_context("spawn").Pool(args.workers, start_worker, (args.assets, args.policy)) as pool:
+    with processes.pool(args.workers, start_worker, (args.assets, args.policy)) as pool:
         for part in wanted:
             print(f"\n== {part}", flush=True)
             try:
