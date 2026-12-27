@@ -8,6 +8,7 @@ judges the pictures. An arena takes the agent about two hours, and no GPU.
 |---|---|
 | [`look.py`](look.py) | the eyes: chooses sharp frames, enlarges them with a pixel grid, draws the fitted model into a frame |
 | [`views.py`](views.py) | the fit: cameras, boards, tubes and rings as named numbers, least squares on the pixels; its first lines explain the format |
+| [`suggest.py`](suggest.py) | ranks the parts of a saved fit by their formal errors and lists the pictures that measured them |
 | [`find.py`](find.py) | the helper: proposes readings near the places that a first fit foretells, edges of boards and middle lines of tubes, for a readings file written like [`wct2026_readings.py`](wct2026_readings.py). Look at every one that it proposes. Needs OpenCV |
 | `*_readings.py` | an arena as a program: its source, its names, what was read where. [`wct2021_readings.py`](wct2021_readings.py) is the best one to learn from |
 | `*_readings.fit.json` | the numbers that came out, with their formal errors |
@@ -39,6 +40,18 @@ their sides, shots from one tripod share its place. These relations stand in for
 ```bash
 python arena/measure/views.py arena/measure/NAME_readings.py                      # writes NAME_readings.fit.json
 ```
+
+To decide where to look again, read the fit beside the readings file. Run `views.py` again first if you have changed the readings.
+
+```bash
+python arena/measure/suggest.py arena/measure/flight2018_readings.py --top 5
+```
+
+For each part (the name before the last dot), the report shows the length or coordinate with the largest formal error, in centimetres.
+For example, the seven pictures that name `rear.y` in Flight Club come from five camera places. A, C and D share the same three
+position names. When only one place sees a part, look for it from another side. A shared dimension keeps its own name.
+The second table ranks `LOOSE` measurements separately because the first fit was held fixed. Neither table uses the check frames.
+These errors depend on the assumed scale and pixel noise. A small error can still go with a wrong model or a wrong scale.
 
 **5. Doubt.** Draw the model into the frames, above all into those that the fit has not seen, and try to prove it wrong.
 
