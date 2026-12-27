@@ -1,0 +1,4960 @@
+[
+ {
+  "seed": 0,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.6,
+   0.5
+  ],
+  "outcome": "tag",
+  "seconds": 21.48,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.93,
+    5.3,
+    0.7
+   ],
+   "evader": [
+    -5.3,
+    5.29,
+    0.72
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.76,
+   "evader": 0.76
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 14,
+    "slow": 32
+   },
+   "evader": {
+    "stay": 39,
+    "brake": 70,
+    "slow": 5
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.96
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.49
+ },
+ {
+  "seed": 1,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   1.7
+  ],
+  "outcome": "tag",
+  "seconds": 14.24,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.91,
+    5.96,
+    0.76
+   ],
+   "evader": [
+    -4.46,
+    5.93,
+    0.42
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.06,
+   "evader": 0.06
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 46,
+    "brake": 17,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 22,
+    "slow": 16
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.5
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 2
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 545,
+      "what": "stuck",
+      "where": [
+       -4.090289040499252,
+       6.045177627376868
+      ]
+     },
+     {
+      "step": 620,
+      "what": "stuck",
+      "where": [
+       -4.105192239603974,
+       6.0460450012550195
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.52
+ },
+ {
+  "seed": 2,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   1.8
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.42,
+    6.14,
+    0.7
+   ],
+   "evader": [
+    -0.18,
+    4.75,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 1.12
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 14,
+    "brake": 16,
+    "slow": 17
+   },
+   "evader": {
+    "stay": 30,
+    "brake": 40,
+    "slow": 45
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.84
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.5
+ },
+ {
+  "seed": 3,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   3.6
+  ],
+  "outcome": "chaser fell",
+  "seconds": 15.14,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.11,
+    6.01,
+    0.45
+   ],
+   "evader": [
+    -0.35,
+    4.87,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 1.08
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 33
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 54,
+    "slow": 3
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.74
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 1,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "get away",
+    "events": [
+     {
+      "step": 741,
+      "what": "stuck",
+      "where": [
+       -5.112736508897741,
+       6.0073324018912215
+      ]
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.5
+ },
+ {
+  "seed": 4,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   5.3
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.67,
+    6.56,
+    0.72
+   ],
+   "evader": [
+    -5.3,
+    4.03,
+    0.71
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 0.57
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 1,
+    "brake": 15,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 40,
+    "slow": 1
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.41
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.52
+ },
+ {
+  "seed": 5,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.6,
+   5.3
+  ],
+  "outcome": "tag",
+  "seconds": 16.08,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.13,
+    5.01,
+    0.69
+   ],
+   "evader": [
+    0.24,
+    5.41,
+    0.72
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.88,
+   "evader": 0.47
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 48
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 26,
+    "slow": 4
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.86
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.52
+ },
+ {
+  "seed": 6,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.0,
+   5.2
+  ],
+  "outcome": "tag",
+  "seconds": 15.38,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.18,
+    4.6,
+    0.77
+   ],
+   "evader": [
+    0.3,
+    4.65,
+    0.76
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.97,
+   "evader": 0.9
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 28
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.77
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.53
+ },
+ {
+  "seed": 7,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   4.4
+  ],
+  "outcome": "tag",
+  "seconds": 15.76,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.49,
+    5.01,
+    0.67
+   ],
+   "evader": [
+    -0.03,
+    4.95,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.88,
+   "evader": 0.98
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 31
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.8
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.55
+ },
+ {
+  "seed": 8,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.6,
+   0.5
+  ],
+  "outcome": "tag",
+  "seconds": 20.0,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.35,
+    5.15,
+    0.94
+   ],
+   "evader": [
+    -5.79,
+    5.4,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.69,
+   "evader": 0.29
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 32,
+    "slow": 30
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 45,
+    "slow": 12
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.83
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.46
+ },
+ {
+  "seed": 9,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   1.7
+  ],
+  "outcome": "evader fell",
+  "seconds": 7.62,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.46,
+    1.93,
+    0.74
+   ],
+   "evader": [
+    -4.57,
+    6.7,
+    0.36
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north",
+    "wall_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.42,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 22,
+    "brake": 20,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.88
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.5
+ },
+ {
+  "seed": 10,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   1.8
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.16,
+    5.27,
+    0.78
+   ],
+   "evader": [
+    -4.61,
+    6.16,
+    0.51
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.76,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 32,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 37,
+    "brake": 14,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.37
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 12
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "get away",
+    "events": [
+     {
+      "step": 1333,
+      "what": "stuck",
+      "where": [
+       -4.634305303078964,
+       6.185173971392722
+      ]
+     },
+     {
+      "step": 1408,
+      "what": "stuck",
+      "where": [
+       -4.636007110370371,
+       6.176795545966414
+      ]
+     },
+     {
+      "step": 1495,
+      "what": "stuck",
+      "where": [
+       -4.605973231637683,
+       6.162369934964583
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.48
+ },
+ {
+  "seed": 11,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   3.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -1.27,
+    -0.28,
+    0.74
+   ],
+   "evader": [
+    1.78,
+    -2.46,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.61,
+   "evader": 0.83
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 5,
+    "brake": 16,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 79,
+    "slow": 35
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.42
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.48
+ },
+ {
+  "seed": 12,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   5.3
+  ],
+  "outcome": "tag",
+  "seconds": 18.16,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    0.26,
+    5.14,
+    0.74
+   ],
+   "evader": [
+    -0.25,
+    5.03,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.77,
+   "evader": 0.88
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 31
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 26,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.71
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.58
+ },
+ {
+  "seed": 13,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.6,
+   5.3
+  ],
+  "outcome": "tag",
+  "seconds": 14.38,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -2.34,
+    4.98,
+    0.73
+   ],
+   "evader": [
+    -2.32,
+    5.52,
+    0.76
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.58,
+   "evader": 0.46
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 11,
+    "brake": 11,
+    "slow": 25
+   },
+   "evader": {
+    "stay": 23,
+    "brake": 26,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.34
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.69
+ },
+ {
+  "seed": 14,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.0,
+   5.2
+  ],
+  "outcome": "chaser fell",
+  "seconds": 25.82,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.39,
+    6.4,
+    0.41
+   ],
+   "evader": [
+    -0.07,
+    4.74,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 1.18
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 24
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 23
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.93
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.53
+ },
+ {
+  "seed": 15,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   4.4
+  ],
+  "outcome": "chaser fell",
+  "seconds": 21.82,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.78,
+    5.98,
+    0.41
+   ],
+   "evader": [
+    -0.24,
+    4.97,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.06,
+   "evader": 0.98
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 3
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.5
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.67
+ },
+ {
+  "seed": 16,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.6,
+   0.5
+  ],
+  "outcome": "tag",
+  "seconds": 10.86,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.14,
+    5.38,
+    0.68
+   ],
+   "evader": [
+    -4.83,
+    5.91,
+    0.11
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.66,
+   "evader": 0.06
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 19,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 38
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.01
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.47
+ },
+ {
+  "seed": 17,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   1.7
+  ],
+  "outcome": "evader fell",
+  "seconds": 9.4,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.54,
+    1.87,
+    0.77
+   ],
+   "evader": [
+    -5.15,
+    6.43,
+    0.43
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.49,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 25
+   },
+   "evader": {
+    "stay": 25,
+    "brake": 14,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.89
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.64
+ },
+ {
+  "seed": 18,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   1.8
+  ],
+  "outcome": "tag",
+  "seconds": 13.12,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.26,
+    6.11,
+    0.75
+   ],
+   "evader": [
+    -4.51,
+    5.96,
+    0.46
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 0.06
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 26,
+    "brake": 18,
+    "slow": 28
+   },
+   "evader": {
+    "stay": 26,
+    "brake": 15,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.44
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.54
+ },
+ {
+  "seed": 19,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   3.6
+  ],
+  "outcome": "chaser fell",
+  "seconds": 25.54,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.57,
+    4.66,
+    0.29
+   ],
+   "evader": [
+    -3.87,
+    1.47,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_west"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.49,
+   "evader": 0.34
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 12,
+    "brake": 36,
+    "slow": 32
+   },
+   "evader": {
+    "stay": 174,
+    "brake": 75,
+    "slow": 11
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.96
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.52
+ },
+ {
+  "seed": 20,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   5.3
+  ],
+  "outcome": "tag",
+  "seconds": 15.6,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.28,
+    4.87,
+    0.73
+   ],
+   "evader": [
+    0.1,
+    4.54,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.08,
+   "evader": 1.1
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 34
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 11,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.43
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.49
+ },
+ {
+  "seed": 21,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.6,
+   5.3
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.34,
+    6.47,
+    0.45
+   ],
+   "evader": [
+    -0.16,
+    4.86,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 1.08
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 3,
+    "brake": 13,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 35,
+    "slow": 11
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.41
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 11,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "get away",
+    "events": [
+     {
+      "step": 1303,
+      "what": "stuck",
+      "where": [
+       -5.339246392721007,
+       6.477636351945751
+      ]
+     },
+     {
+      "step": 1378,
+      "what": "stuck",
+      "where": [
+       -5.338238964738659,
+       6.476454217026224
+      ]
+     },
+     {
+      "step": 1453,
+      "what": "stuck",
+      "where": [
+       -5.337358331791532,
+       6.475403902858133
+      ]
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.68
+ },
+ {
+  "seed": 22,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.0,
+   5.2
+  ],
+  "outcome": "tag",
+  "seconds": 15.06,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.5,
+    4.84,
+    0.75
+   ],
+   "evader": [
+    -0.17,
+    5.02,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.01,
+   "evader": 0.88
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 7
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 4
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.71
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.49
+ },
+ {
+  "seed": 23,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   4.4
+  ],
+  "outcome": "tag",
+  "seconds": 15.48,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.55,
+    5.1,
+    0.76
+   ],
+   "evader": [
+    -0.13,
+    4.79,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.88,
+   "evader": 1.12
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 23
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.4
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.67
+ },
+ {
+  "seed": 24,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.6,
+   0.5
+  ],
+  "outcome": "chaser fell",
+  "seconds": 14.2,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.45,
+    6.55,
+    0.1
+   ],
+   "evader": [
+    -2.36,
+    5.41,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north",
+    "wall_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 0.56
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 11,
+    "brake": 37,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 22,
+    "slow": 1
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.36
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.58
+ },
+ {
+  "seed": 25,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   1.7
+  ],
+  "outcome": "evader fell",
+  "seconds": 11.8,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.29,
+    5.13,
+    0.68
+   ],
+   "evader": [
+    -5.39,
+    6.39,
+    0.39
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.79,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 27,
+    "slow": 27
+   },
+   "evader": {
+    "stay": 25,
+    "brake": 17,
+    "slow": 4
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.16
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.56
+ },
+ {
+  "seed": 26,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   1.8
+  ],
+  "outcome": "evader fell",
+  "seconds": 6.6,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -3.72,
+    1.85,
+    0.75
+   ],
+   "evader": [
+    -4.33,
+    6.5,
+    0.42
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north",
+    "wall_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.51,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 20,
+    "brake": 26,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.65
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.64
+ },
+ {
+  "seed": 27,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   3.6
+  ],
+  "outcome": "tag",
+  "seconds": 15.94,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.42,
+    4.73,
+    0.68
+   ],
+   "evader": [
+    -0.06,
+    4.93,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.96,
+   "evader": 0.98
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 30
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 52,
+    "slow": 8
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.46
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.62
+ },
+ {
+  "seed": 28,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   5.3
+  ],
+  "outcome": "chaser fell",
+  "seconds": 16.44,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.77,
+    5.81,
+    0.42
+   ],
+   "evader": [
+    0.89,
+    4.65,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.16,
+   "evader": 0.3
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 36,
+    "brake": 23,
+    "slow": 26
+   },
+   "evader": {
+    "stay": 200,
+    "brake": 0,
+    "slow": 30
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.52
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.6
+ },
+ {
+  "seed": 29,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.6,
+   5.3
+  ],
+  "outcome": "tag",
+  "seconds": 24.14,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.46,
+    5.43,
+    0.78
+   ],
+   "evader": [
+    -6.31,
+    5.89,
+    0.51
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north",
+    "bank_west"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.56,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 41,
+    "slow": 37
+   },
+   "evader": {
+    "stay": 22,
+    "brake": 49,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.79
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.52
+ },
+ {
+  "seed": 30,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.0,
+   5.2
+  ],
+  "outcome": "tag",
+  "seconds": 15.32,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.3,
+    5.02,
+    0.7
+   ],
+   "evader": [
+    -0.05,
+    4.76,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.88,
+   "evader": 1.18
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.79
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.46
+ },
+ {
+  "seed": 31,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   4.4
+  ],
+  "outcome": "tag",
+  "seconds": 15.84,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.48,
+    4.8,
+    0.71
+   ],
+   "evader": [
+    0.05,
+    4.88,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.96,
+   "evader": 1.08
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 25
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.47
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.59
+ },
+ {
+  "seed": 32,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.6,
+   0.5
+  ],
+  "outcome": "chaser fell",
+  "seconds": 27.28,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.68,
+    4.42,
+    0.12
+   ],
+   "evader": [
+    -2.62,
+    0.47,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_west"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.39,
+   "evader": 0.69
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 27,
+    "brake": 38,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 61,
+    "slow": 18
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.11
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.49
+ },
+ {
+  "seed": 33,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   1.7
+  ],
+  "outcome": "evader fell",
+  "seconds": 10.3,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.44,
+    3.68,
+    0.73
+   ],
+   "evader": [
+    -5.07,
+    5.88,
+    0.35
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.59,
+   "evader": 0.16
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 42,
+    "brake": 14,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.18
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.45
+ },
+ {
+  "seed": 34,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   1.8
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -2.35,
+    0.1,
+    0.73
+   ],
+   "evader": [
+    -0.57,
+    -0.51,
+    0.7
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.73,
+   "evader": 0.78
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 9,
+    "brake": 29,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 4,
+    "brake": 59,
+    "slow": 10
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.29
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.5
+ },
+ {
+  "seed": 35,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   3.6
+  ],
+  "outcome": "evader fell",
+  "seconds": 8.94,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.65,
+    2.0,
+    0.73
+   ],
+   "evader": [
+    -4.5,
+    6.83,
+    0.43
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north",
+    "wall_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.39,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 11
+   },
+   "evader": {
+    "stay": 16,
+    "brake": 16,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.85
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.5
+ },
+ {
+  "seed": 36,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   5.3
+  ],
+  "outcome": "chaser fell",
+  "seconds": 20.1,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.3,
+    5.67,
+    0.3
+   ],
+   "evader": [
+    -0.16,
+    4.93,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.36,
+   "evader": 0.98
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 5
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 20,
+    "slow": 19
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.9
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.61
+ },
+ {
+  "seed": 37,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.6,
+   5.3
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -2.0,
+    6.53,
+    0.74
+   ],
+   "evader": [
+    -5.51,
+    5.49,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 0.49
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 7,
+    "brake": 12,
+    "slow": 3
+   },
+   "evader": {
+    "stay": 42,
+    "brake": 54,
+    "slow": 21
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.69
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.53
+ },
+ {
+  "seed": 38,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.0,
+   5.2
+  ],
+  "outcome": "chaser fell",
+  "seconds": 15.2,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.23,
+    5.71,
+    0.22
+   ],
+   "evader": [
+    -0.16,
+    4.95,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.26,
+   "evader": 0.98
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 38
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.43
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.63
+ },
+ {
+  "seed": 39,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   4.4
+  ],
+  "outcome": "tag",
+  "seconds": 17.34,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.28,
+    4.94,
+    0.76
+   ],
+   "evader": [
+    0.18,
+    4.69,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.98,
+   "evader": 1.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 69
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.0
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.55
+ },
+ {
+  "seed": 40,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.6,
+   0.5
+  ],
+  "outcome": "tag",
+  "seconds": 29.38,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.47,
+    4.69,
+    0.74
+   ],
+   "evader": [
+    -0.09,
+    4.79,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.87,
+   "evader": 1.18
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 77,
+    "slow": 14
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.21
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 7,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 1025,
+      "what": "stuck",
+      "where": [
+       -3.947127103889497,
+       6.145672759127822
+      ]
+     },
+     {
+      "step": 1100,
+      "what": "stuck",
+      "where": [
+       -3.96379702827709,
+       6.1270542729124475
+      ]
+     },
+     {
+      "step": 1175,
+      "what": "stuck",
+      "where": [
+       -3.9441132261188745,
+       6.098100142416349
+      ]
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.52
+ },
+ {
+  "seed": 41,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   1.7
+  ],
+  "outcome": "evader fell",
+  "seconds": 7.44,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.26,
+    2.02,
+    0.7
+   ],
+   "evader": [
+    -5.23,
+    6.59,
+    0.3
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.31,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 25,
+    "brake": 15,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.7
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.66
+ },
+ {
+  "seed": 42,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   1.8
+  ],
+  "outcome": "evader fell",
+  "seconds": 7.22,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -3.97,
+    2.13,
+    0.75
+   ],
+   "evader": [
+    -4.51,
+    5.84,
+    0.37
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "cube_top"
+   ],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.21,
+   "evader": 0.16
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 22,
+    "brake": 28,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.69
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.65
+ },
+ {
+  "seed": 43,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   3.6
+  ],
+  "outcome": "tag",
+  "seconds": 21.54,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.53,
+    5.01,
+    0.71
+   ],
+   "evader": [
+    -5.95,
+    5.15,
+    0.75
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_west"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.49,
+   "evader": 0.09
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 1,
+    "brake": 18,
+    "slow": 31
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 53,
+    "slow": 25
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.01
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.53
+ },
+ {
+  "seed": 44,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   5.3
+  ],
+  "outcome": "chaser fell",
+  "seconds": 24.04,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -6.34,
+    6.09,
+    0.31
+   ],
+   "evader": [
+    -0.11,
+    5.07,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north",
+    "bank_west"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 0.88
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 62
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 27,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.61
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.58
+ },
+ {
+  "seed": 45,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.6,
+   5.3
+  ],
+  "outcome": "evader fell",
+  "seconds": 7.18,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.02,
+    2.11,
+    0.75
+   ],
+   "evader": [
+    -6.89,
+    4.88,
+    0.32
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "wall_west"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.21,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 15,
+    "brake": 21,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.77
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.55
+ },
+ {
+  "seed": 46,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.0,
+   5.2
+  ],
+  "outcome": "tag",
+  "seconds": 16.84,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.69,
+    4.76,
+    0.7
+   ],
+   "evader": [
+    -0.24,
+    4.79,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.89,
+   "evader": 1.06
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 19
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 6
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.91
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.58
+ },
+ {
+  "seed": 47,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   4.4
+  ],
+  "outcome": "tag",
+  "seconds": 16.74,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.37,
+    5.02,
+    0.75
+   ],
+   "evader": [
+    0.03,
+    4.83,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.88,
+   "evader": 1.08
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 13
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.55
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.73
+ },
+ {
+  "seed": 48,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.6,
+   0.5
+  ],
+  "outcome": "chaser fell",
+  "seconds": 13.66,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.34,
+    5.27,
+    0.37
+   ],
+   "evader": [
+    0.39,
+    4.87,
+    0.7
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.71,
+   "evader": 0.8
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 28,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 26
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.62
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.48
+ },
+ {
+  "seed": 49,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   1.7
+  ],
+  "outcome": "evader fell",
+  "seconds": 8.3,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.88,
+    1.97,
+    0.75
+   ],
+   "evader": [
+    -5.98,
+    2.01,
+    0.23
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_west"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.48,
+   "evader": 0.09
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 7,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 16
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.79
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.48
+ },
+ {
+  "seed": 50,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   1.8
+  ],
+  "outcome": "tag",
+  "seconds": 16.88,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    0.45,
+    5.16,
+    0.74
+   ],
+   "evader": [
+    0.62,
+    4.8,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.69,
+   "evader": 0.5
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 28
+   },
+   "evader": {
+    "stay": 92,
+    "brake": 36,
+    "slow": 6
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.59
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.58
+ },
+ {
+  "seed": 51,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   3.6
+  ],
+  "outcome": "tag",
+  "seconds": 15.4,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.35,
+    4.86,
+    0.7
+   ],
+   "evader": [
+    0.01,
+    4.65,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.08,
+   "evader": 1.1
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 27
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 39,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.72
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.51
+ },
+ {
+  "seed": 52,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   5.3
+  ],
+  "outcome": "tag",
+  "seconds": 15.34,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.52,
+    5.15,
+    0.72
+   ],
+   "evader": [
+    -0.31,
+    5.48,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.78,
+   "evader": 0.48
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 8
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 25,
+    "slow": 3
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.42
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.59
+ },
+ {
+  "seed": 53,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.6,
+   5.3
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -6.66,
+    5.52,
+    0.74
+   ],
+   "evader": [
+    -2.5,
+    0.58,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_west"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 0.57
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 27,
+    "brake": 25,
+    "slow": 67
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 73,
+    "slow": 19
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.06
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.55
+ },
+ {
+  "seed": 54,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.0,
+   5.2
+  ],
+  "outcome": "chaser fell",
+  "seconds": 24.62,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -6.43,
+    5.08,
+    0.41
+   ],
+   "evader": [
+    -1.61,
+    5.23,
+    0.72
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_west"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.0,
+   "evader": 0.76
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 25,
+    "brake": 36,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 18,
+    "slow": 43
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.35
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 1,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 1151,
+      "what": "stuck",
+      "where": [
+       -6.454582566730759,
+       5.06919535146371
+      ]
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.52
+ },
+ {
+  "seed": 55,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   4.4
+  ],
+  "outcome": "chaser fell",
+  "seconds": 20.22,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -3.71,
+    5.64,
+    0.31
+   ],
+   "evader": [
+    0.07,
+    4.93,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.36,
+   "evader": 0.98
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 7
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.29
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.68
+ },
+ {
+  "seed": 56,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.6,
+   0.5
+  ],
+  "outcome": "tag",
+  "seconds": 15.32,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.13,
+    4.97,
+    0.77
+   ],
+   "evader": [
+    0.13,
+    4.79,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.98,
+   "evader": 1.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 29
+   },
+   "evader": {
+    "stay": 12,
+    "brake": 18,
+    "slow": 36
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.47
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.52
+ },
+ {
+  "seed": 57,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   1.7
+  ],
+  "outcome": "evader fell",
+  "seconds": 9.36,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.55,
+    2.49,
+    0.73
+   ],
+   "evader": [
+    -5.71,
+    6.8,
+    0.31
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north",
+    "wall_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.49,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 27,
+    "brake": 15,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.08
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.51
+ },
+ {
+  "seed": 58,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   1.8
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.38,
+    5.47,
+    0.78
+   ],
+   "evader": [
+    -5.43,
+    6.37,
+    0.53
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.56,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 16,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 27,
+    "brake": 12,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.02
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 14
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "get away",
+    "events": [
+     {
+      "step": 1291,
+      "what": "stuck",
+      "where": [
+       -5.430531052055752,
+       6.370545941569894
+      ]
+     },
+     {
+      "step": 1366,
+      "what": "stuck",
+      "where": [
+       -5.430310942220921,
+       6.370339461986946
+      ]
+     },
+     {
+      "step": 1441,
+      "what": "stuck",
+      "where": [
+       -5.4301082349864975,
+       6.370174790319115
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.51
+ },
+ {
+  "seed": 59,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   3.6
+  ],
+  "outcome": "tag",
+  "seconds": 15.22,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.87,
+    4.74,
+    0.68
+   ],
+   "evader": [
+    -0.4,
+    4.85,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.86,
+   "evader": 1.05
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 62,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.72
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.58
+ },
+ {
+  "seed": 60,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   5.3
+  ],
+  "outcome": "chaser fell",
+  "seconds": 22.08,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.48,
+    5.89,
+    0.42
+   ],
+   "evader": [
+    -0.25,
+    4.88,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "bank_north"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.16,
+   "evader": 1.08
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 52
+   },
+   "evader": {
+    "stay": 26,
+    "brake": 29,
+    "slow": 40
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.3
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.53
+ },
+ {
+  "seed": 61,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.6,
+   5.3
+  ],
+  "outcome": "tag",
+  "seconds": 22.94,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.21,
+    5.06,
+    0.68
+   ],
+   "evader": [
+    -5.63,
+    5.32,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.79,
+   "evader": 0.39
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 12,
+    "brake": 18,
+    "slow": 40
+   },
+   "evader": {
+    "stay": 234,
+    "brake": 54,
+    "slow": 51
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.38
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.56
+ },
+ {
+  "seed": 62,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.0,
+   5.2
+  ],
+  "outcome": "tag",
+  "seconds": 17.02,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.51,
+    4.95,
+    0.73
+   ],
+   "evader": [
+    -0.12,
+    4.85,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.98,
+   "evader": 1.08
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 62
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.61
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.63
+ },
+ {
+  "seed": 63,
+  "players": {
+   "chaser": "rules",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   4.4
+  ],
+  "outcome": "tag",
+  "seconds": 15.34,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.26,
+    4.94,
+    0.73
+   ],
+   "evader": [
+    0.1,
+    4.72,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.98,
+   "evader": 1.1
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.4
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.7
+ }
+]

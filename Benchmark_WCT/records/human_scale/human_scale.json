@@ -709,6 +709,123 @@
   },
   {
    "brain": "rules",
+   "cerebellum": "platforms",
+   "games": 1200,
+   "arenas": [
+    "quad12",
+    "quad8",
+    "wct2016",
+    "wct2017",
+    "wct2021"
+   ],
+   "paces": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    2.0,
+    2.4,
+    3.2,
+    4.0
+   ],
+   "chaser": {
+    "human": 4.8,
+    "interval": [
+     4.0,
+     5.7
+    ],
+    "beaten_pace": 0.185,
+    "share": [
+     0.775,
+     0.6,
+     0.375,
+     0.175,
+     0.075,
+     0.075,
+     0.025,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evader": {
+    "human": 12.9,
+    "interval": [
+     11.0,
+     14.7
+    ],
+    "beaten_pace": 0.704,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     0.95,
+     0.725,
+     0.525,
+     0.425,
+     0.15,
+     0.075,
+     0.025,
+     0.0,
+     0.025,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "human": 8.8,
+    "interval": [
+     7.9,
+     9.8
+    ]
+   },
+   "by_arena": {
+    "quad12": {
+     "chaser": 3.6,
+     "evader": 16.3,
+     "both": 10.0
+    },
+    "quad8": {
+     "chaser": 7.2,
+     "evader": 5.4,
+     "both": 6.3
+    },
+    "wct2016": {
+     "chaser": 5.6,
+     "evader": 17.3,
+     "both": 11.5
+    },
+    "wct2017": {
+     "chaser": 3.7,
+     "evader": 6.6,
+     "both": 5.2
+    },
+    "wct2021": {
+     "chaser": 4.1,
+     "evader": 16.6,
+     "both": 10.3
+    }
+   },
+   "falls": {
+    "chaser": 2,
+    "evader": 4
+   }
+  },
+  {
+   "brain": "rules",
    "cerebellum": "walls-clean-s4",
    "games": 1200,
    "arenas": [
