@@ -5,6 +5,7 @@ https://www.youtube.com/watch?v=Tjr6Ow0-TDg   E 69, F 71.5, J 74, K 76, L 67.5, 
 """
 
 PIXEL = 6
+LAST_STAGE = True
 SIZE, CAMERAS, START, ROLL = {}, {}, {}, {}
 FIXED = {"spine.depth": 2.44}
 BOARDS = {}
@@ -14,8 +15,9 @@ READINGS, CHECKS = [], []
 def camera(view, yaw, pitch, focal):
     low = view in "ABCDG"
     SIZE[view] = (1920, 1080) if low else (1280, 720)
+    # A, C and D agree on a camera position. B looks farther west from a different place.
     station = "bl"
-    if not low or view == "G":
+    if not low or view in ("B", "G"):
         station = view
     names = tuple(station + "." + k for k in ("x", "y", "z"))
     names += tuple(view + "." + k for k in ("yaw", "pitch", "roll", "focal"))
@@ -81,6 +83,12 @@ corners("C", "east", ne=(1050, 650), nw=(985, 626))
 corners("C", "east", ne=(1044, 958), nw=(978, 936), feet=True)
 corners("D", "east", ne=(1720, 899), nw=(1570, 844))
 
+# The south end appears above the television inset in J. The two dark
+# pads at the far end sit below the board, inside the taller silver frame.
+corners("J", "east", sw=(1175, 227), se=(1220, 216))
+corners("J", "east", ne=(978, 200), nw=(941, 207), feet=True)
+corners("M", "east", ne=(745, 429), nw=(702, 439), feet=True)
+
 board("north", 0.65, 2.4, 1.7, 1.1, 0.55)
 corners("A", "north", (1248, 560), (1706, 668), (1850, 613))
 corners("A", "north", se=(1700, 846), ne=(1844, 751), feet=True)
@@ -132,9 +140,9 @@ def joint(x, y, z, **pixels):
 START.update({"cage.left": -0.25, "cage.right": 1.9, "cage.back": 4.3,
               "cage.front": 2.9, "cage.high": 2.15, "cage.low": 1.4})
 joint("cage.left", "cage.back", "cage.high", A=(1462, 230), C=(1005, 219),
-      F=(463, 143), K=(865, 115), M=(255, 82))
+      F=(463, 143), K=(865, 115), M=(298, 110))
 joint("cage.right", "cage.back", "cage.high", A=(1902, 244), C=(1390, 224),
-      F=(699, 91), K=(1083, 84))
+      F=(699, 109), K=(1083, 84))
 joint("cage.right", "cage.front", "cage.low", A=(1703, 485), C=(1233, 453),
       E=(987, 167), F=(793, 236), M=(618, 199))
 
@@ -149,7 +157,8 @@ joint("ramp.left", "ramp.head", "west.top", A=(733, 301), B=(1460, 299),
       C=(258, 304), D=(385, 257), E=(345, 178), K=(667, 299), L=(570, 101))
 joint("ramp.right", "ramp.head", "west.top", A=(789, 304), B=(1527, 309),
       C=(322, 309), D=(468, 268), E=(395, 173), K=(720, 290), L=(626, 96))
-corners("F", "bridge", (740, 316), (787, 309), (672, 257), (627, 265))
+# The south end blends into the bright tube over the ARCADES deck in F.
+corners("F", "bridge", ne=(672, 257), nw=(627, 265))
 corners("K", "bridge", (1151, 307), (1191, 296), (1085, 231), (1037, 241))
 corners("M", "bridge", (560, 289), (604, 282), (500, 214), (470, 233))
 corners("E", "bridge", None, None, (898, 174), (842, 181))
@@ -169,11 +178,13 @@ corners("F", "rear", se=(259, 222))
 START.update({"high.left": 0.45, "high.right": 2.15, "high.front": -1.3,
               "high.back": 1.3, "high.z": 2.56})
 joint("high.left", "high.front", "high.z", A=(294, 197), B=(928, 201),
-      E=(1004, 124), F=(859, 265), M=(719, 252))
+      E=(1004, 124), F=(859, 265), J=(1019, 50), M=(719, 252))
 joint("high.right", "high.front", "high.z", A=(592, 189), B=(1306, 202),
       F=(1140, 213), M=(988, 192))
-joint("high.right", "high.back", "high.z", A=(1457, 170), C=(976, 162))
-joint("high.left", "high.back", "high.z", A=(1083, 178), C=(609, 172))
+joint("high.right", "high.back", "high.z", A=(1457, 170), C=(976, 162),
+      E=(1093, 26), F=(847, 129), M=(680, 105))
+joint("high.left", "high.back", "high.z", A=(1083, 178), C=(609, 172),
+      E=(842, 49), F=(637, 159), M=(485, 138), K=(1100, 175))
 
 # The bottom of the perimeter banners is indistinct and sometimes hidden.
 # Place the floor outline only after freezing the camera solution.

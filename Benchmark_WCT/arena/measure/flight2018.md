@@ -12,15 +12,19 @@ light, spectators and television graphics are outside the model.
 | [BlackList Parkour, LCI report](https://www.youtube.com/watch?v=Tjr6Ow0-TDg) | 1280 × 720 | E 69.0, F 71.5, J 74.0, K 76.0, L 67.5, M 72.3 | [H 73.0](https://youtu.be/Tjr6Ow0-TDg?t=73) |
 
 Times run from the start of each upload. Use the first frame at or after the given time,
-at the original video size, including the broadcast graphics. The low camera in
-A through D shares one position. The overhead camera moves and each shot has its own position.
+at the original video size, including the broadcast graphics. A, C and D share a low camera position.
+With B tied to the same position the near rail misses by 48 px. Fitting B separately
+moves its camera centre about 26 cm and brings its worst miss down to 25 px.
+The overhead camera moves and each shot has its own position.
 The two checks come from the same cameras and test the fit on other frames.
 
 The centre of the stem of the middle T is the origin while fitting. Positive y runs towards
 the ARCADES platform. Positive x runs to the right when facing that way. No dimensioned plan
 was available. As in [the 2017 reconstruction](wct2017_readings.py), the provisional scale
 takes a long straight board to be 2.44 m. Here it is the stem of the middle T.
-Any scale error applies to the whole layout.
+The freely fitted east and west beams come out at 2.46 and 2.42 m. They agree
+with that choice if all three boards were cut alike. Any scale error applies
+to the whole layout.
 
 ## Repeat the measurement
 
@@ -36,9 +40,13 @@ python arena/make_flight2018.py --check
 python arena/verify_flight2018.py
 ```
 
-The fit uses 244 readings across ten frames. The median residual is 8.63 px.
+The fit uses 256 readings across ten frames. The median residual is 7.11 px.
+The largest miss is 30.4 px on the far corner of the western beam in E.
+The east beam is visible from the side in A, C and D. J also shows its south end,
+and J and M show the feet at its north end. In F the near end of the bridge blends
+into a rail, so only the two far corners were read there.
 With the cameras held fixed, ten more readings along the foot of the banners
-give a rectangular floor about 8.3 m east to west by 8.2 m south to north.
+give a rectangular floor about 8.35 m east to west by 8.25 m south to north.
 The east line is the least certain, with just two readings. The XML shifts
 the origin to the centre of this rectangle.
 
@@ -47,8 +55,8 @@ in the same frame and predicted the omitted point with the geometry frozen.
 
 | Frame | Points | Median | Worst | Median at fitted distance | Worst at fitted distance |
 |---|---:|---:|---:|---:|---:|
-| G | 24 | 11.9 px | 28.0 px | 3.8 cm | 14.2 cm |
-| H | 23 | 8.8 px | 22.9 px | 6.7 cm | 18.7 cm |
+| G | 24 | 12.1 px | 22.1 px | 4.1 cm | 13.3 cm |
+| H | 23 | 8.3 px | 21.1 px | 5.7 cm | 17.1 cm |
 
 The centimetres convert image residuals using fitted focal length and range.
 A uniform scale change leaves all pixel predictions unchanged. An independently
@@ -61,10 +69,7 @@ legs, hidden connections and bracing. Some small clamps, braces and feet are
 omitted. The fit tests only the measured landmarks. The equipment colours,
 robot starts and invisible safety walls are simulation choices.
 
-The east beam is clearest in A, C and D, all from the same position.
-Its height comes from aligning the top with the visible feet on the floor.
-The rear of the high frame uses the spacing and height of its front posts.
-These two single-view estimates need a clearer view from the opposite side.
-The chaser starts facing up the western aisle. In short walking tests the
-southern centre start led the chaser back across the south line. Even with
-the western start the fixed rules can still carry a robot beyond the lines.
+The high frame shares a height and width at both ends. Its rear joints can
+be seen against the shopfront in A and C and from above in E, F and M.
+The chaser starts facing north in the west aisle. Even with a clear path
+from there to every start, a robot following the fixed rules can cross a line.
