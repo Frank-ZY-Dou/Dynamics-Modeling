@@ -5,7 +5,7 @@
 
 Only the identity of a hidden reading is given to the selectors. This simulates
 a list of points known to be visible. It does not test visibility detection.
-The published fit is never loaded. Output is one JSON object per split.
+The published fit is never loaded. Output is one JSON object per split and reading budget.
 """
 import argparse
 import json
@@ -75,7 +75,8 @@ def errors(data, values):
     return views.check(data, held, data.START, more)
 
 
-def evaluate(data, seed, hide, count):
+def evaluate(data, seed, hide, budgets):
+    count = max(budgets)
     rng = random.Random(seed)
     readings, hidden = split(data, rng, hide)
     values = fitted(data, readings)
@@ -85,14 +86,18 @@ def evaluate(data, seed, hide, count):
         raise ValueError(f"only {len(pool)} hidden points project inside their frames")
     choices = {"random": rng.sample(pool, count), "uniform": list(uniform(pool, rng, count)),
                "suggested": [r[:-2] for r, _ in suggest.recommend(data, readings, values, available, count)]}
-    scores = {"initial": errors(data, values)}
     for method, selected in choices.items():
         if len(set(selected)) != count:
             raise ValueError(f"{method} did not select {count} distinct readings")
-        still_hidden = hidden.difference(selected)
-        restored = [r for r in data.READINGS if tuple(r[:-2]) not in still_hidden]
-        scores[method] = errors(data, fitted(data, restored))
-    return dict(seed=seed, hidden=len(hidden), available=len(pool), added=count, errors=scores)
+    # Freeze each ordering before revealing any hidden pixels or scoring the fit.
+    initial = errors(data, values)
+    for budget in sorted(set(budgets)):
+        scores = {"initial": initial}
+        for method, selected in choices.items():
+            still_hidden = hidden.difference(selected[:budget])
+            restored = [r for r in data.READINGS if tuple(r[:-2]) not in still_hidden]
+            scores[method] = errors(data, fitted(data, restored))
+        yield dict(seed=seed, hidden=len(hidden), available=len(pool), added=budget, errors=scores)
 
 
 def main():
@@ -101,19 +106,20 @@ def main():
     parser.add_argument("--seeds", type=int, default=1)
     parser.add_argument("--from-seed", type=int, default=0)
     parser.add_argument("--hide", type=int, default=64)
-    parser.add_argument("--add", type=int, default=10)
+    parser.add_argument("--add", type=int, nargs="+", default=[10], metavar="N",
+                        help="score prefixes of each selection, e.g. --add 1 5 10")
     args = parser.parse_args()
     data = views.load(args.readings)
     if not getattr(data, "CHECKS", None):
         parser.error("this comparison needs independent check pictures")
-    if args.seeds < 1 or not 0 < args.add < args.hide:
+    if args.seeds < 1 or not all(0 < n < args.hide for n in args.add):
         parser.error("use at least one split and 0 < add < hide")
     for seed in range(args.from_seed, args.from_seed + args.seeds):
         try:
-            result = evaluate(data, seed, args.hide, args.add)
+            for result in evaluate(data, seed, args.hide, args.add):
+                print(json.dumps(result), flush=True)
         except ValueError as error:
             parser.error(f"seed {seed}: {error}")
-        print(json.dumps(result), flush=True)
 
 
 if __name__ == "__main__":

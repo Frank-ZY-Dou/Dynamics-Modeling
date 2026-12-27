@@ -4,6 +4,7 @@ import json
 import random
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
@@ -56,6 +57,19 @@ class Suggestions(unittest.TestCase):
                 self.assertEqual(len({row[:-2] for row, _ in chosen}), 3)
                 self.assertTrue(all(gain > 0 for _, gain in chosen))
                 self.assertLessEqual(sum(gain for _, gain in chosen), 1)
+
+    def test_budgets(self):
+        """Each method must keep its earlier pixels when the budget grows."""
+        data = views.load(Path(__file__).with_name("flight2018_readings.py"))
+        with patch.object(evaluation, "fitted", wraps=evaluation.fitted) as fit:
+            results = list(evaluation.evaluate(data, 0, 64, [5, 1, 5]))
+        self.assertEqual([r["added"] for r in results], [1, 5])
+        calls = [{tuple(r[:-2]) for r in call.args[1]} for call in fit.call_args_list]
+        self.assertEqual(len(calls), 7)
+        for first, later in zip(calls[1:4], calls[4:]):
+            self.assertTrue(calls[0] < first < later)
+            self.assertEqual(len(first - calls[0]), 1)
+            self.assertEqual(len(later - calls[0]), 5)
 
     def test_hidden_and_obscured(self):
         data = views.load(Path(__file__).with_name("flight2018_readings.py"))

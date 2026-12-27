@@ -87,15 +87,16 @@ a stand, parts of the kit and their drawings, people and their height. Then go b
 
 ```bash
 python arena/measure/test_suggest.py
-python arena/measure/evaluate_suggestions.py arena/measure/flight2018_readings.py --seeds 5 --hide 64 --add 10
+python arena/measure/evaluate_suggestions.py arena/measure/flight2018_readings.py --seeds 5 --hide 64 --add 1 5 10
 ```
 
 For each split, fit from `START` with 64 readings hidden. Leave at least two camera places for each hidden point and at least
 ten readings in any picture from which one is taken. Give all three methods the same list of hidden points that still project
-inside their pictures, without the measured pixels. This assumes somebody has checked visibility. Restore ten readings at
-random, ten spread across pictures and landmarks, or the ten suggested by the reduced fit. Refit each set from the same start.
+inside their pictures, without the measured pixels. This assumes somebody has checked visibility. Choose ten readings at
+random, ten spread across pictures and landmarks, or the ten suggested by the reduced fit. Freeze each order before
+revealing any pixels. Restore the first one, the first five and all ten in turn. Refit each set from the same start.
 
-One line of JSON per split gives the errors on each `CHECKS` picture before and after adding readings. For a comparison,
+One line of JSON per split and budget gives the errors on each `CHECKS` picture before and after adding readings. For a comparison,
 average the frame medians within a split, then across splits. Compare the frame maxima separately. A lower predicted
 variance does not guarantee a lower median miss. This test needs check pictures, which the 2016 and 2017 fits lack.
 
