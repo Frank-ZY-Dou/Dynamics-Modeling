@@ -11,7 +11,8 @@ arena/wct_quad_v4_walls.xml), the chaser at the arena's start, 30 s, and an answ
 simulated time.  Matches 1 and 2 were played in version 3 of that arena (--arena quad), from the Starter Plate; a
 replay plays every record in the arena it names.  The simulation waits for both answers, so
 how long a brain thinks changes nothing but what it decides; with --clock N it does not wait: every N tokens that a
-brain writes, thinking included, take one second of the game.  Unless told otherwise both robots run under the
+brain writes, thinking included, take one second of the game.  With --line-margin M the driver plans the ways and
+goals of both robots off the boundary line, which it does not do by itself.  Unless told otherwise both robots run under the
 low-level controller of match 1: the policy in policy/ with the crossings its driver has proven
 (data/wct_moves_robust_s2/doors.json).
 
@@ -50,6 +51,7 @@ import argparse
 import concurrent.futures
 import hashlib
 import json
+import math
 import multiprocessing
 import os
 import re
@@ -213,6 +215,7 @@ def game_job(job):
     result = {"label": label, "field": "wct", "track": track, "index": index, "chaser": chaser, "evader": evader, "seed": seed,
               "brief": 2 if track == "global" else None, "arena": Path(settings["arena"]).stem,
               **({"clock": pace_of(settings["clock"], entry["brain"])} if settings.get("clock") else {}),
+              **({"line_margin": settings["line_margin"]} if settings.get("line_margin") is not None else {}),
               "policy": kept(sides["chaser"])["policy"] if one else None, "doors": kept(sides["chaser"])["doors"] if one else None,
               "brain": entry["brain"], "cerebellum": {role: kept(side) for role, side in sides.items()}, "trials": {}}
     try:
@@ -228,7 +231,7 @@ def game_job(job):
                                                       spot_turns=each("spot_turns"), arena=settings["arena"],
                                                       proven=each("doors"),
                                                       pace={role: sides[role].get("pace") for role in sides},
-                                                      clock=result.get("clock"))
+                                                      clock=result.get("clock"), line_margin=result.get("line_margin"))
         for role, player in made.items():                   # what a brain of the camera track was given, turn by turn
             if hasattr(player, "shown"):
                 for row, shown in zip([r for r in decisions if r["player"] == role], player.shown, strict=True):
@@ -341,6 +344,8 @@ def main():
     parser.add_argument("--clock", help="the game does not wait for the brains: this many tokens, thinking included, take a second of "
                         "it.  One number for all, or NAME=NUMBER,NAME=NUMBER for brains with a speed of their own, for example what "
                         "each writes in a second on the same computer (default: it waits)")
+    parser.add_argument("--line-margin", type=float, help="metres: plan both robots' ways and goals off the boundary line, which "
+                        "then counts as an obstacle that begins so far inside it, for example 0.15 (default: the line takes no room)")
     parser.add_argument("--keep-pictures", action="store_true", help="--track rgb: write every picture a brain got to OUT/pictures")
     parser.add_argument("--workers", type=int, default=4, help="games at a time")
     args = parser.parse_args()
@@ -367,8 +372,11 @@ def main():
         if min(clock.values() if isinstance(clock, dict) else [clock]) <= 0 or args.track == "rgb" or args.replay:
             parser.error("--clock is a number of tokens a second, or NAME=NUMBER,..., for --match in the global track; a replay takes it "
                          "from its record")
+    if args.line_margin is not None and (args.replay or not 0 <= args.line_margin < math.inf):
+        parser.error("--line-margin is a number of metres, 0 or more, for --match; a replay takes it from its record")
     settings = {"assets": args.assets, "track": args.track, "keep_pictures": args.keep_pictures,
-                "arena": str(ROOT / "arena" / f"{ARENAS[args.arena]}.xml"), "seconds": args.seconds, "clock": clock}
+                "arena": str(ROOT / "arena" / f"{ARENAS[args.arena]}.xml"), "seconds": args.seconds, "clock": clock,
+                "line_margin": args.line_margin}
     registry, given = registered(args.arena), {}
     for spec in args.cerebellum:
         name, _, files = spec.partition("=")
@@ -422,7 +430,7 @@ def main():
             if not field.is_file():
                 parser.error(f"{f.name}: no arena {field.name} in arena/")
             jobs.append((str(out), r["label"], int(r["index"]), r["chaser"], r["evader"], int(r["seed"]), {}, args.replay,
-                         dict(settings, arena=str(field), clock=r.get("clock")), entry))
+                         dict(settings, arena=str(field), clock=r.get("clock"), line_margin=r.get("line_margin")), entry))
         missing = chosen - {job[1] for job in jobs}
         if missing:
             parser.error(f"not in {args.replay}: {', '.join(sorted(missing))}")
@@ -475,7 +483,8 @@ def main():
         doors = {side["doors"] for job in jobs for side in job[9]["cerebellum"].values()}
         fields = {Path(job[8]["arena"]).stem for job in jobs}
         beside = Path(next(iter(doors))).parent / RULES.format(arena=next(iter(fields)))      # one controller and one arena for
-        rules = ["--rules", str(beside)] if len(doors) == len(fields) == 1 and beside.is_file() and args.seconds == 30.0 else []   # all
+        alike = args.seconds == 30.0 and all(job[8]["line_margin"] is None for job in jobs)                       # all, and played
+        rules = ["--rules", str(beside)] if len(doors) == len(fields) == 1 and beside.is_file() and alike else []    # as those games
         tables = subprocess.run([sys.executable, str(HERE / "analyse.py"), str(out), *rules], capture_output=True, text=True)
         analysed = tables.returncode == 0
         (out / "match.md").write_text(tables.stdout)
