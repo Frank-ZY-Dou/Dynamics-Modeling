@@ -39,7 +39,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
   brains think in the time of the game, and every 1,000 tokens take a second of it, for both alike: [the thinking clock](docs/SCORING.md#the-thinking-clock).
 - **A human scale.** Entrants also play the same stand-in for an athlete, from standing still (0 %) to full pace (100 %). The
   best cerebellum so far is at 12 %, a person who only walks at 36 %.
-- **Arenas that exist.** Eight of World Chase Tag's own arenas and four other grounds, built from public drawings, rule
+- **Arenas that exist.** Nine of World Chase Tag's own arenas and four other grounds, built from public drawings, rule
   books and footage, each with its source.
 - **Exact replays, offline.** A game is deterministic and needs no GPU. Every recorded game replays state for state,
   with no model, so every number on the board can be checked.
