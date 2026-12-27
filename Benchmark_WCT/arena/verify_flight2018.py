@@ -4,6 +4,7 @@
 """
 import json
 import math
+import runpy
 import sys
 from pathlib import Path
 
@@ -17,13 +18,48 @@ import terrain
 from match import APART
 
 
+def check_landmarks(model, data, tubes, fit):
+    """Compare compiled world coordinates with measurements in the central T frame."""
+    v = {"0": 0, **fit["fixed"], **fit["values"]}
+    offset = np.array([v["floor.x"], v["floor.y"], 0.0])
+    boards = runpy.run_path(str(HERE / "measure" / "flight2018_readings.py"))["BOARDS"]
+    # XML formatting rounds lengths to five decimal places. This tolerance
+    # checks the conversion only and says nothing about real-world accuracy.
+    def check(name, actual, expected):
+        np.testing.assert_allclose(actual + offset, expected, rtol=0, atol=2e-5, err_msg=name)
+
+    for name in [k for k in boards if k != "floor"] + ["ramp"]:
+        geom = model.geom(name)
+        assert geom.type == mujoco.mjtGeom.mjGEOM_BOX, name
+        rotation = data.geom_xmat[geom.id].reshape(3, 3)
+        for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            actual = data.geom_xpos[geom.id] + rotation @ (geom.size * [i, j, 1])
+            if name == "ramp":
+                x = v["ramp.left" if i < 0 else "ramp.right"]
+                y = v["ramp.foot" if j < 0 else "ramp.head"]
+                z = v["ramp.low" if j < 0 else "west.top"]
+                check(name, actual, (x, y, z))
+            else:
+                x, y, _, w, d = (v[k] for k in boards[name])
+                check(name, actual, (x + i * w / 2, y + j * d / 2, v[name + ".top"]))
+
+    for frame, front, back in (("chat", "high", "low"), ("cage", "low", "high"), ("high", "z", "z")):
+        for end, height in (("front", front), ("back", back)):
+            name = f"{frame}_{end}"
+            a, b, _ = tubes[name]
+            for point, side in zip(sorted((a, b), key=lambda p: p[0]), ("left", "right")):
+                check(name, point, [v[f"{frame}.{k}"] for k in (side, end, height)])
+
+
 def verify(path):
     model = mujoco.MjSpec.from_file(str(path)).compile()
     data = mujoco.MjData(model)
     mujoco.mj_forward(model, data)
     parts, tubes = terrain.arena(model)
     bounds = terrain.extent(model)
-    values = json.loads((HERE / "measure" / "flight2018_readings.fit.json").read_text())["values"]
+    fit = json.loads((HERE / "measure" / "flight2018_readings.fit.json").read_text())
+    check_landmarks(model, data, tubes, fit)
+    values = fit["values"]
     expected = (values["floor.width"] / 2, values["floor.depth"] / 2)
     # terrain.extent rounds the line coordinates to millimetres.
     assert np.allclose(bounds, expected, rtol=0, atol=.00051), (bounds, expected)

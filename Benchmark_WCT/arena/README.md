@@ -231,7 +231,9 @@ is an assumption. The legs, braces and tube diameters are estimates. The banners
 and spectators are omitted. As elsewhere, the optional walls stand a metre outside the lines.
 
 From `Benchmark_WCT`, check the generated XML and the starts with the repository dependencies.
-The second check loads both models in MuJoCo and follows supporting contacts down to the floor.
+The second check loads both models in MuJoCo, compares the 36 top corners and 12 rail
+endpoints with the fit and follows supporting contacts down to the floor. It also checks
+all eight starts. The coordinate tolerance tests the XML conversion only.
 
 ```bash
 python -I -B arena/make_flight2018.py --check
