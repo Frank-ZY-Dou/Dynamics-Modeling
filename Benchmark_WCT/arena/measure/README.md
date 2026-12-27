@@ -9,6 +9,7 @@ judges the pictures. An arena takes the agent about two hours, and no GPU.
 | [`look.py`](look.py) | the eyes: chooses sharp frames, enlarges them with a pixel grid, draws the fitted model into a frame |
 | [`views.py`](views.py) | the fit: cameras, boards, tubes and rings as named numbers, least squares on the pixels; its first lines explain the format |
 | [`suggest.py`](suggest.py) | shows which dimensions are uncertain and suggests which points to look for in other pictures |
+| [`evaluate_suggestions.py`](evaluate_suggestions.py) | hides some of the fitting pixels and compares three ways to choose which ones to read again |
 | [`find.py`](find.py) | the helper: proposes readings near the places that a first fit foretells, edges of boards and middle lines of tubes, for a readings file written like [`wct2026_readings.py`](wct2026_readings.py). Look at every one that it proposes. Needs OpenCV |
 | `*_readings.py` | an arena as a program: its source, its names, what was read where. [`wct2021_readings.py`](wct2021_readings.py) is the best one to learn from |
 | `*_readings.fit.json` | the numbers that came out, with their formal errors |
@@ -81,6 +82,22 @@ The report also moves every box as a whole, foretold from everything else in the
 
 A reading far off is a misread pixel, a wrong idea of what the thing is, or a part that is missing. Compare what must be alike: equal tables, the places of a camera on
 a stand, parts of the kit and their drawings, people and their height. Then go back to 2, until frames that you have not used show nothing new.
+
+## Test the suggestions
+
+```bash
+python arena/measure/test_suggest.py
+python arena/measure/evaluate_suggestions.py arena/measure/flight2018_readings.py --seeds 5 --hide 64 --add 10
+```
+
+For each split, fit from `START` with 64 readings hidden. Leave at least two camera places for each hidden point and at least
+ten readings in any picture from which one is taken. Give all three methods the same list of hidden points that still project
+inside their pictures, without the measured pixels. This assumes somebody has checked visibility. Restore ten readings at
+random, ten spread across pictures and landmarks, or the ten suggested by the reduced fit. Refit each set from the same start.
+
+One line of JSON per split gives the errors on each `CHECKS` picture before and after adding readings. For a comparison,
+average the frame medians within a split, then across splits. Compare the frame maxima separately. A lower predicted
+variance does not guarantee a lower median miss. This test needs check pictures, which the 2016 and 2017 fits lack.
 
 ## Four habits
 
