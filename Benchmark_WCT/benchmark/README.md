@@ -32,6 +32,13 @@ Two brains that know nothing of the game, `still` and `wander`, show what a scor
 A third one needs no model either: `search` solves the chase on the map as a game of two and follows the best line of play ([`humanoid/search.py`](../humanoid/search.py)). Its settings were chosen
 on 112 starts from seed 1000 on, where it stays free up to 5.5 s longer than the fixed rules; from 48 starts that nothing was chosen on (`--from-seed 2000`) it is 0.6 s (p = 0.60): a reminder of what a tuned score is worth.
 
+**The boundary line.** The driver's map ends at the line but gives it no room, so a robot may walk right beside it and step over. `--line-margin 0.15` counts the
+line as an obstacle that begins 0.15 m inside it, for both robots: ways and goals keep off it as they keep off a structure. Robots still step over it, but in fewer games
+and for a shorter time. It is off by default, and games with it are a setting of their own, not to be compared with the board's: a brain is given the smaller floor in
+its map, and its rules do not mention it. The evader starts where it does without it. A small arena may
+not have the room: 0.15 m leave the evader of the fixed rules 101 of 321 goals in `quad12`, but 2 of 93 in `quad8` and none in `flight2018`, where such a game ends
+with an error; in the superseded `quad` it closes ways, and robots fall in 42 of 64 games instead of 2. A `.result.json` names the margin (`line_margin`) only where it was on, and a replay takes it from there.
+
 The names after `@` are those of `cerebellums` in [`../leaderboard.json`](../leaderboard.json) (the field `play`):
 `moves-robust-s2`, `walls-clean-s4` and `released`. `--cerebellum NAME=POLICY_DIR,MOVES.json,DOORS.json` adds one of
 your own for a run. In a game each robot is driven by its own policy, and its driver climbs only the crossings proven

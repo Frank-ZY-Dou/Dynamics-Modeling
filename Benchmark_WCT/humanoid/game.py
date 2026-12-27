@@ -114,7 +114,7 @@ def both(value):
 
 
 def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, arena=ARENA, judge_line=False, proven=None,
-         pace=None, clock=None):
+         pace=None, clock=None, line_margin=None):
     """One chase.  proven: doors.json of doors.py; the moves over platforms are then those the driver itself has proven,
     in place of the best of `moves`.  release, moves, spot_turns and proven describe one low-level controller for both
     robots, or as {robot: its own} one for each: then each robot runs under its own policy and uses its own crossings.
@@ -125,6 +125,9 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     then the robot goes on to its last point (before the first answer it stands), and its brain is asked again at the first
     half second after that.  Both brains think at the same time in the time of the game: neither waits for the other, and
     how long a computer really takes changes nothing.  A brain that writes no tokens (the fixed rules) answers at once.
+    line_margin: None, and the map gives the boundary line no room; or metres: the line then counts as an obstacle that begins
+    so far inside it (terrain.FloorMap), for both robots and for what a brain is told of the floor.  The evader starts where it
+    would without it, so that the same seed can be played with and without.
     Returns (summary, world, the states at 25 Hz, the decisions)."""
     release, moves, spot_turns, proven = both(release), both(moves), both(spot_turns), both(proven)
     world, _ = svm.build(release[CHASER], arena, (CHASER, EVADER), "training")
@@ -136,20 +139,24 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     line = LINE if bounds == (terrain.AREA, terrain.AREA) else (bounds[0] + 0.05, bounds[1] + 0.05)
     # The map ends at the competition area, walls or not: walls 1 m beyond it only catch a robot that strays, and a
     # map reaching them would let the planner and the evader's choices use the floor outside the line.
-    floors = {}
+    floors, crossings = {}, {}
     for name in (CHASER, EVADER):                 # one map for both robots when they share their crossings
         shared = [floors[n] for n in floors if (proven[n], moves[n]) == (proven[name], moves[name])]
         if shared:
             floors[name] = shared[0]
         else:
-            doors = navigate.proven_doors(proven[name], parts) if proven[name] else navigate.doors_from(moves[name], parts)
-            floors[name] = navigate.ArenaMap(parts, doors, radius=radius, tubes=pipes, bounds=bounds)
+            crossings[name] = navigate.proven_doors(proven[name], parts) if proven[name] else navigate.doors_from(moves[name], parts)
+            floors[name] = navigate.ArenaMap(parts, crossings[name], radius=radius, tubes=pipes, bounds=bounds,
+                                             line_margin=line_margin)
     paces = pace if isinstance(pace, dict) else {CHASER: None, EVADER: None}
     people = {}
     if any(p is not None for p in paces.values()):
         ground = person.Ground(floors[CHASER], parts, pipes)
         people = {name: person.embody(world, name, CHASER, ground, paces) for name in (CHASER, EVADER) if paces[name] is not None}
     floor = floors[CHASER]                        # the chaser's: where the evader may start, how far apart the two are
+    if line_margin is not None and not any(((f.room > agents.GOAL_ROOM) & (f.chest >= agents.GOAL_CHEST)).any() for f in floors.values()):
+        raise ValueError(f"with a line margin of {line_margin:g} m no place in this arena has the room of a goal")
+    plain = floor if line_margin is None else navigate.ArenaMap(parts, crossings[CHASER], radius=radius, tubes=pipes, bounds=bounds)
     rng = np.random.default_rng(seed)
     cx, cy, cyaw = STARTS[start]
     cz = 0.30 if start == "plate" else 0.0
@@ -157,17 +164,17 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
         # another arena says itself where its chaser starts, facing north: its site spawn_chaser (in the World Chase Tag
         # arena that site is the Starter Plate, the very numbers above)
         (cx, cy, cz), cyaw = terrain.sites(world.model, "spawn_chaser")[0], 90.0
-    apart = floor.reach(cx, cy)
+    apart = plain.reach(cx, cy)
     spots = [p[:2] for p in terrain.sites(world.model, "evader_start")] or EVADER_STARTS    # an arena's own, or the Quad's ten
-    roomy = [p for p in spots if floor.room[floor.index(*p)] > 0.5 and math.dist(floor.point(floor.index(*p)), p) < 0.1
-             and APART <= apart[floor.index(*p)] < np.inf]
+    roomy = [p for p in spots if plain.room[plain.index(*p)] > 0.5 and math.dist(plain.point(plain.index(*p)), p) < 0.1
+             and APART <= apart[plain.index(*p)] < np.inf]
     if not roomy:
         raise ValueError("no place for the evader to start")
     ex, ey = roomy[seed % len(roomy)]
     if seed >= FRESH:                             # by the arena alone, not by a controller's crossings: the same place whoever plays
-        on_foot = floor.field(cx, cy)
-        cells = np.argwhere((floor.room > 0.5) & np.isfinite(on_foot) & (on_foot >= APART))
-        ex, ey = (round(float(v), 3) for v in floor.point(tuple(int(v) for v in cells[np.random.default_rng([seed, FRESH]).integers(len(cells))])))
+        on_foot = plain.field(cx, cy)
+        cells = np.argwhere((plain.room > 0.5) & np.isfinite(on_foot) & (on_foot >= APART))
+        ex, ey = (round(float(v), 3) for v in plain.point(tuple(int(v) for v in cells[np.random.default_rng([seed, FRESH]).integers(len(cells))])))
     world.place(CHASER, cx, cy, math.radians(cyaw), z=cz, seed=10 * seed)
     world.place(EVADER, ex, ey, rng.uniform(-math.pi, math.pi), seed=10 * seed + 1)
     world.settle()
@@ -263,10 +270,10 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
 
 
 def game_job(job):
-    assets, policy, moves, seed, kinds, start, radius, seconds, out, label, spot_turns, arena, judge_line, proven = job
+    assets, policy, moves, seed, kinds, start, radius, seconds, out, label, spot_turns, arena, judge_line, proven, line_margin = job
     try:
         summary, world, states, decisions = play(svm.Release(assets, policy), moves, seed, kinds, start, radius, seconds,
-                                                 spot_turns, arena, judge_line, proven)
+                                                 spot_turns, arena, judge_line, proven, line_margin=line_margin)
         stem = Path(out) / f"{label}_seed{seed}"
         if seed == 0:
             mujoco.mj_saveModel(world.model, str(Path(out) / f"{label}.mjb"))
@@ -301,15 +308,19 @@ def main():
                         "beyond the official line that hold robots in (touching them is no fault)")
     parser.add_argument("--judge-line", action="store_true", help="with walls: a robot touching the floor beyond the "
                         "official line (6.05 m) is out of bounds; a chaser out loses, an evader out counts as a tag")
+    parser.add_argument("--line-margin", type=float, help="metres: plan the robots' ways and goals off the boundary line, which "
+                        "then counts as an obstacle that begins so far inside it, for example 0.15 (default: the line takes no room)")
     args = parser.parse_args()
+    if args.line_margin is not None and not 0 <= args.line_margin < math.inf:
+        parser.error("--line-margin is a number of metres, 0 or more")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     kinds = {CHASER: args.chaser, EVADER: args.evader}
     walled = Path(args.arena).resolve() != Path(ARENA).resolve()
     label = (f"game_{args.chaser}_vs_{args.evader}_{args.start}_{args.seconds:g}s" + (f"_{Path(args.arena).stem}" if walled else "")
-             + ("_line" if args.judge_line else ""))
+             + ("_line" if args.judge_line else "") + (f"_margin{args.line_margin:g}" if args.line_margin is not None else ""))
     jobs = [(args.assets, args.policy, args.moves, seed, kinds, args.start, args.radius, args.seconds, str(out), label,
-             args.spot_turns, args.arena, args.judge_line, args.doors) for seed in range(args.chases)]
+             args.spot_turns, args.arena, args.judge_line, args.doors, args.line_margin) for seed in range(args.chases)]
     rows = list(processes.each(game_job, jobs, args.workers, lambda job: {"seed": job[3], "error": processes.LOST}))
     (out / f"{label}.json").write_text(json.dumps(rows, indent=1))
     good = [r for r in rows if "error" not in r]

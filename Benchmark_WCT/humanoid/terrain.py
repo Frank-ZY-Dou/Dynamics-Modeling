@@ -179,9 +179,13 @@ class FloorMap:
     The map covers the whole competition area, `half` = 6 m: cut at 5.7 m, the way from the Starter Plate round the west
     frontline brace ran 0.26 m beside its foot, and five chasers of 64 fell there (job 2272962).  For an area that is
     not that square, `bounds` gives half its length and half its width (extent): the grid stays square, as wide as the
-    longer side, and the floor beyond the shorter side's lines is no place to be."""
+    longer side, and the floor beyond the shorter side's lines is no place to be.
 
-    def __init__(self, parts, radius=0.32, cell=0.1, half=AREA, comfort=0.75, tubes=None, bounds=None):
+    The line itself takes no room unless `line_margin` is given: then it counts as an obstacle that begins that many metres
+    inside it, and ways, goals and turns keep off it as they keep off a structure."""
+
+    def __init__(self, parts, radius=0.32, cell=0.1, half=AREA, comfort=0.75, tubes=None, bounds=None,
+                 line_margin=None):
         self.bounds = tuple(bounds) if bounds else (half, half)
         half = max(self.bounds)
         self.cell, self.half = cell, half
@@ -223,6 +227,9 @@ class FloorMap:
                 self.chest = np.minimum(self.chest, far)
                 far = (far - CHEST_ROOM).clip(min=0.0)
             self.room = np.minimum(self.room, far)
+        if line_margin is not None:
+            to_line = np.minimum((self.bounds[0] - np.abs(centre))[:, None], (self.bounds[1] - np.abs(centre))[None, :])
+            self.room = np.minimum(self.room, (to_line - line_margin).clip(min=0.0))
         self.free = self.room > radius
         if min(self.bounds) < half:                                    # an oblong area: nothing beyond its side lines
             self.free &= (np.abs(centre)[:, None] <= self.bounds[0] + 1e-9) & (np.abs(centre)[None, :] <= self.bounds[1] + 1e-9)
