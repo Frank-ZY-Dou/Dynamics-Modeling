@@ -17,7 +17,7 @@ motion data see [`NOTICE`](../NOTICE).
 | [Chase Tag Championship Final: Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw) (video, 2017-02-01) | frames at 4, 8, 22, 47.5 and 84 s | `wct2016` |
 | [WCT 2 - Best Chase Compilation](https://www.youtube.com/watch?v=JQD8VCk1YMY) (video, 2017-07-30) | frames at 45 and 110 s | `wct2017` |
 | [WCT 2 - Match 2 - Blacklist v Super Hunters](https://www.youtube.com/watch?v=B7enw5abAxQ) (video, 2018-02-17) | frames at 15 and 195 s | `wct2017` |
-| [WCT - The Blacklist Flight Club - Volume 2](https://www.youtube.com/watch?v=7OFLmqmeDPQ) (video, 2018-03-23) | low view at 4.5, 7.5, 15.5 and 151.5 s for the fit, 62.5 s held out for validation | `flight2018` |
+| [WCT - The Blacklist Flight Club - Volume 2](https://www.youtube.com/watch?v=7OFLmqmeDPQ) (video, 2018-03-23) | low view at 4.5, 7.5, 15.5 and 151.5 s for the fit, 62.5 and 38.5 s held out for validation | `flight2018` |
 | [WCT 2 - Match 3 - UGen v Fluidity](https://www.youtube.com/watch?v=NNWmfR43i_A) (video, 2018-03-29) | a frame at 50 s | `wct2017` |
 | [WCT 2 - Match 4 - Super Hunters v PK Monsters](https://www.youtube.com/watch?v=D28gAjgfK3s) (video, 2018-08-26) | frames at 15 and 85 s | `wct2017` |
 | [WCT 4 - Best Chase Competition](https://www.youtube.com/watch?v=DYREcoSsHkc) (video, 2020-01-08) | frames at 7.5, 27.5 and 157.5 s | `quad12` |
@@ -51,7 +51,7 @@ motion data see [`NOTICE`](../NOTICE).
 
 | material | what was read | used for |
 |---|---|---|
-| [LCI : Le jeu du chat version sport extrême BLACKLIST PARKOUR WORLD CHASE TAG](https://www.youtube.com/watch?v=Tjr6Ow0-TDg) (video, 2018-03-20) | overhead views at 67.5, 69.0, 71.5, 72.3, 74.0 and 76.0 s for the fit, 73.0 s held out for validation | `flight2018` |
+| [LCI : Le jeu du chat version sport extrême BLACKLIST PARKOUR WORLD CHASE TAG](https://www.youtube.com/watch?v=Tjr6Ow0-TDg) (video, 2018-03-20) | overhead views at 67.5, 69.0, 71.5, 72.3, 74.0 and 76.0 s for the fit, 73.0 and 68.2 s held out for validation | `flight2018` |
 
 ## Kho Kho World Cup India 2025
 

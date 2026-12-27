@@ -6,17 +6,19 @@ the course carry the words CHAT and ARCADES. The long beam with the short crossp
 is between them. The shots from high up look across the CHAT platform. The rings of
 light, spectators and television graphics are outside the model.
 
-| Source | Pixels | Fit frames in seconds | Held out before measurement |
+| Source | Pixels | Fit frames in seconds | Check frames in seconds |
 |---|---|---|---|
-| [World Chase Tag, The Blacklist Flight Club, Volume 2](https://www.youtube.com/watch?v=7OFLmqmeDPQ) | 1920 × 1080 | A 151.5, B 4.5, C 15.5, D 7.5 | [G 62.5](https://youtu.be/7OFLmqmeDPQ?t=62) |
-| [BlackList Parkour, LCI report](https://www.youtube.com/watch?v=Tjr6Ow0-TDg) | 1280 × 720 | E 69.0, F 71.5, J 74.0, K 76.0, L 67.5, M 72.3 | [H 73.0](https://youtu.be/Tjr6Ow0-TDg?t=73) |
+| [World Chase Tag, The Blacklist Flight Club, Volume 2](https://www.youtube.com/watch?v=7OFLmqmeDPQ) | 1920 × 1080 | A 151.5, B 4.5, C 15.5, D 7.5 | [G 62.5](https://youtu.be/7OFLmqmeDPQ?t=62), [N 38.5](https://youtu.be/7OFLmqmeDPQ?t=38) |
+| [BlackList Parkour, LCI report](https://www.youtube.com/watch?v=Tjr6Ow0-TDg) | 1280 × 720 | E 69.0, F 71.5, J 74.0, K 76.0, L 67.5, M 72.3 | [H 73.0](https://youtu.be/Tjr6Ow0-TDg?t=73), [P 68.2](https://youtu.be/Tjr6Ow0-TDg?t=68) |
 
 Times run from the start of each upload. Use the first frame at or after the given time,
 at the original video size, including the broadcast graphics. A, C and D share a low camera position.
 With B tied to the same position the near rail misses by 48 px. Fitting B separately
 moves its camera centre about 26 cm and brings its worst miss down to 25 px.
 The overhead camera moves and each shot has its own position.
-The two checks come from the same cameras and test the fit on other frames.
+G and H were reserved before measurement. After freezing the geometry we read
+two more frames, N and P. All four test other instants from the same two recordings.
+P is only 0.7 s after L. It gives little independent evidence about camera position.
 
 The centre of the stem of the middle T is the origin while fitting. Positive y runs towards
 the ARCADES platform. Positive x runs to the right when facing that way. No dimensioned plan
@@ -57,6 +59,14 @@ in the same frame and predicted the omitted point with the geometry frozen.
 |---|---:|---:|---:|---:|---:|
 | G | 24 | 12.1 px | 22.1 px | 4.1 cm | 13.3 cm |
 | H | 23 | 8.3 px | 21.1 px | 5.7 cm | 17.1 cm |
+| N | 24 | 7.6 px | 21.7 px | 3.3 cm | 7.7 cm |
+| P | 13 | 11.4 px | 58.8 px | 5.8 cm | 24.0 cm |
+
+The largest miss is the high front joint on the right of the CHAT frame in P.
+With that joint omitted, its predicted pixel is (591, 190) against (544, 155)
+read from the frame. The TV panel hides the near ends of two boards. With only
+12 other points to place the camera, this view gives a weak check on that rail.
+We retained the reading and left the geometry unchanged.
 
 The centimetres convert image residuals using fitted focal length and range.
 A uniform scale change leaves all pixel predictions unchanged. An independently

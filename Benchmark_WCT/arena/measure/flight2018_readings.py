@@ -1,7 +1,7 @@
 """Blacklist Flight Club, 2018. See flight2018.md for the scale and landmarks.
 
-https://www.youtube.com/watch?v=7OFLmqmeDPQ   A 151.5, B 4.5, C 15.5, D 7.5 s. Check G 62.5 s.
-https://www.youtube.com/watch?v=Tjr6Ow0-TDg   E 69, F 71.5, J 74, K 76, L 67.5, M 72.3 s. Check H 73 s.
+https://www.youtube.com/watch?v=7OFLmqmeDPQ   A 151.5, B 4.5, C 15.5, D 7.5 s. Checks G 62.5 and N 38.5 s.
+https://www.youtube.com/watch?v=Tjr6Ow0-TDg   E 69, F 71.5, J 74, K 76, L 67.5, M 72.3 s. Checks H 73 and P 68.2 s.
 """
 
 PIXEL = 6
@@ -10,14 +10,15 @@ SIZE, CAMERAS, START, ROLL = {}, {}, {}, {}
 FIXED = {"spine.depth": 2.44}
 BOARDS = {}
 READINGS, CHECKS = [], []
+HELD_OUT = {"G", "H", "N", "P"}
 
 
 def camera(view, yaw, pitch, focal):
-    low = view in "ABCDG"
+    low = view in "ABCDGN"
     SIZE[view] = (1920, 1080) if low else (1280, 720)
     # A, C and D agree on a camera position. B looks farther west from a different place.
     station = "bl"
-    if not low or view in ("B", "G"):
+    if view not in ("A", "C", "D"):
         station = view
     names = tuple(station + "." + k for k in ("x", "y", "z"))
     names += tuple(view + "." + k for k in ("yaw", "pitch", "roll", "focal"))
@@ -47,7 +48,7 @@ def board(part, x, y, width, depth, top):
 
 
 def corners(view, part, sw=None, se=None, ne=None, nw=None, *, feet=False):
-    rows = CHECKS if view in "GH" else READINGS
+    rows = CHECKS if view in HELD_OUT else READINGS
     for (a, b), pixel in zip(((-1, -1), (1, -1), (1, 1), (-1, 1)), (sw, se, ne, nw)):
         if pixel is not None:
             rows.append((view, part, a, b, "0" if feet else part + ".top", *pixel))
@@ -132,7 +133,7 @@ corners("D", "bridge", (1152, 559), (1264, 573))
 
 def joint(x, y, z, **pixels):
     for view, (u, v) in pixels.items():
-        rows = CHECKS if view in "GH" else READINGS
+        rows = CHECKS if view in HELD_OUT else READINGS
         rows.append((view, x, y, z, u, v))
 
 
@@ -240,3 +241,33 @@ corners("H", "bridge", (530, 146), (576, 133), (464, 78), (425, 89))
 joint("high.left", "high.front", "high.z", H=(709, 121))
 joint("high.right", "high.front", "high.z", H=(939, 66))
 joint("chat.right", "chat.front", "chat.high", H=(318, 284))
+
+# Two additional checks selected after freezing the reconstruction. These
+# are new instants in the same recordings, not two new camera stations.
+camera("N", -0.94, 0.25, 1610)
+corners("N", "spine", se=(461, 628))
+corners("N", "cross", sw=(494, 428), nw=(563, 413))
+corners("N", "east", (776, 799), (880, 859), (1547, 590), (1446, 562))
+corners("N", "east", ne=(1504, 917), nw=(1398, 872), feet=True)
+corners("N", "north", (1280, 484), (1741, 591), (1879, 532))
+corners("N", "north", se=(1716, 755), ne=(1861, 662), feet=True)
+corners("N", "south", ne=(575, 533))
+corners("N", "bridge", se=(1287, 405))
+corners("N", "west", se=(895, 214), ne=(945, 210))
+corners("N", "rear", sw=(909, 177))
+joint("high.left", "high.front", "high.z", N=(331, 106))
+joint("high.right", "high.front", "high.z", N=(648, 103))
+joint("high.right", "high.back", "high.z", N=(1506, 86))
+joint("cage.right", "cage.front", "cage.low", N=(1748, 405))
+joint("chat.right", "chat.front", "chat.high", N=(111, 197))
+
+# The TV panel covers the near ends of the spine and south deck.
+camera("P", 0.15, 0.47, 1300)
+corners("P", "spine", ne=(965, 235), nw=(900, 241))
+corners("P", "cross", (602, 317), (942, 325), (927, 301), (606, 291))
+corners("P", "south", ne=(618, 388), nw=(213, 401))
+joint("ramp.left", "ramp.foot", "ramp.low", P=(400, 249))
+joint("ramp.right", "ramp.foot", "ramp.low", P=(462, 246))
+joint("chat.left", "chat.back", "chat.low", P=(159, 264))
+joint("chat.right", "chat.back", "chat.low", P=(637, 244))
+joint("chat.right", "chat.front", "chat.high", P=(544, 155))

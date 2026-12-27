@@ -108,9 +108,9 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="wct2017c"></a>World Chase Tag (2017c) *WCT 2 - Best Chase Compilation* [Video] 30 July. Available at: [youtube.com/watch?v=JQD8VCk1YMY](https://www.youtube.com/watch?v=JQD8VCk1YMY).<br><sub>Used for the arena of 2017.</sub>
 
-<a id="flight2018tv"></a>BlackList Parkour (2018) *LCI – Le jeu du chat version sport extrême* [Video] 20 March. Available at [youtube.com/watch?v=Tjr6Ow0-TDg](https://www.youtube.com/watch?v=Tjr6Ow0-TDg).<br><sub>Blacklist Flight Club, overhead view. Fit at 67.5, 69.0, 71.5, 72.3, 74.0 and 76.0 s. Check at 73.0 s.</sub>
+<a id="flight2018tv"></a>BlackList Parkour (2018) *LCI – Le jeu du chat version sport extrême* [Video] 20 March. Available at [youtube.com/watch?v=Tjr6Ow0-TDg](https://www.youtube.com/watch?v=Tjr6Ow0-TDg).<br><sub>Blacklist Flight Club, overhead view. Fit at 67.5, 69.0, 71.5, 72.3, 74.0 and 76.0 s. Checks at 73.0 and 68.2 s.</sub>
 
-<a id="flight2018wct"></a>World Chase Tag (2018) *WCT - The Blacklist Flight Club - Volume 2* [Video] 23 March. Available at [youtube.com/watch?v=7OFLmqmeDPQ](https://www.youtube.com/watch?v=7OFLmqmeDPQ).<br><sub>Blacklist Flight Club, low view. Fit at 4.5, 7.5, 15.5 and 151.5 s. Check at 62.5 s. [Readings and method](../arena/measure/flight2018.md).</sub>
+<a id="flight2018wct"></a>World Chase Tag (2018) *WCT - The Blacklist Flight Club - Volume 2* [Video] 23 March. Available at [youtube.com/watch?v=7OFLmqmeDPQ](https://www.youtube.com/watch?v=7OFLmqmeDPQ).<br><sub>Blacklist Flight Club, low view. Fit at 4.5, 7.5, 15.5 and 151.5 s. Checks at 62.5 and 38.5 s. [Readings and method](../arena/measure/flight2018.md).</sub>
 
 <a id="wct2018a"></a>World Chase Tag (2018a) *WCT 2 - Match 2 - Blacklist v Super Hunters* [Video] 17 February. Available at: [youtube.com/watch?v=B7enw5abAxQ](https://www.youtube.com/watch?v=B7enw5abAxQ).<br><sub>Used for the arena of 2017.</sub>
 
