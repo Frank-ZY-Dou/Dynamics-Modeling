@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
 """Generate Blacklist Flight Club from the fit documented in measure/flight2018.md.
 
-FIT uses multiple viewpoints. ONE uses a single camera position.
-LOOSE marks the perimeter placed
-after the fit. EST denotes construction details and simulator conventions.
+FIT uses multiple viewpoints. LOOSE marks the perimeter placed after the fit. EST denotes construction details and simulator conventions.
 """
 import argparse
 import json
@@ -50,7 +48,7 @@ def board(world, name, x, y, width, depth, south, north):
 def structures(body):
     # The fit uses the middle T as origin. Only the simulator needs a centred floor.
     world = ET.SubElement(body, "body", name="equipment", pos=numbers(-V["floor.x"], -V["floor.y"], 0))
-    world.append(ET.Comment(" FIT level boards except the ONE east beam, scaled from its feet. EST thickness, rims and inset legs. "))
+    world.append(ET.Comment(" FIT level boards. The eastern beam also has feet in J and M. EST thickness, rims and inset legs. "))
     for name, keys in BOARDS.items():
         if name == "floor":
             continue
@@ -78,7 +76,7 @@ def structures(body):
         tube(world, "ramp_heel_" + end, (x, s, low - T - R), (x, V["chat.back"], V["chat.low"]))
         tube(world, "ramp_head_" + end, (x, n, high - T - R), (x, V["west.y"], high - T - R))
 
-    world.append(ET.Comment(" FIT rail joints. ONE back of east frame shares its height and width with the front. EST connections and feet. "))
+    world.append(ET.Comment(" FIT rail joints. Back and front of the east frame share a height and width. EST connections and feet. "))
     for name, front, back in (("chat", "high", "low"), ("cage", "low", "high"), ("high", "z", "z")):
         w, e, s, n, zs, zn = (V[name + "." + k] for k in ("left", "right", "front", "back", front, back))
         tube(world, name + "_front", (w, s, zs), (e, s, zs))
@@ -151,7 +149,7 @@ def document(walls):
     return ET.tostring(root, encoding="unicode") + "\n"
 
 
-EVADERS = [(-1.5, 0), (-.5, 0), (.5, .5), (1, 1), (.5, 2), (.5, 3), (-1, 3.5), (-1.5, 3.5)]
+EVADERS = [(-1.5, 0), (-.5, 0), (.5, .5), (.5, 1.5), (.5, 2.75), (.75, -3.35), (3, -3.45), (-3.65, 2.25)]
 
 
 if __name__ == "__main__":

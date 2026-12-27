@@ -2,6 +2,7 @@
 
     python arena/verify_flight2018.py
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -22,10 +23,14 @@ def verify(path):
     mujoco.mj_forward(model, data)
     parts, tubes = terrain.arena(model)
     bounds = terrain.extent(model)
-    assert np.allclose(bounds, (4.163, 4.102), atol=.001)
+    values = json.loads((HERE / "measure" / "flight2018_readings.fit.json").read_text())["values"]
+    expected = (values["floor.width"] / 2, values["floor.depth"] / 2)
+    # terrain.extent rounds the line coordinates to millimetres.
+    assert np.allclose(bounds, expected, rtol=0, atol=.00051), (bounds, expected)
     assert model.geom("floor").type == mujoco.mjtGeom.mjGEOM_PLANE
-    for side in ("east", "west", "north", "south"):
+    for side, direction in (("east", (1, 0)), ("west", (-1, 0)), ("north", (0, 1)), ("south", (0, -1))):
         line = model.geom("line_" + side)
+        assert np.allclose(line.pos[:2], np.multiply(expected, direction), rtol=0, atol=1e-5), side
         assert line.group == 2 and not line.contype and not line.conaffinity
     walls = {name for name in parts if name.startswith("wall_")}
     assert walls == ({"wall_n", "wall_s", "wall_e", "wall_w"} if path.stem.endswith("_walls") else set())
