@@ -2,6 +2,7 @@
 """Which parts of a fitted arena are least certain, and which pictures measured them?
 
     python arena/measure/suggest.py arena/measure/flight2018_readings.py --top 5
+    python arena/measure/suggest.py arena/measure/flight2018_readings.py --next --top 5
 
 Read the fit beside the readings. Report the largest formal error of a length or
 coordinate per name prefix. A turn, a fraction along a tube and a focal length
@@ -12,6 +13,8 @@ import json
 import math
 from collections import defaultdict
 from pathlib import Path
+
+import numpy as np
 
 from views import Problem, load, offset, options
 
@@ -67,6 +70,75 @@ def measured_in(data, readings):
     return pictures
 
 
+def covariance(fit):
+    """Joint covariance in the scaled coordinates of Problem.derivative."""
+    rows, gap, along = fit.initial_gaps(fit.start)
+    # As in the last stage of views.py, reduce the weight beyond 2.5 errors.
+    weight = 1 / np.maximum(fit.errors_of(rows), np.linalg.norm(gap, axis=1) / 2.5)
+    roll = np.array([fit.index[n] for n in fit.rolls], int)
+    rolls = np.array([fit.roll.get(n, 0.03) for n in fit.rolls])
+    jac = fit.derivative(rows, along, weight, roll, rolls)
+    _, size, axes = np.linalg.svd(jac, full_matrices=False)
+    if len(size) < len(fit.names) or not len(size) or size[-1] <= 1e-5 * size[0]:
+        raise ValueError("the joint fit has unconstrained directions. Check its scale, cameras and readings")
+    return (axes.T / size ** 2) @ axes
+
+
+def choose(cov, jac, scale, count):
+    """Greedy reduction of the sum of variances in metres squared.
+    Each pair of rows of jac is one proposed pixel, divided by its reading error.
+    Zero entries of scale keep cameras and angles in the update but out of the sum.
+    """
+    initial = np.diag(cov) @ (scale ** 2)
+    if initial <= 0:
+        return
+    used = np.zeros(len(jac), bool)
+    for _ in range(min(count, len(jac))):
+        # The covariance after reading J is C - B.T (I + J B.T)^-1 B, with B = J C.
+        # Only a two by two system per candidate. The trace drop is a squared norm.
+        cross = (jac.reshape(-1, len(cov)) @ cov).reshape(jac.shape)
+        small = np.eye(2) + cross @ jac.transpose(0, 2, 1)
+        change = np.linalg.solve(np.linalg.cholesky(small), cross)
+        gain = np.square(change * scale).sum(axis=(1, 2))
+        gain[used] = 0
+        best = int(np.argmax(gain))
+        if gain[best] <= 0:
+            break
+        yield best, gain[best] / initial
+        used[best] = True
+        cov = cov - change[best].T @ change[best]
+
+
+def recommend(data, readings, values, proposals, count):
+    """Linearize both the fit and the proposed observations at the saved values."""
+    if not proposals:
+        return
+    fitted = problem(data, readings, values)
+    trial = problem(data, proposals, values)
+    rows = trial.rows(trial.start)
+    unit = trial.derivative(rows, np.zeros_like(trial.pixels), 1 / trial.errors_of(rows),
+                            np.array([], int), np.array([]))
+    # A candidate need only use some of the names of the joint fit.
+    jac = np.zeros((len(rows), 2, len(fitted.names)))
+    jac[:, :, [fitted.index[n] for n in trial.names]] = unit.reshape(len(rows), 2, -1)
+    lengths_in_fit = measured_in(data, readings)
+    scale = fitted.scale * [name in lengths_in_fit for name in fitted.names]
+    for i, gain in choose(covariance(fitted), jac, scale, count):
+        yield trial.readings[i], gain
+
+
+def show_next(data, values, top):
+    proposed = candidates(data, data.READINGS, values)
+    chosen = list(recommend(data, data.READINGS, values, proposed, top))
+    if not chosen:
+        print("No further named points to suggest in the fitting pictures.")
+        return
+    print("Check visibility before reading. Pixels are predictions. Gain is a share of the initial summed variance.")
+    print("picture  predicted pixel     gain  landmark")
+    for (picture, *point, u, v), gain in chosen:
+        print(f"{picture:<9}({u:6.1f}, {v:6.1f})  {gain:7.3%}  {', '.join(map(str, point))}")
+
+
 def ranked(pictures, fit):
     """One row per part. A shared dimension keeps its own name and all its views."""
     parts = defaultdict(list)
@@ -80,7 +152,7 @@ def ranked(pictures, fit):
     return sorted((min(names, key=order) for names in parts.values()), key=order)
 
 
-def report(data, fit, top):
+def report(data, fit, top, next_points=False):
     loose = getattr(data, "LOOSE", [])
     if len(data.READINGS) != fit["readings"] or len(loose) != fit.get("loose_readings", 0):
         raise ValueError("reading counts differ from the saved fit")
@@ -99,6 +171,9 @@ def report(data, fit, top):
         if not math.isfinite(value) or not math.isfinite(error) or error < 0:
             raise ValueError(f"invalid value or formal error for {name}")
 
+    if next_points:
+        return show_next(data, fit["values"], top)
+
     for title, pictures in (("Joint fit", joint), ("Placed afterwards with the first fit held", later)):
         if not pictures:
             continue
@@ -113,13 +188,14 @@ def report(data, fit, top):
 def main():
     parser = argparse.ArgumentParser(description="Show which parts of a fitted arena to check first.")
     parser.add_argument("readings", type=Path, help="the NAME_readings.py used by views.py")
-    parser.add_argument("--top", type=int, default=10, help="parts per fit to show (default: 10)")
+    parser.add_argument("--top", type=int, default=10, help="parts per fit or proposed readings to show (default: 10)")
+    parser.add_argument("--next", action="store_true", help="rank new observations of known points in the fitting pictures")
     args = parser.parse_args()
     if args.top < 1:
         parser.error("--top must be positive")
     try:
         fit = json.loads(args.readings.with_suffix(".fit.json").read_text())
-        report(load(args.readings), fit, args.top)
+        report(load(args.readings), fit, args.top, args.next)
     except (OSError, KeyError, ValueError, TypeError) as error:
         parser.error(f"{error}. Check the readings and run views.py to refresh their fit.")
 
