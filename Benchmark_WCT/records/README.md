@@ -23,6 +23,7 @@
 | `cerebellum_league_quad12/` | cerebellums, in version 4 of the 12 m Quad | the games of the league in that arena that are not in `cerebellums_fixed_rules_quad12/`, whole | 288 |
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
 | `cerebellums_fixed_rules_quad12/` | cerebellums, in version 4 of the 12 m Quad | the same three, the same way | 48 |
+| `platforms_vs_cerebellums/` | cerebellums, in version 4 of the 12 m Quad | `platforms`, `moves-robust-s2` and `walls-clean-s4`, the same way | 48 |
 | `cerebellums_fixed_rules_quad8/` | cerebellums, in the 8 m Quad | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_wct2017/` | cerebellums, in the WCT 2 arena of 2017 | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_wct2021/` | cerebellums, in the WCT garden arena of 2021 | the same three, the same way | 48 |
@@ -50,7 +51,7 @@
 | `exam_fresh/` | brains, in version 4 of the 12 m Quad | a folder `<BRAIN>_vs_rules/` for every brain that has taken the exam again from 16 starts that the board does not use, the same settings | 32 each |
 | `exam_fresh/mpc_vs_qwen4/` | brains, in version 4 of the 12 m Quad | the MPC brain and Qwen4-35B-A3B against each other from the same 16 starts, both on `moves-robust-s2`; Qwen4 with the settings of its exam. An additional match, not a cell of the board | 32 |
 | `human_scale_fresh/` | cerebellums, measured by people, in version 4 of the 12 m Quad | the same three, and four people for scale, from 8 such starts: outcomes only | 1,680 |
-| `human_scale/` | cerebellums, measured by people, in five of World Chase Tag's arenas | the seven cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 13,200 |
+| `human_scale/` | cerebellums, measured by people, in five of World Chase Tag's arenas | the eight cerebellums under the fixed rules, and four people for scale, each against a stand-in for an athlete at 15 speeds in both roles (`benchmark/human_scale.py`): outcomes only, one line a game; every game can be played again | 14,400 |
 | `human_scale_brains/` | brains, measured by people, in version 4 of the 12 m Quad | GPT-6.3 Astra (Codex), Gemini 4 Neon, Qwen3.8-27B, Gemma 4 26B A4B, Qwen4-35B-A3B, Claude Sonnet 5.5, gpt-oss-20b, Inkling 2 Mini, Claude Opus 5.5, Claude Haiku 5.5, Nemotron 3 Nano 30B A3B, the Map-based MPC brain, the MPC brain, the Planner and the fixed rules, all on `moves-robust-s2`, found by search over 4 starting positions (`human_scale.py --search --keep`). Below `quad12/` a folder for every brain holds its games as in the matches: result, decisions with every reply, calls, states | 448 |
 | `human_scale_brains_again/` | brains, the same | Qwen3.8-27B and Qwen4-35B-A3B a second time, on other machines: how far a score moves from run to run | 64 |
 

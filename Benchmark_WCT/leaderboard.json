@@ -398,6 +398,23 @@
     "colour": "#ff6b9a",
     "title": "SONIC"
    }
+  },
+  "wct_platforms": {
+   "name": "`wct_platforms`",
+   "what": "the same network trained further on run-ups that start off the ideal line and on low, thin decks: crosses platforms more often ([model card](policies/wct_platforms/MODEL_CARD.md))",
+   "weights": "[`policies/wct_platforms/`](policies/wct_platforms)",
+   "data": "data/wct_platforms",
+   "policy": "policies/wct_platforms",
+   "spot_turns": true,
+   "play": "platforms",
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "PLT",
+    "maker": "Dechen Gao",
+    "colour": "#8fe3a1",
+    "title": "Platforms"
+   }
   }
  },
  "matches": [
@@ -1298,6 +1315,13 @@
    "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-26",
    "arena": "wct2015"
+  },
+  {
+   "title": "Cerebellum match 14",
+   "records": "records/platforms_vs_cerebellums",
+   "what": "round robin of `wct_platforms` and the two cerebellums trained before it, under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-26",
+   "arena": "quad12"
   }
  ],
  "fresh_starts": {
