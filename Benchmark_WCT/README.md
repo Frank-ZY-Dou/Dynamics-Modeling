@@ -226,7 +226,7 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 - [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)); the Map-based MPC brain, which plans on the floor map of any arena ([#10](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/10)); the cerebellum
   `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)); and `wct_platforms_getup`, trained
-  further to get up after a fall.
+  further to get up after a fall ([#20](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/20)).
 - [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
   ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
 - [Zhengming Yu](https://github.com/Yzmblog): the Blacklist Flight Club arena of 2018, measured from two recordings
