@@ -102,9 +102,10 @@ def main():
     if args.mode == "studio":
         studio(args.scene, scene, target, args.power)
     else:
-        colour = {"court": triple(args.court)} if args.court else {}
+        floor = triple(args.court) if args.court else venue.own_floor(scene.get("field", ""))
+        colour = {"court": floor} if floor else {}
         venue.build_hall(args.fonts, args.power, tuple(scene.get("half", (6.0, 6.0))), lawn=args.lawn, **colour)
-        venue.build_arena(scene["arena"])
+        venue.build_arena(scene["arena"], scene.get("field", ""))
         venue.build_boundary(scene["arena"])
         venue.build_robots(args.scene, scene)
         if args.no_truss and "truss" in bpy.data.objects:

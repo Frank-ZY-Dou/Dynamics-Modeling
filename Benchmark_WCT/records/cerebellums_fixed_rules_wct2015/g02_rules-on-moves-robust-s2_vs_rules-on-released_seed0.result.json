@@ -1,0 +1,111 @@
+{
+ "label": "g02_rules-on-moves-robust-s2_vs_rules-on-released_seed0",
+ "field": "wct",
+ "track": "global",
+ "index": 2,
+ "chaser": "rules-on-moves-robust-s2",
+ "evader": "rules-on-released",
+ "seed": 0,
+ "brief": 2,
+ "arena": "wct_2015_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/wct2015/moves.json",
+   "doors": "data/wct_moves_robust_s2/wct2015/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/wct2015/moves.json",
+   "doors": "data/released_policy/wct2015/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 0,
+  "players": {
+   "chaser": "rules-on-moves-robust-s2",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -8.2,
+   -3.4
+  ],
+  "outcome": "evader fell",
+  "seconds": 4.86,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -10.54,
+    -1.14,
+    0.74
+   ],
+   "evader": [
+    -10.43,
+    -2.54,
+    0.12
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "wall_west"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.77,
+   "evader": 1.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 12.47
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.07
+ },
+ "states_sha256": "f0bd2f3e04ead7e269de18c1eb8b57b15d0d8d6b1fa4830021d4ed39557c29fc"
+}

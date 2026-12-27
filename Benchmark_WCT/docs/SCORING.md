@@ -169,7 +169,7 @@ the same order:
 | `wct_walls_clean_s4` | 8.3 % | 18.2 % | 9.1 % | 17.4 % |
 | Super Visual Mimic's released policy | 0.3 % | -1.9 % | 0.9 % | -2.8 % |
 
-**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So all seven cerebellums have met again, everyone against everyone, on 16 others in each of World Chase Tag's five arenas, 3,360 games: from seed
+**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So all seven cerebellums have met again, everyone against everyone, on 16 others in each of five of World Chase Tag's arenas, 3,360 games: from seed
 1000 on the evader starts anywhere on the floor that has room, drawn by the seed (`--from-seed 1000`). The 46 differences that the exact test calls
 more than chance on the board are all there again. Of the 59 it does not, 36 keep their sign, as one would expect of chance. On the human scale
 in the 12 m Quad our two cerebellums, 10.8 % and 5.7 % on the board's starts, are level on fresh ones, 6.7 % and 6.9 %: which of the two is

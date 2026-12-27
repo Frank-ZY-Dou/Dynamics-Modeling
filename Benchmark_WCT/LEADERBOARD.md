@@ -243,9 +243,12 @@ Every arena is a real one, today's or a past event's: its measures are those of 
 |---|---|---|---|
 | **WCT Quad** | `quad12` | the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m; version 4 of its model. The Frontline closes the south to a robot that only walks, so the chaser starts on the floor behind it | [World Chase Tag's specification](https://www.worldchasetag.com/quad), the drawings of an installed arena and, for the Sisters, broadcast frames of WCT 4; every number is traced in [`arena/README.md`](arena/README.md) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad), [2020](docs/REFERENCES.md#wct2020)) |
 | **WCT 8 m Quad** | `quad8` | World Chase Tag's small arena, the Compact Quad: 8.1 x 8.1 m; two caged platforms and two frames of long boards, joined into a ring by four beams at about 1.15 m. It is built to be vaulted: a walking robot stays outside the ring, on the floor along its west and south | [World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad); [American Parkour, 2023](docs/REFERENCES.md#apk2023)) |
+| **WCT 7 Quad, 2026** | `wct2026` | the 12 m Quad as it stood at World Chase Tag's world championship WCT 7 (Evry-Courcouronnes near Paris, June 2026): the layout of `quad12` board for board, in the measures of that event, inside its sloping bank. Two rails along the east tower close the east of the arena to a robot that only walks | World Chase Tag's broadcast ([WCT7 Open Semi-Final](https://www.youtube.com/watch?v=6evVY388P6k)), 3,043 readings in 22 frames from above and from all sides, boards good to about 1 cm in the arena's own scale, which is good to 3 %; two frames kept out of the fit are foretold to 1.5 and 2.1 cm; see [`arena/make_wct2026.py`](arena/make_wct2026.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2026c](docs/REFERENCES.md#wct2026c)) |
 | **WCT Backyard, 2021** | `wct2021` | the garden arena of World Chase Tag's Backyard Flight Club of 2021: 13.0 x 11.6 m, the 12 m Quad's kit in a layout of its own: two square tables, two towers with a sloping board between them, platforms in cages of tubes, a high beam with a ladder of rails, a row of beams along the hedge. Bars and struts between the structures close ways that an athlete steps through; the floor left to a walking robot is one long way round | no drawing is public: measured from World Chase Tag's 4K video of the event ([BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80)), 748 readings in 23 frames, boards good to 2 to 3 cm; two frames kept out of the fit are foretold to 2.6 and 5.9 cm; see [`arena/make_wct2021.py`](arena/make_wct2021.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2021](docs/REFERENCES.md#wct2021)) |
 | **WCT 2 arena, 2017** | `wct2017` | the arena World Chase Tag built for its second championship (York Hall, London, July 2017): 12.4 x 12.4 m, painted boards on scaffold tubes: a front line of beams, tables, two ramps, a high table with two posts of 2 m, a caged platform. Every structure is something to go round, and the floor is in one piece | no drawing is public: measured from World Chase Tag's own videos of the event ([WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and three more), 262 readings in seven frames from two camera positions, good to 0.1 to 0.3 m; see [`arena/make_wct2017.py`](arena/make_wct2017.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2017c](docs/REFERENCES.md#wct2017c), [2018a](docs/REFERENCES.md#wct2018a), [2018b](docs/REFERENCES.md#wct2018b), [2018c](docs/REFERENCES.md#wct2018c)) |
-| **WCT arena, 2016** | `wct2016` | the arena of the first Chase Tag championship ("The Storror Chase Off", Trinity Buoy Wharf, London, December 2016): 13.5 x 13.0 m, dark boards on tube frames: a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms, two ramps. Every structure is something to go round, and the floor is in one piece | World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016](docs/REFERENCES.md#wct2016), [2017a](docs/REFERENCES.md#wct2017a), [2017b](docs/REFERENCES.md#wct2017b)) |
+| **WCT arena, 2016** | `wct2016` | the arena of the first Chase Tag championship ("The Storror Chase Off", Trinity Buoy Wharf, London, December 2016): 13.5 x 13.0 m, dark boards on tube frames: a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms, two ramps. Every structure is something to go round, and the floor is in one piece | World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016b](docs/REFERENCES.md#wct2016), [2017a](docs/REFERENCES.md#wct2017a), [2017b](docs/REFERENCES.md#wct2017b)) |
+| **WCT Meetup 13, 2016** | `meetup13` | the arena of World Chase Tag's Meetup 13 (The Chainstore, London, March 2016): 11.1 x 9.6 m of a gym's rubber floor with five vault boxes joined by single tubes, a six-sided box, benches, a low rail and a tractor's tyre. Its east and its west meet in two gaps of 0.75 m | no drawing is public: measured from World Chase Tag's video of the day ([Meetup 13](https://www.youtube.com/watch?v=QiqztJM3mRA)), 1,213 readings in 29 frames, boxes good to 2 cm; three frames kept out of the fit are foretold to 1.4 to 2.9 cm; see [`arena/make_meetup13.py`](arena/make_meetup13.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016a](docs/REFERENCES.md#wct2016m13)) |
+| **Chainstore, 2015** | `wct2015` | the parkour gym in which World Chase Tag filmed an early form of its game, Ultimate Tag (The Chainstore, London, December 2015): a hall of 20.8 x 11.9 m, open floor with vault boxes and bars in the west, blocks, a platform, stairs, decks and frames of tube in the east | no drawing is public: measured from World Chase Tag's video ([Ultimate Tag at The Chainstore](https://www.youtube.com/watch?v=59zZFmS4Jgw)), 687 readings in 12 frames from nine camera places, parts good to 5 to 10 cm; two frames kept out of the fit are foretold to 3.9 and 4.8 cm; see [`arena/make_wct2015.py`](arena/make_wct2015.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2015](docs/REFERENCES.md#wct2015)) |
 | **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor | the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml) ([Wikipedia, 2026](docs/REFERENCES.md#wikipedia2026)) |
 | **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them | the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml) ([Kho Kho World Cup India 2025, 2024](docs/REFERENCES.md#khokho2024)) |
 | **Parkour park** | `parkour` | Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round | the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml) ([Lappset, no date](docs/REFERENCES.md#lappset)) |
@@ -469,27 +472,27 @@ In every other table the world waits while a brain thinks. Here it does not: bot
 
 **Against each other, 1,000 tokens a second**
 
-| | brain | RUL | GEM | OSS | INK | NEM | MAP | AST | OSS low | SOL | MIN off | INK low | QW4 off | GEM off | NEM off | TER | QW4 | MIN | rating |
+| | brain | RUL | GEM | OSS | INK | NEM | MIN | MAP | AST | OSS low | SOL | MIN off | INK low | QW4 off | GEM off | NEM off | TER | QW4 | rating |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
-| RUL | **Fixed rules** |  | 🟩 +5.2 | 🟩 **+14.9** | 🟩 **+13.0** | 🟩 **+18.8** | 🟥 −4.6 | 🟥 −3.4 | 🟩 **+7.7** | 🟥 −2.5 | 🟩 **+10.8** | 🟩 **+8.5** | 🟩 +6.6 | 🟩 +7.3 | 🟩 **+14.0** | 🟩 +4.2 | 🟩 +8.1 | 🟩 **+15.7** | 0 |
-| GEM | **Gemma 4 26B A4B** | 🟥 −5.2 |  | 🟩 +2.2 | 🟩 +7.4 | · | · | · | · | · | · | · | · | 🟥 −3.7 | · | · | · | · | **−7.3 s**<br><sub>−13.3 to −1.7</sub> |
-| OSS | **gpt-oss-20b** | 🟥 **−14.9** | 🟥 −2.2 |  | 🟩 +4.3 | 🟩 **+5.2** | · | · | 🟥 **−14.0** | · | · | · | · | · | · | · | · | · | **−12.0 s**<br><sub>−16.0 to −7.3</sub> |
-| INK | **Inkling 2 Mini** | 🟥 **−13.0** | 🟥 −7.4 | 🟥 −4.3 |  | 🟩 +4.2 | · | · | · | · | · | 🟥 **−10.1** | · | · | · | · | · | · | **−14.5 s**<br><sub>−20.0 to −8.4</sub> |
-| NEM | **Nemotron 3 Nano 30B A3B** | 🟥 **−18.8** | · | 🟥 **−5.2** | 🟥 −4.2 |  | · | · | · | · | · | · | · | · | 🟥 −7.9 | · | · | · | **−18.2 s**<br><sub>−22.8 to −14.1</sub> |
-| MAP | **Map-based MPC brain** | 🟩 +4.6 | · | · | · | · |  | · | · | · | · | · | · | · | · | · | · | · | not yet |
-| AST | **GPT-6.3 Astra (Codex)** | 🟩 +3.4 | · | · | · | · | · |  | · | · | · | · | · | · | · | · | · | · | not yet |
-| OSS low | **gpt-oss-20b, low effort** | 🟥 **−7.7** | · | 🟩 **+14.0** | · | · | · | · |  | · | · | · | · | · | · | · | · | · | not yet |
-| SOL | **GPT-6.2 Sol (Codex)** | 🟩 +2.5 | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | · | not yet |
-| MIN off | **Ministral 3 14B Reasoning, no thinking** | 🟥 **−10.8** | · | · | · | · | · | · | · | · |  | · | · | · | · | · | · | 🟩 **+12.6** | not yet |
-| INK low | **Inkling 2 Mini, low effort** | 🟥 **−8.5** | · | · | 🟩 **+10.1** | · | · | · | · | · | · |  | · | · | · | · | · | · | not yet |
-| QW4 off | **Qwen4-35B-A3B, no thinking** | 🟥 −6.6 | · | · | · | · | · | · | · | · | · | · |  | · | · | · | 🟩 **+6.9** | · | not yet |
-| GEM off | **Gemma 4 26B A4B, no thinking** | 🟥 −7.3 | 🟩 +3.7 | · | · | · | · | · | · | · | · | · | · |  | · | · | · | · | not yet |
-| NEM off | **Nemotron 3 Nano 30B A3B, no thinking** | 🟥 **−14.0** | · | · | · | 🟩 +7.9 | · | · | · | · | · | · | · | · |  | · | · | · | not yet |
-| TER | **GPT-6.1 Terra (Codex)** | 🟥 −4.2 | · | · | · | · | · | · | · | · | · | · | · | · | · |  | · | · | not yet |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −8.1 | · | · | · | · | · | · | · | · | · | · | 🟥 **−6.9** | · | · | · |  | · | not yet |
-| MIN | **Ministral 3 14B Reasoning** | 🟥 **−15.7** | · | · | · | · | · | · | · | · | 🟥 **−12.6** | · | · | · | · | · | · |  | not yet |
+| RUL | **Fixed rules** |  | 🟩 +5.2 | 🟩 **+14.9** | 🟩 **+13.0** | 🟩 **+18.8** | 🟩 **+15.7** | 🟥 −4.6 | 🟥 −3.4 | 🟩 **+7.7** | 🟥 −2.5 | 🟩 **+10.8** | 🟩 **+8.5** | 🟩 +6.6 | 🟩 +7.3 | 🟩 **+14.0** | 🟩 +4.2 | 🟩 +8.1 | 0 |
+| GEM | **Gemma 4 26B A4B** | 🟥 −5.2 |  | 🟩 +2.2 | 🟩 +7.4 | 🟩 **+10.1** | 🟩 **+8.4** | · | · | · | · | · | · | · | 🟥 −3.7 | · | · | · | **−7.5 s**<br><sub>−11.5 to −3.4</sub> |
+| OSS | **gpt-oss-20b** | 🟥 **−14.9** | 🟥 −2.2 |  | 🟩 +4.3 | 🟩 **+5.2** | 🟩 +4.5 | · | · | 🟥 **−14.0** | · | · | · | · | · | · | · | · | **−11.8 s**<br><sub>−15.0 to −8.1</sub> |
+| INK | **Inkling 2 Mini** | 🟥 **−13.0** | 🟥 −7.4 | 🟥 −4.3 |  | 🟩 +4.2 | 🟩 +7.5 | · | · | · | · | · | 🟥 **−10.1** | · | · | · | · | · | **−13.5 s**<br><sub>−17.9 to −8.5</sub> |
+| NEM | **Nemotron 3 Nano 30B A3B** | 🟥 **−18.8** | 🟥 **−10.1** | 🟥 **−5.2** | 🟥 −4.2 |  | 🟩 +3.3 | · | · | · | · | · | · | · | · | 🟥 −7.9 | · | · | **−17.1 s**<br><sub>−20.7 to −12.8</sub> |
+| MIN | **Ministral 3 14B Reasoning** | 🟥 **−15.7** | 🟥 **−8.4** | 🟥 −4.5 | 🟥 −7.5 | 🟥 −3.3 |  | · | · | · | · | 🟥 **−12.6** | · | · | · | · | · | · | **−17.8 s**<br><sub>−22.9 to −11.6</sub> |
+| MAP | **Map-based MPC brain** | 🟩 +4.6 | · | · | · | · | · |  | · | · | · | · | · | · | · | · | · | · | not yet |
+| AST | **GPT-6.3 Astra (Codex)** | 🟩 +3.4 | · | · | · | · | · | · |  | · | · | · | · | · | · | · | · | · | not yet |
+| OSS low | **gpt-oss-20b, low effort** | 🟥 **−7.7** | · | 🟩 **+14.0** | · | · | · | · | · |  | · | · | · | · | · | · | · | · | not yet |
+| SOL | **GPT-6.2 Sol (Codex)** | 🟩 +2.5 | · | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | not yet |
+| MIN off | **Ministral 3 14B Reasoning, no thinking** | 🟥 **−10.8** | · | · | · | · | 🟩 **+12.6** | · | · | · | · |  | · | · | · | · | · | · | not yet |
+| INK low | **Inkling 2 Mini, low effort** | 🟥 **−8.5** | · | · | 🟩 **+10.1** | · | · | · | · | · | · | · |  | · | · | · | · | · | not yet |
+| QW4 off | **Qwen4-35B-A3B, no thinking** | 🟥 −6.6 | · | · | · | · | · | · | · | · | · | · | · |  | · | · | · | 🟩 **+6.9** | not yet |
+| GEM off | **Gemma 4 26B A4B, no thinking** | 🟥 −7.3 | 🟩 +3.7 | · | · | · | · | · | · | · | · | · | · | · |  | · | · | · | not yet |
+| NEM off | **Nemotron 3 Nano 30B A3B, no thinking** | 🟥 **−14.0** | · | · | · | 🟩 +7.9 | · | · | · | · | · | · | · | · | · |  | · | · | not yet |
+| TER | **GPT-6.1 Terra (Codex)** | 🟥 −4.2 | · | · | · | · | · | · | · | · | · | · | · | · | · | · |  | · | not yet |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −8.1 | · | · | · | · | · | · | · | · | · | · | · | 🟥 **−6.9** | · | · | · |  | not yet |
 
-Row against column, 16 chases a pair: how many seconds longer the brain of the row stayed free than it let the other, both paying for their tokens at the same rate. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05; ·: not played yet. Rating: seconds stronger than the fixed rules, once a brain has met 3 others. Records: [`records/clock1000/gemma4_vs_gemma4-off`](records/clock1000/gemma4_vs_gemma4-off), [`records/clock1000/gptoss_vs_gptoss-low`](records/clock1000/gptoss_vs_gptoss-low), [`records/clock1000/inkling2_vs_inkling2-low`](records/clock1000/inkling2_vs_inkling2-low), [`records/clock1000/ministral3_vs_ministral3-off`](records/clock1000/ministral3_vs_ministral3-off), [`records/clock1000/nemotron3_vs_nemotron3-off`](records/clock1000/nemotron3_vs_nemotron3-off), [`records/clock1000/qwen4_vs_qwen4-off`](records/clock1000/qwen4_vs_qwen4-off), [`records/clock1000/gemma4_vs_gptoss`](records/clock1000/gemma4_vs_gptoss), [`records/clock1000/gemma4_vs_inkling2`](records/clock1000/gemma4_vs_inkling2), [`records/clock1000/gptoss_vs_inkling2`](records/clock1000/gptoss_vs_inkling2), [`records/clock1000/gptoss_vs_nemotron3`](records/clock1000/gptoss_vs_nemotron3), [`records/clock1000/inkling2_vs_nemotron3`](records/clock1000/inkling2_vs_nemotron3).
+Row against column, 16 chases a pair: how many seconds longer the brain of the row stayed free than it let the other, both paying for their tokens at the same rate. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05; ·: not played yet. Rating: seconds stronger than the fixed rules, once a brain has met 3 others. Records: [`records/clock1000/gemma4_vs_gemma4-off`](records/clock1000/gemma4_vs_gemma4-off), [`records/clock1000/gptoss_vs_gptoss-low`](records/clock1000/gptoss_vs_gptoss-low), [`records/clock1000/inkling2_vs_inkling2-low`](records/clock1000/inkling2_vs_inkling2-low), [`records/clock1000/ministral3_vs_ministral3-off`](records/clock1000/ministral3_vs_ministral3-off), [`records/clock1000/nemotron3_vs_nemotron3-off`](records/clock1000/nemotron3_vs_nemotron3-off), [`records/clock1000/qwen4_vs_qwen4-off`](records/clock1000/qwen4_vs_qwen4-off), [`records/clock1000/gemma4_vs_gptoss`](records/clock1000/gemma4_vs_gptoss), [`records/clock1000/gemma4_vs_inkling2`](records/clock1000/gemma4_vs_inkling2), [`records/clock1000/gemma4_vs_ministral3`](records/clock1000/gemma4_vs_ministral3), [`records/clock1000/gemma4_vs_nemotron3`](records/clock1000/gemma4_vs_nemotron3), [`records/clock1000/gptoss_vs_inkling2`](records/clock1000/gptoss_vs_inkling2), [`records/clock1000/gptoss_vs_nemotron3`](records/clock1000/gptoss_vs_nemotron3), [`records/clock1000/inkling2_vs_nemotron3`](records/clock1000/inkling2_vs_nemotron3), [`records/clock1000/ministral3_vs_gptoss`](records/clock1000/ministral3_vs_gptoss), [`records/clock1000/ministral3_vs_inkling2`](records/clock1000/ministral3_vs_inkling2), [`records/clock1000/ministral3_vs_nemotron3`](records/clock1000/ministral3_vs_nemotron3).
 
 ### Reference match against the fixed rules: track Onboard RGB camera
 
@@ -584,6 +587,18 @@ The same in the arena **WCT 8 m Quad** (`--arena quad8`):
 | **PHP student** | 55 / 5 of 64 | 6 / 26 of 64 | 0 of 13 |
 | **SONIC** | 60 / 0 of 64 | 61 / 0 of 64 | 0 of 12 |
 
+The same in the arena **WCT 7 Quad, 2026** (`--arena wct2026`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 51 / 5 of 64 | 32 / 26 of 64 | 0 of 9 |
+| **`wct_walls_clean_s4`** | 50 / 3 of 64 | 55 / 3 of 64 | 0 of 7 |
+| **Super Visual Mimic, released policy** | 40 / 18 of 64 | 4 / 45 of 64 | 0 of 6 |
+| **GR00T decoupled** | 64 / 0 of 64 | 64 / 0 of 64 | 0 of 1 |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
+| **SONIC** | – | – | – |
+
 The same in the arena **WCT Backyard, 2021** (`--arena wct2021`):
 
 | cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
@@ -619,6 +634,30 @@ The same in the arena **WCT arena, 2016** (`--arena wct2016`):
 | **Holosoma FastSAC** | 18 / 0 of 64 | 18 / 0 of 64 | – |
 | **PHP student** | 24 / 1 of 64 | 29 / 3 of 64 | 0 of 11 |
 | **SONIC** | 30 / 0 of 64 | 32 / 0 of 64 | 0 of 5 |
+
+The same in the arena **WCT Meetup 13, 2016** (`--arena meetup13`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 43 / 2 of 64 | 47 / 1 of 64 | 0 of 6 |
+| **`wct_walls_clean_s4`** | 37 / 4 of 64 | 37 / 3 of 64 | 0 of 5 |
+| **Super Visual Mimic, released policy** | 26 / 34 of 64 | 17 / 45 of 64 | 0 of 5 |
+| **GR00T decoupled** | 39 / 1 of 64 | 44 / 1 of 64 | 0 of 4 |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
+| **SONIC** | – | – | – |
+
+The same in the arena **Chainstore, 2015** (`--arena wct2015`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 49 / 3 of 64 | 49 / 4 of 64 | 0 of 2 |
+| **`wct_walls_clean_s4`** | 55 / 0 of 64 | 55 / 0 of 64 | 0 of 4 |
+| **Super Visual Mimic, released policy** | 20 / 41 of 64 | 16 / 45 of 64 | 0 of 2 |
+| **GR00T decoupled** | 40 / 0 of 64 | 40 / 0 of 64 | 0 of 1 |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
+| **SONIC** | – | – | – |
 
 The same in the arena **Kabaddi court** (`--arena kabaddi`):
 
@@ -738,6 +777,35 @@ How the games of every pair ended:
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
 
+### Cerebellum match 11: cerebellum against cerebellum, arena WCT 7 Quad, 2026
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-26; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_wct2026`](records/cerebellums_fixed_rules_wct2026).
+
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+8.3 s** | 14 of 16 (88 %) | 15.3 s | 9 of 16 (56 %) | 23.5 s | +7 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+5.0 s** | 12 of 16 (75 %) | 17.0 s | 8 of 16 (50 %) | 21.9 s | +4 | 5 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-13.2 s** | 1 of 16 (6 %) | 28.6 s | 4 of 16 (25 %) | 15.3 s | -11 | 22 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 7 : 3 | 217 s : 135 s | `wct_moves_robust_s2` | +10.2 s | 0.12 |
+| `wct_walls_clean_s4` against `wct_moves_robust_s2` | 1 : 1 | 136 s : 134 s | `wct_walls_clean_s4` | +0.3 s | 0.93 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 8 : 1 | 240 s : 110 s | `wct_walls_clean_s4` | +16.2 s | 0.02 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
+|---|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 1 | 0 | 2 | 16.7 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 2 | 1 | 0 | 5 | 13.8 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 7 | 0 | 1 | 0 | 17.0 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 0 | 2 | 1 | 5 | 16.9 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 2 | 6 | 0 | 30.0 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 1 | 6 | 1 | 27.1 s |
+
 ### Cerebellum match 9: cerebellum against cerebellum, arena WCT Backyard, 2021
 
 Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_wct2021`](records/cerebellums_fixed_rules_wct2021).
@@ -824,6 +892,64 @@ How the games of every pair ended:
 | `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 | 17.1 s |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 5 | 3 | 0 | 30.0 s |
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 1 | 3 | 3 | 1 | 26.8 s |
+
+### Cerebellum match 12: cerebellum against cerebellum, arena WCT Meetup 13, 2016
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-26; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_meetup13`](records/cerebellums_fixed_rules_meetup13).
+
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+8.0 s** | 13 of 16 (81 %) | 16.1 s | 10 of 16 (62 %) | 24.1 s | +7 | 1 |
+| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+4.2 s** | 10 of 16 (62 %) | 19.7 s | 9 of 16 (56 %) | 24.0 s | +3 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-12.3 s** | 3 of 16 (19 %) | 27.1 s | 3 of 16 (19 %) | 14.9 s | -10 | 19 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 6 : 1 | 195 s : 113 s | `wct_moves_robust_s2` | +10.4 s | 0.06 |
+| `wct_moves_robust_s2` against `wct_walls_clean_s4` | 4 : 2 | 190 s : 144 s | `wct_moves_robust_s2` | +5.7 s | 0.33 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 7 : 2 | 239 s : 125 s | `wct_walls_clean_s4` | +14.2 s | 0.03 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
+|---|---|---|---|---|---|---|---|
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 6 | 1 | 1 | 0 | 18.1 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 | 14.1 s |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 4 | 3 | 1 | 0 | 23.8 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 2 | 0 | 3 | 15.6 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 0 | 6 | 0 | 24.4 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 1 | 0 | 7 | 0 | 29.8 s |
+
+### Cerebellum match 13: cerebellum against cerebellum, arena Chainstore, 2015
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-26; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_wct2015`](records/cerebellums_fixed_rules_wct2015).
+
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+9.1 s** | 15 of 16 (94 %) | 12.5 s | 9 of 16 (56 %) | 21.6 s | +8 | 0 |
+| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+4.7 s** | 14 of 16 (88 %) | 15.3 s | 7 of 16 (44 %) | 20.0 s | +5 | 0 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-13.8 s** | 2 of 16 (12 %) | 28.1 s | 1 of 16 (6 %) | 14.3 s | -13 | 17 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 7 : 1 | 221 s : 109 s | `wct_moves_robust_s2` | +14.0 s | 0.03 |
+| `wct_moves_robust_s2` against `wct_walls_clean_s4` | 2 : 0 | 125 s : 91 s | `wct_moves_robust_s2` | +4.2 s | 0.41 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 7 : 0 | 229 s : 120 s | `wct_walls_clean_s4` | +13.6 s | 0.02 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
+|---|---|---|---|---|---|---|---|
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 8 | 0 | 0 | 0 | 11.3 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 5 | 1 | 0 | 2 | 13.6 s |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 6 | 2 | 0 | 0 | 15.6 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 6 | 0 | 0 | 2 | 15.0 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 1 | 1 | 6 | 0 | 27.6 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 1 | 0 | 7 | 0 | 28.6 s |
 
 ### Cerebellum match 2: cerebellum against cerebellum, arena Kabaddi court
 
@@ -1027,6 +1153,9 @@ There an athlete who touches the floor beyond the line loses the chase, and only
 | Cerebellum match 8 (cerebellums) | WCT arena, 2016 | 48 | 39 | 37 | 14 | 12 of 17 |
 | Cerebellum match 9 (cerebellums) | WCT Backyard, 2021 | 48 | 35 | 36 | 16 | 14 of 19 |
 | Cerebellum match 10 (cerebellums) | RoboMaster 2022 Battlefield | 48 | 0 | 0 | 0 | 22 of 29 |
+| Cerebellum match 11 (cerebellums) | WCT 7 Quad, 2026 | 48 | 16 | 8 | 2 | 6 of 14 |
+| Cerebellum match 12 (cerebellums) | WCT Meetup 13, 2016 | 48 | 26 | 38 | 20 | 8 of 20 |
+| Cerebellum match 13 (cerebellums) | Chainstore, 2015 | 48 | 12 | 14 | 8 | 18 of 27 |
 
 <!-- end of tables -->
 

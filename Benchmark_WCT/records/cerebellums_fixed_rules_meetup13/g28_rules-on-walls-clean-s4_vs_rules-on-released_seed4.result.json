@@ -1,0 +1,120 @@
+{
+ "label": "g28_rules-on-walls-clean-s4_vs_rules-on-released_seed4",
+ "field": "wct",
+ "track": "global",
+ "index": 28,
+ "chaser": "rules-on-walls-clean-s4",
+ "evader": "rules-on-released",
+ "seed": 4,
+ "brief": 2,
+ "arena": "wct_meetup13_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/meetup13/moves.json",
+   "doors": "data/wct_walls_clean_s4/meetup13/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/meetup13/moves.json",
+   "doors": "data/released_policy/meetup13/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 4,
+  "players": {
+   "chaser": "rules-on-walls-clean-s4",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.3,
+   -2.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -3.04,
+    4.67,
+    0.75
+   ],
+   "evader": [
+    -5.13,
+    5.15,
+    0.12
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "wall_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 1.16,
+   "evader": 0.66
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 116,
+    "brake": 51,
+    "slow": 13
+   },
+   "evader": {
+    "stay": 48,
+    "brake": 21,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 7.3
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 1
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 710,
+      "what": "stuck",
+      "where": [
+       -5.989440578230275,
+       -4.061724912981351
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.51
+ },
+ "states_sha256": "68a14be19197d4406a83b7cc3af65bb24fb382d6f57d637a46a5793499c249e2"
+}

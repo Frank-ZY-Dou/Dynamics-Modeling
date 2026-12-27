@@ -39,7 +39,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
   brains think in the time of the game, and every 1,000 tokens take a second of it, for both alike: [the thinking clock](docs/SCORING.md#the-thinking-clock).
 - **A human scale.** Entrants also play the same stand-in for an athlete, from standing still (0 %) to full pace (100 %). The
   best cerebellum so far is at 12 %, a person who only walks at 36 %.
-- **Arenas that exist.** Five of World Chase Tag's own arenas and four other grounds, built from public drawings, rule
+- **Arenas that exist.** Eight of World Chase Tag's own arenas and four other grounds, built from public drawings, rule
   books and footage, each with its source.
 - **Exact replays, offline.** A game is deterministic and needs no GPU. Every recorded game replays state for state,
   with no model, so every number on the board can be checked.
@@ -160,14 +160,17 @@ An entry stays on the board as long as its records replay, and puts its author a
 ## Arenas
 
 <p align="center">
-  <img src="media/arena_quad12.jpg" width="172" alt="The 12 m arena of World Chase Tag in a sports hall">
-  <img src="media/arena_quad8.jpg" width="172" alt="World Chase Tag's 8 m arena">
-  <img src="media/arena_wct2021.jpg" width="172" alt="The garden arena of 2021 on a lawn">
-  <img src="media/arena_wct2017.jpg" width="172" alt="The arena of 2017 on a dark stage">
-  <img src="media/arena_wct2016.jpg" width="172" alt="The arena of 2016">
+  <img src="media/arena_quad12.jpg" width="214" alt="The 12 m arena of World Chase Tag in a sports hall">
+  <img src="media/arena_wct2026.jpg" width="214" alt="The 12 m arena as it stood at the championship of 2026, on a white floor inside its bank">
+  <img src="media/arena_wct2021.jpg" width="214" alt="The garden arena of 2021 on a lawn">
+  <img src="media/arena_wct2017.jpg" width="214" alt="The arena of 2017 on a dark stage">
+  <img src="media/arena_wct2016.jpg" width="214" alt="The arena of 2016">
+  <img src="media/arena_quad8.jpg" width="214" alt="World Chase Tag's 8 m arena">
+  <img src="media/arena_meetup13.jpg" width="214" alt="The arena of Meetup 13 of 2016: boxes with orange corners joined by tubes">
+  <img src="media/arena_wct2015.jpg" width="214" alt="The gym of 2015: boxes, blocks, stairs and decks">
 </p>
 
-World Chase Tag's own: `quad12`, `quad8`, `wct2021`, `wct2017`, `wct2016`. Other grounds: `kabaddi`, `khokho`,
+World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `wct2017`, `wct2016`, `meetup13`, `wct2015`. Other grounds: `kabaddi`, `khokho`,
 `parkour`, `rmua2022`. What each one is, its size and its source: [`docs/ARENAS.md`](docs/ARENAS.md).
 
 ## Documentation

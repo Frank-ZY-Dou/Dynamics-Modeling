@@ -15,7 +15,7 @@ home. The games need no GPU. Every entry is played again here, game by game, and
 
 ### What we want
 
-1. **More arenas, of World Chase Tag's class: as many as there are.** Real ones, dense with boards, beams, tubes and platforms, like the five that are here; courts and open floors we have enough of.
+1. **More arenas, of World Chase Tag's class: as many as there are.** Real ones, dense with boards, beams, tubes and platforms, like the eight that are here; courts and open floors we have enough of.
    They are measured with [one method](arena/measure/README.md), in which a language-model agent looks, reads, writes, fits and doubts. If it falls short on your footage, make the method better, and every
    arena after yours gains. Please do not start a pipeline of your own beside it.
 2. **More brains and more cerebellums: the more, the more fully tested and the newer, the better.** A model that came out last week tells more than one that everybody has tried; agents that plan ahead,

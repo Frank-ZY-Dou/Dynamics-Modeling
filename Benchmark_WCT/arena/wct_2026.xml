@@ -1,0 +1,411 @@
+<!--
+  The 12 m Quad as it stood at World Chase Tag's World Championship WCT 7 (Evry-Courcouronnes near Paris, 6 and 7 June 2026), metric
+  MuJoCo MJCF.  WRITTEN BY make_wct2026.py: change that, not this.
+
+  Frame: origin = middle of the floor inside the bank, +x = east, +y = north (away from the Starter Plate), +z = up, metres and degrees.
+  "North" is the far side as the high camera sees it; the hall's own bearings are not known.
+
+  Source: World Chase Tag's broadcast "World #1 vs World #2, Hollywood Freerunners v Parkour59, WCT7 Open Semi-Final"
+  (youtu.be/6evVY388P6k), 1920 x 1080: 3043 readings in 22 frames, from above and from all four sides at a man's height, fitted together.
+  make_wct2026.py marks what was seen from one place only and what is estimated.
+  Scale: the floor inside the bank is 12.10 m from west to east.
+  Build: grey boards on black scaffold tubes with clamp fittings, a white floor inside a sloping bank with banners.
+  Not modelled: the fittings, the sheets' prints, the rails and posts outside the bank at the Sisters' west ends, the ballast under the ramp.
+
+  FOR A ROBOT THAT ONLY WALKS.  Its centre can be on 27.9 m2 of floor in one piece: the middle behind the front line, out between the T and the west table
+  to the west side, north round the Tilted Cube, under the board from the Cube to the west tower and under that tower to the floor between
+  the towers, 19 m from end to end.  The north-east and the east side (12.0 m2) are closed to it by two rails along the east tower's
+  east side, 0.78 and 1.03 m high; the front line, the Sisters, the Right Tray, the Ridge and the Bench close the south, which the two
+  braces divide into three (7.4, 7.6 and 7.2 m2).  The evader's places are 5 to 16 m away on foot (humanoid/terrain.py).
+-->
+<mujoco model="wct_2026">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <visual>
+    <global offwidth="1600" offheight="1200"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.16 0.12 0.20" rgb2="0.03 0.02 0.05" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.88 0.88 0.90" rgb2="0.84 0.84 0.87" width="512" height="512"/>
+    <material name="floor" texture="grid" texuniform="true" texrepeat="0.5 0.5" reflectance="0.04"/>
+    <material name="wood" rgba="0.50 0.49 0.52 1" specular="0.1" shininess="0.1"/>
+    <material name="beam" rgba="0.54 0.53 0.56 1" specular="0.1" shininess="0.1"/>
+    <material name="tube" rgba="0.07 0.07 0.09 1" specular="0.4" shininess="0.4"/>
+    <material name="bank" rgba="0.16 0.16 0.18 1" specular="0.05" shininess="0.05"/>
+    <material name="red" rgba="0.82 0.20 0.17 1"/>
+    <material name="orange" rgba="0.95 0.45 0.10 1"/>
+    <material name="purple" rgba="0.49 0.25 0.72 1"/>
+    <material name="blue" rgba="0.17 0.30 0.72 1"/>
+    <material name="white" rgba="0.92 0.92 0.93 1"/>
+    <material name="wall" rgba="0.6 0.75 0.9 0.12"/>
+  </asset>
+
+  <default>
+    <geom friction="1.0 0.005 0.0001" condim="3" contype="1" conaffinity="1" solref="0.005 1" solimp="0.95 0.99 0.001"/>
+    <default class="board"><geom material="wood"/></default>
+    <default class="beam"><geom material="beam"/></default>
+    <default class="tube"><geom material="tube"/></default>
+    <default class="bank"><geom material="bank"/></default>
+    <default class="red"><geom material="red" contype="0" conaffinity="0" group="2"/></default>
+    <default class="orange"><geom material="orange" contype="0" conaffinity="0" group="2"/></default>
+    <default class="purple"><geom material="purple" contype="0" conaffinity="0" group="2"/></default>
+    <default class="blue"><geom material="blue" contype="0" conaffinity="0" group="2"/></default>
+    <default class="white"><geom material="white" contype="0" conaffinity="0" group="2"/></default>
+    <default class="dark"><geom material="bank" contype="0" conaffinity="0" group="2"/></default>
+    <default class="limit"><geom rgba="0 0 0 0" contype="0" conaffinity="0" group="2"/></default>
+    <default class="wall"><geom material="wall"/></default>
+  </default>
+
+  <worldbody>
+    <light name="overhead" pos="0 0 12" dir="0 0 -1" cutoff="80" castshadow="false" diffuse="0.6 0.6 0.6"/>
+    <camera name="top" pos="0 -0.3 22" fovy="40"/>
+    <camera name="persp" pos="12 -13 10" xyaxes="1 1 0 -8 8 20" fovy="45"/>
+    <geom name="floor" type="plane" size="10.05 10.02 0.1" material="floor"/>
+    <!-- The front line: three boards end to end, the middle one lower and hung between the others; at each end a tall frame, and a brace down to the foot of the bank. -->
+    <geom name="fl_w_top" class="beam" type="box" size="1.175 0.17 0.009" pos="-2.01 -3.68 1.081" xyaxes="1 -0.001 0 0.001 1 0"/>
+    <geom name="fl_w_rim_a" class="tube" type="capsule" size="0.024" fromto="-3.1611 -3.8248 1.048 -0.8591 -3.8272 1.048"/>
+    <geom name="fl_w_rim_b" class="tube" type="capsule" size="0.024" fromto="-3.1609 -3.5328 1.048 -0.8589 -3.5352 1.048"/>
+    <geom name="fl_w_leg_se" class="tube" type="capsule" size="0.024" fromto="-0.8591 -3.8272 0.024 -0.8591 -3.8272 1.048"/>
+    <geom name="fl_w_leg_ne" class="tube" type="capsule" size="0.024" fromto="-0.8589 -3.5352 0.024 -0.8589 -3.5352 1.048"/>
+    <geom name="fl_w_foot_e" class="tube" type="capsule" size="0.024" fromto="-0.8591 -3.8272 0.03 -0.8589 -3.5352 0.03"/>
+    <geom name="fl_c_top" class="beam" type="box" size="0.78 0.18 0.009" pos="-0.03 -3.69 0.931" xyaxes="1 0.003 0 -0.003 1 0"/>
+    <geom name="fl_c_rim_a" class="tube" type="capsule" size="0.024" fromto="-0.7855 -3.8483 0.898 0.7265 -3.8437 0.898"/>
+    <geom name="fl_c_rim_b" class="tube" type="capsule" size="0.024" fromto="-0.7865 -3.5363 0.898 0.7255 -3.5317 0.898"/>
+    <geom name="fl_e_top" class="beam" type="box" size="1.17 0.165 0.009" pos="1.95 -3.66 1.071" xyaxes="1 0.006 0 -0.006 1 0"/>
+    <geom name="fl_e_rim_a" class="tube" type="capsule" size="0.024" fromto="0.8049 -3.8079 1.038 3.0968 -3.7941 1.038"/>
+    <geom name="fl_e_rim_b" class="tube" type="capsule" size="0.024" fromto="0.8032 -3.5259 1.038 3.0951 -3.5121 1.038"/>
+    <geom name="fl_e_leg_sw" class="tube" type="capsule" size="0.024" fromto="0.8049 -3.8079 0.024 0.8049 -3.8079 1.038"/>
+    <geom name="fl_e_leg_nw" class="tube" type="capsule" size="0.024" fromto="0.8032 -3.5259 0.024 0.8032 -3.5259 1.038"/>
+    <geom name="fl_e_foot_w" class="tube" type="capsule" size="0.024" fromto="0.8049 -3.8079 0.03 0.8032 -3.5259 0.03"/>
+    <geom name="fl_w_end_leg_n" class="tube" type="capsule" size="0.024" fromto="-2.98 -3.57 0.024 -2.98 -3.57 1.048"/>
+    <geom name="fl_w_frame_n" class="tube" type="capsule" size="0.024" fromto="-3.15 -3.55 0.69 -3.15 -3.55 1.81"/>
+    <geom name="fl_w_frame_hold_n" class="tube" type="capsule" size="0.024" fromto="-2.98 -3.57 0.69 -3.15 -3.55 0.69"/>
+    <geom name="fl_w_end_leg_s" class="tube" type="capsule" size="0.024" fromto="-3 -3.85 0.024 -3 -3.85 1.048"/>
+    <geom name="fl_w_frame_s" class="tube" type="capsule" size="0.024" fromto="-3.17 -3.83 0.69 -3.17 -3.83 1.81"/>
+    <geom name="fl_w_frame_hold_s" class="tube" type="capsule" size="0.024" fromto="-3 -3.85 0.69 -3.17 -3.83 0.69"/>
+    <geom name="fl_w_end_foot" class="tube" type="capsule" size="0.024" fromto="-2.98 -3.57 0.03 -3 -3.85 0.03"/>
+    <geom name="fl_w_frame_top" class="tube" type="capsule" size="0.024" fromto="-3.15 -3.55 1.81 -3.17 -3.83 1.81"/>
+    <geom name="fl_w_brace" class="tube" type="capsule" size="0.024" fromto="-3.04 -3.83 0.99 -2.99 -6.02 0.06"/>
+    <geom name="fl_e_end_leg_n" class="tube" type="capsule" size="0.024" fromto="2.94 -3.52 0.024 2.94 -3.52 1.038"/>
+    <geom name="fl_e_frame_n" class="tube" type="capsule" size="0.024" fromto="3.14 -3.48 0.68 3.14 -3.48 1.75"/>
+    <geom name="fl_e_frame_hold_n" class="tube" type="capsule" size="0.024" fromto="2.94 -3.52 0.68 3.14 -3.48 0.68"/>
+    <geom name="fl_e_end_leg_s" class="tube" type="capsule" size="0.024" fromto="2.96 -3.79 0.024 2.96 -3.79 1.038"/>
+    <geom name="fl_e_frame_s" class="tube" type="capsule" size="0.024" fromto="3.11 -3.79 0.68 3.11 -3.79 1.78"/>
+    <geom name="fl_e_frame_hold_s" class="tube" type="capsule" size="0.024" fromto="2.96 -3.79 0.68 3.11 -3.79 0.68"/>
+    <geom name="fl_e_end_foot" class="tube" type="capsule" size="0.024" fromto="2.94 -3.52 0.03 2.96 -3.79 0.03"/>
+    <geom name="fl_e_frame_top" class="tube" type="capsule" size="0.024" fromto="3.14 -3.48 1.75 3.11 -3.79 1.78"/>
+    <geom name="fl_e_brace" class="tube" type="capsule" size="0.024" fromto="2.95 -3.79 0.99 2.98 -6.02 0.05"/>
+    <!-- South-west: the T, a table with a plank up to the front line; the platform beside the front line's end (Lazy Boy) with a tall frame on its west side, a rail along its north side, and a strut from that rail's post up to the plank. -->
+    <geom name="t_table_top" class="board" type="box" size="0.65 0.33 0.009" pos="-1.98 -1.29 0.851" xyaxes="1 0.001 0 -0.001 1 0"/>
+    <geom name="t_table_rim_a" class="tube" type="capsule" size="0.024" fromto="-2.6057 -1.5966 0.818 -1.3537 -1.5954 0.818"/>
+    <geom name="t_table_rim_b" class="tube" type="capsule" size="0.024" fromto="-2.6063 -0.9846 0.818 -1.3543 -0.9834 0.818"/>
+    <geom name="t_table_leg_sw" class="tube" type="capsule" size="0.024" fromto="-2.6057 -1.5966 0.024 -2.6057 -1.5966 0.818"/>
+    <geom name="t_table_leg_se" class="tube" type="capsule" size="0.024" fromto="-1.3537 -1.5954 0.024 -1.3537 -1.5954 0.818"/>
+    <geom name="t_table_leg_nw" class="tube" type="capsule" size="0.024" fromto="-2.6063 -0.9846 0.024 -2.6063 -0.9846 0.818"/>
+    <geom name="t_table_leg_ne" class="tube" type="capsule" size="0.024" fromto="-1.3543 -0.9834 0.024 -1.3543 -0.9834 0.818"/>
+    <geom name="t_table_foot_e" class="tube" type="capsule" size="0.024" fromto="-1.3537 -1.5954 0.03 -1.3543 -0.9834 0.03"/>
+    <geom name="t_table_foot_w" class="tube" type="capsule" size="0.024" fromto="-2.6057 -1.5966 0.03 -2.6063 -0.9846 0.03"/>
+    <geom name="t_plank_top" class="beam" type="box" size="0.9514 0.165 0.009" pos="-2.05 -2.571 0.9711" xyaxes="-0.0002 0.9933 -0.1156 -1 -0.0002 0"/>
+    <geom name="t_plank_rim_a" class="tube" type="capsule" size="0.024" fromto="-1.9088 -3.491 1.0452 -1.9092 -1.649 0.8308"/>
+    <geom name="t_plank_rim_b" class="tube" type="capsule" size="0.024" fromto="-2.1908 -3.491 1.0452 -2.1912 -1.649 0.8308"/>
+    <geom name="lazy_top" class="board" type="box" size="0.61 0.61 0.009" pos="-3.71 -3.38 0.631" xyaxes="-0.0142 0.9999 0 -0.9999 -0.0142 0"/>
+    <geom name="lazy_rim_a" class="tube" type="capsule" size="0.024" fromto="-3.1157 -3.9576 0.598 -3.1324 -2.7857 0.598"/>
+    <geom name="lazy_rim_b" class="tube" type="capsule" size="0.024" fromto="-4.2876 -3.9743 0.598 -4.3043 -2.8024 0.598"/>
+    <geom name="lazy_leg_sw" class="tube" type="capsule" size="0.024" fromto="-4.2876 -3.9743 0.024 -4.2876 -3.9743 0.598"/>
+    <geom name="lazy_leg_se" class="tube" type="capsule" size="0.024" fromto="-3.1157 -3.9576 0.024 -3.1157 -3.9576 0.598"/>
+    <geom name="lazy_leg_nw" class="tube" type="capsule" size="0.024" fromto="-4.3043 -2.8024 0.024 -4.3043 -2.8024 0.598"/>
+    <geom name="lazy_leg_ne" class="tube" type="capsule" size="0.024" fromto="-3.1324 -2.7857 0.024 -3.1324 -2.7857 0.598"/>
+    <geom name="lazy_foot_n" class="tube" type="capsule" size="0.024" fromto="-4.3043 -2.8024 0.03 -3.1324 -2.7857 0.03"/>
+    <geom name="lazy_foot_s" class="tube" type="capsule" size="0.024" fromto="-4.2876 -3.9743 0.03 -3.1157 -3.9576 0.03"/>
+    <geom name="lazy_foot_e" class="tube" type="capsule" size="0.024" fromto="-3.1157 -3.9576 0.03 -3.1324 -2.7857 0.03"/>
+    <geom name="lazy_foot_w" class="tube" type="capsule" size="0.024" fromto="-4.2876 -3.9743 0.03 -4.3043 -2.8024 0.03"/>
+    <geom name="lazy_post_nw" class="tube" type="capsule" size="0.024" fromto="-4.31 -2.67 0.14 -4.31 -2.67 2.02"/>
+    <geom name="lazy_post_sw" class="tube" type="capsule" size="0.024" fromto="-4.29 -4.09 0.024 -4.29 -4.09 2.02"/>
+    <geom name="lazy_post_ne" class="tube" type="capsule" size="0.024" fromto="-3.12 -2.67 0.14 -3.12 -2.67 1.18"/>
+    <geom name="lazy_rail_top" class="tube" type="capsule" size="0.024" fromto="-4.31 -2.67 2.02 -4.29 -4.09 2.02"/>
+    <geom name="lazy_rail_2" class="tube" type="capsule" size="0.024" fromto="-4.31 -2.67 1.52 -4.29 -4.09 1.54"/>
+    <geom name="lazy_rail_3" class="tube" type="capsule" size="0.024" fromto="-4.31 -2.67 1.06 -4.29 -4.09 1.08"/>
+    <geom name="lazy_upright" class="tube" type="capsule" size="0.024" fromto="-4.3 -3.38 1.07 -4.3 -3.38 1.53"/>
+    <geom name="lazy_rail_n" class="tube" type="capsule" size="0.024" fromto="-4.31 -2.67 1.17 -3.12 -2.67 1.18"/>
+    <geom name="lazy_strut" class="tube" type="capsule" size="0.024" fromto="-3.12 -2.68 0.15 -2.21 -3.08 0.99"/>
+    <!-- West: two long parallel boards (Sisters) that reach the bank, a tall frame of two posts and three rails between their east ends, and a tube from there to the T.  Their west legs are hidden by the bank from the floor. -->
+    <geom name="sister_n_top" class="beam" type="box" size="1.165 0.17 0.009" pos="-4.94 0.82 0.981" xyaxes="0.9998 -0.018 0 0.018 0.9998 0"/>
+    <geom name="sister_n_rim_a" class="tube" type="capsule" size="0.024" fromto="-6.0834 0.6946 0.948 -3.8018 0.6535 0.948"/>
+    <geom name="sister_n_rim_b" class="tube" type="capsule" size="0.024" fromto="-6.0782 0.9865 0.948 -3.7966 0.9454 0.948"/>
+    <geom name="sister_n_leg_sw" class="tube" type="capsule" size="0.024" fromto="-6.0834 0.6946 0.024 -6.0834 0.6946 0.948"/>
+    <geom name="sister_n_leg_se" class="tube" type="capsule" size="0.024" fromto="-3.8018 0.6535 0.024 -3.8018 0.6535 0.948"/>
+    <geom name="sister_n_leg_nw" class="tube" type="capsule" size="0.024" fromto="-6.0782 0.9865 0.024 -6.0782 0.9865 0.948"/>
+    <geom name="sister_n_leg_ne" class="tube" type="capsule" size="0.024" fromto="-3.7966 0.9454 0.024 -3.7966 0.9454 0.948"/>
+    <geom name="sister_n_foot_e" class="tube" type="capsule" size="0.024" fromto="-3.8018 0.6535 0.03 -3.7966 0.9454 0.03"/>
+    <geom name="sister_n_foot_w" class="tube" type="capsule" size="0.024" fromto="-6.0834 0.6946 0.03 -6.0782 0.9865 0.03"/>
+    <geom name="sister_s_top" class="beam" type="box" size="1.18 0.16 0.009" pos="-4.91 -0.83 0.971" xyaxes="0.9997 -0.025 0 0.025 0.9997 0"/>
+    <geom name="sister_s_rim_a" class="tube" type="capsule" size="0.024" fromto="-6.069 -0.9371 0.938 -3.7578 -0.9949 0.938"/>
+    <geom name="sister_s_rim_b" class="tube" type="capsule" size="0.024" fromto="-6.0622 -0.6651 0.938 -3.751 -0.7229 0.938"/>
+    <geom name="sister_s_leg_sw" class="tube" type="capsule" size="0.024" fromto="-6.069 -0.9371 0.024 -6.069 -0.9371 0.938"/>
+    <geom name="sister_s_leg_se" class="tube" type="capsule" size="0.024" fromto="-3.7578 -0.9949 0.024 -3.7578 -0.9949 0.938"/>
+    <geom name="sister_s_leg_nw" class="tube" type="capsule" size="0.024" fromto="-6.0622 -0.6651 0.024 -6.0622 -0.6651 0.938"/>
+    <geom name="sister_s_leg_ne" class="tube" type="capsule" size="0.024" fromto="-3.751 -0.7229 0.024 -3.751 -0.7229 0.938"/>
+    <geom name="sister_s_foot_e" class="tube" type="capsule" size="0.024" fromto="-3.7578 -0.9949 0.03 -3.751 -0.7229 0.03"/>
+    <geom name="sister_s_foot_w" class="tube" type="capsule" size="0.024" fromto="-6.069 -0.9371 0.03 -6.0622 -0.6651 0.03"/>
+    <geom name="sisters_post_s" class="tube" type="capsule" size="0.024" fromto="-3.59 -0.71 0.1 -3.59 -0.71 1.78"/>
+    <geom name="sisters_hold_s1" class="tube" type="capsule" size="0.024" fromto="-3.751 -0.7229 0.1 -3.59 -0.71 0.1"/>
+    <geom name="sisters_hold_s2" class="tube" type="capsule" size="0.024" fromto="-3.751 -0.7229 0.76 -3.59 -0.71 0.76"/>
+    <geom name="sisters_post_n" class="tube" type="capsule" size="0.024" fromto="-3.6 0.62 0.1 -3.6 0.62 1.79"/>
+    <geom name="sisters_hold_n1" class="tube" type="capsule" size="0.024" fromto="-3.8018 0.6535 0.1 -3.6 0.62 0.1"/>
+    <geom name="sisters_hold_n2" class="tube" type="capsule" size="0.024" fromto="-3.8018 0.6535 0.76 -3.6 0.62 0.76"/>
+    <geom name="sisters_rail_top" class="tube" type="capsule" size="0.024" fromto="-3.59 -0.71 1.78 -3.6 0.62 1.79"/>
+    <geom name="sisters_rail_2" class="tube" type="capsule" size="0.024" fromto="-3.59 -0.71 1.17 -3.6 0.62 1.17"/>
+    <geom name="sisters_rail_3" class="tube" type="capsule" size="0.024" fromto="-3.59 -0.71 0.65 -3.6 0.62 0.65"/>
+    <geom name="sisters_to_t" class="tube" type="capsule" size="0.024" fromto="-3.76 -0.99 0.69 -2.61 -0.99 0.68"/>
+    <!-- North-west: a platform in a cage that leans (Tilted Cube): the rail over its west side stands at 2.0 m, the one over its east side at 1.3 m; a tube from its south-east corner down to the west table, a board from its north-east corner up to the west tower. -->
+    <geom name="cube_top" class="board" type="box" size="0.97 0.625 0.009" pos="-3.8 3.42 0.621" xyaxes="-0.0042 1 0 -1 -0.0042 0"/>
+    <geom name="cube_rim_a" class="tube" type="capsule" size="0.024" fromto="-3.195 2.4765 0.588 -3.203 4.3685 0.588"/>
+    <geom name="cube_rim_b" class="tube" type="capsule" size="0.024" fromto="-4.397 2.4715 0.588 -4.405 4.3635 0.588"/>
+    <geom name="cube_leg_sw" class="tube" type="capsule" size="0.024" fromto="-4.397 2.4715 0.024 -4.397 2.4715 0.588"/>
+    <geom name="cube_leg_se" class="tube" type="capsule" size="0.024" fromto="-3.195 2.4765 0.024 -3.195 2.4765 0.588"/>
+    <geom name="cube_leg_nw" class="tube" type="capsule" size="0.024" fromto="-4.405 4.3635 0.024 -4.405 4.3635 0.588"/>
+    <geom name="cube_leg_ne" class="tube" type="capsule" size="0.024" fromto="-3.203 4.3685 0.024 -3.203 4.3685 0.588"/>
+    <geom name="cube_foot_n" class="tube" type="capsule" size="0.024" fromto="-4.405 4.3635 0.03 -3.203 4.3685 0.03"/>
+    <geom name="cube_foot_s" class="tube" type="capsule" size="0.024" fromto="-4.397 2.4715 0.03 -3.195 2.4765 0.03"/>
+    <geom name="cube_foot_e" class="tube" type="capsule" size="0.024" fromto="-3.195 2.4765 0.03 -3.203 4.3685 0.03"/>
+    <geom name="cube_foot_w" class="tube" type="capsule" size="0.024" fromto="-4.397 2.4715 0.03 -4.405 4.3635 0.03"/>
+    <geom name="cube_post_nw" class="tube" type="capsule" size="0.024" fromto="-4.56 4.37 0.14 -4.56 4.37 2.03"/>
+    <geom name="cube_post_sw" class="tube" type="capsule" size="0.024" fromto="-4.57 2.49 0.14 -4.57 2.49 2.02"/>
+    <geom name="cube_post_se" class="tube" type="capsule" size="0.024" fromto="-3.03 2.48 0.14 -3.03 2.48 1.3"/>
+    <geom name="cube_post_ne" class="tube" type="capsule" size="0.024" fromto="-3.04 4.37 0.14 -3.04 4.37 1.31"/>
+    <geom name="cube_top_nw_sw" class="tube" type="capsule" size="0.024" fromto="-4.56 4.54 2.03 -4.57 2.33 2.02"/>
+    <geom name="cube_top_sw_se" class="tube" type="capsule" size="0.024" fromto="-4.57 2.33 2.02 -3.03 2.33 1.3"/>
+    <geom name="cube_top_se_ne" class="tube" type="capsule" size="0.024" fromto="-3.03 2.33 1.3 -3.04 4.5 1.31"/>
+    <geom name="cube_top_ne_nw" class="tube" type="capsule" size="0.024" fromto="-3.04 4.5 1.31 -4.56 4.54 2.03"/>
+    <geom name="cube_mid_n" class="tube" type="capsule" size="0.024" fromto="-4.56 4.37 1.08 -3.04 4.37 1.05"/>
+    <geom name="cube_mid_s" class="tube" type="capsule" size="0.024" fromto="-4.57 2.49 1.06 -3.03 2.48 1.06"/>
+    <geom name="cube_bar_1" class="tube" type="capsule" size="0.024" fromto="-4.14 4.5289 1.8311 -4.14 4.37 1.0717"/>
+    <geom name="cube_bar_2" class="tube" type="capsule" size="0.024" fromto="-3.69 4.5171 1.6179 -3.68 4.37 1.0626"/>
+    <geom name="cube_brace" class="tube" type="capsule" size="0.024" fromto="-4.56 4.37 1.1 -4.56 3.46 2.03"/>
+    <geom name="cube_to_table" class="tube" type="capsule" size="0.024" fromto="-3.03 2.47 1.22 -1.95 1.77 0.5"/>
+    <geom name="cube_board_top_1" class="beam" type="box" size="0.1566 0.17 0.009" pos="-2.8848 4.1201 1.3829" xyaxes="0.9793 0.0127 0.2023 -0.013 0.9999 0"/>
+    <geom name="cube_board_top_2" class="beam" type="box" size="0.1566 0.17 0.009" pos="-2.5781 4.124 1.4462" xyaxes="0.9793 0.0127 0.2023 -0.013 0.9999 0"/>
+    <geom name="cube_board_top_3" class="beam" type="box" size="0.1566 0.17 0.009" pos="-2.2715 4.128 1.5095" xyaxes="0.9793 0.0127 0.2023 -0.013 0.9999 0"/>
+    <geom name="cube_board_top_4" class="beam" type="box" size="0.1566 0.17 0.009" pos="-1.9649 4.132 1.5729" xyaxes="0.9793 0.0127 0.2023 -0.013 0.9999 0"/>
+    <geom name="cube_board_top_5" class="beam" type="box" size="0.1566 0.17 0.009" pos="-1.6582 4.136 1.6362" xyaxes="0.9793 0.0127 0.2023 -0.013 0.9999 0"/>
+    <geom name="cube_board_top_6" class="beam" type="box" size="0.1566 0.17 0.009" pos="-1.3516 4.14 1.6995" xyaxes="0.9793 0.0127 0.2023 -0.013 0.9999 0"/>
+    <geom name="cube_board_rim_a" class="tube" type="capsule" size="0.024" fromto="-3.014 3.9724 1.323 -1.2222 3.9957 1.693"/>
+    <geom name="cube_board_rim_b" class="tube" type="capsule" size="0.024" fromto="-3.0178 4.2643 1.323 -1.226 4.2876 1.693"/>
+    <!-- North: two towers (Mountain); from each a ladder tube down to a table, on the two a sloping board; a bar between their north legs, which stand at the foot of the bank; two rails along the east tower's east side close the way under it.  A board leads from it to the north-east cage, a wide ramp down to the east. -->
+    <geom name="tower_w_top" class="beam" type="box" size="1.17 0.16 0.009" pos="-1.07 4.91 1.721" xyaxes="-0.0132 0.9999 0 -0.9999 -0.0132 0"/>
+    <geom name="tower_w_rim_a" class="tube" type="capsule" size="0.024" fromto="-0.9189 3.7659 1.688 -0.9491 6.0577 1.688"/>
+    <geom name="tower_w_rim_b" class="tube" type="capsule" size="0.024" fromto="-1.1909 3.7623 1.688 -1.2211 6.0541 1.688"/>
+    <geom name="tower_w_leg_sw" class="tube" type="capsule" size="0.024" fromto="-1.1909 3.7623 0.024 -1.1909 3.7623 1.688"/>
+    <geom name="tower_w_leg_se" class="tube" type="capsule" size="0.024" fromto="-0.9189 3.7659 0.024 -0.9189 3.7659 1.688"/>
+    <geom name="tower_w_leg_nw" class="tube" type="capsule" size="0.024" fromto="-1.2211 6.0541 0.024 -1.2211 6.0541 1.688"/>
+    <geom name="tower_w_leg_ne" class="tube" type="capsule" size="0.024" fromto="-0.9491 6.0577 0.024 -0.9491 6.0577 1.688"/>
+    <geom name="tower_w_foot_s" class="tube" type="capsule" size="0.024" fromto="-1.1909 3.7623 0.03 -0.9189 3.7659 0.03"/>
+    <geom name="tower_e_top" class="beam" type="box" size="1.185 0.165 0.009" pos="1.13 4.87 1.711" xyaxes="-0.0102 0.9999 0 -0.9999 -0.0102 0"/>
+    <geom name="tower_e_rim_a" class="tube" type="capsule" size="0.024" fromto="1.2828 3.7105 1.678 1.2591 6.0324 1.678"/>
+    <geom name="tower_e_rim_b" class="tube" type="capsule" size="0.024" fromto="1.0009 3.7076 1.678 0.9772 6.0295 1.678"/>
+    <geom name="tower_e_leg_sw" class="tube" type="capsule" size="0.024" fromto="1.0009 3.7076 0.024 1.0009 3.7076 1.678"/>
+    <geom name="tower_e_leg_se" class="tube" type="capsule" size="0.024" fromto="1.2828 3.7105 0.024 1.2828 3.7105 1.678"/>
+    <geom name="tower_e_leg_nw" class="tube" type="capsule" size="0.024" fromto="0.9772 6.0295 0.024 0.9772 6.0295 1.678"/>
+    <geom name="tower_e_leg_ne" class="tube" type="capsule" size="0.024" fromto="1.2591 6.0324 0.024 1.2591 6.0324 1.678"/>
+    <geom name="tower_e_foot_s" class="tube" type="capsule" size="0.024" fromto="1.0009 3.7076 0.03 1.2828 3.7105 0.03"/>
+    <geom name="tower_w_cross" class="tube" type="capsule" size="0.024" fromto="-1.19 3.76 0.82 -0.91 3.77 0.82"/>
+    <geom name="tower_e_cross" class="tube" type="capsule" size="0.024" fromto="1 3.71 0.99 1.28 3.71 1"/>
+    <geom name="tower_e_rail_1" class="tube" type="capsule" size="0.024" fromto="1.28 3.72 1 1.26 6.04 1.06"/>
+    <geom name="tower_e_rail_2" class="tube" type="capsule" size="0.024" fromto="1.29 3.72 0.77 1.27 6.04 0.8"/>
+    <geom name="towers_bar" class="tube" type="capsule" size="0.024" fromto="-1.22 6.06 1.01 1.26 6.04 1.01"/>
+    <geom name="ladder_w" class="tube" type="capsule" size="0.024" fromto="-0.91 3.77 1.61 -0.91 1.74 0.5"/>
+    <geom name="ladder_e" class="tube" type="capsule" size="0.024" fromto="0.99 3.71 1.61 0.97 1.69 0.5"/>
+    <geom name="ladder_board" class="board" type="box" size="0.965 0.2344 0.009" pos="0.05 2.805 1.1425" xyaxes="1 -0.01 0 0.0083 0.832 0.5547"/>
+    <geom name="bay_board_top" class="beam" type="box" size="0.785 0.17 0.009" pos="2.18 3.68 1.331" xyaxes="1 -0.008 0 0.008 1 0"/>
+    <geom name="bay_board_rim_a" class="tube" type="capsule" size="0.024" fromto="1.4179 3.5401 1.298 2.9398 3.5279 1.298"/>
+    <geom name="bay_board_rim_b" class="tube" type="capsule" size="0.024" fromto="1.4202 3.8321 1.298 2.9421 3.8199 1.298"/>
+    <geom name="bay_board_leg" class="tube" type="capsule" size="0.024" fromto="3.05 3.99 0.024 3.05 3.99 1.28"/>
+    <geom name="ramp_top_1" class="board" type="box" size="0.2174 0.265 0.009" pos="1.5175 5.6225 1.5996" xyaxes="0.8817 -0.0115 -0.4716 0.013 0.9999 0"/>
+    <geom name="ramp_top_2" class="board" type="box" size="0.2174 0.265 0.009" pos="1.9008 5.6175 1.3946" xyaxes="0.8817 -0.0115 -0.4716 0.013 0.9999 0"/>
+    <geom name="ramp_top_3" class="board" type="box" size="0.2174 0.265 0.009" pos="2.2841 5.6125 1.1896" xyaxes="0.8817 -0.0115 -0.4716 0.013 0.9999 0"/>
+    <geom name="ramp_top_4" class="board" type="box" size="0.2174 0.265 0.009" pos="2.6674 5.6076 0.9846" xyaxes="0.8817 -0.0115 -0.4716 0.013 0.9999 0"/>
+    <geom name="ramp_top_5" class="board" type="box" size="0.2174 0.265 0.009" pos="3.0507 5.6026 0.7796" xyaxes="0.8817 -0.0115 -0.4716 0.013 0.9999 0"/>
+    <geom name="ramp_top_6" class="board" type="box" size="0.2174 0.265 0.009" pos="3.434 5.5976 0.5746" xyaxes="0.8817 -0.0115 -0.4716 0.013 0.9999 0"/>
+    <geom name="ramp_rim_a" class="tube" type="capsule" size="0.024" fromto="1.351 5.3837 1.6552 3.6028 5.3544 0.4508"/>
+    <geom name="ramp_rim_b" class="tube" type="capsule" size="0.024" fromto="1.3572 5.8656 1.6552 3.609 5.8363 0.4508"/>
+    <geom name="ramp_leg_s" class="tube" type="capsule" size="0.024" fromto="2.67 5.43 0.82 2.95 5.43 0.03"/>
+    <geom name="ramp_leg_n" class="tube" type="capsule" size="0.024" fromto="2.67 5.79 0.82 2.95 5.79 0.03"/>
+    <geom name="ramp_foot" class="tube" type="capsule" size="0.024" fromto="2.95 5.43 0.03 2.95 5.79 0.03"/>
+    <geom name="ramp_bar" class="tube" type="capsule" size="0.024" fromto="2.79 5.43 0.48 3.16 5.43 0.56"/>
+    <!-- North-east: a platform in a cage (Loading Bay) with a high frame of three rails on its east side, a rail along its south side and one along its west side, a slanted rail to a stub on its north edge; a tube from it down to the east table, with a strut. -->
+    <geom name="bay_top" class="board" type="box" size="0.94 0.62 0.009" pos="3.71 2.86 0.621" xyaxes="0.0148 0.9999 0 -0.9999 0.0148 0"/>
+    <geom name="bay_rim_a" class="tube" type="capsule" size="0.024" fromto="4.2924 1.9353 0.588 4.3195 3.7671 0.588"/>
+    <geom name="bay_rim_b" class="tube" type="capsule" size="0.024" fromto="3.1005 1.9529 0.588 3.1276 3.7847 0.588"/>
+    <geom name="bay_leg_sw" class="tube" type="capsule" size="0.024" fromto="3.1005 1.9529 0.024 3.1005 1.9529 0.588"/>
+    <geom name="bay_leg_se" class="tube" type="capsule" size="0.024" fromto="4.2924 1.9353 0.024 4.2924 1.9353 0.588"/>
+    <geom name="bay_leg_nw" class="tube" type="capsule" size="0.024" fromto="3.1276 3.7847 0.024 3.1276 3.7847 0.588"/>
+    <geom name="bay_leg_ne" class="tube" type="capsule" size="0.024" fromto="4.3195 3.7671 0.024 4.3195 3.7671 0.588"/>
+    <geom name="bay_foot_n" class="tube" type="capsule" size="0.024" fromto="3.1276 3.7847 0.03 4.3195 3.7671 0.03"/>
+    <geom name="bay_foot_s" class="tube" type="capsule" size="0.024" fromto="3.1005 1.9529 0.03 4.2924 1.9353 0.03"/>
+    <geom name="bay_foot_e" class="tube" type="capsule" size="0.024" fromto="4.2924 1.9353 0.03 4.3195 3.7671 0.03"/>
+    <geom name="bay_foot_w" class="tube" type="capsule" size="0.024" fromto="3.1005 1.9529 0.03 3.1276 3.7847 0.03"/>
+    <geom name="bay_post_se" class="tube" type="capsule" size="0.024" fromto="4.46 1.93 0.14 4.46 1.93 1.96"/>
+    <geom name="bay_post_ne" class="tube" type="capsule" size="0.024" fromto="4.48 3.76 0.14 4.48 3.76 1.97"/>
+    <geom name="bay_post_sw" class="tube" type="capsule" size="0.024" fromto="2.94 1.95 0.14 2.94 1.95 1.29"/>
+    <geom name="bay_rail_top" class="tube" type="capsule" size="0.024" fromto="4.46 1.93 1.96 4.48 3.76 1.97"/>
+    <geom name="bay_rail_mid" class="tube" type="capsule" size="0.024" fromto="4.46 1.93 1.42 4.48 3.76 1.44"/>
+    <geom name="bay_rail_low" class="tube" type="capsule" size="0.024" fromto="4.46 1.93 0.98 4.48 3.76 0.99"/>
+    <geom name="bay_upright" class="tube" type="capsule" size="0.024" fromto="4.4731 3.13 1.4331 4.4731 3.13 1.9666"/>
+    <geom name="bay_rail_s" class="tube" type="capsule" size="0.024" fromto="2.94 1.95 1.29 4.46 1.93 1.29"/>
+    <geom name="bay_rail_w" class="tube" type="capsule" size="0.024" fromto="2.94 1.95 1.29 2.97 3.53 1.3"/>
+    <geom name="bay_stub" class="tube" type="capsule" size="0.024" fromto="3.63 3.78 0.63 3.63 3.78 0.94"/>
+    <geom name="bay_rail_n" class="tube" type="capsule" size="0.024" fromto="4.48 3.76 1.55 3.63 3.78 0.94"/>
+    <geom name="bay_to_table" class="tube" type="capsule" size="0.024" fromto="2.94 1.95 0.85 2 1.67 0.09"/>
+    <geom name="bay_strut" class="tube" type="capsule" size="0.024" fromto="2.55 1.84 0.55 2.94 1.94 0.15"/>
+    <!-- Middle: two square tables joined by a board; on the east one's south side a rail on two posts and a mast; from it a plank to the Sled. -->
+    <geom name="table_w_top" class="board" type="box" size="0.535 0.535 0.009" pos="-1.45 1.24 0.661" xyaxes="0.0288 0.9996 0 -0.9996 0.0288 0"/>
+    <geom name="table_w_rim_a" class="tube" type="capsule" size="0.024" fromto="-0.9539 0.7145 0.628 -0.9245 1.7361 0.628"/>
+    <geom name="table_w_rim_b" class="tube" type="capsule" size="0.024" fromto="-1.9755 0.7439 0.628 -1.9461 1.7655 0.628"/>
+    <geom name="table_w_leg_sw" class="tube" type="capsule" size="0.024" fromto="-1.9755 0.7439 0.024 -1.9755 0.7439 0.628"/>
+    <geom name="table_w_leg_se" class="tube" type="capsule" size="0.024" fromto="-0.9539 0.7145 0.024 -0.9539 0.7145 0.628"/>
+    <geom name="table_w_leg_nw" class="tube" type="capsule" size="0.024" fromto="-1.9461 1.7655 0.024 -1.9461 1.7655 0.628"/>
+    <geom name="table_w_leg_ne" class="tube" type="capsule" size="0.024" fromto="-0.9245 1.7361 0.024 -0.9245 1.7361 0.628"/>
+    <geom name="table_w_foot_n" class="tube" type="capsule" size="0.024" fromto="-1.9461 1.7655 0.03 -0.9245 1.7361 0.03"/>
+    <geom name="table_w_foot_s" class="tube" type="capsule" size="0.024" fromto="-1.9755 0.7439 0.03 -0.9539 0.7145 0.03"/>
+    <geom name="table_w_foot_e" class="tube" type="capsule" size="0.024" fromto="-0.9539 0.7145 0.03 -0.9245 1.7361 0.03"/>
+    <geom name="table_w_foot_w" class="tube" type="capsule" size="0.024" fromto="-1.9755 0.7439 0.03 -1.9461 1.7655 0.03"/>
+    <geom name="table_e_top" class="board" type="box" size="0.535 0.53 0.009" pos="1.49 1.17 0.671" xyaxes="0.0188 0.9998 0 -0.9998 0.0188 0"/>
+    <geom name="table_e_rim_a" class="tube" type="capsule" size="0.024" fromto="1.9863 0.6496 0.638 2.0055 1.6714 0.638"/>
+    <geom name="table_e_rim_b" class="tube" type="capsule" size="0.024" fromto="0.9745 0.6686 0.638 0.9937 1.6904 0.638"/>
+    <geom name="table_e_leg_sw" class="tube" type="capsule" size="0.024" fromto="0.9745 0.6686 0.024 0.9745 0.6686 0.638"/>
+    <geom name="table_e_leg_se" class="tube" type="capsule" size="0.024" fromto="1.9863 0.6496 0.024 1.9863 0.6496 0.638"/>
+    <geom name="table_e_leg_nw" class="tube" type="capsule" size="0.024" fromto="0.9937 1.6904 0.024 0.9937 1.6904 0.638"/>
+    <geom name="table_e_leg_ne" class="tube" type="capsule" size="0.024" fromto="2.0055 1.6714 0.024 2.0055 1.6714 0.638"/>
+    <geom name="table_e_foot_n" class="tube" type="capsule" size="0.024" fromto="0.9937 1.6904 0.03 2.0055 1.6714 0.03"/>
+    <geom name="table_e_foot_s" class="tube" type="capsule" size="0.024" fromto="0.9745 0.6686 0.03 1.9863 0.6496 0.03"/>
+    <geom name="table_e_foot_e" class="tube" type="capsule" size="0.024" fromto="1.9863 0.6496 0.03 2.0055 1.6714 0.03"/>
+    <geom name="table_e_foot_w" class="tube" type="capsule" size="0.024" fromto="0.9745 0.6686 0.03 0.9937 1.6904 0.03"/>
+    <geom name="tables_board_top" class="beam" type="box" size="0.95 0.17 0.009" pos="0.03 0.95 0.641" xyaxes="0.9998 -0.018 0 0.018 0.9998 0"/>
+    <geom name="tables_board_rim_a" class="tube" type="capsule" size="0.024" fromto="-0.8985 0.8207 0.608 0.9532 0.7874 0.608"/>
+    <geom name="tables_board_rim_b" class="tube" type="capsule" size="0.024" fromto="-0.8932 1.1126 0.608 0.9585 1.0793 0.608"/>
+    <geom name="table_e_post_w" class="tube" type="capsule" size="0.024" fromto="0.97 0.5 0.14 0.97 0.5 1.22"/>
+    <geom name="table_e_post_e" class="tube" type="capsule" size="0.024" fromto="1.98 0.5 0.14 1.98 0.5 1.22"/>
+    <geom name="table_e_rail" class="tube" type="capsule" size="0.024" fromto="0.97 0.5 1.22 1.98 0.5 1.22"/>
+    <geom name="table_e_rail_low" class="tube" type="capsule" size="0.024" fromto="0.97 0.5 0.14 1.98 0.5 0.14"/>
+    <geom name="table_e_mast" class="tube" type="capsule" size="0.024" fromto="0.93 0.38 0.45 0.93 0.38 1.88"/>
+    <geom name="plank_top" class="beam" type="box" size="0.5751 0.125 0.009" pos="2.03 -0.1398 1.001" xyaxes="-0.096 0.9952 0.0174 -0.9954 -0.0961 0"/>
+    <geom name="plank_rim_a" class="tube" type="capsule" size="0.024" fromto="2.1835 -0.6788 0.9584 2.0776 0.4182 0.9776"/>
+    <geom name="plank_rim_b" class="tube" type="capsule" size="0.024" fromto="1.9824 -0.6982 0.9584 1.8765 0.3988 0.9776"/>
+    <!-- East: the Sled, a low deck with a high narrow board at its west end and a mast; the Ridge, a high board on four legs with three rails on its west side and one on its east side; the Bench, a board from the Ridge out over the bank, on two pairs of legs. -->
+    <geom name="sled_high_top" class="beam" type="box" size="0.355 0.125 0.009" pos="2.21 -1.17 1.131" xyaxes="0.0308 0.9995 0 -0.9995 0.0308 0"/>
+    <geom name="sled_high_rim_a" class="tube" type="capsule" size="0.024" fromto="2.3008 -1.504 1.098 2.3211 -0.8423 1.098"/>
+    <geom name="sled_high_rim_b" class="tube" type="capsule" size="0.024" fromto="2.0989 -1.4977 1.098 2.1192 -0.836 1.098"/>
+    <geom name="sled_high_leg_sw" class="tube" type="capsule" size="0.024" fromto="2.0989 -1.4977 0.024 2.0989 -1.4977 1.098"/>
+    <geom name="sled_high_leg_se" class="tube" type="capsule" size="0.024" fromto="2.3008 -1.504 0.024 2.3008 -1.504 1.098"/>
+    <geom name="sled_high_leg_nw" class="tube" type="capsule" size="0.024" fromto="2.1192 -0.836 0.024 2.1192 -0.836 1.098"/>
+    <geom name="sled_high_leg_ne" class="tube" type="capsule" size="0.024" fromto="2.3211 -0.8423 0.024 2.3211 -0.8423 1.098"/>
+    <geom name="sled_high_foot_n" class="tube" type="capsule" size="0.024" fromto="2.1192 -0.836 0.03 2.3211 -0.8423 0.03"/>
+    <geom name="sled_high_foot_s" class="tube" type="capsule" size="0.024" fromto="2.0989 -1.4977 0.03 2.3008 -1.504 0.03"/>
+    <geom name="sled_top" class="board" type="box" size="0.655 0.355 0.009" pos="2.96 -1.2 0.491" xyaxes="0.9998 -0.022 0 0.022 0.9998 0"/>
+    <geom name="sled_rim_a" class="tube" type="capsule" size="0.024" fromto="2.3219 -1.517 0.458 3.5836 -1.5448 0.458"/>
+    <geom name="sled_rim_b" class="tube" type="capsule" size="0.024" fromto="2.3364 -0.8552 0.458 3.5981 -0.883 0.458"/>
+    <geom name="sled_leg_s" class="tube" type="capsule" size="0.024" fromto="3.25 -1.53 0.024 3.25 -1.53 0.458"/>
+    <geom name="sled_foot_s" class="tube" type="capsule" size="0.024" fromto="2.3 -1.53 0.03 3.25 -1.53 0.03"/>
+    <geom name="sled_leg_n" class="tube" type="capsule" size="0.024" fromto="3.25 -0.86 0.024 3.25 -0.86 0.458"/>
+    <geom name="sled_foot_n" class="tube" type="capsule" size="0.024" fromto="2.3 -0.86 0.03 3.25 -0.86 0.03"/>
+    <geom name="sled_mast" class="tube" type="capsule" size="0.024" fromto="2.06 -1.65 0.6 2.06 -1.65 1.85"/>
+    <geom name="ridge_top" class="beam" type="box" size="1.085 0.165 0.009" pos="3.73 -1.52 1.711" xyaxes="0.0208 0.9998 0 -0.9998 0.0208 0"/>
+    <geom name="ridge_rim_a" class="tube" type="capsule" size="0.024" fromto="3.8489 -2.5837 1.678 3.893 -0.4622 1.678"/>
+    <geom name="ridge_rim_b" class="tube" type="capsule" size="0.024" fromto="3.567 -2.5778 1.678 3.6111 -0.4563 1.678"/>
+    <geom name="ridge_leg_sw" class="tube" type="capsule" size="0.024" fromto="3.567 -2.5778 0.024 3.567 -2.5778 1.678"/>
+    <geom name="ridge_leg_se" class="tube" type="capsule" size="0.024" fromto="3.8489 -2.5837 0.024 3.8489 -2.5837 1.678"/>
+    <geom name="ridge_leg_nw" class="tube" type="capsule" size="0.024" fromto="3.6111 -0.4563 0.024 3.6111 -0.4563 1.678"/>
+    <geom name="ridge_leg_ne" class="tube" type="capsule" size="0.024" fromto="3.893 -0.4622 0.024 3.893 -0.4622 1.678"/>
+    <geom name="ridge_foot_n" class="tube" type="capsule" size="0.024" fromto="3.6111 -0.4563 0.03 3.893 -0.4622 0.03"/>
+    <geom name="ridge_foot_s" class="tube" type="capsule" size="0.024" fromto="3.567 -2.5778 0.03 3.8489 -2.5837 0.03"/>
+    <geom name="ridge_rail_w1" class="tube" type="capsule" size="0.024" fromto="3.61 -0.46 1.32 3.56 -2.58 1.32"/>
+    <geom name="ridge_rail_w2" class="tube" type="capsule" size="0.024" fromto="3.61 -0.46 0.92 3.56 -2.58 0.92"/>
+    <geom name="ridge_rail_w3" class="tube" type="capsule" size="0.024" fromto="3.61 -0.46 0.46 3.56 -2.58 0.45"/>
+    <geom name="ridge_rail_e" class="tube" type="capsule" size="0.024" fromto="3.9 -0.46 1.12 3.86 -2.58 1.11"/>
+    <geom name="ridge_cross_n" class="tube" type="capsule" size="0.024" fromto="3.6111 -0.4563 0.76 3.893 -0.4622 0.76"/>
+    <geom name="ridge_cross_s" class="tube" type="capsule" size="0.024" fromto="3.567 -2.5778 0.8 3.8489 -2.5837 0.8"/>
+    <geom name="bench_top" class="beam" type="box" size="1.205 0.155 0.009" pos="5.25 -0.89 1.291" xyaxes="1 -0.008 0 0.008 1 0"/>
+    <geom name="bench_rim_a" class="tube" type="capsule" size="0.024" fromto="4.068 -1.0115 1.258 6.4299 -1.0304 1.258"/>
+    <geom name="bench_rim_b" class="tube" type="capsule" size="0.024" fromto="4.0701 -0.7496 1.258 6.432 -0.7685 1.258"/>
+    <geom name="bench_leg_wn" class="tube" type="capsule" size="0.024" fromto="4.14 -0.57 0.024 4.14 -0.57 1.258"/>
+    <geom name="bench_leg_ws" class="tube" type="capsule" size="0.024" fromto="4.14 -0.88 0.024 4.14 -0.88 1.258"/>
+    <geom name="bench_leg_en" class="tube" type="capsule" size="0.024" fromto="6.04 -0.73 0.024 6.04 -0.73 1.258"/>
+    <geom name="bench_leg_es" class="tube" type="capsule" size="0.024" fromto="6.04 -1.03 0.024 6.04 -1.03 1.258"/>
+    <geom name="bench_foot_w" class="tube" type="capsule" size="0.024" fromto="4.14 -0.88 0.03 4.14 -0.57 0.03"/>
+    <geom name="bench_cross_e" class="tube" type="capsule" size="0.024" fromto="6.04 -1.03 0.72 6.04 -0.73 0.71"/>
+    <!-- South-east: the table at the front line's east end. -->
+    <geom name="table_se_top" class="board" type="box" size="0.65 0.325 0.009" pos="3.58 -3.04 0.861" xyaxes="1 -0.005 0 0.005 1 0"/>
+    <geom name="table_se_rim_a" class="tube" type="capsule" size="0.024" fromto="2.9525 -3.3379 0.828 4.2045 -3.3441 0.828"/>
+    <geom name="table_se_rim_b" class="tube" type="capsule" size="0.024" fromto="2.9555 -2.7359 0.828 4.2075 -2.7421 0.828"/>
+    <geom name="table_se_leg_sw" class="tube" type="capsule" size="0.024" fromto="2.9525 -3.3379 0.024 2.9525 -3.3379 0.828"/>
+    <geom name="table_se_leg_se" class="tube" type="capsule" size="0.024" fromto="4.2045 -3.3441 0.024 4.2045 -3.3441 0.828"/>
+    <geom name="table_se_leg_nw" class="tube" type="capsule" size="0.024" fromto="2.9555 -2.7359 0.024 2.9555 -2.7359 0.828"/>
+    <geom name="table_se_leg_ne" class="tube" type="capsule" size="0.024" fromto="4.2075 -2.7421 0.024 4.2075 -2.7421 0.828"/>
+    <geom name="table_se_foot_n" class="tube" type="capsule" size="0.024" fromto="2.9555 -2.7359 0.03 4.2075 -2.7421 0.03"/>
+    <geom name="table_se_foot_s" class="tube" type="capsule" size="0.024" fromto="2.9525 -3.3379 0.03 4.2045 -3.3441 0.03"/>
+    <geom name="table_se_foot_e" class="tube" type="capsule" size="0.024" fromto="4.2045 -3.3441 0.03 4.2075 -2.7421 0.03"/>
+    <geom name="table_se_foot_w" class="tube" type="capsule" size="0.024" fromto="2.9525 -3.3379 0.03 2.9555 -2.7359 0.03"/>
+    <!-- The printed sheets on the sides of the tables and platforms, as paint without their prints. -->
+    <geom name="print_lzb_n" class="red" type="box" size="0.536 0.002 0.23" pos="-3.7183 -2.7941 0.32" euler="0 0 0.8138"/>
+    <geom name="print_lzb_s" class="red" type="box" size="0.536 0.002 0.23" pos="-3.7017 -3.9659 0.32" euler="0 0 0.8138"/>
+    <geom name="print_lzb_e" class="red" type="box" size="0.536 0.002 0.23" pos="-3.1241 -3.3717 0.32" euler="0 0 90.8138"/>
+    <geom name="print_lzb_w" class="red" type="box" size="0.536 0.002 0.23" pos="-4.2959 -3.3883 0.32" euler="0 0 90.8138"/>
+    <geom name="print_tc_n" class="orange" type="box" size="0.551 0.002 0.225" pos="-3.804 4.366 0.315" euler="0 0 0.2409"/>
+    <geom name="print_tc_s" class="orange" type="box" size="0.551 0.002 0.225" pos="-3.796 2.474 0.315" euler="0 0 0.2409"/>
+    <geom name="print_tc_e" class="orange" type="box" size="0.896 0.002 0.225" pos="-3.199 3.4225 0.315" euler="0 0 90.2409"/>
+    <geom name="print_tc_w" class="orange" type="box" size="0.896 0.002 0.225" pos="-4.401 3.4175 0.315" euler="0 0 90.2409"/>
+    <geom name="print_lbay_n" class="orange" type="box" size="0.546 0.002 0.225" pos="3.7236 3.7759 0.315" euler="0 0 -0.8478"/>
+    <geom name="print_lbay_s" class="orange" type="box" size="0.546 0.002 0.225" pos="3.6964 1.9441 0.315" euler="0 0 -0.8478"/>
+    <geom name="print_lbay_e" class="orange" type="box" size="0.866 0.002 0.225" pos="4.3059 2.8512 0.315" euler="0 0 89.1522"/>
+    <geom name="print_lbay_w" class="orange" type="box" size="0.866 0.002 0.225" pos="3.1141 2.8688 0.315" euler="0 0 89.1522"/>
+    <geom name="print_ltb_n" class="white" type="box" size="0.461 0.002 0.245" pos="-1.4353 1.7508 0.335" euler="0 0 -1.6499"/>
+    <geom name="print_ltb_s" class="white" type="box" size="0.461 0.002 0.245" pos="-1.4647 0.7292 0.335" euler="0 0 -1.6499"/>
+    <geom name="print_ltb_e" class="white" type="box" size="0.461 0.002 0.245" pos="-0.9392 1.2253 0.335" euler="0 0 88.3501"/>
+    <geom name="print_ltb_w" class="white" type="box" size="0.461 0.002 0.245" pos="-1.9608 1.2547 0.335" euler="0 0 88.3501"/>
+    <geom name="print_rtb_n" class="white" type="box" size="0.456 0.002 0.25" pos="1.4996 1.6809 0.34" euler="0 0 -1.077"/>
+    <geom name="print_rtb_s" class="white" type="box" size="0.456 0.002 0.25" pos="1.4804 0.6591 0.34" euler="0 0 -1.077"/>
+    <geom name="print_rtb_e" class="white" type="box" size="0.461 0.002 0.25" pos="1.9959 1.1605 0.34" euler="0 0 88.923"/>
+    <geom name="print_rtb_w" class="white" type="box" size="0.461 0.002 0.25" pos="0.9841 1.1795 0.34" euler="0 0 88.923"/>
+    <geom name="print_rt_n" class="blue" type="box" size="0.576 0.002 0.345" pos="3.5815 -2.739 0.435" euler="0 0 -0.2865"/>
+    <geom name="print_rt_s" class="blue" type="box" size="0.576 0.002 0.345" pos="3.5785 -3.341 0.435" euler="0 0 -0.2865"/>
+    <geom name="print_rt_e" class="blue" type="box" size="0.251 0.002 0.345" pos="4.206 -3.0431 0.435" euler="0 0 89.7135"/>
+    <geom name="print_rt_w" class="blue" type="box" size="0.251 0.002 0.345" pos="2.954 -3.0369 0.435" euler="0 0 89.7135"/>
+    <geom name="print_lt_e" class="dark" type="box" size="0.256 0.002 0.34" pos="-1.354 -1.2894 0.43" euler="0 0 90.0573"/>
+    <geom name="print_lt_w" class="dark" type="box" size="0.256 0.002 0.34" pos="-2.606 -1.2906 0.43" euler="0 0 90.0573"/>
+    <!-- The bank round the floor: it rises from the floor's edge to 0.38 m, 0.38 m further out. -->
+    <geom name="bank_south" class="bank" type="box" size="6.05 0.2687 0.009" pos="0 -6.2036 0.1964" xyaxes="1 0 0 0 -0.7071 0.7071"/>
+    <geom name="banner_south_1" class="red" type="box" size="2.7527 0.1988 0.009" pos="-3.2973 -6.2128 0.1872" xyaxes="1 0 0 0 -0.7071 0.7071"/>
+    <geom name="banner_south_2" class="dark" type="box" size="0.5445 0.1988 0.009" pos="0 -6.2128 0.1872" xyaxes="1 0 0 0 -0.7071 0.7071"/>
+    <geom name="banner_south_3" class="blue" type="box" size="2.7527 0.1988 0.009" pos="3.2973 -6.2128 0.1872" xyaxes="1 0 0 0 -0.7071 0.7071"/>
+    <geom name="bank_north" class="bank" type="box" size="6.05 0.2687 0.009" pos="0 6.2036 0.1964" xyaxes="-1 0 0 0 0.7071 0.7071"/>
+    <geom name="banner_north_1" class="orange" type="box" size="6.05 0.1988 0.009" pos="0 6.2128 0.1872" xyaxes="-1 0 0 0 0.7071 0.7071"/>
+    <geom name="bank_west" class="bank" type="box" size="6.02 0.2687 0.009" pos="-6.2336 0 0.1964" xyaxes="0 -1 0 -0.7071 0 0.7071"/>
+    <geom name="banner_west_1" class="red" type="box" size="2.1672 0.1988 0.009" pos="-6.2428 -3.8528 0.1872" xyaxes="0 -1 0 -0.7071 0 0.7071"/>
+    <geom name="banner_west_2" class="dark" type="box" size="2.2876 0.1988 0.009" pos="-6.2428 0.602 0.1872" xyaxes="0 -1 0 -0.7071 0 0.7071"/>
+    <geom name="banner_west_3" class="orange" type="box" size="1.5652 0.1988 0.009" pos="-6.2428 4.4548 0.1872" xyaxes="0 -1 0 -0.7071 0 0.7071"/>
+    <geom name="bank_east" class="bank" type="box" size="6.02 0.2687 0.009" pos="6.2336 0 0.1964" xyaxes="0 1 0 0.7071 0 0.7071"/>
+    <geom name="banner_east_1" class="blue" type="box" size="2.0468 0.1988 0.009" pos="6.2428 -3.9732 0.1872" xyaxes="0 1 0 0.7071 0 0.7071"/>
+    <geom name="banner_east_2" class="purple" type="box" size="2.0468 0.1988 0.009" pos="6.2428 0.1204 0.1872" xyaxes="0 1 0 0.7071 0 0.7071"/>
+    <geom name="banner_east_3" class="orange" type="box" size="1.9264 0.1988 0.009" pos="6.2428 4.0936 0.1872" xyaxes="0 1 0 0.7071 0 0.7071"/>
+    <!-- The Starter Plate, outside the bank in the south, a closed box. -->
+    <geom name="starter_plate" class="board" type="box" size="0.515 0.51 0.235" pos="-0.04 -6.94 0.235" euler="0 0 0.1146"/>
+    <!-- Where the floor ends and the bank begins; not drawn. -->
+    <geom name="line_east" class="limit" type="box" size="0.025 6.02 0.001" pos="6.05 0 0.001"/>
+    <geom name="line_west" class="limit" type="box" size="0.025 6.02 0.001" pos="-6.05 0 0.001"/>
+    <geom name="line_north" class="limit" type="box" size="6.05 0.025 0.001" pos="0 6.02 0.001"/>
+    <geom name="line_south" class="limit" type="box" size="6.05 0.025 0.001" pos="0 -6.02 0.001"/>
+    <!-- The chaser starts behind the front line, facing north; the evader at one of the eight places. -->
+    <site name="spawn_chaser" pos="0.1 -2.6 0.8" size="0.03" rgba="1 0.3 0.2 0"/>
+    <site name="evader_start_1" pos="-2.6 0.5 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_2" pos="-4 1.7 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_3" pos="-5.3 1.8 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_4" pos="-5.3 3.6 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_5" pos="-5.3 5.3 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_6" pos="-3.6 5.3 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_7" pos="-2 5.2 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_8" pos="0 4.4 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+  </worldbody>
+</mujoco>

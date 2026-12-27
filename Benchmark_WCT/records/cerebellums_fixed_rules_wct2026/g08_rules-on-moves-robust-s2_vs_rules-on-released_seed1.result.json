@@ -1,0 +1,136 @@
+{
+ "label": "g08_rules-on-moves-robust-s2_vs_rules-on-released_seed1",
+ "field": "wct",
+ "track": "global",
+ "index": 8,
+ "chaser": "rules-on-moves-robust-s2",
+ "evader": "rules-on-released",
+ "seed": 1,
+ "brief": 2,
+ "arena": "wct_2026_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/wct2026/moves.json",
+   "doors": "data/wct_moves_robust_s2/wct2026/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/wct2026/moves.json",
+   "doors": "data/released_policy/wct2026/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "rules-on-moves-robust-s2",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   1.7
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.94,
+    1.92,
+    0.78
+   ],
+   "evader": [
+    -6.54,
+    1.98,
+    0.53
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_west"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.54,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 590,
+    "brake": 63,
+    "slow": 4
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 4.87
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 15
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "get away",
+    "events": [
+     {
+      "step": 1333,
+      "what": "stuck",
+      "where": [
+       -6.540111754649532,
+       1.9719819618627055
+      ]
+     },
+     {
+      "step": 1408,
+      "what": "stuck",
+      "where": [
+       -6.539082948695504,
+       1.977233704328372
+      ]
+     },
+     {
+      "step": 1483,
+      "what": "stuck",
+      "where": [
+       -6.537897456733137,
+       1.9824533582015282
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.31
+ },
+ "states_sha256": "1b30b11f92e6e5519d50a945eaf39c1ac024634834b50f737020bd518d7e68d3"
+}

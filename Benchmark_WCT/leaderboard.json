@@ -19,6 +19,12 @@
    "what": "World Chase Tag's small arena, the Compact Quad: 8.1 x 8.1 m; two caged platforms and two frames of long boards, joined into a ring by four beams at about 1.15 m. It is built to be vaulted: a walking robot stays outside the ring, on the floor along its west and south",
    "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad); [American Parkour, 2023](docs/REFERENCES.md#apk2023))"
   },
+  "wct2026": {
+   "name": "WCT 7 Quad, 2026",
+   "file": "wct_2026_walls",
+   "what": "the 12 m Quad as it stood at World Chase Tag's world championship WCT 7 (Evry-Courcouronnes near Paris, June 2026): the layout of `quad12` board for board, in the measures of that event, inside its sloping bank. Two rails along the east tower close the east of the arena to a robot that only walks",
+   "source": "World Chase Tag's broadcast ([WCT7 Open Semi-Final](https://www.youtube.com/watch?v=6evVY388P6k)), 3,043 readings in 22 frames from above and from all sides, boards good to about 1 cm in the arena's own scale, which is good to 3 %; two frames kept out of the fit are foretold to 1.5 and 2.1 cm; see [`arena/make_wct2026.py`](arena/make_wct2026.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2026c](docs/REFERENCES.md#wct2026c))"
+  },
   "wct2021": {
    "name": "WCT Backyard, 2021",
    "file": "wct_2021_walls",
@@ -35,7 +41,19 @@
    "name": "WCT arena, 2016",
    "file": "wct_2016_walls",
    "what": "the arena of the first Chase Tag championship (\"The Storror Chase Off\", Trinity Buoy Wharf, London, December 2016): 13.5 x 13.0 m, dark boards on tube frames: a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms, two ramps. Every structure is something to go round, and the floor is in one piece",
-   "source": "World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016](docs/REFERENCES.md#wct2016), [2017a](docs/REFERENCES.md#wct2017a), [2017b](docs/REFERENCES.md#wct2017b))"
+   "source": "World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016b](docs/REFERENCES.md#wct2016), [2017a](docs/REFERENCES.md#wct2017a), [2017b](docs/REFERENCES.md#wct2017b))"
+  },
+  "meetup13": {
+   "name": "WCT Meetup 13, 2016",
+   "file": "wct_meetup13_walls",
+   "what": "the arena of World Chase Tag's Meetup 13 (The Chainstore, London, March 2016): 11.1 x 9.6 m of a gym's rubber floor with five vault boxes joined by single tubes, a six-sided box, benches, a low rail and a tractor's tyre. Its east and its west meet in two gaps of 0.75 m",
+   "source": "no drawing is public: measured from World Chase Tag's video of the day ([Meetup 13](https://www.youtube.com/watch?v=QiqztJM3mRA)), 1,213 readings in 29 frames, boxes good to 2 cm; three frames kept out of the fit are foretold to 1.4 to 2.9 cm; see [`arena/make_meetup13.py`](arena/make_meetup13.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016a](docs/REFERENCES.md#wct2016m13))"
+  },
+  "wct2015": {
+   "name": "Chainstore, 2015",
+   "file": "wct_2015_walls",
+   "what": "the parkour gym in which World Chase Tag filmed an early form of its game, Ultimate Tag (The Chainstore, London, December 2015): a hall of 20.8 x 11.9 m, open floor with vault boxes and bars in the west, blocks, a platform, stairs, decks and frames of tube in the east",
+   "source": "no drawing is public: measured from World Chase Tag's video ([Ultimate Tag at The Chainstore](https://www.youtube.com/watch?v=59zZFmS4Jgw)), 687 readings in 12 frames from nine camera places, parts good to 5 to 10 cm; two frames kept out of the fit are foretold to 3.9 and 4.8 cm; see [`arena/make_wct2015.py`](arena/make_wct2015.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2015](docs/REFERENCES.md#wct2015))"
   },
   "kabaddi": {
    "name": "Kabaddi court",
@@ -1113,6 +1131,22 @@
    "played": "2026-12-26"
   },
   {
+   "records": "records/clock1000/gemma4_vs_ministral3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gemma4_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
    "records": "records/clock1000/gptoss_vs_inkling2",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
@@ -1130,6 +1164,30 @@
   },
   {
    "records": "records/clock1000/inkling2_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/ministral3_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/ministral3_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/ministral3_vs_nemotron3",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12",
@@ -1219,6 +1277,27 @@
    "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-23",
    "arena": "rmua2022"
+  },
+  {
+   "title": "Cerebellum match 11",
+   "records": "records/cerebellums_fixed_rules_wct2026",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-26",
+   "arena": "wct2026"
+  },
+  {
+   "title": "Cerebellum match 12",
+   "records": "records/cerebellums_fixed_rules_meetup13",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-26",
+   "arena": "meetup13"
+  },
+  {
+   "title": "Cerebellum match 13",
+   "records": "records/cerebellums_fixed_rules_wct2015",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-26",
+   "arena": "wct2015"
   }
  ],
  "fresh_starts": {

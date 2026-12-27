@@ -1,0 +1,109 @@
+{
+ "label": "g37_rules-on-walls-clean-s4_vs_rules-on-moves-robust-s2_seed6",
+ "field": "wct",
+ "track": "global",
+ "index": 37,
+ "chaser": "rules-on-walls-clean-s4",
+ "evader": "rules-on-moves-robust-s2",
+ "seed": 6,
+ "brief": 2,
+ "arena": "wct_2026_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/wct2026/moves.json",
+   "doors": "data/wct_walls_clean_s4/wct2026/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/wct2026/moves.json",
+   "doors": "data/wct_moves_robust_s2/wct2026/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 6,
+  "players": {
+   "chaser": "rules-on-walls-clean-s4",
+   "evader": "rules-on-moves-robust-s2"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.0,
+   5.2
+  ],
+  "outcome": "tag",
+  "seconds": 14.68,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -0.7,
+    4.72,
+    0.74
+   ],
+   "evader": [
+    -0.39,
+    4.53,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.87,
+   "evader": 0.84
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 4
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.5
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.39
+ },
+ "states_sha256": "160f50456e338e2ffa6732dfd5d5d1092fd8bb08004ef866f580438f1d5b4f01"
+}

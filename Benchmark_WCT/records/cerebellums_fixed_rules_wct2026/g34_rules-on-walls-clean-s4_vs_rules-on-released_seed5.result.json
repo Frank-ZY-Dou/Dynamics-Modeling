@@ -1,0 +1,111 @@
+{
+ "label": "g34_rules-on-walls-clean-s4_vs_rules-on-released_seed5",
+ "field": "wct",
+ "track": "global",
+ "index": 34,
+ "chaser": "rules-on-walls-clean-s4",
+ "evader": "rules-on-released",
+ "seed": 5,
+ "brief": 2,
+ "arena": "wct_2026_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/wct2026/moves.json",
+   "doors": "data/wct_walls_clean_s4/wct2026/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/wct2026/moves.json",
+   "doors": "data/released_policy/wct2026/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 5,
+  "players": {
+   "chaser": "rules-on-walls-clean-s4",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.6,
+   5.3
+  ],
+  "outcome": "tag",
+  "seconds": 10.98,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.47,
+    5.27,
+    0.74
+   ],
+   "evader": [
+    -4.98,
+    5.46,
+    0.73
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "cube_post_nw"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.59,
+   "evader": 0.56
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 18,
+    "brake": 21,
+    "slow": 2
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 17,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.85
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.44
+ },
+ "states_sha256": "8ab904dff2db637ef497e7a20e4f1b72fd11fc8cfc610786b8b98553dcfc74d1"
+}

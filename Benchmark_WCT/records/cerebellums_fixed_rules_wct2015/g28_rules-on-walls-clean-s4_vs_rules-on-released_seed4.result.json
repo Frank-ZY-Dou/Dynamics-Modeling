@@ -1,0 +1,111 @@
+{
+ "label": "g28_rules-on-walls-clean-s4_vs_rules-on-released_seed4",
+ "field": "wct",
+ "track": "global",
+ "index": 28,
+ "chaser": "rules-on-walls-clean-s4",
+ "evader": "rules-on-released",
+ "seed": 4,
+ "brief": 2,
+ "arena": "wct_2015_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/wct2015/moves.json",
+   "doors": "data/wct_walls_clean_s4/wct2015/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/wct2015/moves.json",
+   "doors": "data/released_policy/wct2015/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 4,
+  "players": {
+   "chaser": "rules-on-walls-clean-s4",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   3.5,
+   2.6
+  ],
+  "outcome": "tag",
+  "seconds": 23.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -6.06,
+    -4.79,
+    1.03
+   ],
+   "evader": [
+    -5.8,
+    -5.25,
+    0.58
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "hall_south"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 1.15,
+   "evader": 0.75
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 25,
+    "brake": 13,
+    "slow": 4
+   },
+   "evader": {
+    "stay": 61,
+    "brake": 30,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 41.29
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.1
+ },
+ "states_sha256": "8711c5bc6b211c0611efb11c8021f3507ba20b5451bcfbb7ff1e2941623bbc5b"
+}

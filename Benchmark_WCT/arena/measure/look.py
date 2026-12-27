@@ -79,6 +79,8 @@ class Fitted:
     def __init__(self, path, name):
         data, fit = load(path), json.loads(Path(path).with_suffix(".fit.json").read_text())
         self.known, self.boards, self.tubes = {"0": 0.0, **fit["fixed"], **fit["values"]}, getattr(data, "BOARDS", None) or {}, getattr(data, "TUBES", None) or {}
+        self.rings = getattr(data, "RINGS", None) or {}
+        self.arena = Problem({}, {}, [], {n: v for n, v in self.known.items() if n != "0"}, {}, boards=self.boards, tubes=self.tubes, rings=self.rings)      # says where a reading lies
         self.all = [*data.READINGS, *getattr(data, "LOOSE", []), *getattr(data, "CHECKS", [])]
         self.mine = [r for r in self.all if r[0] == name]
         if name not in data.CAMERAS or not self.mine:
@@ -88,7 +90,8 @@ class Fitted:
             self.camera = [self.known[n] for n in data.CAMERAS[name]]
         else:                                                # the fit has not seen this picture: find its camera alone
             alone = Problem(data.SIZE, {name: data.CAMERAS[name]}, self.mine, {n: v for n, v in self.known.items() if n != "0"}, data.START, getattr(data, "PIXEL", 2.0),
-                            boards=self.boards, roll=getattr(data, "ROLL", None), tubes=self.tubes)
+                            boards=self.boards, roll=getattr(data, "ROLL", None), tubes=self.tubes, rings=self.rings, fine=getattr(data, "FINE", None), grain=getattr(data, "GRAIN", 0.0),
+                            last=getattr(data, "LAST_STAGE", False))
             state = alone.fit()[0]
             self.camera = [alone.value(state, n) for n in data.CAMERAS[name]]
 
@@ -104,20 +107,31 @@ class Fitted:
 
     def place(self, r):
         """The point a reading is of, or None where it lies somewhere along an edge."""
-        if len(r) == 6:
-            return tuple(self.value(n) for n in r[1:4])
-        if "?" in r[2:4]:
-            return None
-        if len(r) == 5:
-            ends = [self.value(n) for n in self.tubes[r[1]]]
-            return tuple(p + r[2] * (q - p) for p, q in zip(ends[:3], ends[3:]))
-        return self.corner(r[1], r[2], r[3], self.value(r[4]))
+        return None if "?" in r[2:4] else tuple(self.arena.place(None, r))
+
+    def round(self, ring, t):
+        x, y, z, turn, radius = (self.value(n) for n in self.rings[ring])
+        return (x + radius * np.cos(2 * np.pi * t) * np.cos(turn), y + radius * np.cos(2 * np.pi * t) * np.sin(turn), z + radius * np.sin(2 * np.pi * t))
 
     def edges(self):
         """(kind, point, point) of everything the numbers describe."""
         for board in self.boards:                            # the height at a corner is what the readings there call it; one name for all of a level board
-            heights = {(r[2], r[3]): r[4] for r in self.all if len(r) == 7 and r[1] == board and r[4] != "0" and "?" not in r[2:4]}
-            names = {r[4] for r in self.all if len(r) == 7 and r[1] == board and r[4] != "0"}
+            read = {r[2:5] for r in self.all if len(r) == 7 and r[1] == board and not any(isinstance(n, str) for n in r[2:4]) and "~" not in r[4] and self.value(r[4]) > 0.06}
+            square = {q for q in read if abs(q[0]) == abs(q[1]) == 1}
+            names = {z for *_, z in square} or {r[4] for r in self.all if len(r) == 7 and r[1] == board and "~" not in r[4] and self.value(r[4]) > 0.06}
+            if not names:                                    # only its feet were read
+                continue
+            if not square and len(read) > 2:                 # corners that are not a board's (a six-sided box): round them by their angle
+                for level in {z for *_, z in read}:
+                    q = sorted({(a, b) for a, b, z in read if z == level}, key=lambda t: np.arctan2(t[1], t[0]))
+                    yield from ((YELLOW, self.corner(board, *p, self.value(level)), self.corner(board, *o, self.value(level))) for p, o in zip(q, q[1:] + q[:1]))
+                continue
+            if len({q[:2] for q in square}) < len(square):   # a corner read at several heights: a level frame at each
+                for level in names:
+                    q = [self.corner(board, a, b, self.value(level)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+                    yield from ((YELLOW, p, o) for p, o in zip(q, q[1:] + q[:1]))
+                continue
+            heights = {q[:2]: q[2] for q in square}
             corners = [(a, b) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1)) if (a, b) in heights or len(names) == 1]
             points = {q: self.corner(board, *q, self.value(heights.get(q, next(iter(names))))) for q in corners}
             for q, p in zip(((-1, -1), (1, -1), (1, 1), (-1, 1)), ((1, -1), (1, 1), (-1, 1), (-1, -1))):
@@ -127,6 +141,9 @@ class Fitted:
             if all(n in self.known for n in ends):
                 e = [self.value(n) for n in ends]
                 yield GREEN, tuple(e[:3]), tuple(e[3:])
+        for ring in self.rings:
+            if all(n in self.known for n in self.rings[ring]):
+                yield from ((GREEN, self.round(ring, k / 36), self.round(ring, (k + 1) / 36)) for k in range(36))
         named = sorted({r[1:4] for r in self.all if len(r) == 6})
         for i, p in enumerate(named):                        # points that share two of their three names lie on one edge of a thing
             for q in named[i + 1:]:
@@ -142,9 +159,10 @@ def draw(path, name, picture, out):
     see = lambda points: project(fit.camera, np.asarray(points, dtype=float), (fit.size[0] / 2, fit.size[1] / 2)) * scale      # noqa: E731
     for colour, a, b in fit.edges():
         line = np.linspace(a, b, 13)                         # a lens that bends makes a curve of it
-        front = (line - eye) @ ahead > 0.3
-        if front.all():
-            pen.line([tuple(p) for p in see(line)], fill=colour, width=thick)
+        front, seen = (line - eye) @ ahead > 0.3, see(line)
+        for k in range(len(line) - 1):                       # a wide lens sees part of a line that begins beside the camera
+            if front[k] and front[k + 1] and np.abs(seen[k:k + 2]).max() < 4 * image.width:
+                pen.line([tuple(seen[k]), tuple(seen[k + 1])], fill=colour, width=thick)
     misses, r0, font = [], 5 * thick, words(max(12, image.width // 110))
     for r in fit.mine:
         point = fit.place(r)

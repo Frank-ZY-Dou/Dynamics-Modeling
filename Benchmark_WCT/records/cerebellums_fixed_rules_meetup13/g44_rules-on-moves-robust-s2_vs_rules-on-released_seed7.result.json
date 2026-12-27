@@ -1,0 +1,111 @@
+{
+ "label": "g44_rules-on-moves-robust-s2_vs_rules-on-released_seed7",
+ "field": "wct",
+ "track": "global",
+ "index": 44,
+ "chaser": "rules-on-moves-robust-s2",
+ "evader": "rules-on-released",
+ "seed": 7,
+ "brief": 2,
+ "arena": "wct_meetup13_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/meetup13/moves.json",
+   "doors": "data/wct_moves_robust_s2/meetup13/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/meetup13/moves.json",
+   "doors": "data/released_policy/meetup13/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 7,
+  "players": {
+   "chaser": "rules-on-moves-robust-s2",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   5.0,
+   -1.2
+  ],
+  "outcome": "evader fell",
+  "seconds": 7.9,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    5.51,
+    0.84,
+    0.72
+   ],
+   "evader": [
+    4.14,
+    5.26,
+    0.09
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "wall_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.95,
+   "evader": 0.43
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 18,
+    "brake": 13,
+    "slow": 3
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.04
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.56
+ },
+ "states_sha256": "597f2b6b1f01d2b9c94ba38cd52f52d434d89eb7537ab14b286642fd1d635c6c"
+}

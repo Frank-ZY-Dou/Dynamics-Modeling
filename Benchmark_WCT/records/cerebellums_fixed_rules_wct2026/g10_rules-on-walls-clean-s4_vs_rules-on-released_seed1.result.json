@@ -1,0 +1,136 @@
+{
+ "label": "g10_rules-on-walls-clean-s4_vs_rules-on-released_seed1",
+ "field": "wct",
+ "track": "global",
+ "index": 10,
+ "chaser": "rules-on-walls-clean-s4",
+ "evader": "rules-on-released",
+ "seed": 1,
+ "brief": 2,
+ "arena": "wct_2026_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/wct2026/moves.json",
+   "doors": "data/wct_walls_clean_s4/wct2026/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/wct2026/moves.json",
+   "doors": "data/released_policy/wct2026/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "rules-on-walls-clean-s4",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   1.7
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.16,
+    1.71,
+    0.77
+   ],
+   "evader": [
+    -6.52,
+    1.79,
+    0.49
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_west"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.64,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 21,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 5.25
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 9
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "get away",
+    "events": [
+     {
+      "step": 1297,
+      "what": "stuck",
+      "where": [
+       -6.526268172451214,
+       1.788867725107462
+      ]
+     },
+     {
+      "step": 1372,
+      "what": "stuck",
+      "where": [
+       -6.5245272110359425,
+       1.7882358939211769
+      ]
+     },
+     {
+      "step": 1447,
+      "what": "stuck",
+      "where": [
+       -6.5236767811784775,
+       1.7880574849173425
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.31
+ },
+ "states_sha256": "caf618d5b22bf8c9ae9c841c3c7781daa9ff753a6b921b83ac83e08139b2bbfe"
+}

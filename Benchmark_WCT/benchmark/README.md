@@ -40,7 +40,7 @@ for that policy; a brain is given the map of its own robot. A competitor with `@
 its `moves.json` and `doors.json`, and whether it turns on the spot. A replay takes the cerebellums from there.
 
 `--arena` chooses the arena: `quad12` (the default: World Chase Tag's 12 m arena, version 4), `quad8` (its 8 m arena),
-`wct2021` (its garden arena of 2021), `wct2017` and `wct2016` (its arenas of 2017 and 2016), `kabaddi`, `khokho`,
+`wct2026` (the 12 m Quad of its championship of 2026), `wct2021` (its garden arena of 2021), `wct2017` and `wct2016` (its arenas of 2017 and 2016), `meetup13` and `wct2015` (two arenas in one gym), `kabaddi`, `khokho`,
 `parkour` or `rmua2022` (the RoboMaster 2022 Battlefield), each a
 real place in its real measures ([`../arena/README.md`](../arena/README.md)). A cerebellum plays in an arena with what was
 measured of it there. `quad` is version 3 of the 12 m arena, superseded and kept for the games recorded in it. The
@@ -73,7 +73,7 @@ quickest way to the robot; as evader it goes where it stays safe the longest. It
 reach.
 
 **The field** is that athlete at 15 speeds from standing still to full pace, in both roles, on 8 starts, in
-World Chase Tag's five arenas: 1,200 games an entrant, 30 s each. A tag as chaser wins, an escape as evader wins, a fall
+five of World Chase Tag's arenas: 1,200 games an entrant, 30 s each. A tag as chaser wins, an escape as evader wins, a fall
 loses.
 
 **The score.** For each role, the area under the share of games won over the opponent's speed is the mean speed of the

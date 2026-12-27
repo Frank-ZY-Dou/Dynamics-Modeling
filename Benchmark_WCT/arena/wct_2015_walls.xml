@@ -1,0 +1,331 @@
+<!--
+  "Ultimate Tag at The Chainstore, London", World Chase Tag, December 2015: the parkour gym of Parkour Generations, metric
+  MuJoCo MJCF.  WRITTEN BY make_wct2015.py: change that, not this.
+
+  Frame: origin = middle of the field, +x = east, +y = north (the wall with the double door and the gym's sign), +z = up,
+  metres and degrees.  The hall's own bearings are not known: north is a name here.
+
+  Source: World Chase Tag's video of the event, "Ultimate Tag at The Chainstore, London" (youtu.be/59zZFmS4Jgw), at 1920 x 1080:
+  698 pixels read one by one in 12 frames from 9 camera places, fitted together; two more frames that the fit never saw are
+  foretold to 3.9 and 4.8 cm (median).  Scale: the vault boxes, 1.22 m long.  make_wct2015.py marks what was seen from one place only
+  and what is estimated.
+  Movable things (boxes, bars, foam, the loose board) stand as they stood from 62 to 79 s of the video.
+  Not modelled: clamps, the climbing rope, the stairs' hand rails, rails above 2.5 m, ladders flat on the walls, windows and door, mats
+  on the floor under the deck, the tyres, boxes and one more slab beyond the field's south line.
+
+  FOR A ROBOT THAT ONLY WALKS.  Its centre can be on 121.9 m2 of floor in one piece: the whole west hall and, east of it, a loop
+  17.6 m round about the cube, the long light block and the platform: through the gap between the first light block and the cube
+  (0.9 m wide), down the lane east of them, and back past the stairs.  No beam that a way leads under is high enough to pass (1.45 m);
+  bars, rails and boards from 0.35 to 1.33 m close the ways between the boxes, through the rail frame, under the decks and to
+  the east.  Closed to it: 8.9 m2 in the south-east behind the long rail, 5.5 m2 in the north-east behind the decks.  The evader's places
+  are 5.9 to 12.3 m away on foot (humanoid/terrain.py, radius 0.30 m).
+-->
+<mujoco model="wct_2015">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <visual>
+    <global offwidth="1600" offheight="1200"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.55 0.68 0.85" rgb2="0.85 0.90 0.95" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.60 0.59 0.58" rgb2="0.57 0.56 0.55" width="512" height="512"/>
+    <material name="floor" texture="grid" texuniform="true" texrepeat="0.5 0.5" reflectance="0.0"/>
+    <material name="rubber" rgba="0.17 0.17 0.21 1"/>
+    <material name="vault" rgba="0.12 0.11 0.13 1" specular="0.2" shininess="0.2"/>
+    <material name="skirt" rgba="0.36 0.34 0.35 1" specular="0.1" shininess="0.1"/>
+    <material name="orange" rgba="0.86 0.36 0.12 1"/>
+    <material name="light" rgba="0.80 0.78 0.70 1" specular="0.1" shininess="0.1"/>
+    <material name="board" rgba="0.27 0.20 0.23 1" specular="0.3" shininess="0.3"/>
+    <material name="wood" rgba="0.78 0.62 0.42 1" specular="0.1" shininess="0.1"/>
+    <material name="galvanized" rgba="0.62 0.64 0.66 1" specular="0.4" shininess="0.4"/>
+    <material name="bright" rgba="0.82 0.83 0.85 1" specular="0.4" shininess="0.4"/>
+    <material name="dark" rgba="0.08 0.08 0.09 1" specular="0.3" shininess="0.3"/>
+    <material name="hazard" rgba="0.80 0.76 0.20 1"/>
+    <material name="plate" rgba="0.16 0.16 0.18 1"/>
+    <material name="mat" rgba="0.86 0.36 0.52 1"/>
+    <material name="foam_red" rgba="0.62 0.12 0.18 1"/>
+    <material name="foam_yellow" rgba="0.86 0.78 0.12 1"/>
+    <material name="foam_teal" rgba="0.12 0.55 0.52 1"/>
+    <material name="hall" rgba="0.86 0.90 0.84 0.16"/>
+    <material name="wall" rgba="0.6 0.75 0.9 0.12"/>
+  </asset>
+
+  <default>
+    <!-- Contact as in wct_quad.xml: stiffer than MuJoCo's default, so that what lands on an 18 mm board stops within it. -->
+    <geom friction="1.0 0.005 0.0001" condim="3" contype="1" conaffinity="1" solref="0.005 1" solimp="0.95 0.99 0.001"/>
+    <default class="vault"><geom material="vault"/></default>
+    <default class="skirt"><geom material="skirt"/></default>
+    <default class="light"><geom material="light"/></default>
+    <default class="board"><geom material="board"/></default>
+    <default class="wood"><geom material="wood"/></default>
+    <default class="stairs"><geom material="light"/></default>
+    <default class="steel"><geom material="galvanized"/></default>
+    <default class="bright"><geom material="bright"/></default>
+    <default class="dark"><geom material="dark"/></default>
+    <default class="hazard"><geom material="hazard"/></default>
+    <default class="plate"><geom material="plate"/></default>
+    <default class="mat"><geom material="mat"/></default>
+    <default class="foam_red"><geom material="foam_red"/></default>
+    <default class="foam_yellow"><geom material="foam_yellow"/></default>
+    <default class="foam_teal"><geom material="foam_teal"/></default>
+    <default class="orange"><geom material="orange" contype="0" conaffinity="0" group="2"/></default>
+    <default class="paint"><geom material="rubber" contype="0" conaffinity="0" group="2"/></default>
+    <default class="limit"><geom rgba="0 0 0 0" contype="0" conaffinity="0" group="2"/></default>
+    <default class="hall"><geom material="hall"/></default>
+    <default class="wall"><geom material="wall"/></default>
+  </default>
+
+  <worldbody>
+    <light name="overhead" pos="0 0 14" dir="0 0 -1" cutoff="80" castshadow="false" diffuse="0.6 0.6 0.6"/>
+    <camera name="top" pos="0 0 30" fovy="38"/>
+    <camera name="persp" pos="-13 -15 12" xyaxes="1 -0.85 0 0.42 0.5 1" fovy="45"/>
+    <camera name="gallery" pos="-0.3495 -4.1134 4.4435" xyaxes="0.8 -0.6 0 0.22 0.29 0.93" fovy="62"/>
+    <geom name="floor" type="plane" size="14.4 9.95 0.1" material="floor"/>
+    <!-- West: vault boxes on the black rubber floor, dark with orange edges, a slanted skirt board along each long side; bars between two and two of them. -->
+    <geom name="vault_1" class="vault" type="box" size="0.61 0.245 0.52" pos="-5.65 0.65 0.52" euler="0 0 -1.7762"/>
+    <geom name="vault_1_skirt_a" class="skirt" type="box" size="0.625 0.0811 0.009" pos="-5.6196 0.3397 0.0512" xyaxes="0.9995 -0.031 0 0.0267 0.8625 0.5054"/>
+    <geom name="vault_1_skirt_b" class="skirt" type="box" size="0.625 0.0811 0.009" pos="-5.6004 0.9603 0.0512" xyaxes="-0.9995 0.031 0 -0.0267 -0.8625 0.5054"/>
+    <geom name="vault_1_edge_1" class="orange" type="box" size="0.022 0.022 0.495" pos="-6.2673 0.424 0.545" euler="0 0 -1.7762"/>
+    <geom name="vault_1_edge_2" class="orange" type="box" size="0.022 0.022 0.495" pos="-5.0479 0.3862 0.545" euler="0 0 -1.7762"/>
+    <geom name="vault_1_edge_3" class="orange" type="box" size="0.022 0.022 0.495" pos="-5.0327 0.876 0.545" euler="0 0 -1.7762"/>
+    <geom name="vault_1_edge_4" class="orange" type="box" size="0.022 0.022 0.495" pos="-6.2521 0.9138 0.545" euler="0 0 -1.7762"/>
+    <geom name="vault_2" class="vault" type="box" size="0.61 0.245 0.44" pos="-3.87 0.04 0.44" euler="0 0 -1.9481"/>
+    <geom name="vault_2_skirt_a" class="skirt" type="box" size="0.625 0.0811 0.009" pos="-3.8706 -0.2703 0.0512" xyaxes="0.9994 -0.034 0 0.0293 0.8624 0.5054"/>
+    <geom name="vault_2_skirt_b" class="skirt" type="box" size="0.625 0.0811 0.009" pos="-3.8494 0.3503 0.0512" xyaxes="-0.9994 0.034 0 -0.0293 -0.8624 0.5054"/>
+    <geom name="vault_2_edge_1" class="orange" type="box" size="0.022 0.022 0.415" pos="-4.488 -0.1841 0.465" euler="0 0 -1.9481"/>
+    <geom name="vault_2_edge_2" class="orange" type="box" size="0.022 0.022 0.415" pos="-3.2687 -0.2256 0.465" euler="0 0 -1.9481"/>
+    <geom name="vault_2_edge_3" class="orange" type="box" size="0.022 0.022 0.415" pos="-3.252 0.2641 0.465" euler="0 0 -1.9481"/>
+    <geom name="vault_2_edge_4" class="orange" type="box" size="0.022 0.022 0.415" pos="-4.4713 0.3056 0.465" euler="0 0 -1.9481"/>
+    <geom name="vault_3" class="vault" type="box" size="0.61 0.245 0.52" pos="-5.47 3.21 0.52" euler="0 0 -1.3178"/>
+    <geom name="vault_3_skirt_a" class="skirt" type="box" size="0.625 0.0811 0.009" pos="-5.4671 2.8996 0.0512" xyaxes="0.9997 -0.023 0 0.0198 0.8627 0.5054"/>
+    <geom name="vault_3_skirt_b" class="skirt" type="box" size="0.625 0.0811 0.009" pos="-5.4529 3.5204 0.0512" xyaxes="-0.9997 0.023 0 -0.0198 -0.8627 0.5054"/>
+    <geom name="vault_3_edge_1" class="orange" type="box" size="0.022 0.022 0.495" pos="-6.0855 2.9791 0.545" euler="0 0 -1.3178"/>
+    <geom name="vault_3_edge_2" class="orange" type="box" size="0.022 0.022 0.495" pos="-4.8658 2.951 0.545" euler="0 0 -1.3178"/>
+    <geom name="vault_3_edge_3" class="orange" type="box" size="0.022 0.022 0.495" pos="-4.8545 3.4409 0.545" euler="0 0 -1.3178"/>
+    <geom name="vault_3_edge_4" class="orange" type="box" size="0.022 0.022 0.495" pos="-6.0742 3.469 0.545" euler="0 0 -1.3178"/>
+    <geom name="vault_4" class="vault" type="box" size="0.61 0.245 0.425" pos="-3.74 3.14 0.425" euler="0 0 -1.6616"/>
+    <geom name="vault_4_skirt_a" class="skirt" type="box" size="0.625 0.0811 0.009" pos="-3.729 2.8297 0.0512" xyaxes="0.9996 -0.029 0 0.025 0.8625 0.5054"/>
+    <geom name="vault_4_skirt_b" class="skirt" type="box" size="0.625 0.0811 0.009" pos="-3.711 3.4503 0.0512" xyaxes="-0.9996 0.029 0 -0.025 -0.8625 0.5054"/>
+    <geom name="vault_4_edge_1" class="orange" type="box" size="0.022 0.022 0.4" pos="-4.3568 2.9128 0.45" euler="0 0 -1.6616"/>
+    <geom name="vault_4_edge_2" class="orange" type="box" size="0.022 0.022 0.4" pos="-3.1374 2.8774 0.45" euler="0 0 -1.6616"/>
+    <geom name="vault_4_edge_3" class="orange" type="box" size="0.022 0.022 0.4" pos="-3.1232 3.3672 0.45" euler="0 0 -1.6616"/>
+    <geom name="vault_4_edge_4" class="orange" type="box" size="0.022 0.022 0.4" pos="-4.3426 3.4026 0.45" euler="0 0 -1.6616"/>
+    <geom name="vault_5" class="vault" type="box" size="0.61 0.245 0.305" pos="-9.37 -0.6 0.305" euler="0 0 88.1782"/>
+    <geom name="vault_5_skirt_a" class="skirt" type="box" size="0.625 0.0811 0.009" pos="-9.0597 -0.6099 0.0512" xyaxes="0.0318 0.9995 0 -0.8624 0.0274 0.5054"/>
+    <geom name="vault_5_skirt_b" class="skirt" type="box" size="0.625 0.0811 0.009" pos="-9.6803 -0.5901 0.0512" xyaxes="-0.0318 -0.9995 0 0.8624 -0.0274 0.5054"/>
+    <geom name="vault_5_edge_1" class="orange" type="box" size="0.022 0.022 0.28" pos="-9.1445 -1.2175 0.33" euler="0 0 88.1782"/>
+    <geom name="vault_5_edge_2" class="orange" type="box" size="0.022 0.022 0.28" pos="-9.1057 0.0019 0.33" euler="0 0 88.1782"/>
+    <geom name="vault_5_edge_3" class="orange" type="box" size="0.022 0.022 0.28" pos="-9.5955 0.0175 0.33" euler="0 0 88.1782"/>
+    <geom name="vault_5_edge_4" class="orange" type="box" size="0.022 0.022 0.28" pos="-9.6343 -1.2019 0.33" euler="0 0 88.1782"/>
+    <geom name="bar_1" class="bright" type="capsule" size="0.024" fromto="-5.9819 0.895 0.75 -5.8204 2.965 0.75"/>
+    <geom name="bar_2" class="bright" type="capsule" size="0.024" fromto="-5.2637 0.895 0.75 -5.1167 2.965 0.75"/>
+    <geom name="bar_3" class="bright" type="capsule" size="0.024" fromto="-4.2407 0.285 0.75 -4.1089 2.895 0.75"/>
+    <geom name="bar_4" class="bright" type="capsule" size="0.024" fromto="-3.5133 0.285 0.75 -3.394 2.895 0.75"/>
+    <geom name="step_1" class="vault" type="box" size="0.225 0.26 0.065" pos="-8.64 1.33 0.065" euler="0 0 57.1239"/>
+    <geom name="step_2" class="vault" type="box" size="0.235 0.235 0.16" pos="-1.58 -0.32 0.16" euler="0 0 9.8549"/>
+    <!-- North-west: two weight benches before the racks.  Bench B stands by its seat's corners, read from two places, and 0.43 m high as such benches are [ONE]; bench A by its two feet, its seat like that of B [ONE]. -->
+    <geom name="bench_a_1" class="vault" type="box" size="0.1437 0.11 0.03" pos="-9.2491 3.2255 0.4" euler="0 0 73.9689"/>
+    <geom name="bench_a_2" class="vault" type="box" size="0.1437 0.11 0.03" pos="-9.1697 3.5018 0.4" euler="0 0 73.9689"/>
+    <geom name="bench_a_3" class="vault" type="box" size="0.1437 0.11 0.03" pos="-9.0903 3.7782 0.4" euler="0 0 73.9689"/>
+    <geom name="bench_a_4" class="vault" type="box" size="0.1437 0.11 0.03" pos="-9.0109 4.0545 0.4" euler="0 0 73.9689"/>
+    <geom name="bench_a_leg_1" class="dark" type="capsule" size="0.024" fromto="-9.265 3.1703 0.024 -9.265 3.1703 0.37"/>
+    <geom name="bench_a_leg_2" class="dark" type="capsule" size="0.024" fromto="-8.995 4.1097 0.024 -8.995 4.1097 0.37"/>
+    <geom name="bench_b_1" class="vault" type="box" size="0.1263 0.11 0.03" pos="-7.7185 3.4275 0.4" euler="0 0 1.8908"/>
+    <geom name="bench_b_2" class="vault" type="box" size="0.1263 0.11 0.03" pos="-7.4662 3.4358 0.4" euler="0 0 1.8908"/>
+    <geom name="bench_b_3" class="vault" type="box" size="0.1263 0.11 0.03" pos="-7.2138 3.4442 0.4" euler="0 0 1.8908"/>
+    <geom name="bench_b_4" class="vault" type="box" size="0.1263 0.11 0.03" pos="-6.9615 3.4525 0.4" euler="0 0 1.8908"/>
+    <geom name="bench_b_leg_1" class="dark" type="capsule" size="0.024" fromto="-7.769 3.4258 0.024 -7.769 3.4258 0.37"/>
+    <geom name="bench_b_leg_2" class="dark" type="capsule" size="0.024" fromto="-6.911 3.4542 0.024 -6.911 3.4542 0.37"/>
+    <!-- The middle of the hall: two low six-sided posts on six-sided plates, a long low box, a long trestle before the door [its east end and its legs from one place: ONE], the reception desk. -->
+    <geom name="hex_1_plate_1" class="plate" type="box" size="0.3637 0.21 0.009" pos="1.01 3.28 0.009" euler="0 0 70.3935"/>
+    <geom name="hex_1_plate_2" class="plate" type="box" size="0.3637 0.21 0.009" pos="1.01 3.28 0.009" euler="0 0 130.393"/>
+    <geom name="hex_1_plate_3" class="plate" type="box" size="0.3637 0.21 0.009" pos="1.01 3.28 0.009" euler="0 0 190.393"/>
+    <geom name="hex_1_post_1" class="vault" type="box" size="0.1516 0.0875 0.23" pos="1.01 3.25 0.23" euler="0 0 70.3935"/>
+    <geom name="hex_1_post_2" class="vault" type="box" size="0.1516 0.0875 0.23" pos="1.01 3.25 0.23" euler="0 0 130.393"/>
+    <geom name="hex_1_post_3" class="vault" type="box" size="0.1516 0.0875 0.23" pos="1.01 3.25 0.23" euler="0 0 190.393"/>
+    <geom name="hex_2_plate_1" class="plate" type="box" size="0.3637 0.21 0.009" pos="2.65 3.56 0.009" euler="0 0 62.6013"/>
+    <geom name="hex_2_plate_2" class="plate" type="box" size="0.3637 0.21 0.009" pos="2.65 3.56 0.009" euler="0 0 122.601"/>
+    <geom name="hex_2_plate_3" class="plate" type="box" size="0.3637 0.21 0.009" pos="2.65 3.56 0.009" euler="0 0 182.601"/>
+    <geom name="hex_2_post_1" class="vault" type="box" size="0.1516 0.0875 0.23" pos="2.69 3.54 0.23" euler="0 0 62.6013"/>
+    <geom name="hex_2_post_2" class="vault" type="box" size="0.1516 0.0875 0.23" pos="2.69 3.54 0.23" euler="0 0 122.601"/>
+    <geom name="hex_2_post_3" class="vault" type="box" size="0.1516 0.0875 0.23" pos="2.69 3.54 0.23" euler="0 0 182.601"/>
+    <geom name="low_box_1" class="vault" type="box" size="0.2617 0.135 0.135" pos="1.5594 1.4438 0.135" euler="0 0 -5.9015"/>
+    <geom name="low_box_2" class="vault" type="box" size="0.2617 0.135 0.135" pos="2.08 1.39 0.135" euler="0 0 -5.9015"/>
+    <geom name="low_box_3" class="vault" type="box" size="0.2617 0.135 0.135" pos="2.6006 1.3362 0.135" euler="0 0 -5.9015"/>
+    <geom name="trestle_bar" class="dark" type="capsule" size="0.024" fromto="1.78 5.43 0.47 4.27 5.2 0.47"/>
+    <geom name="trestle_leg_ws" class="dark" type="capsule" size="0.024" fromto="1.78 5.43 0.47 1.75 4.99 0.024"/>
+    <geom name="trestle_leg_wn" class="dark" type="capsule" size="0.024" fromto="1.78 5.43 0.47 1.81 5.87 0.024"/>
+    <geom name="trestle_leg_es" class="dark" type="capsule" size="0.024" fromto="4.27 5.2 0.47 4.24 4.76 0.024"/>
+    <geom name="trestle_leg_en" class="dark" type="capsule" size="0.024" fromto="4.27 5.2 0.47 4.3 5.64 0.024"/>
+    <geom name="desk" class="wood" type="box" size="1.195 0.3 0.65" pos="-1.775 4.28 0.65"/>
+    <!-- The rail frame at the edge of the black floor: two high posts in the south, two lower ones in the north, level rails between them, and two tubes on the floor. -->
+    <geom name="frame_post_nw" class="steel" type="capsule" size="0.024" fromto="0.12 -0.07 0.024 0.12 -0.07 1.12"/>
+    <geom name="frame_post_ne" class="steel" type="capsule" size="0.024" fromto="2.5 -0.18 0.024 2.5 -0.18 1.09"/>
+    <geom name="frame_post_sw" class="steel" type="capsule" size="0.024" fromto="0.06 -1.08 0.024 0.06 -1.08 1.91"/>
+    <geom name="frame_post_se" class="steel" type="capsule" size="0.024" fromto="2.45 -1.22 0.024 2.45 -1.22 1.91"/>
+    <geom name="frame_n_top" class="steel" type="capsule" size="0.024" fromto="0.12 -0.07 1.12 2.5 -0.18 1.09"/>
+    <geom name="frame_n_mid" class="steel" type="capsule" size="0.024" fromto="0.12 -0.07 0.59 2.5 -0.18 0.56"/>
+    <geom name="frame_n_low" class="steel" type="capsule" size="0.024" fromto="0.12 -0.07 0.1 2.5 -0.18 0.1"/>
+    <geom name="frame_s_top" class="steel" type="capsule" size="0.024" fromto="0.06 -1.08 1.91 2.45 -1.22 1.91"/>
+    <geom name="frame_s_mid" class="steel" type="capsule" size="0.024" fromto="0.06 -1.08 1.09 2.45 -1.22 1.09"/>
+    <geom name="frame_s_low" class="steel" type="capsule" size="0.024" fromto="0.06 -1.08 0.57 2.45 -1.22 0.57"/>
+    <geom name="frame_s_foot" class="steel" type="capsule" size="0.024" fromto="0.06 -1.08 0.1 2.45 -1.22 0.1"/>
+    <geom name="frame_w" class="steel" type="capsule" size="0.024" fromto="0.12 -0.07 1.12 0.06 -1.08 1.09"/>
+    <geom name="frame_e" class="steel" type="capsule" size="0.024" fromto="2.5 -0.18 1.09 2.45 -1.22 1.09"/>
+    <geom name="frame_floor_w" class="steel" type="capsule" size="0.024" fromto="0.06 0.62 0.024 -0.07 -1.48 0.024"/>
+    <geom name="frame_floor_e" class="steel" type="capsule" size="0.024" fromto="2.66 0.31 0.024 2.49 -1.85 0.024"/>
+    <!-- The light blocks: a low block from the north wall, a cube, a second low block to the big platform, the platform with a high slab upright against its east side; west of it three upright slabs, open to the north; a slab that stands turned before the stairs. -->
+    <geom name="block_1" class="light" type="box" size="1.54 0.23 0.27" pos="4.54 4.16 0.27" euler="0 0 89.5533"/>
+    <geom name="cube" class="light" type="box" size="0.505 0.505 0.51" pos="4.79 1.24 0.51" euler="0 0 88.4074"/>
+    <geom name="block_2_1" class="light" type="box" size="0.7975 0.24 0.275" pos="4.9503 -1.6765 0.275" euler="0 0 87.1469"/>
+    <geom name="block_2_2" class="light" type="box" size="0.7975 0.24 0.275" pos="5.0297 -0.0835 0.275" euler="0 0 87.1469"/>
+    <geom name="platform" class="light" type="box" size="0.785 0.86 0.78" pos="4.16 -3.19 0.78" euler="0 0 89.0376"/>
+    <geom name="slab_high" class="light" type="box" size="0.775 0.08 1.265" pos="5.09 -3.23 1.265" euler="0 0 89.6106"/>
+    <geom name="bay_e" class="light" type="box" size="0.78 0.065 0.785" pos="2.0341 -3.3263 0.785" euler="0 0 87.0896"/>
+    <geom name="bay_w" class="light" type="box" size="0.78 0.065 0.785" pos="0.6059 -3.2537 0.785" euler="0 0 87.0896"/>
+    <geom name="bay_s" class="light" type="box" size="0.065 0.65 0.785" pos="1.2837 -4.0041 0.785" euler="0 0 87.0896"/>
+    <geom name="slab_stairs_1" class="light" type="box" size="0.1283 0.075 0.78" pos="5.0089 -6.6224 0.78" euler="0 0 118.774"/>
+    <geom name="slab_stairs_2" class="light" type="box" size="0.1283 0.075 0.78" pos="4.8853 -6.3975 0.78" euler="0 0 118.774"/>
+    <geom name="slab_stairs_3" class="light" type="box" size="0.1283 0.075 0.78" pos="4.7618 -6.1725 0.78" euler="0 0 118.774"/>
+    <geom name="slab_stairs_4" class="light" type="box" size="0.1283 0.075 0.78" pos="4.6382 -5.9475 0.78" euler="0 0 118.774"/>
+    <geom name="slab_stairs_5" class="light" type="box" size="0.1283 0.075 0.78" pos="4.5147 -5.7225 0.78" euler="0 0 118.774"/>
+    <geom name="slab_stairs_6" class="light" type="box" size="0.1283 0.075 0.78" pos="4.3911 -5.4976 0.78" euler="0 0 118.774"/>
+    <!-- The stairs to the gallery with the post at their foot; closed below [their slope from one place: ONE; the single steps: EST]. -->
+    <geom name="stairs_1" class="stairs" type="box" size="0.1087 0.46 0.1073" pos="2.8513 -5.75 0.1073"/>
+    <geom name="stairs_2" class="stairs" type="box" size="0.1087 0.46 0.2147" pos="2.634 -5.75 0.2147"/>
+    <geom name="stairs_3" class="stairs" type="box" size="0.1087 0.46 0.322" pos="2.4167 -5.75 0.322"/>
+    <geom name="stairs_4" class="stairs" type="box" size="0.1087 0.46 0.4293" pos="2.1993 -5.75 0.4293"/>
+    <geom name="stairs_5" class="stairs" type="box" size="0.1087 0.46 0.5367" pos="1.982 -5.75 0.5367"/>
+    <geom name="stairs_6" class="stairs" type="box" size="0.1087 0.46 0.644" pos="1.7647 -5.75 0.644"/>
+    <geom name="stairs_7" class="stairs" type="box" size="0.1087 0.46 0.7513" pos="1.5473 -5.75 0.7513"/>
+    <geom name="stairs_8" class="stairs" type="box" size="0.1087 0.46 0.8587" pos="1.33 -5.75 0.8587"/>
+    <geom name="stairs_9" class="stairs" type="box" size="0.1087 0.46 0.966" pos="1.1127 -5.75 0.966"/>
+    <geom name="stairs_10" class="stairs" type="box" size="0.1087 0.46 1.0733" pos="0.8953 -5.75 1.0733"/>
+    <geom name="stairs_11" class="stairs" type="box" size="0.1087 0.46 1.1807" pos="0.678 -5.75 1.1807"/>
+    <geom name="stairs_12" class="stairs" type="box" size="0.1087 0.46 1.288" pos="0.4607 -5.75 1.288"/>
+    <geom name="stairs_13" class="stairs" type="box" size="0.1087 0.46 1.3953" pos="0.2433 -5.75 1.3953"/>
+    <geom name="stairs_14" class="stairs" type="box" size="0.1087 0.46 1.5027" pos="0.026 -5.75 1.5027"/>
+    <geom name="stairs_15" class="stairs" type="box" size="0.1087 0.46 1.61" pos="-0.1913 -5.75 1.61"/>
+    <geom name="stairs_post" class="steel" type="capsule" size="0.024" fromto="2.86 -5.19 0.024 2.86 -5.19 1.4"/>
+    <!-- North-east: a table by the north wall, a low bar with hazard tape from it to the decks, a ladder that stands out from the wall [its height: ONE; its rungs are not modelled]. -->
+    <geom name="table_n_top" class="board" type="box" size="0.61 0.64 0.009" pos="6.6 5.05 0.821" xyaxes="0.9976 -0.0689 0 0.0689 0.9976 0"/>
+    <geom name="table_n_leg_sw" class="steel" type="capsule" size="0.024" fromto="5.9847 4.4861 0.024 5.9847 4.4861 0.788"/>
+    <geom name="table_n_leg_se" class="steel" type="capsule" size="0.024" fromto="7.1319 4.4068 0.024 7.1319 4.4068 0.788"/>
+    <geom name="table_n_leg_ne" class="steel" type="capsule" size="0.024" fromto="7.2153 5.6139 0.024 7.2153 5.6139 0.788"/>
+    <geom name="table_n_leg_nw" class="steel" type="capsule" size="0.024" fromto="6.0681 5.6932 0.024 6.0681 5.6932 0.788"/>
+    <geom name="tape_bar" class="hazard" type="capsule" size="0.024" fromto="7.16 4.47 0.35 7.48 3.37 0.35"/>
+    <geom name="ladder_n" class="dark" type="capsule" size="0.024" fromto="9.16 5.65 0.024 9.16 5.65 4"/>
+    <geom name="ladder_s" class="dark" type="capsule" size="0.024" fromto="9.15 5.29 0.024 9.15 5.29 4"/>
+    <!-- The big deck, three boards at one height on scaffold posts, with a rail at its south-east; a lower deck north-west of it; the pile of mats below; a closing board under the deck's south-east side [ONE: its lower edge is hidden]; a rail frame from the deck's corner to the west. -->
+    <geom name="deck_front" class="board" type="box" size="0.9 0.6 0.009" pos="8.23 1.39 1.311" xyaxes="0.9999 0.016 0 -0.016 0.9999 0"/>
+    <geom name="deck_east" class="board" type="box" size="0.3713 0.6 0.009" pos="9.5001 1.3772 1.311" xyaxes="0.9973 -0.0734 0 -0.016 0.9999 0"/>
+    <geom name="deck_north" class="board" type="box" size="0.6113 0.615 0.009" pos="9.325 2.615 1.311" xyaxes="0.9979 -0.0654 0 -0.0081 1 0"/>
+    <geom name="deck_post_sw" class="steel" type="capsule" size="0.024" fromto="7.42 0.86 0.024 7.42 0.86 1.278"/>
+    <geom name="deck_post_nw" class="steel" type="capsule" size="0.024" fromto="7.47 2.09 0.024 7.47 2.09 2.66"/>
+    <geom name="deck_post_s" class="steel" type="capsule" size="0.024" fromto="8.6582 0.7968 0.024 8.6582 0.7968 1.98"/>
+    <geom name="deck_post_se" class="steel" type="capsule" size="0.024" fromto="9.88 0.75 0.024 9.88 0.75 1.98"/>
+    <geom name="deck_post_e" class="steel" type="capsule" size="0.024" fromto="9.89 1.96 0.024 9.89 1.96 3.46"/>
+    <geom name="deck_post_ne" class="steel" type="capsule" size="0.024" fromto="9.94 3.17 0.024 9.94 3.17 3.46"/>
+    <geom name="deck_top_e" class="steel" type="capsule" size="0.024" fromto="9.89 1.96 3.46 9.94 3.17 3.46"/>
+    <geom name="deck_post_n" class="steel" type="capsule" size="0.024" fromto="8.71 3.27 0.024 8.71 3.27 1.278"/>
+    <geom name="deck_rail_s" class="steel" type="capsule" size="0.024" fromto="8.6582 0.7968 1.98 9.88 0.75 1.98"/>
+    <geom name="deck_rim_s" class="steel" type="capsule" size="0.024" fromto="7.42 0.86 1.278 9.88 0.75 1.278"/>
+    <geom name="deck_rim_m" class="steel" type="capsule" size="0.024" fromto="7.47 2.09 1.278 9.89 1.96 1.278"/>
+    <geom name="deck_rim_n" class="steel" type="capsule" size="0.024" fromto="8.71 3.27 1.278 9.94 3.17 1.278"/>
+    <geom name="deck_rim_w" class="steel" type="capsule" size="0.024" fromto="7.42 0.86 1.278 7.47 2.09 1.278"/>
+    <geom name="deck_rim_e" class="steel" type="capsule" size="0.024" fromto="9.88 0.75 1.278 9.94 3.17 1.278"/>
+    <geom name="deck_panel" class="board" type="box" size="0.5598 0.009 0.617" pos="9.268 0.7718 0.637"/>
+    <geom name="low_deck_top" class="board" type="box" size="0.64 0.57 0.009" pos="8.1 2.69 0.681" xyaxes="0.9996 0.029 0 -0.029 0.9996 0"/>
+    <geom name="low_deck_post" class="steel" type="capsule" size="0.024" fromto="7.45 3.22 0.024 7.45 3.22 2.63"/>
+    <geom name="low_deck_rim_w" class="steel" type="capsule" size="0.024" fromto="7.45 3.22 0.66 7.47 2.09 0.66"/>
+    <geom name="low_deck_rim_e" class="steel" type="capsule" size="0.024" fromto="8.71 3.27 0.66 8.72 2.04 0.66"/>
+    <geom name="low_deck_post_e" class="steel" type="capsule" size="0.024" fromto="8.72 2.04 0.024 8.72 2.04 1.278"/>
+    <geom name="low_deck_foot" class="steel" type="capsule" size="0.024" fromto="7.45 3.22 0.06 7.47 2.09 0.06"/>
+    <geom name="low_deck_rail" class="steel" type="capsule" size="0.024" fromto="7.45 3.22 1.27 8.71 3.27 1.27"/>
+    <geom name="mats" class="mat" type="box" size="0.195 0.53 0.325" pos="7.49 1.43 0.325" euler="0 0 -2.3491"/>
+    <geom name="mat_rail_post" class="steel" type="capsule" size="0.024" fromto="6.23 0.83 0.024 6.23 0.83 1.11"/>
+    <geom name="mat_rail_top" class="steel" type="capsule" size="0.024" fromto="6.23 0.83 1.11 7.42 0.86 1.11"/>
+    <geom name="mat_rail_mid" class="steel" type="capsule" size="0.024" fromto="6.23 0.83 0.47 7.42 0.86 0.47"/>
+    <!-- A low rail frame east of the platform and a loose board on two rails from it to the deck's rail frame. -->
+    <geom name="low_frame_post_sw" class="steel" type="capsule" size="0.024" fromto="6.2368 -2.0686 0.024 6.2368 -2.0686 1.12"/>
+    <geom name="low_frame_post_se" class="steel" type="capsule" size="0.024" fromto="8.6267 -2.0614 0.024 8.6267 -2.0614 1.12"/>
+    <geom name="low_frame_post_ne" class="steel" type="capsule" size="0.024" fromto="8.6232 -0.8914 0.024 8.6232 -0.8914 1.12"/>
+    <geom name="low_frame_post_nw" class="steel" type="capsule" size="0.024" fromto="6.2333 -0.8986 0.024 6.2333 -0.8986 1.12"/>
+    <geom name="low_frame_top_n" class="steel" type="capsule" size="0.024" fromto="6.2333 -0.8986 1.12 8.6232 -0.8914 1.12"/>
+    <geom name="low_frame_foot_n" class="steel" type="capsule" size="0.024" fromto="6.2333 -0.8986 0.05 8.6232 -0.8914 0.05"/>
+    <geom name="low_frame_top_s" class="steel" type="capsule" size="0.024" fromto="6.2368 -2.0686 1.12 8.6267 -2.0614 1.12"/>
+    <geom name="low_frame_foot_s" class="steel" type="capsule" size="0.024" fromto="6.2368 -2.0686 0.05 8.6267 -2.0614 0.05"/>
+    <geom name="low_frame_top_w" class="steel" type="capsule" size="0.024" fromto="6.2333 -0.8986 1.12 6.2368 -2.0686 1.12"/>
+    <geom name="low_frame_foot_w" class="steel" type="capsule" size="0.024" fromto="6.2333 -0.8986 0.05 6.2368 -2.0686 0.05"/>
+    <geom name="low_frame_cross" class="steel" type="capsule" size="0.024" fromto="7.5777 -0.8946 1.12 7.5725 -2.0646 1.12"/>
+    <geom name="board_rail_1" class="steel" type="capsule" size="0.024" fromto="7.0752 -0.8961 1.12 7.11 0.84 1.11"/>
+    <geom name="board_rail_2" class="steel" type="capsule" size="0.024" fromto="7.5777 -0.8946 1.12 7.42 0.86 1.11"/>
+    <geom name="loose_board" class="board" type="box" size="0.595 0.225 0.009" pos="7.27 -0.18 1.121" xyaxes="-0.0212 0.9998 0 -0.9998 -0.0212 0"/>
+    <!-- South-east: a table whose two rails go on to the long low rail of the round frame, three posts of that rail on their black plates, and the high frame of four posts with rails round its top.  The round frame's bent rail and what stands farther east are left out. -->
+    <geom name="table_s_top" class="board" type="box" size="0.64 0.625 0.009" pos="6.73 -5.34 0.871" xyaxes="0.9999 -0.016 0 0.016 0.9999 0"/>
+    <geom name="table_s_leg_n" class="steel" type="capsule" size="0.024" fromto="6.11 -4.74 0.024 6.11 -4.74 0.838"/>
+    <geom name="table_s_rail_n" class="steel" type="capsule" size="0.024" fromto="6.11 -4.74 0.838 8.74 -4.79 0.81"/>
+    <geom name="table_s_leg_s" class="steel" type="capsule" size="0.024" fromto="6.16 -5.93 0.024 6.16 -5.93 0.838"/>
+    <geom name="table_s_rail_s" class="steel" type="capsule" size="0.024" fromto="6.16 -5.93 0.838 8.67 -6.02 0.81"/>
+    <geom name="table_s_foot" class="steel" type="capsule" size="0.024" fromto="6.11 -4.74 0.05 6.16 -5.93 0.05"/>
+    <geom name="long_rail" class="steel" type="capsule" size="0.024" fromto="8.66 -2.0614 1.1 8.66 -6.64 1.1"/>
+    <geom name="long_rail_post_h" class="steel" type="capsule" size="0.024" fromto="8.66 -2.42 0.024 8.66 -2.42 1.1"/>
+    <geom name="plate_h" class="plate" type="box" size="0.15 0.13 0.005" pos="8.69 -2.42 0.005"/>
+    <geom name="long_rail_post_g" class="steel" type="capsule" size="0.024" fromto="8.66 -3.96 0.024 8.66 -3.96 1.1"/>
+    <geom name="plate_g" class="plate" type="box" size="0.15 0.13 0.005" pos="8.65 -3.96 0.005"/>
+    <geom name="long_rail_post_f" class="steel" type="capsule" size="0.024" fromto="8.66 -6.64 0.024 8.66 -6.64 1.1"/>
+    <geom name="plate_f" class="plate" type="box" size="0.15 0.13 0.005" pos="8.66 -6.64 0.005"/>
+    <geom name="high_post_nw" class="steel" type="capsule" size="0.024" fromto="9.7668 -2.3862 0.024 9.7668 -2.3862 2.46"/>
+    <geom name="plate_high_nw" class="plate" type="box" size="0.15 0.13 0.005" pos="9.7668 -2.3862 0.005"/>
+    <geom name="high_post_sw" class="steel" type="capsule" size="0.024" fromto="9.7173 -3.9709 0.024 9.7173 -3.9709 2.46"/>
+    <geom name="plate_high_sw" class="plate" type="box" size="0.26 0.205 0.005" pos="9.7173 -3.9709 0.005"/>
+    <geom name="high_post_ne" class="steel" type="capsule" size="0.024" fromto="11.221 -2.4336 0.024 11.221 -2.4336 2.46"/>
+    <geom name="plate_high_ne" class="plate" type="box" size="0.15 0.13 0.005" pos="11.221 -2.4336 0.005"/>
+    <geom name="high_post_se" class="steel" type="capsule" size="0.024" fromto="11.1517 -4.0031 0.024 11.1517 -4.0031 2.46"/>
+    <geom name="plate_high_se" class="plate" type="box" size="0.15 0.13 0.005" pos="11.1517 -4.0031 0.005"/>
+    <geom name="high_top_w" class="steel" type="capsule" size="0.024" fromto="9.7668 -2.3862 2.46 9.7173 -3.9709 2.46"/>
+    <geom name="high_top_e" class="steel" type="capsule" size="0.024" fromto="11.221 -2.4336 2.46 11.1517 -4.0031 2.46"/>
+    <geom name="high_top_n" class="steel" type="capsule" size="0.024" fromto="9.7668 -2.3862 2.46 11.221 -2.4336 2.46"/>
+    <geom name="high_top_s" class="steel" type="capsule" size="0.024" fromto="9.7173 -3.9709 2.46 11.1517 -4.0031 2.46"/>
+    <geom name="high_mid_e" class="steel" type="capsule" size="0.024" fromto="11.221 -2.4336 1.81 11.1517 -4.0031 1.8"/>
+    <geom name="high_low_e" class="steel" type="capsule" size="0.024" fromto="11.221 -2.4336 0.75 11.1517 -4.0031 0.71"/>
+    <geom name="foam_red" class="foam_red" type="box" size="0.4333 0.455 0.1533" pos="10.72 -0.06 0.1533" euler="0 0 -4.2399"/>
+    <geom name="foam_yellow" class="foam_yellow" type="box" size="0.32 0.465 0.1533" pos="10.72 -0.06 0.46" euler="0 0 -4.2399"/>
+    <geom name="foam_teal" class="foam_teal" type="box" size="0.2067 0.475 0.1533" pos="10.72 -0.06 0.7667" euler="0 0 -4.2399"/>
+    <!-- The hall: its north wall and the wall under the gallery [ONE], see-through here; and two closed zones, see-through too, where this file ends the floor because the gym's equipment stands there: the racks along the north wall as far as the desk [their front posts: ONE; the rest EST] and the space behind the desk [EST]. -->
+    <geom name="hall_north" class="hall" type="box" size="11.4 0.05 1.25" pos="0 6 1.25"/>
+    <geom name="hall_south" class="hall" type="box" size="5.55 0.05 1.25" pos="-5.85 -6 1.25"/>
+    <geom name="zone_racks" class="hall" type="box" size="4.215 0.745 1" pos="-7.185 5.205 1"/>
+    <geom name="zone_desk" class="hall" type="box" size="1.195 0.685 1" pos="-1.775 5.265 1"/>
+    <!-- Paint: the black rubber floor in the west; its edge runs from the north wall to the south, turned by a degree and a half. -->
+    <geom name="rubber_1" class="paint" type="box" size="5.237 0.9917 0.001" pos="-5.163 4.9583 0.0005"/>
+    <geom name="rubber_2" class="paint" type="box" size="5.211 0.9917 0.001" pos="-5.189 2.975 0.0005"/>
+    <geom name="rubber_3" class="paint" type="box" size="5.185 0.9917 0.001" pos="-5.215 0.9917 0.0005"/>
+    <geom name="rubber_4" class="paint" type="box" size="5.159 0.9917 0.001" pos="-5.241 -0.9917 0.0005"/>
+    <geom name="rubber_5" class="paint" type="box" size="5.133 0.9917 0.001" pos="-5.267 -2.975 0.0005"/>
+    <geom name="rubber_6" class="paint" type="box" size="5.107 0.9917 0.001" pos="-5.293 -4.9583 0.0005"/>
+    <!-- Where the field ends; not drawn. -->
+    <geom name="line_east" class="limit" type="box" size="0.025 5.95 0.001" pos="10.4 0 0.001"/>
+    <geom name="line_west" class="limit" type="box" size="0.025 5.95 0.001" pos="-10.4 0 0.001"/>
+    <geom name="line_north" class="limit" type="box" size="10.4 0.025 0.001" pos="0 5.95 0.001"/>
+    <geom name="line_south" class="limit" type="box" size="10.4 0.025 0.001" pos="0 -5.95 0.001"/>
+    <!-- Four walls 2 m high, 1.0 m beyond the limits. -->
+    <geom name="wall_east" class="wall" type="box" size="0.05 7.05 1" pos="11.45 0 1"/>
+    <geom name="wall_west" class="wall" type="box" size="0.05 7.05 1" pos="-11.45 0 1"/>
+    <geom name="wall_north" class="wall" type="box" size="11.5 0.05 1" pos="0 7 1"/>
+    <geom name="wall_south" class="wall" type="box" size="11.5 0.05 1" pos="0 -7 1"/>
+    <!-- The chaser starts in the west hall, facing north; the evader at one of the eight places. -->
+    <site name="spawn_chaser" pos="-2.6 -4.2 0.8" size="0.03" rgba="1 0.3 0.2 0"/>
+    <site name="evader_start_1" pos="-8.2 -3.4 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_2" pos="-7.4 2.2 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_3" pos="-1 2.4 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_4" pos="3.6 -1 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_5" pos="3.5 2.6 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_6" pos="5.4 2.6 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_7" pos="7.2 -3.4 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_8" pos="3.9 -4.7 0.8" size="0.03" rgba="0.2 0.4 1 0"/>
+  </worldbody>
+</mujoco>

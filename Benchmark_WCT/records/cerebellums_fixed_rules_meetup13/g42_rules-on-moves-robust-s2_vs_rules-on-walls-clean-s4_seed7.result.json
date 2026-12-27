@@ -1,0 +1,109 @@
+{
+ "label": "g42_rules-on-moves-robust-s2_vs_rules-on-walls-clean-s4_seed7",
+ "field": "wct",
+ "track": "global",
+ "index": 42,
+ "chaser": "rules-on-moves-robust-s2",
+ "evader": "rules-on-walls-clean-s4",
+ "seed": 7,
+ "brief": 2,
+ "arena": "wct_meetup13_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/meetup13/moves.json",
+   "doors": "data/wct_moves_robust_s2/meetup13/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/meetup13/moves.json",
+   "doors": "data/wct_walls_clean_s4/meetup13/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 7,
+  "players": {
+   "chaser": "rules-on-moves-robust-s2",
+   "evader": "rules-on-walls-clean-s4"
+  },
+  "start": "plate",
+  "evader_start": [
+   5.0,
+   -1.2
+  ],
+  "outcome": "tag",
+  "seconds": 9.62,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    5.42,
+    4.21,
+    0.7
+   ],
+   "evader": [
+    5.59,
+    4.58,
+    0.75
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.93,
+   "evader": 1.03
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 19,
+    "brake": 0,
+    "slow": 8
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.48
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.76
+ },
+ "states_sha256": "62d68572393a30c4986ead26d58c3d4da1ac72c95ffe2780804b19897dedc347"
+}

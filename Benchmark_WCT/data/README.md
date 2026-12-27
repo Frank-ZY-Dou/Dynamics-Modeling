@@ -8,8 +8,8 @@
 
 The files directly in a folder are the measurements in version 3 of the 12 m WCT Quad (`--arena quad`), in which
 matches 1 and 2 were played. Below each folder, `quad12/` holds the same four files for version 4, where a game is
-played now, and `quad8/`, `wct2021/`, `wct2017/`, `wct2016/`, `kabaddi/`, `khokho/`, `parkour/` and `rmua2022/` those
-measured in the 8 m Quad, in the arenas of 2021, 2017 and 2016, on the kabaddi court, on the kho-kho field, in the parkour
+played now, and `quad8/`, `wct2026/`, `wct2021/`, `wct2017/`, `wct2016/`, `meetup13/`, `wct2015/`, `kabaddi/`, `khokho/`, `parkour/` and `rmua2022/` those
+measured in the 8 m Quad, in the arenas of 2026, 2021, 2017, 2016 (two) and 2015, on the kabaddi court, on the kho-kho field, in the parkour
 park and on the RoboMaster 2022 Battlefield (`play.py --arena kabaddi` takes them from there).
 On the courts, in the park and on the Battlefield there is no board to cross, so their `doors.json` is empty; in the 8 m
 Quad it holds the trials, of which none was sure enough to be used; in the arena of 2017 three and two of them are, for
