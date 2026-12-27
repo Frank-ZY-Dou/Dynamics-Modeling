@@ -223,7 +223,7 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `wct2017`, `wct2
   ([#12](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/12)).
 - [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)); the Map-based MPC brain, which plans on the floor map of any arena ([#10](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/10)); the cerebellum
-  `wct_platforms`, trained to cross platforms.
+  `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)).
 - [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
   ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
 - [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)).
