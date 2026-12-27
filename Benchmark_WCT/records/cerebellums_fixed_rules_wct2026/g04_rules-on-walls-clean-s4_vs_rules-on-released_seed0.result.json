@@ -1,0 +1,111 @@
+{
+ "label": "g04_rules-on-walls-clean-s4_vs_rules-on-released_seed0",
+ "field": "wct",
+ "track": "global",
+ "index": 4,
+ "chaser": "rules-on-walls-clean-s4",
+ "evader": "rules-on-released",
+ "seed": 0,
+ "brief": 2,
+ "arena": "wct_2026_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/wct2026/moves.json",
+   "doors": "data/wct_walls_clean_s4/wct2026/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/wct2026/moves.json",
+   "doors": "data/released_policy/wct2026/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 0,
+  "players": {
+   "chaser": "rules-on-walls-clean-s4",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.6,
+   0.5
+  ],
+  "outcome": "evader fell",
+  "seconds": 11.94,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.19,
+    5.3,
+    0.78
+   ],
+   "evader": [
+    -4.72,
+    6.46,
+    0.43
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.76,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 25,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 31,
+    "brake": 26,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.71
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.38
+ },
+ "states_sha256": "14c53e5cc0945c686de59627507a9e85052fb7ae90070a672b7ec5d07ae4ad64"
+}

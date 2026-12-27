@@ -1,0 +1,109 @@
+{
+ "label": "g18_rules-on-moves-robust-s2_vs_rules-on-walls-clean-s4_seed3",
+ "field": "wct",
+ "track": "global",
+ "index": 18,
+ "chaser": "rules-on-moves-robust-s2",
+ "evader": "rules-on-walls-clean-s4",
+ "seed": 3,
+ "brief": 2,
+ "arena": "wct_2015_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/wct2015/moves.json",
+   "doors": "data/wct_moves_robust_s2/wct2015/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/wct2015/moves.json",
+   "doors": "data/wct_walls_clean_s4/wct2015/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 3,
+  "players": {
+   "chaser": "rules-on-moves-robust-s2",
+   "evader": "rules-on-walls-clean-s4"
+  },
+  "start": "plate",
+  "evader_start": [
+   3.6,
+   -1.0
+  ],
+  "outcome": "tag",
+  "seconds": 10.86,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    3.46,
+    1.91,
+    0.74
+   ],
+   "evader": [
+    3.46,
+    2.29,
+    0.75
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.74,
+   "evader": 0.86
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 5,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 15,
+    "slow": 19
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 14.83
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.11
+ },
+ "states_sha256": "d9ed8797238521a62f4b1ba8a93d9b5b7ad2538c7616d7b07dd604420d42e207"
+}

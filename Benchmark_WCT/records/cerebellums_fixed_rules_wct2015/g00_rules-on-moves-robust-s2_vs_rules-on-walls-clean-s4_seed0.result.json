@@ -1,0 +1,109 @@
+{
+ "label": "g00_rules-on-moves-robust-s2_vs_rules-on-walls-clean-s4_seed0",
+ "field": "wct",
+ "track": "global",
+ "index": 0,
+ "chaser": "rules-on-moves-robust-s2",
+ "evader": "rules-on-walls-clean-s4",
+ "seed": 0,
+ "brief": 2,
+ "arena": "wct_2015_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/wct2015/moves.json",
+   "doors": "data/wct_moves_robust_s2/wct2015/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/wct2015/moves.json",
+   "doors": "data/wct_walls_clean_s4/wct2015/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 0,
+  "players": {
+   "chaser": "rules-on-moves-robust-s2",
+   "evader": "rules-on-walls-clean-s4"
+  },
+  "start": "plate",
+  "evader_start": [
+   -8.2,
+   -3.4
+  ],
+  "outcome": "tag",
+  "seconds": 10.18,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -10.46,
+    3.34,
+    0.78
+   ],
+   "evader": [
+    -10.27,
+    3.55,
+    0.77
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.0,
+   "evader": 0.91
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 12,
+    "brake": 17,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 51,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 14.33
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.12
+ },
+ "states_sha256": "0b363c474e156870944210e2a520c9387e233b6822a183abbf0215f076cc6e51"
+}

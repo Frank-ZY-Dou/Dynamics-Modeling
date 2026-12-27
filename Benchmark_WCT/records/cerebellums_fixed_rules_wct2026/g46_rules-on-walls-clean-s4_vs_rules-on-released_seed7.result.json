@@ -1,0 +1,109 @@
+{
+ "label": "g46_rules-on-walls-clean-s4_vs_rules-on-released_seed7",
+ "field": "wct",
+ "track": "global",
+ "index": 46,
+ "chaser": "rules-on-walls-clean-s4",
+ "evader": "rules-on-released",
+ "seed": 7,
+ "brief": 2,
+ "arena": "wct_2026_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/wct2026/moves.json",
+   "doors": "data/wct_walls_clean_s4/wct2026/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/wct2026/moves.json",
+   "doors": "data/released_policy/wct2026/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 7,
+  "players": {
+   "chaser": "rules-on-walls-clean-s4",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   0.0,
+   4.4
+  ],
+  "outcome": "evader fell",
+  "seconds": 25.84,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.14,
+    3.68,
+    0.73
+   ],
+   "evader": [
+    -5.22,
+    1.36,
+    0.09
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.59,
+   "evader": 0.24
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 24,
+    "brake": 26,
+    "slow": 35
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 10,
+    "slow": 23
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.39
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.52
+ },
+ "states_sha256": "f0835668666c2b79f334fa50a542f27b5f8c6c0721b4f32354885eb749eadf21"
+}

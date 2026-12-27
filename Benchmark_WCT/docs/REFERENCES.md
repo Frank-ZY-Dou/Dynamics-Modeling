@@ -50,7 +50,11 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="openai2025"></a>OpenAI (2025) 'gpt-oss-120b & gpt-oss-20b Model Card', by S. Agarwal and 123 others. arXiv:2508.10925. Available at: [arxiv.org/abs/2508.10925](https://arxiv.org/abs/2508.10925).<br><sub>Used for gpt-oss-20b, a brain on the board.</sub>
 
-<a id="openai2026"></a>OpenAI (2026) *GPT-6.3 Astra System Card*. 11 December. Available at: [deploymentsafety.openai.com/gpt-6-3-astra](https://deploymentsafety.openai.com/gpt-6-3-astra).<br><sub>Used for a brain on the board.</sub>
+<a id="openai2026a"></a>OpenAI (2026a) *Addendum to GPT-6 Astra System Card: GPT-6.1 Terra*. 26 October. Available at: [deploymentsafety.openai.com/gpt-6-1-terra](https://deploymentsafety.openai.com/gpt-6-1-terra).<br><sub>Used for a brain on the board.</sub>
+
+<a id="openai2026b"></a>OpenAI (2026b) *GPT-6.2 System Card*. 17 November. Available at: [deploymentsafety.openai.com/gpt-6-2-astra-sol](https://deploymentsafety.openai.com/gpt-6-2-astra-sol).<br><sub>Used for a brain on the board.</sub>
+
+<a id="openai2026c"></a>OpenAI (2026c) *GPT-6.3 Astra System Card*. 11 December. Available at: [deploymentsafety.openai.com/gpt-6-3-astra](https://deploymentsafety.openai.com/gpt-6-3-astra).<br><sub>Used for a brain on the board.</sub>
 
 <a id="qwen2026a"></a>Qwen Team (2026a) 'Qwen3.8-Max: A New Bar for Coding and Cowork', August. Available at: [qwen.ai/blog?id=qwen3.8](https://qwen.ai/blog?id=qwen3.8).<br><sub>Used for the report its authors name for Qwen3.8-27B, a brain on the board.</sub>
 
@@ -92,7 +96,11 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="wikipedia2026"></a>Wikipedia (2026) *Kabaddi*. Available at: [en.wikipedia.org/wiki/Kabaddi](https://en.wikipedia.org/wiki/Kabaddi) (Accessed: 22 December 2026).<br><sub>Used for the kabaddi court, after the International Kabaddi Federation's rules.</sub>
 
-<a id="wct2016"></a>World Chase Tag (2016) *Explanation of Team Chase-Off rules* [Video] 7 November. Available at: [youtube.com/watch?v=_xxfFsWpTuQ](https://www.youtube.com/watch?v=_xxfFsWpTuQ).<br><sub>Used for the plan of the arena of 2016.</sub>
+<a id="wct2015"></a>World Chase Tag (2015) *Ultimate Tag™ at The Chainstore, London* [Video] 17 December. Available at: [youtube.com/watch?v=59zZFmS4Jgw](https://www.youtube.com/watch?v=59zZFmS4Jgw).<br><sub>Used for the gym of 2015.</sub>
+
+<a id="wct2016m13"></a>World Chase Tag (2016a) *Parkour Tag™ - Meetup 13 - Parkour Generations* [Video] 18 March. Available at: [youtube.com/watch?v=QiqztJM3mRA](https://www.youtube.com/watch?v=QiqztJM3mRA).<br><sub>Used for the arena of Meetup 13.</sub>
+
+<a id="wct2016"></a>World Chase Tag (2016b) *Explanation of Team Chase-Off rules* [Video] 7 November. Available at: [youtube.com/watch?v=_xxfFsWpTuQ](https://www.youtube.com/watch?v=_xxfFsWpTuQ).<br><sub>Used for the plan of the arena of 2016.</sub>
 
 <a id="wct2017a"></a>World Chase Tag (2017a) *Chase Tag Championships - Highlights 2* [Video] 16 January. Available at: [youtube.com/watch?v=syj1OCHD7jc](https://www.youtube.com/watch?v=syj1OCHD7jc).<br><sub>Used for the arena of 2016.</sub>
 
@@ -113,6 +121,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 <a id="wct2020"></a>World Chase Tag (2020) *WCT 4 - Best Chase Competition* [Video] 8 January. Available at: [youtube.com/watch?v=DYREcoSsHkc](https://www.youtube.com/watch?v=DYREcoSsHkc).<br><sub>Used for the 12 m Quad.</sub>
 
 <a id="wct2021"></a>World Chase Tag (2021) *[BYFC] - 1v1 Parkour Tag Finals* [Video] 14 September. Available at: [youtube.com/watch?v=hYAtiX-8p80](https://www.youtube.com/watch?v=hYAtiX-8p80).<br><sub>Used for the garden arena of 2021.</sub>
+
+<a id="wct2026c"></a>World Chase Tag (2026c) *World #1 vs World #2 Hollywood Freerunners v Parkour59 | WCT7 Open Semi-Final* [Video] 6 October. Available at: [youtube.com/watch?v=6evVY388P6k](https://www.youtube.com/watch?v=6evVY388P6k).<br><sub>Used for the Quad of 2026.</sub>
 
 <a id="wctquad"></a>World Chase Tag (no date) *The Quad*. Available at: [worldchasetag.com/quad](https://www.worldchasetag.com/quad) (Accessed: 22 December 2026).<br><sub>Used for the specification of the 12 m Quad.</sub>
 

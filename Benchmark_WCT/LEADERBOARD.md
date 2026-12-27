@@ -18,26 +18,28 @@ running its own, it is measured alone under the reference brain, and it is measu
 
 ## Who beats whom
 
-| | brain | NEO | PLN | OPU | MPC | MAP | SON | Q38 | QW4 | GEM | HAI | RUL | OSS | MIN | NEM | INK | AST | won | rating |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| NEO | **Gemini 4 Neon** |  | · | 🟩 +0.6 | · | · | 🟩 +1.3 | 🟩 +6.5 | 🟩 +4.9 | · | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | · | · | · | · | 7 of 7 | **+6.4 s**<br><sub>+2.7 to +10.6</sub> |
-| PLN | **Planner** | · |  | · | 🟥 −0.1 | 🟩 +1.4 | · | · | · | 🟩 +3.9 | · | 🟩 +1.9 | 🟩 **+9.1** | 🟩 **+10.2** | 🟩 +8.5 | 🟩 **+10.5** | · | 7 of 8 | **+5.4 s**<br><sub>+2.0 to +9.2</sub> |
-| OPU | **Claude Opus 5.5** | 🟥 −0.6 | · |  | · | · | 🟩 +1.1 | 🟩 +4.1 | 🟩 +1.7 | · | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | · | · | · | · | 6 of 7 | **+5.3 s**<br><sub>+2.3 to +8.2</sub> |
-| MPC | **MPC brain** | · | 🟩 +0.1 | · |  | 🟩 +0.4 | · | · | · | 🟩 +4.8 | · | 🟩 **+10.9** | 🟥 −1.3 | · | 🟩 **+12.8** | 🟩 **+6.8** | · | 6 of 7 | **+5.3 s**<br><sub>+1.8 to +8.7</sub> |
-| MAP | **Map-based MPC brain** | · | 🟥 −1.4 | · | 🟥 −0.4 |  | · | · | · | · | · | 🟩 +4.6 | · | · | · | · | · | 1 of 3 | **+4.5 s**<br><sub>+0.5 to +8.4</sub> |
-| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | · | 🟥 −1.1 | · | · |  | 🟩 +2.3 | 🟩 +0.1 | · | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | · | · | · | · | 5 of 7 | **+4.0 s**<br><sub>−0.3 to +8.7</sub> |
-| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | · | 🟥 −4.1 | · | · | 🟥 −2.3 |  | 🟩 +1.4 | · | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | · | · | · | · | 4 of 7 | **+3.6 s**<br><sub>+1.0 to +6.3</sub> |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | · | 🟥 −1.7 | · | · | 🟥 −0.1 | 🟥 −1.4 |  | · | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | · | · | 🟩 +6.4 | · | 4 of 8 | **+2.8 s**<br><sub>−1.1 to +6.9</sub> |
-| GEM | **Gemma 4 26B A4B** | · | 🟥 −3.9 | · | 🟥 −4.8 | · | · | · | · |  | · | 🟩 +3.4 | 🟩 +2.4 | · | 🟩 +7.8 | 🟩 **+10.5** | · | 4 of 6 | **+2.7 s**<br><sub>−0.8 to +6.5</sub> |
-| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | · | 🟥 −1.3 | · | · | 🟥 −1.9 | 🟥 −1.9 | 🟥 −1.5 | · |  | 🟩 +3.3 | 🟥 −2.6 | · | · | · | · | 1 of 7 | **+2.0 s**<br><sub>−1.4 to +5.3</sub> |
-| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.9 | 🟥 −1.7 | 🟥 **−10.9** | 🟥 −4.6 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −5.5 | 🟥 −3.4 | 🟥 −3.3 |  | 🟩 +5.4 | 🟩 +3.1 | 🟩 +7.5 | 🟩 +2.6 | 🟥 −5.5 | 4 of 15 | 0 |
-| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 **−9.1** | 🟩 +1.3 | · | 🟥 −1.6 | 🟥 −7.0 | 🟥 −1.1 | 🟥 −2.4 | 🟩 +2.6 | 🟥 −5.4 |  | 🟩 +6.2 | 🟩 +7.2 | 🟩 +4.4 | · | 5 of 13 | **+0.0 s**<br><sub>−2.6 to +2.9</sub> |
-| MIN | **Ministral 3 14B Reasoning** | · | 🟥 **−10.2** | · | · | · | · | · | · | · | · | 🟥 −3.1 | 🟥 −6.2 |  | · | · | · | 0 of 3 | **−4.7 s**<br><sub>−7.0 to −2.2</sub> |
-| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟥 −8.5 | · | 🟥 **−12.8** | · | · | · | · | 🟥 −7.8 | · | 🟥 −7.5 | 🟥 −7.2 | · |  | 🟩 +6.4 | · | 1 of 6 | **−4.9 s**<br><sub>−8.6 to −1.0</sub> |
-| INK | **Inkling 2 Mini** | · | 🟥 **−10.5** | · | 🟥 **−6.8** | · | · | · | 🟥 −6.4 | 🟥 **−10.5** | · | 🟥 −2.6 | 🟥 −4.4 | · | 🟥 −6.4 |  | · | 0 of 7 | **−5.2 s**<br><sub>−8.5 to −1.6</sub> |
-| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · | · | · | · | · | · | · | 🟩 +5.5 | · | · | · | · |  | 1 of 1 | not yet |
+| | brain | NEO | PLN | OPU | MPC | AST | MAP | SOL | SON | Q38 | TER | QW4 | GEM | HAI | RUL | OSS | MIN | NEM | INK | won | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
+| NEO | **Gemini 4 Neon** |  | · | 🟩 +0.6 | · | · | · | · | 🟩 +1.3 | 🟩 +6.5 | · | 🟩 +4.9 | · | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | · | · | · | 7 of 7 | **+6.4 s**<br><sub>+2.7 to +10.6</sub> |
+| PLN | **Planner** | · |  | · | 🟥 −0.1 | · | 🟩 +1.4 | · | · | · | · | · | 🟩 +3.9 | · | 🟩 +1.9 | 🟩 **+9.1** | 🟩 **+10.2** | 🟩 +8.5 | 🟩 **+10.5** | 7 of 8 | **+5.4 s**<br><sub>+2.0 to +9.2</sub> |
+| OPU | **Claude Opus 5.5** | 🟥 −0.6 | · |  | · | · | · | · | 🟩 +1.1 | 🟩 +4.1 | · | 🟩 +1.7 | · | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | · | · | · | 6 of 7 | **+5.3 s**<br><sub>+2.3 to +8.2</sub> |
+| MPC | **MPC brain** | · | 🟩 +0.1 | · |  | · | 🟩 +0.4 | · | · | · | · | · | 🟩 +4.8 | · | 🟩 **+10.9** | 🟥 −1.3 | · | 🟩 **+12.8** | 🟩 **+6.8** | 6 of 7 | **+5.3 s**<br><sub>+1.8 to +8.7</sub> |
+| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · |  | · | 🟩 +0.8 | · | · | 🟩 +0.4 | · | · | · | 🟩 +5.5 | · | · | · | · | 3 of 3 | **+4.9 s**<br><sub>−0.8 to +10.4</sub> |
+| MAP | **Map-based MPC brain** | · | 🟥 −1.4 | · | 🟥 −0.4 | · |  | · | · | · | · | · | · | · | 🟩 +4.6 | · | · | · | · | 1 of 3 | **+4.5 s**<br><sub>+0.5 to +8.4</sub> |
+| SOL | **GPT-6.2 Sol (Codex)** | · | · | · | · | 🟥 −0.8 | · |  | · | · | 🟩 +1.4 | · | · | · | 🟩 +4.2 | · | · | · | · | 2 of 3 | **+4.4 s**<br><sub>−1.9 to +10.5</sub> |
+| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | · | 🟥 −1.1 | · | · | · | · |  | 🟩 +2.3 | · | 🟩 +0.1 | · | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | · | · | · | 5 of 7 | **+4.0 s**<br><sub>−0.3 to +8.7</sub> |
+| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | · | 🟥 −4.1 | · | · | · | · | 🟥 −2.3 |  | · | 🟩 +1.4 | · | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | · | · | · | 4 of 7 | **+3.6 s**<br><sub>+1.0 to +6.3</sub> |
+| TER | **GPT-6.1 Terra (Codex)** | · | · | · | · | 🟥 −0.4 | · | 🟥 −1.4 | · | · |  | · | · | · | 🟩 +3.2 | · | · | · | · | 1 of 3 | **+3.6 s**<br><sub>−1.4 to +8.4</sub> |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | · | 🟥 −1.7 | · | · | · | · | 🟥 −0.1 | 🟥 −1.4 | · |  | · | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | · | · | 🟩 +6.4 | 4 of 8 | **+2.8 s**<br><sub>−1.1 to +6.9</sub> |
+| GEM | **Gemma 4 26B A4B** | · | 🟥 −3.9 | · | 🟥 −4.8 | · | · | · | · | · | · | · |  | · | 🟩 +3.4 | 🟩 +2.4 | · | 🟩 +7.8 | 🟩 **+10.5** | 4 of 6 | **+2.7 s**<br><sub>−0.8 to +6.5</sub> |
+| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | · | 🟥 −1.3 | · | · | · | · | 🟥 −1.9 | 🟥 −1.9 | · | 🟥 −1.5 | · |  | 🟩 +3.3 | 🟥 −2.6 | · | · | · | 1 of 7 | **+2.0 s**<br><sub>−1.4 to +5.3</sub> |
+| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.9 | 🟥 −1.7 | 🟥 **−10.9** | 🟥 −5.5 | 🟥 −4.6 | 🟥 −4.2 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −3.2 | 🟥 −5.5 | 🟥 −3.4 | 🟥 −3.3 |  | 🟩 +5.4 | 🟩 +3.1 | 🟩 +7.5 | 🟩 +2.6 | 4 of 17 | 0 |
+| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 **−9.1** | 🟩 +1.3 | · | · | · | 🟥 −1.6 | 🟥 −7.0 | · | 🟥 −1.1 | 🟥 −2.4 | 🟩 +2.6 | 🟥 −5.4 |  | 🟩 +6.2 | 🟩 +7.2 | 🟩 +4.4 | 5 of 13 | **+0.0 s**<br><sub>−2.6 to +2.9</sub> |
+| MIN | **Ministral 3 14B Reasoning** | · | 🟥 **−10.2** | · | · | · | · | · | · | · | · | · | · | · | 🟥 −3.1 | 🟥 −6.2 |  | · | · | 0 of 3 | **−4.7 s**<br><sub>−7.0 to −2.2</sub> |
+| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟥 −8.5 | · | 🟥 **−12.8** | · | · | · | · | · | · | · | 🟥 −7.8 | · | 🟥 −7.5 | 🟥 −7.2 | · |  | 🟩 +6.4 | 1 of 6 | **−4.9 s**<br><sub>−8.6 to −1.0</sub> |
+| INK | **Inkling 2 Mini** | · | 🟥 **−10.5** | · | 🟥 **−6.8** | · | · | · | · | · | · | 🟥 −6.4 | 🟥 **−10.5** | · | 🟥 −2.6 | 🟥 −4.4 | · | 🟥 −6.4 |  | 0 of 7 | **−5.2 s**<br><sub>−8.5 to −1.6</sub> |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet; not yet: rated once it has met 3 others. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 68 %, Map-based MPC brain leads 10 %, Claude Opus 5.5 leads 9 %. 56 of 120 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 51 %, GPT-6.3 Astra (Codex) leads 20 %, Map-based MPC brain leads 8 %. 61 of 153 pairs played.
 
 ### Chasing and evading, apart
 
@@ -45,45 +47,49 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 
 **Chasing.** How many seconds the brain of the row takes to catch that of the column, on average. Less is better.
 
-| | brain | NEO | PLN | OPU | MPC | QW4 | RUL | Q38 | NEM | MAP | OSS | SON | GEM | HAI | INK | MIN | AST | caught | average chase time | chase |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
-| NEO | **Gemini 4 Neon** |  | · | 🟥 27.1 | · | 🟩 20.1 | 🟩 20.3 | 🟩 23.1 | · | · | 🟩 19.7 | ⬜ 26.2 | · | ⬜ 25.3 | · | · | · | 38 of 56 | 23.1 s | **+3.0 s** |
-| PLN | **Planner** | · |  | · | 🟥 28.6 | · | ⬜ 25.8 | · | 🟩 15.1 | ⬜ 26.3 | 🟩 20.9 | · | 🟩 24.8 | · | 🟩 19.5 | 🟩 19.7 | · | 45 of 64 | 22.6 s | **+1.8 s** |
-| OPU | **Claude Opus 5.5** | 🟥 27.7 | · |  | · | 🟩 23.3 | 🟩 24.0 | 🟩 24.9 | · | · | 🟩 20.9 | 🟥 27.3 | · | 🟥 27.4 | · | · | · | 38 of 56 | 25.1 s | **+0.9 s** |
-| MPC | **MPC brain** | · | 🟥 28.5 | · |  | · | 🟩 17.9 | · | 🟩 16.8 | 🟥 27.7 | 🟥 27.1 | · | 🟩 24.7 | · | 🟩 22.8 | · | · | 38 of 56 | 23.6 s | **+0.7 s** |
-| QW4 | **Qwen4-35B-A3B** | 🟩 25.0 | · | ⬜ 25.1 | · |  | 🟩 21.2 | 🟥 29.2 | · | · | ⬜ 26.0 | ⬜ 26.3 | · | 🟥 28.3 | 🟩 21.2 | · | · | 35 of 64 | 25.3 s | **+0.5 s** |
-| RUL | **Fixed rules** | 🟩 23.3 | 🟥 27.7 | ⬜ 25.8 | 🟥 28.8 | ⬜ 26.7 |  | 🟥 28.5 | 🟩 18.5 | 🟥 28.2 | 🟩 19.7 | 🟥 28.1 | 🟥 29.3 | ⬜ 26.5 | 🟩 23.4 | ⬜ 26.9 | ⬜ 26.1 | 75 of 120 | 25.8 s | **+0.0 s** |
-| Q38 | **Qwen3.8-27B** | 🟥 29.6 | · | 🟥 29.0 | · | 🟥 27.8 | 🟩 21.4 |  | · | · | 🟩 20.7 | 🟥 28.6 | · | ⬜ 26.8 | · | · | · | 27 of 56 | 26.3 s | **−0.1 s** |
-| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟩 23.7 | · | 🟥 29.6 | · | ⬜ 26.0 | · |  | · | 🟩 23.8 | · | 🟥 27.9 | · | 🟩 21.9 | · | · | 15 of 48 | 25.5 s | **−0.2 s** |
-| MAP | **Map-based MPC brain** | · | 🟥 27.7 | · | 🟥 28.1 | · | 🟩 23.6 | · | · |  | · | · | · | · | · | · | · | 15 of 24 | 26.5 s | **−0.3 s** |
-| OSS | **gpt-oss-20b** | 🟥 28.6 | 🟥 30.0 | 🟥 29.9 | ⬜ 25.8 | 🟥 27.1 | ⬜ 25.2 | 🟥 27.7 | 🟩 16.6 | · |  | 🟥 28.9 | 🟥 27.2 | 🟩 23.4 | 🟩 25.0 | 🟩 23.1 | · | 44 of 104 | 26.0 s | **−0.4 s** |
-| SON | **Claude Sonnet 5.5** | 🟥 27.6 | · | 🟥 28.4 | · | ⬜ 26.2 | 🟩 23.9 | ⬜ 26.3 | · | · | 🟥 27.3 |  | · | 🟥 27.4 | · | · | · | 20 of 56 | 26.7 s | **−0.8 s** |
-| GEM | **Gemma 4 26B A4B** | · | 🟥 28.7 | · | 🟥 29.5 | · | ⬜ 25.9 | · | 🟩 20.1 | · | 🟩 24.8 | · |  | · | 🟩 19.5 | · | · | 23 of 48 | 24.7 s | **−0.9 s** |
-| HAI | **Claude Haiku 5.5** | 🟥 27.6 | · | 🟥 28.7 | · | 🟥 29.8 | 🟩 23.1 | 🟥 28.7 | · | · | ⬜ 26.1 | 🟥 29.3 | · |  | · | · | · | 23 of 56 | 27.6 s | **−1.5 s** |
-| INK | **Inkling 2 Mini** | · | 🟥 30.0 | · | 🟥 29.6 | 🟥 27.5 | ⬜ 26.0 | · | 🟥 28.3 | · | 🟥 29.4 | · | 🟥 30.0 | · |  | · | · | 10 of 56 | 28.7 s | **−3.9 s** |
-| MIN | **Ministral 3 14B Reasoning** | · | 🟥 29.9 | · | · | · | 🟥 30.0 | · | · | · | 🟥 29.3 | · | · | · | · |  | · | 2 of 24 | 29.7 s | **−5.0 s** |
-| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · | · | 🟩 20.7 | · | · | · | · | · | · | · | · | · |  | 6 of 8 | 20.7 s | not yet |
+| | brain | NEO | PLN | SOL | OPU | MPC | TER | QW4 | AST | RUL | Q38 | NEM | MAP | OSS | SON | GEM | HAI | INK | MIN | caught | average chase time | chase |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| NEO | **Gemini 4 Neon** |  | · | · | 🟥 27.1 | · | · | 🟩 20.1 | · | 🟩 20.3 | 🟩 23.1 | · | · | 🟩 19.7 | ⬜ 26.2 | · | ⬜ 25.3 | · | · | 38 of 56 | 23.1 s | **+2.7 s** |
+| PLN | **Planner** | · |  | · | · | 🟥 28.6 | · | · | · | ⬜ 25.8 | · | 🟩 15.1 | ⬜ 26.3 | 🟩 20.9 | · | 🟩 24.8 | · | 🟩 19.5 | 🟩 19.7 | 45 of 64 | 22.6 s | **+1.5 s** |
+| SOL | **GPT-6.2 Sol (Codex)** | · | · |  | · | · | 🟩 24.8 | · | 🟥 27.3 | 🟩 21.8 | · | · | · | · | · | · | · | · | · | 16 of 24 | 24.6 s | **+0.9 s** |
+| OPU | **Claude Opus 5.5** | 🟥 27.7 | · | · |  | · | · | 🟩 23.3 | · | 🟩 24.0 | 🟩 24.9 | · | · | 🟩 20.9 | 🟥 27.3 | · | 🟥 27.4 | · | · | 38 of 56 | 25.1 s | **+0.6 s** |
+| MPC | **MPC brain** | · | 🟥 28.5 | · | · |  | · | · | · | 🟩 17.9 | · | 🟩 16.8 | 🟥 27.7 | 🟥 27.1 | · | 🟩 24.7 | · | 🟩 22.8 | · | 38 of 56 | 23.6 s | **+0.4 s** |
+| TER | **GPT-6.1 Terra (Codex)** | · | · | ⬜ 26.2 | · | · |  | · | 🟥 28.1 | 🟩 21.6 | · | · | · | · | · | · | · | · | · | 14 of 24 | 25.3 s | **+0.4 s** |
+| QW4 | **Qwen4-35B-A3B** | 🟩 25.0 | · | · | ⬜ 25.1 | · | · |  | · | 🟩 21.2 | 🟥 29.2 | · | · | ⬜ 26.0 | ⬜ 26.3 | · | 🟥 28.3 | 🟩 21.2 | · | 35 of 64 | 25.3 s | **+0.2 s** |
+| AST | **GPT-6.3 Astra (Codex)** | · | · | ⬜ 26.5 | · | · | 🟥 27.6 | · |  | 🟩 20.7 | · | · | · | · | · | · | · | · | · | 18 of 24 | 24.9 s | **+0.2 s** |
+| RUL | **Fixed rules** | 🟩 23.3 | 🟥 27.7 | ⬜ 26.0 | ⬜ 25.8 | 🟥 28.8 | 🟩 24.8 | ⬜ 26.7 | ⬜ 26.1 |  | 🟥 28.5 | 🟩 18.5 | 🟥 28.2 | 🟩 19.7 | 🟥 28.1 | 🟥 29.3 | ⬜ 26.5 | 🟩 23.4 | ⬜ 26.9 | 82 of 136 | 25.8 s | **+0.0 s** |
+| Q38 | **Qwen3.8-27B** | 🟥 29.6 | · | · | 🟥 29.0 | · | · | 🟥 27.8 | · | 🟩 21.4 |  | · | · | 🟩 20.7 | 🟥 28.6 | · | ⬜ 26.8 | · | · | 27 of 56 | 26.3 s | **−0.4 s** |
+| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟩 23.7 | · | · | 🟥 29.6 | · | · | · | ⬜ 26.0 | · |  | · | 🟩 23.8 | · | 🟥 27.9 | · | 🟩 21.9 | · | 15 of 48 | 25.5 s | **−0.5 s** |
+| MAP | **Map-based MPC brain** | · | 🟥 27.7 | · | · | 🟥 28.1 | · | · | · | 🟩 23.6 | · | · |  | · | · | · | · | · | · | 15 of 24 | 26.5 s | **−0.6 s** |
+| OSS | **gpt-oss-20b** | 🟥 28.6 | 🟥 30.0 | · | 🟥 29.9 | ⬜ 25.8 | · | 🟥 27.1 | · | ⬜ 25.2 | 🟥 27.7 | 🟩 16.6 | · |  | 🟥 28.9 | 🟥 27.2 | 🟩 23.4 | 🟩 25.0 | 🟩 23.1 | 44 of 104 | 26.0 s | **−0.7 s** |
+| SON | **Claude Sonnet 5.5** | 🟥 27.6 | · | · | 🟥 28.4 | · | · | ⬜ 26.2 | · | 🟩 23.9 | ⬜ 26.3 | · | · | 🟥 27.3 |  | · | 🟥 27.4 | · | · | 20 of 56 | 26.7 s | **−1.0 s** |
+| GEM | **Gemma 4 26B A4B** | · | 🟥 28.7 | · | · | 🟥 29.5 | · | · | · | ⬜ 25.9 | · | 🟩 20.1 | · | 🟩 24.8 | · |  | · | 🟩 19.5 | · | 23 of 48 | 24.7 s | **−1.1 s** |
+| HAI | **Claude Haiku 5.5** | 🟥 27.6 | · | · | 🟥 28.7 | · | · | 🟥 29.8 | · | 🟩 23.1 | 🟥 28.7 | · | · | ⬜ 26.1 | 🟥 29.3 | · |  | · | · | 23 of 56 | 27.6 s | **−1.7 s** |
+| INK | **Inkling 2 Mini** | · | 🟥 30.0 | · | · | 🟥 29.6 | · | 🟥 27.5 | · | ⬜ 26.0 | · | 🟥 28.3 | · | 🟥 29.4 | · | 🟥 30.0 | · |  | · | 10 of 56 | 28.7 s | **−4.1 s** |
+| MIN | **Ministral 3 14B Reasoning** | · | 🟥 29.9 | · | · | · | · | · | · | 🟥 30.0 | · | · | · | 🟥 29.3 | · | · | · | · |  | 2 of 24 | 29.7 s | **−5.3 s** |
 
 **Evading.** How many seconds the brain of the row stays free from that of the column, on average. More is better.
 
-| | brain | MAP | SON | MPC | OPU | Q38 | PLN | GEM | HAI | NEO | QW4 | OSS | MIN | RUL | INK | NEM | AST | escaped | average time free | run |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
-| MAP | **Map-based MPC brain** |  | · | 🟩 27.7 | · | · | ⬜ 26.3 | · | · | · | · | · | · | 🟩 28.2 | · | · | · | 11 of 24 | 27.4 s | **+4.8 s** |
-| SON | **Claude Sonnet 5.5** | · |  | · | 🟩 27.3 | 🟩 28.6 | · | · | 🟩 29.3 | ⬜ 26.2 | ⬜ 26.3 | 🟩 28.9 | · | 🟩 28.1 | · | · | · | 30 of 56 | 27.8 s | **+4.7 s** |
-| MPC | **MPC brain** | 🟩 28.1 | · |  | · | · | 🟩 28.6 | 🟩 29.5 | · | · | · | ⬜ 25.8 | · | 🟩 28.8 | 🟩 29.6 | 🟩 29.6 | · | 34 of 56 | 28.6 s | **+4.6 s** |
-| OPU | **Claude Opus 5.5** | · | 🟩 28.4 | · |  | 🟩 29.0 | · | · | 🟩 28.7 | 🟩 27.1 | ⬜ 25.1 | 🟩 29.9 | · | ⬜ 25.8 | · | · | · | 31 of 56 | 27.7 s | **+4.4 s** |
-| Q38 | **Qwen3.8-27B** | · | ⬜ 26.3 | · | 🟥 24.9 |  | · | · | 🟩 28.7 | 🟥 23.1 | 🟩 29.2 | 🟩 27.7 | · | 🟩 28.5 | · | · | · | 30 of 56 | 26.9 s | **+3.7 s** |
-| PLN | **Planner** | 🟩 27.7 | · | 🟩 28.5 | · | · |  | 🟩 28.7 | · | · | · | 🟩 30.0 | 🟩 29.9 | 🟩 27.7 | 🟩 30.0 | 🟥 23.7 | · | 40 of 64 | 28.3 s | **+3.6 s** |
-| GEM | **Gemma 4 26B A4B** | · | · | 🟥 24.7 | · | · | 🟥 24.8 |  | · | · | · | 🟩 27.2 | · | 🟩 29.3 | 🟩 30.0 | 🟩 27.9 | · | 31 of 48 | 27.3 s | **+3.5 s** |
-| HAI | **Claude Haiku 5.5** | · | 🟩 27.4 | · | 🟩 27.4 | ⬜ 26.8 | · | · |  | ⬜ 25.3 | 🟩 28.3 | 🟥 23.4 | · | ⬜ 26.5 | · | · | · | 28 of 56 | 26.4 s | **+3.4 s** |
-| NEO | **Gemini 4 Neon** | · | 🟩 27.6 | · | 🟩 27.7 | 🟩 29.6 | · | · | 🟩 27.6 |  | 🟥 25.0 | 🟩 28.6 | · | 🟥 23.3 | · | · | · | 30 of 56 | 27.1 s | **+3.4 s** |
-| QW4 | **Qwen4-35B-A3B** | · | ⬜ 26.2 | · | 🟥 23.3 | 🟩 27.8 | · | · | 🟩 29.8 | 🟥 20.1 |  | 🟩 27.1 | · | ⬜ 26.7 | 🟩 27.5 | · | · | 32 of 64 | 26.1 s | **+2.3 s** |
-| OSS | **gpt-oss-20b** | · | 🟩 27.3 | 🟩 27.1 | 🟥 20.9 | 🟥 20.7 | 🟥 20.9 | 🟥 24.8 | ⬜ 26.1 | 🟥 19.7 | ⬜ 26.0 |  | 🟩 29.3 | 🟥 19.7 | 🟩 29.4 | 🟥 23.8 | · | 47 of 104 | 24.3 s | **+0.4 s** |
-| MIN | **Ministral 3 14B Reasoning** | · | · | · | · | · | 🟥 19.7 | · | · | · | · | 🟥 23.1 |  | ⬜ 26.9 | · | · | · | 9 of 24 | 23.2 s | **+0.2 s** |
-| RUL | **Fixed rules** | 🟥 23.6 | 🟥 23.9 | 🟥 17.9 | 🟥 24.0 | 🟥 21.4 | ⬜ 25.8 | ⬜ 25.9 | 🟥 23.1 | 🟥 20.3 | 🟥 21.2 | ⬜ 25.2 | 🟩 30.0 |  | ⬜ 26.0 | ⬜ 26.0 | 🟥 20.7 | 56 of 120 | 23.7 s | **+0.0 s** |
-| INK | **Inkling 2 Mini** | · | · | 🟥 22.8 | · | · | 🟥 19.5 | 🟥 19.5 | · | · | 🟥 21.2 | 🟥 25.0 | · | 🟥 23.4 |  | 🟥 21.9 | · | 19 of 56 | 21.9 s | **−1.3 s** |
-| NEM | **Nemotron 3 Nano 30B A3B** | · | · | 🟥 16.8 | · | · | 🟥 15.1 | 🟥 20.1 | · | · | · | 🟥 16.6 | · | 🟥 18.5 | 🟩 28.3 |  | · | 12 of 48 | 19.3 s | **−4.6 s** |
-| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · | · | · | · | · | · | · | · | · | ⬜ 26.1 | · | · |  | 2 of 8 | 26.1 s | not yet |
+| | brain | MAP | SON | MPC | OPU | AST | Q38 | PLN | GEM | HAI | NEO | SOL | TER | QW4 | OSS | MIN | RUL | INK | NEM | escaped | average time free | run |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| MAP | **Map-based MPC brain** |  | · | 🟩 27.7 | · | · | · | ⬜ 26.3 | · | · | · | · | · | · | · | · | 🟩 28.2 | · | · | 11 of 24 | 27.4 s | **+5.1 s** |
+| SON | **Claude Sonnet 5.5** | · |  | · | 🟩 27.3 | · | 🟩 28.6 | · | · | 🟩 29.3 | ⬜ 26.2 | · | · | ⬜ 26.3 | 🟩 28.9 | · | 🟩 28.1 | · | · | 30 of 56 | 27.8 s | **+5.0 s** |
+| MPC | **MPC brain** | 🟩 28.1 | · |  | · | · | · | 🟩 28.6 | 🟩 29.5 | · | · | · | · | · | ⬜ 25.8 | · | 🟩 28.8 | 🟩 29.6 | 🟩 29.6 | 34 of 56 | 28.6 s | **+4.8 s** |
+| OPU | **Claude Opus 5.5** | · | 🟩 28.4 | · |  | · | 🟩 29.0 | · | · | 🟩 28.7 | 🟩 27.1 | · | · | ⬜ 25.1 | 🟩 29.9 | · | ⬜ 25.8 | · | · | 31 of 56 | 27.7 s | **+4.7 s** |
+| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · |  | · | · | · | · | · | 🟩 27.3 | 🟩 28.1 | · | · | · | ⬜ 26.1 | · | · | 9 of 24 | 27.2 s | **+4.7 s** |
+| Q38 | **Qwen3.8-27B** | · | ⬜ 26.3 | · | 🟥 24.9 | · |  | · | · | 🟩 28.7 | 🟥 23.1 | · | · | 🟩 29.2 | 🟩 27.7 | · | 🟩 28.5 | · | · | 30 of 56 | 26.9 s | **+4.0 s** |
+| PLN | **Planner** | 🟩 27.7 | · | 🟩 28.5 | · | · | · |  | 🟩 28.7 | · | · | · | · | · | 🟩 30.0 | 🟩 29.9 | 🟩 27.7 | 🟩 30.0 | 🟥 23.7 | 40 of 64 | 28.3 s | **+3.8 s** |
+| GEM | **Gemma 4 26B A4B** | · | · | 🟥 24.7 | · | · | · | 🟥 24.8 |  | · | · | · | · | · | 🟩 27.2 | · | 🟩 29.3 | 🟩 30.0 | 🟩 27.9 | 31 of 48 | 27.3 s | **+3.8 s** |
+| HAI | **Claude Haiku 5.5** | · | 🟩 27.4 | · | 🟩 27.4 | · | ⬜ 26.8 | · | · |  | ⬜ 25.3 | · | · | 🟩 28.3 | 🟥 23.4 | · | ⬜ 26.5 | · | · | 28 of 56 | 26.4 s | **+3.7 s** |
+| NEO | **Gemini 4 Neon** | · | 🟩 27.6 | · | 🟩 27.7 | · | 🟩 29.6 | · | · | 🟩 27.6 |  | · | · | 🟥 25.0 | 🟩 28.6 | · | 🟥 23.3 | · | · | 30 of 56 | 27.1 s | **+3.7 s** |
+| SOL | **GPT-6.2 Sol (Codex)** | · | · | · | · | ⬜ 26.5 | · | · | · | · | · |  | ⬜ 26.2 | · | · | · | ⬜ 26.0 | · | · | 8 of 24 | 26.2 s | **+3.5 s** |
+| TER | **GPT-6.1 Terra (Codex)** | · | · | · | · | 🟩 27.6 | · | · | · | · | · | 🟥 24.8 |  | · | · | · | 🟥 24.8 | · | · | 11 of 24 | 25.7 s | **+3.2 s** |
+| QW4 | **Qwen4-35B-A3B** | · | ⬜ 26.2 | · | 🟥 23.3 | · | 🟩 27.8 | · | · | 🟩 29.8 | 🟥 20.1 | · | · |  | 🟩 27.1 | · | ⬜ 26.7 | 🟩 27.5 | · | 32 of 64 | 26.1 s | **+2.6 s** |
+| OSS | **gpt-oss-20b** | · | 🟩 27.3 | 🟩 27.1 | 🟥 20.9 | · | 🟥 20.7 | 🟥 20.9 | 🟥 24.8 | ⬜ 26.1 | 🟥 19.7 | · | · | ⬜ 26.0 |  | 🟩 29.3 | 🟥 19.7 | 🟩 29.4 | 🟥 23.8 | 47 of 104 | 24.3 s | **+0.7 s** |
+| MIN | **Ministral 3 14B Reasoning** | · | · | · | · | · | · | 🟥 19.7 | · | · | · | · | · | · | 🟥 23.1 |  | ⬜ 26.9 | · | · | 9 of 24 | 23.2 s | **+0.6 s** |
+| RUL | **Fixed rules** | 🟥 23.6 | 🟥 23.9 | 🟥 17.9 | 🟥 24.0 | 🟥 20.7 | 🟥 21.4 | ⬜ 25.8 | ⬜ 25.9 | 🟥 23.1 | 🟥 20.3 | 🟥 21.8 | 🟥 21.6 | 🟥 21.2 | ⬜ 25.2 | 🟩 30.0 |  | ⬜ 26.0 | ⬜ 26.0 | 61 of 136 | 23.4 s | **+0.0 s** |
+| INK | **Inkling 2 Mini** | · | · | 🟥 22.8 | · | · | · | 🟥 19.5 | 🟥 19.5 | · | · | · | · | 🟥 21.2 | 🟥 25.0 | · | 🟥 23.4 |  | 🟥 21.9 | 19 of 56 | 21.9 s | **−1.0 s** |
+| NEM | **Nemotron 3 Nano 30B A3B** | · | · | 🟥 16.8 | · | · | · | 🟥 15.1 | 🟥 20.1 | · | · | · | · | · | 🟥 16.6 | · | 🟥 18.5 | 🟩 28.3 |  | 12 of 48 | 19.3 s | **−4.3 s** |
 
 ### Pair by pair
 
@@ -116,7 +122,12 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 | **gpt-oss-20b** against MPC brain | +1.3 s | 0.56 | 5 of 8 | 4 of 8 | [`records/pairs/mpc_vs_gptoss`](records/pairs/mpc_vs_gptoss) |
 | **MPC brain** against Nemotron 3 Nano 30B A3B | +12.8 s | 0.01 | 6 of 8 | 0 of 8 | [`records/pairs/mpc_vs_nemotron3`](records/pairs/mpc_vs_nemotron3) |
 | **MPC brain** against Inkling 2 Mini | +6.8 s | 0.03 | 6 of 8 | 2 of 8 | [`records/pairs/mpc_vs_inkling2`](records/pairs/mpc_vs_inkling2) |
+| **GPT-6.3 Astra (Codex)** against GPT-6.2 Sol (Codex) | +0.8 s | 0.62 | 2 of 8 | 1 of 8 | [`records/pairs/astra_vs_sol62`](records/pairs/astra_vs_sol62) |
+| **GPT-6.3 Astra (Codex)** against GPT-6.1 Terra (Codex) | +0.4 s | 0.80 | 5 of 8 | 3 of 8 | [`records/pairs/astra_vs_terra61`](records/pairs/astra_vs_terra61) |
+| **GPT-6.3 Astra (Codex)** against Fixed rules | +5.5 s | 0.12 | 2 of 8 | 2 of 8 | [`records/astra_vs_rules`](records/astra_vs_rules) |
 | **Map-based MPC brain** against Fixed rules | +4.6 s | 0.23 | 5 of 8 | 3 of 8 | [`records/mpcmap_vs_rules`](records/mpcmap_vs_rules) |
+| **GPT-6.2 Sol (Codex)** against GPT-6.1 Terra (Codex) | +1.4 s | 0.62 | 3 of 8 | 3 of 8 | [`records/pairs/sol62_vs_terra61`](records/pairs/sol62_vs_terra61) |
+| **GPT-6.2 Sol (Codex)** against Fixed rules | +4.2 s | 0.31 | 4 of 8 | 3 of 8 | [`records/sol62_vs_rules`](records/sol62_vs_rules) |
 | **Claude Sonnet 5.5** against Qwen3.8-27B | +2.3 s | 0.38 | 6 of 8 | 5 of 8 | [`records/pairs/qwen38_vs_sonnet`](records/pairs/qwen38_vs_sonnet) |
 | **Claude Sonnet 5.5** against Qwen4-35B-A3B | +0.1 s | 0.97 | 3 of 8 | 5 of 8 | [`records/pairs/qwen4_vs_sonnet`](records/pairs/qwen4_vs_sonnet) |
 | **Claude Sonnet 5.5** against Claude Haiku 5.5 | +1.9 s | 0.50 | 6 of 8 | 6 of 8 | [`records/pairs/haiku_vs_sonnet`](records/pairs/haiku_vs_sonnet) |
@@ -126,6 +137,7 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 | **Qwen3.8-27B** against Claude Haiku 5.5 | +1.9 s | 0.38 | 5 of 8 | 5 of 8 | [`records/pairs/haiku_vs_qwen38`](records/pairs/haiku_vs_qwen38) |
 | **Qwen3.8-27B** against Fixed rules | +7.1 s | 0.08 | 5 of 8 | 2 of 8 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
 | **Qwen3.8-27B** against gpt-oss-20b | +7.0 s | 0.05 | 4 of 8 | 0 of 8 | [`records/pairs/gptoss_vs_qwen38`](records/pairs/gptoss_vs_qwen38) |
+| **GPT-6.1 Terra (Codex)** against Fixed rules | +3.2 s | 0.31 | 5 of 8 | 2 of 8 | [`records/terra61_vs_rules`](records/terra61_vs_rules) |
 | **Qwen4-35B-A3B** against Claude Haiku 5.5 | +1.5 s | 0.50 | 7 of 8 | 6 of 8 | [`records/pairs/haiku_vs_qwen4`](records/pairs/haiku_vs_qwen4) |
 | **Qwen4-35B-A3B** against Fixed rules | +5.5 s | 0.16 | 2 of 8 | 1 of 8 | [`records/qwen4_vs_rules`](records/qwen4_vs_rules) |
 | **Qwen4-35B-A3B** against gpt-oss-20b | +1.1 s | 0.75 | 4 of 8 | 5 of 8 | [`records/pairs/gptoss_vs_qwen4`](records/pairs/gptoss_vs_qwen4) |
@@ -140,7 +152,6 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 | **Fixed rules** against Ministral 3 14B Reasoning | +3.1 s | 0.12 | 8 of 8 | 4 of 8 | [`records/ministral3_vs_rules`](records/ministral3_vs_rules) |
 | **Fixed rules** against Nemotron 3 Nano 30B A3B | +7.5 s | 0.11 | 6 of 8 | 1 of 8 | [`records/nemotron3_vs_rules`](records/nemotron3_vs_rules) |
 | **Fixed rules** against Inkling 2 Mini | +2.6 s | 0.59 | 6 of 8 | 3 of 8 | [`records/inkling2_vs_rules`](records/inkling2_vs_rules) |
-| **GPT-6.3 Astra (Codex)** against Fixed rules | +5.5 s | 0.12 | 2 of 8 | 2 of 8 | [`records/astra_vs_rules`](records/astra_vs_rules) |
 | **gpt-oss-20b** against Ministral 3 14B Reasoning | +6.2 s | 0.06 | 7 of 8 | 3 of 8 | [`records/pairs/ministral3_vs_gptoss`](records/pairs/ministral3_vs_gptoss) |
 | **gpt-oss-20b** against Nemotron 3 Nano 30B A3B | +7.2 s | 0.19 | 5 of 8 | 2 of 8 | [`records/pairs/nemotron3_vs_gptoss`](records/pairs/nemotron3_vs_gptoss) |
 | **gpt-oss-20b** against Inkling 2 Mini | +4.4 s | 0.38 | 6 of 8 | 5 of 8 | [`records/pairs/inkling2_vs_gptoss`](records/pairs/inkling2_vs_gptoss) |
@@ -232,9 +243,12 @@ Every arena is a real one, today's or a past event's: its measures are those of 
 |---|---|---|---|
 | **WCT Quad** | `quad12` | the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m; version 4 of its model. The Frontline closes the south to a robot that only walks, so the chaser starts on the floor behind it | [World Chase Tag's specification](https://www.worldchasetag.com/quad), the drawings of an installed arena and, for the Sisters, broadcast frames of WCT 4; every number is traced in [`arena/README.md`](arena/README.md) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad), [2020](docs/REFERENCES.md#wct2020)) |
 | **WCT 8 m Quad** | `quad8` | World Chase Tag's small arena, the Compact Quad: 8.1 x 8.1 m; two caged platforms and two frames of long boards, joined into a ring by four beams at about 1.15 m. It is built to be vaulted: a walking robot stays outside the ring, on the floor along its west and south | [World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad); [American Parkour, 2023](docs/REFERENCES.md#apk2023)) |
+| **WCT 7 Quad, 2026** | `wct2026` | the 12 m Quad as it stood at World Chase Tag's world championship WCT 7 (Evry-Courcouronnes near Paris, June 2026): the layout of `quad12` board for board, in the measures of that event, inside its sloping bank. Two rails along the east tower close the east of the arena to a robot that only walks | World Chase Tag's broadcast ([WCT7 Open Semi-Final](https://www.youtube.com/watch?v=6evVY388P6k)), 3,043 readings in 22 frames from above and from all sides, boards good to about 1 cm in the arena's own scale, which is good to 3 %; two frames kept out of the fit are foretold to 1.5 and 2.1 cm; see [`arena/make_wct2026.py`](arena/make_wct2026.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2026c](docs/REFERENCES.md#wct2026c)) |
 | **WCT Backyard, 2021** | `wct2021` | the garden arena of World Chase Tag's Backyard Flight Club of 2021: 13.0 x 11.6 m, the 12 m Quad's kit in a layout of its own: two square tables, two towers with a sloping board between them, platforms in cages of tubes, a high beam with a ladder of rails, a row of beams along the hedge. Bars and struts between the structures close ways that an athlete steps through; the floor left to a walking robot is one long way round | no drawing is public: measured from World Chase Tag's 4K video of the event ([BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80)), 748 readings in 23 frames, boards good to 2 to 3 cm; two frames kept out of the fit are foretold to 2.6 and 5.9 cm; see [`arena/make_wct2021.py`](arena/make_wct2021.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2021](docs/REFERENCES.md#wct2021)) |
 | **WCT 2 arena, 2017** | `wct2017` | the arena World Chase Tag built for its second championship (York Hall, London, July 2017): 12.4 x 12.4 m, painted boards on scaffold tubes: a front line of beams, tables, two ramps, a high table with two posts of 2 m, a caged platform. Every structure is something to go round, and the floor is in one piece | no drawing is public: measured from World Chase Tag's own videos of the event ([WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and three more), 262 readings in seven frames from two camera positions, good to 0.1 to 0.3 m; see [`arena/make_wct2017.py`](arena/make_wct2017.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2017c](docs/REFERENCES.md#wct2017c), [2018a](docs/REFERENCES.md#wct2018a), [2018b](docs/REFERENCES.md#wct2018b), [2018c](docs/REFERENCES.md#wct2018c)) |
-| **WCT arena, 2016** | `wct2016` | the arena of the first Chase Tag championship ("The Storror Chase Off", Trinity Buoy Wharf, London, December 2016): 13.5 x 13.0 m, dark boards on tube frames: a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms, two ramps. Every structure is something to go round, and the floor is in one piece | World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016](docs/REFERENCES.md#wct2016), [2017a](docs/REFERENCES.md#wct2017a), [2017b](docs/REFERENCES.md#wct2017b)) |
+| **WCT arena, 2016** | `wct2016` | the arena of the first Chase Tag championship ("The Storror Chase Off", Trinity Buoy Wharf, London, December 2016): 13.5 x 13.0 m, dark boards on tube frames: a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms, two ramps. Every structure is something to go round, and the floor is in one piece | World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016b](docs/REFERENCES.md#wct2016), [2017a](docs/REFERENCES.md#wct2017a), [2017b](docs/REFERENCES.md#wct2017b)) |
+| **WCT Meetup 13, 2016** | `meetup13` | the arena of World Chase Tag's Meetup 13 (The Chainstore, London, March 2016): 11.1 x 9.6 m of a gym's rubber floor with five vault boxes joined by single tubes, a six-sided box, benches, a low rail and a tractor's tyre. Its east and its west meet in two gaps of 0.75 m | no drawing is public: measured from World Chase Tag's video of the day ([Meetup 13](https://www.youtube.com/watch?v=QiqztJM3mRA)), 1,213 readings in 29 frames, boxes good to 2 cm; three frames kept out of the fit are foretold to 1.4 to 2.9 cm; see [`arena/make_meetup13.py`](arena/make_meetup13.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016a](docs/REFERENCES.md#wct2016m13)) |
+| **Chainstore, 2015** | `wct2015` | the parkour gym in which World Chase Tag filmed an early form of its game, Ultimate Tag (The Chainstore, London, December 2015): a hall of 20.8 x 11.9 m, open floor with vault boxes and bars in the west, blocks, a platform, stairs, decks and frames of tube in the east | no drawing is public: measured from World Chase Tag's video ([Ultimate Tag at The Chainstore](https://www.youtube.com/watch?v=59zZFmS4Jgw)), 687 readings in 12 frames from nine camera places, parts good to 5 to 10 cm; two frames kept out of the fit are foretold to 3.9 and 4.8 cm; see [`arena/make_wct2015.py`](arena/make_wct2015.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2015](docs/REFERENCES.md#wct2015)) |
 | **Kabaddi court** | `kabaddi` | the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor | the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml) ([Wikipedia, 2026](docs/REFERENCES.md#wikipedia2026)) |
 | **Kho-kho field** | `khokho` | the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them | the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml) ([Kho Kho World Cup India 2025, 2024](docs/REFERENCES.md#khokho2024)) |
 | **Parkour park** | `parkour` | Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round | the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml) ([Lappset, no date](docs/REFERENCES.md#lappset)) |
@@ -262,7 +276,9 @@ Where every brain and every cerebellum on this page comes from.
 | **Gemini 4 Neon** | [Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1 | medium effort, no tools, one model call per answer |
 | **Qwen4-35B-A3B** | [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Qwen3.8-27B** | [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a)), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
-| **GPT-6.3 Astra (Codex)** | [OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026](docs/REFERENCES.md#openai2026)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 4,836 answers the model called a tool first and answered in a second model call; every other answer was one model call |
+| **GPT-6.3 Astra (Codex)** | [OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026c](docs/REFERENCES.md#openai2026c)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 7,419 answers the model called a tool first and answered in a second model call; every other answer was one model call |
+| **GPT-6.2 Sol (Codex)** | [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol) ([OpenAI, 2026b](docs/REFERENCES.md#openai2026b)), model `gpt-6.2-sol`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 48 of its 4,084 answers the model called a tool first and answered in a second model call; every other answer was one model call |
+| **GPT-6.1 Terra (Codex)** | [OpenAI](https://openai.com/index/introducing-gpt-6-1-terra/) ([OpenAI, 2026a](docs/REFERENCES.md#openai2026a)), model `gpt-6.1-terra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 3,925 answers did the model call a tool: every answer was one model call |
 | **gpt-oss-20b** | [OpenAI](https://huggingface.co/openai/gpt-oss-20b) ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), open weights `openai/gpt-oss-20b` at revision `6cee5e8`, served in their own MXFP4 on one NVIDIA A100 by vLLM 0.11.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as gpt-oss` | `reasoning_effort` medium, sampling of the server (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Inkling 2 Mini** | [Thinking Machines Lab](https://huggingface.co/thinkingmachines/Inkling-2-Mini) ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)), open weights `thinkingmachines/Inkling-2-Mini` at revision `5703cc2`, served on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Nemotron 3 Nano 30B A3B** | [NVIDIA](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8) ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)), open weights `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8` at revision `9bee194`, served in FP8 on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | thinking on, as the model does by itself, sampling of the model's `generation_config.json` (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
@@ -376,11 +392,13 @@ Every brain can play this one, offline or not: both roles against the reference 
 | **MPC brain** | `wct_moves_robust_s2` | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core | 7 of 8 (88 %) | 17.9 s | 5 of 8 (62 %) | 28.8 s | 0 | [`records/mpc_vs_rules`](records/mpc_vs_rules) |
 | **Map-based MPC brain** | `wct_moves_robust_s2` | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core, 0.13 s a decision (median) and some seconds for the first of a game, in which it solves the map | 5 of 8 (62 %) | 23.6 s | 5 of 8 (62 %) | 28.2 s | 0 | [`records/mpcmap_vs_rules`](records/mpcmap_vs_rules) |
 | **Ministral 3 14B Reasoning** | `wct_moves_robust_s2` | thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 0 of 8 (0 %) | 30.0 s | 4 of 8 (50 %) | 26.9 s | 3 | [`records/ministral3_vs_rules`](records/ministral3_vs_rules) |
-| **GPT-6.3 Astra (Codex)** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 4,836 answers the model called a tool first and answered in a second model call; every other answer was one model call | 6 of 8 (75 %) | 20.7 s | 2 of 8 (25 %) | 26.1 s | 0 | [`records/astra_vs_rules`](records/astra_vs_rules) |
+| **GPT-6.3 Astra (Codex)** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 7,419 answers the model called a tool first and answered in a second model call; every other answer was one model call | 6 of 8 (75 %) | 20.7 s | 2 of 8 (25 %) | 26.1 s | 0 | [`records/astra_vs_rules`](records/astra_vs_rules) |
+| **GPT-6.2 Sol (Codex)** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 48 of its 4,084 answers the model called a tool first and answered in a second model call; every other answer was one model call | 5 of 8 (62 %) | 21.8 s | 4 of 8 (50 %) | 26.0 s | 1 | [`records/sol62_vs_rules`](records/sol62_vs_rules) |
+| **GPT-6.1 Terra (Codex)** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 3,925 answers did the model call a tool: every answer was one model call | 6 of 8 (75 %) | 21.6 s | 5 of 8 (62 %) | 24.8 s | 1 | [`records/terra61_vs_rules`](records/terra61_vs_rules) |
 
 ### The brains' cards
 
-<p align="center"><img src="media/cards.webp" width="880" alt="MPC brain 68; Qwen3.8-27B 62; Qwen4-35B-A3B 59; GPT-6.3 Astra 59; Map-based MPC brain 58; Claude Sonnet 5.5 57; Gemma 4 26B A4B 56; Claude Haiku 5.5 56; Gemini 4 Neon 55; Planner 53; Claude Opus 5.5 53; Fixed rules 50; Inkling 2 Mini 46; Ministral 3 14B Reasoning 45; gpt-oss-20b 41; Nemotron 3 Nano 30B A3B 38"></p>
+<p align="center"><img src="media/cards.webp" width="880" alt="MPC brain 68; Qwen3.8-27B 62; Qwen4-35B-A3B 59; GPT-6.3 Astra 59; Map-based MPC brain 58; Claude Sonnet 5.5 57; GPT-6.2 Sol 57; Gemma 4 26B A4B 56; Claude Haiku 5.5 56; GPT-6.1 Terra 55; Gemini 4 Neon 55; Planner 53; Claude Opus 5.5 53; Fixed rules 50; Inkling 2 Mini 46; Ministral 3 14B Reasoning 45; gpt-oss-20b 41; Nemotron 3 Nano 30B A3B 38"></p>
 
 The match above as scores of 100, one card a brain. Overall is the mean of chase and run: the fixed rules, whom everyone plays, have 50 by construction. [What each score means](docs/SCORING.md#the-card).
 
@@ -392,8 +410,10 @@ The match above as scores of 100, one card a brain. Overall is the mean of chase
 | **GPT-6.3 Astra (Codex)** | **59** | 31 | 87 | 15 | 100 | 100 |
 | **Map-based MPC brain** | **58** | 21 | 94 | – | 100 | 100 |
 | **Claude Sonnet 5.5** | **57** | 20 | 94 | 13 | 100 | 75 |
+| **GPT-6.2 Sol (Codex)** | **57** | 27 | 87 | 13 | 100 | 94 |
 | **Gemma 4 26B A4B** | **56** | 14 | 98 | 1 | 100 | 81 |
 | **Claude Haiku 5.5** | **56** | 23 | 88 | 11 | 100 | 81 |
+| **GPT-6.1 Terra (Codex)** | **55** | 28 | 83 | 16 | 100 | 94 |
 | **Gemini 4 Neon** | **55** | 32 | 78 | 3 | 100 | 94 |
 | **Planner** | **53** | 14 | 92 | – | 100 | 100 |
 | **Claude Opus 5.5** | **53** | 20 | 86 | 8 | 100 | 94 |
@@ -433,6 +453,8 @@ In every other table the world waits while a brain thinks. Here it does not: bot
 |---|---|---|---|---|---|---|---|
 | **Map-based MPC brain** | **58** | +4.6 s | 0.23 | +4.6 s | 0 | 0.0 s | 52 |
 | **GPT-6.3 Astra (Codex)** | **56** | +3.4 s | 0.23 | +5.5 s | 16 | 0.0 s | 52 |
+| **GPT-6.2 Sol (Codex)** | **54** | +2.5 s | 0.35 | +4.2 s | 16 | 0.0 s | 52 |
+| **GPT-6.1 Terra (Codex)** | **43** | −4.2 s | 0.33 | +3.2 s | 16 | 0.0 s | 48 |
 | **Gemma 4 26B A4B** | **41** | −5.2 s | 0.31 | +3.4 s | 2,863 | 2.9 s | 7 |
 | **Qwen4-35B-A3B, no thinking** | **39** | −6.6 s | 0.17 | −3.7 s | 14 | 0.0 s | 40 |
 | **Gemma 4 26B A4B, no thinking** | **38** | −7.3 s | 0.16 | −1.7 s | 20 | 0.0 s | 42 |
@@ -446,29 +468,31 @@ In every other table the world waits while a brain thinks. Here it does not: bot
 | **Ministral 3 14B Reasoning** | **24** | −15.7 s | 0.016 | −3.1 s | 7,281 | 7.3 s | 3 |
 | **Nemotron 3 Nano 30B A3B** | **19** | −18.8 s | 0.008 | −7.5 s | 4,065 | 4.1 s | 4 |
 
-·: not played. Records: [`records/clock1000/gptoss_vs_rules`](records/clock1000/gptoss_vs_rules), [`records/clock1000/gptoss-low_vs_rules`](records/clock1000/gptoss-low_vs_rules), [`records/clock1000/gemma4_vs_rules`](records/clock1000/gemma4_vs_rules), [`records/clock1000/gemma4-off_vs_rules`](records/clock1000/gemma4-off_vs_rules), [`records/clock1000/inkling2_vs_rules`](records/clock1000/inkling2_vs_rules), [`records/clock1000/inkling2-low_vs_rules`](records/clock1000/inkling2-low_vs_rules), [`records/clock1000/nemotron3_vs_rules`](records/clock1000/nemotron3_vs_rules), [`records/clock1000/nemotron3-off_vs_rules`](records/clock1000/nemotron3-off_vs_rules), [`records/clock1000/ministral3_vs_rules`](records/clock1000/ministral3_vs_rules), [`records/clock1000/ministral3-off_vs_rules`](records/clock1000/ministral3-off_vs_rules), [`records/clock1000/mpcmap_vs_rules`](records/clock1000/mpcmap_vs_rules), [`records/clock1000/qwen4_vs_rules`](records/clock1000/qwen4_vs_rules), [`records/clock1000/qwen4-off_vs_rules`](records/clock1000/qwen4-off_vs_rules), [`records/clock1000/astra_vs_rules`](records/clock1000/astra_vs_rules).
+·: not played. Records: [`records/clock1000/gptoss_vs_rules`](records/clock1000/gptoss_vs_rules), [`records/clock1000/gptoss-low_vs_rules`](records/clock1000/gptoss-low_vs_rules), [`records/clock1000/gemma4_vs_rules`](records/clock1000/gemma4_vs_rules), [`records/clock1000/gemma4-off_vs_rules`](records/clock1000/gemma4-off_vs_rules), [`records/clock1000/inkling2_vs_rules`](records/clock1000/inkling2_vs_rules), [`records/clock1000/inkling2-low_vs_rules`](records/clock1000/inkling2-low_vs_rules), [`records/clock1000/nemotron3_vs_rules`](records/clock1000/nemotron3_vs_rules), [`records/clock1000/nemotron3-off_vs_rules`](records/clock1000/nemotron3-off_vs_rules), [`records/clock1000/ministral3_vs_rules`](records/clock1000/ministral3_vs_rules), [`records/clock1000/ministral3-off_vs_rules`](records/clock1000/ministral3-off_vs_rules), [`records/clock1000/mpcmap_vs_rules`](records/clock1000/mpcmap_vs_rules), [`records/clock1000/qwen4_vs_rules`](records/clock1000/qwen4_vs_rules), [`records/clock1000/qwen4-off_vs_rules`](records/clock1000/qwen4-off_vs_rules), [`records/clock1000/astra_vs_rules`](records/clock1000/astra_vs_rules), [`records/clock1000/sol62_vs_rules`](records/clock1000/sol62_vs_rules), [`records/clock1000/terra61_vs_rules`](records/clock1000/terra61_vs_rules).
 
 **Against each other, 1,000 tokens a second**
 
-| | brain | RUL | GEM | OSS | INK | NEM | MAP | AST | OSS low | MIN off | INK low | QW4 off | GEM off | NEM off | QW4 | MIN | rating |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
-| RUL | **Fixed rules** |  | 🟩 +5.2 | 🟩 **+14.9** | 🟩 **+13.0** | 🟩 **+18.8** | 🟥 −4.6 | 🟥 −3.4 | 🟩 **+7.7** | 🟩 **+10.8** | 🟩 **+8.5** | 🟩 +6.6 | 🟩 +7.3 | 🟩 **+14.0** | 🟩 +8.1 | 🟩 **+15.7** | 0 |
-| GEM | **Gemma 4 26B A4B** | 🟥 −5.2 |  | 🟩 +2.2 | 🟩 +7.4 | · | · | · | · | · | · | · | 🟥 −3.7 | · | · | · | **−7.3 s**<br><sub>−13.3 to −1.7</sub> |
-| OSS | **gpt-oss-20b** | 🟥 **−14.9** | 🟥 −2.2 |  | 🟩 +4.3 | 🟩 **+5.2** | · | · | 🟥 **−14.0** | · | · | · | · | · | · | · | **−12.0 s**<br><sub>−16.0 to −7.3</sub> |
-| INK | **Inkling 2 Mini** | 🟥 **−13.0** | 🟥 −7.4 | 🟥 −4.3 |  | 🟩 +4.2 | · | · | · | · | 🟥 **−10.1** | · | · | · | · | · | **−14.5 s**<br><sub>−20.0 to −8.4</sub> |
-| NEM | **Nemotron 3 Nano 30B A3B** | 🟥 **−18.8** | · | 🟥 **−5.2** | 🟥 −4.2 |  | · | · | · | · | · | · | · | 🟥 −7.9 | · | · | **−18.2 s**<br><sub>−22.8 to −14.1</sub> |
-| MAP | **Map-based MPC brain** | 🟩 +4.6 | · | · | · | · |  | · | · | · | · | · | · | · | · | · | not yet |
-| AST | **GPT-6.3 Astra (Codex)** | 🟩 +3.4 | · | · | · | · | · |  | · | · | · | · | · | · | · | · | not yet |
-| OSS low | **gpt-oss-20b, low effort** | 🟥 **−7.7** | · | 🟩 **+14.0** | · | · | · | · |  | · | · | · | · | · | · | · | not yet |
-| MIN off | **Ministral 3 14B Reasoning, no thinking** | 🟥 **−10.8** | · | · | · | · | · | · | · |  | · | · | · | · | · | 🟩 **+12.6** | not yet |
-| INK low | **Inkling 2 Mini, low effort** | 🟥 **−8.5** | · | · | 🟩 **+10.1** | · | · | · | · | · |  | · | · | · | · | · | not yet |
-| QW4 off | **Qwen4-35B-A3B, no thinking** | 🟥 −6.6 | · | · | · | · | · | · | · | · | · |  | · | · | 🟩 **+6.9** | · | not yet |
-| GEM off | **Gemma 4 26B A4B, no thinking** | 🟥 −7.3 | 🟩 +3.7 | · | · | · | · | · | · | · | · | · |  | · | · | · | not yet |
-| NEM off | **Nemotron 3 Nano 30B A3B, no thinking** | 🟥 **−14.0** | · | · | · | 🟩 +7.9 | · | · | · | · | · | · | · |  | · | · | not yet |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −8.1 | · | · | · | · | · | · | · | · | · | 🟥 **−6.9** | · | · |  | · | not yet |
-| MIN | **Ministral 3 14B Reasoning** | 🟥 **−15.7** | · | · | · | · | · | · | · | 🟥 **−12.6** | · | · | · | · | · |  | not yet |
+| | brain | RUL | GEM | OSS | INK | NEM | MIN | MAP | AST | OSS low | SOL | MIN off | INK low | QW4 off | GEM off | NEM off | TER | QW4 | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| RUL | **Fixed rules** |  | 🟩 +5.2 | 🟩 **+14.9** | 🟩 **+13.0** | 🟩 **+18.8** | 🟩 **+15.7** | 🟥 −4.6 | 🟥 −3.4 | 🟩 **+7.7** | 🟥 −2.5 | 🟩 **+10.8** | 🟩 **+8.5** | 🟩 +6.6 | 🟩 +7.3 | 🟩 **+14.0** | 🟩 +4.2 | 🟩 +8.1 | 0 |
+| GEM | **Gemma 4 26B A4B** | 🟥 −5.2 |  | 🟩 +2.2 | 🟩 +7.4 | 🟩 **+10.1** | 🟩 **+8.4** | · | · | · | · | · | · | · | 🟥 −3.7 | · | · | · | **−7.5 s**<br><sub>−11.5 to −3.4</sub> |
+| OSS | **gpt-oss-20b** | 🟥 **−14.9** | 🟥 −2.2 |  | 🟩 +4.3 | 🟩 **+5.2** | 🟩 +4.5 | · | · | 🟥 **−14.0** | · | · | · | · | · | · | · | · | **−11.8 s**<br><sub>−15.0 to −8.1</sub> |
+| INK | **Inkling 2 Mini** | 🟥 **−13.0** | 🟥 −7.4 | 🟥 −4.3 |  | 🟩 +4.2 | 🟩 +7.5 | · | · | · | · | · | 🟥 **−10.1** | · | · | · | · | · | **−13.5 s**<br><sub>−17.9 to −8.5</sub> |
+| NEM | **Nemotron 3 Nano 30B A3B** | 🟥 **−18.8** | 🟥 **−10.1** | 🟥 **−5.2** | 🟥 −4.2 |  | 🟩 +3.3 | · | · | · | · | · | · | · | · | 🟥 −7.9 | · | · | **−17.1 s**<br><sub>−20.7 to −12.8</sub> |
+| MIN | **Ministral 3 14B Reasoning** | 🟥 **−15.7** | 🟥 **−8.4** | 🟥 −4.5 | 🟥 −7.5 | 🟥 −3.3 |  | · | · | · | · | 🟥 **−12.6** | · | · | · | · | · | · | **−17.8 s**<br><sub>−22.9 to −11.6</sub> |
+| MAP | **Map-based MPC brain** | 🟩 +4.6 | · | · | · | · | · |  | · | · | · | · | · | · | · | · | · | · | not yet |
+| AST | **GPT-6.3 Astra (Codex)** | 🟩 +3.4 | · | · | · | · | · | · |  | · | · | · | · | · | · | · | · | · | not yet |
+| OSS low | **gpt-oss-20b, low effort** | 🟥 **−7.7** | · | 🟩 **+14.0** | · | · | · | · | · |  | · | · | · | · | · | · | · | · | not yet |
+| SOL | **GPT-6.2 Sol (Codex)** | 🟩 +2.5 | · | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | not yet |
+| MIN off | **Ministral 3 14B Reasoning, no thinking** | 🟥 **−10.8** | · | · | · | · | 🟩 **+12.6** | · | · | · | · |  | · | · | · | · | · | · | not yet |
+| INK low | **Inkling 2 Mini, low effort** | 🟥 **−8.5** | · | · | 🟩 **+10.1** | · | · | · | · | · | · | · |  | · | · | · | · | · | not yet |
+| QW4 off | **Qwen4-35B-A3B, no thinking** | 🟥 −6.6 | · | · | · | · | · | · | · | · | · | · | · |  | · | · | · | 🟩 **+6.9** | not yet |
+| GEM off | **Gemma 4 26B A4B, no thinking** | 🟥 −7.3 | 🟩 +3.7 | · | · | · | · | · | · | · | · | · | · | · |  | · | · | · | not yet |
+| NEM off | **Nemotron 3 Nano 30B A3B, no thinking** | 🟥 **−14.0** | · | · | · | 🟩 +7.9 | · | · | · | · | · | · | · | · | · |  | · | · | not yet |
+| TER | **GPT-6.1 Terra (Codex)** | 🟥 −4.2 | · | · | · | · | · | · | · | · | · | · | · | · | · | · |  | · | not yet |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −8.1 | · | · | · | · | · | · | · | · | · | · | · | 🟥 **−6.9** | · | · | · |  | not yet |
 
-Row against column, 16 chases a pair: how many seconds longer the brain of the row stayed free than it let the other, both paying for their tokens at the same rate. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05; ·: not played yet. Rating: seconds stronger than the fixed rules, once a brain has met 3 others. Records: [`records/clock1000/gemma4_vs_gemma4-off`](records/clock1000/gemma4_vs_gemma4-off), [`records/clock1000/gptoss_vs_gptoss-low`](records/clock1000/gptoss_vs_gptoss-low), [`records/clock1000/inkling2_vs_inkling2-low`](records/clock1000/inkling2_vs_inkling2-low), [`records/clock1000/ministral3_vs_ministral3-off`](records/clock1000/ministral3_vs_ministral3-off), [`records/clock1000/nemotron3_vs_nemotron3-off`](records/clock1000/nemotron3_vs_nemotron3-off), [`records/clock1000/qwen4_vs_qwen4-off`](records/clock1000/qwen4_vs_qwen4-off), [`records/clock1000/gemma4_vs_gptoss`](records/clock1000/gemma4_vs_gptoss), [`records/clock1000/gemma4_vs_inkling2`](records/clock1000/gemma4_vs_inkling2), [`records/clock1000/gptoss_vs_inkling2`](records/clock1000/gptoss_vs_inkling2), [`records/clock1000/gptoss_vs_nemotron3`](records/clock1000/gptoss_vs_nemotron3), [`records/clock1000/inkling2_vs_nemotron3`](records/clock1000/inkling2_vs_nemotron3).
+Row against column, 16 chases a pair: how many seconds longer the brain of the row stayed free than it let the other, both paying for their tokens at the same rate. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05; ·: not played yet. Rating: seconds stronger than the fixed rules, once a brain has met 3 others. Records: [`records/clock1000/gemma4_vs_gemma4-off`](records/clock1000/gemma4_vs_gemma4-off), [`records/clock1000/gptoss_vs_gptoss-low`](records/clock1000/gptoss_vs_gptoss-low), [`records/clock1000/inkling2_vs_inkling2-low`](records/clock1000/inkling2_vs_inkling2-low), [`records/clock1000/ministral3_vs_ministral3-off`](records/clock1000/ministral3_vs_ministral3-off), [`records/clock1000/nemotron3_vs_nemotron3-off`](records/clock1000/nemotron3_vs_nemotron3-off), [`records/clock1000/qwen4_vs_qwen4-off`](records/clock1000/qwen4_vs_qwen4-off), [`records/clock1000/gemma4_vs_gptoss`](records/clock1000/gemma4_vs_gptoss), [`records/clock1000/gemma4_vs_inkling2`](records/clock1000/gemma4_vs_inkling2), [`records/clock1000/gemma4_vs_ministral3`](records/clock1000/gemma4_vs_ministral3), [`records/clock1000/gemma4_vs_nemotron3`](records/clock1000/gemma4_vs_nemotron3), [`records/clock1000/gptoss_vs_inkling2`](records/clock1000/gptoss_vs_inkling2), [`records/clock1000/gptoss_vs_nemotron3`](records/clock1000/gptoss_vs_nemotron3), [`records/clock1000/inkling2_vs_nemotron3`](records/clock1000/inkling2_vs_nemotron3), [`records/clock1000/ministral3_vs_gptoss`](records/clock1000/ministral3_vs_gptoss), [`records/clock1000/ministral3_vs_inkling2`](records/clock1000/ministral3_vs_inkling2), [`records/clock1000/ministral3_vs_nemotron3`](records/clock1000/ministral3_vs_nemotron3).
 
 ### Reference match against the fixed rules: track Onboard RGB camera
 
@@ -481,6 +505,9 @@ Every brain can play this one, offline or not: both roles against the reference 
 | **Gemma 4 26B A4B** | `wct_moves_robust_s2` | thinking on (`enable_thinking`), sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 64), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 2 of 8 (25 %) | 25.9 s | 5 of 8 (62 %) | 26.5 s | 4 | [`records/rgb_gemma4_vs_rules`](records/rgb_gemma4_vs_rules) |
 | **Qwen4-35B-A3B** | `wct_moves_robust_s2` | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 1 of 8 (12 %) | 29.7 s | 1 of 8 (12 %) | 14.7 s | 3 | [`records/rgb_qwen4_vs_rules`](records/rgb_qwen4_vs_rules) |
 | **Qwen3.8-27B** | `wct_moves_robust_s2` | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 2 of 8 (25 %) | 27.9 s | 6 of 8 (75 %) | 24.4 s | 3 | [`records/rgb_qwen38_vs_rules`](records/rgb_qwen38_vs_rules) |
+| **GPT-6.3 Astra (Codex)** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 7,419 answers the model called a tool first and answered in a second model call; every other answer was one model call | 2 of 8 (25 %) | 27.1 s | 5 of 8 (62 %) | 26.1 s | 1 | [`records/rgb_astra_vs_rules`](records/rgb_astra_vs_rules) |
+| **GPT-6.2 Sol (Codex)** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 48 of its 4,084 answers the model called a tool first and answered in a second model call; every other answer was one model call | 2 of 8 (25 %) | 28.4 s | 4 of 8 (50 %) | 25.1 s | 3 | [`records/rgb_sol62_vs_rules`](records/rgb_sol62_vs_rules) |
+| **GPT-6.1 Terra (Codex)** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 3,925 answers did the model call a tool: every answer was one model call | 0 of 8 (0 %) | 30.0 s | 0 of 8 (0 %) | 16.4 s | 3 | [`records/rgb_terra61_vs_rules`](records/rgb_terra61_vs_rules) |
 | **Seeker (the camera track's reference brain)** | `wct_moves_robust_s2` | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) | 0 of 8 (0 %) | 30.0 s | 1 of 8 (12 %) | 14.6 s | 0 | [`records/rgb_seeker_vs_rules_quad12`](records/rgb_seeker_vs_rules_quad12) |
 | **Seeker (the camera track's reference brain)** | `wct_moves_robust_s2` | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) | 0 of 8 (0 %) | 30.0 s | 1 of 8 (12 %) | 21.8 s | 0 | [`records/rgb_seeker_vs_rules`](records/rgb_seeker_vs_rules), played in the arena WCT Quad, version 3 |
 
@@ -560,6 +587,18 @@ The same in the arena **WCT 8 m Quad** (`--arena quad8`):
 | **PHP student** | 55 / 5 of 64 | 6 / 26 of 64 | 0 of 13 |
 | **SONIC** | 60 / 0 of 64 | 61 / 0 of 64 | 0 of 12 |
 
+The same in the arena **WCT 7 Quad, 2026** (`--arena wct2026`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 51 / 5 of 64 | 32 / 26 of 64 | 0 of 9 |
+| **`wct_walls_clean_s4`** | 50 / 3 of 64 | 55 / 3 of 64 | 0 of 7 |
+| **Super Visual Mimic, released policy** | 40 / 18 of 64 | 4 / 45 of 64 | 0 of 6 |
+| **GR00T decoupled** | 64 / 0 of 64 | 64 / 0 of 64 | 0 of 1 |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
+| **SONIC** | – | – | – |
+
 The same in the arena **WCT Backyard, 2021** (`--arena wct2021`):
 
 | cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
@@ -595,6 +634,30 @@ The same in the arena **WCT arena, 2016** (`--arena wct2016`):
 | **Holosoma FastSAC** | 18 / 0 of 64 | 18 / 0 of 64 | – |
 | **PHP student** | 24 / 1 of 64 | 29 / 3 of 64 | 0 of 11 |
 | **SONIC** | 30 / 0 of 64 | 32 / 0 of 64 | 0 of 5 |
+
+The same in the arena **WCT Meetup 13, 2016** (`--arena meetup13`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 43 / 2 of 64 | 47 / 1 of 64 | 0 of 6 |
+| **`wct_walls_clean_s4`** | 37 / 4 of 64 | 37 / 3 of 64 | 0 of 5 |
+| **Super Visual Mimic, released policy** | 26 / 34 of 64 | 17 / 45 of 64 | 0 of 5 |
+| **GR00T decoupled** | 39 / 1 of 64 | 44 / 1 of 64 | 0 of 4 |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
+| **SONIC** | – | – | – |
+
+The same in the arena **Chainstore, 2015** (`--arena wct2015`):
+
+| cerebellum (low-level controller) | no walls: tags / falls | with walls: tags / falls | crossings proven |
+|---|---|---|---|
+| **`wct_moves_robust_s2`** | 49 / 3 of 64 | 49 / 4 of 64 | 0 of 2 |
+| **`wct_walls_clean_s4`** | 55 / 0 of 64 | 55 / 0 of 64 | 0 of 4 |
+| **Super Visual Mimic, released policy** | 20 / 41 of 64 | 16 / 45 of 64 | 0 of 2 |
+| **GR00T decoupled** | 40 / 0 of 64 | 40 / 0 of 64 | 0 of 1 |
+| **Holosoma FastSAC** | – | – | – |
+| **PHP student** | – | – | – |
+| **SONIC** | – | – | – |
 
 The same in the arena **Kabaddi court** (`--arena kabaddi`):
 
@@ -714,6 +777,35 @@ How the games of every pair ended:
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
 
+### Cerebellum match 11: cerebellum against cerebellum, arena WCT 7 Quad, 2026
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-26; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_wct2026`](records/cerebellums_fixed_rules_wct2026).
+
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+8.3 s** | 14 of 16 (88 %) | 15.3 s | 9 of 16 (56 %) | 23.5 s | +7 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+5.0 s** | 12 of 16 (75 %) | 17.0 s | 8 of 16 (50 %) | 21.9 s | +4 | 5 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-13.2 s** | 1 of 16 (6 %) | 28.6 s | 4 of 16 (25 %) | 15.3 s | -11 | 22 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 7 : 3 | 217 s : 135 s | `wct_moves_robust_s2` | +10.2 s | 0.12 |
+| `wct_walls_clean_s4` against `wct_moves_robust_s2` | 1 : 1 | 136 s : 134 s | `wct_walls_clean_s4` | +0.3 s | 0.93 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 8 : 1 | 240 s : 110 s | `wct_walls_clean_s4` | +16.2 s | 0.02 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
+|---|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 5 | 1 | 0 | 2 | 16.7 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 2 | 1 | 0 | 5 | 13.8 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 7 | 0 | 1 | 0 | 17.0 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 0 | 2 | 1 | 5 | 16.9 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 2 | 6 | 0 | 30.0 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 1 | 6 | 1 | 27.1 s |
+
 ### Cerebellum match 9: cerebellum against cerebellum, arena WCT Backyard, 2021
 
 Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-23; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_wct2021`](records/cerebellums_fixed_rules_wct2021).
@@ -800,6 +892,64 @@ How the games of every pair ended:
 | `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 | 17.1 s |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 5 | 3 | 0 | 30.0 s |
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 1 | 3 | 3 | 1 | 26.8 s |
+
+### Cerebellum match 12: cerebellum against cerebellum, arena WCT Meetup 13, 2016
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-26; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_meetup13`](records/cerebellums_fixed_rules_meetup13).
+
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+8.0 s** | 13 of 16 (81 %) | 16.1 s | 10 of 16 (62 %) | 24.1 s | +7 | 1 |
+| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+4.2 s** | 10 of 16 (62 %) | 19.7 s | 9 of 16 (56 %) | 24.0 s | +3 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-12.3 s** | 3 of 16 (19 %) | 27.1 s | 3 of 16 (19 %) | 14.9 s | -10 | 19 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 6 : 1 | 195 s : 113 s | `wct_moves_robust_s2` | +10.4 s | 0.06 |
+| `wct_moves_robust_s2` against `wct_walls_clean_s4` | 4 : 2 | 190 s : 144 s | `wct_moves_robust_s2` | +5.7 s | 0.33 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 7 : 2 | 239 s : 125 s | `wct_walls_clean_s4` | +14.2 s | 0.03 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
+|---|---|---|---|---|---|---|---|
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 6 | 1 | 1 | 0 | 18.1 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 | 14.1 s |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 4 | 3 | 1 | 0 | 23.8 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 3 | 2 | 0 | 3 | 15.6 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 2 | 0 | 6 | 0 | 24.4 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 1 | 0 | 7 | 0 | 29.8 s |
+
+### Cerebellum match 13: cerebellum against cerebellum, arena Chainstore, 2015
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-26; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_wct2015`](records/cerebellums_fixed_rules_wct2015).
+
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+9.1 s** | 15 of 16 (94 %) | 12.5 s | 9 of 16 (56 %) | 21.6 s | +8 | 0 |
+| 2 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+4.7 s** | 14 of 16 (88 %) | 15.3 s | 7 of 16 (44 %) | 20.0 s | +5 | 0 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-13.8 s** | 2 of 16 (12 %) | 28.1 s | 1 of 16 (6 %) | 14.3 s | -13 | 17 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 7 : 1 | 221 s : 109 s | `wct_moves_robust_s2` | +14.0 s | 0.03 |
+| `wct_moves_robust_s2` against `wct_walls_clean_s4` | 2 : 0 | 125 s : 91 s | `wct_moves_robust_s2` | +4.2 s | 0.41 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 7 : 0 | 229 s : 120 s | `wct_walls_clean_s4` | +13.6 s | 0.02 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
+|---|---|---|---|---|---|---|---|
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 8 | 0 | 0 | 0 | 11.3 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 5 | 1 | 0 | 2 | 13.6 s |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 6 | 2 | 0 | 0 | 15.6 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 6 | 0 | 0 | 2 | 15.0 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 1 | 1 | 6 | 0 | 27.6 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 1 | 0 | 7 | 0 | 28.6 s |
 
 ### Cerebellum match 2: cerebellum against cerebellum, arena Kabaddi court
 
@@ -1003,6 +1153,9 @@ There an athlete who touches the floor beyond the line loses the chase, and only
 | Cerebellum match 8 (cerebellums) | WCT arena, 2016 | 48 | 39 | 37 | 14 | 12 of 17 |
 | Cerebellum match 9 (cerebellums) | WCT Backyard, 2021 | 48 | 35 | 36 | 16 | 14 of 19 |
 | Cerebellum match 10 (cerebellums) | RoboMaster 2022 Battlefield | 48 | 0 | 0 | 0 | 22 of 29 |
+| Cerebellum match 11 (cerebellums) | WCT 7 Quad, 2026 | 48 | 16 | 8 | 2 | 6 of 14 |
+| Cerebellum match 12 (cerebellums) | WCT Meetup 13, 2016 | 48 | 26 | 38 | 20 | 8 of 20 |
+| Cerebellum match 13 (cerebellums) | Chainstore, 2015 | 48 | 12 | 14 | 8 | 18 of 27 |
 
 <!-- end of tables -->
 

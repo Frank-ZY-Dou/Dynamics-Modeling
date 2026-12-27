@@ -8,10 +8,13 @@ and each file says where its numbers come from.
 | arena | files | what it is in the world |
 |---|---|---|
 | WCT Quad | `wct_quad_v4.xml`, `wct_quad_v4_walls.xml` | the competition arena of World Chase Tag, 12 x 12 m, full of structures (version 4; version 3 is `wct_quad.xml`) |
+| WCT 7 Quad, 2026 | `wct_2026.xml`, `wct_2026_walls.xml` | the same arena as it stood at the world championship of June 2026, 12.1 x 12.0 m inside its bank, measured from the broadcast |
 | WCT 8 m Quad | `wct_quad8.xml`, `wct_quad8_walls.xml` | World Chase Tag's small arena, the Compact Quad, 8.1 x 8.1 m, a ring of structures |
 | WCT Backyard, 2021 | `wct_2021.xml`, `wct_2021_walls.xml` | the garden arena of World Chase Tag's Backyard Flight Club, 13.0 x 11.6 m, the 12 m Quad's kit in a layout of its own, measured from the event's 4K video |
 | WCT 2 arena, 2017 | `wct_2017.xml`, `wct_2017_walls.xml` | the arena of World Chase Tag's second championship (York Hall, London), 12.4 x 12.4 m, measured from its match videos |
 | WCT arena, 2016 | `wct_2016.xml`, `wct_2016_walls.xml` | the arena of the first Chase Tag championship (Trinity Buoy Wharf, London), 13.5 x 13.0 m, measured from its videos with World Chase Tag's own plan as the guide |
+| WCT Meetup 13, 2016 | `wct_meetup13.xml`, `wct_meetup13_walls.xml` | the arena of World Chase Tag's Meetup 13 (The Chainstore, London), 11.1 x 9.6 m, boxes joined by tubes, measured from the video of the day |
+| Chainstore, 2015 | `wct_2015.xml`, `wct_2015_walls.xml` | the gym in which World Chase Tag filmed Ultimate Tag in 2015, 20.8 x 11.9 m, measured from its video |
 | Kabaddi court | `kabaddi_court.xml`, `kabaddi_court_walls.xml` | the men's court of standard-style kabaddi, 13 x 10 m, open floor |
 | Kho-kho field | `khokho_court.xml`, `khokho_court_walls.xml` | the playfield of the Kho Kho World Cup 2025, 22 x 16 m, two posts |
 | Parkour park | `parkour_park.xml`, `parkour_park_walls.xml` | a maker's example area of parkour equipment, Lappset's Parkour S, 13 x 10 m, tube frames |
@@ -44,7 +47,8 @@ metres. Every element carries a comment with the source of its numbers.
 | `verify_arena.py` | acceptance of version 3: the static check, loading in MuJoCo, probe drops, and pictures (needs matplotlib) |
 
 The numbers come from the published specification (12 x 12 m area, 12.1 m equipment envelope, tallest obstacle
-1.85 m, 18 mm boards), from a top-view drawing for the layout and scale, from an oblique drawing through a pinhole
+1.85 m, 18 mm boards), from a top-view drawing for the layout and scale, from an oblique drawing (both are
+[Chase Alphen's](../docs/MATERIALS.md)) through a pinhole
 camera fitted to 107 corners and feet (median miss 1.4 px) for the heights, and, for the Sisters, from three broadcast
 frames of WCT 4. Heights are good to about 5 %, positions to about 0.2 m; what no picture shows (the far sides of
 closed boxes, the spacing of posts) is estimated and marked so. The drawings and the broadcast frames belong to others
@@ -117,6 +121,42 @@ board at 1.15 m (`walls-clean-s4`, three falls).
 ```bash
 python arena/make_quad8.py --check     # the two files are what the script writes
 ```
+
+## The Quad of World Chase Tag 7 (2026)
+
+`wct_2026.xml` is the 12 m Quad as it stood at World Chase Tag's world championship WCT 7, near Paris in June 2026: grey boards on black tubes, a white
+floor, and round it the sloping bank with the banners. It is not a new version of `wct_quad_v4.xml` but another occasion: version 4 is drawn after two
+drawings of an installed arena, this one is measured in the broadcast of one match.
+
+| file | contents |
+|---|---|
+| `wct_2026.xml` | the arena (`--arena wct2026`) |
+| `wct_2026_walls.xml` | the same with four walls 2 m high, 1.0 m beyond where the floor is taken to end |
+| `make_wct2026.py` | writes both files from the fit's numbers; standard library only |
+| `measure/wct2026_readings.py`, `measure/wct2026_readings.fit.json` | the readings, and the fit: every number of the arena and of the cameras with its formal error |
+
+The source is [WCT7 Open Semi-Final](https://www.youtube.com/watch?v=6evVY388P6k) ([World Chase Tag, 2026c](../docs/REFERENCES.md#wct2026c)), 1920 x 1080. 3,043 readings in 22 frames, ten from a
+high camera that moves and zooms, two from behind the Starter Plate and ten from a man's height on the other three sides, are fitted together: 360 were read by eye, the others
+proposed by a program near the place that the fit foretold ([`measure/find.py`](measure/find.py)) and checked.
+
+| how good | |
+|---|---|
+| the readings | boards 1.0 cm in the median, nine of ten within 2.3 cm; tubes 0.4 cm, nine of ten within 1.3 cm |
+| two frames that the fit never saw | foretold to 1.5 and 2.1 cm (median), each point without itself; at worst 15 cm, at things 12 m away at the picture's rim |
+| the scale | one length, the floor inside the bank, 12.10 m from west to east; its other side then comes out 12.04 m. A platform is 1.22 m wide, a standard sheet, the two middle tables 1.07 m as in 2021, the Ridge 2.17 x 0.33 m (drawn 2.19 x 0.33). The front line's boards come out 2 to 6 % shorter than drawn: the scale is good to about 3 % |
+
+**Board for board it is version 4, but not in its measures.** The middles of the boards lie 25 cm from those of version 4 (median; 62 cm at most), their heights differ by
+-12 to +21 cm: the towers stand 1.73 m high (1.52 there), the Bench 1.30 m (1.10), the Sisters 0.99 m (1.10). The cages stand 2.0 m high, more than the specification's 1.85 m.
+New are a plank from the east table to the Sled, a mast on that table, a rail and a strut at the Lazy Boy, and two rails along the east side of the east tower.
+
+**For a robot that only walks** those two rails, 0.78 and 1.03 m high and read from three sides, decide: in version 4 the way to the east leads under the east tower, here it is closed.
+The floor that the chaser reaches is 27.9 m2 in one piece, against 42.5 m2: the middle, out between the T-shaped table and the west table to the west side, north round the
+Tilted Cube, under the west tower (1.66 m) to the floor between the towers. The north-east and the east, 12.0 m2, are closed to it, and the south, behind the front line,
+is three pieces. The bank is solid: it ends the floor. The evader starts at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/wct2026/doors.json`) none is sure enough for a game, under any of the three cerebellums that were measured first.
+
+What was seen from one place only, or is estimated, is marked in the generator: the bank's width and height (0.38 m, good to 0.1), the legs at the front line's outer ends, the Bench's
+inner end, the ramp's support. Not modelled: the fittings, the prints on the sheets, what stands outside the bank. Whether the rails on the east tower stood there in other years
+is not known: this is one match of one event.
 
 ## The garden arena of the Backyard Flight Club (2021)
 
@@ -255,7 +295,7 @@ of the north-west with its rails.
 | `measure/views.py` | the fit: cameras and the arena's coordinates as named numbers, least squares on the pixels; numpy only |
 
 **World Chase Tag drew this arena itself**, as a plan without measures, in
-[Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ) ([World Chase Tag, 2016](../docs/REFERENCES.md#wct2016)). That drawing says
+[Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ) ([World Chase Tag, 2016b](../docs/REFERENCES.md#wct2016)). That drawing says
 what stands where; every part of it is in the file but one beam in the south-east, which the footage of the event does
 not show. The measures come from the footage: pixels read one by one in seven frames from four camera places, the camera
 high behind the start (four frames, at different turns and zooms), a hand-held camera low in the south-west, another
@@ -305,6 +345,67 @@ Of the crossings tried (`data/*/wct2016/doors.json`) `moves-robust-s2` makes fiv
 table from the east and from the south, the west low table from the south, the platform of the north-west from the
 south, the platform with the yellow board from the north) and `walls-clean-s4` one (the low platform of the
 south-west from the east).
+
+## The arena of Meetup 13 (2016)
+
+`wct_meetup13.xml` is the arena of a World Chase Tag meetup on 12 March 2016 in the gym of Parkour Generations at The Chainstore, London: 11.1 x 9.6 m of black rubber
+tiles. Five vault boxes with orange corners, 0.6 to 1.0 m high, are joined by single steel tubes; between them stand a six-sided box, a big dark box, a plain wooden one, two
+benches and a low rail on two legs; a tractor's tyre, 1.85 m high, leans at the wall of white containers that closes the south.
+
+| file | contents |
+|---|---|
+| `wct_meetup13.xml` | the arena (`--arena meetup13`) |
+| `wct_meetup13_walls.xml` | the same with four walls 2 m high, 1.0 m beyond where the floor is taken to end |
+| `make_meetup13.py` | writes both files from the fit's numbers; standard library only |
+| `measure/meetup13_readings.py`, `measure/meetup13_readings.fit.json` | the readings, and the fit: every number of the arena and of the cameras with its formal error |
+
+The source is [Parkour Tag - Meetup 13](https://www.youtube.com/watch?v=QiqztJM3mRA) ([World Chase Tag, 2016a](../docs/REFERENCES.md#wct2016m13)), 1920 x 1080: one action camera carried through the
+arena, so there are as many camera places as frames, 29. Its wide lens bends straight lines by up to 88 pixels; the fit has the lens in it. 574 readings of corners, joints and tubes and 639 on the
+seams of the floor's tiles are fitted together, 107 more are placed with the cameras held.
+
+| how good | |
+|---|---|
+| the readings | corners and tubes 1.3 cm in the median, nine of ten within 3.3 cm |
+| three frames that the fit never saw | foretold to 2.9, 2.4 and 1.4 cm (median); at worst 6 cm |
+| whole boxes, each foretold from everything else in the picture | 1.9 cm in the median of 42 cases, at worst 4.9 cm. This test found what the one above cannot see, a box that stood 10 cm wrong as a whole |
+| the scale | one length, a floor tile of 1.000 m; the tiles come out square to 0.5 %. The boxes' base plates and a panel then come out 1.21 and 1.22 m (4 ft: 1.219), the door 1.99 m (1.981). Good to 2 % |
+
+**For a robot that only walks** every structure is something to go round, and the tubes and the rail close the ways between the boxes at 0.46 to 0.90 m. The floor is one piece of 68.0 m2,
+but its east (28 m2, with the chaser's start) and its west (39 m2) meet only beside the six-sided box, in two gaps of 0.76 and 0.74 m, each good to 3 cm: a chase is about who
+gets through them. The evader starts at one of eight places 4.5 to 11.3 m away on foot. Of the crossings tried (`data/*/meetup13/doors.json`) none is sure enough for a game, under any of the three cerebellums that were measured first.
+
+The bench beside the dark box, which makes one of the two gaps, stood there in all games of the video but one. The tyre is a ring of boxes whose hole is open. Seen from one place only, or estimated: the posts of the rig in the
+north above 2 m, the depth of the desk in the north-east, the height of the wall. Where the floor ends in the west and north nothing marked: it is taken to end at the first of the gym's machines.
+
+## The gym of Ultimate Tag at The Chainstore (2015)
+
+`wct_2015.xml` is the same gym three months earlier, in December 2015, when World Chase Tag filmed Ultimate Tag there, an early form of its game that went through the whole hall:
+20.8 x 11.9 m between its north wall and the wall under the gallery. In the west lies an open floor of black rubber with five vault boxes, bars between four of them, benches and steps; in the
+middle stand two low six-sided posts, a trestle, a reception desk and a frame of rails; then light blocks, a cube, a platform 1.56 m high with a slab upright beside it, a bay of three slabs
+and the stairs to the gallery; in the east decks, tables, mats, foam and frames of scaffold tube.
+
+| file | contents |
+|---|---|
+| `wct_2015.xml` | the arena (`--arena wct2015`) |
+| `wct_2015_walls.xml` | the same with four walls 2 m high, 1.0 m beyond where the floor is taken to end |
+| `make_wct2015.py` | writes both files from the fit's numbers; standard library only |
+| `measure/wct2015_readings.py`, `measure/wct2015_readings.fit.json` | the readings, and the fit: every number of the arena and of the cameras with its formal error |
+
+The source is [Ultimate Tag at The Chainstore](https://www.youtube.com/watch?v=59zZFmS4Jgw) ([World Chase Tag, 2015](../docs/REFERENCES.md#wct2015)), 1920 x 1080: 687 readings in 12 frames from nine
+camera places, four of them at a man's height on the floor, two on the gallery's stairs and three high ones of a camera on a player's head, fitted together with the lens; 11 more are placed with the cameras held.
+
+| how good | |
+|---|---|
+| the readings | boards 1.7 cm in the median, nine of ten within 4.4 cm; tubes 0.5 cm, nine of ten within 1.5 cm |
+| two frames that the fit never saw | foretold to 3.9 and 4.8 cm (median); at worst 20 cm, at a loose slab that was moved a little during the day |
+| the scale | one length, the vault boxes of 1.22 m (4 ft); eight boards that should be as wide come out 1.20 to 1.28 m, a man on the cube 1.82 and 1.85 m tall. Good to 2 or 3 % |
+
+**For a robot that only walks** the floor is one piece of 121.9 m2: the open hall in the west and, through a gap 0.9 m wide, a loop of 17.6 m round the cube, the long block and the platform.
+No beam is high enough to walk under; bars, rails and decks between 0.35 and 1.33 m close the other ways. The evader starts at one of eight places 6 to 12 m away on foot. Of the crossings tried (`data/*/wct2015/doors.json`) none is sure enough for a game, under any of the three cerebellums that were measured first.
+
+The hall went on for 5 m to the east, where no way on foot leads and many rails could not be read: that part is left out. Seen from one place only, or estimated: the wall under the gallery, the
+stairs' slope and their single steps, the benches' height, the posts above 2 m, the closing board under the deck. The racks along the north wall and the space behind the desk are closed zones.
+The things stand as they stood from 62 to 79 s of the video.
 
 ## The parkour park
 

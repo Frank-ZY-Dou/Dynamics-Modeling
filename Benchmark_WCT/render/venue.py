@@ -335,9 +335,17 @@ def lay_lawn(x0, x1, y0, y1, seed=2021, blades=14000):
 # materials drawn in the arena file's own colour: the painted boards and the banner of the 2017 arena, and the blocks,
 # the wall, the fence and the outposts of the RoboMaster Battlefield
 OWN_COLOUR = ("painted", "banner", "block", "clear", "rim", "metal", "frame")
+# Arenas whose files give every part the colour that it has in the video, and the colour of their floor
+COLOURED = {"wct_2026": (0.62, 0.62, 0.64), "wct_2015": (0.155, 0.152, 0.150), "wct_meetup13": (0.046, 0.055, 0.060)}
 
 
-def build_arena(parts):
+def own_floor(field):
+    """The colour of the floor inside the lines, for an arena that has one of its own; None for the others."""
+    return COLOURED.get(field.removesuffix("_walls"))
+
+
+def build_arena(parts, field=""):
+    coloured = own_floor(field) is not None
     deck = Shader("deck", (0.026, 0.027, 0.030), 0.46, specular=0.45).worn(5.0, 0.35, 0.20).material
     panel = Shader("panel", (0.040, 0.043, 0.050), 0.42, specular=0.5).worn(4.0, 0.25, 0.18).material
     beam = Shader("beam", (0.018, 0.018, 0.020), 0.40, specular=0.5).worn(6.0, 0.30, 0.20).material
@@ -366,11 +374,15 @@ def build_arena(parts):
         return paints[key]
     painted = 0
     for p in parts:
-        if p["role"] == "wall":
+        if p["role"] == "wall" or coloured and p["rgba"] and p["rgba"][3] < 0.3:      # the walls of a hall and what stands behind them: see-through
             continue
         if p["kind"] == "capsule":
             v, f = capsule_arrays(p["size"][0], p["size"][1])
-            (posts if p["material"] == "post" else bright if p["material"] == "galvanized" else tubes).append((placed(v, p["at"], p["turn"]), f))
+            if coloured and p["material"] == "hazard":       # a tube with coloured tape round it
+                balls.setdefault(p["material"], [p["rgba"], []])[1].append((placed(v, p["at"], p["turn"]), f))
+                continue
+            zinc_ = p["material"] == "galvanized" or coloured and p["material"] in ("bright", "steel")
+            (posts if p["material"] == "post" else bright if zinc_ else tubes).append((placed(v, p["at"], p["turn"]), f))
             continue
         if p["kind"] == "sphere":
             v, f = ball_arrays(p["size"][0])
@@ -390,7 +402,7 @@ def build_arena(parts):
             continue
         thin = int(np.argmin(p["size"]))
         board = p["role"] == "part" and p["size"][thin] < 0.012
-        look = own(p) if p["material"] in OWN_COLOUR else kinds.get(p["material"], panel)
+        look = own(p) if coloured or p["material"] in OWN_COLOUR else kinds.get(p["material"], panel)
         obj = box(p["name"], p["size"], p["at"], p["turn"], (look, ply) if board else (look,),
                   bevel=0.0022 if board else 0.0 if p["role"] == "line" else 0.005)
         if board:                                            # the 18 mm sides of a board show the plywood
@@ -855,8 +867,9 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     used = set_up_render(args)
     half = tuple(scene.get("half", (6.0, 6.0)))
-    build_hall(args.fonts, args.power, half)
-    build_arena(scene["arena"])
+    floor = own_floor(scene.get("field", ""))
+    build_hall(args.fonts, args.power, half, **({"court": floor} if floor else {}))
+    build_arena(scene["arena"], scene.get("field", ""))
     if not args.no_panels:
         build_boundary(scene["arena"])
     build_robots(args.scene, scene)

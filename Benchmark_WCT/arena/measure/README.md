@@ -1,13 +1,14 @@
 # measure: an arena from its video
 
-The arenas of 2021, 2017 and 2016 came here in this way, and the next ones shall too: one method for all, so that every arena can be checked alike
+Six of World Chase Tag's arenas came here in this way, and the next ones shall too: one method for all, so that every arena can be checked alike
 and every improvement serves all of them. A language-model agent that runs commands and looks at pictures does the work; a person sets the goal and
 judges the pictures. An arena takes the agent about two hours, and no GPU.
 
 | file | what it does |
 |---|---|
 | [`look.py`](look.py) | the eyes: chooses sharp frames, enlarges them with a pixel grid, draws the fitted model into a frame |
-| [`views.py`](views.py) | the fit: cameras, boards and tubes as named numbers, least squares on the pixels; its first lines explain the format |
+| [`views.py`](views.py) | the fit: cameras, boards, tubes and rings as named numbers, least squares on the pixels; its first lines explain the format |
+| [`find.py`](find.py) | the helper: proposes readings near the places that a first fit foretells, edges of boards and middle lines of tubes, for a readings file written like [`wct2026_readings.py`](wct2026_readings.py). Look at every one that it proposes. Needs OpenCV |
 | `*_readings.py` | an arena as a program: its source, its names, what was read where. [`wct2021_readings.py`](wct2021_readings.py) is the best one to learn from |
 | `*_readings.fit.json` | the numbers that came out, with their formal errors |
 
@@ -45,13 +46,16 @@ python arena/measure/views.py arena/measure/NAME_readings.py                    
 python arena/measure/look.py draw arena/measure/NAME_readings.py s269.8 frames/t0269.8.jpg drawn.png
 ```
 
+The report also moves every box as a whole, foretold from everything else in the picture: a box that stands wrong as a whole shows there and not in its single corners.
+
 A reading far off is a misread pixel, a wrong idea of what the thing is, or a part that is missing. Compare what must be alike: equal tables, the places of a camera on
 a stand, parts of the kit and their drawings, people and their height. Then go back to 2, until frames that you have not used show nothing new.
 
-## Three habits
+## Four habits
 
 - **Say how sure every part is**, in the script that writes the arena: `FIT`, placed from two camera places or more; `ONE`, seen from one place, with what was borrowed from the parts
   beside it; `EST`, in no frame, a guess.
+- **Set `LAST_STAGE = True`.** With hundreds of names the damped steps end centimetres short of the minimum; this takes the fit down to it. (The arenas of 2016, 2017 and 2021 were published without it and stay as they are.)
 - **What is read less surely does not move the cameras.** Put it into `LOOSE`: it is placed after the fit, with everything else held.
 - **Heights decide.** A robot 1.32 m tall walks under a beam at 1.60 m and not under one at 1.10 m. Version 3 of the Quad had two beams half a metre too high; nothing in the
   drawing objected, and robots walked where the real arena is closed ([the story](../README.md#the-wct-quad)). Read every beam that a way could lead under from two camera places.
@@ -65,9 +69,12 @@ Say how good it is, in numbers. Ours:
 
 | arena | video | readings | median miss | two frames that the fit has not seen |
 |---|---|---|---|---|
-| 2021 | one, 3840 x 2160 | 748 in 23 frames | 9.5 px | foretold to 2.6 and 5.9 cm (median) |
+| 2026 | one, 1920 x 1080 | 3,043 in 22 frames | 0.7 px | foretold to 1.5 and 2.1 cm (median) |
+| 2021 | one, 3840 x 2160 | 748 in 23 frames | 9.5 px | 2.6 and 5.9 cm |
 | 2017 | four, 1280 x 720 | 262 in 7 frames | 4.0 px | none was put aside |
 | 2016 | two, 1920 x 1080 | 120 in 7 frames, 55 more placed with the cameras held | 5.5 px | none was put aside |
+| Meetup 13, 2016 | one, 1920 x 1080, a wide lens | 1,213 in 29 frames | 1.5 px | three frames: 2.9, 2.4 and 1.4 cm |
+| 2015 | one, 1920 x 1080, a wide lens | 687 in 12 frames | 1.8 px | 3.9 and 4.8 cm |
 
 The frames themselves belong to somebody: they stay on your disk, and the readings name the video and the second.
 
@@ -92,9 +99,9 @@ The method is not finished, and it gets better by use. If it fails on your foota
 different ways cannot be compared, and an arena nobody else can measure again cannot be checked. What it lacks most:
 
 - a camera followed through a whole shot, so that a pan gives a hundred frames and not one;
-- readings proposed by a program and judged by the agent, with an error for every one;
+- readings proposed by a program for any arena and lens, as `find.py` does for one kind of file, with an error for every one;
 - a hint, after every fit, which reading would help most next, and which beam is not yet sure enough for a robot's way;
 - things that bend: nets, mats, curved walls.
 
-A change is judged by the arenas that are here: `views.py --selftest` passes, the three fits come out again (say by how much they moved), and the two frames put aside in 2021 are foretold at least as
+A change is judged by the arenas that are here: `views.py --selftest` passes, the six fits come out again (say by how much they moved), and the two frames put aside in 2021 are foretold at least as
 well as now.
