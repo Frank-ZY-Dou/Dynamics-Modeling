@@ -11,6 +11,7 @@ and each file says where its numbers come from.
 | WCT 7 Quad, 2026 | `wct_2026.xml`, `wct_2026_walls.xml` | the same arena as it stood at the world championship of June 2026, 12.1 x 12.0 m inside its bank, measured from the broadcast |
 | WCT 8 m Quad | `wct_quad8.xml`, `wct_quad8_walls.xml` | World Chase Tag's small arena, the Compact Quad, 8.1 x 8.1 m, a ring of structures |
 | WCT Backyard, 2021 | `wct_2021.xml`, `wct_2021_walls.xml` | the garden arena of World Chase Tag's Backyard Flight Club, 13.0 x 11.6 m, the 12 m Quad's kit in a layout of its own, measured from the event's 4K video |
+| Blacklist Flight Club, 2018 | `flight2018.xml`, `flight2018_walls.xml` | two decks, a straight T and a sloping T in a shopping centre in Noisy-le-Grand, about 8.35 x 8.25 m |
 | WCT 2 arena, 2017 | `wct_2017.xml`, `wct_2017_walls.xml` | the arena of World Chase Tag's second championship (York Hall, London), 12.4 x 12.4 m, measured from its match videos |
 | WCT arena, 2016 | `wct_2016.xml`, `wct_2016_walls.xml` | the arena of the first Chase Tag championship (Trinity Buoy Wharf, London), 13.5 x 13.0 m, measured from its videos with World Chase Tag's own plan as the guide |
 | WCT Meetup 13, 2016 | `wct_meetup13.xml`, `wct_meetup13_walls.xml` | the arena of World Chase Tag's Meetup 13 (The Chainstore, London), 11.1 x 9.6 m, boxes joined by tubes, measured from the video of the day |
@@ -214,6 +215,33 @@ evader at one of eight places 5 to 26 m away on foot.
 Of the crossings tried (`data/*/wct2021/doors.json`) `moves-robust-s2` makes one surely enough for a game, over the west
 one of the two square tables from the west (22 of 24), and `walls-clean-s4` none; of the others they make four and two at
 least half the time.
+
+## Blacklist Flight Club (2018)
+
+![The two dark decks, central T and east rail frame seen from above the south-east corner](../media/arena_flight2018.jpg)
+
+The [two recordings](measure/flight2018.md) show the same layout from the side and above.
+The dark decks stand about 0.68 m above the floor. The sloping arm of the western T climbs
+from 1.44 m to 1.86 m. A separate beam behind it stands at 1.83 m. The chaser faces north
+in the west aisle and can reach all eight evader starts on foot.
+
+The [generator](make_flight2018.py) centres the floor on the rectangle fitted to the foot
+of the banners. The east boundary has only two readings. The 2.44 m beam used for scale
+is an assumption. The legs, braces and tube diameters are estimates. The banners, lighting
+and spectators are omitted. As elsewhere, the optional walls stand a metre outside the lines.
+
+From `Benchmark_WCT`, check the generated XML and the starts with the repository dependencies.
+The second check loads both models in MuJoCo, compares the 36 top corners and 12 rail
+endpoints with the fit and follows supporting contacts down to the floor. It also checks
+all eight starts. The coordinate tolerance tests the XML conversion only.
+
+```bash
+python -I -B arena/make_flight2018.py --check
+python arena/verify_flight2018.py
+```
+
+The arena key is `flight2018`. All eight controllers have [single-robot measurements](../data/README.md#blacklist-flight-club-2018)
+in `data/<controller>/flight2018/`. None passed the crossing test on this layout.
 
 ## The arena of World Chase Tag 2 (2017)
 

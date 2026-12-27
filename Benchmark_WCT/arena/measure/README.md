@@ -1,6 +1,6 @@
 # measure: an arena from its video
 
-Six of World Chase Tag's arenas came here in this way, and the next ones shall too: one method for all, so that every arena can be checked alike
+Seven of World Chase Tag's arenas came here in this way, and the next ones shall too: one method for all, so that every arena can be checked alike
 and every improvement serves all of them. A language-model agent that runs commands and looks at pictures does the work; a person sets the goal and
 judges the pictures. An arena takes the agent about two hours, and no GPU.
 
@@ -71,6 +71,7 @@ Say how good it is, in numbers. Ours:
 |---|---|---|---|---|
 | 2026 | one, 1920 x 1080 | 3,043 in 22 frames | 0.7 px | foretold to 1.5 and 2.1 cm (median) |
 | 2021 | one, 3840 x 2160 | 748 in 23 frames | 9.5 px | 2.6 and 5.9 cm |
+| [Blacklist Flight Club, 2018](flight2018.md) | 1920 × 1080 and 1280 × 720 | 256 in 10 frames, 10 more for the boundary | 7.11 px | 4.1, 5.7, 3.3 and 5.8 cm (medians) |
 | 2017 | four, 1280 x 720 | 262 in 7 frames | 4.0 px | none was put aside |
 | 2016 | two, 1920 x 1080 | 120 in 7 frames, 55 more placed with the cameras held | 5.5 px | none was put aside |
 | Meetup 13, 2016 | one, 1920 x 1080, a wide lens | 1,213 in 29 frames | 1.5 px | three frames: 2.9, 2.4 and 1.4 cm |
