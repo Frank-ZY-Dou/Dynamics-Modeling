@@ -1,4 +1,8 @@
-"""Blacklist Flight Club, 2018. Video links, timestamps and scale in flight2018.md."""
+"""Blacklist Flight Club, 2018. See flight2018.md for the scale and landmarks.
+
+https://www.youtube.com/watch?v=7OFLmqmeDPQ   A 151.5, B 4.5, C 15.5, D 7.5 s. Check G 62.5 s.
+https://www.youtube.com/watch?v=Tjr6Ow0-TDg   E 69, F 71.5, J 74, K 76, L 67.5, M 72.3 s. Check H 73 s.
+"""
 
 PIXEL = 6
 SIZE, CAMERAS, START, ROLL = {}, {}, {}, {}
