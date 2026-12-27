@@ -3,6 +3,7 @@
 
     python training/make_clips.py --source DATA/parkour16 --out DATA/wct [--seed 0] [--workers 16]
     python training/make_clips.py --moves DATA/moves --base DATA/wct --out DATA/wct_moves
+    python training/make_clips.py --moves DATA/runups --base DATA/wct_moves --out DATA/wct_runups [--low-decks]
     python training/make_clips.py --check DATA/wct/report.json
 
 The released policy was trained on free-standing solid blocks.  Measured with humanoid/diagnose.py (job 2272672):
@@ -49,6 +50,11 @@ group `block`, versions 1 to 7 and 9 also get a block in front of the robot wher
 of the pelvis and never nearer than 6 cm to the reference: facing a wall, the command decides between standing and
 turning away.
 
+The run-ups of training/php_runups.py go the same way.  In their groups, `near...`, a platform stands near the lane of the
+run-up and has one width, so that where it is seen says where to go; steps of 0.35 m come down to 0.30 m, and climbs are
+also copied 1 to 9 cm higher.  With --low-decks the low steps of these groups are also deeper along the way, up to
+0.92 m, and stand as boards of 18 to 30 mm on legs, some with bars on the floor, in versions 1, 3 to 7 and 9.
+
 --check repeats only the sinking check on the report of an earlier run.
 
 Reads the robot from third_party/svm/assets.  MuJoCo 3.16.0 and numpy only.
@@ -74,7 +80,9 @@ DECK = BOARD + TUBE
 TALL, CLIMBED = 0.30, 0.45                          # least tops of a box that is made open, and that needs a front
 # Copies at other heights: new group, metres up, least top of the boxes it concerns.
 RAISED = {"high_climb_94": ("high_climb_100", 1.00 - 0.938, 0.85), "low_climb_94": ("low_climb_100", 1.00 - 0.938, 0.85),
-          "dash_vault": ("dash_vault_84", 0.84 - 0.76, 0.70)}
+          "dash_vault": ("dash_vault_84", 0.84 - 0.76, 0.70),
+          "near58w": ("near58wup", (0.01, 0.09), 0.50), "near58r": ("near58rup", (0.01, 0.09), 0.50),
+          "near76r": ("near76rup", (0.01, 0.08), 0.70)}          # a band of heights, drawn per clip
 RAMP = 20                                          # frames over which a raised root goes up and down
 SINK = 0.01                                        # metres by which a new terrain may let the reference sink deeper
 PARKED = np.array([0.0, 0.0, -1000.0, 1.0, 0.0, 0.0, 0.0, 0.1, 0.1, 0.1])
@@ -133,9 +141,10 @@ def over(points, b, margin=0.0):
 
 
 # ------------------------------------------------------------------------------------------- the robot
-def start_worker():
+def start_worker(low_decks=False):
     """Spheres that fill the robot's collision geoms: (body, position in its frame, radius)."""
-    global _model, _data, _points
+    global _model, _data, _points, _low_decks
+    _low_decks = low_decks
     meta = json.loads((ASSETS / "meta.json").read_text())
     _model = mujoco.MjModel.from_binary_path(str(ASSETS / "model.mjb"))
     _data = mujoco.MjData(_model)
@@ -255,6 +264,55 @@ def widened(boxes, points, radii, rng):
     return out
 
 
+def centred(boxes, points, radii, pelvis, rng):
+    """Boxes that the reference crosses, with their middle near its lane and one width: where a platform is seen then says
+    where to go.  PHP draws each side on its own, which moves the middle while the motion stays."""
+    shift, width, out = rng.uniform(-0.10, 0.10), rng.uniform(0.75, 1.5), []
+    for b in boxes:
+        inside = over(pelvis, b) if top_of(b) >= 0.28 else np.zeros(1, dtype=bool)
+        if inside.any():
+            new, c, s = b.copy(), math.cos(yaw_of(b)), math.sin(yaw_of(b))
+            move = float(np.median(local(pelvis, b)[inside, 0])) + shift
+            new[0], new[1], new[7] = b[0] + c * move, b[1] + s * move, width
+            if clearance(points, radii, new) >= min(clearance(points, radii, b), 0.0) - 0.003:
+                b = new
+        out.append(b)
+    return out
+
+
+def deepened(boxes, points, radii, pelvis, rng):
+    """Low boxes that the reference steps over, up to 0.92 m along the way (the arena's are 0.78 m and 0.82 m, PHP's
+    0.75 m), as far as the motion leaves room on either side."""
+    out = []
+    for b in boxes:
+        if 0.28 <= top_of(b) < 0.45 and over(pelvis, b).any():
+            limit = min(clearance(points, radii, b), 0.0) - 0.003
+            for _ in range(16):
+                more, share = rng.uniform(0.0, 0.92 - b[8]) if b[8] < 0.92 else 0.0, rng.uniform(0.0, 1.0)
+                new, c, s, move = b.copy(), math.cos(yaw_of(b)), math.sin(yaw_of(b)), (share - 0.5) * more
+                new[0], new[1], new[8] = b[0] - s * move, b[1] + c * move, b[8] + more
+                if clearance(points, radii, new) >= limit:
+                    b = new
+                    break
+        out.append(b)
+    return out
+
+
+def footed(boxes, points, radii, slots, rng):
+    """Bars on the floor under the ends of low slabs, across or along the way, as the arena's tables have them."""
+    out = []
+    for b in boxes:
+        if not (0.28 <= top_of(b) < 0.45 and b[9] < 0.11 and b[8] > 0.5):
+            continue
+        along, c, s = rng.random() < 0.5, math.cos(yaw_of(b)), math.sin(yaw_of(b))
+        for k in (-1, 1):
+            x, y = (k * (b[7] / 2 - TUBE / 2), 0.0) if along else (0.0, k * (b[8] / 2 - TUBE / 2))
+            bar = box(b[0] + c * x - s * y, b[1] + s * x + c * y, TUBE / 2, yaw_of(b), *((TUBE, b[8]) if along else (b[7], TUBE)), TUBE)
+            if len(boxes) + len(out) < slots and rng.random() < 0.6 and clearance(points, radii, bar) >= -0.003:
+                out.append(bar)
+    return boxes + out
+
+
 def thing(rng):
     """A piece of clutter around the origin, its long side along x: a list of (x, y, z, sx, sy, sz)."""
     kind = rng.choice(["post", "rail", "frame", "beam", "deck", "block", "tunnel"],
@@ -351,6 +409,15 @@ def versions(name, boxes, swept, seed, open_climbs, halts=()):
         rng = np.random.default_rng([seed, zlib.crc32(name.encode()), v])
         here = list(real(boxes[:, v]))
         before, sank = len(here), max([-clearance(points, radii, b) for b in here], default=-1.0)
+        if name.startswith("near") and v != 8:
+            here = centred(here, points, radii, pelvis, rng)
+            if name.startswith("nearstep"):                         # 0.35 m steps down to 0.30 m; the motion stays
+                less = rng.uniform(0.0, 0.05)
+                for b in here:
+                    if 0.30 <= top_of(b) < 0.55:
+                        b[2], b[9] = b[2] - less / 2, b[9] - less
+                if _low_decks:
+                    here = deepened(here, points, radii, pelvis, rng)
         if halts and v not in (0, 8):
             here += blocks(points, radii, halts, rng, POOL - 6 - len(here))
         closed = {i for i, b in enumerate(here) if climbed(b, pelvis)}
@@ -361,7 +428,9 @@ def versions(name, boxes, swept, seed, open_climbs, halts=()):
             here = widened(here, points, radii, rng)
         if v in (6, 7):
             here = narrowed(here, points, radii, rng, closed)
-        if v in (3, 4, 5, 9):
+        if _low_decks and name.startswith("nearstep") and v in (1, 3, 4, 5, 6, 7, 9):
+            here = footed(opened(here, rng.uniform(BOARD, 0.03), True, POOL - 2, keep), points, radii, POOL - 2, rng)
+        elif v in (3, 4, 5, 9):
             here = opened(here, DECK, True, POOL if v == 3 else POOL - 2, keep)
         elif v in (6, 7):
             here = opened(here, rng.choice([BOARD, rng.uniform(BOARD, 0.10)]), rng.random() < 0.7, POOL - 2, keep)
@@ -432,6 +501,8 @@ def rebuild(job):
             this, where, name = clip, swept, source.stem
             if copied:
                 new, rise_by, least = RAISED[group]
+                if isinstance(rise_by, tuple):
+                    rise_by = float(np.random.default_rng([seed, zlib.crc32(source.stem.encode()), 77]).uniform(*rise_by))
                 this, where = raised(clip, swept, rise_by, least)
                 name = f"{new}__{rest}"
             terrain, notes = versions(name, this["terrain_boxes"].astype(np.float64), where, seed, open_climbs, halts)
@@ -474,6 +545,7 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--low-decks", action="store_true", help="deeper, thinner low steps in the groups near...")
     args = parser.parse_args()
     if args.check:
         return check(args.check)
@@ -521,7 +593,8 @@ def add_moves(args):
     groups = {}
     for path in sorted(args.moves.glob("*.npz")):
         groups.setdefault(path.stem.split("__")[0], []).append(path)
-    jobs = [(path, [(False, False, args.out / ("test" if i % 10 == 4 else "train"))], args.seed)
+    jobs = [(path, [(up, False, args.out / ("test" if i % 10 == 4 else "train"))
+                    for up in ((False, True) if path.stem.split("__")[0] in RAISED else (False,))], args.seed)
             for paths in groups.values() for i, path in enumerate(paths)]
     print(f"{linked} clips of {args.base} linked; {len(jobs)} motions in groups {', '.join(groups)}")
     if not jobs:
@@ -533,7 +606,7 @@ def add_moves(args):
 def run(jobs, args):
     """Rebuild the clips of `jobs` on a pool, write the report and check it."""
     began = time.perf_counter()
-    with multiprocessing.get_context("spawn").Pool(args.workers, start_worker) as pool:
+    with multiprocessing.get_context("spawn").Pool(args.workers, start_worker, (args.low_decks,)) as pool:
         rows = [row for group in pool.imap_unordered(rebuild, jobs, chunksize=4) for row in group]
     print(f"{len(jobs)} clips read, {len(rows)} written in {time.perf_counter() - began:.0f} s")
     failed = [r for r in rows if "error" in r]

@@ -172,10 +172,11 @@ How good is a robot at tag, measured by people? A win rate between robots says w
 | 1 | **GR00T decoupled** | Fixed rules (the reference brain) | **12.3 % (11.1 to 13.5)** | 12.7 % (12.0 to 13.5) | 11.9 % (9.6 to 14.1) | 2 of 1,200 | 0.49 m/s | 0.67 m/s |
 | 2 | **SONIC** | Fixed rules (the reference brain) | **10.3 % (8.7 to 11.7)** | 8.5 % (7.5 to 9.6) | 12.1 % (9.4 to 14.6) | 17 of 1,200 | 0.33 m/s | 0.68 m/s |
 | 3 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **10.0 % (8.7 to 11.3)** | 5.8 % (4.7 to 6.8) | 14.2 % (11.8 to 16.5) | 31 of 1,200 | 0.22 m/s | 0.75 m/s |
-| 4 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **8.3 % (7.0 to 9.6)** | 6.2 % (5.2 to 7.3) | 10.4 % (8.1 to 12.6) | 19 of 1,200 | 0.24 m/s | 0.62 m/s |
-| 5 | **Holosoma FastSAC** | Fixed rules (the reference brain) | **7.5 % (6.5 to 8.6)** | 7.0 % (6.4 to 7.6) | 8.1 % (6.2 to 10.0) | 7 of 1,200 | 0.27 m/s | 0.55 m/s |
-| 6 | **PHP student** | Fixed rules (the reference brain) | **7.1 % (5.9 to 8.3)** | 4.3 % (3.5 to 5.1) | 10.0 % (7.7 to 12.2) | 117 of 1,200 | 0.16 m/s | 0.61 m/s |
-| 7 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **0.3 % (-0.8 to 1.4)** | 1.7 % (1.1 to 2.2) | -1.1 % (-3.1 to 1.0) | 633 of 1,200 | 0.06 m/s | 0.25 m/s |
+| 4 | **`wct_platforms`** | Fixed rules (the reference brain) | **8.8 % (7.9 to 9.8)** | 4.8 % (4.0 to 5.7) | 12.9 % (11.0 to 14.7) | 6 of 1,200 | 0.18 m/s | 0.70 m/s |
+| 5 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **8.3 % (7.0 to 9.6)** | 6.2 % (5.2 to 7.3) | 10.4 % (8.1 to 12.6) | 19 of 1,200 | 0.24 m/s | 0.62 m/s |
+| 6 | **Holosoma FastSAC** | Fixed rules (the reference brain) | **7.5 % (6.5 to 8.6)** | 7.0 % (6.4 to 7.6) | 8.1 % (6.2 to 10.0) | 7 of 1,200 | 0.27 m/s | 0.55 m/s |
+| 7 | **PHP student** | Fixed rules (the reference brain) | **7.1 % (5.9 to 8.3)** | 4.3 % (3.5 to 5.1) | 10.0 % (7.7 to 12.2) | 117 of 1,200 | 0.16 m/s | 0.61 m/s |
+| 8 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **0.3 % (-0.8 to 1.4)** | 1.7 % (1.1 to 2.2) | -1.1 % (-3.1 to 1.0) | 633 of 1,200 | 0.06 m/s | 0.25 m/s |
 | – | *a jogger, 2.7 m/s* | the stand-in's | 72.3 % (71.0 to 73.6) | 72.5 % (70.1 to 74.8) | 72.2 % (70.4 to 73.9) | 0 of 1,200 | 2.77 m/s | 2.64 m/s |
 | – | *a person who only walks, 1.4 m/s* | the stand-in's | 36.1 % (35.4 to 36.7) | 32.8 % (32.1 to 33.5) | 39.3 % (38.1 to 40.5) | 0 of 1,200 | 1.25 m/s | 1.57 m/s |
 
@@ -186,6 +187,7 @@ The same games in the four numbers World Chase Tag gives for an athlete. Everybo
 | **GR00T decoupled** | 152 of 600 (25 %) | 25.9 s | 226 of 600 (38 %) | 16.9 s |
 | **SONIC** | 135 of 600 (22 %) | 26.4 s | 223 of 600 (37 %) | 17.1 s |
 | **`wct_moves_robust_s2`** | 95 of 600 (16 %) | 27.3 s | 242 of 600 (40 %) | 17.3 s |
+| **`wct_platforms`** | 84 of 600 (14 %) | 27.6 s | 236 of 600 (39 %) | 17.4 s |
 | **`wct_walls_clean_s4`** | 96 of 600 (16 %) | 27.4 s | 217 of 600 (36 %) | 16.9 s |
 | **Holosoma FastSAC** | 95 of 600 (16 %) | 28.0 s | 201 of 600 (34 %) | 15.8 s |
 | **PHP student** | 75 of 600 (12 %) | 28.1 s | 211 of 600 (35 %) | 16.7 s |
@@ -200,6 +202,7 @@ Arena by arena, both roles together:
 | **GR00T decoupled** | 6 % | 26 % | 11 % | 6 % | 10 % |
 | **SONIC** | 6 % | 10 % | 12 % | 7 % | 15 % |
 | **`wct_moves_robust_s2`** | 11 % | 10 % | 10 % | 6 % | 13 % |
+| **`wct_platforms`** | 10 % | 6 % | 10 % | 5 % | 12 % |
 | **`wct_walls_clean_s4`** | 6 % | 10 % | 10 % | 5 % | 10 % |
 | **Holosoma FastSAC** | 5 % | 15 % | 6 % | 4 % | 7 % |
 | **PHP student** | 6 % | 2 % | 11 % | 6 % | 10 % |
@@ -300,6 +303,7 @@ Where every brain and every cerebellum on this page comes from.
 | **Holosoma FastSAC** | `holosoma-fastsac` | Amazon FAR: [Holosoma](https://github.com/amazon-far/holosoma) ([Amazon FAR et al., 2025](docs/REFERENCES.md#holosoma2025)) at commit `efd7676`, not changed | [`policies/holosoma_fastsac/`](policies/holosoma_fastsac) | Apache-2.0 |
 | **PHP student** | `php-student` | the authors of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)): their release `student-assets-v1`, not changed | [`policies/php_student/`](policies/php_student) | Apache-2.0 |
 | **SONIC** | `sonic` | NVIDIA: [GEAR-SONIC](https://huggingface.co/nvidia/GEAR-SONIC) ([Luo et al., 2025](docs/REFERENCES.md#luo2025)) at revision `6733128`, not changed; its networks (865 MB) are fetched by [`humanoid/fetch_sonic.py`](humanoid/fetch_sonic.py), not included | fetched by [`humanoid/fetch_sonic.py`](humanoid/fetch_sonic.py); settings in [`policies/sonic/`](policies/sonic) | NVIDIA Open Model License |
+| **`wct_platforms`** | `platforms` | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | [`policies/wct_platforms/`](policies/wct_platforms) | Apache-2.0 |
 
 ## Brains
 
@@ -379,6 +383,7 @@ Every brain can play this one, offline or not: both roles against the reference 
 | Fixed rules (the reference brain) against itself | Holosoma FastSAC | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 1 of 8 (12 %) | 29.2 s | 7 of 8 (88 %) | 29.2 s | 0 | [`data/holosoma_fastsac/quad12`](data/holosoma_fastsac/quad12) |
 | Fixed rules (the reference brain) against itself | PHP student | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 8 (25 %) | 26.0 s | 6 of 8 (75 %) | 26.0 s | 2 | [`data/php_student/quad12`](data/php_student/quad12) |
 | Fixed rules (the reference brain) against itself | SONIC | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 4 of 8 (50 %) | 24.5 s | 4 of 8 (50 %) | 24.5 s | 0 | [`data/sonic/quad12`](data/sonic/quad12) |
+| Fixed rules (the reference brain) against itself | `wct_platforms` | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) | 2 of 8 (25 %) | 27.1 s | 6 of 8 (75 %) | 27.1 s | 0 | [`data/wct_platforms/quad12`](data/wct_platforms/quad12) |
 | **Qwen4-35B-A3B** | `wct_moves_robust_s2` | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 7 of 8 (88 %) | 21.2 s | 2 of 8 (25 %) | 26.7 s | 0 | [`records/qwen4_vs_rules`](records/qwen4_vs_rules) |
 | **Qwen3.8-27B** | `wct_moves_robust_s2` | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer | 6 of 8 (75 %) | 21.4 s | 5 of 8 (62 %) | 28.5 s | 1 | [`records/qwen38_vs_rules`](records/qwen38_vs_rules) |
 | **Claude Haiku 5.5** | `wct_moves_robust_s2` | medium effort, no tools, one model call per answer | 5 of 8 (62 %) | 23.1 s | 2 of 8 (25 %) | 26.5 s | 3 | [`records/haiku_vs_rules`](records/haiku_vs_rules) |
@@ -532,6 +537,8 @@ The fixed rules steer both robots and each runs under its own cerebellum, so onl
 
 Row against column: how many seconds longer the row stayed free than it let the other. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05. Rating: seconds stronger than Moves-robust S2, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 40 starts were drawn again, within each arena. Of such draws SONIC leads 75 %, Moves-robust S2 leads 17 %.
 
+Not in the table yet, because it has not met everyone everywhere: Platforms.
+
 By arena, how many seconds longer each stays free than it lets the others, on average over the others:
 
 | cerebellum | WCT Quad | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 |
@@ -575,6 +582,7 @@ The fixed rules on both sides, both robots under the same cerebellum, the chaser
 | **Holosoma FastSAC** | `holosoma-fastsac` | Amazon FAR's walking policy for the G1, told a speed and a turning rate, blind ([model card](policies/holosoma_fastsac/MODEL_CARD.md)) | 7 / 0 of 64 | 8 / 0 of 64 | 0 of 1 | [`policies/holosoma_fastsac/`](policies/holosoma_fastsac) |
 | **PHP student** | `php-student` | the depth student of Perceptive Humanoid Parkour, as its authors released it: steps, climbs and runs; it does not turn on the spot ([model card](policies/php_student/MODEL_CARD.md)) | 9 / 5 of 64 | 11 / 13 of 64 | 0 of 22 | [`policies/php_student/`](policies/php_student) |
 | **SONIC** | `sonic` | NVIDIA's motion tracker with its planner: the planner draws a motion from a speed and a direction, the tracker follows it; blind ([model card](policies/sonic/MODEL_CARD.md)) | 39 / 0 of 64 | 38 / 0 of 64 | 0 of 15 | fetched by [`humanoid/fetch_sonic.py`](humanoid/fetch_sonic.py); settings in [`policies/sonic/`](policies/sonic) |
+| **`wct_platforms`** | `platforms` | the same network trained further on run-ups that start off the ideal line and on low, thin decks: crosses platforms more often ([model card](policies/wct_platforms/MODEL_CARD.md)) | 28 / 0 of 64 | 32 / 0 of 64 | 9 of 25 | [`policies/wct_platforms/`](policies/wct_platforms) |
 
 The same in the arena **WCT 8 m Quad** (`--arena quad8`):
 
@@ -587,6 +595,7 @@ The same in the arena **WCT 8 m Quad** (`--arena quad8`):
 | **Holosoma FastSAC** | 44 / 0 of 64 | 42 / 0 of 64 | 0 of 7 |
 | **PHP student** | 55 / 5 of 64 | 6 / 26 of 64 | 0 of 13 |
 | **SONIC** | 60 / 0 of 64 | 61 / 0 of 64 | 0 of 12 |
+| **`wct_platforms`** | 51 / 0 of 64 | 57 / 5 of 64 | 2 of 16 |
 
 The same in the arena **WCT 7 Quad, 2026** (`--arena wct2026`):
 
@@ -599,6 +608,7 @@ The same in the arena **WCT 7 Quad, 2026** (`--arena wct2026`):
 | **Holosoma FastSAC** | – | – | – |
 | **PHP student** | – | – | – |
 | **SONIC** | – | – | – |
+| **`wct_platforms`** | 44 / 7 of 64 | 30 / 25 of 64 | 4 of 16 |
 
 The same in the arena **WCT Backyard, 2021** (`--arena wct2021`):
 
@@ -611,6 +621,7 @@ The same in the arena **WCT Backyard, 2021** (`--arena wct2021`):
 | **Holosoma FastSAC** | 8 / 0 of 64 | 8 / 0 of 64 | – |
 | **PHP student** | 33 / 0 of 64 | 33 / 2 of 64 | 0 of 8 |
 | **SONIC** | 54 / 0 of 64 | 54 / 0 of 64 | 0 of 4 |
+| **`wct_platforms`** | 31 / 0 of 64 | 37 / 3 of 64 | 4 of 14 |
 
 The same in the arena **WCT 2 arena, 2017** (`--arena wct2017`):
 
@@ -623,6 +634,7 @@ The same in the arena **WCT 2 arena, 2017** (`--arena wct2017`):
 | **Holosoma FastSAC** | 12 / 0 of 64 | 12 / 0 of 64 | – |
 | **PHP student** | 46 / 1 of 64 | 40 / 0 of 64 | 0 of 13 |
 | **SONIC** | 45 / 0 of 64 | 53 / 0 of 64 | 0 of 8 |
+| **`wct_platforms`** | 42 / 0 of 64 | 50 / 1 of 64 | 5 of 18 |
 
 The same in the arena **WCT arena, 2016** (`--arena wct2016`):
 
@@ -635,6 +647,7 @@ The same in the arena **WCT arena, 2016** (`--arena wct2016`):
 | **Holosoma FastSAC** | 18 / 0 of 64 | 18 / 0 of 64 | – |
 | **PHP student** | 24 / 1 of 64 | 29 / 3 of 64 | 0 of 11 |
 | **SONIC** | 30 / 0 of 64 | 32 / 0 of 64 | 0 of 5 |
+| **`wct_platforms`** | 13 / 0 of 64 | 29 / 3 of 64 | 13 of 17 |
 
 The same in the arena **WCT Meetup 13, 2016** (`--arena meetup13`):
 
@@ -647,6 +660,7 @@ The same in the arena **WCT Meetup 13, 2016** (`--arena meetup13`):
 | **Holosoma FastSAC** | – | – | – |
 | **PHP student** | – | – | – |
 | **SONIC** | – | – | – |
+| **`wct_platforms`** | 46 / 2 of 64 | 56 / 2 of 64 | 0 of 6 |
 
 The same in the arena **Chainstore, 2015** (`--arena wct2015`):
 
@@ -659,6 +673,7 @@ The same in the arena **Chainstore, 2015** (`--arena wct2015`):
 | **Holosoma FastSAC** | – | – | – |
 | **PHP student** | – | – | – |
 | **SONIC** | – | – | – |
+| **`wct_platforms`** | 50 / 2 of 64 | 47 / 4 of 64 | 0 of 3 |
 
 The same in the arena **Kabaddi court** (`--arena kabaddi`):
 
@@ -671,6 +686,7 @@ The same in the arena **Kabaddi court** (`--arena kabaddi`):
 | **Holosoma FastSAC** | – | – | – |
 | **PHP student** | – | – | – |
 | **SONIC** | – | – | – |
+| **`wct_platforms`** | – | – | – |
 
 The same in the arena **Kho-kho field** (`--arena khokho`):
 
@@ -683,6 +699,7 @@ The same in the arena **Kho-kho field** (`--arena khokho`):
 | **Holosoma FastSAC** | – | – | – |
 | **PHP student** | – | – | – |
 | **SONIC** | – | – | – |
+| **`wct_platforms`** | – | – | – |
 
 The same in the arena **Parkour park** (`--arena parkour`):
 
@@ -695,6 +712,7 @@ The same in the arena **Parkour park** (`--arena parkour`):
 | **Holosoma FastSAC** | – | – | – |
 | **PHP student** | – | – | – |
 | **SONIC** | – | – | – |
+| **`wct_platforms`** | – | – | – |
 
 The same in the arena **RoboMaster 2022 Battlefield** (`--arena rmua2022`):
 
@@ -707,6 +725,7 @@ The same in the arena **RoboMaster 2022 Battlefield** (`--arena rmua2022`):
 | **Holosoma FastSAC** | – | – | – |
 | **PHP student** | – | – | – |
 | **SONIC** | – | – | – |
+| **`wct_platforms`** | – | – | – |
 
 The same in the arena **WCT Quad, version 3** (`--arena quad`):
 
@@ -719,6 +738,7 @@ The same in the arena **WCT Quad, version 3** (`--arena quad`):
 | **Holosoma FastSAC** | – | – | – |
 | **PHP student** | – | – | – |
 | **SONIC** | – | – | – |
+| **`wct_platforms`** | – | – | – |
 
 ### Cerebellum match 6: cerebellum against cerebellum, arena WCT Quad
 
@@ -748,6 +768,35 @@ How the games of every pair ended:
 | `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 1 | 1 | 1 | 5 | 13.9 s |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
+
+### Cerebellum match 14: cerebellum against cerebellum, arena WCT Quad
+
+Round robin of `wct_platforms` and the two cerebellums trained before it, under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-26; 48 games. Each robot runs under its own cerebellum. Records: [`records/platforms_vs_cerebellums`](records/platforms_vs_cerebellums).
+
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+3.0 s** | 8 of 16 (50 %) | 23.2 s | 8 of 16 (50 %) | 26.2 s | +0 | 0 |
+| 2 | **`wct_platforms`** | Fixed rules (the reference brain) | **-1.4 s** | 8 of 16 (50 %) | 24.8 s | 8 of 16 (50 %) | 23.4 s | +0 | 0 |
+| 3 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **-1.6 s** | 9 of 16 (56 %) | 25.5 s | 7 of 16 (44 %) | 23.9 s | +0 | 1 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_platforms` against `wct_moves_robust_s2` | 4 : 3 | 204 s : 182 s | `wct_platforms` | +2.7 s | 0.50 |
+| `wct_moves_robust_s2` against `wct_walls_clean_s4` | 4 : 3 | 200 s : 205 s | `wct_moves_robust_s2` | -0.6 s | 0.75 |
+| `wct_walls_clean_s4` against `wct_platforms` | 5 : 4 | 215 s : 171 s | `wct_walls_clean_s4` | +5.4 s | 0.25 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
+|---|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | `wct_platforms` | 8 | 4 | 4 | 0 | 0 | 21.4 s |
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 4 | 4 | 0 | 0 | 25.0 s |
+| `wct_platforms` | `wct_walls_clean_s4` | 8 | 3 | 5 | 0 | 0 | 26.8 s |
+| `wct_platforms` | `wct_moves_robust_s2` | 8 | 4 | 3 | 0 | 1 | 22.8 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 5 | 3 | 0 | 0 | 25.6 s |
+| `wct_moves_robust_s2` | `wct_platforms` | 8 | 4 | 4 | 0 | 0 | 25.5 s |
 
 ### Cerebellum match 5: cerebellum against cerebellum, arena WCT 8 m Quad
 
@@ -1157,6 +1206,7 @@ There an athlete who touches the floor beyond the line loses the chase, and only
 | Cerebellum match 11 (cerebellums) | WCT 7 Quad, 2026 | 48 | 16 | 8 | 2 | 6 of 14 |
 | Cerebellum match 12 (cerebellums) | WCT Meetup 13, 2016 | 48 | 26 | 38 | 20 | 8 of 20 |
 | Cerebellum match 13 (cerebellums) | Chainstore, 2015 | 48 | 12 | 14 | 8 | 18 of 27 |
+| Cerebellum match 14 (cerebellums) | WCT Quad | 48 | 45 | 44 | 22 | 13 of 24 |
 
 <!-- end of tables -->
 

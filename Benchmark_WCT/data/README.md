@@ -5,6 +5,7 @@
 | `wct_moves_robust_s2/` | the policy of [`../policy`](../policy), which played match 1 | `moves-robust-s2` (the default) |
 | `wct_walls_clean_s4/` | the policy of [`../policies/wct_walls_clean_s4`](../policies/wct_walls_clean_s4), which played match 2 | `walls-clean-s4` |
 | `released_policy/` | Super Visual Mimic's own policy | `released` |
+| `wct_platforms/` | the policy of [`../policies/wct_platforms`](../policies/wct_platforms), measured in World Chase Tag's eight arenas | `platforms` |
 
 The files directly in a folder are the measurements in version 3 of the 12 m WCT Quad (`--arena quad`), in which
 matches 1 and 2 were played. Below each folder, `quad12/` holds the same four files for version 4, where a game is
@@ -20,6 +21,10 @@ run-ups, and `routes`, the summary a planner uses. `doors.json` (from `humanoid/
 itself made from anywhere, 24 trials each; a game uses only those with at least 90 % success and at most 5 % falls.
 `game_rules_vs_rules_*.json` are 64 games of the fixed rules on both sides, both robots under this cerebellum, without
 and with walls: the baseline on the same seeds, and the cerebellum's own line on the leaderboard.
+
+`wct_platforms/` also holds `crossings.json` and `crossings_reference.json`, 200 trials on each of 23 platform sides of the 12 m Quad for that
+policy and for `moves-robust-s2`; `crossings_<name>.json`, the same for five other cerebellums; and `chases.json` and `chases_reference.json`, 540 games of the fixed rules under each from other starts
+([`training/evaluate_crossings.py`](../training/evaluate_crossings.py)).
 
 ## Blacklist Flight Club, 2018
 
