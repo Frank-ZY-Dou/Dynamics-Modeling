@@ -67,6 +67,7 @@ sys.path[:0] = [str(ROOT / "humanoid"), str(HERE)]
 # name -> its file in arena/, with the boundary walls
 ARENAS = {"quad12": "wct_quad_v4_walls", "quad8": "wct_quad8_walls", "wct2021": "wct_2021_walls", "wct2017": "wct_2017_walls",
           "wct2016": "wct_2016_walls", "kabaddi": "kabaddi_court_walls", "khokho": "khokho_court_walls",
+          "flight2018": "flight2018_walls",
           "wct2026": "wct_2026_walls",
           "meetup13": "wct_meetup13_walls",
           "wct2015": "wct_2015_walls",
@@ -327,6 +328,7 @@ def main():
                         "12 m arena, version 4; quad8 is its 8 m arena, wct2021 the garden arena of its Backyard Flight Club of "
                         "2021, wct2017 the arena of World Chase Tag 2 of 2017, wct2016 the arena of its first championship of "
                         "2016, "
+                        "flight2018 the Blacklist Flight Club of 2018, "
                         "wct2026 the 12 m Quad as it stood at the championship of 2026, "
                         "meetup13 the same gym at Meetup 13 of 2016, "
                         "wct2015 the parkour gym of Ultimate Tag at The Chainstore of 2015, "

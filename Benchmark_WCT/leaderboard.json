@@ -31,6 +31,12 @@
    "what": "the garden arena of World Chase Tag's Backyard Flight Club of 2021: 13.0 x 11.6 m, the 12 m Quad's kit in a layout of its own: two square tables, two towers with a sloping board between them, platforms in cages of tubes, a high beam with a ladder of rails, a row of beams along the hedge. Bars and struts between the structures close ways that an athlete steps through; the floor left to a walking robot is one long way round",
    "source": "no drawing is public: measured from World Chase Tag's 4K video of the event ([BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80)), 748 readings in 23 frames, boards good to 2 to 3 cm; two frames kept out of the fit are foretold to 2.6 and 5.9 cm; see [`arena/make_wct2021.py`](arena/make_wct2021.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2021](docs/REFERENCES.md#wct2021))"
   },
+  "flight2018": {
+   "name": "Blacklist Flight Club, 2018",
+   "file": "flight2018_walls",
+   "what": "the course in Noisy-le-Grand, about 8.35 x 8.25 m, with two decks, a central T, a second T with a sloping arm and a short bridge",
+   "source": "256 readings from [World Chase Tag](docs/REFERENCES.md#flight2018wct) and [BlackList Parkour](docs/REFERENCES.md#flight2018tv). The two held-out frames have median misses of 12.1 and 8.3 px. The [scale](arena/measure/flight2018.md) assumes a 2.44 m board."
+  },
   "wct2017": {
    "name": "WCT 2 arena, 2017",
    "file": "wct_2017_walls",
