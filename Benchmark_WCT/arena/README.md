@@ -11,7 +11,7 @@ and each file says where its numbers come from.
 | WCT 7 Quad, 2026 | `wct_2026.xml`, `wct_2026_walls.xml` | the same arena as it stood at the world championship of June 2026, 12.1 x 12.0 m inside its bank, measured from the broadcast |
 | WCT 8 m Quad | `wct_quad8.xml`, `wct_quad8_walls.xml` | World Chase Tag's small arena, the Compact Quad, 8.1 x 8.1 m, a ring of structures |
 | WCT Backyard, 2021 | `wct_2021.xml`, `wct_2021_walls.xml` | the garden arena of World Chase Tag's Backyard Flight Club, 13.0 x 11.6 m, the 12 m Quad's kit in a layout of its own, measured from the event's 4K video |
-| Blacklist Flight Club, 2018 | `flight2018.xml`, `flight2018_walls.xml` | two decks, a straight T and a sloping T in a shopping centre in Noisy-le-Grand, about 8.35 x 8.25 m |
+| Blacklist Flight Club, 2018 | `flight2018.xml`, `flight2018_walls.xml` | the arena of World Chase Tag's event in a shopping centre in Noisy-le-Grand near Paris, 7.1 x 7.2 m, measured from two recordings, one from the side and one from above |
 | WCT 2 arena, 2017 | `wct_2017.xml`, `wct_2017_walls.xml` | the arena of World Chase Tag's second championship (York Hall, London), 12.4 x 12.4 m, measured from its match videos |
 | WCT arena, 2016 | `wct_2016.xml`, `wct_2016_walls.xml` | the arena of the first Chase Tag championship (Trinity Buoy Wharf, London), 13.5 x 13.0 m, measured from its videos with World Chase Tag's own plan as the guide |
 | WCT Meetup 13, 2016 | `wct_meetup13.xml`, `wct_meetup13_walls.xml` | the arena of World Chase Tag's Meetup 13 (The Chainstore, London), 11.1 x 9.6 m, boxes joined by tubes, measured from the video of the day |
@@ -153,7 +153,7 @@ New are a plank from the east table to the Sled, a mast on that table, a rail an
 **For a robot that only walks** those two rails, 0.78 and 1.03 m high and read from three sides, decide: in version 4 the way to the east leads under the east tower, here it is closed.
 The floor that the chaser reaches is 27.9 m2 in one piece, against 42.5 m2: the middle, out between the T-shaped table and the west table to the west side, north round the
 Tilted Cube, under the west tower (1.66 m) to the floor between the towers. The north-east and the east, 12.0 m2, are closed to it, and the south, behind the front line,
-is three pieces. The bank is solid: it ends the floor. The evader starts at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/wct2026/doors.json`) none is sure enough for a game, under any of the three cerebellums that were measured first.
+is three pieces. The bank is solid: it ends the floor. The evader starts at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/wct2026/doors.json`) `platforms` makes four of 16 surely enough for a game, and no other of the eight cerebellums any.
 
 What was seen from one place only, or is estimated, is marked in the generator: the bank's width and height (0.38 m, good to 0.1), the legs at the front line's outer ends, the Bench's
 inner end, the ramp's support. Not modelled: the fittings, the prints on the sheets, what stands outside the bank. Whether the rails on the east tower stood there in other years
@@ -216,32 +216,43 @@ Of the crossings tried (`data/*/wct2021/doors.json`) `moves-robust-s2` makes one
 one of the two square tables from the west (22 of 24), and `walls-clean-s4` none; of the others they make four and two at
 least half the time.
 
-## Blacklist Flight Club (2018)
+## The Blacklist Flight Club (2018)
 
-![The two dark decks, central T and east rail frame seen from above the south-east corner](../media/arena_flight2018.jpg)
+`flight2018.xml` is the arena that World Chase Tag and BlackList Parkour put up in a shopping centre in Noisy-le-Grand near Paris in March 2018: two dark platforms at opposite
+ends of the floor, a T of two boards, a second T with a sloping arm and a beam behind it, a narrow beam, and three tube frames, the tallest 2.1 m high over two benches.
 
-The [two recordings](measure/flight2018.md) show the same layout from the side and above.
-The dark decks stand about 0.68 m above the floor. The sloping arm of the western T climbs
-from 1.44 m to 1.86 m. A separate beam behind it stands at 1.83 m. The chaser faces north
-in the west aisle and can reach all eight evader starts on foot.
+| file | what |
+|---|---|
+| `flight2018.xml` | the arena (`--arena flight2018`) |
+| `flight2018_walls.xml` | the same with transparent walls 1 m beyond the lines |
+| `make_flight2018.py` | writes both files from the fit's numbers; standard library only |
+| `verify_flight2018.py` | loads both files in MuJoCo and compares them with the fit, follows what carries what down to the floor, and checks the starts |
+| `measure/flight2018_readings.py`, `measure/flight2018_readings.fit.json` | the readings and the fit; [how it was measured](measure/flight2018.md) |
+| `measure/flight2018_second.json` | the second measurement |
 
-The [generator](make_flight2018.py) centres the floor on the rectangle fitted to the foot
-of the banners. The east boundary has only two readings. The 2.44 m beam used for scale
-is an assumption. The legs, braces and tube diameters are estimates. The banners, lighting
-and spectators are omitted. As elsewhere, the optional walls stand a metre outside the lines.
-
-From `Benchmark_WCT`, check the generated XML and the starts with the repository dependencies.
-The second check loads both models in MuJoCo, compares the 36 top corners and 12 rail
-endpoints with the fit and follows supporting contacts down to the floor. It also checks
-all eight starts. The coordinate tolerance tests the XML conversion only.
+**No drawing of it is public; it is measured from two recordings, and twice.** Zhengming Yu read 256 pixels in ten frames, four of World Chase Tag's
+[Volume 2](https://www.youtube.com/watch?v=7OFLmqmeDPQ) ([World Chase Tag, 2018d](../docs/REFERENCES.md#wct2018d)), filmed from beside the south-east corner, and six of a
+[television report](https://www.youtube.com/watch?v=Tjr6Ow0-TDg) that BlackList Parkour has online ([2018](../docs/REFERENCES.md#blacklist2018)), filmed from above. Before that was known the
+arena had been measured here from the first recording alone. The two agree but for their scale, and the arena file takes from each what it knows better.
+The red bands on the floor and the dark plate in their middle are the shopping centre's own, painted as the second measurement has them; the robots do not see paint.
 
 ```bash
-python -I -B arena/make_flight2018.py --check
-python arena/verify_flight2018.py
+python arena/measure/views.py arena/measure/flight2018_readings.py   # the fit again
+python -I -B arena/make_flight2018.py --check                        # the two files are what the generator writes
+python arena/verify_flight2018.py                                    # and they are what was measured
 ```
 
-The arena key is `flight2018`. All eight controllers have [single-robot measurements](../data/README.md#blacklist-flight-club-2018)
-in `data/<controller>/flight2018/`. None passed the crossing test on this layout.
+| how good | |
+|---|---|
+| the two measurements, made apart | with one scale for both, 31 corners and joints lie 6 cm apart in plan (median; 20 at most) and 3 cm in height (7 at most) |
+| four frames that the fit never saw | each point foretold from the frame's others: 3.4, 4.7, 2.8 and 4.8 cm (medians), 20 cm at worst |
+| the scale | the tubes' 48.3 mm, over 467 widths good to 1 %; the platforms, high boards and frames then come out at the heights of World Chase Tag's kit |
+
+**Left out**: three braces that run from the frames to the floor beside the line (`BRACES` in the generator builds them), the start plate, which stands outside the east line, the banners, the
+clamps and feet, the lights and the spectators. Athletes step over the braces. A robot that can only walk could not go round the arena with them: its floor would be pieces of 9.6, 6.4 and 2.8 m2.
+
+**For a robot that only walks** the floor is a ring of 20.5 m2 round the structures, with a short dead end on each side. The middle and the floor under the two high boards are closed by boards and
+rails at 0.5 to 1.2 m. The chaser starts in the east beside the line, where the event's start plate stood outside it, facing north; the evader at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/flight2018/doors.json`) none is sure enough for a game, under any of the eight cerebellums.
 
 ## The arena of World Chase Tag 2 (2017)
 
@@ -400,7 +411,7 @@ seams of the floor's tiles are fitted together, 107 more are placed with the cam
 
 **For a robot that only walks** every structure is something to go round, and the tubes and the rail close the ways between the boxes at 0.46 to 0.90 m. The floor is one piece of 68.0 m2,
 but its east (28 m2, with the chaser's start) and its west (39 m2) meet only beside the six-sided box, in two gaps of 0.76 and 0.74 m, each good to 3 cm: a chase is about who
-gets through them. The evader starts at one of eight places 4.5 to 11.3 m away on foot. Of the crossings tried (`data/*/meetup13/doors.json`) none is sure enough for a game, under any of the three cerebellums that were measured first.
+gets through them. The evader starts at one of eight places 4.5 to 11.3 m away on foot. Of the crossings tried (`data/*/meetup13/doors.json`) none is sure enough for a game, under any of the eight cerebellums.
 
 The bench beside the dark box, which makes one of the two gaps, stood there in all games of the video but one. The tyre is a ring of boxes whose hole is open. Seen from one place only, or estimated: the posts of the rig in the
 north above 2 m, the depth of the desk in the north-east, the height of the wall. Where the floor ends in the west and north nothing marked: it is taken to end at the first of the gym's machines.
@@ -429,7 +440,7 @@ camera places, four of them at a man's height on the floor, two on the gallery's
 | the scale | one length, the vault boxes of 1.22 m (4 ft); eight boards that should be as wide come out 1.20 to 1.28 m, a man on the cube 1.82 and 1.85 m tall. Good to 2 or 3 % |
 
 **For a robot that only walks** the floor is one piece of 121.9 m2: the open hall in the west and, through a gap 0.9 m wide, a loop of 17.6 m round the cube, the long block and the platform.
-No beam is high enough to walk under; bars, rails and decks between 0.35 and 1.33 m close the other ways. The evader starts at one of eight places 6 to 12 m away on foot. Of the crossings tried (`data/*/wct2015/doors.json`) none is sure enough for a game, under any of the three cerebellums that were measured first.
+No beam is high enough to walk under; bars, rails and decks between 0.35 and 1.33 m close the other ways. The evader starts at one of eight places 6 to 12 m away on foot. Of the crossings tried (`data/*/wct2015/doors.json`) none is sure enough for a game, under any of the eight cerebellums.
 
 The hall went on for 5 m to the east, where no way on foot leads and many rails could not be read: that part is left out. Seen from one place only, or estimated: the wall under the gallery, the
 stairs' slope and their single steps, the benches' height, the posts above 2 m, the closing board under the deck. The racks along the north wall and the space behind the desk are closed zones.

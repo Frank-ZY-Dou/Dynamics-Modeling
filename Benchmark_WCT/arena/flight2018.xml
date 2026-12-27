@@ -7,10 +7,13 @@
     <headlight ambient=".4 .4 .4" diffuse=".5 .5 .5" specular=".1 .1 .1" />
   </visual>
   <asset>
-    <material name="steel" rgba=".55 .56 .60 1" specular="0.1" />
-    <material name="beam" rgba=".12 .09 .16 1" specular="0.1" />
+    <material name="steel" rgba=".62 .63 .68 1" specular="0.1" />
+    <material name="beam" rgba=".13 .10 .17 1" specular="0.1" />
     <material name="deck" rgba=".07 .07 .10 1" specular="0.1" />
+    <material name="chat" rgba=".17 .25 .46 1" specular="0.1" />
     <material name="blue" rgba=".12 .33 .62 1" specular="0.1" />
+    <material name="red" rgba=".50 .23 .24 1" specular="0.1" />
+    <material name="mat" rgba=".10 .10 .12 1" specular="0.1" />
   </asset>
   <default>
     <geom friction="1.0 0.005 0.0001" condim="3" contype="1" conaffinity="1" solref="0.005 1" solimp="0.95 0.99 0.001" />
@@ -19,138 +22,155 @@
     <light name="overhead" pos="0 0 14" dir="0 0 -1" cutoff="80" castshadow="false" diffuse=".55 .55 .55" />
     <camera name="top" pos="0 0 16" fovy="40" />
     <camera name="persp" pos="10 -10 8" xyaxes="1 1 0 -10.4 10.4 28" fovy="45" />
-    <geom name="floor" type="plane" size="15 15 .1" rgba=".86 .81 .74 1" />
-    <!-- LOOSE banner boundary. EST standard lines and optional walls one metre beyond. -->
-    <geom name="line_north" type="box" size="4.1996 0.025 0.001" pos="0 4.12555 0.001" material="blue" group="2" contype="0" conaffinity="0" />
-    <geom name="line_south" type="box" size="4.1996 0.025 0.001" pos="0 -4.12555 0.001" material="blue" group="2" contype="0" conaffinity="0" />
-    <geom name="line_east" type="box" size="0.025 4.15055 0.001" pos="4.1746 0 0.001" material="blue" group="2" contype="0" conaffinity="0" />
-    <geom name="line_west" type="box" size="0.025 4.15055 0.001" pos="-4.1746 0 0.001" material="blue" group="2" contype="0" conaffinity="0" />
-    <body name="equipment" pos="1.5497 -1.3125 0">
+    <geom name="floor" type="plane" size="15 15 .1" rgba=".84 .82 .84 1" />
+    <geom name="paint_band_0" type="box" size="2.065 0.145 0.0005" pos="0.76164 0.83772 0.0005" euler="0 0 136.5" material="red" group="2" contype="0" conaffinity="0" />
+    <geom name="paint_band_1" type="box" size="2.065 0.145 0.0005" pos="-1.95272 0.76664 0.0005" euler="0 0 226.5" material="red" group="2" contype="0" conaffinity="0" />
+    <geom name="paint_band_2" type="box" size="2.065 0.145 0.0005" pos="-1.88164 -1.94772 0.0005" euler="0 0 316.5" material="red" group="2" contype="0" conaffinity="0" />
+    <geom name="paint_band_3" type="box" size="2.065 0.145 0.0005" pos="0.83272 -1.87664 0.0005" euler="0 0 406.5" material="red" group="2" contype="0" conaffinity="0" />
+    <geom name="paint_way_east" type="box" size="0.59982 0.145 0.0005" pos="2.96018 -0.455 0.0005" euler="0 0 0" material="red" group="2" contype="0" conaffinity="0" />
+    <geom name="paint_way_west" type="box" size="0.03982 0.145 0.0005" pos="-3.52018 -0.655 0.0005" euler="0 0 0" material="red" group="2" contype="0" conaffinity="0" />
+    <geom name="paint_way_north" type="box" size="0.61982 0.145 0.0005" pos="-0.61 2.98518 0.0005" euler="0 0 90" material="red" group="2" contype="0" conaffinity="0" />
+    <geom name="paint_way_south" type="box" size="0.06482 0.145 0.0005" pos="-0.51 -3.54018 0.0005" euler="0 0 90" material="red" group="2" contype="0" conaffinity="0" />
+    <geom name="paint_plate" type="box" size="0.23 0.23 0.0005" pos="-0.48 -0.555 0.0005" euler="0 0 46.5" material="mat" group="2" contype="0" conaffinity="0" />
+    <!-- SECOND foot of the banners. EST standard lines and optional walls one metre beyond. -->
+    <geom name="line_north" type="box" size="3.585 0.025 0.001" pos="0 3.605 0.001" material="blue" group="2" contype="0" conaffinity="0" />
+    <geom name="line_south" type="box" size="3.585 0.025 0.001" pos="0 -3.605 0.001" material="blue" group="2" contype="0" conaffinity="0" />
+    <geom name="line_east" type="box" size="0.025 3.63 0.001" pos="3.56 0 0.001" material="blue" group="2" contype="0" conaffinity="0" />
+    <geom name="line_west" type="box" size="0.025 3.63 0.001" pos="-3.56 0 0.001" material="blue" group="2" contype="0" conaffinity="0" />
+    <body name="equipment" pos="1.14 -1.355 0">
       <!-- FIT level boards. The eastern beam also has feet in J and M. EST thickness, rims and inset legs. -->
-      <geom name="spine" type="box" pos="0 0 1.0964" size="0.17925 1.22 0.009" material="beam" euler="0 0 0" />
-      <geom name="spine_rim_w" type="capsule" material="steel" size="0.024" fromto="-0.15525 -1.196 1.0634 -0.15525 1.196 1.0634" />
-      <geom name="spine_sw" type="capsule" material="steel" size="0.024" fromto="-0.15525 -1.196 0.024 -0.15525 -1.196 1.0634" />
-      <geom name="spine_nw" type="capsule" material="steel" size="0.024" fromto="-0.15525 1.196 0.024 -0.15525 1.196 1.0634" />
-      <geom name="spine_rim_e" type="capsule" material="steel" size="0.024" fromto="0.15525 -1.196 1.0634 0.15525 1.196 1.0634" />
-      <geom name="spine_se" type="capsule" material="steel" size="0.024" fromto="0.15525 -1.196 0.024 0.15525 -1.196 1.0634" />
-      <geom name="spine_ne" type="capsule" material="steel" size="0.024" fromto="0.15525 1.196 0.024 0.15525 1.196 1.0634" />
-      <geom name="spine_rim_s" type="capsule" material="steel" size="0.024" fromto="-0.15525 -1.196 1.0634 0.15525 -1.196 1.0634" />
-      <geom name="spine_rim_n" type="capsule" material="steel" size="0.024" fromto="-0.15525 1.196 1.0634 0.15525 1.196 1.0634" />
-      <geom name="cross" type="box" pos="-1.002 -0.0623 1.1575" size="0.8363 0.1641 0.009" material="beam" euler="0 0 0" />
-      <geom name="cross_rim_w" type="capsule" material="steel" size="0.024" fromto="-1.8143 -0.2024 1.1245 -1.8143 0.0778 1.1245" />
-      <geom name="cross_sw" type="capsule" material="steel" size="0.024" fromto="-1.8143 -0.2024 0.024 -1.8143 -0.2024 1.1245" />
-      <geom name="cross_nw" type="capsule" material="steel" size="0.024" fromto="-1.8143 0.0778 0.024 -1.8143 0.0778 1.1245" />
-      <geom name="cross_rim_e" type="capsule" material="steel" size="0.024" fromto="-0.1897 -0.2024 1.1245 -0.1897 0.0778 1.1245" />
-      <geom name="cross_rim_s" type="capsule" material="steel" size="0.024" fromto="-1.8143 -0.2024 1.1245 -0.1897 -0.2024 1.1245" />
-      <geom name="cross_rim_n" type="capsule" material="steel" size="0.024" fromto="-1.8143 0.0778 1.1245 -0.1897 0.0778 1.1245" />
-      <geom name="east" type="box" pos="1.8282 0.0914 1.0767" size="0.1569 1.2301 0.009" material="beam" euler="0 0 0" />
-      <geom name="east_rim_w" type="capsule" material="steel" size="0.024" fromto="1.6953 -1.1147 1.0437 1.6953 1.2975 1.0437" />
-      <geom name="east_sw" type="capsule" material="steel" size="0.024" fromto="1.6953 -1.1147 0.024 1.6953 -1.1147 1.0437" />
-      <geom name="east_nw" type="capsule" material="steel" size="0.024" fromto="1.6953 1.2975 0.024 1.6953 1.2975 1.0437" />
-      <geom name="east_rim_e" type="capsule" material="steel" size="0.024" fromto="1.9611 -1.1147 1.0437 1.9611 1.2975 1.0437" />
-      <geom name="east_se" type="capsule" material="steel" size="0.024" fromto="1.9611 -1.1147 0.024 1.9611 -1.1147 1.0437" />
-      <geom name="east_ne" type="capsule" material="steel" size="0.024" fromto="1.9611 1.2975 0.024 1.9611 1.2975 1.0437" />
-      <geom name="east_rim_s" type="capsule" material="steel" size="0.024" fromto="1.6953 -1.1147 1.0437 1.9611 -1.1147 1.0437" />
-      <geom name="east_rim_n" type="capsule" material="steel" size="0.024" fromto="1.6953 1.2975 1.0437 1.9611 1.2975 1.0437" />
-      <geom name="north" type="box" pos="0.8217 3.6678 0.6776" size="1.06575 0.6757 0.009" material="deck" euler="0 0 0" />
-      <geom name="north_rim_w" type="capsule" material="steel" size="0.024" fromto="-0.22005 3.0161 0.6446 -0.22005 4.3195 0.6446" />
-      <geom name="north_sw" type="capsule" material="steel" size="0.024" fromto="-0.22005 3.0161 0.024 -0.22005 3.0161 0.6446" />
-      <geom name="north_nw" type="capsule" material="steel" size="0.024" fromto="-0.22005 4.3195 0.024 -0.22005 4.3195 0.6446" />
-      <geom name="north_rim_e" type="capsule" material="steel" size="0.024" fromto="1.86345 3.0161 0.6446 1.86345 4.3195 0.6446" />
-      <geom name="north_se" type="capsule" material="steel" size="0.024" fromto="1.86345 3.0161 0.024 1.86345 3.0161 0.6446" />
-      <geom name="north_ne" type="capsule" material="steel" size="0.024" fromto="1.86345 4.3195 0.024 1.86345 4.3195 0.6446" />
-      <geom name="north_rim_s" type="capsule" material="steel" size="0.024" fromto="-0.22005 3.0161 0.6446 1.86345 3.0161 0.6446" />
-      <geom name="north_rim_n" type="capsule" material="steel" size="0.024" fromto="-0.22005 4.3195 0.6446 1.86345 4.3195 0.6446" />
-      <geom name="south" type="box" pos="-2.9085 -0.6252 0.6746" size="1.0628 0.69875 0.009" material="deck" euler="0 0 0" />
-      <geom name="south_rim_w" type="capsule" material="steel" size="0.024" fromto="-3.9473 -1.29995 0.6416 -3.9473 0.04955 0.6416" />
-      <geom name="south_sw" type="capsule" material="steel" size="0.024" fromto="-3.9473 -1.29995 0.024 -3.9473 -1.29995 0.6416" />
-      <geom name="south_nw" type="capsule" material="steel" size="0.024" fromto="-3.9473 0.04955 0.024 -3.9473 0.04955 0.6416" />
-      <geom name="south_rim_e" type="capsule" material="steel" size="0.024" fromto="-1.8697 -1.29995 0.6416 -1.8697 0.04955 0.6416" />
-      <geom name="south_se" type="capsule" material="steel" size="0.024" fromto="-1.8697 -1.29995 0.024 -1.8697 -1.29995 0.6416" />
-      <geom name="south_ne" type="capsule" material="steel" size="0.024" fromto="-1.8697 0.04955 0.024 -1.8697 0.04955 0.6416" />
-      <geom name="south_rim_s" type="capsule" material="steel" size="0.024" fromto="-3.9473 -1.29995 0.6416 -1.8697 -1.29995 0.6416" />
-      <geom name="south_rim_n" type="capsule" material="steel" size="0.024" fromto="-3.9473 0.04955 0.6416 -1.8697 0.04955 0.6416" />
-      <geom name="west" type="box" pos="-3.28 2.2109 1.8526" size="1.21075 0.1809 0.009" material="beam" euler="0 0 0" />
-      <geom name="west_rim_w" type="capsule" material="steel" size="0.024" fromto="-4.46675 2.054 1.8196 -4.46675 2.3678 1.8196" />
-      <geom name="west_sw" type="capsule" material="steel" size="0.024" fromto="-4.46675 2.054 0.024 -4.46675 2.054 1.8196" />
-      <geom name="west_nw" type="capsule" material="steel" size="0.024" fromto="-4.46675 2.3678 0.024 -4.46675 2.3678 1.8196" />
-      <geom name="west_rim_e" type="capsule" material="steel" size="0.024" fromto="-2.09325 2.054 1.8196 -2.09325 2.3678 1.8196" />
-      <geom name="west_se" type="capsule" material="steel" size="0.024" fromto="-2.09325 2.054 0.024 -2.09325 2.054 1.8196" />
-      <geom name="west_ne" type="capsule" material="steel" size="0.024" fromto="-2.09325 2.3678 0.024 -2.09325 2.3678 1.8196" />
-      <geom name="west_rim_s" type="capsule" material="steel" size="0.024" fromto="-4.46675 2.054 1.8196 -2.09325 2.054 1.8196" />
-      <geom name="west_rim_n" type="capsule" material="steel" size="0.024" fromto="-4.46675 2.3678 1.8196 -2.09325 2.3678 1.8196" />
-      <geom name="bridge" type="box" pos="0.7172 2.1132 1.4514" size="0.1615 0.68485 0.009" material="beam" euler="0 0 0" />
-      <geom name="bridge_rim_w" type="capsule" material="steel" size="0.024" fromto="0.5797 1.45235 1.4184 0.5797 2.77405 1.4184" />
-      <geom name="bridge_sw" type="capsule" material="steel" size="0.024" fromto="0.5797 1.45235 0.024 0.5797 1.45235 1.4184" />
-      <geom name="bridge_nw" type="capsule" material="steel" size="0.024" fromto="0.5797 2.77405 0.024 0.5797 2.77405 1.4184" />
-      <geom name="bridge_rim_e" type="capsule" material="steel" size="0.024" fromto="0.8547 1.45235 1.4184 0.8547 2.77405 1.4184" />
-      <geom name="bridge_se" type="capsule" material="steel" size="0.024" fromto="0.8547 1.45235 0.024 0.8547 1.45235 1.4184" />
-      <geom name="bridge_ne" type="capsule" material="steel" size="0.024" fromto="0.8547 2.77405 0.024 0.8547 2.77405 1.4184" />
-      <geom name="bridge_rim_s" type="capsule" material="steel" size="0.024" fromto="0.5797 1.45235 1.4184 0.8547 1.45235 1.4184" />
-      <geom name="bridge_rim_n" type="capsule" material="steel" size="0.024" fromto="0.5797 2.77405 1.4184 0.8547 2.77405 1.4184" />
-      <geom name="rear" type="box" pos="-3.3001 4.3541 1.8227" size="1.25125 0.1888 0.009" material="beam" euler="0 0 0" />
-      <geom name="rear_rim_w" type="capsule" material="steel" size="0.024" fromto="-4.52735 4.1893 1.7897 -4.52735 4.5189 1.7897" />
-      <geom name="rear_sw" type="capsule" material="steel" size="0.024" fromto="-4.52735 4.1893 0.024 -4.52735 4.1893 1.7897" />
-      <geom name="rear_nw" type="capsule" material="steel" size="0.024" fromto="-4.52735 4.5189 0.024 -4.52735 4.5189 1.7897" />
-      <geom name="rear_rim_e" type="capsule" material="steel" size="0.024" fromto="-2.07285 4.1893 1.7897 -2.07285 4.5189 1.7897" />
-      <geom name="rear_se" type="capsule" material="steel" size="0.024" fromto="-2.07285 4.1893 0.024 -2.07285 4.1893 1.7897" />
-      <geom name="rear_ne" type="capsule" material="steel" size="0.024" fromto="-2.07285 4.5189 0.024 -2.07285 4.5189 1.7897" />
-      <geom name="rear_rim_s" type="capsule" material="steel" size="0.024" fromto="-4.52735 4.1893 1.7897 -2.07285 4.1893 1.7897" />
-      <geom name="rear_rim_n" type="capsule" material="steel" size="0.024" fromto="-4.52735 4.5189 1.7897 -2.07285 4.5189 1.7897" />
+      <geom name="spine" type="box" pos="0 0 0.9062" size="0.1484 1.01 0.009" material="beam" euler="0 0 0" />
+      <geom name="spine_rim_w" type="capsule" material="steel" size="0.024" fromto="-0.1244 -0.986 0.8732 -0.1244 0.986 0.8732" />
+      <geom name="spine_sw" type="capsule" material="steel" size="0.024" fromto="-0.1244 -0.986 0.024 -0.1244 -0.986 0.8732" />
+      <geom name="spine_nw" type="capsule" material="steel" size="0.024" fromto="-0.1244 0.986 0.024 -0.1244 0.986 0.8732" />
+      <geom name="spine_rim_e" type="capsule" material="steel" size="0.024" fromto="0.1244 -0.986 0.8732 0.1244 0.986 0.8732" />
+      <geom name="spine_se" type="capsule" material="steel" size="0.024" fromto="0.1244 -0.986 0.024 0.1244 -0.986 0.8732" />
+      <geom name="spine_ne" type="capsule" material="steel" size="0.024" fromto="0.1244 0.986 0.024 0.1244 0.986 0.8732" />
+      <geom name="spine_rim_s" type="capsule" material="steel" size="0.024" fromto="-0.1244 -0.986 0.8732 0.1244 -0.986 0.8732" />
+      <geom name="spine_rim_n" type="capsule" material="steel" size="0.024" fromto="-0.1244 0.986 0.8732 0.1244 0.986 0.8732" />
+      <geom name="cross" type="box" pos="-0.8295 -0.0515 0.9567" size="0.69235 0.13585 0.009" material="beam" euler="0 0 0" />
+      <geom name="cross_rim_w" type="capsule" material="steel" size="0.024" fromto="-1.49785 -0.16335 0.9237 -1.49785 0.06035 0.9237" />
+      <geom name="cross_rim_e" type="capsule" material="steel" size="0.024" fromto="-0.16115 -0.16335 0.9237 -0.16115 0.06035 0.9237" />
+      <geom name="cross_rim_s" type="capsule" material="steel" size="0.024" fromto="-1.49785 -0.16335 0.9237 -0.16115 -0.16335 0.9237" />
+      <geom name="cross_rim_n" type="capsule" material="steel" size="0.024" fromto="-1.49785 0.06035 0.9237 -0.16115 0.06035 0.9237" />
+      <geom name="east" type="box" pos="1.5135 0.0757 0.8898" size="0.12985 1.01835 0.009" material="beam" euler="0 0 0" />
+      <geom name="east_rim_w" type="capsule" material="steel" size="0.024" fromto="1.40765 -0.91865 0.8568 1.40765 1.07005 0.8568" />
+      <geom name="east_sw" type="capsule" material="steel" size="0.024" fromto="1.40765 -0.91865 0.024 1.40765 -0.91865 0.8568" />
+      <geom name="east_nw" type="capsule" material="steel" size="0.024" fromto="1.40765 1.07005 0.024 1.40765 1.07005 0.8568" />
+      <geom name="east_rim_e" type="capsule" material="steel" size="0.024" fromto="1.61935 -0.91865 0.8568 1.61935 1.07005 0.8568" />
+      <geom name="east_se" type="capsule" material="steel" size="0.024" fromto="1.61935 -0.91865 0.024 1.61935 -0.91865 0.8568" />
+      <geom name="east_ne" type="capsule" material="steel" size="0.024" fromto="1.61935 1.07005 0.024 1.61935 1.07005 0.8568" />
+      <geom name="east_rim_s" type="capsule" material="steel" size="0.024" fromto="1.40765 -0.91865 0.8568 1.61935 -0.91865 0.8568" />
+      <geom name="east_rim_n" type="capsule" material="steel" size="0.024" fromto="1.40765 1.07005 0.8568 1.61935 1.07005 0.8568" />
+      <geom name="north" type="box" pos="0.6803 3.0365 0.5594" size="0.8823 0.5594 0.009" material="deck" euler="0 0 0" />
+      <geom name="north_rim_w" type="capsule" material="steel" size="0.024" fromto="-0.178 2.5011 0.5264 -0.178 3.5719 0.5264" />
+      <geom name="north_sw" type="capsule" material="steel" size="0.024" fromto="-0.178 2.5011 0.024 -0.178 2.5011 0.5264" />
+      <geom name="north_nw" type="capsule" material="steel" size="0.024" fromto="-0.178 3.5719 0.024 -0.178 3.5719 0.5264" />
+      <geom name="north_rim_e" type="capsule" material="steel" size="0.024" fromto="1.5386 2.5011 0.5264 1.5386 3.5719 0.5264" />
+      <geom name="north_se" type="capsule" material="steel" size="0.024" fromto="1.5386 2.5011 0.024 1.5386 2.5011 0.5264" />
+      <geom name="north_ne" type="capsule" material="steel" size="0.024" fromto="1.5386 3.5719 0.024 1.5386 3.5719 0.5264" />
+      <geom name="north_rim_s" type="capsule" material="steel" size="0.024" fromto="-0.178 2.5011 0.5264 1.5386 2.5011 0.5264" />
+      <geom name="north_rim_n" type="capsule" material="steel" size="0.024" fromto="-0.178 3.5719 0.5264 1.5386 3.5719 0.5264" />
+      <geom name="south" type="box" pos="-2.4078 -0.5176 0.5569" size="0.87985 0.5785 0.009" material="chat" euler="0 0 0" />
+      <geom name="south_rim_w" type="capsule" material="steel" size="0.024" fromto="-3.26365 -1.0721 0.5239 -3.26365 0.0369 0.5239" />
+      <geom name="south_sw" type="capsule" material="steel" size="0.024" fromto="-3.26365 -1.0721 0.024 -3.26365 -1.0721 0.5239" />
+      <geom name="south_nw" type="capsule" material="steel" size="0.024" fromto="-3.26365 0.0369 0.024 -3.26365 0.0369 0.5239" />
+      <geom name="south_rim_e" type="capsule" material="steel" size="0.024" fromto="-1.55195 -1.0721 0.5239 -1.55195 0.0369 0.5239" />
+      <geom name="south_se" type="capsule" material="steel" size="0.024" fromto="-1.55195 -1.0721 0.024 -1.55195 -1.0721 0.5239" />
+      <geom name="south_ne" type="capsule" material="steel" size="0.024" fromto="-1.55195 0.0369 0.024 -1.55195 0.0369 0.5239" />
+      <geom name="south_rim_s" type="capsule" material="steel" size="0.024" fromto="-3.26365 -1.0721 0.5239 -1.55195 -1.0721 0.5239" />
+      <geom name="south_rim_n" type="capsule" material="steel" size="0.024" fromto="-3.26365 0.0369 0.5239 -1.55195 0.0369 0.5239" />
+      <geom name="west" type="box" pos="-2.7154 1.8303 1.5322" size="1.00235 0.14975 0.009" material="beam" euler="0 0 0" />
+      <geom name="west_rim_w" type="capsule" material="steel" size="0.024" fromto="-3.69375 1.70455 1.4992 -3.69375 1.95605 1.4992" />
+      <geom name="west_sw" type="capsule" material="steel" size="0.024" fromto="-3.69375 1.70455 0.024 -3.69375 1.70455 1.4992" />
+      <geom name="west_nw" type="capsule" material="steel" size="0.024" fromto="-3.69375 1.95605 0.024 -3.69375 1.95605 1.4992" />
+      <geom name="west_rim_e" type="capsule" material="steel" size="0.024" fromto="-1.73705 1.70455 1.4992 -1.73705 1.95605 1.4992" />
+      <geom name="west_se" type="capsule" material="steel" size="0.024" fromto="-1.73705 1.70455 0.024 -1.73705 1.70455 1.4992" />
+      <geom name="west_ne" type="capsule" material="steel" size="0.024" fromto="-1.73705 1.95605 0.024 -1.73705 1.95605 1.4992" />
+      <geom name="west_rim_s" type="capsule" material="steel" size="0.024" fromto="-3.69375 1.70455 1.4992 -1.73705 1.70455 1.4992" />
+      <geom name="west_rim_n" type="capsule" material="steel" size="0.024" fromto="-3.69375 1.95605 1.4992 -1.73705 1.95605 1.4992" />
+      <geom name="bridge" type="box" pos="0.5938 1.7495 1.2" size="0.1337 0.56695 0.009" material="beam" euler="0 0 0" />
+      <geom name="bridge_rim_w" type="capsule" material="steel" size="0.024" fromto="0.4841 1.20655 1.167 0.4841 2.29245 1.167" />
+      <geom name="bridge_rim_e" type="capsule" material="steel" size="0.024" fromto="0.7035 1.20655 1.167 0.7035 2.29245 1.167" />
+      <geom name="bridge_rim_s" type="capsule" material="steel" size="0.024" fromto="0.4841 1.20655 1.167 0.7035 1.20655 1.167" />
+      <geom name="bridge_rim_n" type="capsule" material="steel" size="0.024" fromto="0.4841 2.29245 1.167 0.7035 2.29245 1.167" />
+      <geom name="rear" type="box" pos="-2.7321 3.6046 1.5074" size="1.0359 0.1563 0.009" material="beam" euler="0 0 0" />
+      <geom name="rear_rim_w" type="capsule" material="steel" size="0.024" fromto="-3.744 3.4723 1.4744 -3.744 3.7369 1.4744" />
+      <geom name="rear_sw" type="capsule" material="steel" size="0.024" fromto="-3.744 3.4723 0.024 -3.744 3.4723 1.4744" />
+      <geom name="rear_nw" type="capsule" material="steel" size="0.024" fromto="-3.744 3.7369 0.024 -3.744 3.7369 1.4744" />
+      <geom name="rear_rim_e" type="capsule" material="steel" size="0.024" fromto="-1.7202 3.4723 1.4744 -1.7202 3.7369 1.4744" />
+      <geom name="rear_se" type="capsule" material="steel" size="0.024" fromto="-1.7202 3.4723 0.024 -1.7202 3.4723 1.4744" />
+      <geom name="rear_ne" type="capsule" material="steel" size="0.024" fromto="-1.7202 3.7369 0.024 -1.7202 3.7369 1.4744" />
+      <geom name="rear_rim_s" type="capsule" material="steel" size="0.024" fromto="-3.744 3.4723 1.4744 -1.7202 3.4723 1.4744" />
+      <geom name="rear_rim_n" type="capsule" material="steel" size="0.024" fromto="-3.744 3.7369 1.4744 -1.7202 3.7369 1.4744" />
       <!-- FIT sloping arm. EST support tubes under its edges. -->
-      <geom name="ramp" type="box" pos="-2.74815 1.0549 1.64394" size="0.17995 0.83657 0.009" material="beam" euler="14.464 0 0" />
-      <geom name="ramp_w" type="capsule" material="steel" size="0.024" fromto="-2.9041 0.2426 1.4017 -2.9041 1.8627 1.8196" />
-      <geom name="ramp_heel_w" type="capsule" material="steel" size="0.024" fromto="-2.9041 0.2426 1.4017 -2.9041 0.3227 1.394" />
-      <geom name="ramp_head_w" type="capsule" material="steel" size="0.024" fromto="-2.9041 1.8627 1.8196 -2.9041 2.2109 1.8196" />
-      <geom name="ramp_e" type="capsule" material="steel" size="0.024" fromto="-2.5922 0.2426 1.4017 -2.5922 1.8627 1.8196" />
-      <geom name="ramp_heel_e" type="capsule" material="steel" size="0.024" fromto="-2.5922 0.2426 1.4017 -2.5922 0.3227 1.394" />
-      <geom name="ramp_head_e" type="capsule" material="steel" size="0.024" fromto="-2.5922 1.8627 1.8196 -2.5922 2.2109 1.8196" />
-      <!-- FIT rail joints. Back and front of the east frame share a height and width. EST connections and feet. -->
-      <geom name="chat_front" type="capsule" material="steel" size="0.024" fromto="-4.2093 -1.5129 2.2473 -1.8078 -1.5129 2.2473" />
-      <geom name="chat_back" type="capsule" material="steel" size="0.024" fromto="-4.2093 0.3227 1.394 -1.8078 0.3227 1.394" />
-      <geom name="chat_sw" type="capsule" material="steel" size="0.024" fromto="-4.2093 -1.5129 0.024 -4.2093 -1.5129 2.2473" />
-      <geom name="chat_nw" type="capsule" material="steel" size="0.024" fromto="-4.2093 0.3227 0.024 -4.2093 0.3227 1.394" />
-      <geom name="chat_w" type="capsule" material="steel" size="0.024" fromto="-4.2093 -1.5129 2.2473 -4.2093 0.3227 1.394" />
-      <geom name="chat_se" type="capsule" material="steel" size="0.024" fromto="-1.8078 -1.5129 0.024 -1.8078 -1.5129 2.2473" />
-      <geom name="chat_ne" type="capsule" material="steel" size="0.024" fromto="-1.8078 0.3227 0.024 -1.8078 0.3227 1.394" />
-      <geom name="chat_e" type="capsule" material="steel" size="0.024" fromto="-1.8078 -1.5129 2.2473 -1.8078 0.3227 1.394" />
-      <geom name="cage_front" type="capsule" material="steel" size="0.024" fromto="-0.2741 2.8894 1.4203 1.8488 2.8894 1.4203" />
-      <geom name="cage_back" type="capsule" material="steel" size="0.024" fromto="-0.2741 4.5815 2.1982 1.8488 4.5815 2.1982" />
-      <geom name="cage_sw" type="capsule" material="steel" size="0.024" fromto="-0.2741 2.8894 0.024 -0.2741 2.8894 1.4203" />
-      <geom name="cage_nw" type="capsule" material="steel" size="0.024" fromto="-0.2741 4.5815 0.024 -0.2741 4.5815 2.1982" />
-      <geom name="cage_w" type="capsule" material="steel" size="0.024" fromto="-0.2741 2.8894 1.4203 -0.2741 4.5815 2.1982" />
-      <geom name="cage_se" type="capsule" material="steel" size="0.024" fromto="1.8488 2.8894 0.024 1.8488 2.8894 1.4203" />
-      <geom name="cage_ne" type="capsule" material="steel" size="0.024" fromto="1.8488 4.5815 0.024 1.8488 4.5815 2.1982" />
-      <geom name="cage_e" type="capsule" material="steel" size="0.024" fromto="1.8488 2.8894 1.4203 1.8488 4.5815 2.1982" />
-      <geom name="high_front" type="capsule" material="steel" size="0.024" fromto="0.1287 -1.3711 2.5387 1.6937 -1.3711 2.5387" />
-      <geom name="high_back" type="capsule" material="steel" size="0.024" fromto="0.1287 1.3924 2.5387 1.6937 1.3924 2.5387" />
-      <geom name="high_sw" type="capsule" material="steel" size="0.024" fromto="0.1287 -1.3711 0.024 0.1287 -1.3711 2.5387" />
-      <geom name="high_nw" type="capsule" material="steel" size="0.024" fromto="0.1287 1.3924 0.024 0.1287 1.3924 2.5387" />
-      <geom name="high_w" type="capsule" material="steel" size="0.024" fromto="0.1287 -1.3711 2.5387 0.1287 1.3924 2.5387" />
-      <geom name="high_se" type="capsule" material="steel" size="0.024" fromto="1.6937 -1.3711 0.024 1.6937 -1.3711 2.5387" />
-      <geom name="high_ne" type="capsule" material="steel" size="0.024" fromto="1.6937 1.3924 0.024 1.6937 1.3924 2.5387" />
-      <geom name="high_e" type="capsule" material="steel" size="0.024" fromto="1.6937 -1.3711 2.5387 1.6937 1.3924 2.5387" />
-      <!-- EST lateral bracing and connections visible in A and C. -->
-      <geom name="west_tie" type="capsule" material="steel" size="0.024" fromto="-4.46675 2.054 1.15 -2.09325 2.054 1.15" />
-      <geom name="rear_tie" type="capsule" material="steel" size="0.024" fromto="-4.52735 4.1893 0.86 -2.07285 4.1893 0.86" />
-      <geom name="west_to_rear_left" type="capsule" material="steel" size="0.024" fromto="-4.46675 2.3678 0.8 -4.52735 4.5189 0.8" />
-      <geom name="west_to_rear_right" type="capsule" material="steel" size="0.024" fromto="-2.09325 2.054 0.8 -2.07285 4.1893 0.8" />
-      <geom name="high_front_0" type="capsule" material="steel" size="0.024" fromto="0.1287 -1.3711 0.95 1.6937 -1.3711 0.95" />
-      <geom name="high_front_1" type="capsule" material="steel" size="0.024" fromto="0.1287 -1.3711 1.85 1.6937 -1.3711 1.85" />
-      <geom name="high_back_0" type="capsule" material="steel" size="0.024" fromto="0.1287 1.3924 0.95 1.6937 1.3924 0.95" />
-      <geom name="high_back_1" type="capsule" material="steel" size="0.024" fromto="0.1287 1.3924 1.85 1.6937 1.3924 1.85" />
-      <geom name="bridge_link" type="capsule" material="steel" size="0.024" fromto="0.1287 1.3924 1.4203 0.7172 1.45235 1.4203" />
-      <geom name="cage_tie" type="capsule" material="steel" size="0.024" fromto="-0.2741 4.5815 1.4203 1.8488 4.5815 1.4203" />
+      <geom name="ramp" type="box" pos="-2.27515 0.8737 1.35949" size="0.14895 0.6926 0.009" material="beam" euler="14.4646 0 0" />
+      <geom name="ramp_w" type="capsule" material="steel" size="0.024" fromto="-2.4001 0.2008 1.1532 -2.4001 1.5421 1.4992" />
+      <geom name="ramp_heel_w" type="capsule" material="steel" size="0.024" fromto="-2.4001 0.2008 1.1532 -2.4001 0.2671 1.154" />
+      <geom name="ramp_head_w" type="capsule" material="steel" size="0.024" fromto="-2.4001 1.5421 1.4992 -2.4001 1.8303 1.4992" />
+      <geom name="ramp_e" type="capsule" material="steel" size="0.024" fromto="-2.1502 0.2008 1.1532 -2.1502 1.5421 1.4992" />
+      <geom name="ramp_heel_e" type="capsule" material="steel" size="0.024" fromto="-2.1502 0.2008 1.1532 -2.1502 0.2671 1.154" />
+      <geom name="ramp_head_e" type="capsule" material="steel" size="0.024" fromto="-2.1502 1.5421 1.4992 -2.1502 1.8303 1.4992" />
+      <!-- FIT joints at the tops. SECOND heights of the rails between the posts. EST feet. -->
+      <geom name="high_sw" type="capsule" material="steel" size="0.024" fromto="0.1066 -1.1351 0.024 0.1066 -1.1351 2.1017" />
+      <geom name="high_nw" type="capsule" material="steel" size="0.024" fromto="0.1066 1.1528 0.024 0.1066 1.1528 2.1017" />
+      <geom name="high_se" type="capsule" material="steel" size="0.024" fromto="1.4022 -1.1351 0.024 1.4022 -1.1351 2.1017" />
+      <geom name="high_ne" type="capsule" material="steel" size="0.024" fromto="1.4022 1.1528 0.024 1.4022 1.1528 2.1017" />
+      <geom name="high_front" type="capsule" material="steel" size="0.024" fromto="0.1066 -1.1351 2.1017 1.4022 -1.1351 2.1017" />
+      <geom name="high_back" type="capsule" material="steel" size="0.024" fromto="0.1066 1.1528 2.1017 1.4022 1.1528 2.1017" />
+      <geom name="cage_sw" type="capsule" material="steel" size="0.024" fromto="-0.2269 2.392 0.024 -0.2269 2.392 1.1758" />
+      <geom name="cage_nw" type="capsule" material="steel" size="0.024" fromto="-0.2269 3.7928 0.024 -0.2269 3.7928 1.8198" />
+      <geom name="cage_se" type="capsule" material="steel" size="0.024" fromto="1.5306 2.392 0.024 1.5306 2.392 1.1758" />
+      <geom name="cage_ne" type="capsule" material="steel" size="0.024" fromto="1.5306 3.7928 0.024 1.5306 3.7928 1.8198" />
+      <geom name="cage_front" type="capsule" material="steel" size="0.024" fromto="-0.2269 2.392 1.1758 1.5306 2.392 1.1758" />
+      <geom name="cage_back" type="capsule" material="steel" size="0.024" fromto="-0.2269 3.7928 1.8198 1.5306 3.7928 1.8198" />
+      <geom name="chat_sw" type="capsule" material="steel" size="0.024" fromto="-3.4848 -1.2525 0.024 -3.4848 -1.2525 1.8605" />
+      <geom name="chat_nw" type="capsule" material="steel" size="0.024" fromto="-3.4848 0.2671 0.024 -3.4848 0.2671 1.154" />
+      <geom name="chat_se" type="capsule" material="steel" size="0.024" fromto="-1.4966 -1.2525 0.024 -1.4966 -1.2525 1.8605" />
+      <geom name="chat_ne" type="capsule" material="steel" size="0.024" fromto="-1.4966 0.2671 0.024 -1.4966 0.2671 1.154" />
+      <geom name="chat_front" type="capsule" material="steel" size="0.024" fromto="-3.4848 -1.2525 1.8605 -1.4966 -1.2525 1.8605" />
+      <geom name="chat_back" type="capsule" material="steel" size="0.024" fromto="-3.4848 0.2671 1.154 -1.4966 0.2671 1.154" />
+      <geom name="high_w" type="capsule" material="steel" size="0.024" fromto="0.1066 -1.1351 2.1017 0.1066 1.1528 2.1017" />
+      <geom name="chat_w" type="capsule" material="steel" size="0.024" fromto="-3.4848 -1.2525 1.8605 -3.4848 0.2671 1.154" />
+      <geom name="high_e" type="capsule" material="steel" size="0.024" fromto="1.4022 -1.1351 2.1017 1.4022 1.1528 2.1017" />
+      <geom name="chat_e" type="capsule" material="steel" size="0.024" fromto="-1.4966 -1.2525 1.8605 -1.4966 0.2671 1.154" />
+      <geom name="high_front_0" type="capsule" material="steel" size="0.024" fromto="0.1066 -1.1351 0.52 1.4022 -1.1351 0.52" />
+      <geom name="high_back_0" type="capsule" material="steel" size="0.024" fromto="0.1066 1.1528 0.45 1.4022 1.1528 0.45" />
+      <geom name="high_front_1" type="capsule" material="steel" size="0.024" fromto="0.1066 -1.1351 1.17 1.4022 -1.1351 1.17" />
+      <geom name="high_back_1" type="capsule" material="steel" size="0.024" fromto="0.1066 1.1528 1.18 1.4022 1.1528 1.18" />
+      <geom name="high_front_2" type="capsule" material="steel" size="0.024" fromto="0.1066 -1.1351 1.67 1.4022 -1.1351 1.67" />
+      <geom name="high_back_2" type="capsule" material="steel" size="0.024" fromto="0.1066 1.1528 1.64 1.4022 1.1528 1.64" />
+      <geom name="cage_e" type="capsule" material="steel" size="0.024" fromto="1.5306 2.392 1.1758 1.5306 3.7928 1.1758" />
+      <geom name="cage_back_0" type="capsule" material="steel" size="0.024" fromto="-0.2269 3.7928 0.87 1.5306 3.7928 0.87" />
+      <geom name="cage_back_1" type="capsule" material="steel" size="0.024" fromto="-0.2269 3.7928 1.32 1.5306 3.7928 1.32" />
+      <geom name="chat_low_w" type="capsule" material="steel" size="0.024" fromto="-3.4848 -1.2525 0.96 -3.4848 0.2671 0.96" />
+      <geom name="chat_low_n" type="capsule" material="steel" size="0.024" fromto="-3.4848 0.2671 0.93 -1.4966 0.2671 0.93" />
+      <geom name="chat_low_e" type="capsule" material="steel" size="0.024" fromto="-1.4966 -1.2525 0.9477 -1.4966 0.2671 0.9477" />
+      <geom name="bridge_under_w" type="capsule" material="steel" size="0.024" fromto="0.4841 1.1528 1.1558 0.4841 2.392 1.1558" />
+      <geom name="bridge_under_e" type="capsule" material="steel" size="0.024" fromto="0.7035 1.1528 1.1558 0.7035 2.392 1.1558" />
+      <!-- SECOND ties of the two high boards and the links between them. -->
+      <geom name="west_tie_w" type="capsule" material="steel" size="0.024" fromto="-3.69375 1.70455 0.72 -3.69375 1.95605 0.72" />
+      <geom name="west_tie_e" type="capsule" material="steel" size="0.024" fromto="-1.73705 1.70455 0.75 -1.73705 1.95605 0.75" />
+      <geom name="west_tie_n" type="capsule" material="steel" size="0.024" fromto="-3.69375 1.95605 0.79 -1.73705 1.95605 0.79" />
+      <geom name="rear_tie_w" type="capsule" material="steel" size="0.024" fromto="-3.744 3.4723 0.79 -3.744 3.7369 0.79" />
+      <geom name="rear_tie_n" type="capsule" material="steel" size="0.024" fromto="-3.744 3.7369 1.11 -1.7202 3.7369 1.11" />
+      <geom name="west_to_rear_0" type="capsule" material="steel" size="0.024" fromto="-3.69375 1.95605 0.65 -3.744 3.4723 0.65" />
+      <geom name="west_to_rear_1" type="capsule" material="steel" size="0.024" fromto="-3.69375 1.95605 1.04 -3.744 3.4723 1.04" />
+      <!-- SECOND narrow beam between the two high boards and the ARCADES frame, with the tubes that carry it. -->
+      <geom name="narrow" type="box" pos="-0.91 2.495 1.061" size="0.79 0.095 0.009" material="beam" euler="0 0 0" />
+      <geom name="narrow_s" type="capsule" material="steel" size="0.024" fromto="-1.7 2.424 1.028 -0.2269 2.424 1.028" />
+      <geom name="narrow_n" type="capsule" material="steel" size="0.024" fromto="-1.7 2.566 1.028 -0.12 2.566 1.028" />
+      <geom name="narrow_w" type="capsule" material="steel" size="0.024" fromto="-1.73705 1.95605 1.028 -1.7202 3.4723 1.028" />
     </body>
-    <!-- EST robot starts on free floor. -->
-    <site name="spawn_chaser" pos="-3.35 -2.65 0" size=".1" rgba="1 .2 .2 0" />
-    <site name="evader_start_0" pos="-1.5 0 0" size=".1" rgba=".1 .2 1 0" />
-    <site name="evader_start_1" pos="-0.5 0 0" size=".1" rgba=".1 .2 1 0" />
-    <site name="evader_start_2" pos="0.5 0.5 0" size=".1" rgba=".1 .2 1 0" />
-    <site name="evader_start_3" pos="0.5 1.5 0" size=".1" rgba=".1 .2 1 0" />
-    <site name="evader_start_4" pos="0.5 2.75 0" size=".1" rgba=".1 .2 1 0" />
-    <site name="evader_start_5" pos="0.75 -3.35 0" size=".1" rgba=".1 .2 1 0" />
-    <site name="evader_start_6" pos="3 -3.45 0" size=".1" rgba=".1 .2 1 0" />
-    <site name="evader_start_7" pos="-3.65 2.25 0" size=".1" rgba=".1 .2 1 0" />
+    <!-- The chaser starts where the event's start plate stands, just inside the line (SECOND).  EST evader starts, spread over the floor. -->
+    <site name="spawn_chaser" pos="3.15 0.35 0" size=".1" rgba="1 .2 .2 0" />
+    <site name="evader_start_0" pos="-2 -0.1 0" size=".1" rgba=".1 .2 1 0" />
+    <site name="evader_start_1" pos="-3.2 0.7 0" size=".1" rgba=".1 .2 1 0" />
+    <site name="evader_start_2" pos="0.3 2 0" size=".1" rgba=".1 .2 1 0" />
+    <site name="evader_start_3" pos="-0.9 -3.2 0" size=".1" rgba=".1 .2 1 0" />
+    <site name="evader_start_4" pos="-3.2 3.2 0" size=".1" rgba=".1 .2 1 0" />
+    <site name="evader_start_5" pos="2.6 3.2 0" size=".1" rgba=".1 .2 1 0" />
+    <site name="evader_start_6" pos="2.3 -3.25 0" size=".1" rgba=".1 .2 1 0" />
+    <site name="evader_start_7" pos="-3.2 -2.1 0" size=".1" rgba=".1 .2 1 0" />
   </worldbody>
 </mujoco>

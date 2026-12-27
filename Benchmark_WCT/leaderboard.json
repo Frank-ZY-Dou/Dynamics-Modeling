@@ -34,8 +34,8 @@
   "flight2018": {
    "name": "Blacklist Flight Club, 2018",
    "file": "flight2018_walls",
-   "what": "the course in Noisy-le-Grand, about 8.35 x 8.25 m, with two decks, a central T, a second T with a sloping arm and a short bridge",
-   "source": "256 readings from [World Chase Tag](docs/REFERENCES.md#flight2018wct) and [BlackList Parkour](docs/REFERENCES.md#flight2018tv). The two held-out frames have median misses of 12.1 and 8.3 px. The [scale](arena/measure/flight2018.md) assumes a 2.44 m board."
+   "what": "the arena of World Chase Tag's Blacklist Flight Club (Noisy-le-Grand near Paris, March 2018): 7.1 x 7.2 m with two dark platforms, two T-shaped structures, a narrow beam and three tube frames",
+   "source": "no drawing is public: measured from two recordings, World Chase Tag's from the side ([Volume 2](https://www.youtube.com/watch?v=7OFLmqmeDPQ)) and a television report from above ([BlackList Parkour](https://www.youtube.com/watch?v=Tjr6Ow0-TDg)), 256 readings in 10 frames; four frames kept out of the fit are foretold to 2.8 to 4.8 cm, and a second measurement made apart from it lies 6 cm away; see [`arena/measure/flight2018.md`](arena/measure/flight2018.md) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2018d](docs/REFERENCES.md#wct2018d); [BlackList Parkour, 2018](docs/REFERENCES.md#blacklist2018))"
   },
   "wct2017": {
    "name": "WCT 2 arena, 2017",
@@ -1086,6 +1086,34 @@
    "track": "global",
    "arena": "quad12",
    "clock": 1000
+  },
+  {
+   "brain": "qwen38",
+   "records": "records/clock1000/qwen38_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "qwen38-low",
+   "title": "Qwen3.8-27B, low effort",
+   "records": "records/clock1000/qwen38-low_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/qwen38-low_vs_rules"
+  },
+  {
+   "brain": "qwen38-off",
+   "title": "Qwen3.8-27B, no thinking",
+   "records": "records/clock1000/qwen38-off_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/qwen38-off_vs_rules"
   }
  ],
  "clocked_pairs": [
@@ -1123,6 +1151,30 @@
   },
   {
    "records": "records/clock1000/nemotron3_vs_nemotron3-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/qwen38-low_vs_qwen38-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/qwen38_vs_qwen38-low",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/qwen38_vs_qwen38-off",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12",
@@ -1335,12 +1387,24 @@
   "human_scale": "records/human_scale_fresh",
   "exam": [
    {
+    "brain": "astra",
+    "records": "records/exam_fresh/astra_vs_rules"
+   },
+   {
+    "brain": "gemma4",
+    "records": "records/exam_fresh/gemma4_vs_rules"
+   },
+   {
     "brain": "gptoss",
     "records": "records/exam_fresh/gptoss_vs_rules"
    },
    {
     "brain": "inkling2",
     "records": "records/exam_fresh/inkling2_vs_rules"
+   },
+   {
+    "brain": "ministral3",
+    "records": "records/exam_fresh/ministral3_vs_rules"
    },
    {
     "brain": "mpc",
@@ -1365,10 +1429,6 @@
    {
     "brain": "search",
     "records": "records/exam_fresh/search_vs_rules"
-   },
-   {
-    "brain": "astra",
-    "records": "records/exam_fresh/astra_vs_rules"
    }
   ]
  },

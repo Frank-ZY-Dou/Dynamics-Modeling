@@ -102,7 +102,7 @@ opponent there from the same starts, so the cards can be laid side by side. The 
   already.
 - **Mind the low end.** An evader that only stands still gets 42 for its run, because the chaser needs 12.7 s to reach it on average. The fixed
   rules get 28 and 72, the marks on the bars.
-- **Eight starts are few.** Cards that lie 10 or even 20 points apart are not settled: from [other starts](#how-the-board-is-checked) five open models scored 41 to 52
+- **Eight starts are few.** Cards that lie 10 or even 20 points apart are not settled: from [other starts](#how-the-board-is-checked) seven open models scored 41 to 52
   in place of 38 to 62. The exact test beside the matches says what is settled.
 
 ### The cerebellum's card
@@ -169,16 +169,16 @@ the same order:
 | `wct_walls_clean_s4` | 8.3 % | 18.2 % | 9.1 % | 17.4 % |
 | Super Visual Mimic's released policy | 0.3 % | -1.9 % | 0.9 % | -2.8 % |
 
-**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So the seven cerebellums of the league have met again, everyone against everyone, on 16 others in each of five of World Chase Tag's arenas, 3,360 games: from seed
+**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So the first seven cerebellums of the league have met again, everyone against everyone, on 16 others in each of five of World Chase Tag's arenas, 3,360 games: from seed
 1000 on the evader starts anywhere on the floor that has room, drawn by the seed (`--from-seed 1000`). The 46 differences that the exact test calls
 more than chance on the board are all there again. Of the 59 it does not, 36 keep their sign, as one would expect of chance. On the human scale
 in the 12 m Quad our first two cerebellums, 10.8 % and 5.7 % on the board's starts, are level on fresh ones, 6.7 % and 6.9 %: which of the two is
 better is open, whatever their ranks ([the tables](../LEADERBOARD.md#on-starts-that-the-board-does-not-use)).
 
-**And the brains.** Five of the models whose weights are open have taken the exam again from 16 such starts, 32 chases each. On the board's eight starts they scored 62, 59, 46,
-41 and 38, from the others 48, 52, 44, 46 and 41, where the fixed rules have 50: Qwen3.8-27B led the rules by 7.1 s and is 1.4 s behind them now. From the board's starts no gap to
-the rules is beyond chance; from the others Inkling 2 Mini (p = 0.025) and Nemotron 3 Nano (p = 0.002) are behind them. Eight starts against one opponent are too few to order
-brains; the table of who beats whom, with up to ten opponents each, carries more ([the table](../LEADERBOARD.md#the-brains-cards)).
+**And the brains.** The seven models whose weights are open have taken the exam again from 16 such starts, 32 chases each. On the board's eight starts they scored 62, 59, 56, 46, 45, 41 and 38,
+from the others 48, 52, 51, 44, 41, 46 and 41, where the fixed rules have 50: Qwen3.8-27B led the rules by 7.1 s and is 1.4 s behind them now. From the board's starts no gap to the rules is beyond
+chance; from the others Inkling 2 Mini (p = 0.025), Ministral 3 14B Reasoning (p = 0.002) and Nemotron 3 Nano (p = 0.002) are behind them. Eight starts against one opponent are too few to order
+brains; the table of who beats whom, with up to thirteen opponents each, carries more ([the table](../LEADERBOARD.md#the-brains-cards)).
 
 **Measured twice.** Both Qwen models were put on the human scale two times, by different people on different machines, with the same weights and settings. Qwen3.8-27B came to
 12.9 % (11.5 to 14.5) and 11.8 % (9.3 to 14.9), Qwen4-35B-A3B to 12.0 % (8.6 to 15.4) and 10.5 % (6.8 to 15.7). A score moves by a point or two from one
@@ -217,7 +217,7 @@ official ones. Game by game: [`records/strict.json`](../records/strict.json), wr
 
 - **Eight starts are few.** In the 8 m Quad the seeds 0 to 7 stand for 5 places, in version 3 of the 12 m Quad for 7; the others
   differ only in where the evader looks and in the noise of the policy. Intervals drawn over so few starts are rough. The cerebellums have been
-  checked on [other starts](#how-the-board-is-checked), of the brains only five with open weights and the MPC brain, and most of those starts lie so far from the chaser that nobody can gain much there ([what came of it](RESULTS.md)).
+  checked on [other starts](#how-the-board-is-checked), of the brains only the seven with open weights, GPT-6.3 Astra (Codex) and the three programs, and most of those starts lie so far from the chaser that nobody can gain much there ([what came of it](RESULTS.md)).
 - **A search is a rough instrument.** The language models were put on the human scale by 32 games each in place of 240, against speeds
   that depend on how their games went ([what a search can miss](../benchmark/README.md#the-human-scale)).
 - **The table of who beats whom has open cells.** Until a pair has met, the ratings of its brains rest on the opponents they share.

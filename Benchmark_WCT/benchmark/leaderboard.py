@@ -518,9 +518,9 @@ def human_scale_brains(entered, arenas, part):
         for e in (e for e in made["entrants"] if e["brain"] == m["brain"]):
             over = f"{e['over_rules']['points']:+.1f} ({e['over_rules']['interval'][0]:+.1f} to {e['over_rules']['interval'][1]:+.1f})"
             lines.append(f"| *{m['name']}, knows nothing of the game* | {part(e, 'both')} | {part(e, 'chaser')} | {part(e, 'evader')} | {over} | {sum(e['falls'].values())} | – |")
-    found = ("No brain is ahead of the fixed rules, or behind them, by more than chance." if not beyond else
-             "Beyond chance only: " + ", ".join(f"{entered['brains'][e['brain']]['name']} ({'ahead of' if e['over_rules']['points'] > 0 else 'behind'} the fixed rules)" for e in beyond) + ".")
-    return lines + ["", f"{found} {starts} starting positions are few, and the intervals are rough. Records, with every answer: [`{folder}`]({folder}).", ""]
+    found = ("No interval of a lead over the fixed rules leaves out zero." if not beyond else
+             "The interval of the lead leaves out zero only for " + ", ".join(f"{entered['brains'][e['brain']]['name']} ({'ahead of' if e['over_rules']['points'] > 0 else 'behind'} the fixed rules)" for e in beyond) + ".")
+    return lines + ["", f"{found} {starts} starting positions are few, and the intervals are rough: the exact test that decides matches could not call any of these leads more than chance. Records, with every answer: [`{folder}`]({folder}).", ""]
 
 
 def tables(entered):
@@ -620,6 +620,7 @@ def tables(entered):
                           + ", ".join(f"[`{m['records']}`]({m['records']})" for m in entered["marks"]) + "). Neither ever caught anybody."]
                 assert all(not next(r for r in rows_of(analyse.load([str(ROOT / m["records"])])) if r["brain"] == m["brain"])["caught"] for m in entered["marks"])
             lines += exam_elsewhere(entered) + on_the_thinking_clock(entered)
+            lines += exam_elsewhere(entered)
             lines.append("")
     lines.pop()
     lines += ["", "## Cerebellums", "",
@@ -705,6 +706,24 @@ def exam_elsewhere(entered):
              "| brain | overall there | chase | run | free longer than the rules by | p | overall in the exam | free longer than the rules by |", "|---|---|---|---|---|---|---|---|"]
     for c, b, _, more, p, before in sorted(made, key=lambda m: -m[3]):
         lines.append(f"| **{b['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {signed(more)} s | {p:.{3 if p < 0.1 else 2}f} | {b['overall']} | {signed(before)} s |")
+    return lines + ["", "Records: " + ", ".join(f"[`{e['records']}`]({e['records']})" for e in exams) + "."]
+
+
+def exam_elsewhere(entered):
+    """The exam from starts that the board does not use, for the brains that have taken it there too."""
+    exams, board = entered.get("fresh_starts", {}).get("exam", []), {c["name"]: c for c in cards(entered)}
+    if not exams:
+        return []
+    made = []
+    for e in exams:
+        fresh, old = scoring.load(ROOT / e["records"]), scoring.load(ROOT / board[e["brain"]]["records"])
+        made.append((scoring.card(scoring.profiles(fresh)[e["brain"]]), board[e["brain"]], *scoring.longer(fresh, e["brain"], "rules"), scoring.longer(old, e["brain"], "rules")[1]))
+    (starts,) = {m[2] for m in made}
+    lines = ["", "**From starts that the board does not use.** " + f"The same exam from {starts} starts that nobody can have prepared for (`--from-seed 1000`), {2 * starts} chases a brain, "
+             "for the brains whose weights are open: they can be asked again at no one's cost.", "",
+             "| brain | overall there | chase | run | free longer than the rules by | p | overall in the exam | free longer than the rules by |", "|---|---|---|---|---|---|---|---|"]
+    for c, b, _, more, p, before in sorted(made, key=lambda m: -m[3]):
+        lines.append(f"| **{b['title']}** | **{c['overall']}** | {c['chase']} | {c['run']} | {signed(more)} s | {p:.2f} | {b['overall']} | {signed(before)} s |")
     return lines + ["", "Records: " + ", ".join(f"[`{e['records']}`]({e['records']})" for e in exams) + "."]
 
 

@@ -1,0 +1,125 @@
+{
+ "label": "g26_gemma4_vs_rules_seed1013",
+ "field": "wct",
+ "track": "global",
+ "index": 26,
+ "chaser": "gemma4",
+ "evader": "rules",
+ "seed": 1013,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+ "brain": {
+  "chaser": "gemma4",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {
+  "chaser": {
+   "model": "gemma-4-26B-A4B-it",
+   "effort": "thinking",
+   "answered": 31,
+   "not_answered": 0,
+   "seconds": 1391.1,
+   "median_seconds": 33.21,
+   "usage": {
+    "input_tokens": 89818,
+    "output_tokens": 65364,
+    "thinking_tokens": 64689
+   }
+  }
+ },
+ "summary": {
+  "seed": 1013,
+  "players": {
+   "chaser": "gemma4",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -0.5,
+   5.0
+  ],
+  "outcome": "tag",
+  "seconds": 15.4,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -1.68,
+    5.61,
+    0.76
+   ],
+   "evader": [
+    -2.04,
+    5.84,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [
+    "mt_W_foot_n",
+    "mt_W_leg_nw"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.7,
+   "evader": 0.97
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 1393.49,
+   "evader": 2.32
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.01
+ }
+}

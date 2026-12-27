@@ -336,7 +336,8 @@ def lay_lawn(x0, x1, y0, y1, seed=2021, blades=14000):
 # the wall, the fence and the outposts of the RoboMaster Battlefield
 OWN_COLOUR = ("painted", "banner", "block", "clear", "rim", "metal", "frame")
 # Arenas whose files give every part the colour that it has in the video, and the colour of their floor
-COLOURED = {"wct_2026": (0.62, 0.62, 0.64), "wct_2015": (0.155, 0.152, 0.150), "wct_meetup13": (0.046, 0.055, 0.060)}
+COLOURED = {"wct_2026": (0.62, 0.62, 0.64), "wct_2015": (0.155, 0.152, 0.150), "wct_meetup13": (0.046, 0.055, 0.060),
+            "flight2018": (0.66, 0.63, 0.66)}
 
 
 def own_floor(field):

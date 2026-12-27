@@ -88,6 +88,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="apk2023"></a>American Parkour (2023) 'World Chase Tag Americas Offers New 8 Meter Quad', 24 July. Available at: [americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/).<br><sub>Used for the drawing of the 8 m Quad.</sub>
 
+<a id="blacklist2018"></a>BlackList Parkour (2018) *LCI : Le jeu du chat version sport extrême BLACKLIST PARKOUR WORLD CHASE TAG* [Video] 20 March. Available at: [youtube.com/watch?v=Tjr6Ow0-TDg](https://www.youtube.com/watch?v=Tjr6Ow0-TDg).<br><sub>Used for the Blacklist Flight Club of 2018, from above.</sub>
+
 <a id="khokho2024"></a>Kho Kho World Cup India 2025 (2024) *World Cup Rule Book*. Available at: [khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf).<br><sub>Used for the kho-kho field.</sub>
 
 <a id="lappset"></a>Lappset (no date) *Lappset Parkour Solutions*. Available at: [premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (Accessed: 22 December 2026).<br><sub>Used for the parkour park.</sub>
@@ -108,15 +110,13 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="wct2017c"></a>World Chase Tag (2017c) *WCT 2 - Best Chase Compilation* [Video] 30 July. Available at: [youtube.com/watch?v=JQD8VCk1YMY](https://www.youtube.com/watch?v=JQD8VCk1YMY).<br><sub>Used for the arena of 2017.</sub>
 
-<a id="flight2018tv"></a>BlackList Parkour (2018) *LCI – Le jeu du chat version sport extrême* [Video] 20 March. Available at [youtube.com/watch?v=Tjr6Ow0-TDg](https://www.youtube.com/watch?v=Tjr6Ow0-TDg).<br><sub>Blacklist Flight Club, overhead view. Fit at 67.5, 69.0, 71.5, 72.3, 74.0 and 76.0 s. Checks at 73.0 and 68.2 s.</sub>
-
-<a id="flight2018wct"></a>World Chase Tag (2018) *WCT - The Blacklist Flight Club - Volume 2* [Video] 23 March. Available at [youtube.com/watch?v=7OFLmqmeDPQ](https://www.youtube.com/watch?v=7OFLmqmeDPQ).<br><sub>Blacklist Flight Club, low view. Fit at 4.5, 7.5, 15.5 and 151.5 s. Checks at 62.5 and 38.5 s. [Readings and method](../arena/measure/flight2018.md).</sub>
-
 <a id="wct2018a"></a>World Chase Tag (2018a) *WCT 2 - Match 2 - Blacklist v Super Hunters* [Video] 17 February. Available at: [youtube.com/watch?v=B7enw5abAxQ](https://www.youtube.com/watch?v=B7enw5abAxQ).<br><sub>Used for the arena of 2017.</sub>
 
 <a id="wct2018b"></a>World Chase Tag (2018b) *WCT 2 - Match 3 - UGen v Fluidity* [Video] 29 March. Available at: [youtube.com/watch?v=NNWmfR43i_A](https://www.youtube.com/watch?v=NNWmfR43i_A).<br><sub>Used for the arena of 2017.</sub>
 
 <a id="wct2018c"></a>World Chase Tag (2018c) *WCT 2 - Match 4 - Super Hunters v PK Monsters* [Video] 26 August. Available at: [youtube.com/watch?v=D28gAjgfK3s](https://www.youtube.com/watch?v=D28gAjgfK3s).<br><sub>Used for the arena of 2017.</sub>
+
+<a id="wct2018d"></a>World Chase Tag (2018d) *WCT - The Blacklist Flight Club - Volume 2* [Video] 23 March. Available at: [youtube.com/watch?v=7OFLmqmeDPQ](https://www.youtube.com/watch?v=7OFLmqmeDPQ).<br><sub>Used for the Blacklist Flight Club of 2018, from the side.</sub>
 
 <a id="wct2020"></a>World Chase Tag (2020) *WCT 4 - Best Chase Competition* [Video] 8 January. Available at: [youtube.com/watch?v=DYREcoSsHkc](https://www.youtube.com/watch?v=DYREcoSsHkc).<br><sub>Used for the 12 m Quad.</sub>
 

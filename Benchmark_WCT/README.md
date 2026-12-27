@@ -103,7 +103,7 @@ lasts 30 s at most. The human scale sets both abilities between somebody who nev
 | Super Visual Mimic's released policy ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) | **0 % (-1 to 1)** | 5 % | 29.3 s | 15 % | 11.6 s |
 
 Swap the brain on the same robot and it moves a little: GPT-6.3 Astra (Codex), the best so far, takes it to 17.4 % (13.5 to 21.4) where the fixed rules reach 11.1 % (9.6 to 12.6).
-It is the one language model ahead of them by more than chance, and two programs are too, the Map-based MPC brain (16.9 %) and the MPC brain (13.7 %): [brains on the human scale](LEADERBOARD.md#brains-on-the-human-scale).
+Of the language models it leads them the most, and two programs lead them too, the Map-based MPC brain (16.9 %) and the MPC brain (13.7 %); with four starts none of these leads is proven: [brains on the human scale](LEADERBOARD.md#brains-on-the-human-scale).
 
 <p align="center">
   <a href="LEADERBOARD.md#the-brains-cards"><img src="media/cards.webp" width="880" alt="The brains' cards: for each its overall score and its scores for chase, run, thinking speed, valid answers and staying on its feet"></a>
@@ -114,7 +114,7 @@ It is the one language model ahead of them by more than chance, and two programs
 </p>
 <p align="center"><sub>The same exam for the cerebellums, under one brain: 16 chases against Moves-robust S2. Moves-robust S2 and Walls-clean S4 were trained for it, the others run as their makers released them. <a href="LEADERBOARD.md#who-beats-whom-cerebellum-against-cerebellum">Everyone against everyone, in five arenas</a>.</sub></p>
 
-**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)), Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), GPT-6.3 Astra, GPT-6.2 Sol and GPT-6.1 Terra through the Codex client ([OpenAI, 2026c](docs/REFERENCES.md#openai2026c), [2026b](docs/REFERENCES.md#openai2026b), [2026a](docs/REFERENCES.md#openai2026a)), and the open weights gpt-oss-20b ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)), Gemma 4 26B A4B ([Gemma Team, 2026](docs/REFERENCES.md#gemma2026)), Nemotron 3 Nano 30B A3B ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)), Inkling 2 Mini ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)) and Ministral 3 14B Reasoning ([Liu, A.H. et al., 2026](docs/REFERENCES.md#liu2026ministral)). GPT-6.2 Sol (Codex), GPT-6.1 Terra (Codex) and Ministral 3 14B Reasoning are not on the human scale yet. Three programs without a language model play too: the fixed rules, a planner that solves the pursuit game on the floor map ([both](benchmark/README.md)), and the MPC brain, which plans with a critic learned from games ([`examples/mpc_brain.py`](examples/mpc_brain.py)).
+**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)), Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), GPT-6.3 Astra, GPT-6.2 Sol and GPT-6.1 Terra through the Codex client ([OpenAI, 2026c](docs/REFERENCES.md#openai2026c), [2026b](docs/REFERENCES.md#openai2026b), [2026a](docs/REFERENCES.md#openai2026a)), and the open weights gpt-oss-20b ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)), Gemma 4 26B A4B ([Gemma Team, 2026](docs/REFERENCES.md#gemma2026)), Nemotron 3 Nano 30B A3B ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)), Inkling 2 Mini ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)) and Ministral 3 14B Reasoning ([Liu, A.H. et al., 2026](docs/REFERENCES.md#liu2026ministral)). GPT-6.2 Sol (Codex) and GPT-6.1 Terra (Codex) are not on the human scale yet. Three programs without a language model play too: the fixed rules, a planner that solves the pursuit game on the floor map ([both](benchmark/README.md)), and the MPC brain, which plans with a critic learned from games ([`examples/mpc_brain.py`](examples/mpc_brain.py)).
 
 Every match, every entry's source and the numbers behind them are in
 [`LEADERBOARD.md`](LEADERBOARD.md); what the results mean, and what limits them, in [`docs/RESULTS.md`](docs/RESULTS.md).
@@ -161,17 +161,18 @@ An entry stays on the board as long as its records replay, and puts its author a
 ## Arenas
 
 <p align="center">
-  <img src="media/arena_quad12.jpg" width="214" alt="The 12 m arena of World Chase Tag in a sports hall">
-  <img src="media/arena_wct2026.jpg" width="214" alt="The 12 m arena as it stood at the championship of 2026, on a white floor inside its bank">
-  <img src="media/arena_wct2021.jpg" width="214" alt="The garden arena of 2021 on a lawn">
-  <img src="media/arena_wct2017.jpg" width="214" alt="The arena of 2017 on a dark stage">
-  <img src="media/arena_wct2016.jpg" width="214" alt="The arena of 2016">
-  <img src="media/arena_quad8.jpg" width="214" alt="World Chase Tag's 8 m arena">
-  <img src="media/arena_meetup13.jpg" width="214" alt="The arena of Meetup 13 of 2016: boxes with orange corners joined by tubes">
-  <img src="media/arena_wct2015.jpg" width="214" alt="The gym of 2015: boxes, blocks, stairs and decks">
+  <img src="media/arena_quad12.jpg" width="288" alt="The 12 m arena of World Chase Tag in a sports hall">
+  <img src="media/arena_wct2026.jpg" width="288" alt="The 12 m arena as it stood at the championship of 2026, on a white floor inside its bank">
+  <img src="media/arena_wct2021.jpg" width="288" alt="The garden arena of 2021 on a lawn">
+  <img src="media/arena_flight2018.jpg" width="288" alt="The Blacklist Flight Club of 2018: boards and two platforms in frames of tubes">
+  <img src="media/arena_wct2017.jpg" width="288" alt="The arena of 2017 on a dark stage">
+  <img src="media/arena_wct2016.jpg" width="288" alt="The arena of 2016">
+  <img src="media/arena_quad8.jpg" width="288" alt="World Chase Tag's 8 m arena">
+  <img src="media/arena_meetup13.jpg" width="288" alt="The arena of Meetup 13 of 2016: boxes with orange corners joined by tubes">
+  <img src="media/arena_wct2015.jpg" width="288" alt="The gym of 2015: boxes, blocks, stairs and decks">
 </p>
 
-World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `wct2017`, `wct2016`, `meetup13`, `wct2015`. Other grounds: `kabaddi`, `khokho`,
+World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `wct2017`, `wct2016`, `meetup13`, `wct2015`. Other grounds: `kabaddi`, `khokho`,
 `parkour`, `rmua2022`. What each one is, its size and its source: [`docs/ARENAS.md`](docs/ARENAS.md).
 
 ## Documentation
@@ -226,6 +227,8 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `wct2017`, `wct2
   `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)).
 - [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
   ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
+- [Zhengming Yu](https://github.com/Yzmblog): the Blacklist Flight Club arena of 2018, measured from two recordings
+  ([#14](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/14)).
 - [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)).
 - [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).
 

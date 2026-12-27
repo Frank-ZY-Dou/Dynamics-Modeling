@@ -87,11 +87,6 @@ SETTING = {
                   "start": "The chaser starts facing north in the south-west starting square and the evader on open floor.",
                   "ways": "The ways round the blocks narrow near the walls and pass on either side of a small central block.",
                   "span": "the field from -4.04 to 4.04 in x and from -2.24 to 2.24 in y"},
-    "flight2018": {"arena": "in the Blacklist Flight Club arena of 2018, about 8.35 by 8.25 m, with two large decks, "
-                            "two T-shaped structures and a high frame over the east beam",
-                   "start": "The chaser starts on the floor in the south-west, facing north. The evader starts on open floor.",
-                   "ways": "The central T stands between the decks. The western T has a sloping arm and a high beam behind it.",
-                   "span": "the arena from -4.175 to 4.175 in x and from -4.126 to 4.126 in y"},
     "wct_2017": {"arena": "in the arena of World Chase Tag 2 of 2017, 12.4 m square: beams, tables, two ramps and a caged "
                           "platform stand on its floor",
                  "start": "The chaser starts on the floor in front of the Starter Plate at the south edge; the evader starts on "
@@ -123,6 +118,13 @@ SETTING = {
                  "ways": "Nothing here is climbed or walked under: the way to a point leads round the parts. In the east "
                          "one long way runs round the light blocks and the platform.",
                  "span": "the hall from -10.4 to 10.4 in x and from -5.95 to 5.95 in y"},
+    "flight2018": {"arena": "in the Blacklist Flight Club arena of 2018, about 7.1 by 7.2 m, with two large decks, two "
+                            "T-shaped structures, a narrow beam and a high tube frame over two benches",
+                   "start": "The chaser starts on the floor in the east, beside the line, facing north; the evader starts on "
+                            "open floor.",
+                   "ways": "Nothing here is climbed or walked under: the floor that can be reached is a ring round the "
+                           "structures, with a short dead end on each of the four sides.",
+                   "span": "the arena from -3.56 to 3.56 in x and from -3.6 to 3.6 in y"},
     "wct_2021": {"arena": "in the garden arena of World Chase Tag's Backyard Flight Club of 2021, 13 m wide and 11.6 m long: "
                           "tables, beams, two towers and platforms in cages of tubes stand on its lawn",
                  "start": "The chaser starts on open lawn in the south; the evader starts on open lawn.",

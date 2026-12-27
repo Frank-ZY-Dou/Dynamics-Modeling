@@ -24,6 +24,7 @@ TITLES = {"wct_quad_walls": "WCT arena", "wct_quad": "WCT arena", "kabaddi_court
           "wct_quad_v4_walls": "WCT arena", "wct_quad_v4": "WCT arena", "wct_2017_walls": "WCT 2 arena, 2017", "wct_2017": "WCT 2 arena, 2017",
           "wct_2016_walls": "WCT arena, 2016", "wct_2016": "WCT arena, 2016", "wct_2021_walls": "WCT Backyard, 2021",
           "wct_2021": "WCT Backyard, 2021",
+          "flight2018_walls": "Blacklist Flight Club, 2018", "flight2018": "Blacklist Flight Club, 2018",
           "wct_2015_walls": "Chainstore, 2015", "wct_2015": "Chainstore, 2015",
           "wct_meetup13_walls": "Meetup 13, 2016", "wct_meetup13": "Meetup 13, 2016",
           "wct_2026_walls": "WCT 7 Quad, 2026", "wct_2026": "WCT 7 Quad, 2026", "rmua_2022_walls": "RoboMaster 2022 Battlefield", "rmua_2022": "RoboMaster 2022 Battlefield"}

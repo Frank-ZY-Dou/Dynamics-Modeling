@@ -2,49 +2,15 @@
  "routes": [
   {
    "move": "up",
-   "platform": "spine",
-   "side": "W",
-   "top": 1.105,
-   "gait": "run",
-   "distance": 0.9,
-   "success": 0.0,
-   "edge": [
-    1.3714999999999995,
-    -0.3925
-   ],
-   "heading": [
-    1.0,
-    0.0
-   ]
-  },
-  {
-   "move": "up",
-   "platform": "spine",
-   "side": "E",
-   "top": 1.105,
-   "gait": "run",
-   "distance": 0.9,
-   "success": 0.0,
-   "edge": [
-    1.7310000000000003,
-    -1.3125
-   ],
-   "heading": [
-    -1.0,
-    0.0
-   ]
-  },
-  {
-   "move": "up",
    "platform": "north",
    "side": "W",
-   "top": 0.687,
+   "top": 0.568,
    "gait": "run",
    "distance": 0.9,
    "success": 0.0,
    "edge": [
-    1.3013063555067828,
-    2.3553
+    0.9343304082939062,
+    1.6815000000000002
    ],
    "heading": [
     1.0,
@@ -55,13 +21,13 @@
    "move": "up",
    "platform": "south",
    "side": "E",
-   "top": 0.684,
+   "top": 0.566,
    "gait": "run",
    "distance": 0.9,
    "success": 0.0,
    "edge": [
-    -0.2995500000000002,
-    -1.9377
+    -0.3884000000000003,
+    -1.9422249999999999
    ],
    "heading": [
     -1.0,
@@ -72,13 +38,13 @@
    "move": "up",
    "platform": "south",
    "side": "S",
-   "top": 0.684,
+   "top": 0.566,
    "gait": "run",
    "distance": 0.9,
    "success": 0.0,
    "edge": [
-    -1.3588,
-    -2.6360000000000006
+    -1.2678,
+    -2.4549999999999996
    ],
    "heading": [
     0.0,
@@ -87,49 +53,15 @@
   },
   {
    "move": "over",
-   "platform": "spine",
-   "side": "W",
-   "top": 1.105,
-   "gait": "run",
-   "distance": 0.9,
-   "success": 0.0,
-   "edge": [
-    1.3714999999999995,
-    -0.3925
-   ],
-   "heading": [
-    1.0,
-    0.0
-   ]
-  },
-  {
-   "move": "over",
-   "platform": "spine",
-   "side": "E",
-   "top": 1.105,
-   "gait": "run",
-   "distance": 0.9,
-   "success": 0.0,
-   "edge": [
-    1.7310000000000003,
-    -1.3125
-   ],
-   "heading": [
-    -1.0,
-    0.0
-   ]
-  },
-  {
-   "move": "over",
    "platform": "north",
    "side": "W",
-   "top": 0.687,
+   "top": 0.568,
    "gait": "run",
    "distance": 0.9,
    "success": 0.0,
    "edge": [
-    1.3013063555067828,
-    2.3553
+    0.9343304082939062,
+    1.6815000000000002
    ],
    "heading": [
     1.0,
@@ -140,13 +72,13 @@
    "move": "over",
    "platform": "south",
    "side": "E",
-   "top": 0.684,
+   "top": 0.566,
    "gait": "run",
    "distance": 0.9,
    "success": 0.0,
    "edge": [
-    -0.2995500000000002,
-    -1.9377
+    -0.3884000000000003,
+    -1.9422249999999999
    ],
    "heading": [
     -1.0,
@@ -157,13 +89,13 @@
    "move": "over",
    "platform": "south",
    "side": "S",
-   "top": 0.684,
+   "top": 0.566,
    "gait": "run",
    "distance": 0.9,
    "success": 0.0,
    "edge": [
-    -1.3588,
-    -2.6360000000000006
+    -1.2678,
+    -2.4549999999999996
    ],
    "heading": [
     0.0,
@@ -172,46 +104,14 @@
   },
   {
    "move": "down",
-   "platform": "spine",
-   "side": "W",
-   "top": 1.105,
-   "gait": "run",
-   "success": 0.0,
-   "edge": [
-    1.3714999999999995,
-    -0.3925
-   ],
-   "heading": [
-    -1.0,
-    -0.0
-   ]
-  },
-  {
-   "move": "down",
-   "platform": "spine",
-   "side": "E",
-   "top": 1.105,
-   "gait": "run",
-   "success": 0.0,
-   "edge": [
-    1.7310000000000003,
-    -1.3125
-   ],
-   "heading": [
-    1.0,
-    -0.0
-   ]
-  },
-  {
-   "move": "down",
    "platform": "north",
    "side": "W",
-   "top": 0.687,
+   "top": 0.568,
    "gait": "walk",
    "success": 1.0,
    "edge": [
-    1.3013063555067828,
-    2.3553
+    0.9343304082939062,
+    1.6815000000000002
    ],
    "heading": [
     -1.0,
@@ -222,12 +122,12 @@
    "move": "down",
    "platform": "south",
    "side": "E",
-   "top": 0.684,
-   "gait": "walk",
-   "success": 1.0,
+   "top": 0.566,
+   "gait": "run",
+   "success": 0.0,
    "edge": [
-    -0.2995500000000002,
-    -1.9377
+    -0.3884000000000003,
+    -1.9422249999999999
    ],
    "heading": [
     1.0,
@@ -238,12 +138,12 @@
    "move": "down",
    "platform": "south",
    "side": "S",
-   "top": 0.684,
-   "gait": "run",
+   "top": 0.566,
+   "gait": "walk",
    "success": 1.0,
    "edge": [
-    -1.3588,
-    -2.6360000000000006
+    -1.2678,
+    -2.4549999999999996
    ],
    "heading": [
     -0.0,
@@ -256,23 +156,23 @@
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
@@ -280,29 +180,29 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7917917792493061,
+    "peak_z": 0.7917917792493057,
     "seconds": null
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
@@ -310,29 +210,29 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7917917792493061,
+    "peak_z": 0.7917917792493057,
     "seconds": null
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
@@ -340,29 +240,29 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7917917792493061,
+    "peak_z": 0.7917917792493057,
     "seconds": null
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
@@ -370,389 +270,29 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7917917792493061,
+    "peak_z": 0.7917917792493057,
     "seconds": null
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493062,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493062,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493062,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493062,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 1.7,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7925548046865609,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 1.7,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7925548046865609,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 1.7,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7925548046865609,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 1.7,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7925548046865609,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 2.1,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7925548064044922,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 2.1,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7925548064044922,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 2.1,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7925548064044922,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 2.1,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7925548064044922,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
@@ -760,29 +300,29 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7904127868063228,
+    "peak_z": 0.7904127868063223,
     "seconds": null
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
@@ -790,29 +330,29 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7904127868063228,
+    "peak_z": 0.7904127868063223,
     "seconds": null
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
@@ -820,29 +360,29 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7904127868063228,
+    "peak_z": 0.7904127868063223,
     "seconds": null
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
@@ -850,389 +390,269 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7904127868063228,
+    "peak_z": 0.7904127868063223,
     "seconds": null
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063193,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063193,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063193,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063193,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 1.7,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7907962854752308,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 1.7,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7907962854752308,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 1.7,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7907962854752308,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 1.7,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7907962854752308,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 2.1,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7907962854751597,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 2.1,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7907962854751597,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 2.1,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7907962854751597,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 2.1,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7907962854751597,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
+     "platform": "south",
      "side": "E",
-     "top": 1.105,
+     "top": 0.566,
      "heading": [
       -1.0,
       0.0
      ],
      "start": [
-      2.9210000000000003,
-      -1.3125
+      0.6915999999999998,
+      -1.9422249999999999
      ],
-     "run_up": 1.19,
+     "run_up": 1.08,
      "closed": false,
-     "headroom": 0.04,
+     "headroom": null,
      "edge": [
-      1.7310000000000003,
-      -1.3125
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 0,
+    "distance": 0.9,
+    "result": "blocked",
+    "success": false,
+    "peak_z": 0.7917917792493051,
+    "seconds": null
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 1,
+    "distance": 0.9,
+    "result": "blocked",
+    "success": false,
+    "peak_z": 0.7917917792493051,
+    "seconds": null
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 2,
+    "distance": 0.9,
+    "result": "blocked",
+    "success": false,
+    "peak_z": 0.7917917792493051,
+    "seconds": null
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 3,
+    "distance": 0.9,
+    "result": "blocked",
+    "success": false,
+    "peak_z": 0.7917917792493051,
+    "seconds": null
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 0,
+    "distance": 0.9,
+    "result": "blocked",
+    "success": false,
+    "peak_z": 0.790412786806324,
+    "seconds": null
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 1,
+    "distance": 0.9,
+    "result": "blocked",
+    "success": false,
+    "peak_z": 0.790412786806324,
+    "seconds": null
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 2,
+    "distance": 0.9,
+    "result": "blocked",
+    "success": false,
+    "peak_z": 0.790412786806324,
+    "seconds": null
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 3,
+    "distance": 0.9,
+    "result": "blocked",
+    "success": false,
+    "peak_z": 0.790412786806324,
+    "seconds": null
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "S",
+     "top": 0.566,
+     "heading": [
+      0.0,
+      1.0
+     ],
+     "start": [
+      -1.2678,
+      -3.3049999999999997
+     ],
+     "run_up": 0.85,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
@@ -1246,23 +666,23 @@
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
+     "platform": "south",
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      2.9210000000000003,
-      -1.3125
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
-     "headroom": 0.04,
+     "headroom": null,
      "edge": [
-      1.7310000000000003,
-      -1.3125
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
@@ -1276,23 +696,23 @@
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
+     "platform": "south",
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      2.9210000000000003,
-      -1.3125
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
-     "headroom": 0.04,
+     "headroom": null,
      "edge": [
-      1.7310000000000003,
-      -1.3125
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
@@ -1306,23 +726,23 @@
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
+     "platform": "south",
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      2.9210000000000003,
-      -1.3125
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
-     "headroom": 0.04,
+     "headroom": null,
      "edge": [
-      1.7310000000000003,
-      -1.3125
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
@@ -1336,23 +756,23 @@
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
+     "platform": "south",
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      2.9210000000000003,
-      -1.3125
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
-     "headroom": 0.04,
+     "headroom": null,
      "edge": [
-      1.7310000000000003,
-      -1.3125
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
@@ -1360,1057 +780,7 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7904127868063252,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063252,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063252,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063252,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493063,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493063,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493063,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493063,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493055,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493055,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493055,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493055,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063181,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063181,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063181,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063181,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063228,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063228,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063228,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063228,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493049,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493049,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493049,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493049,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493049,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493049,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493049,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493049,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.790412786806323,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.790412786806323,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.790412786806323,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.790412786806323,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063241,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063241,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063241,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 1.3,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063241,
+    "peak_z": 0.7904127868063214,
     "seconds": null
    },
    {
@@ -2418,171 +788,21 @@
     "way": {
      "platform": "south",
      "side": "S",
-     "top": 0.684,
+     "top": 0.566,
      "heading": [
       0.0,
       1.0
      ],
      "start": [
-      -1.3588,
-      -3.8260000000000005
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493058,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493058,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493058,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7917917792493058,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 0.9,
-    "result": "blocked",
-    "success": false,
-    "peak_z": 0.7904127868063163,
-    "seconds": null
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
@@ -2590,7 +810,7 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7904127868063163,
+    "peak_z": 0.7904127868063214,
     "seconds": null
    },
    {
@@ -2598,21 +818,21 @@
     "way": {
      "platform": "south",
      "side": "S",
-     "top": 0.684,
+     "top": 0.566,
      "heading": [
       0.0,
       1.0
      ],
      "start": [
-      -1.3588,
-      -3.8260000000000005
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -1.3588,
-      -2.6360000000000006
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
@@ -2620,7 +840,7 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7904127868063163,
+    "peak_z": 0.7904127868063214,
     "seconds": null
    },
    {
@@ -2628,21 +848,21 @@
     "way": {
      "platform": "south",
      "side": "S",
-     "top": 0.684,
+     "top": 0.566,
      "heading": [
       0.0,
       1.0
      ],
      "start": [
-      -1.3588,
-      -3.8260000000000005
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -1.3588,
-      -2.6360000000000006
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
@@ -2650,7 +870,7 @@
     "distance": 0.9,
     "result": "blocked",
     "success": false,
-    "peak_z": 0.7904127868063163,
+    "peak_z": 0.7904127868063214,
     "seconds": null
    }
   ],
@@ -2658,23 +878,23 @@
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
@@ -2682,29 +902,29 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7917917792493061,
-    "along": 0.8072666575484296
+    "peak_z": 0.7917917792493057,
+    "along": 0.7917116448258013
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
@@ -2712,29 +932,29 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7917917792493061,
-    "along": 0.8072666575484296
+    "peak_z": 0.7917917792493057,
+    "along": 0.7917116448258013
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
@@ -2742,29 +962,29 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7917917792493061,
-    "along": 0.8072666575484296
+    "peak_z": 0.7917917792493057,
+    "along": 0.7917116448258013
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
@@ -2772,389 +992,29 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7917917792493061,
-    "along": 0.8072666575484296
+    "peak_z": 0.7917917792493057,
+    "along": 0.7917116448258013
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493062,
-    "along": 1.2120388527807053
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493062,
-    "along": 1.2120388527807053
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493062,
-    "along": 1.2120388527807053
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493062,
-    "along": 1.2120388527807053
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 1.7,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7925548046865609,
-    "along": 1.6066276474564718
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 1.7,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7925548046865609,
-    "along": 1.6066276474564718
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 1.7,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7925548046865609,
-    "along": 1.6066276474564718
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 1.7,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7925548046865609,
-    "along": 1.6066276474564718
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 2.1,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7925548064044922,
-    "along": 2.0039568649240467
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 2.1,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7925548064044922,
-    "along": 2.0039568649240467
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 2.1,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7925548064044922,
-    "along": 2.0039568649240467
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 2.1,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7925548064044922,
-    "along": 2.0039568649240467
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
@@ -3162,29 +1022,29 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7904127868063228,
-    "along": 0.8043559424522516
+    "peak_z": 0.7904127868063223,
+    "along": 0.790768029421891
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
@@ -3192,29 +1052,29 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7904127868063228,
-    "along": 0.8043559424522516
+    "peak_z": 0.7904127868063223,
+    "along": 0.790768029421891
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
@@ -3222,29 +1082,29 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7904127868063228,
-    "along": 0.8043559424522516
+    "peak_z": 0.7904127868063223,
+    "along": 0.790768029421891
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
@@ -3252,389 +1112,269 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7904127868063228,
-    "along": 0.8043559424522516
+    "peak_z": 0.7904127868063223,
+    "along": 0.790768029421891
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063193,
-    "along": 1.2095581372203856
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063193,
-    "along": 1.2095581372203856
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063193,
-    "along": 1.2095581372203856
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063193,
-    "along": 1.2095581372203856
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 1.7,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7907962854752308,
-    "along": 1.6044024120176366
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 1.7,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7907962854752308,
-    "along": 1.6044024120176366
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 1.7,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7907962854752308,
-    "along": 1.6044024120176366
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 1.7,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7907962854752308,
-    "along": 1.6044024120176366
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 2.1,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7907962854751597,
-    "along": 2.0036916954987225
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 2.1,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7907962854751597,
-    "along": 2.0036916954987225
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 2.1,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7907962854751597,
-    "along": 2.0036916954987225
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 2.1,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7907962854751597,
-    "along": 2.0036916954987225
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
+     "platform": "south",
      "side": "E",
-     "top": 1.105,
+     "top": 0.566,
      "heading": [
       -1.0,
       0.0
      ],
      "start": [
-      2.9210000000000003,
-      -1.3125
+      0.6915999999999998,
+      -1.9422249999999999
      ],
-     "run_up": 1.19,
+     "run_up": 1.08,
      "closed": false,
-     "headroom": 0.04,
+     "headroom": null,
      "edge": [
-      1.7310000000000003,
-      -1.3125
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 0,
+    "distance": 0.9,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 0.7917917792493051,
+    "along": 0.7459450130371325
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 1,
+    "distance": 0.9,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 0.7917917792493051,
+    "along": 0.7459450130371325
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 2,
+    "distance": 0.9,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 0.7917917792493051,
+    "along": 0.7459450130371325
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 3,
+    "distance": 0.9,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 0.7917917792493051,
+    "along": 0.7459450130371325
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 0,
+    "distance": 0.9,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 0.790412786806324,
+    "along": 0.7438825661213664
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 1,
+    "distance": 0.9,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 0.790412786806324,
+    "along": 0.7438825661213664
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 2,
+    "distance": 0.9,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 0.790412786806324,
+    "along": 0.7438825661213664
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 3,
+    "distance": 0.9,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 0.790412786806324,
+    "along": 0.7438825661213664
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "S",
+     "top": 0.566,
+     "heading": [
+      0.0,
+      1.0
+     ],
+     "start": [
+      -1.2678,
+      -3.3049999999999997
+     ],
+     "run_up": 0.85,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
@@ -3643,28 +1383,28 @@
     "success": false,
     "result": "stopped",
     "peak_z": 0.791791779249305,
-    "along": 0.8108524419623258
+    "along": 0.7882763902917014
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
+     "platform": "south",
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      2.9210000000000003,
-      -1.3125
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
-     "headroom": 0.04,
+     "headroom": null,
      "edge": [
-      1.7310000000000003,
-      -1.3125
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
@@ -3673,28 +1413,28 @@
     "success": false,
     "result": "stopped",
     "peak_z": 0.791791779249305,
-    "along": 0.8108524419623258
+    "along": 0.7882763902917014
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
+     "platform": "south",
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      2.9210000000000003,
-      -1.3125
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
-     "headroom": 0.04,
+     "headroom": null,
      "edge": [
-      1.7310000000000003,
-      -1.3125
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
@@ -3703,28 +1443,28 @@
     "success": false,
     "result": "stopped",
     "peak_z": 0.791791779249305,
-    "along": 0.8108524419623258
+    "along": 0.7882763902917014
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
+     "platform": "south",
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      2.9210000000000003,
-      -1.3125
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
-     "headroom": 0.04,
+     "headroom": null,
      "edge": [
-      1.7310000000000003,
-      -1.3125
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
@@ -3733,1228 +1473,28 @@
     "success": false,
     "result": "stopped",
     "peak_z": 0.791791779249305,
-    "along": 0.8108524419623258
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063252,
-    "along": 0.807244931572318
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063252,
-    "along": 0.807244931572318
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063252,
-    "along": 0.807244931572318
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063252,
-    "along": 0.807244931572318
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493063,
-    "along": 0.7733921187107388
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493063,
-    "along": 0.7733921187107388
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493063,
-    "along": 0.7733921187107388
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493063,
-    "along": 0.7733921187107388
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493055,
-    "along": 1.1699701218660992
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493055,
-    "along": 1.1699701218660992
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493055,
-    "along": 1.1699701218660992
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493055,
-    "along": 1.1699701218660992
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063181,
-    "along": 0.7991182017245181
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063181,
-    "along": 0.7991182017245181
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063181,
-    "along": 0.7991182017245181
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063181,
-    "along": 0.7991182017245181
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063228,
-    "along": 1.1980492116281374
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063228,
-    "along": 1.1980492116281374
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063228,
-    "along": 1.1980492116281374
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063228,
-    "along": 1.1980492116281374
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493049,
-    "along": 0.7465034445884814
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493049,
-    "along": 0.7465034445884814
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493049,
-    "along": 0.7465034445884814
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493049,
-    "along": 0.7465034445884814
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493049,
-    "along": 1.1560975935169797
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493049,
-    "along": 1.1560975935169797
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493049,
-    "along": 1.1560975935169797
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493049,
-    "along": 1.1560975935169797
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.790412786806323,
-    "along": 0.7447953509810423
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.790412786806323,
-    "along": 0.7447953509810423
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.790412786806323,
-    "along": 0.7447953509810423
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.790412786806323,
-    "along": 0.7447953509810423
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063241,
-    "along": 1.151966513457427
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063241,
-    "along": 1.151966513457427
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063241,
-    "along": 1.151966513457427
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "E",
-     "top": 0.684,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      1.07045,
-      -1.9377
-     ],
-     "run_up": 1.37,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -0.2995500000000002,
-      -1.9377
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "distance": 1.3,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7904127868063241,
-    "along": 1.151966513457427
+    "along": 0.7882763902917014
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
      "side": "S",
-     "top": 0.684,
+     "top": 0.566,
      "heading": [
       0.0,
       1.0
      ],
      "start": [
-      -1.3588,
-      -3.8260000000000005
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493058,
-    "along": 0.7390022627968711
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493058,
-    "along": 0.7390022627968711
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493058,
-    "along": 0.7390022627968711
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "distance": 0.9,
-    "success": false,
-    "result": "stopped",
-    "peak_z": 0.7917917792493058,
-    "along": 0.7390022627968711
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
@@ -4962,29 +1502,29 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7904127868063163,
-    "along": 0.7851696889517847
+    "peak_z": 0.7904127868063214,
+    "along": 0.7900630139601419
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
      "side": "S",
-     "top": 0.684,
+     "top": 0.566,
      "heading": [
       0.0,
       1.0
      ],
      "start": [
-      -1.3588,
-      -3.8260000000000005
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -1.3588,
-      -2.6360000000000006
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
@@ -4992,29 +1532,29 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7904127868063163,
-    "along": 0.7851696889517847
+    "peak_z": 0.7904127868063214,
+    "along": 0.7900630139601419
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
      "side": "S",
-     "top": 0.684,
+     "top": 0.566,
      "heading": [
       0.0,
       1.0
      ],
      "start": [
-      -1.3588,
-      -3.8260000000000005
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -1.3588,
-      -2.6360000000000006
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
@@ -5022,29 +1562,29 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7904127868063163,
-    "along": 0.7851696889517847
+    "peak_z": 0.7904127868063214,
+    "along": 0.7900630139601419
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
      "side": "S",
-     "top": 0.684,
+     "top": 0.566,
      "heading": [
       0.0,
       1.0
      ],
      "start": [
-      -1.3588,
-      -3.8260000000000005
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.19,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -1.3588,
-      -2.6360000000000006
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
@@ -5052,1182 +1592,714 @@
     "distance": 0.9,
     "success": false,
     "result": "stopped",
-    "peak_z": 0.7904127868063163,
-    "along": 0.7851696889517847
+    "peak_z": 0.7904127868063214,
+    "along": 0.7900630139601419
    }
   ],
   "down": [
    {
     "arena": "arena/flight2018.xml",
     "way": {
-     "platform": "spine",
+     "platform": "north",
      "side": "W",
-     "top": 1.105,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.7185000000000004,
-      -0.3925
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 2.09,
+     "run_up": 1.19,
      "closed": false,
-     "headroom": 1.41,
+     "headroom": null,
      "edge": [
-      1.3714999999999995,
-      -0.3925
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
     "seed": 0,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.2316732934394945
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.2316732934394945
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.2316732934394945
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.2316732934394945
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.8209374979316989
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.8209374979316989
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.8209374979316989
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "W",
-     "top": 1.105,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.7185000000000004,
-      -0.3925
-     ],
-     "run_up": 2.09,
-     "closed": false,
-     "headroom": 1.41,
-     "edge": [
-      1.3714999999999995,
-      -0.3925
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.8209374979316989
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.6076228483168986
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.6076228483168986
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.6076228483168986
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.6076228483168986
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.8535731662630668
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.8535731662630668
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.8535731662630668
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "spine",
-     "side": "E",
-     "top": 1.105,
-     "heading": [
-      -1.0,
-      0.0
-     ],
-     "start": [
-      2.9210000000000003,
-      -1.3125
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": 0.04,
-     "edge": [
-      1.7310000000000003,
-      -1.3125
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.8912089653107516,
-    "along": 0.8535731662630668
+    "success": true,
+    "result": "done",
+    "peak_z": 1.360745456764801,
+    "along": 1.400909096806149,
+    "seconds": 2.38
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "north",
      "side": "W",
-     "top": 0.687,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.19869364449321725,
-      2.3553
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 1.5,
+     "run_up": 1.19,
      "closed": false,
      "headroom": null,
      "edge": [
-      1.3013063555067828,
-      2.3553
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "success": true,
-    "result": "done",
-    "peak_z": 1.478945456764799,
-    "along": 1.5803426086208787,
-    "seconds": 3.54
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "north",
-     "side": "W",
-     "top": 0.687,
-     "heading": [
-      1.0,
-      0.0
-     ],
-     "start": [
-      -0.19869364449321725,
-      2.3553
-     ],
-     "run_up": 1.5,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      1.3013063555067828,
-      2.3553
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
     "seed": 1,
     "success": true,
     "result": "done",
-    "peak_z": 1.478945456764799,
-    "along": 1.5803426086208787,
-    "seconds": 3.54
+    "peak_z": 1.360745456764801,
+    "along": 1.400909096806149,
+    "seconds": 2.38
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "north",
      "side": "W",
-     "top": 0.687,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.19869364449321725,
-      2.3553
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 1.5,
+     "run_up": 1.19,
      "closed": false,
      "headroom": null,
      "edge": [
-      1.3013063555067828,
-      2.3553
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
     "seed": 2,
     "success": true,
     "result": "done",
-    "peak_z": 1.478945456764799,
-    "along": 1.5803426086208787,
-    "seconds": 3.54
+    "peak_z": 1.360745456764801,
+    "along": 1.400909096806149,
+    "seconds": 2.38
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "north",
      "side": "W",
-     "top": 0.687,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.19869364449321725,
-      2.3553
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 1.5,
+     "run_up": 1.19,
      "closed": false,
      "headroom": null,
      "edge": [
-      1.3013063555067828,
-      2.3553
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "walk",
     "seed": 3,
     "success": true,
     "result": "done",
-    "peak_z": 1.478945456764799,
-    "along": 1.5803426086208787,
-    "seconds": 3.54
+    "peak_z": 1.360745456764801,
+    "along": 1.400909096806149,
+    "seconds": 2.38
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "north",
      "side": "W",
-     "top": 0.687,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.19869364449321725,
-      2.3553
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 1.5,
+     "run_up": 1.19,
      "closed": false,
      "headroom": null,
      "edge": [
-      1.3013063555067828,
-      2.3553
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
     "seed": 0,
     "success": false,
     "result": "fell",
-    "peak_z": 1.4770103047659633,
-    "along": 1.9467367517702698
+    "peak_z": 1.3588103047659625,
+    "along": 1.5243373135892717
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "north",
      "side": "W",
-     "top": 0.687,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.19869364449321725,
-      2.3553
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 1.5,
+     "run_up": 1.19,
      "closed": false,
      "headroom": null,
      "edge": [
-      1.3013063555067828,
-      2.3553
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
     "seed": 1,
     "success": false,
     "result": "fell",
-    "peak_z": 1.4770103047659633,
-    "along": 1.9467367517702698
+    "peak_z": 1.3588103047659625,
+    "along": 1.5243373135892717
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "north",
      "side": "W",
-     "top": 0.687,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.19869364449321725,
-      2.3553
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 1.5,
+     "run_up": 1.19,
      "closed": false,
      "headroom": null,
      "edge": [
-      1.3013063555067828,
-      2.3553
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
     "seed": 2,
     "success": false,
     "result": "fell",
-    "peak_z": 1.4770103047659633,
-    "along": 1.9467367517702698
+    "peak_z": 1.3588103047659625,
+    "along": 1.5243373135892717
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "north",
      "side": "W",
-     "top": 0.687,
+     "top": 0.568,
      "heading": [
       1.0,
       0.0
      ],
      "start": [
-      -0.19869364449321725,
-      2.3553
+      -0.2556695917060937,
+      1.6815000000000002
      ],
-     "run_up": 1.5,
+     "run_up": 1.19,
      "closed": false,
      "headroom": null,
      "edge": [
-      1.3013063555067828,
-      2.3553
+      0.9343304082939062,
+      1.6815000000000002
      ]
     },
     "gait": "run",
     "seed": 3,
     "success": false,
     "result": "fell",
-    "peak_z": 1.4770103047659633,
-    "along": 1.9467367517702698
+    "peak_z": 1.3588103047659625,
+    "along": 1.5243373135892717
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
      "side": "E",
-     "top": 0.684,
+     "top": 0.566,
      "heading": [
       -1.0,
       0.0
      ],
      "start": [
-      1.07045,
-      -1.9377
+      0.6915999999999998,
+      -1.9422249999999999
      ],
-     "run_up": 1.37,
+     "run_up": 1.08,
      "closed": false,
      "headroom": null,
      "edge": [
-      -0.2995500000000002,
-      -1.9377
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 0,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 1.3582454567647995,
+    "along": 0.7842909600227953
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 1,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 1.3582454567647995,
+    "along": 0.7842909600227953
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 2,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 1.3582454567647995,
+    "along": 0.7842909600227953
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "walk",
+    "seed": 3,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 1.3582454567647995,
+    "along": 0.7842909600227953
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 0,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 1.3577483593205357,
+    "along": 0.7864099741964092
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 1,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 1.3577483593205357,
+    "along": 0.7864099741964092
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 2,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 1.3577483593205357,
+    "along": 0.7864099741964092
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "E",
+     "top": 0.566,
+     "heading": [
+      -1.0,
+      0.0
+     ],
+     "start": [
+      0.6915999999999998,
+      -1.9422249999999999
+     ],
+     "run_up": 1.08,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -0.3884000000000003,
+      -1.9422249999999999
+     ]
+    },
+    "gait": "run",
+    "seed": 3,
+    "success": false,
+    "result": "stopped",
+    "peak_z": 1.3577483593205357,
+    "along": 0.7864099741964092
+   },
+   {
+    "arena": "arena/flight2018.xml",
+    "way": {
+     "platform": "south",
+     "side": "S",
+     "top": 0.566,
+     "heading": [
+      0.0,
+      1.0
+     ],
+     "start": [
+      -1.2678,
+      -3.3049999999999997
+     ],
+     "run_up": 0.85,
+     "closed": false,
+     "headroom": null,
+     "edge": [
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
     "seed": 0,
     "success": true,
     "result": "done",
-    "peak_z": 1.4759454567648005,
-    "along": 1.576039454702104,
-    "seconds": 3.1
+    "peak_z": 1.358245456764802,
+    "along": 1.0930515195324984,
+    "seconds": 2.02
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
-     "side": "E",
-     "top": 0.684,
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      1.07045,
-      -1.9377
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.37,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -0.2995500000000002,
-      -1.9377
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
     "seed": 1,
     "success": true,
     "result": "done",
-    "peak_z": 1.4759454567648005,
-    "along": 1.576039454702104,
-    "seconds": 3.1
+    "peak_z": 1.358245456764802,
+    "along": 1.0930515195324984,
+    "seconds": 2.02
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
-     "side": "E",
-     "top": 0.684,
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      1.07045,
-      -1.9377
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.37,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -0.2995500000000002,
-      -1.9377
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
     "seed": 2,
     "success": true,
     "result": "done",
-    "peak_z": 1.4759454567648005,
-    "along": 1.576039454702104,
-    "seconds": 3.1
+    "peak_z": 1.358245456764802,
+    "along": 1.0930515195324984,
+    "seconds": 2.02
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
-     "side": "E",
-     "top": 0.684,
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      1.07045,
-      -1.9377
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.37,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -0.2995500000000002,
-      -1.9377
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "walk",
     "seed": 3,
     "success": true,
     "result": "done",
-    "peak_z": 1.4759454567648005,
-    "along": 1.576039454702104,
-    "seconds": 3.1
+    "peak_z": 1.358245456764802,
+    "along": 1.0930515195324984,
+    "seconds": 2.02
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
-     "side": "E",
-     "top": 0.684,
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      1.07045,
-      -1.9377
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.37,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -0.2995500000000002,
-      -1.9377
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
     "seed": 0,
     "success": false,
-    "result": "not down",
-    "peak_z": 1.4784157212680273,
-    "along": 1.7084163223577193
+    "result": "fell",
+    "peak_z": 1.3557420910888576,
+    "along": 1.1535406656322063
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
-     "side": "E",
-     "top": 0.684,
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      1.07045,
-      -1.9377
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.37,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -0.2995500000000002,
-      -1.9377
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
     "seed": 1,
     "success": false,
-    "result": "not down",
-    "peak_z": 1.4784157212680273,
-    "along": 1.7084163223577193
+    "result": "fell",
+    "peak_z": 1.3557420910888576,
+    "along": 1.1535406656322063
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
-     "side": "E",
-     "top": 0.684,
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      1.07045,
-      -1.9377
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.37,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -0.2995500000000002,
-      -1.9377
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
     "seed": 2,
     "success": false,
-    "result": "not down",
-    "peak_z": 1.4784157212680273,
-    "along": 1.7084163223577193
+    "result": "fell",
+    "peak_z": 1.3557420910888576,
+    "along": 1.1535406656322063
    },
    {
     "arena": "arena/flight2018.xml",
     "way": {
      "platform": "south",
-     "side": "E",
-     "top": 0.684,
+     "side": "S",
+     "top": 0.566,
      "heading": [
-      -1.0,
-      0.0
+      0.0,
+      1.0
      ],
      "start": [
-      1.07045,
-      -1.9377
+      -1.2678,
+      -3.3049999999999997
      ],
-     "run_up": 1.37,
+     "run_up": 0.85,
      "closed": false,
      "headroom": null,
      "edge": [
-      -0.2995500000000002,
-      -1.9377
+      -1.2678,
+      -2.4549999999999996
      ]
     },
     "gait": "run",
     "seed": 3,
     "success": false,
-    "result": "not down",
-    "peak_z": 1.4784157212680273,
-    "along": 1.7084163223577193
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 0,
-    "success": false,
     "result": "fell",
-    "peak_z": 1.4759454567648005,
-    "along": 1.3820191447348509
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 1,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.4759454567648005,
-    "along": 1.3820191447348509
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 2,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.4759454567648005,
-    "along": 1.3820191447348509
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "walk",
-    "seed": 3,
-    "success": false,
-    "result": "fell",
-    "peak_z": 1.4759454567648005,
-    "along": 1.3820191447348509
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "run",
-    "seed": 0,
-    "success": true,
-    "result": "done",
-    "peak_z": 1.4737317922864384,
-    "along": 1.2543289582233772,
-    "seconds": 2.0
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "run",
-    "seed": 1,
-    "success": true,
-    "result": "done",
-    "peak_z": 1.4737317922864384,
-    "along": 1.2543289582233772,
-    "seconds": 2.0
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "run",
-    "seed": 2,
-    "success": true,
-    "result": "done",
-    "peak_z": 1.4737317922864384,
-    "along": 1.2543289582233772,
-    "seconds": 2.0
-   },
-   {
-    "arena": "arena/flight2018.xml",
-    "way": {
-     "platform": "south",
-     "side": "S",
-     "top": 0.684,
-     "heading": [
-      0.0,
-      1.0
-     ],
-     "start": [
-      -1.3588,
-      -3.8260000000000005
-     ],
-     "run_up": 1.19,
-     "closed": false,
-     "headroom": null,
-     "edge": [
-      -1.3588,
-      -2.6360000000000006
-     ]
-    },
-    "gait": "run",
-    "seed": 3,
-    "success": true,
-    "result": "done",
-    "peak_z": 1.4737317922864384,
-    "along": 1.2543289582233772,
-    "seconds": 2.0
+    "peak_z": 1.3557420910888576,
+    "along": 1.1535406656322063
    }
   ]
  }

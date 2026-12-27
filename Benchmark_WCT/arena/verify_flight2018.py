@@ -12,6 +12,7 @@ import mujoco
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+MAKE = runpy.run_path(str(HERE / "make_flight2018.py"), run_name="arena")
 sys.path.insert(0, str(HERE.parent / "humanoid"))
 import navigate
 import terrain
@@ -21,7 +22,7 @@ from match import APART
 def check_landmarks(model, data, tubes, fit):
     """Compare compiled world coordinates with measurements in the central T frame."""
     v = {"0": 0, **fit["fixed"], **fit["values"]}
-    offset = np.array([v["floor.x"], v["floor.y"], 0.0])
+    offset = np.array([*MAKE["MIDDLE"], 0.0])
     boards = runpy.run_path(str(HERE / "measure" / "flight2018_readings.py"))["BOARDS"]
     # XML formatting rounds lengths to five decimal places. This tolerance
     # checks the conversion only and says nothing about real-world accuracy.
@@ -59,8 +60,7 @@ def verify(path):
     bounds = terrain.extent(model)
     fit = json.loads((HERE / "measure" / "flight2018_readings.fit.json").read_text())
     check_landmarks(model, data, tubes, fit)
-    values = fit["values"]
-    expected = (values["floor.width"] / 2, values["floor.depth"] / 2)
+    expected = MAKE["HX"], MAKE["HY"]
     # terrain.extent rounds the line coordinates to millimetres.
     assert np.allclose(bounds, expected, rtol=0, atol=.00051), (bounds, expected)
     assert model.geom("floor").type == mujoco.mjtGeom.mjGEOM_PLANE

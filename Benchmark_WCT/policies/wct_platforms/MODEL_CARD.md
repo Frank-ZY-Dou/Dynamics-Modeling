@@ -122,7 +122,7 @@ policy, the counts are 12 and 35. In the first five arenas the two other policie
 | `wct_walls_clean_s4` | 0 / 0 | 0 / 1 | 0 / 0 | 2 / 0 | 1 / 3 | 3 / 3 | 4 / 3 | 0 / 0 | **20 of 1,024** |
 | **this policy** | 0 / 0 | 0 / 5 | 0 / 3 | 0 / 1 | 0 / 3 | 7 / 25 | 2 / 2 | 2 / 4 | 54 of 1,024 |
 
-The arenas of 2026, Meetup 13 and 2015 were added to the benchmark after the policy was final, and it was played there once. In 2026 it gains four crossings. In the other two it gains none, and in these three together it falls as often as `wct_moves_robust_s2` ({}42 against 41 of 384 games): most of these falls are in the 2026 arena with walls, 25 against 26 of 64, where `wct_walls_clean_s4` has 3.
+The arenas of 2026, Meetup 13 and 2015 were added to the benchmark after the policy was final, and it was played there once. In 2026 it gains four crossings. In the other two it gains none, and in these three together it falls as often as `wct_moves_robust_s2` (42 against 41 of 384 games): most of these falls are in the 2026 arena with walls, 25 against 26 of 64, where `wct_walls_clean_s4` has 3.
 
 In 540 further games in the 12 m Quad with walls, from other starts (seeds 5000 to 5539), 4 ended with a fall and 13 under
 `wct_moves_robust_s2`: a difference of −1.7 points, with a 95 % interval that ends at −0.2. On that floor it is the steadier of the two.

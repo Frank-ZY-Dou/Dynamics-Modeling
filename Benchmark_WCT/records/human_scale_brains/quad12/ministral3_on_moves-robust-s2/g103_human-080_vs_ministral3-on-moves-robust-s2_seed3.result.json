@@ -1,0 +1,144 @@
+{
+ "label": "g103_human-080_vs_ministral3-on-moves-robust-s2_seed3",
+ "field": "wct",
+ "track": "global",
+ "index": 103,
+ "chaser": "human-080",
+ "evader": "ministral3-on-moves-robust-s2",
+ "seed": 3,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "evader": "ministral3",
+  "chaser": "person"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "human-080",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true,
+   "pace": 0.8
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {
+  "evader": {
+   "model": "Ministral-3-14B-Reasoning-2512",
+   "effort": "thinking",
+   "answered": 39,
+   "not_answered": 8,
+   "seconds": 8096.5,
+   "median_seconds": 159.26,
+   "usage": {
+    "input_tokens": 148591,
+    "output_tokens": 537806,
+    "thinking_tokens": 536805
+   }
+  }
+ },
+ "summary": {
+  "seed": 3,
+  "players": {
+   "chaser": "human-080",
+   "evader": "ministral3-on-moves-robust-s2"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.2,
+   2.0
+  ],
+  "outcome": "tag",
+  "seconds": 23.02,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 8
+  },
+  "ends": {
+   "chaser": [
+    4.92,
+    6.14,
+    0.79
+   ],
+   "evader": [
+    5.08,
+    6.49,
+    0.75
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.05,
+   "evader": 1.05
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 15,
+    "slow": 2
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.33,
+   "evader": 1956.02
+  },
+  "doors_used": {
+   "chaser": [
+    "a structure at (-3.2, 2.6)",
+    "a structure at (-3.1, 2.7)",
+    "a structure at (-3.0, 2.8)",
+    "a structure at (-0.3, 4.0)"
+   ],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-3.1, 2.7)"
+     },
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-3.0, 2.8)"
+     },
+     {
+      "step": 0,
+      "what": "over",
+      "where": "a structure at (-0.3, 4.0)"
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.01
+ }
+}
