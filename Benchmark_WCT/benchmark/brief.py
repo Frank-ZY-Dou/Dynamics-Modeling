@@ -87,6 +87,11 @@ SETTING = {
                   "start": "The chaser starts facing north in the south-west starting square and the evader on open floor.",
                   "ways": "The ways round the blocks narrow near the walls and pass on either side of a small central block.",
                   "span": "the field from -4.04 to 4.04 in x and from -2.24 to 2.24 in y"},
+    "flight2018": {"arena": "in the Blacklist Flight Club arena of 2018, about 8.35 by 8.25 m, with two large decks, "
+                            "two T-shaped structures and a high frame over the east beam",
+                   "start": "The chaser starts on the floor in the south-west, facing north. The evader starts on open floor.",
+                   "ways": "The central T stands between the decks. The western T has a sloping arm and a high beam behind it.",
+                   "span": "the arena from -4.175 to 4.175 in x and from -4.126 to 4.126 in y"},
     "wct_2017": {"arena": "in the arena of World Chase Tag 2 of 2017, 12.4 m square: beams, tables, two ramps and a caged "
                           "platform stand on its floor",
                  "start": "The chaser starts on the floor in front of the Starter Plate at the south edge; the evader starts on "
@@ -94,6 +99,30 @@ SETTING = {
                  "ways": "No structure here is walked under or climbed: the way to a point leads round them. A line of beams "
                          "lies across the south of the arena, and the ways round it are at its two ends.",
                  "span": "the arena from -6.2 to 6.2 in x and in y"},
+    "wct_2026": {"arena": "in the 12 m arena of World Chase Tag's championship of 2026, full of platforms, beams and tube "
+                          "frames inside a low sloping bank",
+                 "start": "The chaser starts on the floor behind the front line, the long line of beams in the south; the "
+                          "evader starts on open floor.",
+                 "ways": "The floor that can be reached on foot is one long way: from the middle to the west side, north "
+                         "round a platform and under a high beam to the floor between two towers. The south, the east and "
+                         "the north-east cannot be reached.",
+                 "span": "the arena from -6 to 6 on both"},
+    "wct_meetup13": {"arena": "in the arena of World Chase Tag's Meetup 13 of 2016, 11.1 m wide and 9.6 m long: vault "
+                              "boxes joined by single tubes, a six-sided box, benches and a tractor's tyre on the rubber "
+                              "floor of a gym",
+                     "start": "The chaser starts on open floor in the south; the evader starts on open floor.",
+                     "ways": "Nothing here is climbed or walked under, and the tubes between the boxes close the way. The "
+                             "east and the west of the floor meet only in the middle, in two narrow gaps on either side "
+                             "of the six-sided box.",
+                     "span": "the floor from -5.6 to 5.6 in x and from -4.8 to 4.8 in y"},
+    "wct_2015": {"arena": "in the parkour gym of World Chase Tag's Ultimate Tag at The Chainstore of 2015, 20.8 m wide "
+                          "and 11.9 m long: an open floor in the west with boxes, bars and a rail frame, blocks, "
+                          "platforms and decks in the east",
+                 "start": "The chaser starts on open floor in the south-west, facing north; the evader starts on open "
+                          "floor.",
+                 "ways": "Nothing here is climbed or walked under: the way to a point leads round the parts. In the east "
+                         "one long way runs round the light blocks and the platform.",
+                 "span": "the hall from -10.4 to 10.4 in x and from -5.95 to 5.95 in y"},
     "wct_2021": {"arena": "in the garden arena of World Chase Tag's Backyard Flight Club of 2021, 13 m wide and 11.6 m long: "
                           "tables, beams, two towers and platforms in cages of tubes stand on its lawn",
                  "start": "The chaser starts on open lawn in the south; the evader starts on open lawn.",

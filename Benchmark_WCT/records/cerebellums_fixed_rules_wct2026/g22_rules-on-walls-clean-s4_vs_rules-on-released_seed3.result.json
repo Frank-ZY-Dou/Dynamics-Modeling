@@ -1,0 +1,112 @@
+{
+ "label": "g22_rules-on-walls-clean-s4_vs_rules-on-released_seed3",
+ "field": "wct",
+ "track": "global",
+ "index": 22,
+ "chaser": "rules-on-walls-clean-s4",
+ "evader": "rules-on-released",
+ "seed": 3,
+ "brief": 2,
+ "arena": "wct_2026_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/wct2026/moves.json",
+   "doors": "data/wct_walls_clean_s4/wct2026/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/wct2026/moves.json",
+   "doors": "data/released_policy/wct2026/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 3,
+  "players": {
+   "chaser": "rules-on-walls-clean-s4",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   3.6
+  ],
+  "outcome": "evader fell",
+  "seconds": 3.12,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -1.16,
+    0.12,
+    0.78
+   ],
+   "evader": [
+    -6.53,
+    2.18,
+    0.17
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_west",
+    "wall_west"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.54,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 35
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.57
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.35
+ },
+ "states_sha256": "0ea82365356b6c7dda3defc11a0f52c40c5a7ac410f22f65f8ea815c3b7027c4"
+}

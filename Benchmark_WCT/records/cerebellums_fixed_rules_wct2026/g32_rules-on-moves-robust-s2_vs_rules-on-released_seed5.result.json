@@ -1,0 +1,112 @@
+{
+ "label": "g32_rules-on-moves-robust-s2_vs_rules-on-released_seed5",
+ "field": "wct",
+ "track": "global",
+ "index": 32,
+ "chaser": "rules-on-moves-robust-s2",
+ "evader": "rules-on-released",
+ "seed": 5,
+ "brief": 2,
+ "arena": "wct_2026_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/wct2026/moves.json",
+   "doors": "data/wct_moves_robust_s2/wct2026/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/wct2026/moves.json",
+   "doors": "data/released_policy/wct2026/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 5,
+  "players": {
+   "chaser": "rules-on-moves-robust-s2",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.6,
+   5.3
+  ],
+  "outcome": "evader fell",
+  "seconds": 14.7,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.2,
+    5.07,
+    0.78
+   ],
+   "evader": [
+    -4.79,
+    6.73,
+    0.1
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "bank_north",
+    "wall_north"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.79,
+   "evader": 0.0
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 46,
+    "slow": 2
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 17,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 2.66
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.43
+ },
+ "states_sha256": "ad0a905acf415e0a07c29ede641e3fda145d737d44130b7866810cfea0c8f602"
+}

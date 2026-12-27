@@ -1,0 +1,303 @@
+<!--
+  The arena of World Chase Tag's Meetup 13, London, 12 March 2016, metric MuJoCo MJCF.  WRITTEN BY make_meetup13.py: change that, not this.
+
+  Frame: origin = middle of the floor, +x = east (the open hall), +y = north (the tall windows), +z = up, metres and degrees.  The building's own
+  bearings are not known.
+
+  Source: World Chase Tag's video of the day, "Parkour Tag - Meetup 13 - Parkour Generations" (youtu.be/QiqztJM3mRA), at 1920 x 1080: 1213 pixels in
+  29 frames of a camera carried through the arena, fitted together, 107 more placed with the cameras held.  Boxes stand within 2 cm of where a single
+  frame shows them (median; nine of ten within 4 cm), tubes within 1 to 2 cm.
+  Marks at every group of parts: FIT, placed from two camera places or more; ONE, from one; EST, not read, a guess.
+  Scale: the tiles of the rubber floor are taken as 1.000 m wide; good to about 2 per cent.
+  Build: vault boxes with black sides and orange corner strips on base plates, joined by single steel tubes of 42 mm; a tractor's tyre; gym benches and boxes; on
+  black rubber tiles in the gym of Parkour Generations, The Chainstore.
+  Not modelled: the tubes' fittings, the rig above the robots, ropes and rings on its posts, the weights along the windows, the rowing machines in the
+  west, the tall grey boxes and the benches of the open hall beyond the east line.
+  What was moved during the day: the bench beside the dark box stands there wherever it was looked at but once (at 16.9 to 18.2 s it stands further
+  north); the box by the door stood 5 cm further west at 15.4 s than from 20.6 s on.
+  Where the floor ends: west, the rowing machines' feet; south, the container wall, which is solid here; east, the edge of the rubber floor; north, the
+  first of the weights.  Nothing marked it on the floor: the four geoms line_* say where this file takes it to end and are not drawn.
+
+  FOR A ROBOT THAT ONLY WALKS.  Every structure is something to go round: the boxes are 0.6 to 1.0 m high, the tyre stands against the wall, and the tubes and
+  the low rail close the way between the boxes at 0.46 to 0.90 m.  Nothing is walked under.  Its centre can be on 68.0 m2 of floor in one piece
+  (humanoid/navigate.py, 0.30 m kept from everything).  An eastern part of 28 m2 with the chaser's start and a western part of 39 m2 meet only at the
+  six-sided box, in two gaps: 0.76 m between it and the bench south of it, 0.74 m between it and the nearest foot of the low rail.  The evader's
+  places are 4.5 to 11.3 m away on foot.
+-->
+<mujoco model="wct_meetup13_walls">
+  <compiler angle="degree" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <visual>
+    <global offwidth="1600" offheight="1200"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.62 0.66 0.70" rgb2="0.85 0.87 0.90" width="256" height="256"/>
+    <material name="floor" rgba="0.17 0.20 0.21 1" reflectance="0.02" specular="0.1" shininess="0.1"/>
+    <material name="seam" rgba="0.07 0.09 0.10 1"/>
+    <material name="vault" rgba="0.06 0.07 0.08 1" specular="0.2" shininess="0.2"/>
+    <material name="board" rgba="0.20 0.21 0.22 1" specular="0.2" shininess="0.2"/>
+    <material name="plate" rgba="0.36 0.34 0.33 1" specular="0.1" shininess="0.1"/>
+    <material name="orange" rgba="0.86 0.33 0.10 1"/>
+    <material name="steel" rgba="0.62 0.65 0.67 1" specular="0.5" shininess="0.4"/>
+    <material name="dark" rgba="0.08 0.09 0.10 1" specular="0.3" shininess="0.3"/>
+    <material name="pad" rgba="0.12 0.13 0.14 1" specular="0.2" shininess="0.2"/>
+    <material name="rubber" rgba="0.09 0.11 0.11 1" specular="0.05" shininess="0.05"/>
+    <material name="wood" rgba="0.60 0.44 0.30 1" specular="0.1" shininess="0.1"/>
+    <material name="white" rgba="0.88 0.90 0.90 1"/>
+    <material name="yellow" rgba="0.90 0.65 0.12 1"/>
+    <material name="container" rgba="0.80 0.81 0.80 1" specular="0.05" shininess="0.05"/>
+    <material name="glass" rgba="0.66 0.62 0.54 1"/>
+    <material name="leaf" rgba="0.60 0.45 0.28 1"/>
+    <material name="wall" rgba="0.6 0.75 0.9 0.12"/>
+  </asset>
+
+  <default>
+    <geom friction="1.0 0.005 0.0001" condim="3" contype="1" conaffinity="1" solref="0.005 1" solimp="0.95 0.99 0.001"/>
+    <default class="vault"><geom material="vault"/></default>
+    <default class="board"><geom material="board"/></default>
+    <default class="plate"><geom material="plate"/></default>
+    <default class="tube"><geom material="steel"/></default>
+    <default class="dark"><geom material="dark"/></default>
+    <default class="dark_board"><geom material="dark"/></default>
+    <default class="pad"><geom material="pad"/></default>
+    <default class="rubber"><geom material="rubber"/></default>
+    <default class="wood"><geom material="wood"/></default>
+    <default class="white"><geom material="white"/></default>
+    <default class="yellow"><geom material="yellow"/></default>
+    <default class="container"><geom material="container"/></default>
+    <default class="solid"><geom rgba="0.06 0.07 0.08 0"/></default>
+    <default class="vault_drawn"><geom material="vault" contype="0" conaffinity="0" group="2"/></default>
+    <default class="board_drawn"><geom material="board" contype="0" conaffinity="0" group="2"/></default>
+    <default class="orange"><geom material="orange" contype="0" conaffinity="0" group="2"/></default>
+    <default class="seam"><geom material="seam" contype="0" conaffinity="0" group="2"/></default>
+    <default class="frame"><geom material="dark" contype="0" conaffinity="0" group="2"/></default>
+    <default class="glass"><geom material="glass" contype="0" conaffinity="0" group="2"/></default>
+    <default class="leaf"><geom material="leaf" contype="0" conaffinity="0" group="2"/></default>
+    <default class="limit"><geom rgba="0 0 0 0" contype="0" conaffinity="0" group="2"/></default>
+    <default class="wall"><geom material="wall"/></default>
+  </default>
+
+  <worldbody>
+    <light name="overhead" pos="0 0 12" dir="0 0 -1" cutoff="80" castshadow="false" diffuse="0.6 0.6 0.6"/>
+    <camera name="top" pos="0 -0.3 22" fovy="35"/>
+    <camera name="persp" pos="10 11 9" xyaxes="-1 0.91 0 -0.45 -0.5 1" fovy="45"/>
+    <geom name="floor" type="plane" size="9.57 8.79 0.1" material="floor"/>
+    <!-- Five vault boxes of one make on base plates [FIT]: south-east by the door, north-east by the whiteboard, and three in the west. -->
+    <geom name="vault_se_body" class="vault" type="box" size="0.585 0.24 0.4855" pos="3.77 -2.72 0.5065" euler="0 0 89.1522"/>
+    <geom name="vault_se_top" class="board" type="box" size="0.585 0.24 0.009" pos="3.77 -2.72 1.001" euler="0 0 89.1522"/>
+    <geom name="vault_se_plate" class="plate" type="box" size="0.605 0.37 0.0105" pos="3.77 -2.72 0.0105" euler="0 0 89.1522"/>
+    <geom name="vault_se_skirt_r" class="plate" type="box" size="0.585 0.0788 0.006" pos="4.0784 -2.7246 0.0705" xyaxes="-0.0148 -0.9999 0 -0.8251 0.0122 0.5649"/>
+    <geom name="vault_se_skirt_l" class="plate" type="box" size="0.585 0.0788 0.006" pos="3.4616 -2.7154 0.0705" xyaxes="0.0148 0.9999 0 0.8251 -0.0122 0.5649"/>
+    <geom name="vault_se_strip_1a" class="orange" type="box" size="0.025 0.001 0.4855" pos="4.0027 -3.2835 0.5065" euler="0 0 89.1522"/>
+    <geom name="vault_se_strip_1b" class="orange" type="box" size="0.001 0.025 0.4855" pos="3.9763 -3.3091 0.5065" euler="0 0 89.1522"/>
+    <geom name="vault_se_strip_2a" class="orange" type="box" size="0.025 0.001 0.4855" pos="4.0193 -2.1636 0.5065" euler="0 0 89.1522"/>
+    <geom name="vault_se_strip_2b" class="orange" type="box" size="0.001 0.025 0.4855" pos="3.9936 -2.1372 0.5065" euler="0 0 89.1522"/>
+    <geom name="vault_se_strip_3a" class="orange" type="box" size="0.025 0.001 0.4855" pos="3.5373 -2.1565 0.5065" euler="0 0 89.1522"/>
+    <geom name="vault_se_strip_3b" class="orange" type="box" size="0.001 0.025 0.4855" pos="3.5637 -2.1309 0.5065" euler="0 0 89.1522"/>
+    <geom name="vault_se_strip_4a" class="orange" type="box" size="0.025 0.001 0.4855" pos="3.5207 -3.2764 0.5065" euler="0 0 89.1522"/>
+    <geom name="vault_se_strip_4b" class="orange" type="box" size="0.001 0.025 0.4855" pos="3.5464 -3.3028 0.5065" euler="0 0 89.1522"/>
+    <geom name="vault_ne_body" class="vault" type="box" size="0.585 0.24 0.4905" pos="4.19 0.93 0.5115" euler="0 0 89.1522"/>
+    <geom name="vault_ne_top" class="board" type="box" size="0.585 0.24 0.009" pos="4.19 0.93 1.011" euler="0 0 89.1522"/>
+    <geom name="vault_ne_plate" class="plate" type="box" size="0.605 0.37 0.0105" pos="4.19 0.93 0.0105" euler="0 0 89.1522"/>
+    <geom name="vault_ne_skirt_r" class="plate" type="box" size="0.585 0.0788 0.006" pos="4.4984 0.9254 0.0705" xyaxes="-0.0148 -0.9999 0 -0.8251 0.0122 0.5649"/>
+    <geom name="vault_ne_skirt_l" class="plate" type="box" size="0.585 0.0788 0.006" pos="3.8816 0.9346 0.0705" xyaxes="0.0148 0.9999 0 0.8251 -0.0122 0.5649"/>
+    <geom name="vault_ne_strip_1a" class="orange" type="box" size="0.025 0.001 0.4905" pos="4.4227 0.3665 0.5115" euler="0 0 89.1522"/>
+    <geom name="vault_ne_strip_1b" class="orange" type="box" size="0.001 0.025 0.4905" pos="4.3963 0.3409 0.5115" euler="0 0 89.1522"/>
+    <geom name="vault_ne_strip_2a" class="orange" type="box" size="0.025 0.001 0.4905" pos="4.4393 1.4864 0.5115" euler="0 0 89.1522"/>
+    <geom name="vault_ne_strip_2b" class="orange" type="box" size="0.001 0.025 0.4905" pos="4.4136 1.5128 0.5115" euler="0 0 89.1522"/>
+    <geom name="vault_ne_strip_3a" class="orange" type="box" size="0.025 0.001 0.4905" pos="3.9573 1.4935 0.5115" euler="0 0 89.1522"/>
+    <geom name="vault_ne_strip_3b" class="orange" type="box" size="0.001 0.025 0.4905" pos="3.9837 1.5191 0.5115" euler="0 0 89.1522"/>
+    <geom name="vault_ne_strip_4a" class="orange" type="box" size="0.025 0.001 0.4905" pos="3.9407 0.3736 0.5115" euler="0 0 89.1522"/>
+    <geom name="vault_ne_strip_4b" class="orange" type="box" size="0.001 0.025 0.4905" pos="3.9664 0.3472 0.5115" euler="0 0 89.1522"/>
+    <geom name="vault_sw_body" class="vault" type="box" size="0.585 0.24 0.3905" pos="-2.55 -2.8 0.4115" euler="0 0 -5.4431"/>
+    <geom name="vault_sw_top" class="board" type="box" size="0.585 0.24 0.009" pos="-2.55 -2.8 0.811" euler="0 0 -5.4431"/>
+    <geom name="vault_sw_plate" class="plate" type="box" size="0.605 0.37 0.0105" pos="-2.55 -2.8 0.0105" euler="0 0 -5.4431"/>
+    <geom name="vault_sw_skirt_r" class="plate" type="box" size="0.585 0.0788 0.006" pos="-2.5793 -3.107 0.0705" xyaxes="-0.9955 0.0949 0 0.0783 0.8214 0.5649"/>
+    <geom name="vault_sw_skirt_l" class="plate" type="box" size="0.585 0.0788 0.006" pos="-2.5207 -2.493 0.0705" xyaxes="0.9955 -0.0949 0 -0.0783 -0.8214 0.5649"/>
+    <geom name="vault_sw_strip_1a" class="orange" type="box" size="0.025 0.001 0.3905" pos="-3.1303 -2.9868 0.4115" euler="0 0 -5.4431"/>
+    <geom name="vault_sw_strip_1b" class="orange" type="box" size="0.001 0.025 0.3905" pos="-3.1538 -2.9584 0.4115" euler="0 0 -5.4431"/>
+    <geom name="vault_sw_strip_2a" class="orange" type="box" size="0.025 0.001 0.3905" pos="-2.0154 -3.093 0.4115" euler="0 0 -5.4431"/>
+    <geom name="vault_sw_strip_2b" class="orange" type="box" size="0.001 0.025 0.3905" pos="-1.987 -3.0696 0.4115" euler="0 0 -5.4431"/>
+    <geom name="vault_sw_strip_3a" class="orange" type="box" size="0.025 0.001 0.3905" pos="-1.9697 -2.6132 0.4115" euler="0 0 -5.4431"/>
+    <geom name="vault_sw_strip_3b" class="orange" type="box" size="0.001 0.025 0.3905" pos="-1.9462 -2.6416 0.4115" euler="0 0 -5.4431"/>
+    <geom name="vault_sw_strip_4a" class="orange" type="box" size="0.025 0.001 0.3905" pos="-3.0846 -2.507 0.4115" euler="0 0 -5.4431"/>
+    <geom name="vault_sw_strip_4b" class="orange" type="box" size="0.001 0.025 0.3905" pos="-3.113 -2.5304 0.4115" euler="0 0 -5.4431"/>
+    <geom name="vault_w_body" class="vault" type="box" size="0.585 0.24 0.3905" pos="-2.79 0.08 0.4115" euler="0 0 84.3394"/>
+    <geom name="vault_w_top" class="board" type="box" size="0.585 0.24 0.009" pos="-2.79 0.08 0.811" euler="0 0 84.3394"/>
+    <geom name="vault_w_plate" class="plate" type="box" size="0.605 0.37 0.0105" pos="-2.79 0.08 0.0105" euler="0 0 84.3394"/>
+    <geom name="vault_w_skirt_r" class="plate" type="box" size="0.585 0.0788 0.006" pos="-2.4831 0.0496 0.0705" xyaxes="-0.0986 -0.9951 0 -0.8211 0.0814 0.5649"/>
+    <geom name="vault_w_skirt_l" class="plate" type="box" size="0.585 0.0788 0.006" pos="-3.0969 0.1104 0.0705" xyaxes="0.0986 0.9951 0 0.8211 -0.0814 0.5649"/>
+    <geom name="vault_w_strip_1a" class="orange" type="box" size="0.025 0.001 0.3905" pos="-2.6054 -0.501 0.4115" euler="0 0 84.3394"/>
+    <geom name="vault_w_strip_1b" class="orange" type="box" size="0.001 0.025 0.3905" pos="-2.6338 -0.5243 0.4115" euler="0 0 84.3394"/>
+    <geom name="vault_w_strip_2a" class="orange" type="box" size="0.025 0.001 0.3905" pos="-2.4949 0.6135 0.4115" euler="0 0 84.3394"/>
+    <geom name="vault_w_strip_2b" class="orange" type="box" size="0.001 0.025 0.3905" pos="-2.5182 0.6419 0.4115" euler="0 0 84.3394"/>
+    <geom name="vault_w_strip_3a" class="orange" type="box" size="0.025 0.001 0.3905" pos="-2.9746 0.661 0.4115" euler="0 0 84.3394"/>
+    <geom name="vault_w_strip_3b" class="orange" type="box" size="0.001 0.025 0.3905" pos="-2.9462 0.6843 0.4115" euler="0 0 84.3394"/>
+    <geom name="vault_w_strip_4a" class="orange" type="box" size="0.025 0.001 0.3905" pos="-3.0851 -0.4535 0.4115" euler="0 0 84.3394"/>
+    <geom name="vault_w_strip_4b" class="orange" type="box" size="0.001 0.025 0.3905" pos="-3.0618 -0.4819 0.4115" euler="0 0 84.3394"/>
+    <geom name="vault_nw_body" class="vault" type="box" size="0.585 0.24 0.2905" pos="-2.46 2.9 0.3115" euler="0 0 0.6875"/>
+    <geom name="vault_nw_top" class="board" type="box" size="0.585 0.24 0.009" pos="-2.46 2.9 0.611" euler="0 0 0.6875"/>
+    <geom name="vault_nw_plate" class="plate" type="box" size="0.605 0.37 0.0105" pos="-2.46 2.9 0.0105" euler="0 0 0.6875"/>
+    <geom name="vault_nw_skirt_r" class="plate" type="box" size="0.585 0.0788 0.006" pos="-2.4563 2.5916 0.0705" xyaxes="-0.9999 -0.012 0 -0.0099 0.8251 0.5649"/>
+    <geom name="vault_nw_skirt_l" class="plate" type="box" size="0.585 0.0788 0.006" pos="-2.4637 3.2084 0.0705" xyaxes="0.9999 0.012 0 0.0099 -0.8251 0.5649"/>
+    <geom name="vault_nw_strip_1a" class="orange" type="box" size="0.025 0.001 0.2905" pos="-3.0171 2.6523 0.3115" euler="0 0 0.6875"/>
+    <geom name="vault_nw_strip_1b" class="orange" type="box" size="0.001 0.025 0.2905" pos="-3.0434 2.678 0.3115" euler="0 0 0.6875"/>
+    <geom name="vault_nw_strip_2a" class="orange" type="box" size="0.025 0.001 0.2905" pos="-1.8971 2.6657 0.3115" euler="0 0 0.6875"/>
+    <geom name="vault_nw_strip_2b" class="orange" type="box" size="0.001 0.025 0.2905" pos="-1.8715 2.692 0.3115" euler="0 0 0.6875"/>
+    <geom name="vault_nw_strip_3a" class="orange" type="box" size="0.025 0.001 0.2905" pos="-1.9029 3.1477 0.3115" euler="0 0 0.6875"/>
+    <geom name="vault_nw_strip_3b" class="orange" type="box" size="0.001 0.025 0.2905" pos="-1.8766 3.122 0.3115" euler="0 0 0.6875"/>
+    <geom name="vault_nw_strip_4a" class="orange" type="box" size="0.025 0.001 0.2905" pos="-3.0229 3.1343 0.3115" euler="0 0 0.6875"/>
+    <geom name="vault_nw_strip_4b" class="orange" type="box" size="0.001 0.025 0.2905" pos="-3.0485 3.108 0.3115" euler="0 0 0.6875"/>
+    <!-- The six-sided box in the middle [FIT]: drawn as three boxes turned by 60 degrees, solid as twelve slices that are not drawn. -->
+    <geom name="hexagon_solid_1" class="solid" type="box" size="0.0346 0.02 0.3045" pos="0.2088 0.0403 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_2" class="solid" type="box" size="0.1039 0.02 0.3045" pos="0.2108 0.0802 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_3" class="solid" type="box" size="0.1732 0.02 0.3045" pos="0.2129 0.1202 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_4" class="solid" type="box" size="0.2078 0.02 0.3045" pos="0.2149 0.1601 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_5" class="solid" type="box" size="0.2078 0.02 0.3045" pos="0.2169 0.2001 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_6" class="solid" type="box" size="0.2078 0.02 0.3045" pos="0.219 0.24 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_7" class="solid" type="box" size="0.2078 0.02 0.3045" pos="0.221 0.28 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_8" class="solid" type="box" size="0.2078 0.02 0.3045" pos="0.2231 0.3199 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_9" class="solid" type="box" size="0.2078 0.02 0.3045" pos="0.2251 0.3599 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_10" class="solid" type="box" size="0.1732 0.02 0.3045" pos="0.2271 0.3998 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_11" class="solid" type="box" size="0.1039 0.02 0.3045" pos="0.2292 0.4398 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_solid_12" class="solid" type="box" size="0.0346 0.02 0.3045" pos="0.2312 0.4797 0.3255" euler="0 0 -2.9221"/>
+    <geom name="hexagon_body_1" class="vault_drawn" type="box" size="0.2078 0.12 0.2955" pos="0.22 0.26 0.3165" euler="0 0 -2.9221"/>
+    <geom name="hexagon_body_2" class="vault_drawn" type="box" size="0.2078 0.12 0.2955" pos="0.22 0.26 0.3165" euler="0 0 57.0779"/>
+    <geom name="hexagon_body_3" class="vault_drawn" type="box" size="0.2078 0.12 0.2955" pos="0.22 0.26 0.3165" euler="0 0 117.078"/>
+    <geom name="hexagon_top_1" class="board_drawn" type="box" size="0.2078 0.12 0.009" pos="0.22 0.26 0.621" euler="0 0 -2.9221"/>
+    <geom name="hexagon_top_2" class="board_drawn" type="box" size="0.2078 0.12 0.009" pos="0.22 0.26 0.621" euler="0 0 57.0779"/>
+    <geom name="hexagon_top_3" class="board_drawn" type="box" size="0.2078 0.12 0.009" pos="0.22 0.26 0.621" euler="0 0 117.078"/>
+    <geom name="hexagon_plate_1" class="plate" type="box" size="0.3551 0.205 0.0105" pos="0.22 0.26 0.0105" euler="0 0 -2.9221"/>
+    <geom name="hexagon_plate_2" class="plate" type="box" size="0.3551 0.205 0.0105" pos="0.22 0.26 0.0105" euler="0 0 57.0779"/>
+    <geom name="hexagon_plate_3" class="plate" type="box" size="0.3551 0.205 0.0105" pos="0.22 0.26 0.0105" euler="0 0 117.078"/>
+    <geom name="hexagon_strip_1a" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.4233 0.147 0.3165" euler="0 0 -2.9221"/>
+    <geom name="hexagon_strip_1b" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.4338 0.3517 0.3165" euler="0 0 -2.9221"/>
+    <geom name="hexagon_strip_2a" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.4195 0.3796 0.3165" euler="0 0 57.0779"/>
+    <geom name="hexagon_strip_2b" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.2475 0.491 0.3165" euler="0 0 57.0779"/>
+    <geom name="hexagon_strip_3a" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.2162 0.4926 0.3165" euler="0 0 117.078"/>
+    <geom name="hexagon_strip_3b" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.0337 0.3993 0.3165" euler="0 0 117.078"/>
+    <geom name="hexagon_strip_4a" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.0167 0.373 0.3165" euler="0 0 177.078"/>
+    <geom name="hexagon_strip_4b" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.0062 0.1683 0.3165" euler="0 0 177.078"/>
+    <geom name="hexagon_strip_5a" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.0205 0.1404 0.3165" euler="0 0 237.078"/>
+    <geom name="hexagon_strip_5b" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.1925 0.029 0.3165" euler="0 0 237.078"/>
+    <geom name="hexagon_strip_6a" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.2238 0.0274 0.3165" euler="0 0 297.078"/>
+    <geom name="hexagon_strip_6b" class="orange" type="box" size="0.001 0.0175 0.2955" pos="0.4063 0.1207 0.3165" euler="0 0 297.078"/>
+    <!-- Single steel tubes from box to box, fixed to their faces: across the east 0.89 to 0.91 m above the floor (its axis) [FIT]; along the west 0.72 to 0.70 m [FIT; where it meets the west box is hidden, taken in the middle of that face] and 0.52 m [FIT]; from the west box to the six-sided one 0.51 to 0.53 m [FIT]. -->
+    <geom name="tube_e" class="tube" type="capsule" size="0.0212" fromto="3.98 -2.13 0.89 4.01 0.32 0.9"/>
+    <geom name="tube_sw" class="tube" type="capsule" size="0.0212" fromto="-2.87 -2.52 0.72 -2.83 -0.51 0.7"/>
+    <geom name="tube_nw" class="tube" type="capsule" size="0.0212" fromto="-2.93 0.66 0.52 -2.81 2.65 0.52"/>
+    <geom name="tube_mid" class="tube" type="capsule" size="0.0212" fromto="-2.55 0.41 0.51 -0.02 0.27 0.53"/>
+    <!-- A low rail on two V-shaped legs [FIT]; its north end stands over a flat bench. -->
+    <geom name="rail" class="tube" type="capsule" size="0.0212" fromto="1.49 0.82 0.46 1.62 2.98 0.46"/>
+    <geom name="rail_leg_1w" class="tube" type="capsule" size="0.0212" fromto="1.49 0.82 0.46 1.05 0.82 0.0212"/>
+    <geom name="rail_leg_1e" class="tube" type="capsule" size="0.0212" fromto="1.49 0.82 0.46 1.93 0.82 0.0212"/>
+    <geom name="rail_leg_2w" class="tube" type="capsule" size="0.0212" fromto="1.62 2.98 0.46 1.18 2.98 0.0212"/>
+    <geom name="rail_leg_2e" class="tube" type="capsule" size="0.0212" fromto="1.62 2.98 0.46 2.06 2.98 0.0212"/>
+    <!-- Two flat gym benches, one beside the dark box, one under the rail's north end [FIT; the pad's thickness ONE]. -->
+    <geom name="bench_s_pad" class="pad" type="box" size="0.55 0.13 0.03" pos="0.35 -1.29 0.41" euler="0 0 91.2149"/>
+    <geom name="bench_s_leg_1" class="dark" type="capsule" size="0.024" fromto="0.3607 -1.7949 0.024 0.3607 -1.7949 0.38"/>
+    <geom name="bench_s_foot_1" class="dark" type="capsule" size="0.024" fromto="0.6117 -1.7896 0.024 0.1098 -1.8002 0.024"/>
+    <geom name="bench_s_leg_2" class="dark" type="capsule" size="0.024" fromto="0.3393 -0.7851 0.024 0.3393 -0.7851 0.38"/>
+    <geom name="bench_s_foot_2" class="dark" type="capsule" size="0.024" fromto="0.5902 -0.7798 0.024 0.0883 -0.7904 0.024"/>
+    <geom name="bench_n_pad" class="pad" type="box" size="0.55 0.13 0.03" pos="1.42 3.18 0.41" euler="0 0 -2.5783"/>
+    <geom name="bench_n_leg_1" class="dark" type="capsule" size="0.024" fromto="0.9155 3.2027 0.024 0.9155 3.2027 0.38"/>
+    <geom name="bench_n_foot_1" class="dark" type="capsule" size="0.024" fromto="0.9042 2.952 0.024 0.9268 3.4535 0.024"/>
+    <geom name="bench_n_leg_2" class="dark" type="capsule" size="0.024" fromto="1.9245 3.1573 0.024 1.9245 3.1573 0.38"/>
+    <geom name="bench_n_foot_2" class="dark" type="capsule" size="0.024" fromto="1.9132 2.9065 0.024 1.9358 3.408 0.024"/>
+    <!-- South: a big dark box, narrower at the top than at its foot [FIT]: two leaning boards and, between them, a stack of boxes; behind it, upright before the container wall, a tractor's tyre [FIT] as a ring of sixteen boxes: a robot can touch its tread and reach into its hole; and a plain wooden box [FIT]. -->
+    <geom name="dark_side_e" class="dark_board" type="box" size="0.56 0.51 0.009" pos="0.7902 -2.505 0.4925" xyaxes="0.1506 -0.9886 0 -0.2717 -0.0565 0.9607"/>
+    <geom name="dark_side_w" class="dark_board" type="box" size="0.56 0.502 0.009" pos="0.1996 -2.595 0.4919" xyaxes="-0.1506 0.9886 0 0.2163 0.0176 0.9762"/>
+    <geom name="dark_1" class="dark_board" type="box" size="0.56 0.3544 0.0817" pos="0.505 -2.5433 0.0817" euler="0 0 98.6633"/>
+    <geom name="dark_2" class="dark_board" type="box" size="0.56 0.3128 0.0817" pos="0.5 -2.5467 0.245" euler="0 0 98.6633"/>
+    <geom name="dark_3" class="dark_board" type="box" size="0.56 0.2711 0.0817" pos="0.495 -2.55 0.4083" euler="0 0 98.6633"/>
+    <geom name="dark_4" class="dark_board" type="box" size="0.56 0.2294 0.0817" pos="0.49 -2.5533 0.5717" euler="0 0 98.6633"/>
+    <geom name="dark_5" class="dark_board" type="box" size="0.56 0.1878 0.0817" pos="0.485 -2.5567 0.735" euler="0 0 98.6633"/>
+    <geom name="dark_6" class="dark_board" type="box" size="0.56 0.1461 0.0812" pos="0.48 -2.56 0.8978" euler="0 0 98.6633"/>
+    <geom name="tyre_1" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0929 -2.9512 0.92" xyaxes="0.998 0.0628 0 0 0 1"/>
+    <geom name="tyre_2" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0894 -3.0063 1.1974" xyaxes="0.998 0.0628 0 0.024 -0.3819 0.9239"/>
+    <geom name="tyre_3" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0796 -3.1631 1.4327" xyaxes="0.998 0.0628 0 0.0444 -0.7057 0.7071"/>
+    <geom name="tyre_4" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0648 -3.3979 1.5898" xyaxes="0.998 0.0628 0 0.058 -0.9221 0.3827"/>
+    <geom name="tyre_5" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0474 -3.6747 1.645" xyaxes="0.998 0.0628 0 0.0628 -0.998 0"/>
+    <geom name="tyre_6" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.03 -3.9516 1.5898" xyaxes="0.998 0.0628 0 0.058 -0.9221 -0.3827"/>
+    <geom name="tyre_7" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0152 -4.1864 1.4327" xyaxes="0.998 0.0628 0 0.0444 -0.7057 -0.7071"/>
+    <geom name="tyre_8" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0054 -4.3432 1.1974" xyaxes="0.998 0.0628 0 0.024 -0.3819 -0.9239"/>
+    <geom name="tyre_9" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0019 -4.3983 0.92" xyaxes="0.998 0.0628 0 0 0 -1"/>
+    <geom name="tyre_10" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0054 -4.3432 0.6426" xyaxes="0.998 0.0628 0 -0.024 0.3819 -0.9239"/>
+    <geom name="tyre_11" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0152 -4.1864 0.4073" xyaxes="0.998 0.0628 0 -0.0444 0.7057 -0.7071"/>
+    <geom name="tyre_12" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.03 -3.9516 0.2502" xyaxes="0.998 0.0628 0 -0.058 0.9221 -0.3827"/>
+    <geom name="tyre_13" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0474 -3.6747 0.195" xyaxes="0.998 0.0628 0 -0.0628 0.998 0"/>
+    <geom name="tyre_14" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0648 -3.3979 0.2502" xyaxes="0.998 0.0628 0 -0.058 0.9221 0.3827"/>
+    <geom name="tyre_15" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0796 -3.1631 0.4073" xyaxes="0.998 0.0628 0 -0.0444 0.7057 0.7071"/>
+    <geom name="tyre_16" class="rubber" type="box" size="0.2711 0.183 0.195" pos="-0.0894 -3.0063 0.6426" xyaxes="0.998 0.0628 0 -0.024 0.3819 0.9239"/>
+    <geom name="plyo_body" class="wood" type="box" size="0.255 0.28 0.361" pos="-0.68 -2.88 0.361" euler="0 0 6.5317"/>
+    <geom name="plyo_top" class="wood" type="box" size="0.255 0.28 0.009" pos="-0.68 -2.88 0.731" euler="0 0 6.5317"/>
+    <!-- West: two wooden boxes, one on the other [FIT; their depth from west to east 0.67 +- 0.22 m], and a gym bench with pads: the bar it stands on in the east is read [FIT], its body behind that is a guess [EST]. -->
+    <geom name="crate_1" class="wood" type="box" size="0.36 0.335 0.2975" pos="-4.72 1.56 0.2975" euler="0 0 80.0422"/>
+    <geom name="crate_2" class="wood" type="box" size="0.36 0.335 0.2975" pos="-4.72 1.56 0.8925" euler="0 0 80.0422"/>
+    <geom name="pads_foot" class="dark" type="capsule" size="0.03" fromto="-4.46 -1.18 0.03 -4.46 -0.47 0.03"/>
+    <geom name="pads_body" class="dark_board" type="box" size="0.48 0.355 0.5" pos="-5.09 -0.825 0.5"/>
+    <!-- North: the four front posts of the pull-up rig [FIT; the easternmost ONE]; its bars above 2 m, its back posts and the weights along the windows lie beyond the robots' reach or beyond the line and are left out. -->
+    <geom name="rig_post_1" class="dark_board" type="box" size="0.0375 0.0375 1.15" pos="-5.12 3.36 1.15"/>
+    <geom name="rig_post_2" class="dark_board" type="box" size="0.0375 0.0375 1.15" pos="-4.01 3.36 1.15"/>
+    <geom name="rig_post_3" class="dark_board" type="box" size="0.0375 0.0375 1.15" pos="-1.03 3.36 1.15"/>
+    <geom name="rig_post_4" class="dark_board" type="box" size="0.0375 0.0375 1.15" pos="1.98 3.36 1.15"/>
+    <!-- North-east: a whiteboard that leans on a plywood panel with the gym's sign [both FIT, drawn upright: they lean less than was measured], the gym's desk behind it [EST: its depth], and a yellow tub [ONE]. -->
+    <geom name="whiteboard" class="white" type="box" size="0.58 0.009 0.44" pos="3.17 3.67 0.44"/>
+    <geom name="panel" class="wood" type="box" size="0.945 0.009 0.61" pos="3.555 3.75 0.61"/>
+    <geom name="desk" class="dark_board" type="box" size="0.945 0.5205 0.605" pos="3.555 4.2795 0.605"/>
+    <geom name="tub" class="yellow" type="box" size="0.168 0.168 0.18" pos="2.39 3.57 0.18"/>
+    <!-- The south wall, a row of white containers [FIT: its foot, from four frames; its height EST]; its two round windows and its door as paint. -->
+    <geom name="container_wall" class="container" type="box" size="6.57 0.05 1.2" pos="0 -4.84 1.2"/>
+    <geom name="window_e_frame" class="frame" type="cylinder" size="0.45 0.003" pos="2.86 -4.79 1.49" euler="90 0 0"/>
+    <geom name="window_e_glass" class="glass" type="cylinder" size="0.33 0.004" pos="2.86 -4.79 1.49" euler="90 0 0"/>
+    <geom name="window_w_frame" class="frame" type="cylinder" size="0.45 0.003" pos="-1.92 -4.79 1.49" euler="90 0 0"/>
+    <geom name="window_w_glass" class="glass" type="cylinder" size="0.33 0.004" pos="-1.92 -4.79 1.49" euler="90 0 0"/>
+    <geom name="door" class="leaf" type="box" size="0.475 0.0015 0.99" pos="4.575 -4.7885 1.19"/>
+    <!-- The seams of the rubber floor's tiles, one metre apart: the frame of the measurement, as paint. -->
+    <geom name="seam_x1" class="seam" type="box" size="0.006 4.79 0.0005" pos="-5.47 0 0.0005"/>
+    <geom name="seam_x2" class="seam" type="box" size="0.006 4.79 0.0005" pos="-4.47 0 0.0005"/>
+    <geom name="seam_x3" class="seam" type="box" size="0.006 4.79 0.0005" pos="-3.47 0 0.0005"/>
+    <geom name="seam_x4" class="seam" type="box" size="0.006 4.79 0.0005" pos="-2.47 0 0.0005"/>
+    <geom name="seam_x5" class="seam" type="box" size="0.006 4.79 0.0005" pos="-1.47 0 0.0005"/>
+    <geom name="seam_x6" class="seam" type="box" size="0.006 4.79 0.0005" pos="-0.47 0 0.0005"/>
+    <geom name="seam_x7" class="seam" type="box" size="0.006 4.79 0.0005" pos="0.53 0 0.0005"/>
+    <geom name="seam_x8" class="seam" type="box" size="0.006 4.79 0.0005" pos="1.53 0 0.0005"/>
+    <geom name="seam_x9" class="seam" type="box" size="0.006 4.79 0.0005" pos="2.53 0 0.0005"/>
+    <geom name="seam_x10" class="seam" type="box" size="0.006 4.79 0.0005" pos="3.53 0 0.0005"/>
+    <geom name="seam_x11" class="seam" type="box" size="0.006 4.79 0.0005" pos="4.53 0 0.0005"/>
+    <geom name="seam_x12" class="seam" type="box" size="0.006 4.79 0.0005" pos="5.53 0 0.0005"/>
+    <geom name="seam_y1" class="seam" type="box" size="5.57 0.006 0.0005" pos="0 -4.31 0.0005"/>
+    <geom name="seam_y2" class="seam" type="box" size="5.57 0.006 0.0005" pos="0 -3.31 0.0005"/>
+    <geom name="seam_y3" class="seam" type="box" size="5.57 0.006 0.0005" pos="0 -2.31 0.0005"/>
+    <geom name="seam_y4" class="seam" type="box" size="5.57 0.006 0.0005" pos="0 -1.31 0.0005"/>
+    <geom name="seam_y5" class="seam" type="box" size="5.57 0.006 0.0005" pos="0 -0.31 0.0005"/>
+    <geom name="seam_y6" class="seam" type="box" size="5.57 0.006 0.0005" pos="0 0.69 0.0005"/>
+    <geom name="seam_y7" class="seam" type="box" size="5.57 0.006 0.0005" pos="0 1.69 0.0005"/>
+    <geom name="seam_y8" class="seam" type="box" size="5.57 0.006 0.0005" pos="0 2.69 0.0005"/>
+    <geom name="seam_y9" class="seam" type="box" size="5.57 0.006 0.0005" pos="0 3.69 0.0005"/>
+    <geom name="seam_y10" class="seam" type="box" size="5.57 0.006 0.0005" pos="0 4.69 0.0005"/>
+    <!-- Where the floor is taken to end; not drawn. -->
+    <geom name="line_east" class="limit" type="box" size="0.025 4.79 0.001" pos="5.57 0 0.001"/>
+    <geom name="line_west" class="limit" type="box" size="0.025 4.79 0.001" pos="-5.57 0 0.001"/>
+    <geom name="line_north" class="limit" type="box" size="5.57 0.025 0.001" pos="0 4.79 0.001"/>
+    <geom name="line_south" class="limit" type="box" size="5.57 0.025 0.001" pos="0 -4.79 0.001"/>
+    <!-- Four walls 2 m high, 1.0 m beyond the limits; the one in the south stands behind the real one. -->
+    <geom name="wall_east" class="wall" type="box" size="0.05 5.89 1" pos="6.62 0 1"/>
+    <geom name="wall_west" class="wall" type="box" size="0.05 5.89 1" pos="-6.62 0 1"/>
+    <geom name="wall_north" class="wall" type="box" size="6.67 0.05 1" pos="0 5.84 1"/>
+    <geom name="wall_south" class="wall" type="box" size="6.67 0.05 1" pos="0 -5.84 1"/>
+    <!-- The chaser starts on the open floor in the south, facing north; the evader at one of the eight places. -->
+    <site name="spawn_chaser" pos="2.1 -3.35 0" size="0.03" rgba="1 0.3 0.2 0"/>
+    <site name="evader_start_1" pos="2.7 0.9 0" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_2" pos="-1.5 1.2 0" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_3" pos="4.95 2.6 0" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_4" pos="-1.35 -1.35 0" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_5" pos="-4.3 -2.6 0" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_6" pos="-2.2 -4 0" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_7" pos="0.2 3.9 0" size="0.03" rgba="0.2 0.4 1 0"/>
+    <site name="evader_start_8" pos="5 -1.2 0" size="0.03" rgba="0.2 0.4 1 0"/>
+  </worldbody>
+</mujoco>

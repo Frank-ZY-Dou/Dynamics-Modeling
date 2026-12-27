@@ -1,0 +1,111 @@
+{
+ "label": "g22_rules-on-walls-clean-s4_vs_rules-on-released_seed3",
+ "field": "wct",
+ "track": "global",
+ "index": 22,
+ "chaser": "rules-on-walls-clean-s4",
+ "evader": "rules-on-released",
+ "seed": 3,
+ "brief": 2,
+ "arena": "wct_meetup13_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/meetup13/moves.json",
+   "doors": "data/wct_walls_clean_s4/meetup13/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/meetup13/moves.json",
+   "doors": "data/released_policy/meetup13/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 3,
+  "players": {
+   "chaser": "rules-on-walls-clean-s4",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -1.35,
+   -1.35
+  ],
+  "outcome": "tag",
+  "seconds": 12.16,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -1.23,
+    -3.92,
+    0.77
+   ],
+   "evader": [
+    -0.8,
+    -4.35,
+    0.76
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "tyre_9"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.75,
+   "evader": 0.37
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 24,
+    "brake": 47,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 3.71
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.43
+ },
+ "states_sha256": "91b4a4a24b1f46322f8afc64c185e85adf585dcb455ec93fc36685e56579bea3"
+}

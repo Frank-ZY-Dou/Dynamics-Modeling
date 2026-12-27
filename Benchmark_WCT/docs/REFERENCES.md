@@ -10,7 +10,7 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="liao2026"></a>Liao, Q., Shao, Y., Long, J., Zakka, K., Horowitz, R., Abbeel, P. and Sreenath, K. (2026) 'SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model', *Conference on Robot Learning (CoRL 2026)*. arXiv:2610.28480. Available at: [arxiv.org/abs/2610.28480](https://arxiv.org/abs/2610.28480).<br><sub>Used for the code that Super Visual Mimic builds on.</sub>
 
-<a id="liu2026"></a>Liu, Y., You, H., Yu, X., Yu, E.Y., Ji, Y., Zhang, S., Fan, C. and Abraham, I. (2026) 'Super Visual Mimic: Learning Perceptive Humanoid Control in Hours', arXiv:2612.23596. Available at: [arxiv.org/abs/2612.23596](https://arxiv.org/abs/2612.23596).<br><sub>Used for the training code and the network of our two cerebellums, and the released policy beside them on the board.</sub>
+<a id="liu2026"></a>Liu, Y., You, H., Yu, X., Yu, E.Y., Ji, Y., Zhang, S., Fan, C. and Abraham, I. (2026) 'Super Visual Mimic: Learning Perceptive Humanoid Control in Hours', arXiv:2612.23596. Available at: [arxiv.org/abs/2612.23596](https://arxiv.org/abs/2612.23596).<br><sub>Used for the training code and the network of our three cerebellums, and the released policy beside them on the board.</sub>
 
 <a id="luo2025"></a>Luo, Z. et al. (2025) 'SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control', arXiv:2511.07820. Available at: [arxiv.org/abs/2511.07820](https://arxiv.org/abs/2511.07820).<br><sub>Used for a cerebellum on the board, its motion tracker with the planner.</sub>
 
@@ -49,6 +49,12 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 <a id="nvidia2025"></a>NVIDIA (2025) 'Nemotron 3 Nano: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning', by A. Blakeman et al. arXiv:2512.20848. Available at: [arxiv.org/abs/2512.20848](https://arxiv.org/abs/2512.20848).<br><sub>Used for a brain on the board.</sub>
 
 <a id="openai2025"></a>OpenAI (2025) 'gpt-oss-120b & gpt-oss-20b Model Card', by S. Agarwal and 123 others. arXiv:2508.10925. Available at: [arxiv.org/abs/2508.10925](https://arxiv.org/abs/2508.10925).<br><sub>Used for gpt-oss-20b, a brain on the board.</sub>
+
+<a id="openai2026a"></a>OpenAI (2026a) *Addendum to GPT-6 Astra System Card: GPT-6.1 Terra*. 26 October. Available at: [deploymentsafety.openai.com/gpt-6-1-terra](https://deploymentsafety.openai.com/gpt-6-1-terra).<br><sub>Used for a brain on the board.</sub>
+
+<a id="openai2026b"></a>OpenAI (2026b) *GPT-6.2 System Card*. 17 November. Available at: [deploymentsafety.openai.com/gpt-6-2-astra-sol](https://deploymentsafety.openai.com/gpt-6-2-astra-sol).<br><sub>Used for a brain on the board.</sub>
+
+<a id="openai2026c"></a>OpenAI (2026c) *GPT-6.3 Astra System Card*. 11 December. Available at: [deploymentsafety.openai.com/gpt-6-3-astra](https://deploymentsafety.openai.com/gpt-6-3-astra).<br><sub>Used for a brain on the board.</sub>
 
 <a id="qwen2026a"></a>Qwen Team (2026a) 'Qwen3.8-Max: A New Bar for Coding and Cowork', August. Available at: [qwen.ai/blog?id=qwen3.8](https://qwen.ai/blog?id=qwen3.8).<br><sub>Used for the report its authors name for Qwen3.8-27B, a brain on the board.</sub>
 
@@ -90,13 +96,21 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="wikipedia2026"></a>Wikipedia (2026) *Kabaddi*. Available at: [en.wikipedia.org/wiki/Kabaddi](https://en.wikipedia.org/wiki/Kabaddi) (Accessed: 22 December 2026).<br><sub>Used for the kabaddi court, after the International Kabaddi Federation's rules.</sub>
 
-<a id="wct2016"></a>World Chase Tag (2016) *Explanation of Team Chase-Off rules* [Video] 7 November. Available at: [youtube.com/watch?v=_xxfFsWpTuQ](https://www.youtube.com/watch?v=_xxfFsWpTuQ).<br><sub>Used for the plan of the arena of 2016.</sub>
+<a id="wct2015"></a>World Chase Tag (2015) *Ultimate Tag™ at The Chainstore, London* [Video] 17 December. Available at: [youtube.com/watch?v=59zZFmS4Jgw](https://www.youtube.com/watch?v=59zZFmS4Jgw).<br><sub>Used for the gym of 2015.</sub>
+
+<a id="wct2016m13"></a>World Chase Tag (2016a) *Parkour Tag™ - Meetup 13 - Parkour Generations* [Video] 18 March. Available at: [youtube.com/watch?v=QiqztJM3mRA](https://www.youtube.com/watch?v=QiqztJM3mRA).<br><sub>Used for the arena of Meetup 13.</sub>
+
+<a id="wct2016"></a>World Chase Tag (2016b) *Explanation of Team Chase-Off rules* [Video] 7 November. Available at: [youtube.com/watch?v=_xxfFsWpTuQ](https://www.youtube.com/watch?v=_xxfFsWpTuQ).<br><sub>Used for the plan of the arena of 2016.</sub>
 
 <a id="wct2017a"></a>World Chase Tag (2017a) *Chase Tag Championships - Highlights 2* [Video] 16 January. Available at: [youtube.com/watch?v=syj1OCHD7jc](https://www.youtube.com/watch?v=syj1OCHD7jc).<br><sub>Used for the arena of 2016.</sub>
 
 <a id="wct2017b"></a>World Chase Tag (2017b) *Chase Tag Championship Final: Evasion Compilation* [Video] 1 February. Available at: [youtube.com/watch?v=COJKU8s2pMw](https://www.youtube.com/watch?v=COJKU8s2pMw).<br><sub>Used for the arena of 2016.</sub>
 
 <a id="wct2017c"></a>World Chase Tag (2017c) *WCT 2 - Best Chase Compilation* [Video] 30 July. Available at: [youtube.com/watch?v=JQD8VCk1YMY](https://www.youtube.com/watch?v=JQD8VCk1YMY).<br><sub>Used for the arena of 2017.</sub>
+
+<a id="flight2018tv"></a>BlackList Parkour (2018) *LCI – Le jeu du chat version sport extrême* [Video] 20 March. Available at [youtube.com/watch?v=Tjr6Ow0-TDg](https://www.youtube.com/watch?v=Tjr6Ow0-TDg).<br><sub>Blacklist Flight Club, overhead view. Fit at 67.5, 69.0, 71.5, 72.3, 74.0 and 76.0 s. Checks at 73.0 and 68.2 s.</sub>
+
+<a id="flight2018wct"></a>World Chase Tag (2018) *WCT - The Blacklist Flight Club - Volume 2* [Video] 23 March. Available at [youtube.com/watch?v=7OFLmqmeDPQ](https://www.youtube.com/watch?v=7OFLmqmeDPQ).<br><sub>Blacklist Flight Club, low view. Fit at 4.5, 7.5, 15.5 and 151.5 s. Checks at 62.5 and 38.5 s. [Readings and method](../arena/measure/flight2018.md).</sub>
 
 <a id="wct2018a"></a>World Chase Tag (2018a) *WCT 2 - Match 2 - Blacklist v Super Hunters* [Video] 17 February. Available at: [youtube.com/watch?v=B7enw5abAxQ](https://www.youtube.com/watch?v=B7enw5abAxQ).<br><sub>Used for the arena of 2017.</sub>
 
@@ -107,6 +121,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 <a id="wct2020"></a>World Chase Tag (2020) *WCT 4 - Best Chase Competition* [Video] 8 January. Available at: [youtube.com/watch?v=DYREcoSsHkc](https://www.youtube.com/watch?v=DYREcoSsHkc).<br><sub>Used for the 12 m Quad.</sub>
 
 <a id="wct2021"></a>World Chase Tag (2021) *[BYFC] - 1v1 Parkour Tag Finals* [Video] 14 September. Available at: [youtube.com/watch?v=hYAtiX-8p80](https://www.youtube.com/watch?v=hYAtiX-8p80).<br><sub>Used for the garden arena of 2021.</sub>
+
+<a id="wct2026c"></a>World Chase Tag (2026c) *World #1 vs World #2 Hollywood Freerunners v Parkour59 | WCT7 Open Semi-Final* [Video] 6 October. Available at: [youtube.com/watch?v=6evVY388P6k](https://www.youtube.com/watch?v=6evVY388P6k).<br><sub>Used for the Quad of 2026.</sub>
 
 <a id="wctquad"></a>World Chase Tag (no date) *The Quad*. Available at: [worldchasetag.com/quad](https://www.worldchasetag.com/quad) (Accessed: 22 December 2026).<br><sub>Used for the specification of the 12 m Quad.</sub>
 

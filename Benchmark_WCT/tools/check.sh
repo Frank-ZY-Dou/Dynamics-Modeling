@@ -34,30 +34,12 @@ if [ -f arena/wct_quad_v4.xml ]; then
   if "$PY" -I -B arena/check_arena.py arena/wct_quad_v4.xml > /dev/null 2>&1; then say ok "arena model, version 4, static check"
   else say FAIL "arena model, version 4, static check"; fi
 fi
-if [ -f arena/make_quad8.py ]; then
-  if "$PY" -I -B arena/make_quad8.py --check > /dev/null 2>&1; then say ok "the 8 m arena's files are what arena/make_quad8.py writes"
-  else say FAIL "arena/wct_quad8.xml or wct_quad8_walls.xml is not what arena/make_quad8.py writes"; fi
-fi
-if [ -f arena/make_wct2017.py ]; then
-  if "$PY" -I -B arena/make_wct2017.py --check > /dev/null 2>&1; then say ok "the 2017 arena's files are what arena/make_wct2017.py writes"
-  else say FAIL "arena/wct_2017.xml or wct_2017_walls.xml is not what arena/make_wct2017.py writes"; fi
-fi
-if [ -f arena/make_wct2021.py ]; then
-  if "$PY" -I -B arena/make_wct2021.py --check > /dev/null 2>&1; then say ok "the 2021 arena's files are what arena/make_wct2021.py writes"
-  else say FAIL "arena/wct_2021.xml or wct_2021_walls.xml is not what arena/make_wct2021.py writes"; fi
-fi
-if [ -f arena/make_wct2016.py ]; then
-  if "$PY" -I -B arena/make_wct2016.py --check > /dev/null 2>&1; then say ok "the 2016 arena's files are what arena/make_wct2016.py writes"
-  else say FAIL "arena/wct_2016.xml or wct_2016_walls.xml is not what arena/make_wct2016.py writes"; fi
-fi
-if [ -f arena/make_parkour_park.py ]; then
-  if "$PY" -I -B arena/make_parkour_park.py --check > /dev/null 2>&1; then say ok "the parkour park's files are what arena/make_parkour_park.py writes"
-  else say FAIL "arena/parkour_park.xml or parkour_park_walls.xml is not what arena/make_parkour_park.py writes"; fi
-fi
-if [ -f arena/make_rmua2022.py ]; then
-  if "$PY" -I -B arena/make_rmua2022.py --check > /dev/null 2>&1; then say ok "RMUA 2022 geometry and generated arena files"
-  else say FAIL "RMUA 2022 arena check failed (run arena/make_rmua2022.py --check)"; fi
-fi
+for make in arena/make_*.py; do
+  if "$PY" -I -B "$make" --check > /dev/null 2>&1; then say ok "an arena's files are what $make writes"
+  else say FAIL "an arena's files are not what $make writes: run python $make --check"; fi
+done
+if found=$("$PY" -I -B tools/materials.py --check 2>&1); then say ok "every source that an arena names is on the list of materials ($found)"
+else say FAIL "the list of materials: $found"; fi
 
 tables() {                                            # $1: the records of a match, $2: the data of the cerebellum it was played under,
   local rules="${3:-game_rules_vs_rules_plate_30s_wct_quad_walls.json}"   # $3: the fixed rules' game in the match's arena (version 3 if not given)

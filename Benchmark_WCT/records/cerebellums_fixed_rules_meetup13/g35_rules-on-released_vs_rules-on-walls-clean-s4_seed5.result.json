@@ -1,0 +1,118 @@
+{
+ "label": "g35_rules-on-released_vs_rules-on-walls-clean-s4_seed5",
+ "field": "wct",
+ "track": "global",
+ "index": 35,
+ "chaser": "rules-on-released",
+ "evader": "rules-on-walls-clean-s4",
+ "seed": 5,
+ "brief": 2,
+ "arena": "wct_meetup13_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/meetup13/moves.json",
+   "doors": "data/released_policy/meetup13/doors.json",
+   "spot_turns": false
+  },
+  "evader": {
+   "name": "walls-clean-s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "moves": "data/wct_walls_clean_s4/meetup13/moves.json",
+   "doors": "data/wct_walls_clean_s4/meetup13/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 5,
+  "players": {
+   "chaser": "rules-on-released",
+   "evader": "rules-on-walls-clean-s4"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.2,
+   -4.0
+  ],
+  "outcome": "tag",
+  "seconds": 28.74,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -3.72,
+    2.46,
+    0.78
+   ],
+   "evader": [
+    -4.06,
+    2.65,
+    0.76
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.72,
+   "evader": 0.69
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 27,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 83,
+    "slow": 42
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 6.74
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 1,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 626,
+      "what": "stuck",
+      "where": [
+       -0.42728117740679733,
+       -4.144721276972947
+      ]
+     }
+    ]
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.6
+ },
+ "states_sha256": "3c494bddb1377b5ac7b28352f21134b6e87f80322fd2abd26197584b26acdc5c"
+}

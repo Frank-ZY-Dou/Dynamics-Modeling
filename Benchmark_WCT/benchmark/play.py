@@ -67,6 +67,10 @@ sys.path[:0] = [str(ROOT / "humanoid"), str(HERE)]
 # name -> its file in arena/, with the boundary walls
 ARENAS = {"quad12": "wct_quad_v4_walls", "quad8": "wct_quad8_walls", "wct2021": "wct_2021_walls", "wct2017": "wct_2017_walls",
           "wct2016": "wct_2016_walls", "kabaddi": "kabaddi_court_walls", "khokho": "khokho_court_walls",
+          "flight2018": "flight2018_walls",
+          "wct2026": "wct_2026_walls",
+          "meetup13": "wct_meetup13_walls",
+          "wct2015": "wct_2015_walls",
           "parkour": "parkour_park_walls", "rmua2022": "rmua_2022_walls", "quad": "wct_quad_walls"}
 CAMERA_TRACK = ("quad12", "quad")                             # where the onboard RGB camera track is played so far
 ARENA = ROOT / "arena" / "wct_quad_walls.xml"                 # the arena of matches 1 and 2: quad
@@ -323,7 +327,12 @@ def main():
     parser.add_argument("--arena", default="quad12", help=f"the arena: {', '.join(ARENAS)} (default quad12, World Chase Tag's "
                         "12 m arena, version 4; quad8 is its 8 m arena, wct2021 the garden arena of its Backyard Flight Club of "
                         "2021, wct2017 the arena of World Chase Tag 2 of 2017, wct2016 the arena of its first championship of "
-                        "2016, kabaddi and khokho are the courts of those two tag sports, parkour a parkour park, rmua2022 the "
+                        "2016, "
+                        "flight2018 the Blacklist Flight Club of 2018, "
+                        "wct2026 the 12 m Quad as it stood at the championship of 2026, "
+                        "meetup13 the same gym at Meetup 13 of 2016, "
+                        "wct2015 the parkour gym of Ultimate Tag at The Chainstore of 2015, "
+                        "kabaddi and khokho are the courts of those two tag sports, parkour a parkour park, rmua2022 the "
                         "RoboMaster 2022 University AI Challenge Battlefield; quad is "
                         "version 3 of the 12 m arena, superseded and kept for its records), each with its boundary walls")
     parser.add_argument("--seconds", type=float, default=30.0)
