@@ -20,7 +20,6 @@ Reads the robot from third_party/svm/assets.  MuJoCo and numpy only; the geometr
 import argparse
 import json
 import math
-import multiprocessing
 import os
 import sys
 import time
@@ -32,6 +31,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_clips as mc  # noqa: E402
+import processes  # noqa: E402
 
 GROUPS = ("locomotion", "go", "spot", "block")
 WALLED = (2, 4, 5, 6, 7, 9)
@@ -123,8 +123,8 @@ def main():
                 (folder / clip.name).symlink_to(os.path.relpath(clip.resolve(), folder.resolve()))
                 linked += 1
     began = time.perf_counter()
-    with multiprocessing.get_context("spawn").Pool(args.workers, mc.start_worker) as pool:
-        rows = list(pool.imap_unordered(rebuild, jobs, chunksize=4))
+    with processes.pool(args.workers, mc.start_worker) as pool:
+        rows = list(pool.map(rebuild, jobs, chunksize=4))
     failed = [r for r in rows if "error" in r]
     for r in failed[:3]:
         print(r["name"], r["error"])

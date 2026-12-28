@@ -14,7 +14,6 @@ holds every trial; `routes` in it is the summary a planner needs: the best way t
 import argparse
 import json
 import math
-import multiprocessing
 import sys
 from pathlib import Path
 
@@ -22,6 +21,7 @@ import mujoco
 import numpy as np
 
 import check_svm
+import processes
 import svm
 import terrain
 from check_svm import STANDING, climb, world_in
@@ -116,7 +116,7 @@ def main():
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     ways = ways_of(args.arena)
-    with multiprocessing.get_context("spawn").Pool(args.workers, start, (args.assets, args.policy)) as pool:
+    with processes.pool(args.workers, start, (args.assets, args.policy)) as pool:
         tables, broken = {}, 0
         for move in ("up", "over", "down"):
             jobs = [dict(arena=args.arena, way=w, gait=g, seed=s, **extra) for w in ways for g in GAITS

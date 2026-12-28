@@ -47,10 +47,8 @@ then match.md, the tables of benchmark/analyse.py, and wct.mjb, the model the ga
 from __future__ import annotations
 
 import argparse
-import concurrent.futures
 import hashlib
 import json
-import multiprocessing
 import os
 import re
 import subprocess
@@ -63,6 +61,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path[:0] = [str(ROOT / "humanoid"), str(HERE)]
+import processes                                                                            # noqa: E402
 
 # name -> its file in arena/, with the boundary walls
 ARENAS = {"quad12": "wct_quad_v4_walls", "quad8": "wct_quad8_walls", "wct2021": "wct_2021_walls", "wct2017": "wct_2017_walls",
@@ -255,17 +254,6 @@ def game_job(job):
         result["trials"] = json.loads((Path(recorded) / f"{label}.result.json").read_text()).get("trials", {})
     (out / f"{label}.result.json").write_text(json.dumps(result, indent=1) + "\n")
     return result
-
-
-def game_apart(job):
-    """game_job in a process of its own.  If that process is killed (out of memory, a limit of the machine) only its game is lost, and
-    said to be; a multiprocessing.Pool would put a new process in its place and wait for the lost game for ever."""
-    with concurrent.futures.ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn")) as pool:
-        try:
-            return pool.submit(game_job, job).result()
-        except concurrent.futures.process.BrokenProcessPool:
-            return {"label": job[1], "error": "not finished: the process of this game was killed or crashed (out of memory, or a limit "
-                                              "of this machine on long or busy processes?)"}
 
 
 def digest(states):
@@ -461,8 +449,7 @@ def main():
                 for i, (c, e, s) in enumerate(round_robin(names, args.seeds, args.from_seed))]
     else:
         parser.error("give --match or --replay")
-    with concurrent.futures.ThreadPoolExecutor(max(1, min(args.workers, len(jobs)))) as pool:
-        results = list(pool.map(game_apart, jobs))
+    results = list(processes.each(game_job, jobs, args.workers, lambda job: {"label": job[1], "error": processes.LOST}))
     failed = [r for r in results if "error" in r]
     for r in results:
         s = r.get("summary", {})

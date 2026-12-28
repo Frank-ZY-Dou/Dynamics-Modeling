@@ -22,7 +22,6 @@ tuned: this is the floor that a language model has to beat.
 import argparse
 import json
 import math
-import multiprocessing
 import sys
 import time
 import traceback
@@ -32,6 +31,7 @@ import mujoco
 import numpy as np
 
 import navigate
+import processes
 import render
 import svm
 import terrain
@@ -183,8 +183,7 @@ def main():
     stem = f"match_{args.doors}_{args.start}_{args.seconds:g}s"
     jobs = [(args.assets, args.policy, args.moves, seed, args.doors, args.start, args.radius, args.seconds, str(out), stem)
             for seed in range(args.chases)]
-    with multiprocessing.get_context("spawn").Pool(min(args.workers, args.chases)) as pool:
-        rows = pool.map(chase_job, jobs, chunksize=1)
+    rows = list(processes.each(chase_job, jobs, args.workers, lambda job: {"seed": job[3], "error": processes.LOST}))
     label = f"doors {args.doors}, start {args.start}, {args.seconds:g} s, radius {args.radius}"
     (out / f"{stem}.json").write_text(json.dumps(rows, indent=1))
     good = [r for r in rows if "error" not in r]

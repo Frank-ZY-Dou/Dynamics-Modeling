@@ -7,11 +7,12 @@ far apart they are, and shows where each has been in the last 2 s and the point 
 from __future__ import annotations
 
 import math
-import multiprocessing
 from pathlib import Path
 
 import mujoco
 import numpy as np
+
+import processes
 
 WIDTH, HEIGHT = 800, 448                     # multiples of 16, as the video codec wants them
 LIGHT = np.array([4.0, -6.0, 14.0])
@@ -140,13 +141,13 @@ def film(model_path, states, stem, fps=25, view=None, workers=8, info=None):
     view, (WIDTH, HEIGHT) = view or VIEW, (1280, 720) if info else (globals()["WIDTH"], globals()["HEIGHT"])
     if info:
         states = np.concatenate([states, np.repeat(states[-1:], fps, axis=0)])
-    with multiprocessing.get_context("spawn").Pool(workers, _start, (str(model_path), view, (WIDTH, HEIGHT))) as pool:
+    with processes.pool(workers, _start, (str(model_path), view, (WIDTH, HEIGHT))) as pool:
         writer = imageio_ffmpeg.write_frames(f"{stem}.mp4", (WIDTH, HEIGHT), fps=fps, quality=7)
         writer.send(None)
         chosen = set(np.linspace(0, len(states) - 1, 12).astype(int).tolist())
         sheet = Image.new("RGB", (4 * WIDTH // 2, 3 * HEIGHT // 2))
         count = 0
-        for i, array in enumerate(pool.imap(_frame, states.astype(np.float64), chunksize=4)):
+        for i, array in enumerate(pool.map(_frame, states.astype(np.float64), chunksize=4)):
             image = Image.fromarray(array)
             if info:
                 image = annotate(image, i, states, fps, info, view, (WIDTH, HEIGHT))

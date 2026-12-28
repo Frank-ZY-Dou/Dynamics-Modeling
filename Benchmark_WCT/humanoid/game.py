@@ -16,7 +16,6 @@ import argparse
 import concurrent.futures
 import json
 import math
-import multiprocessing
 import sys
 import time
 import traceback
@@ -29,6 +28,7 @@ import agents
 import llm
 import navigate
 import person
+import processes
 import render
 import search
 import svm
@@ -310,8 +310,7 @@ def main():
              + ("_line" if args.judge_line else ""))
     jobs = [(args.assets, args.policy, args.moves, seed, kinds, args.start, args.radius, args.seconds, str(out), label,
              args.spot_turns, args.arena, args.judge_line, args.doors) for seed in range(args.chases)]
-    with multiprocessing.get_context("spawn").Pool(min(args.workers, args.chases)) as pool:
-        rows = pool.map(game_job, jobs, chunksize=1)
+    rows = list(processes.each(game_job, jobs, args.workers, lambda job: {"seed": job[3], "error": processes.LOST}))
     (out / f"{label}.json").write_text(json.dumps(rows, indent=1))
     good = [r for r in rows if "error" not in r]
     print(f"\n== game {label}: {len(good)} of {len(rows)} ran")

@@ -15,7 +15,6 @@ chaser touched with an arm (rulebook 2.1.1-2.1.2) is recorded with it.
 import argparse
 import json
 import math
-import multiprocessing
 import sys
 import time
 import traceback
@@ -24,6 +23,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+import processes
 import render
 import svm
 import terrain
@@ -223,8 +223,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     jobs = [(args.assets, args.policy, args.arena, seed, args.seconds, args.surface, str(out))
             for seed in range(args.games)]
-    with multiprocessing.get_context("spawn").Pool(min(args.workers, args.games)) as pool:
-        rows = pool.map(game, jobs, chunksize=1)
+    rows = list(processes.each(game, jobs, args.workers, lambda job: {"seed": job[3], "error": processes.LOST}))
     stem = Path(args.arena).stem
     (out / f"{stem}.json").write_text(json.dumps(rows, indent=1))
     good = [r for r in rows if "error" not in r]

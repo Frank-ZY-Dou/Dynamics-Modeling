@@ -34,7 +34,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import multiprocessing
 import shutil
 import sys
 from pathlib import Path
@@ -43,6 +42,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import play                                                                                 # noqa: E402
+import processes                                                                            # noqa: E402
 
 PACES = (0.0, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 2.0, 2.4, 3.2, 4.0)      # metres per second over the floor
 ATHLETE = PACES[-1]              # an excellent run round obstacles in a space as wide as the arena: the 60 m of the Illinois
@@ -86,6 +86,12 @@ def some_games(job):
             break
         low, high = (middle + 1, high) if won(rows[-1]) else (low, middle)
     return rows
+
+
+def lost(job):
+    """The row of a job whose process was killed: of its first game, for all of them."""
+    entrant, role, pace, seed, *_ = job[0]
+    return [{**entrant, "role": role, "pace": pace, "seed": seed, "error": processes.LOST}]
 
 
 def job_for(entrant, role, pace, seed, index, folder, kinds, args):
@@ -233,10 +239,8 @@ def replay(args):
     folder = Path(args.out)
     folder.mkdir(parents=True, exist_ok=True)
     jobs = [job_for({key: r[key] for key in ("brain", "cerebellum", "arena")}, r["role"], r["pace"], r["seed"], k, folder, {}, args) for k, r in enumerate(chosen)]
-    with multiprocessing.get_context("spawn").Pool(max(1, min(args.workers, len(jobs)))) as pool:
-        made = pool.map(one_game, jobs, chunksize=1)
     differ = 0
-    for old, new in zip(chosen, made):
+    for old, new in zip(chosen, processes.each(one_game, jobs, args.workers, lambda job: {"error": processes.LOST})):
         if "error" in new or (old["outcome"], old["seconds"]) != (new["outcome"], new["seconds"]):
             differ += 1
             print(f"differs: {old} here {new.get('error') or (new['outcome'], new['seconds'])}")
@@ -302,22 +306,21 @@ def main():
             jobs += mine
     rows, failed = {}, 0
     print(f"{len(jobs)} {'searches or games' if args.search else 'games'}, {args.workers} at a time", flush=True)
-    with multiprocessing.get_context("spawn").Pool(max(1, min(args.workers, len(jobs) or 1))) as pool:
-        for done, made in enumerate(pool.imap_unordered(some_games, jobs, chunksize=1), 1):
-            key = made[0]["arena"], made[0]["brain"], made[0]["cerebellum"]
-            rows.setdefault(key, []).extend(made)
-            waiting[key] -= 1
-            for row in made:
-                if "error" in row:
-                    failed += 1
-                    print(row["error"], flush=True)
-            if not waiting[key] and not any("error" in r for r in rows[key]):
-                target, folder = files[key]
-                games = sorted(rows[key], key=lambda r: (r["role"], r["pace"], r["seed"]))
-                keep_table(target, games)
-                if not args.keep:
-                    shutil.rmtree(folder, ignore_errors=True)
-                print(f"{done}/{len(jobs)} {' '.join(key)}: wins {sum(map(won, games))} of {len(games)}", flush=True)
+    for done, made in enumerate(processes.each(some_games, jobs, args.workers, lost, ordered=False), 1):
+        key = made[0]["arena"], made[0]["brain"], made[0]["cerebellum"]
+        rows.setdefault(key, []).extend(made)
+        waiting[key] -= 1
+        for row in made:
+            if "error" in row:
+                failed += 1
+                print(row["error"], flush=True)
+        if not waiting[key] and not any("error" in r for r in rows[key]):
+            target, folder = files[key]
+            games = sorted(rows[key], key=lambda r: (r["role"], r["pace"], r["seed"]))
+            keep_table(target, games)
+            if not args.keep:
+                shutil.rmtree(folder, ignore_errors=True)
+            print(f"{done}/{len(jobs)} {' '.join(key)}: wins {sum(map(won, games))} of {len(games)}", flush=True)
     if failed:
         print(f"{failed} games failed")
         return 1
