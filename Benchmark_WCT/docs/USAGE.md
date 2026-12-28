@@ -68,8 +68,10 @@ python benchmark/play.py --match mine,rules --player "mine=command:python exampl
 With `--clock 1000`, [the thinking clock](SCORING.md#the-thinking-clock), the game no longer waits: every 1,000 tokens that a brain writes, thinking included, take a second of
 it, for both sides alike, and its robot goes on to the last point until the new answer is there.
 
-**Play yourself.** `python examples/human_brain.py --name YOUR_NAME` opens a page that draws what a language model is told;
-you click where the robot shall go. Your games go to `records/YOUR_NAME_vs_rules` and are scored like everybody's.
+**Play yourself.** `python examples/human_brain.py` opens a page that asks for your name and draws the arena, both robots and their ways;
+you point at the floor, with a mouse or a finger, and your robot goes there. Practise first, then play the 16 games of the exam: they go to
+`records/YOUR_NAME_vs_rules` and are scored like everybody's. To try the controls without installing anything, open
+[`examples/human_brain.html`](../examples/human_brain.html) in a browser: a demonstration with a simple model of motion, in which nothing counts.
 
 Every run writes, for every game, its result, every observation and answer, and the states at 25 Hz, then `match.md`
 with the tables. **Film a game** on the CPU, for any recorded game:
