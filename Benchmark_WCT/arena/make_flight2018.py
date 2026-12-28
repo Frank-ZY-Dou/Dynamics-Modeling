@@ -216,7 +216,7 @@ def document(walls):
 
 
 # Three braces run from the frames to the floor beside the line.  Athletes step over them; for a robot that only walks they
-# cut the way round the arena into pieces of 9.6, 6.4 and 2.8 m2.  They are left out (True builds them).
+# cut the way round the arena into pieces of 9.5, 5.9 and 2.8 m2.  They are left out (True builds them).
 BRACES = False
 NARROW = -1.70, -.12, 2.40, 2.59          # SECOND: west, east, south, north edge of the narrow beam
 EVADERS = [(-2, -.1), (-3.2, .7), (.3, 2), (-.9, -3.2), (-3.2, 3.2), (2.6, 3.2), (2.3, -3.25), (-3.2, -2.1)]

@@ -249,9 +249,9 @@ python arena/verify_flight2018.py                                    # and they 
 | the scale | the tubes' 48.3 mm, over 467 widths good to 1 %; the platforms, high boards and frames then come out at the heights of World Chase Tag's kit |
 
 **Left out**: three braces that run from the frames to the floor beside the line (`BRACES` in the generator builds them), the start plate, which stands outside the east line, the banners, the
-clamps and feet, the lights and the spectators. Athletes step over the braces. A robot that can only walk could not go round the arena with them: its floor would be pieces of 9.6, 6.4 and 2.8 m2.
+clamps and feet, the lights and the spectators. Athletes step over the braces. A robot that can only walk could not go round the arena with them: its floor would be pieces of 9.5, 5.9 and 2.8 m2.
 
-**For a robot that only walks** the floor is a ring of 20.5 m2 round the structures, with a short dead end on each side. The middle and the floor under the two high boards are closed by boards and
+**For a robot that only walks** the floor is a ring of 19.9 m2 round the structures, with a short dead end on each side. The middle and the floor under the two high boards are closed by boards and
 rails at 0.5 to 1.2 m. The chaser starts in the east beside the line, where the event's start plate stood outside it, facing north; the evader at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/flight2018/doors.json`) none is sure enough for a game, under any of the nine cerebellums.
 
 ## The arena of World Chase Tag 2 (2017)

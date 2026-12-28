@@ -1,0 +1,111 @@
+{
+ "label": "g08_rules-on-platforms-getup_vs_rules-on-php-student_seed4",
+ "field": "wct",
+ "track": "global",
+ "index": 8,
+ "chaser": "rules-on-platforms-getup",
+ "evader": "rules-on-php-student",
+ "seed": 4,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "platforms-getup",
+   "policy": "policies/wct_platforms_getup",
+   "moves": "data/wct_platforms_getup/quad12/moves.json",
+   "doors": "data/wct_platforms_getup/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "php-student",
+   "policy": "policies/php_student",
+   "moves": "data/php_student/quad12/moves.json",
+   "doors": "data/php_student/quad12/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 4,
+  "players": {
+   "chaser": "rules-on-platforms-getup",
+   "evader": "rules-on-php-student"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.6,
+   4.0
+  ],
+  "outcome": "tag",
+  "seconds": 12.9,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -5.65,
+    6.43,
+    0.76
+   ],
+   "evader": [
+    -5.66,
+    6.82,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "wall_n"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 1.05,
+   "evader": 1.05
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 1.74
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.83
+ },
+ "states_sha256": "afb6b296fc33a7c688a6e35afb066a367f59cb76ae51d5802fd31283fcf40c95"
+}

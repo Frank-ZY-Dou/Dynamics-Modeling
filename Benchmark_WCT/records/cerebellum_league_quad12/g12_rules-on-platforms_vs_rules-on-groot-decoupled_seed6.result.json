@@ -1,0 +1,109 @@
+{
+ "label": "g12_rules-on-platforms_vs_rules-on-groot-decoupled_seed6",
+ "field": "wct",
+ "track": "global",
+ "index": 12,
+ "chaser": "rules-on-platforms",
+ "evader": "rules-on-groot-decoupled",
+ "seed": 6,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "platforms",
+   "policy": "policies/wct_platforms",
+   "moves": "data/wct_platforms/quad12/moves.json",
+   "doors": "data/wct_platforms/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "groot-decoupled",
+   "policy": "policies/groot_decoupled",
+   "moves": "data/groot_decoupled/quad12/moves.json",
+   "doors": "data/groot_decoupled/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 6,
+  "players": {
+   "chaser": "rules-on-platforms",
+   "evader": "rules-on-groot-decoupled"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.4,
+   5.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    6.01,
+    1.21,
+    0.74
+   ],
+   "evader": [
+    5.98,
+    0.95,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.05,
+   "evader": 1.05
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 13,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 44,
+    "brake": 1,
+    "slow": 3
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 4.61
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.71
+ },
+ "states_sha256": "eebbeb51d32a5887f9af7fe43e69e82e4cd3d4e5646f0ed6b7a6e88e8a025480"
+}

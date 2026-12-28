@@ -11,7 +11,7 @@ Rules, as far as they carry over to robots (https://www.worldchasetag.com/the-ru
   - a chase lasts 30 s (`--seconds`; WCT has 20 s, for people three times as fast); the chaser wins it with a touch,
     the evader by not being touched.  WCT asks for a hand; this policy does not reach out, so any contact counts, and
     whether an arm made it is recorded;
-  - a robot that falls loses the chase (people get up again; this policy does not).
+  - a robot that falls loses the chase (people get up again; the game waits for no robot to do so).
 Every chase is kept (states at 25 Hz), and for a fall the arena parts the robot touched in its last second.
 
 Both robots run the same policy and plan on the same map: the floor, and the moves over platforms that moves.py

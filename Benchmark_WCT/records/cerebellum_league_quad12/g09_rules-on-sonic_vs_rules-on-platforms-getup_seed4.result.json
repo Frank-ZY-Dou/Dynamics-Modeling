@@ -1,0 +1,115 @@
+{
+ "label": "g09_rules-on-sonic_vs_rules-on-platforms-getup_seed4",
+ "field": "wct",
+ "track": "global",
+ "index": 9,
+ "chaser": "rules-on-sonic",
+ "evader": "rules-on-platforms-getup",
+ "seed": 4,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "sonic",
+   "policy": "policies/sonic",
+   "moves": "data/sonic/quad12/moves.json",
+   "doors": "data/sonic/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "platforms-getup",
+   "policy": "policies/wct_platforms_getup",
+   "moves": "data/wct_platforms_getup/quad12/moves.json",
+   "doors": "data/wct_platforms_getup/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 4,
+  "players": {
+   "chaser": "rules-on-sonic",
+   "evader": "rules-on-platforms-getup"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.6,
+   4.0
+  ],
+  "outcome": "tag",
+  "seconds": 28.28,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    3.56,
+    1.25,
+    0.72
+   ],
+   "evader": [
+    3.52,
+    1.72,
+    0.73
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.13,
+   "evader": 0.74
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 49,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 33,
+    "brake": 7,
+    "slow": 9
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 9.05
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "line up",
+    "events": [
+     {
+      "step": 1400,
+      "what": "door",
+      "where": "sl_deck N"
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.3
+ },
+ "states_sha256": "e08fa93ed680493af51a95433e00763d1e88f3b90742302899f63b2f00de0cf6"
+}

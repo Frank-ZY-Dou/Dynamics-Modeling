@@ -19,7 +19,7 @@ home. The games need no GPU. Every entry is played again here, game by game, and
    They are measured with [one method](arena/measure/README.md), in which a language-model agent looks, reads, writes, fits and doubts. If it falls short on your footage, make the method better, and every
    arena after yours gains. Please do not start a pipeline of your own beside it.
 2. **More brains and more cerebellums: the more, the more fully tested and the newer, the better.** A model that came out last week tells more than one that everybody has tried; agents that plan ahead,
-   learned high-level policies, whole-body controllers that can do what these cannot (keep their feet inside the line, get up after a fall, cross the boards). And what is on the board already is not done:
+   learned high-level policies, whole-body controllers that can do what these cannot (keep their feet inside the line, climb what an athlete climbs). And what is on the board already is not done:
    [pairs that have not met](LEADERBOARD.md#who-beats-whom), the [thinking clock](LEADERBOARD.md#on-the-thinking-clock), the [human scale](benchmark/README.md#the-human-scale), the onboard camera track.
 3. **Fair comparisons, and only those.** Everybody plays under [the same setting](#the-same-setting-for-everybody), and the time a brain takes to think is counted in the simulation, by one clock for both sides.
 

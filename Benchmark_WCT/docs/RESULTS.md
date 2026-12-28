@@ -19,6 +19,8 @@ starts: 1,200 games an entrant, here under the fixed rules, with 95 % intervals 
 | GR00T decoupled ([`policies/groot_decoupled/`](../policies/groot_decoupled/MODEL_CARD.md)) | **12 % (11 to 14)** | 13 % (12 to 14) | 12 % (10 to 14) | 0.49 m/s | 0.67 m/s |
 | SONIC ([`policies/sonic/`](../policies/sonic/MODEL_CARD.md)) | **10 % (9 to 12)** | 8 % (8 to 10) | 12 % (9 to 15) | 0.33 m/s | 0.68 m/s |
 | `wct_moves_robust_s2` ([`policy/`](../policy/MODEL_CARD.md)) | **10 % (9 to 11)** | 6 % (5 to 7) | 14 % (12 to 16) | 0.22 m/s | 0.75 m/s |
+| `wct_platforms` ([`policies/wct_platforms/`](../policies/wct_platforms/MODEL_CARD.md)) | **9 % (8 to 10)** | 5 % (4 to 6) | 13 % (11 to 15) | 0.18 m/s | 0.70 m/s |
+| `wct_platforms_getup` ([`policies/wct_platforms_getup/`](../policies/wct_platforms_getup/MODEL_CARD.md)) | **9 % (8 to 10)** | 5 % (4 to 6) | 13 % (11 to 15) | 0.18 m/s | 0.70 m/s |
 | `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](../policies/wct_walls_clean_s4/MODEL_CARD.md)) | **8 % (7 to 10)** | 6 % (5 to 7) | 10 % (8 to 13) | 0.24 m/s | 0.62 m/s |
 | Holosoma FastSAC ([`policies/holosoma_fastsac/`](../policies/holosoma_fastsac/MODEL_CARD.md)) | **8 % (6 to 9)** | 7 % (6 to 8) | 8 % (6 to 10) | 0.27 m/s | 0.55 m/s |
 | PHP student ([`policies/php_student/`](../policies/php_student/MODEL_CARD.md)) | **7 % (6 to 8)** | 4 % (4 to 5) | 10 % (8 to 12) | 0.16 m/s | 0.61 m/s |
@@ -113,8 +115,8 @@ The same sixteen chases, but the world no longer waits: both brains think at onc
 - **Against themselves with less reasoning they lose.** On the clock every one of the seven meets itself, 16 chases, once with its usual reasoning and once with little or none, and the one that thinks more stays free for a
   shorter time: gpt-oss-20b by 14.0 s (p = 0.008), Ministral 3 14B Reasoning by 12.6 s (p = 0.016), Inkling 2 Mini by 10.1 s (p = 0.047), Nemotron 3 Nano 30B A3B by 7.9 s (p = 0.062), Qwen4-35B-A3B by 6.9 s (p = 0.047), Qwen3.8-27B by 5.3 s (p = 0.12), without any reasoning by 5.1 s (p = 0.38) and Gemma 4 26B A4B by 3.7 s (p = 0.42). For four of them that is more than chance.
 - **When the world waits, more reasoning gains little.** The same matches, each model against itself, with thinking free: over the seven together the one that thinks more stays free 3.1 s a chase longer, ± 1.7 s, which may be chance (p = 0.11).
-- **At its own speed it is the same.** One rate for all forgives a model for being slow. Served alone on our cards, one or two A100 of 40 GB, five of them write 75 to 185 tokens a second. With the clock at that speed 0.3 to 2.0 of their answers
-  take effect in 30 s, nobody of them keeps up with the fixed rules, and every one loses to itself with less reasoning, by 8.3 to 13.2 s ([`records/clock_own_speed`](../records/clock_own_speed)).
+- **At its own speed it is the same.** One rate for all forgives a model for being slow. Served alone on our cards, one or two A100 of 40 GB, the seven write 40 to 185 tokens a second. With the clock at that speed 0.3 to 2.0 of their answers
+  take effect in 30 s, nobody of them keeps up with the fixed rules, and every one loses to itself with the least reasoning it can be set to, by 7.5 to 13.2 s ([`records/clock_own_speed`](../records/clock_own_speed)).
 - **Against each other** they meet on the clock too: [the table](../LEADERBOARD.md#on-the-thinking-clock) fills as the matches are played.
 
 The clock is part of [the exam for every new brain](../CONTRIBUTING.md#enter-a-brain).
@@ -223,19 +225,22 @@ met the models of the other makers too: [everyone against everyone](#everyone-ag
 
 ## Results: cerebellums
 
-Seven low-level controllers under one brain: the fixed rules steer both robots, and each robot runs under its own cerebellum. Two were trained for this
-benchmark, `wct_moves_robust_s2` and `wct_walls_clean_s4`; the others run as their makers released them: NVIDIA's [GR00T decoupled](../policies/groot_decoupled/MODEL_CARD.md) and [SONIC](../policies/sonic/MODEL_CARD.md) ([Luo et al., 2025](REFERENCES.md#luo2025)), the
+Nine low-level controllers under one brain: the fixed rules steer both robots, and each robot runs under its own cerebellum. Two were trained for this
+benchmark, `wct_moves_robust_s2` and `wct_walls_clean_s4`; Dechen Gao trained two more, [`wct_platforms`](../policies/wct_platforms/MODEL_CARD.md), on from the first of them, and [`wct_platforms_getup`](../policies/wct_platforms_getup/MODEL_CARD.md), on from that, which also gets up after a fall; the others run as their makers released them: NVIDIA's [GR00T decoupled](../policies/groot_decoupled/MODEL_CARD.md) and [SONIC](../policies/sonic/MODEL_CARD.md) ([Luo et al., 2025](REFERENCES.md#luo2025)), the
 [PHP student](../policies/php_student/MODEL_CARD.md) of Perceptive Humanoid Parkour ([Wu et al., 2026](REFERENCES.md#wu2026)), [Holosoma FastSAC](../policies/holosoma_fastsac/MODEL_CARD.md) ([Amazon FAR et al., 2025](REFERENCES.md#holosoma2025)) and
-Super Visual Mimic's policy ([Liu et al., 2026](REFERENCES.md#liu2026)). Every pair met from the same 8 starts in five of World Chase Tag's arenas, both ways, 80 chases a pair, 1,680 in all
+Super Visual Mimic's policy ([Liu et al., 2026](REFERENCES.md#liu2026)). Every pair met from the same 8 starts in all nine of World Chase Tag's arenas, both ways, 144 chases a pair, 5,184 in all
 ([the table](../LEADERBOARD.md#who-beats-whom-cerebellum-against-cerebellum)).
 
-- **Four are level at the top.** Counted from Moves-robust S2, SONIC stands at +0.6 s, GR00T decoupled at −0.2 s and Walls-clean S4 at −1.1 s: within chance. PHP student (−4.5 s), Holosoma FastSAC (−6.6 s) and Super Visual Mimic (−15.4 s) are behind.
+- **Six stand together at the top.** Counted from Moves-robust S2, GR00T decoupled stands at +0.6 s, Platforms Get-up at −0.5 s, SONIC at −0.7 s, Platforms at −0.9 s and Walls-clean S4 at −1.0 s, each with an interval that holds zero. In their direct games GR00T decoupled beats SONIC and Walls-clean S4 (p ≤ 0.05, not corrected for the number of pairs). PHP student (−3.9 s), Holosoma FastSAC (−5.5 s) and Super Visual Mimic (−15.5 s) are behind.
 - **Speed is not what decides.** On a flat floor GR00T decoupled runs at 1.2 m/s, `wct_moves_robust_s2` and the PHP student at 2.3, SONIC at 2.5. GR00T's walker sees nothing and holds its arms still. But it turns on the spot, goes where it
-  is told, and fell in none of its 480 games. It is level with the two that were trained for this game, and nearest to people of all: 12.3 % on the human scale (11.1 to 13.5), `wct_moves_robust_s2` 10.0 %.
+  is told, and fell in none of its 1,152 games. It does at least as well as those that were trained for this game, and is nearest to people of all: 12.3 % on the human scale (11.1 to 13.5), `wct_moves_robust_s2` 10.0 %.
 - **A tracker of any human motion is as good as a specialist.** SONIC was not trained for tag and sees nothing. Its planner draws a walk or a run from the driver's command and its tracker makes the robot do it. It is level
-  with the two that were trained for this game, and comes to 10.3 % on the human scale (8.7 to 11.7).
-- **What an arena asks for matters; who is first in it is open.** SONIC leads in the WCT Quad and the WCT arena, 2016, Moves-robust S2 in the WCT Backyard, 2021 and GR00T decoupled in the WCT 8 m Quad. In the WCT 2 arena, 2017 SONIC and GR00T decoupled are level. From [16 other starts](SCORING.md#how-the-board-is-checked) another one of the four leads in two of the five: these leads are within chance. What holds is what a body is good and bad at: the PHP student, which cannot turn on the spot, comes within 4 s of the best in the WCT Backyard, 2021 and is 18 s behind it in the WCT 8 m Quad, where every turn is tight (from the other starts 2 and 12 s).
-- **Falls decide the rest.** Super Visual Mimic's policy, which never learned to turn on the spot, fell in 314 of its 480 games; the PHP student, which did not either, in 44, most of them in the 8 m Quad; `wct_moves_robust_s2` in 11, `wct_walls_clean_s4` in 1, SONIC in 3, Holosoma FastSAC in none.
+  with those that were trained for this game, and comes to 10.3 % on the human scale (8.7 to 11.7).
+- **An arena is part of the question.** GR00T decoupled leads in the WCT 7 Quad, 2026 and the Chainstore, 2015, Moves-robust S2 in the WCT Quad and the WCT Backyard, 2021 and SONIC in the WCT 8 m Quad, the WCT 2 arena, 2017, the WCT arena, 2016 and the Blacklist Flight Club, 2018. In the WCT Meetup 13, 2016 GR00T decoupled and Moves-robust S2 are level. From [16 other starts](SCORING.md#how-the-board-is-checked) in every arena the same one comes first again in seven of the nine. If the arenas did not matter, that would
+  happen in 2.6 of them (p = 0.003, [`benchmark/arena_leads.py`](../benchmark/arena_leads.py)), although on the board no single lead over the next in line is beyond chance. What a body is good and bad at shows as well: the PHP student, which cannot turn on the spot, comes within 3 s of the best in the WCT Backyard, 2021 and is 16 s behind it in the WCT 8 m Quad, where every turn is tight (from the other starts 2 and 11 s).
+- **Falls decide the rest.** Super Visual Mimic's policy, which never learned to turn on the spot, fell in 728 of its 1,152 games; the PHP student, which did not either, in 132, 99 of them in the WCT 8 m Quad and the WCT 7 Quad, 2026; SONIC in 73, 55 of them in the WCT 7 Quad, 2026; `wct_moves_robust_s2` in 53, `wct_platforms` in 48, `wct_platforms_getup` in 18, `wct_walls_clean_s4` in 10, Holosoma FastSAC in none.
+
+### The first three in the 12 m Quad
 
 ### The first three in the 12 m Quad
 

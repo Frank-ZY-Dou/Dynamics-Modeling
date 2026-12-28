@@ -1,0 +1,118 @@
+{
+ "label": "g02_rules-on-platforms_vs_rules-on-php-student_seed1",
+ "field": "wct",
+ "track": "global",
+ "index": 2,
+ "chaser": "rules-on-platforms",
+ "evader": "rules-on-php-student",
+ "seed": 1,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "platforms",
+   "policy": "policies/wct_platforms",
+   "moves": "data/wct_platforms/quad12/moves.json",
+   "doors": "data/wct_platforms/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "php-student",
+   "policy": "policies/php_student",
+   "moves": "data/php_student/quad12/moves.json",
+   "doors": "data/php_student/quad12/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "rules-on-platforms",
+   "evader": "rules-on-php-student"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.8,
+   1.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -2.67,
+    5.93,
+    0.75
+   ],
+   "evader": [
+    -1.44,
+    5.61,
+    0.74
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.04,
+   "evader": 0.42
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 34,
+    "brake": 27,
+    "slow": 20
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 10
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 6.08
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 1
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 230,
+      "what": "stuck",
+      "where": [
+       -2.1265447404949476,
+       1.5119398244999167
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.4
+ },
+ "states_sha256": "19f6abd9d2075069ee90680dd73fc702b2978712506ba2dabf86ebd1929577a7"
+}

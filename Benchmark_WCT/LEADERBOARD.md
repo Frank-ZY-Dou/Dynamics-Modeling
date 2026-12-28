@@ -159,7 +159,7 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 
 ## How a chase is scored
 
-By the clock: how long the evader stayed free. The chaser wants it short, the evader long. A chase without a tag counts with its 30 s. A robot does not get up again: an evader that falls is caught there, a chaser that falls tags no one. So every entrant has two abilities, as [World Chase Tag's athletes](https://www.worldchasetag.com/chasers) have: how often and how fast it catches, how often it escapes and how long it stays free. The two make the margin that orders a match: average time free less average chase time, how much longer an entrant stays free than it lets the others. The whole method, where it is looser than World Chase Tag, and what it cannot say yet: [`docs/SCORING.md`](docs/SCORING.md).
+By the clock: how long the evader stayed free. The chaser wants it short, the evader long. A chase without a tag counts with its 30 s. A fall ends the chase: an evader that falls is caught there, a chaser that falls tags no one. So every entrant has two abilities, as [World Chase Tag's athletes](https://www.worldchasetag.com/chasers) have: how often and how fast it catches, how often it escapes and how long it stays free. The two make the margin that orders a match: average time free less average chase time, how much longer an entrant stays free than it lets the others. The whole method, where it is looser than World Chase Tag, and what it cannot say yet: [`docs/SCORING.md`](docs/SCORING.md).
 
 ## The human scale
 
@@ -555,51 +555,55 @@ The low-level controllers. A cerebellum is measured in two ways: alone, with the
 
 ### Who beats whom: cerebellum against cerebellum
 
-The fixed rules steer both robots and each runs under its own cerebellum, so only the bodies differ. Every pair meets from the board's 8 starts in 5 arenas of World Chase Tag, both ways, 80 chases a pair.
+The fixed rules steer both robots and each runs under its own cerebellum, so only the bodies differ. Every pair meets from the board's 8 starts in 9 arenas of World Chase Tag, both ways, 144 chases a pair.
 
-| | cerebellum | SNC | MOV | GRT | WAL | PHP | HOL | SVM | rating | as chaser | as evader |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
-| SNC | **SONIC** |  | 🟥 −0.2 | 🟥 −0.4 | 🟩 +1.0 | 🟩 **+6.6** | 🟩 **+9.5** | 🟩 **+15.0** | **+0.6 s**<br><sub>−0.8 to +2.0</sub> | +0.3 s | +0.3 s |
-| MOV | **Moves-robust S2** | 🟩 +0.2 |  | ⬜ 0.0 | 🟥 −0.3 | 🟩 **+4.7** | 🟩 **+8.5** | 🟩 **+14.1** | 0 | 0 | 0 |
-| GRT | **GR00T decoupled** | 🟩 +0.4 | ⬜ 0.0 |  | 🟩 +2.6 | 🟩 **+3.5** | 🟩 **+5.5** | 🟩 **+13.7** | **−0.2 s**<br><sub>−1.5 to +1.0</sub> | −2.3 s | +2.1 s |
-| WAL | **Walls-clean S4** | 🟥 −1.0 | 🟩 +0.3 | 🟥 −2.6 |  | 🟩 **+4.4** | 🟩 **+2.7** | 🟩 **+15.8** | **−1.1 s**<br><sub>−2.4 to +0.2</sub> | −2.0 s | +0.9 s |
-| PHP | **PHP student** | 🟥 **−6.6** | 🟥 **−4.7** | 🟥 **−3.5** | 🟥 **−4.4** |  | 🟩 +2.7 | 🟩 **+11.9** | **−4.5 s**<br><sub>−6.0 to −3.2</sub> | −4.6 s | +0.1 s |
-| HOL | **Holosoma FastSAC** | 🟥 **−9.5** | 🟥 **−8.5** | 🟥 **−5.5** | 🟥 **−2.7** | 🟥 −2.7 |  | 🟩 **+10.4** | **−6.6 s**<br><sub>−7.9 to −5.3</sub> | −6.0 s | −0.6 s |
-| SVM | **Super Visual Mimic** | 🟥 **−15.0** | 🟥 **−14.1** | 🟥 **−13.7** | 🟥 **−15.8** | 🟥 **−11.9** | 🟥 **−10.4** |  | **−15.4 s**<br><sub>−17.5 to −13.4</sub> | −8.1 s | −7.3 s |
+| | cerebellum | GRT | MOV | PGU | SNC | PLT | WAL | PHP | HOL | SVM | rating | as chaser | as evader |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| GRT | **GR00T decoupled** |  | 🟩 +1.4 | 🟩 +0.8 | 🟩 **+2.3** | 🟩 +0.4 | 🟩 **+3.2** | 🟩 **+3.5** | 🟩 **+6.3** | 🟩 **+14.9** | **+0.6 s**<br><sub>−0.4 to +1.7</sub> | −1.2 s | +1.8 s |
+| MOV | **Moves-robust S2** | 🟥 −1.4 |  | 🟥 −0.2 | 🟩 +1.9 | 🟩 +1.1 | 🟩 +0.8 | 🟩 **+4.7** | 🟩 **+6.8** | 🟩 **+13.7** | 0 | 0 | 0 |
+| PGU | **Platforms Get-up** | 🟥 −0.8 | 🟩 +0.2 |  | ⬜ 0.0 | 🟩 +0.5 | 🟩 +0.5 | 🟩 **+2.9** | 🟩 **+3.9** | 🟩 **+15.2** | **−0.5 s**<br><sub>−1.5 to +0.5</sub> | −1.0 s | +0.5 s |
+| SNC | **SONIC** | 🟥 **−2.3** | 🟥 −1.9 | ⬜ 0.0 |  | 🟥 −0.8 | 🟥 −0.9 | 🟩 **+4.7** | 🟩 **+7.3** | 🟩 **+14.7** | **−0.7 s**<br><sub>−2.1 to +0.6</sub> | −1.1 s | +0.4 s |
+| PLT | **Platforms** | 🟥 −0.4 | 🟥 −1.1 | 🟥 −0.5 | 🟩 +0.8 |  | 🟥 −1.0 | 🟩 **+2.5** | 🟩 **+4.1** | 🟩 **+15.3** | **−0.9 s**<br><sub>−2.1 to +0.4</sub> | −1.0 s | +0.1 s |
+| WAL | **Walls-clean S4** | 🟥 **−3.2** | 🟥 −0.8 | 🟥 −0.5 | 🟩 +0.9 | 🟩 +1.0 |  | 🟩 **+3.1** | 🟩 **+2.5** | 🟩 **+15.7** | **−1.0 s**<br><sub>−2.0 to +0.1</sub> | −1.7 s | +0.7 s |
+| PHP | **PHP student** | 🟥 **−3.5** | 🟥 **−4.7** | 🟥 **−2.9** | 🟥 **−4.7** | 🟥 **−2.5** | 🟥 **−3.1** |  | 🟩 **+2.6** | 🟩 **+11.5** | **−3.9 s**<br><sub>−5.3 to −2.5</sub> | −3.3 s | −0.6 s |
+| HOL | **Holosoma FastSAC** | 🟥 **−6.3** | 🟥 **−6.8** | 🟥 **−3.9** | 🟥 **−7.3** | 🟥 **−4.1** | 🟥 **−2.5** | 🟥 **−2.6** |  | 🟩 **+11.2** | **−5.5 s**<br><sub>−6.5 to −4.5</sub> | −5.4 s | −0.1 s |
+| SVM | **Super Visual Mimic** | 🟥 **−14.9** | 🟥 **−13.7** | 🟥 **−15.2** | 🟥 **−14.7** | 🟥 **−15.3** | 🟥 **−15.7** | 🟥 **−11.5** | 🟥 **−11.2** |  | **−15.5 s**<br><sub>−17.0 to −14.0</sub> | −7.9 s | −7.6 s |
 
-Row against column: how many seconds longer the row stayed free than it let the other. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05. Rating: seconds stronger than Moves-robust S2, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 40 starts were drawn again, within each arena. Of such draws SONIC leads 75 %, Moves-robust S2 leads 17 %.
-
-Not in the table yet, because it has not met everyone everywhere: Platforms, Platforms Get-up.
+Row against column: how many seconds longer the row stayed free than it let the other. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05. Rating: seconds stronger than Moves-robust S2, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 72 starts were drawn again, within each arena. Of such draws GR00T decoupled leads 86 %, Moves-robust S2 leads 12 %.
 
 By arena, how many seconds longer each stays free than it lets the others, on average over the others:
 
-| cerebellum | WCT Quad | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 |
-|---|---|---|---|---|---|
-| **SONIC** | **+5.9 s** | +7.9 s | +2.8 s | **+5.0 s** | **+4.6 s** |
-| **Moves-robust S2** | +5.3 s | +6.1 s | **+6.5 s** | +3.5 s | +1.3 s |
-| **GR00T decoupled** | +4.9 s | **+8.9 s** | +1.4 s | **+5.0 s** | +1.2 s |
-| **Walls-clean S4** | +4.2 s | +2.6 s | +3.6 s | +4.6 s | +1.3 s |
-| **PHP student** | −2.8 s | −9.3 s | +2.6 s | +1.6 s | +4.1 s |
-| **Holosoma FastSAC** | +0.3 s | −0.7 s | −3.9 s | −7.5 s | −3.7 s |
-| **Super Visual Mimic** | −17.7 s | −15.7 s | −13.1 s | −12.2 s | −8.8 s |
+| cerebellum | WCT Quad | WCT 8 m Quad | WCT Backyard, 2021 | WCT 2 arena, 2017 | WCT arena, 2016 | WCT 7 Quad, 2026 | Blacklist Flight Club, 2018 | WCT Meetup 13, 2016 | Chainstore, 2015 |
+|---|---|---|---|---|---|---|---|---|---|
+| **GR00T decoupled** | +3.4 s | +6.3 s | +0.7 s | +4.0 s | +1.0 s | **+7.2 s** | +3.9 s | **+4.9 s** | **+5.8 s** |
+| **Moves-robust S2** | **+4.3 s** | +5.2 s | **+5.5 s** | +2.0 s | +0.8 s | +0.8 s | +3.9 s | **+4.9 s** | +3.3 s |
+| **Platforms Get-up** | +2.7 s | +4.2 s | +3.5 s | +1.8 s | +0.3 s | +4.2 s | +4.5 s | +1.7 s | +2.5 s |
+| **SONIC** | +3.9 s | **+6.5 s** | +1.4 s | **+5.3 s** | **+3.7 s** | −5.2 s | **+5.6 s** | +2.2 s | +0.0 s |
+| **Platforms** | +4.1 s | +5.6 s | +0.8 s | +3.9 s | +2.1 s | +3.4 s | +0.2 s | +0.8 s | +1.1 s |
+| **Walls-clean S4** | +3.9 s | +1.1 s | +3.0 s | +2.9 s | +1.2 s | +5.4 s | +3.9 s | −1.2 s | +0.9 s |
+| **PHP student** | −4.3 s | −10.0 s | +2.7 s | +0.8 s | +3.4 s | −3.5 s | −4.0 s | +1.2 s | +5.3 s |
+| **Holosoma FastSAC** | −0.1 s | −2.5 s | −4.0 s | −8.4 s | −3.4 s | +0.8 s | −2.9 s | −1.6 s | −3.1 s |
+| **Super Visual Mimic** | −17.9 s | −16.5 s | −13.5 s | −12.4 s | −9.1 s | −13.1 s | −15.1 s | −12.9 s | −15.8 s |
 
-Played 2026-12-25. Records: [`records/cerebellum_league.json`](records/cerebellum_league.json), one line a game, each of which can be played again; the games of the WCT Quad whole, state by state: [`records/cerebellum_league_quad12`](records/cerebellum_league_quad12) and [`records/cerebellums_fixed_rules_quad12`](records/cerebellums_fixed_rules_quad12).
+Played 2026-12-28. Records: [`records/cerebellum_league.json`](records/cerebellum_league.json), one line a game, each of which can be played again; the games of the WCT Quad whole, state by state: [`records/cerebellum_league_quad12`](records/cerebellum_league_quad12) and [`records/cerebellums_fixed_rules_quad12`](records/cerebellums_fixed_rules_quad12).
 
 ### The cerebellums' cards
 
-<p align="center"><img src="media/cards_cerebellums.webp" width="880" alt="GR00T decoupled 53; Walls-clean S4 51; SONIC 50; Moves-robust S2 50; Holosoma FastSAC 40; PHP student 30; Super Visual Mimic 23"></p>
+<p align="center"><img src="media/cards_cerebellums.webp" width="880" alt="Platforms 54; GR00T decoupled 53; Walls-clean S4 51; SONIC 50; Moves-robust S2 50; Platforms Get-up 41; Holosoma FastSAC 40; PHP student 30; Super Visual Mimic 23"></p>
 
-The brains' exam with the layers exchanged: the fixed rules steer both robots, and every cerebellum meets Moves-robust S2, 8 chases in each role in the arena WCT Quad, so Moves-robust S2 has 50 by construction. Inside the line: the share of its 96 games in that arena in which it never stepped over the boundary. Moves-robust S2 and Walls-clean S4 were trained for this benchmark; the others run as their makers released them and were not trained for tag. [What each score means](docs/SCORING.md#the-card).
+The brains' exam with the layers exchanged: the fixed rules steer both robots, and every cerebellum meets Moves-robust S2, 8 chases in each role in the arena WCT Quad, so Moves-robust S2 has 50 by construction. Inside the line: the share of its 128 games in that arena in which it never stepped over the boundary. Moves-robust S2 and Walls-clean S4 were trained for this benchmark; the others run as their makers released them and were not trained for tag. [What each score means](docs/SCORING.md#the-card).
 
 | cerebellum | overall | chase | run | on its feet | inside the line | human scale |
 |---|---|---|---|---|---|---|
+| **Platforms** | **54** | 24 | 85 | 100 | 5 | 9 |
 | **GR00T decoupled** | **53** | 13 | 94 | 100 | 20 | 12 |
-| **Walls-clean S4** | **51** | 17 | 85 | 100 | 14 | 8 |
-| **SONIC** | **50** | 27 | 74 | 100 | 7 | 10 |
+| **Walls-clean S4** | **51** | 17 | 85 | 100 | 11 | 8 |
+| **SONIC** | **50** | 27 | 74 | 100 | 6 | 10 |
 | **Moves-robust S2** | **50** | 28 | 72 | 100 | 12 | 10 |
-| **Holosoma FastSAC** | **40** | 6 | 73 | 100 | 32 | 8 |
-| **PHP student** | **30** | 0 | 60 | 100 | 34 | 7 |
-| **Super Visual Mimic** | **23** | 0 | 46 | 19 | 1 | 0 |
+| **Platforms Get-up** | **41** | 6 | 76 | 100 | 7 | 9 |
+| **Holosoma FastSAC** | **40** | 6 | 73 | 100 | 30 | 8 |
+| **PHP student** | **30** | 0 | 60 | 100 | 33 | 7 |
+| **Super Visual Mimic** | **23** | 0 | 46 | 19 | 2 | 0 |
 
 ### Each cerebellum under the reference brain
 
@@ -857,7 +861,7 @@ How the games of every pair ended:
 | `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 5 | 3 | 0 | 0 | 25.6 s |
 | `wct_moves_robust_s2` | `wct_platforms` | 8 | 4 | 4 | 0 | 0 | 25.5 s |
 
-### Cerebellum match 15: cerebellum against cerebellum, arena WCT Quad
+### Cerebellum match 16: cerebellum against cerebellum, arena WCT Quad
 
 Round robin of `wct_platforms_getup` and the first two cerebellums trained here, under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-27; 48 games. Each robot runs under its own cerebellum. Records: [`records/platforms_getup_vs_cerebellums`](records/platforms_getup_vs_cerebellums).
 
@@ -886,7 +890,7 @@ How the games of every pair ended:
 | `wct_platforms_getup` | `wct_moves_robust_s2` | 8 | 1 | 7 | 0 | 0 | 28.3 s |
 | `wct_platforms_getup` | `wct_walls_clean_s4` | 8 | 3 | 5 | 0 | 0 | 27.5 s |
 
-### Cerebellum match 16: cerebellum against cerebellum, arena WCT Quad
+### Cerebellum match 17: cerebellum against cerebellum, arena WCT Quad
 
 `wct_platforms_getup` against `wct_platforms`, the policy it was trained from, under the fixed rules, both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-27; 16 games. Each robot runs under its own cerebellum. Records: [`records/platforms_getup_vs_platforms`](records/platforms_getup_vs_platforms).
 
@@ -994,6 +998,35 @@ How the games of every pair ended:
 | `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 4 | 1 | 0 | 3 | 15.2 s |
 | Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 0 | 7 | 1 | 29.9 s |
 | Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 0 | 8 | 0 | 30.0 s |
+
+### Cerebellum match 15: cerebellum against cerebellum, arena Blacklist Flight Club, 2018
+
+Round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s; played 2026-12-27; 48 games. Each robot runs under its own cerebellum. Records: [`records/cerebellums_fixed_rules_flight2018`](records/cerebellums_fixed_rules_flight2018).
+
+| rank | cerebellum (low-level controller) | brain on both sides | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_walls_clean_s4`** | Fixed rules (the reference brain) | **+9.6 s** | 10 of 16 (62 %) | 19.6 s | 15 of 16 (94 %) | 29.2 s | +9 | 0 |
+| 2 | **`wct_moves_robust_s2`** | Fixed rules (the reference brain) | **+8.4 s** | 9 of 16 (56 %) | 20.2 s | 14 of 16 (88 %) | 28.5 s | +7 | 1 |
+| 3 | **Super Visual Mimic, released policy** | Fixed rules (the reference brain) | **-18.0 s** | 0 of 16 (0 %) | 30.0 s | 0 of 16 (0 %) | 12.0 s | -16 | 20 |
+
+Every pair as a match of 16 chases, with the exact test of [Scoring](docs/SCORING.md):
+
+| match | evasions | time free | winner | free longer by | p |
+|---|---|---|---|---|---|
+| `wct_moves_robust_s2` against Super Visual Mimic, released policy | 8 : 0 | 240 s : 95 s | `wct_moves_robust_s2` | +18.1 s | 0.01 |
+| `wct_walls_clean_s4` against `wct_moves_robust_s2` | 7 : 6 | 228 s : 217 s | `wct_walls_clean_s4` | +1.4 s | 1.00 |
+| `wct_walls_clean_s4` against Super Visual Mimic, released policy | 8 : 0 | 240 s : 98 s | `wct_walls_clean_s4` | +17.8 s | 0.01 |
+
+How the games of every pair ended:
+
+| chaser's cerebellum | evader's cerebellum | games | tags | escapes | chaser fell | evader fell | average time free |
+|---|---|---|---|---|---|---|---|
+| `wct_walls_clean_s4` | `wct_moves_robust_s2` | 8 | 1 | 6 | 0 | 1 | 27.1 s |
+| `wct_walls_clean_s4` | Super Visual Mimic, released policy | 8 | 5 | 0 | 0 | 3 | 12.2 s |
+| `wct_moves_robust_s2` | `wct_walls_clean_s4` | 8 | 1 | 7 | 0 | 0 | 28.5 s |
+| `wct_moves_robust_s2` | Super Visual Mimic, released policy | 8 | 5 | 0 | 0 | 3 | 11.9 s |
+| Super Visual Mimic, released policy | `wct_walls_clean_s4` | 8 | 0 | 1 | 7 | 0 | 30.0 s |
+| Super Visual Mimic, released policy | `wct_moves_robust_s2` | 8 | 0 | 1 | 7 | 0 | 30.0 s |
 
 ### Cerebellum match 7: cerebellum against cerebellum, arena WCT 2 arena, 2017
 
@@ -1258,29 +1291,35 @@ How the games of every pair ended:
 
 ### On starts that the board does not use
 
-The board's games start from the seeds 0 to 7, which everybody knows. From seed 1000 on the evader starts anywhere on the floor that has room and lies far enough from the chaser, drawn by the seed (`--from-seed 1000`). The same round robin from 16 such starts, 672 games an arena: every cerebellum's margin there, and in brackets on the board's 8 starts.
+The board's games start from the seeds 0 to 7, which everybody knows. From seed 1000 on the evader starts anywhere on the floor that has room and lies far enough from the chaser, drawn by the seed (`--from-seed 1000`). The same round robin from 16 such starts, 1152 games an arena: every cerebellum's margin there, and in brackets on the board's 8 starts.
 
-| arena | `wct_moves_robust_s2` | `wct_walls_clean_s4` | Super Visual Mimic, released policy | GR00T decoupled | Holosoma FastSAC | PHP student | SONIC |
-|---|---|---|---|---|---|---|---|
-| WCT Quad | **+4.0 s** (+5.3) | **+4.3 s** (+4.2) | **-10.4 s** (-17.7) | **+1.2 s** (+4.9) | **-2.0 s** (+0.3) | **-0.8 s** (-2.8) | **+3.6 s** (+5.9) |
-| WCT 8 m Quad | **+6.4 s** (+6.1) | **+2.6 s** (+2.6) | **-16.0 s** (-15.7) | **+4.7 s** (+8.9) | **-0.0 s** (-0.7) | **-4.6 s** (-9.3) | **+7.0 s** (+7.9) |
-| WCT Backyard, 2021 | **+4.8 s** (+6.5) | **+4.3 s** (+3.6) | **-11.2 s** (-13.1) | **+1.4 s** (+1.4) | **-4.3 s** (-3.9) | **+2.9 s** (+2.6) | **+2.0 s** (+2.8) |
-| WCT 2 arena, 2017 | **+2.6 s** (+3.5) | **+2.4 s** (+4.6) | **-5.3 s** (-12.2) | **+2.5 s** (+5.0) | **-6.0 s** (-7.5) | **+0.6 s** (+1.6) | **+3.3 s** (+5.0) |
-| WCT arena, 2016 | **+2.8 s** (+1.3) | **+0.3 s** (+1.3) | **-5.9 s** (-8.8) | **+1.5 s** (+1.2) | **-4.7 s** (-3.7) | **+0.5 s** (+4.1) | **+5.6 s** (+4.6) |
+| arena | `wct_moves_robust_s2` | `wct_walls_clean_s4` | Super Visual Mimic, released policy | GR00T decoupled | Holosoma FastSAC | PHP student | SONIC | `wct_platforms` | `wct_platforms_getup` |
+|---|---|---|---|---|---|---|---|---|---|
+| WCT Quad | **+2.7 s** (+4.3) | **+3.2 s** (+3.9) | **-10.8 s** (-17.9) | **+0.2 s** (+3.4) | **-2.5 s** (-0.1) | **-2.0 s** (-4.3) | **+2.4 s** (+3.9) | **+2.7 s** (+4.1) | **+4.2 s** (+2.7) |
+| WCT 8 m Quad | **+4.8 s** (+5.2) | **+1.9 s** (+1.1) | **-16.8 s** (-16.5) | **+4.6 s** (+6.3) | **-1.0 s** (-2.5) | **-4.8 s** (-10.0) | **+6.0 s** (+6.5) | **+3.2 s** (+5.6) | **+2.1 s** (+4.2) |
+| WCT 7 Quad, 2026 | **+2.8 s** (+0.8) | **+5.0 s** (+5.4) | **-12.4 s** (-13.1) | **+7.1 s** (+7.2) | **-0.4 s** (+0.8) | **-2.5 s** (-3.5) | **-5.0 s** (-5.2) | **+2.6 s** (+3.4) | **+2.9 s** (+4.2) |
+| WCT Backyard, 2021 | **+4.1 s** (+5.5) | **+3.5 s** (+3.0) | **-11.0 s** (-13.5) | **+1.3 s** (+0.7) | **-4.3 s** (-4.0) | **+2.3 s** (+2.7) | **+0.8 s** (+1.4) | **+2.2 s** (+0.8) | **+1.3 s** (+3.5) |
+| Blacklist Flight Club, 2018 | **+4.3 s** (+3.9) | **+3.7 s** (+3.9) | **-18.1 s** (-15.1) | **+2.0 s** (+3.9) | **-1.3 s** (-2.9) | **-1.9 s** (-4.0) | **+5.0 s** (+5.6) | **+3.2 s** (+0.2) | **+3.2 s** (+4.5) |
+| WCT 2 arena, 2017 | **+1.3 s** (+2.0) | **+2.6 s** (+2.9) | **-5.0 s** (-12.4) | **+2.0 s** (+4.0) | **-6.1 s** (-8.4) | **+0.0 s** (+0.8) | **+3.6 s** (+5.3) | **+0.3 s** (+3.9) | **+1.3 s** (+1.8) |
+| WCT arena, 2016 | **+2.9 s** (+0.8) | **-0.7 s** (+1.2) | **-6.1 s** (-9.1) | **+1.0 s** (+1.0) | **-5.0 s** (-3.4) | **-0.1 s** (+3.4) | **+4.6 s** (+3.7) | **+1.5 s** (+2.1) | **+1.8 s** (+0.3) |
+| WCT Meetup 13, 2016 | **+1.5 s** (+4.9) | **+0.1 s** (-1.2) | **-11.1 s** (-12.9) | **+6.8 s** (+4.9) | **-3.7 s** (-1.6) | **+4.0 s** (+1.2) | **+2.0 s** (+2.2) | **+0.2 s** (+0.8) | **+0.2 s** (+1.7) |
+| Chainstore, 2015 | **+1.7 s** (+3.3) | **+2.8 s** (+0.9) | **-13.2 s** (-15.8) | **+4.8 s** (+5.8) | **-0.8 s** (-3.1) | **+0.1 s** (+5.3) | **+2.5 s** (-0.0) | **+1.7 s** (+1.1) | **+0.4 s** (+2.5) |
 
-Of the 46 differences that the board's 8 starts call more than chance (p ≤ 0.05), all are there again with the same winner; of the 59 others, 36.
+Of the 104 differences that the board's 8 starts call more than chance (p ≤ 0.05), all are there again with the same winner; of the 220 others, 141.
 
-Over the 5 arenas together, as ratings counted from `wct_moves_robust_s2`:
+Over the 9 arenas together, as ratings counted from `wct_moves_robust_s2`:
 
 | cerebellum | from these starts | on the board |
 |---|---|---|
-| SONIC | **+0.2 s** | +0.6 s |
+| GR00T decoupled | **+0.4 s** | +0.6 s |
 | `wct_moves_robust_s2` | 0 | 0 |
-| `wct_walls_clean_s4` | **−1.1 s** | −1.1 s |
-| GR00T decoupled | **−1.6 s** | −0.2 s |
-| PHP student | **−3.8 s** | −4.5 s |
-| Holosoma FastSAC | **−6.4 s** | −6.6 s |
-| Super Visual Mimic, released policy | **−11.9 s** | −15.4 s |
+| `wct_walls_clean_s4` | **−0.4 s** | −1.0 s |
+| SONIC | **−0.4 s** | −0.7 s |
+| `wct_platforms` | **−0.8 s** | −0.9 s |
+| `wct_platforms_getup` | **−0.9 s** | −0.5 s |
+| PHP student | **−3.1 s** | −3.9 s |
+| Holosoma FastSAC | **−5.1 s** | −5.5 s |
+| Super Visual Mimic, released policy | **−12.9 s** | −15.5 s |
 
 The human scale in the arena WCT Quad, 15 speeds in both roles from 8 fresh starts, and in the same arena from the board's:
 
@@ -1317,8 +1356,9 @@ There an athlete who touches the floor beyond the line loses the chase, and only
 | Cerebellum match 12 (cerebellums) | WCT Meetup 13, 2016 | 48 | 26 | 38 | 20 | 8 of 20 |
 | Cerebellum match 13 (cerebellums) | Chainstore, 2015 | 48 | 12 | 14 | 8 | 18 of 27 |
 | Cerebellum match 14 (cerebellums) | WCT Quad | 48 | 45 | 44 | 22 | 13 of 24 |
-| Cerebellum match 15 (cerebellums) | WCT Quad | 48 | 46 | 45 | 25 | 12 of 21 |
-| Cerebellum match 16 (cerebellums) | WCT Quad | 16 | 15 | 16 | 10 | 5 of 7 |
+| Cerebellum match 15 (cerebellums) | Blacklist Flight Club, 2018 | 48 | 48 | 47 | 17 | 7 of 12 |
+| Cerebellum match 16 (cerebellums) | WCT Quad | 48 | 46 | 45 | 25 | 12 of 21 |
+| Cerebellum match 17 (cerebellums) | WCT Quad | 16 | 15 | 16 | 10 | 5 of 7 |
 
 <!-- end of tables -->
 

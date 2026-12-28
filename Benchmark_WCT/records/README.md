@@ -19,8 +19,8 @@
 | `mpc_vs_rules/`, `search_vs_rules/` | brains, reference match, in version 4 of the 12 m Quad | two programs that plan without a language model: the MPC brain (`examples/mpc_brain.py`) and the planner; `moves-robust-s2` | 16 each |
 | `still_vs_rules/`, `wander_vs_rules/` | no brains, in version 4 of the 12 m Quad | two programs that know nothing of the game, one stands still, one walks from one random place to the next, in the same reference match: what a score is worth | 16 each |
 | `pairs/` | brains, in version 4 of the 12 m Quad | a folder `<A>_vs_<B>/` for every two brains, each with the settings of its reference match; both robots under `moves-robust-s2`. With match 3 and the reference matches these are the cells of [who beats whom](../LEADERBOARD.md#who-beats-whom) | 16 each |
-| `cerebellum_league.json` | cerebellums, in five of World Chase Tag's arenas | seven cerebellums, everyone against everyone under the fixed rules, from the board's 8 starts: outcomes only, one line a game; every game can be played again | 1,680 |
-| `cerebellum_league_quad12/` | cerebellums, in version 4 of the 12 m Quad | the games of the league in that arena that are not in `cerebellums_fixed_rules_quad12/`, whole | 288 |
+| `cerebellum_league.json` | cerebellums, in all nine of World Chase Tag's arenas | nine cerebellums, everyone against everyone under the fixed rules, from the board's 8 starts: outcomes only, one line a game; every game can be played again | 5,184 |
+| `cerebellum_league_quad12/` | cerebellums, in version 4 of the 12 m Quad | the games of the league in that arena that are not in `cerebellums_fixed_rules_quad12/`, `platforms_vs_cerebellums/` or one of the two folders of `platforms-getup`, whole | 448 |
 | `cerebellums_fixed_rules/` | cerebellums | `moves-robust-s2`, `walls-clean-s4` and `released`, each robot under its own; the fixed rules on both sides | 48 |
 | `cerebellums_fixed_rules_quad12/` | cerebellums, in version 4 of the 12 m Quad | the same three, the same way | 48 |
 | `platforms_vs_cerebellums/` | cerebellums, in version 4 of the 12 m Quad | `platforms`, `moves-robust-s2` and `walls-clean-s4`, the same way | 48 |
@@ -29,6 +29,7 @@
 | `cerebellums_fixed_rules_wct2021/` | cerebellums, in the WCT garden arena of 2021 | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_wct2016/` | cerebellums, in the WCT arena of 2016 | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_wct2026/` | cerebellums, in the 12 m Quad of 2026 | the same three, the same way | 48 |
+| `cerebellums_fixed_rules_flight2018/` | cerebellums, in the arena of the Blacklist Flight Club, 2018 | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_meetup13/` | cerebellums, in the arena of Meetup 13, 2016 | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_wct2015/` | cerebellums, in the gym of 2015 | the same three, the same way | 48 |
 | `cerebellums_fixed_rules_kabaddi/` | cerebellums, on the kabaddi court | the same three, the same way | 48 |
@@ -44,11 +45,11 @@
 | `rgb_seeker_vs_rules/` | brains, onboard RGB camera track, in version 3 | the same match | 16 |
 | `rgb_gemma4_vs_rules/`, `rgb_inkling2_vs_rules/`, `rgb_ministral3_vs_rules/`, `rgb_qwen38_vs_rules/`, `rgb_qwen4_vs_rules/` | brains, onboard RGB camera track, in version 4 of the 12 m Quad | the open models that can see, each with the picture from its robot's camera and nothing else, against the fixed rules; `moves-robust-s2` | 16 each |
 | `strict.json` | every game of two robots from the board's starts | when each robot first stepped over the line, whether a tag was made with an arm, and whether the line would have changed who won (`benchmark/strict.py`) | |
-| `fresh_starts.json` | cerebellums, in five of World Chase Tag's arenas | all seven again, everyone against everyone, from 16 starts that the board does not use (`benchmark/play.py --from-seed 1000`): outcomes only, one line a game; every game can be played again | 3,360 |
+| `fresh_starts.json` | cerebellums, in all nine of World Chase Tag's arenas | all nine again, everyone against everyone, from 16 starts that the board does not use (`benchmark/play.py --from-seed 1000`): outcomes only, one line a game; every game can be played again | 10,368 |
 | `clock1000/` | brains, in version 4 of the 12 m Quad | the exam on the thinking clock, 1,000 tokens a second ([the rule](../docs/SCORING.md#the-thinking-clock)): a folder `<BRAIN>_vs_rules/` for every brain that has taken it; `-low` and `-off`: the same brain with less thinking, or none; `<BRAIN>_vs_<BRAIN>-low/` or `-off/`: against itself with less; `<BRAIN>_vs_<BRAIN>/`: against each other | 16 each |
 | `clock0/` | brains, in version 4 of the 12 m Quad | the same in a world that waits: the exam of the brains with less thinking, or none, and every model against itself with less | 16 each |
 | `clock1000_near/` | brains, in version 4 of the 12 m Quad | the exam on the thinking clock from 16 other starts within reach of each other. Without the states, as the next two | 32 each |
-| `clock_own_speed/` | brains, in version 4 of the 12 m Quad | the exam and the match against itself with the clock at the speed at which our cards serve this model alone, 75 to 185 tokens a second | 16 each |
+| `clock_own_speed/` | brains, in version 4 of the 12 m Quad | the exam and the match against itself with the clock at the speed at which our cards serve this model alone, 40 to 185 tokens a second | 16 each |
 | `clock250/`, `clock4000/` | brains, in version 4 of the 12 m Quad | the same games of gpt-oss-20b at two other rates | 16 each |
 | `exam_fresh/` | brains, in version 4 of the 12 m Quad | a folder `<BRAIN>_vs_rules/` for every brain that has taken the exam again from 16 starts that the board does not use, the same settings | 32 each |
 | `exam_fresh/mpc_vs_qwen4/` | brains, in version 4 of the 12 m Quad | the MPC brain and Qwen4-35B-A3B against each other from the same 16 starts, both on `moves-robust-s2`; Qwen4 with the settings of its exam. An additional match, not a cell of the board | 32 |

@@ -120,16 +120,17 @@ def cards_of_cerebellums(entered):
     games, first, me = scoring.load(ROOT / duel["records"]), bodies[0], lambda c: f"rules-on-{c['play']}"
     line = json.loads((ROOT / "records/strict.json").read_text())
     whole = entered.get("league", {}).get("whole")          # the controllers that came later met the reference cerebellum in the league
-    more = scoring.load(ROOT / whole) if whole else {}
-    strict = {**line[Path(duel["records"]).name], **(line[Path(whole).name] if whole else {})}
-    of_duel, games = set(games), {**games, **more}
+    later = [d["records"] for d in entered.get("duels", []) if d.get("arena") == head and d is not duel] + ([whole] if whole else [])
+    held = {duel["records"]: games, **{f: scoring.load(ROOT / f) for f in later}}
+    strict = {label: g for f in held for label, g in line[Path(f).name].items()}
+    games = {k: g for some in held.values() for k, g in some.items()}
     scale = {e["cerebellum"]: e["both"]["human"] for e in json.loads((ROOT / entered["human_scale"]["records"] / "human_scale.json").read_text())["entrants"] if e["brain"] == "rules"}
     for c in bodies:
         if c is first:
             records = f"{c['data']}/{head}"
             facts = baseline(records, REFERENCE_SEEDS, arenas[head]["file"].removesuffix("_walls"))["walls"][3]
         else:
-            records = duel["records"] if any(me(c) in k for k in of_duel) else whole
+            records = next(f for f, some in held.items() if any(set(k[:2]) == {me(c), me(first)} for k in some))
             facts = scoring.profile([g for k, g in games.items() if k[:2] == (me(c), me(first))], [g for k, g in games.items() if k[:2] == (me(first), me(c))])
         if "card" not in c or not facts["chases"] or c["play"] not in scale:
             continue
@@ -539,7 +540,7 @@ def tables(entered):
     lines += ["## Who beats whom", "", *grid(entered), "", *roles(entered), "### Pair by pair", "", *pair_by_pair(entered), "",
               "## How a chase is scored", "",
               "By the clock: how long the evader stayed free. The chaser wants it short, the evader long. A chase without a tag counts with its "
-              "30 s. A robot does not get up again: an evader that falls is caught there, a chaser that falls tags no one. So every "
+              "30 s. A fall ends the chase: an evader that falls is caught there, a chaser that falls tags no one. So every "
               "entrant has two abilities, as [World Chase Tag's athletes](https://www.worldchasetag.com/chasers) have: how often and how fast it catches, "
               "how often it escapes and how long it stays free. The two make the margin that orders a match: average time free less average chase time, "
               "how much longer an entrant stays free than it lets the others. The whole method, where it is looser than World Chase Tag, and what it cannot say yet: "

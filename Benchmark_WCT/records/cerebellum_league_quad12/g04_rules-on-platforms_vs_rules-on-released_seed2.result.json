@@ -1,0 +1,120 @@
+{
+ "label": "g04_rules-on-platforms_vs_rules-on-released_seed2",
+ "field": "wct",
+ "track": "global",
+ "index": 4,
+ "chaser": "rules-on-platforms",
+ "evader": "rules-on-released",
+ "seed": 2,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "platforms",
+   "policy": "policies/wct_platforms",
+   "moves": "data/wct_platforms/quad12/moves.json",
+   "doors": "data/wct_platforms/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "released",
+   "policy": "released",
+   "moves": "data/released_policy/quad12/moves.json",
+   "doors": "data/released_policy/quad12/doors.json",
+   "spot_turns": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 2,
+  "players": {
+   "chaser": "rules-on-platforms",
+   "evader": "rules-on-released"
+  },
+  "start": "plate",
+  "evader_start": [
+   -4.0,
+   2.0
+  ],
+  "outcome": "tag",
+  "seconds": 24.22,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    1.37,
+    -2.19,
+    0.7
+   ],
+   "evader": [
+    1.43,
+    -2.61,
+    0.11
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "fl_R_top"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 1.11,
+   "evader": 0.71
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 1
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 4.09
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 1
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": [
+     {
+      "step": 462,
+      "what": "stuck",
+      "where": [
+       -6.58138256643249,
+       1.498781874355287
+      ]
+     }
+    ]
+   }
+  },
+  "real_time_factor": 0.53
+ },
+ "states_sha256": "0383077fa343079f0dfbb437d64b73b6b0c3f5aa59b7d4f4edc24ab555ebb69c"
+}

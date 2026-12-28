@@ -59,6 +59,9 @@ fi
 if "$PY" -I -B benchmark/leaderboard.py --check > /dev/null 2>&1; then say ok "LEADERBOARD.md is what the records give"
 else say FAIL "LEADERBOARD.md is out of date: run python benchmark/leaderboard.py"; fi
 
+if "$PY" -I -B benchmark/start_checks.py --check; then say ok "arena pairings, starts and exact retest counts"
+else say FAIL "fresh starts or recorded counts differ"; fi
+
 for scale in records/human_scale records/human_scale_brains records/human_scale_brains_again records/human_scale_fresh; do
   [ -d "$scale" ] || continue
   if ! "$PY" -I -B -c 'import numpy' > /dev/null 2>&1; then echo "-      $scale is left out: no numpy"

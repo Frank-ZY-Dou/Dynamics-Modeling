@@ -71,7 +71,7 @@ roles exchanged, in the present version of the 12 m Quad, both robots on the sam
 - **How firm a rating is.** All pairs meet from the same eight starts, so the ratings hang on which eight these are. The starts are drawn again, eight out of
   the eight with replacement, the same draw for every pair, and every draw gives new ratings; all 6,435 draws there are are counted, each with its
   probability. The table gives the middle 95 % of them under every rating, and the share of the draws in which an entrant comes first
-  ([`spread()`](../benchmark/scoring.py)). The cerebellums meet in five arenas, and there the starts are drawn again within each arena. Two entrants whose ranges overlap widely are not told apart yet. With eight starts such a range is rough itself, and rather too narrow.
+  ([`spread()`](../benchmark/scoring.py)). The cerebellums meet in nine arenas, and there the starts are drawn again within each arena. Two entrants whose ranges overlap widely are not told apart yet. With eight starts such a range is rough itself, and rather too narrow.
 - **Chasing and evading, apart.** Every pair plays 8 chases in each role, so each role has [a table of its own](../LEADERBOARD.md#chasing-and-evading-apart): how many seconds the
   brain of the row takes to catch that of the column, and, the same chases seen from the other side, how many it stays free from it. The rating splits in the same way, by least
   squares again, into a part for chasing and a part for evading, as a team's rating splits into its offense and its defense ([Massey, 1997](REFERENCES.md#massey1997), chapter 4): how
@@ -169,9 +169,11 @@ the same order:
 | `wct_walls_clean_s4` | 8.3 % | 18.2 % | 9.1 % | 17.4 % |
 | Super Visual Mimic's released policy | 0.3 % | -1.9 % | 0.9 % | -2.8 % |
 
-**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So the first seven cerebellums of the league have met again, everyone against everyone, on 16 others in each of five of World Chase Tag's arenas, 3,360 games: from seed
-1000 on the evader starts anywhere on the floor that has room, drawn by the seed (`--from-seed 1000`). The 46 differences that the exact test calls
-more than chance on the board are all there again. Of the 59 it does not, 36 keep their sign, as one would expect of chance. On the human scale
+**Started elsewhere.** Everybody knows the board's starts, the seeds 0 to 7. So all nine cerebellums have met again, everyone against everyone, from 16 others in each of World Chase Tag's nine arenas, 10,368 games: from seed
+1000 on the evader starts anywhere on the floor that has room, drawn by the seed (`--from-seed 1000`). Two cerebellums in one arena make one difference, 324 in all, and 104 of them have p ≤ 0.05 on the
+board. All 104 keep their sign from the other starts, 85 with p ≤ 0.05 again. Of the other 220, 141 keep it. In seven of the nine arenas the same cerebellum comes first again, where 2.6 would be expected if arenas did not matter
+(p = 0.003, [`benchmark/arena_leads.py`](../benchmark/arena_leads.py)). (No other p here is corrected for the number of pairs;
+[`benchmark/start_checks.py`](../benchmark/start_checks.py) counts them all.) On the human scale
 in the 12 m Quad our first two cerebellums, 10.8 % and 5.7 % on the board's starts, are level on fresh ones, 6.7 % and 6.9 %: which of the two is
 better is open, whatever their ranks ([the tables](../LEADERBOARD.md#on-starts-that-the-board-does-not-use)).
 
@@ -210,6 +212,7 @@ official ones. Game by game: [`records/strict.json`](../records/strict.json), wr
 | fall when a chase is being lost | a fall counts on the clock like a tag |
 | tune an entry on the eight starts | the rules forbid it, and a rank can be checked on starts drawn after the entry is in: from seed 1000 on the evader starts anywhere on the floor (`--from-seed`) |
 | play a match again until it goes well | the first complete run is the entry; one that was played more than once brings every run ([the rules](../CONTRIBUTING.md#the-rules)) |
+| stop in a narrow place: a point closer than 0.6 m to an obstacle moves out to the nearest roomier place, so a chaser that points at you stops there | both brains are told the rule. In 4 of the 976 chases of the table, as it stood on 28 December 2026, a chaser stood so for 3 s or more, once for 13 s ([`benchmark/hiding_places.py`](../benchmark/hiding_places.py)). To mend it would change recorded games: it waits for the next version of the game |
 | think for minutes over every answer | allowed, and shown: the board gives the seconds an answer took |
 | have another model answer than the one named | a replay proves the game, not who answered. An open model can be asked again; for a closed one the entrant's word stands |
 

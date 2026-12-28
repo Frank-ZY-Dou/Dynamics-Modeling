@@ -9,6 +9,9 @@
 | `scoring.py` | how a chase is scored: an entrant's two abilities, every pair as a match of 16 chases, and the exact test ([`../docs/SCORING.md`](../docs/SCORING.md)); prints them for any folder of games |
 | `countings.py` | the human scale counted in three other ways: does the order hang on the way of counting? |
 | `strict.py` | the recorded games under World Chase Tag's own line and its tag by hand |
+| `start_checks.py` | do the clear differences between the cerebellums come again from other starts? |
+| `arena_leads.py` | does the same cerebellum come first in an arena again from other starts, and how often would it if arenas did not matter? |
+| `hiding_places.py` | how often a chaser stops short of an evader that stands in a narrow place |
 | `film.py` | a film of a recorded game on the CPU |
 | `rgb.py` | the onboard RGB camera track: a brain that gets only the picture from its robot's own camera |
 | `seeker.py` | a brain for that track without a model, also as a player program |

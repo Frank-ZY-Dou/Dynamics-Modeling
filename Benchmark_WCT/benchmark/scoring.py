@@ -5,7 +5,7 @@ One number says how a chase went: how long the evader stayed free.  The chaser w
 
     a tag                                 the time of the tag
     no tag                                the whole time, LIMIT
-    the evader falls                      the time of its fall: this robot does not get up again, so it is caught there
+    the evader falls                      the time of its fall: the game waits for no robot to get up, so it is caught there
     the chaser falls                      the whole time: it will tag no one any more
 
 No game is left out, so nobody gains by falling when a game is being lost.

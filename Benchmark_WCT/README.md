@@ -40,7 +40,8 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 - **A human scale.** Entrants also play the same stand-in for an athlete, from standing still (0 %) to full pace (100 %). The
   best cerebellum so far is at 12 %, a person who only walks at 36 %.
 - **Arenas that exist.** Nine of World Chase Tag's own arenas and four other grounds, built from public drawings, rule
-  books and footage, each with its source.
+  books and footage, each with its source. They ask for different things: in seven of the nine the same cerebellum comes
+  first again when everybody starts elsewhere ([how](docs/RESULTS.md#results-cerebellums)).
 - **Exact replays, offline.** A game is deterministic and needs no GPU. Every recorded game replays state for state,
   with no model, so every number on the board can be checked.
 - **Checked for luck.** Every clear gap between the cerebellums came out again from starts nobody had seen, a score measured
@@ -111,9 +112,9 @@ Of the language models it leads them the most, and two programs lead them too, t
 </p>
 <p align="center"><sub>Every brain takes the same exam, 16 chases against the fixed rules, which have 50 by construction. <a href="docs/SCORING.md#the-card">What the scores mean</a>. Eight starts are few: <a href="docs/SCORING.md#how-the-board-is-checked">from 16 others</a> five open models scored 41 to 52.</sub></p>
 <p align="center">
-  <a href="LEADERBOARD.md#the-cerebellums-cards"><img src="media/cards_cerebellums.webp" width="640" alt="The cerebellums' cards: GR00T decoupled 53, Walls-clean S4 51, SONIC 50, Moves-robust S2 50, Holosoma FastSAC 40, PHP student 30, Super Visual Mimic 23"></a>
+  <a href="LEADERBOARD.md#the-cerebellums-cards"><img src="media/cards_cerebellums.webp" width="640" alt="The cerebellums' cards: Platforms 54, GR00T decoupled 53, Walls-clean S4 51, SONIC 50, Moves-robust S2 50, Platforms Get-up 41, Holosoma FastSAC 40, PHP student 30, Super Visual Mimic 23"></a>
 </p>
-<p align="center"><sub>The same exam for the cerebellums, under one brain: 16 chases against Moves-robust S2. Moves-robust S2 and Walls-clean S4 were trained for it, the others run as their makers released them. <a href="LEADERBOARD.md#who-beats-whom-cerebellum-against-cerebellum">Everyone against everyone, in five arenas</a>.</sub></p>
+<p align="center"><sub>The same exam for the cerebellums, under one brain: 16 chases against Moves-robust S2. Moves-robust S2, Walls-clean S4 and the two Platforms policies were trained for it, the others run as their makers released them. <a href="LEADERBOARD.md#who-beats-whom-cerebellum-against-cerebellum">Everyone against everyone, in nine arenas</a>.</sub></p>
 
 **Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)), Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), GPT-6.3 Astra, GPT-6.2 Sol and GPT-6.1 Terra through the Codex client ([OpenAI, 2026c](docs/REFERENCES.md#openai2026c), [2026b](docs/REFERENCES.md#openai2026b), [2026a](docs/REFERENCES.md#openai2026a)), and the open weights gpt-oss-20b ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)), Gemma 4 26B A4B ([Gemma Team, 2026](docs/REFERENCES.md#gemma2026)), Nemotron 3 Nano 30B A3B ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)), Inkling 2 Mini ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)) and Ministral 3 14B Reasoning ([Liu, A.H. et al., 2026](docs/REFERENCES.md#liu2026ministral)). GPT-6.2 Sol (Codex) and GPT-6.1 Terra (Codex) are not on the human scale yet. Three programs without a language model play too: the fixed rules, a planner that solves the pursuit game on the floor map ([both](benchmark/README.md)), and the MPC brain, which plans with a critic learned from games ([`examples/mpc_brain.py`](examples/mpc_brain.py)).
 
@@ -225,13 +226,15 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
   ([#12](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/12)).
 - [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)); the Map-based MPC brain, which plans on the floor map of any arena ([#10](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/10)); the cerebellum
-  `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)); and `wct_platforms_getup`, trained
-  further to get up after a fall ([#20](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/20)).
+  `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)), and `wct_platforms_getup`, trained
+  further to get up after a fall ([#20](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/20)); the option that keeps robots off the boundary line ([#22](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/22)); and the page on which a
+  person is the brain ([#25](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/25)).
 - [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
   ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
 - [Zhengming Yu](https://github.com/Yzmblog): the Blacklist Flight Club arena of 2018, measured from two recordings
-  ([#14](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/14)).
-- [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)).
+  ([#14](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/14)), and the tool that says which point to measure next ([#21](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/21)).
+- [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games
+  ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)), and so do the other scripts ([#23](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/23)).
 - [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).
 
 An entry that is accepted puts its author on this list: [how to contribute](CONTRIBUTING.md).
