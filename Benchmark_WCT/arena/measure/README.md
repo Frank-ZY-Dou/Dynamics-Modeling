@@ -8,6 +8,8 @@ judges the pictures. An arena takes the agent about two hours, and no GPU.
 |---|---|
 | [`look.py`](look.py) | the eyes: chooses sharp frames, enlarges them with a pixel grid, draws the fitted model into a frame |
 | [`views.py`](views.py) | the fit: cameras, boards, tubes and rings as named numbers, least squares on the pixels; its first lines explain the format |
+| [`suggest.py`](suggest.py) | shows which dimensions are uncertain and suggests which points to look for in other pictures |
+| [`evaluate_suggestions.py`](evaluate_suggestions.py) | hides some of the fitting pixels and compares three ways to choose which ones to read again |
 | [`find.py`](find.py) | the helper: proposes readings near the places that a first fit foretells, edges of boards and middle lines of tubes, for a readings file written like [`wct2026_readings.py`](wct2026_readings.py). Look at every one that it proposes. Needs OpenCV |
 | `*_readings.py` | an arena as a program: its source, its names, what was read where. [`wct2021_readings.py`](wct2021_readings.py) is the best one to learn from |
 | `*_readings.fit.json` | the numbers that came out, with their formal errors |
@@ -40,6 +42,36 @@ their sides, shots from one tripod share its place. These relations stand in for
 python arena/measure/views.py arena/measure/NAME_readings.py                      # writes NAME_readings.fit.json
 ```
 
+To decide where to look again, read the fit beside the readings file. Run `views.py` again first if you have changed the readings.
+
+```bash
+python arena/measure/suggest.py arena/measure/flight2018_readings.py --top 5
+```
+
+For each part (the name before the last dot), the report shows the length or coordinate with the largest formal error, in centimetres.
+For example, the seven pictures that name `rear.y` in Flight Club come from five camera places. A, C and D share the same three
+position names. When only one place sees a part, look for it from another side. A shared dimension keeps its own name.
+The second table ranks `LOOSE` measurements separately because the first fit was held fixed. Neither table uses the check frames.
+These errors depend on the assumed scale and pixel noise. A small error can still go with a wrong model or a wrong scale.
+
+To ask for more readings, try the following. In picture B a shoe and a rail obscure the foot of the ramp. Exclude that
+rectangle in the original pixels. Repeat `--exclude` for other obstructions.
+
+```bash
+python arena/measure/suggest.py arena/measure/flight2018_readings.py --next --top 5
+python arena/measure/suggest.py arena/measure/flight2018_readings.py --next --top 5 --exclude B 1060 405 1200 495
+```
+
+The tool projects a point already read elsewhere into each fitting picture where it is missing. It skips free locations
+(`?`), points outside the image and excluded regions. **Inspect each suggestion in the picture.** A person can block the view
+and two parts can look alike. Use `look.py grid` to read the real pixel. Never copy the predicted pixel into the fit.
+If the first suggestion is hidden, exclude it and ask again. Later suggestions assume you took the earlier ones.
+
+Gain estimates how much a reading would reduce the sum of the variances of the fitted lengths and coordinates, as a share
+of the original sum. The calculation uses the weighted derivatives at the saved fit. It keeps the correlations with cameras
+and angles and updates the covariance after each choice. It assumes independent pixel noise and a locally linear model.
+The gain says nothing about visibility or an error in the scale. Check the actual effect in the pictures put aside.
+
 **5. Doubt.** Draw the model into the frames, above all into those that the fit has not seen, and try to prove it wrong.
 
 ```bash
@@ -50,6 +82,23 @@ The report also moves every box as a whole, foretold from everything else in the
 
 A reading far off is a misread pixel, a wrong idea of what the thing is, or a part that is missing. Compare what must be alike: equal tables, the places of a camera on
 a stand, parts of the kit and their drawings, people and their height. Then go back to 2, until frames that you have not used show nothing new.
+
+## Test the suggestions
+
+```bash
+python arena/measure/test_suggest.py
+python arena/measure/evaluate_suggestions.py arena/measure/flight2018_readings.py --seeds 5 --hide 64 --add 1 5 10
+```
+
+For each split, fit from `START` with 64 readings hidden. Leave at least two camera places for each hidden point and at least
+ten readings in any picture from which one is taken. Give all three methods the same list of hidden points that still project
+inside their pictures, without the measured pixels. This assumes somebody has checked visibility. Choose ten readings at
+random, ten spread across pictures and landmarks, or the ten suggested by the reduced fit. Freeze each order before
+revealing any pixels. Restore the first one, the first five and all ten in turn. Refit each set from the same start.
+
+One line of JSON per split and budget gives the errors on each `CHECKS` picture before and after adding readings. For a comparison,
+average the frame medians within a split, then across splits. Compare the frame maxima separately. A lower predicted
+variance does not guarantee a lower median miss. This test needs check pictures, which the 2016 and 2017 fits lack.
 
 ## Four habits
 

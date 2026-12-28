@@ -315,10 +315,8 @@ class Problem:
                 break
         return state, cost, normal
 
-    def fit(self, state=None, steps=300):
-        state = self.start.copy() if state is None else state.copy()
-        many, unknown = len(self.readings), len(state)
-        roll, rolls = np.array([self.index[n] for n in self.rolls], int), np.array([self.roll.get(n, 0.03) for n in self.rolls])      # cameras are held level
+    def initial_gaps(self, state):
+        """Start the free points on their lines and rings before linearizing."""
         self.shift[self.loose, self.free[self.loose]] = np.where(self.kind[self.loose] == 1, 0.5, 0.0)
         ring = self.loose[self.kind[self.loose] == 3]
         if len(ring):                                            # where on its ring a pixel lies: begin at the nearest of 24 places
@@ -327,7 +325,13 @@ class Problem:
                 rows[ring, self.free[ring]] = i / 24
                 far[i] = np.linalg.norm(self.seen(rows)[0][ring] - self.pixels[ring], axis=1)
             self.shift[ring, self.free[ring]] = far.argmin(axis=0) / 24
-        rows, gap, along = self.gaps(state)
+        return self.gaps(state)
+
+    def fit(self, state=None, steps=300):
+        state = self.start.copy() if state is None else state.copy()
+        many, unknown = len(self.readings), len(state)
+        roll, rolls = np.array([self.index[n] for n in self.rolls], int), np.array([self.roll.get(n, 0.03) for n in self.rolls])      # cameras are held level
+        rows, gap, along = self.initial_gaps(state)
         sigma = self.errors_of(rows)
         weight, damp, normal = 1 / sigma, 1e-2, np.eye(unknown)
         residual = lambda gap, state: np.concatenate([(gap * weight[:, None]).ravel(), state[roll] / rolls])      # noqa: E731
@@ -400,6 +404,11 @@ def load(path):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def options(data):
+    return {"boards": getattr(data, "BOARDS", None), "roll": getattr(data, "ROLL", None), "tubes": getattr(data, "TUBES", None), "grain": getattr(data, "GRAIN", 0.0),
+            "rings": getattr(data, "RINGS", None), "fine": getattr(data, "FINE", None), "last": getattr(data, "LAST_STAGE", False)}
 
 
 def check(data, held, start, more):
@@ -669,8 +678,7 @@ def main():
         raise SystemExit(0 if all([selftest(), selftest_boards(), selftest_carried(), selftest_fisheye()]) else 1)
     path = Path(sys.argv[1])
     data = load(path)
-    more = {"boards": getattr(data, "BOARDS", None), "roll": getattr(data, "ROLL", None), "tubes": getattr(data, "TUBES", None), "grain": getattr(data, "GRAIN", 0.0),
-            "rings": getattr(data, "RINGS", None), "fine": getattr(data, "FINE", None), "last": getattr(data, "LAST_STAGE", False)}
+    more = options(data)
     kept_out = {r[0] for r in getattr(data, "CHECKS", [])}
     cameras = {p: names for p, names in data.CAMERAS.items() if p not in kept_out}
     problem = Problem(data.SIZE, cameras, data.READINGS, data.FIXED, data.START, getattr(data, "PIXEL", 2.0), **more)
