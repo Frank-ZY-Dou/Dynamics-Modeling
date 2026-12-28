@@ -1,26 +1,37 @@
 #!/usr/bin/env python3
-"""A person as the brain: you point at the map, the robot goes there.
+"""A person as the brain: you point at the floor, the robot goes there.
 
-    python examples/human_brain.py --name YOUR_NAME              # opens http://127.0.0.1:8765
+    python examples/human_brain.py                              # opens http://127.0.0.1:8765
 
 You play the same 16 games against the fixed rules as every other brain: 8 starts, once as chaser and once as evader.
 You see what a language model is told, drawn instead of written: the map, where both robots are, where they are heading,
-how fast they are, and the time left.  Before them come four games to practise, from other starts; they are not kept.
+how fast they are, their ways, and the time left.  Left out are the heights of the structures and the list of crossings:
+the robot chooses those by itself.  The page asks for your name and lets you practise first, from starts 5000 and on;
+games of practice are not kept, and at the end the page says which starts they were, for the pull request.
 
-  click          the robot makes for that point, by itself and round the structures, until you click elsewhere
-  S              it stands still
-  space          stops and starts the game.  The world waits for you as long as you like, as it does for the models
-  + and -        faster and slower (at first the game runs at half the speed of life)
+  click, or hold and drag   the robot makes for that point, by itself and round the structures, until you point elsewhere
+  arrow keys                move that point by half a metre
+  S                         the robot stands still
+  space                     stops and starts the game.  The world waits for you as long as you like, as it does for the models
+  1, 2, 3                   a quarter, half (at first) or all of the speed of life, if the computer keeps up
 
-The games go to records/YOUR_NAME_vs_rules, in the format of every other brain's.  Standard library only; the page is
-served to this computer alone.  On a remote machine: ssh -L 8765:127.0.0.1:8765 THAT_MACHINE, then open the address here.
+The games go to records/YOUR_NAME_vs_rules, in the format of every other brain's.  Standard library only; the server
+answers to this computer alone.  On a remote machine: ssh -L 8765:127.0.0.1:8765 THAT_MACHINE, then open the address here.
+The page takes its typeface from Google Fonts, as the project page does; without a network it uses one of the computer's.
+
+The page is human_brain.html.  Opened by itself, without this program, it is a demonstration: the same arena and the same
+controls, with a simple model of motion in place of the simulation.  Nothing played there counts.
 """
 import argparse
 import json
+import os
+import platform
 import re
 import shlex
+import signal
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.request
@@ -29,66 +40,142 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+PAGE = Path(__file__).resolve().with_name("human_brain.html")
 HALF_SECOND = 0.5
+PACES = (0.25, 0.5, 1.0)
+NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,30}")              # as benchmark/play.py takes them
+TAKEN = ("rules", "search", "still", "wander", "echo", "person", "seeker")
+
+
+class Stopped(Exception):
+    """The person ended the practice."""
 
 
 def map_of(text):
     """The map of the arena, which stands as a JSON object in the rules that every brain gets."""
     at = text.rfind('{"area"')
     if at < 0:
-        raise SystemExit("no map in the rules")
+        raise ValueError("no map in the rules")
     return json.JSONDecoder().raw_decode(text[at:])[0]
 
 
 class Table:
-    """What the page and the game exchange: the newest observation one way, the point where to go the other way."""
+    """What the page and the game exchange: the newest observation one way, the point where to go the other way.
 
-    def __init__(self, pace):
+    phase: welcome (the page asks for a name), practice, ready (between the practice and the games that count), exam, done
+    or failed.  version grows with every change, so that the page can wait for the next one."""
+
+    def __init__(self, pace, name, practice, exam, folder):
         self.lock = threading.Condition()
+        self.folder, self.name, self.can_practise, self.exam = folder, name, practice, exam
+        self.phase, self.version, self.wish, self.summary, self.error = "welcome", 0, None, None, None
         self.pace, self.running, self.goal, self.sent = pace, False, None, 0.0
-        self.turn, self.number, self.map, self.trail = None, 0, None, []
-        self.game, self.games, self.practice, self.note, self.over, self.summary = 0, 0, True, "", True, None
+        self.turn, self.number, self.map, self.trail, self.last, self.round = None, 0, None, [], None, 0
+        self.games, self.results, self.begun, self.practised, self.recordable = 0, [], 0, None, recordable()
+
+    def changed(self):
+        """To be called with the lock held."""
+        self.version += 1
+        self.lock.notify_all()
+
+    def begin(self, phase, games):
+        with self.lock:
+            self.phase, self.games, self.results, self.wish, self.last = phase, games, [], None, None
+            self.turn, self.goal, self.running, self.trail = None, None, False, []
+            self.round, self.begun = self.round + 1, 0
+            self.changed()
 
     def ask(self, turn):
         """A turn of the game: waits for the person, and for the clock of the page, and returns the answer."""
         seen = json.loads(turn["messages"][-1]["content"])
         with self.lock:
+            here = self.round
             if seen["time"] < 0.01:                              # a new game: it stands until the person starts it
                 self.map = map_of(turn["system"])
-                self.goal, self.running, self.trail, self.over, self.note = None, False, [], False, ""
-                self.game += 1
+                self.goal, self.running, self.trail, self.last, self.begun = None, False, [], None, self.begun + 1
             self.turn, self.number = seen, self.number + 1
             self.trail.append([seen["me"]["x"], seen["me"]["y"], seen["other"]["x"], seen["other"]["y"]])
-            self.lock.notify_all()
+            self.changed()
             while not (self.running and time.monotonic() - self.sent >= HALF_SECOND / self.pace):
+                if self.round != here or self.wish == "stop":
+                    return {"stand": True}
                 self.lock.wait(0.02 if self.running else 0.5)
             self.sent = time.monotonic()
             return {"stand": True} if self.goal is None else {"go": self.goal}
 
     def told(self, news):
-        """What the person did: a click, a key."""
+        """What the person did: a click, a key, a button.  Returns what is wrong with it, if anything."""
         with self.lock:
-            if "go" in news:
+            playing = self.turn is not None and self.last is None and self.phase in ("practice", "exam")
+            if "go" in news and playing:
                 self.goal, self.running = [round(float(v), 2) for v in news["go"]], True
-            if news.get("stand"):
+            if news.get("stand") and playing:
                 self.goal, self.running = None, True
-            if news.get("pause"):
-                self.running = not self.running
-            if "faster" in news:
-                self.pace = min(4.0, max(0.125, self.pace * (2.0 if news["faster"] else 0.5)))
-            self.lock.notify_all()
+            if "run" in news and playing:
+                self.running = bool(news["run"])
+            if news.get("pace") in PACES:
+                self.pace = news["pace"]
+            if news.get("stop") and self.phase == "practice":
+                self.wish = "stop"
+            if news.get("begin") in ("practice", "exam") and self.phase in ("welcome", "ready"):
+                name = str(news.get("name") or self.name or "").strip()
+                wrong = self.wrong(name)
+                if wrong:
+                    return wrong
+                self.name, self.wish = name, news["begin"]
+            self.changed()
+        return None
 
-    def state(self):
+    def wrong(self, name):
+        if not NAME.fullmatch(name):
+            return "Letters, digits and hyphens, please, 31 at most."
+        if name.lower() in TAKEN:
+            return f"The name {name} belongs to one of the benchmark's own players."
+        folder = self.folder(name)
+        if folder.exists() and any(folder.iterdir()):
+            played = sum('"summary"' in f.read_text() for f in folder.glob("g*.result.json"))
+            if played < self.exam:
+                return (f"An unfinished run of {name} is there ({played} of {self.exam} games), and it cannot be continued. Move {shown(folder)} "
+                        "aside, keep it, start again, and mention it when you send in your games.")
+            return (f"There are games of {name} already, and the first complete run is the entry. To play again, move {shown(folder)} aside, "
+                    "keep it, and say in the pull request that you played more than once.")
+        return None
+
+    def wait_for_wish(self):
         with self.lock:
-            return {"turn": self.turn, "number": self.number, "map": self.map, "trail": self.trail[-240:], "goal": self.goal,
-                    "running": self.running, "pace": self.pace, "game": self.game, "games": self.games, "over": self.over,
-                    "practice": self.practice, "note": self.note, "summary": self.summary}
+            while self.wish not in ("practice", "exam"):
+                self.lock.wait(0.5)
+            return self.wish
+
+    def state(self, seen=-1, patience=10.0):
+        """The state of play, once it is another than version `seen`, or after `patience` seconds."""
+        until = time.monotonic() + patience
+        with self.lock:
+            while self.version == seen and time.monotonic() < until:
+                self.lock.wait(until - time.monotonic())
+            return {"version": self.version, "phase": self.phase, "name": self.name, "practice": self.can_practise, "exam": self.exam, "turn": self.turn,
+                    "number": self.number, "map": self.map, "trail": self.trail, "goal": self.goal, "running": self.running,
+                    "pace": self.pace, "games": self.games, "results": self.results, "last": self.last, "summary": self.summary,
+                    "error": self.error, "recordable": self.recordable}
+
+
+def recordable():
+    """Whether games recorded here can be checked by others: CONTRIBUTING.md, Set up."""
+    if platform.system() != "Linux" or platform.machine() not in ("x86_64", "AMD64"):
+        return False
+    try:
+        return "avx512" not in Path("/proc/cpuinfo").read_text()
+    except OSError:
+        return False
 
 
 def server(table, port):
+    page = PAGE.read_text(encoding="utf-8").replace('data-mode="demo"', 'data-mode="live"', 1)
+    local = re.compile(r"(127\.0\.0\.1|localhost)(:\d+)?")    # another site open in the same browser has no say here
+
     class Page(BaseHTTPRequestHandler):
         def reply(self, body, kind="application/json"):
-            body = body if isinstance(body, bytes) else body.encode()
+            body = body.encode()
             self.send_response(200)
             self.send_header("Content-Type", kind)
             self.send_header("Content-Length", str(len(body)))
@@ -96,23 +183,37 @@ def server(table, port):
             self.end_headers()
             self.wfile.write(body)
 
+        def stranger(self):
+            host, origin = self.headers.get("Host", ""), self.headers.get("Origin")
+            return not local.fullmatch(host) or origin not in (None, "http://" + host)
+
         def do_GET(self):
-            if self.path == "/state":
-                self.reply(json.dumps(table.state()))
-            elif self.path == "/":
-                self.reply(PAGE, "text/html; charset=utf-8")
+            if self.stranger():
+                return self.send_error(403)
+            path, _, seen = self.path.partition("?seen=")
+            if path == "/state":
+                self.reply(json.dumps(table.state(int(seen) if re.fullmatch(r"-?\d+", seen) else -1)))
+            elif path == "/":
+                self.reply(page, "text/html; charset=utf-8")
             else:
                 self.send_error(404)
 
         def do_POST(self):
+            if self.stranger():
+                return self.send_error(403)
             data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             if self.path == "/turn":
                 self.reply(json.dumps(table.ask(data)))
             elif self.path == "/told":
-                table.told(data)
-                self.reply("{}")
+                self.reply(json.dumps({"wrong": table.told(data)}))
             else:
                 self.send_error(404)
+
+        def handle(self):
+            try:
+                super().handle()
+            except (BrokenPipeError, ConnectionResetError):      # the page was closed or loaded again
+                pass
 
         def log_message(self, *_):
             pass
@@ -125,171 +226,189 @@ def server(table, port):
 
 def seat(address):
     """The player program that a game starts: it carries every turn to the page's server and brings the answer back."""
+    direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))      # a proxy has no way to this computer's own address
     for line in sys.stdin:
         request = urllib.request.Request(address + "/turn", line.encode(), {"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=86400) as answer:
+        with direct.open(request, timeout=None) as answer:
             print(json.dumps({"reply": answer.read().decode()}), flush=True)
 
 
 def told_by(result, name):
-    """(role of the person, seconds that the evader stayed free, a sentence) of a finished game."""
+    """A finished game as the page shows it: the role of `name`, how it ended, the seconds that the evader stayed free, and
+    where both robots were at the end."""
     s, brains = result["summary"], result.get("brain", result)
-    role = "chaser" if brains["chaser"] == name else "evader"
-    how, seconds = s["outcome"], float(s["seconds"])
-    free = 30.0 if how in ("evaded", "free", "chaser fell") else seconds
-    say = {"tag": f"caught after {seconds:.1f} s", "evaded": "free to the end", "free": "free to the end",
-           "chaser fell": f"the chaser fell after {seconds:.1f} s", "evader fell": f"the evader fell after {seconds:.1f} s"}
-    return role, free, say.get(how, how)
+    role, how, seconds = "chaser" if brains["chaser"] == name else "evader", s["outcome"], float(s["seconds"])
+    ends = s.get("ends") or {}
+    me, other = ends.get(role), ends.get("evader" if role == "chaser" else "chaser")
+    return {"role": role, "how": how, "seconds": seconds, "free": 30.0 if how in ("evaded", "chaser fell") else seconds,
+            "ends": [me[:2], other[:2]] if me and other else None}
+
+
+def margin(rows):
+    """(seconds needed as chaser, seconds free as evader, how much longer free than the opponent) over finished games."""
+    mean = {role: sum(r["free"] for r in rows if r["role"] == role) / max(1, sum(r["role"] == role for r in rows)) for role in ("chaser", "evader")}
+    return round(mean["chaser"], 1), round(mean["evader"], 1), round(mean["evader"] - mean["chaser"], 1)
+
+
+def others():
+    """What the brains of the leaderboard reached in the same 16 games: [name, code, margin], best first."""
+    found = []
+    try:
+        board = json.loads((ROOT / "leaderboard.json").read_text())
+        for entry in board["reference"]:
+            files = sorted((ROOT / entry["records"]).glob("g*.result.json"))
+            if entry.get("track") != "global" or entry.get("arena") != "quad12" or entry["cerebellum"] != "wct_moves_robust_s2" or len(files) != 16:
+                continue
+            brain = board["brains"][entry["brain"]]
+            found.append([brain["name"], brain.get("card", {}).get("code", ""), margin([told_by(json.loads(f.read_text()), entry["brain"]) for f in files])[2]])
+    except (OSError, KeyError, ValueError):                      # a checkout without the records: the page leaves the comparison out
+        return []
+    return sorted(found, key=lambda one: -one[2])
+
+
+def shown(folder):
+    """A folder as it is typed in this one."""
+    try:
+        return folder.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(folder.resolve())
 
 
 def play(table, name, out, seeds, first, address, extra):
     """One call of benchmark/play.py, one game at a time, with the page as one of the two brains."""
     seen, me = set(), f"{shlex.quote(sys.executable)} {shlex.quote(str(Path(__file__).resolve()))} --seat {address}"
-    table.game, table.games = 0, 2 * seeds
+    rows, log = [], tempfile.TemporaryFile("w+")
     game = subprocess.Popen([sys.executable, str(ROOT / "benchmark/play.py"), "--match", f"{name},rules", "--player", f"{name}=command:{me}",
                              "--seeds", str(seeds), "--from-seed", str(first), "--workers", "1", "--out", str(out), *extra],
-                            stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-    rows = []
-    while True:
-        ended = game.poll() is not None
-        for f in sorted(Path(out).glob("g*.result.json")):
-            if f.name in seen:
-                continue
-            try:
-                result = json.loads(f.read_text())
-            except ValueError:                                   # it is being written
-                continue
-            seen.add(f.name)
-            if "summary" in result:
-                role, free, say = told_by(result, name)
-                rows.append((role, free))
+                            stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+    try:
+        while True:
+            ended, begun = game.poll() is not None, table.begun     # both read before the folder is
+            for f in sorted(Path(out).glob("g*.result.json")):
+                if f.name in seen:
+                    continue
+                try:
+                    result = json.loads(f.read_text())
+                except ValueError:                               # it is being written
+                    continue
+                seen.add(f.name)
+                if "summary" not in result:                      # the run is lost: better now than after the last game
+                    raise RuntimeError(f"{result.get('label', f.name)} failed:\n{str(result.get('error', ''))[-1500:]}")
+                rows.append(told_by(result, name))
                 with table.lock:
-                    table.over, table.note = True, say
-        if ended:
-            break
-        time.sleep(0.2)
-    if game.returncode:
-        raise SystemExit(f"benchmark/play.py ended with {game.returncode}:\n{game.stderr.read()[-1500:]}")
-    return rows
+                    table.results, table.last, table.running = list(rows), rows[-1], False
+                    table.changed()
+            if begun - 1 > len(rows):
+                raise RuntimeError(f"game {len(rows) + 1} ended without a result: its process was killed")
+            if ended:
+                break
+            if table.wish == "stop":
+                raise Stopped
+            time.sleep(0.1)
+        if game.returncode or len(rows) != 2 * seeds:
+            log.seek(0)
+            raise RuntimeError(f"benchmark/play.py ended with {game.returncode} after {len(rows)} of {2 * seeds} games:\n{log.read()[-1500:]}")
+        return rows
+    finally:
+        try:
+            os.killpg(game.pid, signal.SIGTERM)                  # with the processes of its games
+        except (ProcessLookupError, PermissionError):            # they have ended
+            pass
+        game.wait()
+        log.close()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--name", help="your name on the board: letters, digits, - and _")
+    parser.add_argument("--name", help="your name on the board: letters, digits and hyphens (default: the page asks)")
     parser.add_argument("--seeds", type=int, default=8, help="starts, each in both roles (default 8, the exam of every brain)")
     parser.add_argument("--from-seed", type=int, default=0, help="the first start (default 0; from 1000 on the evader starts anywhere)")
-    parser.add_argument("--practice", type=int, default=2, help="starts to practise from first, each in both roles (default 2)")
+    parser.add_argument("--practice", type=int, default=2, help="starts of a round of practice, each in both roles (default 2; 0: none)")
     parser.add_argument("--out", type=Path, help="folder of the games (default records/NAME_vs_rules)")
     parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--pace", type=float, default=0.5, help="speed of the game at first: 1 is the speed of life (default 0.5)")
+    parser.add_argument("--pace", type=float, default=0.5, choices=PACES, help="speed of the game at first: 1 is the speed of life (default 0.5)")
     parser.add_argument("--no-browser", action="store_true", help="only say where the page is")
+    for option in ("--assets", "--arena", "--policy", "--moves", "--doors"):
+        parser.add_argument(option, help="as benchmark/play.py takes it")
+    parser.add_argument("--clock", help=argparse.SUPPRESS)
     parser.add_argument("--seat", help=argparse.SUPPRESS)
-    args, extra = parser.parse_known_args()                      # what is not known here goes to benchmark/play.py (--assets, --arena)
+    args = parser.parse_args()
     if args.seat:
         return seat(args.seat)
-    if not args.name or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,30}", args.name) or args.name in ("rules", "search", "echo"):
-        parser.error("give --name: letters, digits, - and _")
-    out = args.out or ROOT / "records" / f"{args.name}_vs_rules"
-    if out.exists() and any(out.iterdir()):
-        parser.error(f"{out} holds games already: the first complete run is the entry (move it away to play again)")
-    table, address = Table(args.pace), f"http://127.0.0.1:{args.port}"
-    server(table, args.port)
+    if args.clock is not None:
+        parser.error("the thinking clock counts tokens, and a person writes none: play in the world that waits")
+    if args.seeds < 1 or args.practice < 0:
+        parser.error("--seeds must be at least 1, and --practice not negative")
+    given = {o: getattr(args, o) for o in ("assets", "arena", "policy", "moves", "doors") if getattr(args, o) is not None}
+    extra = [word for option, value in given.items() for word in (f"--{option}", value)]
+
+    def end(*_):                                                 # the terminal was closed: the games end with this program
+        raise KeyboardInterrupt
+    for name in ("SIGTERM", "SIGHUP"):
+        if hasattr(signal, name) and signal.getsignal(getattr(signal, name)) != signal.SIG_IGN:
+            signal.signal(getattr(signal, name), end)
+    folder = lambda name: args.out or ROOT / "records" / f"{name}_vs_rules"
+    table, address = Table(args.pace, args.name, args.practice > 0, 2 * args.seeds, folder), f"http://127.0.0.1:{args.port}"
+    if args.name and table.wrong(args.name):
+        parser.error(table.wrong(args.name))
+    try:
+        server(table, args.port)
+    except OSError as error:
+        parser.error(f"port {args.port} cannot be used ({error.strerror}): is the program running already? Otherwise give another one with --port")
+    if not table.recordable:
+        print("Games recorded on this computer cannot be checked by others: that takes x86-64 Linux without AVX-512 (CONTRIBUTING.md, Set up).")
     print(f"Open {address} in a browser. It is your turn there.", flush=True)
     if not args.no_browser:
         webbrowser.open(address)
-    if args.practice:
-        import tempfile
-        with tempfile.TemporaryDirectory() as d:
-            play(table, args.name, Path(d) / "practice", args.practice, 5000, address, extra)
+    first = 5000                                                 # the starts of the practice: never those of the exam
+    try:
+        while table.wait_for_wish() == "practice":
+            table.begin("practice", 2 * args.practice)
+            table.practised = [5000, first + args.practice - 1]
+            with tempfile.TemporaryDirectory() as d:
+                try:
+                    play(table, table.name, Path(d) / "practice", args.practice, first, address, extra)
+                    time.sleep(3.0)                              # the end of the last game stays in sight
+                except Stopped:
+                    pass
+            first += args.practice
+            table.begin("ready", 0)
+        out = folder(table.name)
+        table.begin("exam", 2 * args.seeds)
+        rows = play(table, table.name, out, args.seeds, args.from_seed, address, extra)
+    except RuntimeError as error:
+        print(error, file=sys.stderr, flush=True)
+        with table.lock:
+            table.phase, table.error = "failed", str(error)
+            table.changed()
+        return stay(1)
+    chase, free, longer = margin(rows)
+    same = (args.seeds, args.from_seed) == (8, 0) and not set(given) - {"assets"}
     with table.lock:
-        table.practice, table.over = False, True
-    rows = play(table, args.name, out, args.seeds, args.from_seed, address, extra)
-    mean = {role: sum(free for r, free in rows if r == role) / max(1, sum(r == role for r, _ in rows)) for role in ("chaser", "evader")}
+        table.summary = {"chase": chase, "free": free, "margin": longer, "folder": shown(out), "quoted": shlex.quote(shown(out)),
+                         "practised": table.practised, "others": others() if same else []}
+        table.changed()
+    print(f"{len(rows)} games in {out}\nas chaser you needed {chase:.1f} s, as evader you stayed free {free:.1f} s: "
+          f"{longer:+.1f} s against the fixed rules", flush=True)
+    time.sleep(3.0)                                              # the end of the last game stays in sight
     with table.lock:
-        table.summary = {"chase": round(mean["chaser"], 1), "free": round(mean["evader"], 1), "margin": round(mean["evader"] - mean["chaser"], 1), "folder": str(out)}
-    print(f"{len(rows)} games in {out}\nas chaser you needed {mean['chaser']:.1f} s, as evader you stayed free {mean['evader']:.1f} s: "
-          f"{mean['evader'] - mean['chaser']:+.1f} s against the fixed rules", flush=True)
-    time.sleep(2.0)                                              # the page takes the last state
+        table.phase = "done"
+        table.changed()
+    return stay(0)
 
 
-PAGE = r"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>You are the brain</title>
-<style>
-  :root { --ink: #23272f; --soft: #6a7280; --line: #d5dae3; --coral: #e2503a; --blue: #2a6bea; }
-  * { box-sizing: border-box } body { margin: 0; font: 16px/1.45 system-ui, sans-serif; color: var(--ink); background: #f6f7f9 }
-  main { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; align-items: start }
-  canvas { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; cursor: crosshair; touch-action: none }
-  h1 { font-size: 22px; margin: 4px 0 2px } p { margin: 6px 0; color: var(--soft) } aside { position: sticky; top: 16px }
-  .clock { font-size: 46px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; margin: 10px 0 }
-  .chaser { color: var(--coral) } .evader { color: var(--blue) } .note { min-height: 48px; font-weight: 600; color: var(--ink) }
-  button { font: inherit; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: #fff; cursor: pointer; margin: 0 6px 8px 0 }
-  button.main { background: var(--ink); color: #fff; border-color: var(--ink) } kbd { border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; background: #fff; color: var(--ink) }
-  @media (max-width: 820px) { main { grid-template-columns: 1fr } aside { position: static } }
-</style></head><body><main>
-<canvas id="map" width="1400" height="1400" aria-label="The arena from above. Click where your robot should go."></canvas>
-<aside><h1 id="who">Waiting for the first game</h1><p id="job"></p><div class="clock" id="clock">30.0 s</div><p id="count"></p><p id="ways"></p><p class="note" id="note"></p>
-<div><button class="main" id="run">Start</button><button id="stand">Stand</button><button id="slow">Slower</button><button id="fast">Faster</button></div>
-<p id="pace"></p><p><kbd>click</kbd> go there &nbsp; <kbd>S</kbd> stand &nbsp; <kbd>space</kbd> stop and start &nbsp; <kbd>+</kbd> <kbd>-</kbd> pace</p>
-<p>The driver finds the way round the structures. The darker a structure, the higher it is; your robot is 1.32 m tall.</p></aside></main>
-<script>
-const $ = id => document.getElementById(id), canvas = $("map"), g = canvas.getContext("2d");
-let now = null, before = null, came = 0, scale = 100, half = [6, 6];
-const CORAL = "#e2503a", BLUE = "#2a6bea", INK = "#23272f";
-const px = (x, y) => [canvas.width / 2 + x * scale, canvas.height / 2 - y * scale];
-function tell(what) { fetch("/told", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(what)}) }
-function robot(r, colour, mine) {
-  const [x, y] = px(r.x, r.y), a = -r.heading * Math.PI / 180;
-  g.save(); g.translate(x, y); g.rotate(a);
-  if (mine) { g.beginPath(); g.arc(0, 0, 0.46 * scale, 0, 7); g.strokeStyle = colour; g.globalAlpha = 0.35; g.lineWidth = 0.05 * scale; g.stroke(); g.globalAlpha = 1 }
-  g.beginPath(); g.moveTo(0.42 * scale, 0); g.lineTo(-0.20 * scale, 0.24 * scale); g.lineTo(-0.10 * scale, 0); g.lineTo(-0.20 * scale, -0.24 * scale); g.closePath();
-  g.fillStyle = colour; g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 2; g.stroke();
-  g.beginPath(); g.moveTo(0.42 * scale, 0); g.lineTo((0.42 + 0.5 * r.speed) * scale, 0); g.strokeStyle = colour; g.lineWidth = 0.05 * scale; g.stroke(); g.restore();
-}
-function trail(points, k, colour) {
-  if (points.length < 2) return;
-  g.beginPath(); points.forEach((p, i) => { const q = px(p[k], p[k + 1]); i ? g.lineTo(...q) : g.moveTo(...q) }); g.strokeStyle = colour; g.globalAlpha = 0.25; g.lineWidth = 0.07 * scale; g.lineJoin = "round"; g.stroke(); g.globalAlpha = 1;
-}
-function way(w, from, colour) {                                          // the next two metres of a way, as the models are told it
-  if (!w || !w.via) return;
-  g.beginPath(); g.moveTo(...px(from.x, from.y)); g.lineTo(...px(...w.via)); g.strokeStyle = colour; g.lineWidth = 0.045 * scale; g.setLineDash([0.14 * scale, 0.12 * scale]); g.globalAlpha = 0.6; g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
-}
-function mixed(a, b, u) {
-  if (!a) return b;
-  const d = ((b.heading - a.heading + 540) % 360) - 180;
-  return {x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, heading: a.heading + d * u, speed: b.speed};
-}
-function draw() {
-  requestAnimationFrame(draw); g.fillStyle = "#fff"; g.fillRect(0, 0, canvas.width, canvas.height);
-  if (!now || !now.map || !now.turn) return;
-  const m = now.map; half = [m.area.x[1], m.area.y[1]]; scale = Math.min(canvas.width / (2 * half[0] + 1.6), canvas.height / (2 * half[1] + 1.6));
-  (m.floor_map || []).forEach((row, j) => [...row].forEach((c, i) => { if (c === ".") { const [x, y] = px(-half[0] + 0.5 * i, half[1] - 0.5 * j); g.fillStyle = "#e9f6ee"; g.fillRect(x, y, 0.5 * scale + 1, 0.5 * scale + 1) } }));
-  g.strokeStyle = "#9aa1ad"; g.lineWidth = 2; { const [x, y] = px(-half[0], half[1]); g.strokeRect(x, y, 2 * half[0] * scale, 2 * half[1] * scale) }
-  for (const s of m.structures) { const [x, y] = px(s.x[0], s.y[1]), w = (s.x[1] - s.x[0]) * scale, h = (s.y[1] - s.y[0]) * scale, dark = Math.min(1, s.top / 2.2);
-    g.fillStyle = `rgba(74, 84, 104, ${0.16 + 0.42 * dark})`; g.fillRect(x, y, Math.max(w, 5), Math.max(h, 5)); g.strokeStyle = "rgba(40, 48, 62, 0.65)"; g.lineWidth = 1.5; g.strokeRect(x, y, Math.max(w, 5), Math.max(h, 5));
-    if (w > 44 && h > 22) { g.fillStyle = INK; g.globalAlpha = 0.7; g.font = "19px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(s.top.toFixed(1) + " m", x + w / 2, y + h / 2); g.globalAlpha = 1 } }
-  const role = now.turn.role, mine = role === "chaser" ? CORAL : BLUE, theirs = role === "chaser" ? BLUE : CORAL; trail(now.trail, 0, mine); trail(now.trail, 2, theirs);
-  way(now.turn.way_to_goal, now.turn.me, mine); if (role === "evader") way(now.turn.chaser_way, now.turn.other, theirs);
-  if (now.goal) { const [x, y] = px(...now.goal); for (const [r, a] of [[0.42, 0.15], [0.28, 0.3], [0.10, 1]]) { g.beginPath(); g.arc(x, y, r * scale, 0, 7); g.fillStyle = mine; g.globalAlpha = a; g.fill() } g.globalAlpha = 1 }
-  const u = Math.min(1, (performance.now() - came) / (500 / now.pace)); robot(mixed(before && before.other, now.turn.other, u), theirs, false); robot(mixed(before && before.me, now.turn.me, u), mine, true);
-}
-function words() {
-  if (!now.turn || !now.map) return;
-  const role = now.turn.role; $("who").innerHTML = `You are the <span class="${role}">${role}</span>`; $("job").textContent = role === "chaser" ? "Catch the blue robot: any touch counts." : "Stay free of the red robot for 30 seconds.";
-  $("clock").textContent = now.turn.time_left.toFixed(1) + " s"; $("count").textContent = (now.practice ? "Practice, game " : "Game ") + Math.min(now.game, now.games) + " of " + now.games;
-  $("ways").textContent = now.turn.chaser_way ? `The chaser has ${now.turn.chaser_way.m} m to go to the evader.` : ""; $("run").textContent = now.running ? "Stop" : now.turn.time < 0.01 ? "Start" : "Go on"; $("pace").textContent = `Pace: ${now.pace} times the speed of life`;
-  $("note").textContent = now.summary ? `Done. As chaser you needed ${now.summary.chase} s, as evader you stayed free ${now.summary.free} s: ${now.summary.margin > 0 ? "+" : ""}${now.summary.margin} s against the fixed rules. The games are in ${now.summary.folder}.`
-    : now.over && now.note ? "Last game: " + now.note + ". The next one is being set up." : !now.running && now.turn.time < 0.01 ? "Click on the map or press Start." : !now.running ? "The world waits." : "";
-}
-async function look() {
-  try { const s = await (await fetch("/state")).json(); if (!now || s.number !== now.number) { before = now && s.turn && s.turn.time > 0.01 ? now.turn : null; came = performance.now() } now = s; words() } catch (e) { $("note").textContent = "The program has ended." }
-  setTimeout(look, 60);
-}
-canvas.addEventListener("pointerdown", e => { const b = canvas.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * canvas.width, y = (e.clientY - b.top) / b.height * canvas.height; tell({go: [(x - canvas.width / 2) / scale, (canvas.height / 2 - y) / scale]}) });
-$("run").onclick = () => tell({pause: true}); $("stand").onclick = () => tell({stand: true}); $("slow").onclick = () => tell({faster: false}); $("fast").onclick = () => tell({faster: true});
-addEventListener("keydown", e => { if (e.key === " ") { e.preventDefault(); tell({pause: true}) } else if (e.key === "s" || e.key === "S") tell({stand: true}); else if (e.key === "+" || e.key === "=") tell({faster: true}); else if (e.key === "-") tell({faster: false}) });
-look(); draw();
-</script></body></html>
-"""
+def stay(status):
+    """The last page can be read, and loaded again, until the person ends the program."""
+    print("The page stays open. Press Ctrl-C to end.", flush=True)
+    try:
+        while True:
+            time.sleep(3600)
+    except KeyboardInterrupt:
+        return status
+
 
 if __name__ == "__main__":
-    main()
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        raise SystemExit("\nstopped")

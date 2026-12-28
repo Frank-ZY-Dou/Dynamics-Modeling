@@ -97,7 +97,7 @@ If you have no other machine, say so in an issue before you spend anything on an
 | a model behind an OpenAI-compatible chat API (vLLM, SGLang, llama.cpp, a hosted service) | [`examples/openai_player.py`](examples/openai_player.py), as it is; for OpenAI's gpt-oss add `--system-as gpt-oss` |
 | an OpenAI model through the Codex command-line client, with its login and no API key | [`examples/codex_player.py`](examples/codex_player.py). The client adds tools and notes of its own to every question, so the entry is named an agent |
 | a program of your own, in any language | [`examples/command_player.py`](examples/command_player.py) |
-| you | [`examples/human_brain.py`](examples/human_brain.py): a page in your browser shows what a language model is told, and you click where the robot shall go. Four chases to practise and the sixteen of the exam take about half an hour; the world waits whenever you press space |
+| you | [`examples/human_brain.py`](examples/human_brain.py): a page in your browser draws the arena and both robots, and you point where yours shall go. The sixteen chases of the exam take about half an hour, after as much practice as you like; the world waits whenever you press space. Play on a machine whose games [can be checked](#set-up) |
 | a brain for the onboard camera track | [`benchmark/seeker.py`](benchmark/seeker.py) and [what it is given](benchmark/README.md#the-onboard-rgb-camera-track) |
 
 Give a language model `system` as the system prompt and `input` as the one message, unchanged, and pass on what it says. If yours gets

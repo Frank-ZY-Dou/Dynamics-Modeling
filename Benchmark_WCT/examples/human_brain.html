@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="demo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You are the brain · RobotWCT</title>
+<meta name="description" content="Steer a humanoid robot in a game of chase tag: point at the floor and it goes there.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+<style>
+/* The colours, letters and buttons of the project page (https://frank-zy-dou.github.io/projects/RobotWCT/). */
+:root {
+  color-scheme: dark; --space: #05060b; --ink: #f4f1ea; --soft: #b4b8c4; --faint: #858b9b; --line: rgba(244, 241, 234, .16); --panel: #0d111d;
+  --chaser: #ff8a55; --evader: #7cc4ff; --text: "Archivo", "Helvetica Neue", Arial, sans-serif; --gap: clamp(14px, 2.4vw, 36px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--space); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-width: 320px; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: var(--ink); font: 400 16px/1.5 var(--text); }
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+[hidden] { display: none !important; }
+h1, h2, p, ol { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+h1:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--chaser); outline-offset: 3px; border-radius: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.chaser { color: var(--chaser); } .evader { color: var(--evader); }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--gap); border-bottom: 1px solid var(--line); }
+header .brand { font-weight: 750; font-stretch: 118%; letter-spacing: -.01em; text-decoration: none; }
+header nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); font-size: 15px; }
+header nav a, header nav button { color: var(--soft); text-decoration: none; background: none; border: 0; padding: 6px 0; font: inherit; cursor: pointer; }
+header nav a:hover, header nav button:hover { color: var(--ink); }
+
+/* the arena beside the words; on a narrow screen the words above it and the buttons below */
+main { flex: 1; display: grid; grid-template-columns: auto minmax(280px, 380px); grid-template-rows: auto 1fr; grid-template-areas: "map words" "map tools"; justify-content: center;
+  column-gap: clamp(24px, 4vw, 60px); padding: clamp(14px, 2.2vh, 28px) var(--gap); }
+.field { grid-area: map; position: relative; align-self: start; width: min(calc(100vh - 120px), calc(100vw - 460px)); width: min(calc(100dvh - 120px), calc(100vw - 460px)); min-width: 420px; aspect-ratio: 1; }
+.field canvas { width: 100%; height: 100%; display: block; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.field canvas:focus-visible { outline: none; border-color: var(--soft); }
+.field.open canvas { cursor: crosshair; }
+.words { grid-area: words; }
+.tools { grid-area: tools; margin-top: 26px; }
+h1 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.04; font-weight: 750; font-stretch: 118%; letter-spacing: -.022em; }
+.job { margin-top: 10px; color: var(--soft); font-size: 17px; }
+.time { display: flex; align-items: baseline; gap: 12px; margin-top: 22px; }
+.time b { font-size: clamp(46px, 5.4vw, 68px); line-height: 1; font-weight: 720; font-stretch: 112%; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.time span { color: var(--faint); }
+.bar { height: 4px; margin-top: 12px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--c, var(--ink)); }
+.gap { margin-top: 14px; color: var(--soft); min-height: 1.5em; }
+
+.games { margin-top: 24px; } .games p { color: var(--soft); font-size: 15px; }
+.games ol { display: flex; gap: 5px; list-style: none; padding: 0; margin-top: 10px; }
+.games li { flex: 1; max-width: 30px; height: 12px; border-radius: 3px; border: 1.5px solid var(--line); }
+.games li.won { background: var(--c); border-color: var(--c); } .games li.lost { border-color: var(--c); } .games li.now { border-color: var(--ink); background: rgba(244, 241, 234, .2); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: rgba(5, 6, 11, .5); color: var(--ink); font: 620 15.5px/1 var(--text); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn:hover:not(:disabled) { border-color: var(--ink); } .btn.main { background: var(--ink); color: #0a0b10; border-color: var(--ink); } .btn.main:hover:not(:disabled) { background: #fff; } .btn:disabled { opacity: .4; cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+#hold { min-width: 112px; }
+.speed { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; padding: 0; border: 0; color: var(--soft); font-size: 15px; }
+.speed div { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.speed label { position: relative; cursor: pointer; } .speed input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.speed label span { display: block; min-width: 50px; padding: 8px 12px; border-radius: 999px; line-height: 1.2; text-align: center; font-weight: 600; color: var(--soft); }
+.speed input:checked + span { background: rgba(244, 241, 234, .16); color: var(--ink); } .speed input:focus-visible + span { outline: 2px solid var(--chaser); }
+.state { margin-top: 4px; color: var(--ink); font-size: 15px; min-height: 1.5em; }
+.slow { margin-top: 8px; font-size: 14px; color: var(--faint); }
+.keys { margin-top: 20px; color: var(--faint); font-size: 14px; line-height: 1.9; }
+kbd { font: 600 12.5px/1 var(--text); color: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
+
+/* what is said on the arena: before a chase, and how it ended */
+.say { position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%); width: max-content; max-width: 92%; padding: 12px 22px; border-radius: 14px; background: rgba(5, 6, 11, .9); border: 1px solid var(--line); text-align: center; pointer-events: none; }
+.say.up { bottom: auto; top: 4.5%; } .say b { display: block; font-size: clamp(18px, 2.2vw, 25px); line-height: 1.2; font-weight: 720; font-stretch: 112%; letter-spacing: -.01em; text-wrap: balance; }
+.say.pill { padding: 7px 18px; } .say.pill b { font-size: 17px; }
+.say span { display: block; margin-top: 3px; color: var(--soft); font-size: 15px; line-height: 1.4; text-wrap: balance; } .say span:empty { display: none; }
+
+/* first and last page */
+.sheet { flex: 1; display: grid; align-content: center; width: 100%; max-width: 1040px; margin: 0 auto; padding: clamp(24px, 5vh, 60px) var(--gap); }
+.sheet h1 { font-size: clamp(40px, 7vw, 84px); }
+.sheet .lead { max-width: 34em; margin-top: 18px; color: var(--soft); font-size: clamp(17px, 1.6vw, 20px); text-wrap: pretty; }
+.two { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(26px, 5vh, 46px); border-top: 1px solid var(--line); }
+.two > div { padding: 22px 28px 0 0; } .two > div + div { padding: 22px 0 0 28px; border-left: 1px solid var(--line); }
+.two h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(20px, 2.5vw, 30px); font-weight: 720; font-stretch: 114%; line-height: 1.15; }
+.two h2::before { content: ""; flex: none; width: 20px; height: 20px; background: currentColor; } .two .chaser::before { clip-path: polygon(0 0, 100% 50%, 0 100%, 24% 50%); } .two .evader::before { border-radius: 50%; }
+.two p { margin-top: 8px; color: var(--soft); } .two p b { display: block; color: var(--ink); font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight: 720; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+form { margin-top: clamp(24px, 4.5vh, 42px); }
+#naming label { display: block; font-weight: 600; } #naming input { display: block; width: min(100%, 340px); min-height: 48px; margin-top: 8px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 500 17px var(--text); }
+form .hint { margin-top: 8px; color: var(--faint); font-size: 14.5px; max-width: 44em; } .wrong { margin-top: 8px; color: var(--chaser); max-width: 44em; } .wrong:empty { display: none; }
+.sheet .row { margin-top: 24px; }
+.small { margin-top: 20px; color: var(--faint); font-size: 14.5px; max-width: 48em; }
+.score { margin-top: 16px; font-size: clamp(19px, 2.2vw, 26px); font-weight: 640; line-height: 1.3; text-wrap: balance; }
+.boardhead { margin-top: 26px; font-weight: 640; }
+.board { list-style: none; padding: 0; margin: 8px 0 0; columns: 2; column-gap: 48px; font-size: 15px; }
+.board li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--line); break-inside: avoid; color: var(--soft); } .board li.you { color: var(--ink); font-weight: 700; } .board b { font-variant-numeric: tabular-nums; font-weight: 640; }
+pre { margin: 16px 0 0; padding: 14px 16px; overflow: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--soft); font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+dialog { max-width: 520px; width: calc(100% - 32px); padding: 28px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); color: var(--ink); } dialog::backdrop { background: rgba(5, 6, 11, .75); }
+dialog h2 { font-size: 26px; font-weight: 740; font-stretch: 114%; } dialog p { margin-top: 12px; color: var(--soft); } dialog p b { color: var(--ink); font-weight: 640; } dialog .btn { margin-top: 22px; }
+
+@media (max-width: 860px) and (min-height: 521px), (max-width: 860px) and (orientation: portrait) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "words" "map" "tools"; row-gap: 12px; align-content: start; }
+  .field { width: min(100%, calc(100vh - 330px)); width: min(100%, calc(100dvh - 330px)); min-width: min(100%, 290px); justify-self: center; }
+  .words { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 14px; } h1 { font-size: 27px; } .job { grid-column: 1; margin-top: 3px; font-size: 14.5px; line-height: 1.35; }
+  .time { grid-column: 2; grid-row: 1 / 3; margin: 0; } .time b { font-size: 40px; } .time span { display: none; } .words .bar { grid-column: 1 / -1; margin-top: 9px; } .gap, .state { display: none; }
+  .games { grid-column: 1 / -1; margin-top: 10px; display: flex; align-items: center; gap: 12px; } .games p { white-space: nowrap; font-size: 14px; } .games ol { flex: 1; margin: 0; gap: 3px; } .games li { height: 9px; }
+  .tools { margin-top: 0; } .tools .row .btn { flex: 1; padding: 0 12px; } .speed { margin-top: 10px; justify-content: space-between; } .keys { display: none; }
+  .two { grid-template-columns: 1fr; } .two > div + div { padding: 20px 0 0; margin-top: 20px; border-left: 0; border-top: 1px solid var(--line); } .board { columns: 1; }
+}
+@media (max-width: 860px), (max-height: 520px) { .say { padding: 8px 16px; } .say span { font-size: 13.5px; } }
+@media (max-width: 860px) and (max-height: 620px) and (orientation: portrait) {           /* a small phone, with the bars of its browser */
+  header { padding-block: 5px; } main { padding-top: 8px; row-gap: 8px; } .btn { min-height: 42px; } .field { width: min(100%, calc(100dvh - 290px)); min-width: 240px; } .games { margin-top: 6px; } .speed { margin-top: 6px; }
+  .sheet { padding-block: 14px; } .sheet .lead { margin-top: 10px; } .two { margin-top: 14px; } .two > div { padding-top: 12px; } .two > div + div { padding-top: 12px; margin-top: 12px; } form { margin-top: 14px; } .small { margin-top: 12px; }
+}
+@media (max-height: 520px) and (orientation: landscape) {                                 /* a phone held sideways */
+  header { padding-block: 3px; } main { grid-template-columns: auto minmax(0, 340px); column-gap: 20px; padding-block: 8px; } .field { width: calc(100vh - 64px); width: calc(100dvh - 64px); min-width: 0; }
+  h1 { font-size: 24px; } .job { margin-top: 2px; font-size: 14.5px; } .time { margin-top: 6px; } .time b { font-size: 34px; } .bar { margin-top: 6px; } .games { margin-top: 8px; } .games ol { margin-top: 5px; } .games li { height: 9px; } .gap, .state, .keys, .slow { display: none; }
+  .tools { margin-top: 10px; } .btn { min-height: 40px; padding: 0 13px; font-size: 14.5px; } #hold { min-width: 84px; } .speed { margin-top: 8px; } .sheet h1 { font-size: 36px; } .two { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) { header nav a:not(.keep) { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="https://frank-zy-dou.github.io/projects/RobotWCT/">RobotWCT</a>
+  <nav aria-label="Page"><button type="button" id="help">How to play</button><a href="https://github.com/Frank-ZY-Dou/Dynamics-Modeling/tree/main/Benchmark_WCT">GitHub</a></nav>
+</header>
+
+<section class="sheet" id="welcome">
+  <h1 id="welcomehead" tabindex="-1">You are the brain</h1>
+  <p class="lead" id="lead"></p>
+  <div class="two">
+    <div><h2 class="chaser">You chase</h2><p>Touch the blue robot as soon as you can.</p></div>
+    <div><h2 class="evader">You run</h2><p>Stay out of the orange robot’s reach for 30 seconds.</p></div>
+  </div>
+  <form id="form" novalidate>
+    <div id="naming"><label for="name">Your name on the board</label><input id="name" maxlength="31" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="hint wrong"><p class="hint" id="hint">Letters, digits and hyphens. A nickname will do: it is public if you send in your games.</p></div>
+    <p class="wrong" id="wrong" role="alert"></p>
+    <div class="row"><button class="btn main" type="submit" id="first"></button><button class="btn" type="button" id="second"></button></div>
+  </form>
+  <p class="small" id="small"></p><p class="small" id="unfit" hidden>Games recorded on this computer cannot be checked by others: that takes x86-64 Linux without AVX-512. Practise here, and play the 16 that count on such a machine (<a href="https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/main/Benchmark_WCT/CONTRIBUTING.md#set-up">how to set one up</a>).</p>
+</section>
+
+<main id="game" hidden>
+  <div class="field" id="field">
+    <canvas id="map" tabindex="0" role="application" aria-label="The arena from above. Point where your robot should go, or move the point with the arrow keys."></canvas>
+    <div class="say" id="say" hidden><b></b><span></span></div>
+  </div>
+  <div class="words">
+    <h1 id="who"></h1><p class="job" id="job"></p>
+    <div class="time"><b id="clock"></b><span>left</span></div><div class="bar"><i id="left"></i></div>
+    <p class="gap" id="apart"></p><p class="state" id="state"></p>
+    <div class="games"><p id="count"></p><ol id="dots" aria-hidden="true"></ol></div>
+  </div>
+  <div class="tools">
+    <div class="row"><button class="btn main" type="button" id="hold">Pause</button><button class="btn" type="button" id="stand">Stand still</button><button class="btn" type="button" id="leave" hidden>End practice</button></div>
+    <fieldset class="speed"><legend class="sr">Speed of the game</legend><span aria-hidden="true">Speed</span><div>
+      <label><input type="radio" name="pace" value="0.25"><span>¼×</span></label><label><input type="radio" name="pace" value="0.5"><span>½×</span></label><label><input type="radio" name="pace" value="1"><span>1×</span></label></div></fieldset>
+    <p class="slow" id="slow" hidden></p>
+    <p class="keys"><kbd>click</kbd> or <kbd>drag</kbd> go there &ensp; <kbd>space</kbd> pause &ensp; <kbd>S</kbd> stand still</p>
+  </div>
+</main>
+
+<section class="sheet" id="end" hidden>
+  <h1 id="endhead" tabindex="-1"></h1><p class="score" id="score"></p>
+  <div class="two"><div><h2 class="chaser">As chaser</h2><p><b id="chase"></b>to catch it, on average (30 s if it got away)</p></div><div><h2 class="evader">As evader</h2><p><b id="free"></b>free, on average</p></div></div>
+  <p class="boardhead" id="boardhead" hidden>Seconds free longer than the fixed rules, over the same 16 games</p>
+  <ol class="board" id="board"></ol>
+  <p class="small" id="next"></p><pre id="commands" hidden></pre>
+  <div class="row"><button class="btn main" type="button" id="again" hidden>Play again</button></div>
+</section>
+<p class="sr" id="aloud" aria-live="polite"></p>
+
+<dialog id="how" aria-labelledby="howhead">
+  <h2 id="howhead">How to play</h2>
+  <p><b>Point at the floor.</b> Your robot goes there and finds the way round the structures by itself. Hold and drag to lead it along.</p>
+  <p><b>Dots are floor it can walk to.</b> Shaded places are out of reach. A point too close to a structure moves to the nearest place with room.</p>
+  <p><b>A chase lasts 30 seconds.</b> Any touch ends it, and a robot that falls has lost.</p>
+  <p><b>Take your time.</b> The world waits while you pause.</p>
+  <p><kbd>space</kbd> pause &ensp; <kbd>S</kbd> stand still &ensp; <kbd>arrows</kbd> move the point &ensp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> speed</p>
+  <form method="dialog"><button class="btn main">Got it</button></form>
+</dialog>
+
+<script type="application/json" id="arena">{"size":121,"free":"////////gH8A////////////////gAAAP///////////////wAAAD///////////////4AAAB///////////////4AAAA///////////////8AAAAf//////////////+AAAAP///////////////AA4AH///////////gAH/gAcAD/////z////+AAAfwAOAB//4AAAf////AAAP4AHAA//4AAAH////AAAD8ADgAf/4AAAD////gAAB+ABwAP/4AAAB////wAAA/AA4AH/4AAAA////4AAAfgAcAD/8AAAAf///+AAAfwAOAB/+AAAAP////AAAf4AHAA//AAAAH////gAAP8ADgAf/gAAAD////wAAH+ABwAP/wAAAB////4AAD/AA4AH/4AAAA////8AAB/gAEAD/8AAAAf///+AAA/wAAAB/+AAAAP////AAAf8AAAA//AAAAH////gAAP+AAAAf/gAAAD//gAAAAH/gAAAf/wAAAB//AAAAAD/8ACAP/4AAAA//AAAAAB/+AD///8AAAAf/gAAAAA//AD///+AAAAP/wAAAAAf/gP////gAAAH/4AAAAA//wP////gAAAD/+AAAA//8AH////gAAAB////wAf/4AD////gAAAB////4AP/4AB////wAAAD////8AH/8AA////wD8AD////+AAAAAAf///wD+AB/////AAAAAAP///wD/AA/////gAAAAAH///wB/gAf////wAAAAAD///wB/wAP////4AAAAAB/wAAB/4AH////8AAAAAA/4AAB/8AD////+AAAAAAf4AAB/+AB/////AAAAAAP8AAA//AA/////gAAAAAH+AAAf/gAf////wAAAAAD/AAAP/wAP////4AAAAAB/gAAH/4AH////8AAAAAA/wAAD/8AD////+AD/8AAf4AAB/+AB/////AB/+AAP8AAA//AA/x///gA//gAH+AAAf/gAfwf//wAf/wAD/AAAP4QAPwP//4AP/8AD/gAAAAAAH4H//8AH/////wAAAAAAD8D//+AD/////4AAAAAAD8B///AB/////8AAAAAAD+AD//gA//////AAAAAAP/AA//wAf/////gAAAAAP/gAf/4AP/////wA/AAAP/wAP/8AH/////4Af/gAf/4AH/+AD/////8AP/wAP/8AD//AB/////+AH/4AH/+AB//gA//////AD/8AD//AA//wAf/////gB/+AB//gAf/4AP/////wA//AA//wAP/8AH/////4Af/gAf/4AH/+AD/////8AP/wAP/8AD//AB/////+AH/4AH/+AB//gA/////+AAAAAAf/AA//wAf////+AAAAAAH/gP//4AP/////AAAAAAD/wH//8AH/////gAAAAAB/AD//+AD/////wAAAAAAfAB///AB/////4AAAAAAHAA///gA/////8AAAfgADgAf//wAf////+AAAP/ABwAP//4AP/////AAAH/gA4AP//8AH/////gAAD/wAcAP//+AD/////wAAB/4AOAH///AB/////4AAA/8AHAD///gA/////4AAAf+ADgB///wAf////AAAAP/ABwA///4AP//gAAAAAH/gA4Af//8AH//AAAAAAD/wAcAP//+AD//gAAAAAB/4AOAH///AB//gAAAAAB/8AHAD///gA//wAAAAAH/+ADgB///wAf/4AAAAAA//ABwA///4AP/8AAAPgAH/gA4Af//8AH/+AAB/8AAAAAcAP//+AD//AAD//gAAAAGAH///AB//wAD//8AAAABAD///gA//4AB///gAAAAgB/gAAAAD8AA///8AAAAQA/gAAAAA+AAf///AAAAIAfgAAAAAfAAP///gAAAOAPwAAAAAPgAH///wAAAPgP4AAAAAHwAD///4AAAH//+AAAAAD4AB///8AAAD/////+AAB8AA///+AAAA//////8AAAAAD///AAAAf/////+AAAAAA///gAAAP//////AAAAAAf//wAAAH//////gAAAAAP//4AAAD//////wAAAAAH//8AAAA//////4AAAAAD//+AAAAf/////8AAAAAB///AAAAH/////+AAAAAA///gAAAD//////AAAAAAf//4AAAB//////gAAAAAf//8AAAA//////4AAAAAf//+AAAAf/////8AD+AD////gAAAf/////////AB////+AAB//////////gA//////////////////wAf/////////////////4AP/////////////////AAB/////////////////AAAf////////////////AAAP////////////////gAAH////////////////wAAD////////////////4AAB////////////////+AAB//////////gA==","goal":"//////+AAAAAAP/////////////AAAAAAD////D////4AAAAAAAAAB///8AP///wAAAAAAAAAA/4/4AB///wAAAAAAAAAAfgD4AAf//wAAAAAAAAAAPAAYAAH//wAAAAAAAAAAHAAAAAD//wAAAAAAAAAADAAAAAA//4AAAAAAAAAABAAAAAAf/4AAAAAAAAAAAAAAAAAH/8AAAAAAAAAAAAAAAAAD/+AAAAAAAAAAAAAAAAAB//AAAAAAAAAAAAAAAAAA//gAAAAAAAAAAAAAAAAAf/wAAAAAAAAAAAAAAAAAP/4AAAAAAAAAAAAAAAAAH/+AAAAAAAAAAAAAAAAAD//AAAAAAAAAAAAAAAAAB//wAAAAAAAAAAAAAAAAA//4AAAAAAAAAAAAAAAAAf/+AAAAAAAAAAAAAAAAAP8AAAAAAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAABAAAAAADAAAAAAAAAAAABgAAAAABgAAAAAAAAAAABwAAAAAA4AAAAAAAAAAAB4AAAAAAeAAAAAAAAAAAD8AAAAAAPwAAAAAAAAAP/8AAAAAAP/8AAAAAAAAP/8AAAAAAH/+AAAAAAAAEAAAAAAAAH//AAAAAAAAAAAAAAAAAH//gAAAAAAAAAAAAAAAAH//wAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAB//8AAAAAAAAAAAAEAAAA//+AAAAAAAAAAAAGAAAAf//AAAAAAAAAAAADAAAAAf/gAAAAAAAAAAAAAAAAAP/wAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAB/+AAAAAAAAAAAAAAAAAA//AAAAAAAAAAAAAAAAAAf/gAAAAAAAAAAAAAAAAAP/wAAAAAAAAAAAAAAAAAAf4AAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAAPAAAAQAAAIAAAAAAAAAAHgAAAMAAAMAAAAAAAAAADwAAAHAAAeAAAAAAAAAAB4AAAD4AAfAAAAAAAAAAA8AAAB////gAAAAAAAAAAeAAAA////gAAwAAAAAAAPAAAAf///gAAYAAAAAAAHgAAAP///gAAMAAAAAAADwAAAH///gAAGAAAAAAAB4AAAD///gAAAAAAAAAAA8AAAB///wAAAAAAAAAAAeAAAA///wAAAAAAAAAAAPAAAAf//4AAAAAAAAAAAHgAAAP//8AAAAAAAAAAADwAAAH//+AAAAAAAAAAAD4AAAD///AAAAAAAAAAAD8AAAB///gAAAAAAAAAB/+AAAA///wAAAAAAAAAA//AAAAf//4AAAAAAAAAAf/gAAAP/AAAAAAAAAAAAP/wAAAH4AAAAAAAAAAAAH/4AAAD4AAAAAAAAAAAAD/8AAABwAAAAAAAAAAAAB/+AAAA4AAAAAAAAAAAAA//AAAAYAAAAAAAAAAAAAf/gAAAIAAAAAAAAAAAAAP/wAAAEAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAB/+AAAAAAAAAAAAAAAAAA//AAAAAAAAAAAAAAAAAAf/gAAAAAAAAAAAAAAAAAP/wAAAAAAAAAAAAAAAAAH/4AAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAIAAAAAAAIAAAAAAAAAAA/AAAAAAAEAAAAAAAAAAD/gAAAAAACAAAAAAAAAAA/wAAAAAABAAAAAAAAAAAf4AAAAAAAwAAAAAAAAAAH8AAAAAAA4AAAAAAAAAAD+AAAAAAA+AAAAAAAAAAA/AAAAAAf/gAAAAAAAAAAfgAAAAAH///AAAAAAAAAPwAAAAAB///wAAAAAAAAH4AAAAAA///8AAAAAAAAD8AAAAAAP///gAAAAAAAB+AAAAAAH///8AAAAAAAA/AAAAAAD////wAAAAAAAfgAAAAAB////4AAAAAAAPwAAAAAA////8AAAAAAAH4AAAAAAf///+AAAAAAAD8AAAAAAP////gAAAAAAD+AAAAAAH////wAAAAAAB/gAAAAAH////8AAAAAAB/wAAAAAD/////AAAAAAB/8AAAAAD//////AAAAAB/+AAAAAB//////wAAAAAf/gAAAAB//////8AAAAAP/8AAAAD//////+AAAAAH//AAAAD///////AAAAAD//+f//////////gAAAAB//////////////wAAAAA//////////////4AAAAAf////////gA==","map":{"area":{"x":[-6.0,6.0],"y":[-6.0,6.0]},"robot":{"height":1.32,"run":"about 2 m/s","walk":"0.9 m/s"},"structures":[{"name":"starter_plate","x":[-0.3,0.5],"y":[-6.7,-5.8],"top":0.3},{"name":"frontline_L","x":[-3.4,-0.7],"y":[-5.4,-3.4],"top":1.85},{"name":"frontline_C","x":[-0.7,0.9],"y":[-3.8,-3.4],"top":0.98},{"name":"frontline_R","x":[0.9,3.4],"y":[-5.4,-3.4],"top":1.7},{"name":"left_tray","x":[-2.6,-1.3],"y":[-3.4,-0.7],"top":1.12},{"name":"lazy_boy","x":[-4.8,-3.4],"y":[-3.8,-2.3],"top":1.85},{"name":"sisters","x":[-5.7,-2.5],"y":[-0.9,1.0],"top":1.86},{"name":"tilted_cube","x":[-4.8,-3.2],"y":[2.9,4.9],"top":1.63},{"name":"tilted_cube_connector","x":[-3.2,-1.0],"y":[2.0,4.5],"top":1.52},{"name":"mountain","x":[-1.0,3.1],"y":[2.1,5.8],"top":1.52},{"name":"loading_bay","x":[2.1,4.6],"y":[0.8,4.5],"top":1.54},{"name":"left_table","x":[-2.0,-0.7],"y":[0.8,2.2],"top":0.6},{"name":"right_table","x":[0.8,2.4],"y":[-0.4,2.2],"top":1.02},{"name":"table_connector","x":[-0.7,0.8],"y":[0.9,1.3],"top":0.6},{"name":"sled","x":[2.3,4.1],"y":[-1.2,-0.4],"top":1.44},{"name":"ridge","x":[4.1,4.4],"y":[-2.3,-0.1],"top":1.62},{"name":"bench","x":[4.4,6.0],"y":[-1.6,-0.4],"top":1.1},{"name":"right_tray","x":[3.3,4.7],"y":[-3.1,-2.3],"top":0.66}],"floor_map":["..........#####.........","..#...........#####.....","..####..................","..#########..#########..","..####....#...########..","..####....####....####..","......#...#..#....####..",".......##.#..##..#......","........###...####......","........#########.......","#####...###..####.......","#...#...........#...#...","#...#...........#...#..#","##########......########","......####......#####..#",".......##...........#..#","..#....##.........#.#...","..###..##..........##...","..####.##............#..","..#################.....",".....#............#.....",".....#............#.....",".....#............#.....","...........#............"]}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id), LIVE = document.documentElement.dataset.mode === "live", still = matchMedia("(prefers-reduced-motion: reduce)");
+const INK = "#f4f1ea", COLOUR = {chaser: "#ff8a55", evader: "#7cc4ff"}, OTHER = {chaser: "evader", evader: "chaser"}, PACES = [0.25, 0.5, 1];
+
+/* ---- the arena of the exam in squares of 0.1 m, and which of them can be reached on foot ---- */
+const D = JSON.parse($("arena").textContent), N = D.size, H = 6, CELL = 0.1, START = [0.08, -2.6];
+const bits = text => { const b = atob(text), out = new Uint8Array(N * N); for (let k = 0; k < N * N; k++) out[k] = b.charCodeAt(k >> 3) >> (7 - (k & 7)) & 1; return out };
+const free = bits(D.free), clamp = v => Math.min(N - 1, Math.max(0, Math.round((v + H) / CELL)));
+const reach = (() => {
+  const seen = new Uint8Array(N * N), list = [clamp(START[0]) * N + clamp(START[1])]; seen[list[0]] = 1;
+  for (const c of list) { const i = Math.floor(c / N), j = c % N; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = (i + a) * N + j + b; if (i + a >= 0 && j + b >= 0 && i + a < N && j + b < N && free[n] && !seen[n]) { seen[n] = 1; list.push(n) } } }
+  return (x, y) => { const i = clamp(x), j = clamp(y); for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) if (i + a >= 0 && j + b >= 0 && i + a < N && j + b < N && seen[(i + a) * N + j + b]) return true; return false };
+})();
+
+/* ---- who runs the game: the program that served this page, or, for the demonstration, the page itself ---- */
+function live(show) {
+  let seen = -1;
+  const tell = async news => {
+    try { return (await (await fetch("told", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(news), keepalive: true})).json()).wrong } catch (e) { return "The program does not answer. Is it still running?" }
+  };
+  (async () => {
+    for (let lost = 0; ;) {
+      try { const s = await (await fetch("state?seen=" + seen)).json(); seen = s.version; lost = 0; show(s); if (s.phase === "done" || s.phase === "failed") return }
+      catch (e) { if (++lost === 4) show(null); await new Promise(r => setTimeout(r, 400)) }
+    }
+  })();
+  return tell;
+}
+
+function demo(show) {
+  /* The arena, the starts and the fixed rules of the benchmark; the robots are points with a robot's speed and turning.  No simulation. */
+  const FAR = 1e9, DT = 0.02, TAG = 0.43, TOP = 1.35, TURN = 1.6, GAMES = 4;
+  const roomy = bits(D.goal), toll = new Float32Array(N * N).fill(1), at = (i, j) => i * N + j, xy = c => [(Math.floor(c / N)) * CELL - H, (c % N) * CELL - H];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { let d = 9; for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) if (i + a >= 0 && j + b >= 0 && i + a < N && j + b < N && !free[at(i + a, j + b)]) d = Math.min(d, Math.hypot(a, b)); toll[at(i, j)] = 1 + 4 * Math.max(0, (4.5 - d) / 4.5) }
+  const nearest = (x, y, ok) => { const c = at(clamp(x), clamp(y)); if (ok[c]) return c; let best = c, least = FAR; for (let k = 0; k < N * N; k++) if (ok[k]) { const p = xy(k), d = (p[0] - x) ** 2 + (p[1] - y) ** 2; if (d < least) { least = d; best = k } } return best };
+  const STEPS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+  function field(x, y) {                                               // the way from everywhere to a point, with a toll near the structures
+    const far = new Float64Array(N * N).fill(FAR), heap = [], start = nearest(x, y, free);
+    const push = (d, c) => { let k = heap.length; heap.push([d, c]); while (k) { const up = (k - 1) >> 1; if (heap[up][0] <= d) break; heap[k] = heap[up]; k = up } heap[k] = [d, c] };
+    const pop = () => { const top = heap[0], last = heap.pop(); if (heap.length) { let k = 0; for (;;) { let c = 2 * k + 1; if (c >= heap.length) break; if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++; if (heap[c][0] >= last[0]) break; heap[k] = heap[c]; k = c } heap[k] = last } return top };
+    far[start] = 0; push(0, start);
+    while (heap.length) {
+      const [d, c] = pop(); if (d > far[c]) continue;
+      const i = Math.floor(c / N), j = c % N;
+      for (const [a, b] of STEPS) {
+        if (i + a < 0 || j + b < 0 || i + a >= N || j + b >= N) continue;
+        const n = at(i + a, j + b); if (!free[n] || (a && b && !(free[at(i + a, j)] && free[at(i, j + b)]))) continue;
+        const there = d + (a && b ? 0.141421 : 0.1) * 0.5 * (toll[c] + toll[n]); if (there < far[n] - 1e-5) { far[n] = there; push(there, n) }
+      }
+    }
+    return far;
+  }
+  function down(far, x, y, longest) {                                  // the way itself: points, and its length
+    let c = nearest(x, y, free), length = 0; const points = [xy(c)]; if (far[c] >= FAR) return null;
+    while (far[c] > 0 && length < longest) {
+      const i = Math.floor(c / N), j = c % N; let best = c;
+      for (const [a, b] of STEPS) if (i + a >= 0 && j + b >= 0 && i + a < N && j + b < N && far[at(i + a, j + b)] < far[best] && (!(a && b) || (free[at(i + a, j)] && free[at(i, j + b)]))) best = at(i + a, j + b);
+      if (best === c) break; const p = xy(best), q = points[points.length - 1]; length += Math.hypot(p[0] - q[0], p[1] - q[1]); points.push(p); c = best;
+    }
+    return {points, m: length};
+  }
+  const clear = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.05); for (let k = 0; k <= n; k++) if (!free[at(clamp(a[0] + (b[0] - a[0]) * k / n), clamp(a[1] + (b[1] - a[1]) * k / n))]) return false; return true };
+  const via = way => { if (!way) return null; let m = 0; for (let k = 1; k < way.points.length; k++) { m += Math.hypot(way.points[k][0] - way.points[k - 1][0], way.points[k][1] - way.points[k - 1][1]); if (m >= 2) return {m: +way.m.toFixed(1), via: way.points[k]} } return {m: +way.m.toFixed(1), via: way.points[way.points.length - 1]} };
+
+  const main = field(...START), floor = roomy.map((r, k) => r && main[k] < FAR ? 1 : 0), places = [];
+  for (let k = 0; k < N * N; k++) if (floor[k] && Math.floor(k / N) % 3 === 0 && k % N % 3 === 0) places.push(k);
+  const starts = places.filter(k => main[k] > 5 && main[k] < FAR);
+  const s = {version: 0, phase: "welcome", name: "you", practice: false, turn: null, number: 0, map: D.map, trail: [], goal: null, running: false, pace: 0.5, games: GAMES, results: [], last: null, summary: null, error: null};
+  let robots, role, time, fields, evade, ticking = 0, clockAt = 0, owed = 0;
+  const say = () => { s.version++; show(structuredClone(s)) };
+  const seen = r => ({x: +r.x.toFixed(2), y: +r.y.toFixed(2), heading: Math.round(r.a * 180 / Math.PI), speed: +r.v.toFixed(2)});
+  function turn() {
+    const me = robots[role], other = robots[OTHER[role]], chase = down(field(robots.evader.x, robots.evader.y), robots.chaser.x, robots.chaser.y, 60);
+    s.turn = {role, time: +time.toFixed(2), time_left: +(30 - time).toFixed(2), me: seen(me), other: seen(other), goal: me.goal && [...me.goal], way_to_goal: me.far ? via(down(me.far, me.x, me.y, 60)) : null, chaser_way: via(chase)};
+    s.number++; s.trail.push([me.x, me.y, other.x, other.y]); say();
+  }
+  function aim(r, x, y) { const c = nearest(x, y, floor); r.goal = xy(c); r.far = field(...r.goal) }
+  function rules(who) {                                                // the fixed rules, as in humanoid/agents.py
+    const r = robots[who], o = robots[OTHER[who]];
+    if (who === "chaser") return aim(r, o.x, o.y);
+    const mine = field(r.x, r.y), his = field(o.x, o.y), worth = k => mine[k] < FAR && his[k] < FAR ? Math.min(his[k] - mine[k], 3) + 0.35 * Math.min(his[k], 10) - 0.15 * Math.min(mine[k], 20) : -FAR;
+    let best = places[0], most = -FAR; for (const k of places) { const w = worth(k) + Math.random() * 0.05; if (w > most) { most = w; best = k } }
+    if (evade != null && mine[evade] >= 0.6 && his[evade] - mine[evade] >= 0.5 && most < worth(evade) + 0.8) return;
+    evade = best; aim(r, ...xy(best));
+  }
+  function move(r) {
+    let want = 0, turnBy = 0;
+    if (r.far) {
+      const way = down(r.far, r.x, r.y, 1.6), left = r.goal ? Math.hypot(r.goal[0] - r.x, r.goal[1] - r.y) : 0;
+      if (way && left > 0.12) {
+        let to = way.points[Math.min(2, way.points.length - 1)]; for (let k = way.points.length - 1; k > 2; k -= 2) if (clear([r.x, r.y], way.points[k])) { to = way.points[k]; break }
+        turnBy = Math.atan2(to[1] - r.y, to[0] - r.x) - r.a; turnBy = Math.atan2(Math.sin(turnBy), Math.cos(turnBy));
+        want = Math.min(TOP, Math.sqrt(2 * 1.6 * Math.max(0, left - 0.08))) * Math.max(0.06, Math.cos(Math.min(1.5, Math.abs(turnBy) * 1.15)));
+      }
+    }
+    r.a += Math.max(-TURN * DT, Math.min(TURN * DT, turnBy)); r.v += Math.max(-3.2 * DT, Math.min(1.0 * DT, want - r.v));
+    const x = r.x + r.v * DT * Math.cos(r.a), y = r.y + r.v * DT * Math.sin(r.a);
+    if (free[at(clamp(x), clamp(y))]) { r.x = x; r.y = y } else if (free[at(clamp(x), clamp(r.y))]) { r.x = x; r.v *= 0.9 } else if (free[at(clamp(r.x), clamp(y))]) { r.y = y; r.v *= 0.9 } else r.v = 0.15;
+  }
+  function next() {
+    const k = s.results.length; role = k % 2 ? "evader" : "chaser"; time = 0; evade = null; owed = 0;
+    const p = xy(starts[Math.floor(Math.random() * starts.length)]);
+    robots = {chaser: {x: START[0], y: START[1], a: Math.PI / 2, v: 0, goal: null, far: null}, evader: {x: p[0], y: p[1], a: Math.random() * 6.28, v: 0, goal: null, far: null}};
+    Object.assign(s, {goal: null, running: false, trail: [], last: null}); turn();
+  }
+  function over(how) {
+    const free = how === "evaded" ? 30 : time, me = robots[role], other = robots[OTHER[role]];
+    s.last = {role, how, seconds: +time.toFixed(2), free: +free.toFixed(2), ends: [[me.x, me.y], [other.x, other.y]]}; s.results = [...s.results, s.last]; s.running = false; clearInterval(ticking); say();
+    if (s.results.length < GAMES) return setTimeout(next, 600);
+    const mean = who => { const r = s.results.filter(g => g.role === who); return r.reduce((a, g) => a + g.free, 0) / r.length };
+    s.summary = {chase: +mean("chaser").toFixed(1), free: +mean("evader").toFixed(1), margin: +(mean("evader") - mean("chaser")).toFixed(1), others: []}; setTimeout(() => { s.phase = "done"; say() }, 2800);
+  }
+  function tick() {
+    const now = performance.now(); owed = Math.min(0.25, owed + (now - clockAt) / 1000 * s.pace); clockAt = now;
+    while (owed >= DT) {
+      if (Math.round(time / DT) % 25 === 0) { if (s.goal) aim(robots[role], ...s.goal); else robots[role].far = robots[role].goal = null; rules(OTHER[role]) }
+      move(robots.chaser); move(robots.evader); time += DT; owed -= DT;
+      if (Math.hypot(robots.chaser.x - robots.evader.x, robots.chaser.y - robots.evader.y) < TAG) return over("tag");
+      if (time > 30 - DT / 2) { time = 30; return over("evaded") }
+      if (Math.round(time / DT) % 25 === 0) turn();
+    }
+  }
+  setTimeout(say, 0);
+  return async news => {
+    const playing = s.phase === "exam" && s.turn && !s.last;
+    if (news.begin) { Object.assign(s, {phase: "exam", results: [], summary: null}); next(); return null }
+    if (playing && "go" in news) { s.goal = news.go; s.running = true } if (playing && news.stand) { s.goal = null; s.running = true } if (playing && "run" in news) s.running = news.run; if (PACES.includes(news.pace)) s.pace = news.pace;
+    clearInterval(ticking); if (s.running) { clockAt = performance.now(); ticking = setInterval(tick, 16) } say(); return null;
+  };
+}
+
+/* ---- what is on the screen ---- */
+const canvas = $("map"), pen = canvas.getContext("2d");
+let now = null, tell = null, waiting = [], heldUntil = 0, from = null, to = null, came = 0, lasts = 1000, beat = 0, wanted = null, wantedNumber = 0, unsent = false, started = false, measured = 0, aloud = "", scale = 1, half = [6, 6], ground = null, ended = 0;
+
+function show(s) {                                                       // the end of a chase stays in sight for a while, whatever comes after it
+  if (s === null) { $("aloud").textContent = "The program does not answer."; return banner("The program does not answer", "Is it still running where you started it?", true) }
+  waiting.push(s); next();
+}
+function next() {
+  while (waiting.length) {
+    if (performance.now() < heldUntil) return void setTimeout(next, heldUntil - performance.now() + 5);
+    take(waiting.shift());
+  }
+}
+function take(s) {
+  const before = now; now = s; if (before && s.pace !== before.pace) beat = measured = 0;
+  if (s.map && (!before || !before.map || JSON.stringify(before.map) !== JSON.stringify(s.map))) ground = null;
+  if (s.turn && (!before || s.number !== before.number)) {
+    const time = performance.now(), fresh = !before || !before.turn || s.turn.time < before.turn.time || s.turn.time < 0.01;
+    if (!fresh && before.running && beat) { lasts = 0.6 * lasts + 0.4 * Math.min(4000, time - beat); measured++ } else { lasts = 500 / s.pace; measured = 0 }
+    from = fresh ? null : posed(); to = {me: s.turn.me, other: s.turn.other, left: s.turn.time_left}; came = beat = time; if (fresh) { wanted = null; ended = 0; started = false; release() }
+  }
+  if (s.last && !(before && before.last)) {
+    from = posed(); came = performance.now(); lasts = 350; ended = came; heldUntil = came + 2600; wanted = null; release();
+    const e = s.last.ends; to = {me: {...to.me, ...(e && {x: e[0][0], y: e[0][1]}), speed: 0}, other: {...to.other, ...(e && {x: e[1][0], y: e[1][1]}), speed: 0}, left: Math.max(0, 30 - s.last.seconds)};
+  }
+  if (!s.running && before && before.running) beat = 0;
+  if (s.running) started = true;
+  words();
+}
+function posed() {                                                       // where the robots are drawn at this moment
+  if (!to || !from) return to;
+  const u = Math.min(1, (performance.now() - came) / Math.max(120, lasts)), mix = (a, b) => ({x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, heading: a.heading + (((b.heading - a.heading + 540) % 360 + 360) % 360 - 180) * u, speed: a.speed + (b.speed - a.speed) * u});
+  return {me: mix(from.me, to.me), other: mix(from.other, to.other), left: from.left + (to.left - from.left) * u};
+}
+
+const TOUCH = matchMedia("(pointer: coarse)"), LAST = {stuck: "Stuck: it is freeing itself.", crossing: "Climbing over a platform. This takes 10 to 15 s.", missed: "It did not get over the platform."};
+const PHASE = {welcome: "welcome", ready: "welcome", practice: "game", exam: "game", done: "end", failed: "end"};
+function text(id, words) { if ($(id).textContent !== words) $(id).textContent = words }
+function speak(words) { if (words !== aloud) { aloud = words; $("aloud").textContent = words } }
+function banner(head, below, yes) {                                       // at the edge that is farther from both robots
+  const say = $("say"), fresh = say.hidden || say.children[0].textContent !== head; say.hidden = !yes; if (!yes) return;
+  if (fresh) { const ys = to ? [to.me.y, to.other.y] : [0]; say.classList.toggle("up", Math.min(...ys) + half[1] < half[1] - Math.max(...ys)) }
+  say.classList.toggle("pill", !below); if (fresh) say.children[0].textContent = head; if (say.children[1].textContent !== below) say.children[1].textContent = below;
+}
+const secs = v => v.toFixed(1) + " s", signed = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " s";
+const good = r => r.role === "chaser" ? r.free < 30 : r.free >= 30;
+function outcome(r) {
+  const mine = r.role === "chaser", t = secs(r.seconds);
+  return {tag: mine ? "Caught it after " + t : "Caught after " + t, evaded: mine ? "It got away" : "You got away", "chaser fell": mine ? "Your robot fell after " + t : "The chaser fell: you got away", "evader fell": mine ? "It fell after " + t + ". You win this one" : "Your robot fell after " + t}[r.how] || r.how;
+}
+function words() {
+  const page = PHASE[now.phase], shown = ["welcome", "game", "end"].find(id => !$(id).hidden);
+  if (page !== shown) { for (const id of ["welcome", "game", "end"]) $(id).hidden = id !== page; scrollTo(0, 0); if (page === "game") size(); if (!$("how").open) $({welcome: "welcomehead", game: "map", end: "endhead"}[page]).focus({preventScroll: true}) }
+  if (page === "welcome") return welcome(); if (page === "end") return finish();
+  const n = now.results.length, k = now.last ? n - 1 : n, role = now.last ? now.last.role : now.turn ? now.turn.role : k % 2 ? "evader" : "chaser", chasing = role === "chaser", begun = now.turn && (now.turn.time > 0.01 || now.goal) || started || now.running, count = (now.phase === "practice" ? "Practice " : LIVE ? "Game " : "Chase ") + (k + 1) + " of " + now.games;
+  text("who", chasing ? "You chase" : "You run"); $("who").className = role; text("job", chasing ? "Touch the blue robot." : "Don’t let the orange robot touch you."); $("left").parentNode.style.setProperty("--c", COLOUR[role]);
+  text("apart", now.turn && now.turn.chaser_way ? now.turn.chaser_way.m.toFixed(1) + " m apart on foot" : ""); const won = now.results.filter(good).length; text("count", count + (n ? ` · ${won} won` : ""));
+  const lost = now.turn && !now.last && !wanted && now.goal && now.turn.goal && !now.turn.way_to_goal; text("state", now.last || !now.turn ? "" : lost ? "No way there on foot. Point somewhere else." : LAST[now.turn.last] || "");
+  const dots = $("dots"); while (dots.children.length > now.games) dots.lastChild.remove(); while (dots.children.length < now.games) dots.append(document.createElement("li"));
+  [...dots.children].forEach((d, i) => { const r = now.results[i]; d.className = r ? good(r) ? "won" : "lost" : i === k ? "now" : ""; if (r) d.style.setProperty("--c", COLOUR[r.role]) });
+  const playing = now.turn && !now.last; $("field").classList.toggle("open", !!playing); $("hold").disabled = $("stand").disabled = !playing; text("hold", now.running ? "Pause" : begun ? "Resume" : "Start");
+  $("leave").hidden = now.phase !== "practice"; for (const i of document.getElementsByName("pace")) i.checked = +i.value === now.pace;
+  const real = 500 / lasts; $("slow").hidden = !(LIVE && now.running && now.turn && now.turn.time > 3 && measured >= 3 && real < 0.75 * now.pace); text("slow", `This computer manages about ${real.toFixed(2)}×.`);
+  if (now.last) { banner(outcome(now.last), n < now.games ? "Next, you " + (chasing ? "run." : "chase.") : "", true); speak(outcome(now.last)) }
+  else if (!now.turn) { banner("Setting up the arena", "This takes a few seconds.", true); speak(count + ". Setting up.") }
+  else if (!begun) { banner(chasing ? "Catch the blue robot" : "Get away from the orange robot", !TOUCH.matches ? "Point where you want to go. The clock starts then." : n ? "Tap where you want to go." : "Tap where you want to go, or hold and drag. The clock starts then.", true); speak(`${count}. ${chasing ? "You chase" : "You run"}. Point to start.`) }
+  else if (!now.running) { banner("Paused", "", true); speak(`Paused. ${secs(now.turn.time_left)} left. ${$("apart").textContent}`) }
+  else { banner("", "", false); aloud = "" }
+}
+function welcome() {
+  const between = now.phase === "ready", first = $("first"), second = $("second");
+  $("naming").hidden = !LIVE || between; if (LIVE && now.name && !$("name").value) $("name").value = now.name; second.hidden = !LIVE || !now.practice; $("unfit").hidden = !LIVE || now.recordable !== false;
+  text("lead", between ? `The next ${now.exam} games count. Every language model gets the same starts, each once as chaser and once as evader.` : LIVE ? "Point at the floor and your robot goes there. You play the same games as every language model, against the same opponent: the benchmark’s fixed rules." : "Point at the floor and your robot goes there. Four short chases against the benchmark’s fixed rules.");
+  text("first", LIVE && now.practice && !between ? "Practise first" : LIVE ? `Start the ${now.exam} games` : "Play"); text("second", between ? "Practise once more" : `Go straight to the ${now.exam} games`); first.value = between || !now.practice ? "exam" : "practice"; second.value = between ? "practice" : "exam";
+  text("small", LIVE ? "About half an hour, with as many pauses as you like. Keep the program running until the last game: a run cannot be continued later, and the first complete one is your entry." : "This is a demonstration: the real arena and the real controls, but a simple model of motion in place of the physics simulation. Nothing here counts for the leaderboard.");
+}
+function finish() {
+  if (now.phase === "failed") { text("endhead", "The game stopped"); text("score", now.results.length ? `${now.results.length} of ${now.games} games were played, and the run cannot be continued. Move its folder aside, keep it, start again, and mention it when you send in your games.` : "Start the program again. This is what the benchmark said:"); $("next").textContent = "This is what the benchmark said:"; $("next").hidden = !now.results.length; $("end").querySelector(".two").hidden = true; $("commands").hidden = false; return text("commands", now.error || "") }
+  const s = now.summary, m = s.margin, row = $("board"); text("endhead", LIVE ? `All ${now.games} played` : "That’s it"); text("chase", secs(s.chase)); text("free", secs(s.free));
+  text("score", m === 0 ? "On average you stayed free as long as your opponent did." : `On average you stayed free ${Math.abs(m).toFixed(1)} s ${m > 0 ? "longer than your opponent" : "less than your opponent"} did.`);
+  row.replaceChildren(...(s.others.length ? [...s.others.map(o => [o[0], o[2]]), [now.name + " (you)", m, 1]].sort((a, b) => b[1] - a[1]).map(([name, v, you]) => { const li = document.createElement("li"), b = document.createElement("b"); li.className = you ? "you" : ""; li.append(name, b); b.textContent = signed(v); return li }) : []));
+  $("again").hidden = LIVE; $("commands").hidden = !LIVE; speak($("score").textContent);
+  $("boardhead").hidden = !s.others.length;
+  $("next").textContent = LIVE ? (s.others.length ? "Gaps of a few seconds may be chance. " : "") + (s.practised ? `In this session you practised from starts ${s.practised[0]} to ${s.practised[1]}: say so in the pull request. ` : "") + "Your games are in " + s.folder + ". To check and score them:" : "Those were four chases in a simplified world. To play the 16 that count, in the real simulation, set up the benchmark and run:";
+  if (!LIVE) $("commands").hidden = false; text("commands", LIVE ? `python benchmark/scoring.py ${s.quoted}\npython benchmark/play.py --replay ${s.quoted} --out runs/verify` : "python examples/human_brain.py");
+}
+
+/* ---- the arena from above, drawn as on the project page: the chaser an arrow, the evader a ball, each with its tail ---- */
+const X = x => canvas.width / 2 + x * scale, Y = y => canvas.height / 2 - y * scale;
+function size() { const ratio = Math.min(2.5, devicePixelRatio || 1), side = Math.round(canvas.clientWidth * ratio); if (side && canvas.width !== side) { canvas.width = canvas.height = side; ground = null } }
+function floor() {
+  const m = now.map, c = ground = document.createElement("canvas"), g = c.getContext("2d"); c.width = c.height = canvas.width; half = [m.area.x[1], m.area.y[1]]; scale = canvas.width / (2 * Math.max(...half) + 1.5);
+  const w = m.floor_map[0].length, h = m.floor_map.length, known = JSON.stringify(D.map.floor_map) === JSON.stringify(m.floor_map);
+  const open = (i, j) => j >= 0 && i >= 0 && j < h && i < w && m.floor_map[j][i] === "." && (!known || reach(-half[0] + 0.5 * i + 0.25, half[1] - 0.5 * j - 0.25));
+  g.fillStyle = "rgba(244, 241, 234, .3)"; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (open(i, j)) { g.beginPath(); g.arc(X(-half[0] + 0.5 * i + 0.25), Y(half[1] - 0.5 * j - 0.25), 0.028 * scale, 0, 7); g.fill() }
+  g.strokeStyle = "rgba(244, 241, 234, .18)"; g.lineWidth = 0.04 * scale; g.strokeRect(X(-half[0]), Y(half[1]), 2 * half[0] * scale, 2 * half[1] * scale);
+  /* where no robot can walk, neighbouring squares of the map run together, with one outline round them */
+  const shut = (i, j) => i >= 0 && j >= 0 && i < w && j < h && !open(i, j), e = 0.5 * scale, round = 0.17 * scale;
+  const edge = document.createElement("canvas"), o = edge.getContext("2d"), shape = new Path2D(); edge.width = edge.height = c.width;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (shut(i, j)) {
+    const n = shut(i, j - 1), s = shut(i, j + 1), a = shut(i - 1, j), b = shut(i + 1, j);
+    shape.roundRect(X(-half[0] + 0.5 * i), Y(half[1] - 0.5 * j), e + (b ? 0.6 : 0), e + (s ? 0.6 : 0), [n || a ? 0 : round, n || b ? 0 : round, s || b ? 0 : round, s || a ? 0 : round]);
+  }
+  o.strokeStyle = "rgba(244, 241, 234, .45)"; o.lineWidth = 0.08 * scale; o.stroke(shape); o.globalCompositeOperation = "destination-out"; o.fill(shape);
+  g.fillStyle = "rgba(244, 241, 234, .13)"; g.fill(shape); g.drawImage(edge, 0, 0);
+}
+function tail(k, colour, here) {
+  const all = now.trail.map(p => [p[k], p[k + 1]]); if (!now.last) all.pop(); all.push([here.x, here.y]); if (all.length < 2) return;
+  pen.lineCap = pen.lineJoin = "round"; pen.strokeStyle = colour; pen.globalAlpha = 0.28; pen.lineWidth = 0.05 * scale; pen.beginPath(); all.forEach((p, i) => i ? pen.lineTo(X(p[0]), Y(p[1])) : pen.moveTo(X(p[0]), Y(p[1]))); pen.stroke();
+  for (const [length, dark] of [[3.2, 0.3], [1.4, 0.5]]) {                 // the last metres as a comet's tail
+    const near = [all[all.length - 1]]; let far = 0;
+    for (let i = all.length - 2; i >= 0 && far < length; i--) { const a = near[near.length - 1], b = all[i], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d < 0.02) continue; const u = Math.min(1, (length - far) / d); near.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, far += d * u]) }
+    if (near.length < 2) continue;
+    const left = [], right = []; near.forEach((p, i) => { const a = near[Math.max(0, i - 1)], b = near[Math.min(near.length - 1, i + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, w = 0.21 * (1 - (p[2] || 0) / far); left.push([p[0] - (b[1] - a[1]) / d * w, p[1] + (b[0] - a[0]) / d * w]); right.unshift([p[0] + (b[1] - a[1]) / d * w, p[1] - (b[0] - a[0]) / d * w]) });
+    pen.globalAlpha = dark; pen.fillStyle = colour; pen.beginPath(); [...left, ...right].forEach((p, i) => i ? pen.lineTo(X(p[0]), Y(p[1])) : pen.moveTo(X(p[0]), Y(p[1]))); pen.fill();
+  }
+  pen.globalAlpha = 1;
+}
+function robot(r, role, mine) {
+  const x = X(r.x), y = Y(r.y), c = COLOUR[role], fell = now.last && now.last.how === role + " fell"; pen.fillStyle = pen.strokeStyle = c; pen.globalAlpha = 0.15; pen.beginPath(); pen.arc(x, y, 0.58 * scale, 0, 7); pen.fill(); pen.globalAlpha = 1;
+  pen.save(); pen.translate(x, y); pen.rotate(-r.heading * Math.PI / 180); pen.lineJoin = pen.lineCap = "round"; pen.lineWidth = 0.07 * scale;
+  if (fell) { pen.lineWidth = 0.13 * scale; pen.beginPath(); pen.moveTo(-0.24 * scale, -0.24 * scale); pen.lineTo(0.24 * scale, 0.24 * scale); pen.moveTo(-0.24 * scale, 0.24 * scale); pen.lineTo(0.24 * scale, -0.24 * scale); pen.stroke() }
+  else if (role === "chaser") { pen.beginPath(); pen.moveTo(0.4 * scale, 0); pen.lineTo(-0.26 * scale, 0.29 * scale); pen.lineTo(-0.13 * scale, 0); pen.lineTo(-0.26 * scale, -0.29 * scale); pen.closePath(); pen.fill(); pen.stroke() }
+  else { pen.beginPath(); pen.arc(0, 0, 0.26 * scale, 0, 7); pen.fill(); pen.beginPath(); pen.moveTo(0.36 * scale, 0); pen.lineTo(0.48 * scale, 0); pen.stroke() } pen.restore();
+  if (mine) { const high = r.y > half[1] - 0.9; pen.font = `700 ${Math.max(0.34 * scale, 12 * canvas.width / canvas.clientWidth)}px Archivo, "Helvetica Neue", Arial, sans-serif`; pen.textAlign = "center"; pen.textBaseline = "middle"; pen.lineWidth = 0.12 * scale; pen.strokeStyle = "#0d111d"; pen.fillStyle = INK; const v = y + (high ? 0.86 : -0.82) * scale; pen.strokeText("You", x, v); pen.fillText("You", x, v) }
+}
+function draw(time) {
+  requestAnimationFrame(draw); if (!now || $("game").hidden) return; size(); pen.clearRect(0, 0, canvas.width, canvas.height); if (!now.map) return; if (!ground) floor(); pen.drawImage(ground, 0, 0);
+  if (!now.turn || !to) return; const p = posed(), role = now.turn.role, mine = COLOUR[role];
+  text("clock", secs(p.left)); $("left").style.width = 100 * p.left / 30 + "%"; tail(2, COLOUR[OTHER[role]], p.other); tail(0, mine, p.me);
+  if (wanted && now.turn.goal && now.number >= wantedNumber + 2) wanted = null;      // from then on the place it was really sent to
+  if (role === "evader" && !now.last && now.turn.chaser_way) { const v = now.turn.chaser_way.via; pen.strokeStyle = COLOUR.chaser; pen.globalAlpha = 0.6; pen.setLineDash([0.13 * scale, 0.13 * scale]); pen.lineWidth = 0.045 * scale; pen.beginPath(); pen.moveTo(X(p.other.x), Y(p.other.y)); pen.lineTo(X(v[0]), Y(v[1])); pen.stroke(); pen.setLineDash([]); pen.globalAlpha = 1 }
+  const goal = now.last ? null : wanted || (now.goal ? now.turn.goal || now.goal : null);
+  if (goal) { const nowhere = !wanted && now.turn.goal && !now.turn.way_to_goal, way = now.turn.way_to_goal; pen.strokeStyle = mine; pen.fillStyle = mine;
+    if (way && !wanted) { pen.setLineDash([0.13 * scale, 0.13 * scale]); pen.lineWidth = 0.045 * scale; pen.globalAlpha = 0.6; pen.beginPath(); pen.moveTo(X(p.me.x), Y(p.me.y)); pen.lineTo(X(way.via[0]), Y(way.via[1])); if (way.m <= 4) pen.lineTo(X(goal[0]), Y(goal[1])); pen.stroke(); pen.setLineDash([]) }
+    const swell = still.matches ? 0 : 0.05 * Math.sin(time / 260); pen.globalAlpha = 0.9; pen.lineWidth = 0.05 * scale; pen.beginPath(); pen.arc(X(goal[0]), Y(goal[1]), (0.3 + swell) * scale, 0, 7); pen.stroke(); pen.globalAlpha = 1; pen.beginPath(); pen.arc(X(goal[0]), Y(goal[1]), 0.08 * scale, 0, 7); pen.fill();
+    if (nowhere) { pen.lineWidth = 0.07 * scale; pen.beginPath(); pen.moveTo(X(goal[0] - 0.3), Y(goal[1] - 0.3)); pen.lineTo(X(goal[0] + 0.3), Y(goal[1] + 0.3)); pen.stroke() } }
+  robot(p.other, OTHER[role], false); robot(p.me, role, true);
+  if (now.last && now.last.how === "tag" && time - ended > 300) { const u = still.matches ? 1 : Math.min(1, (time - ended - 300) / 450), x = X((p.me.x + p.other.x) / 2), y = Y((p.me.y + p.other.y) / 2); pen.strokeStyle = INK; pen.lineWidth = 0.07 * scale; pen.beginPath(); pen.arc(x, y, (0.5 + 0.36 * u) * scale, 0, 7); pen.stroke(); pen.globalAlpha = 0.35; pen.lineWidth = 0.04 * scale; pen.beginPath(); pen.arc(x, y, (0.6 + 0.64 * u) * scale, 0, 7); pen.stroke(); pen.globalAlpha = 1 }
+}
+
+/* ---- the hand: point, drag, keys, buttons ---- */
+let down = false, sent = 0, later = 0;
+const open = () => now && now.turn && !now.last && !$("game").hidden && performance.now() >= heldUntil;
+function go(x, y) {
+  if (!open()) return; const fit = (v, h) => Math.max(-h, Math.min(h, v)); wanted = [fit(x, half[0]), fit(y, half[1])]; wantedNumber = now.number; unsent = true; clearTimeout(later);
+  const send = () => { sent = performance.now(); unsent = false; if (wanted) tell({go: wanted}) }; if (performance.now() - sent > 120) send(); else later = setTimeout(send, 120);
+}
+const point = e => { const b = canvas.getBoundingClientRect(); go(((e.clientX - b.left) / b.width - 0.5) * canvas.width / scale, (0.5 - (e.clientY - b.top) / b.height) * canvas.height / scale) };
+canvas.addEventListener("pointerdown", e => { if (e.button) return; down = open(); if (down) { canvas.setPointerCapture(e.pointerId); point(e) } });
+canvas.addEventListener("pointermove", e => { if (down) point(e) });
+for (const end of ["pointerup", "pointercancel"]) canvas.addEventListener(end, () => { down = false });
+function release() { down = unsent = false; clearTimeout(later) }
+function pause() { const news = unsent && wanted ? {go: wanted, run: false} : {run: false}; release(); tell(news) }      // one message: the last point is kept
+function hold() { if (!open()) return; if (now.running) pause(); else tell({run: true}) }
+function stand() { if (!open()) return; release(); wanted = null; tell({stand: true}) }
+document.addEventListener("visibilitychange", () => { if (document.hidden && open() && now.running) pause() });          // nobody is looking
+$("how").addEventListener("close", () => { if (!$("game").hidden) canvas.focus({preventScroll: true}) });
+$("hold").onclick = hold; $("stand").onclick = stand; for (const id of ["hold", "stand"]) $(id).addEventListener("pointerup", () => setTimeout(() => $(id).blur())); $("leave").onclick = () => tell({stop: true}); $("help").onclick = () => { if (open() && now.running) pause(); $("how").showModal() };
+for (const i of document.getElementsByName("pace")) { i.onchange = () => tell({pace: +i.value}); i.addEventListener("click", e => { if (e.detail) i.blur() }) }
+addEventListener("keydown", e => {
+  if ($("game").hidden || $("how").open || e.ctrlKey || e.metaKey || e.altKey) return; const by = {ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5]}[e.key], radio = e.target.name === "pace";
+  if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); if (!e.repeat) hold() } else if (e.key === "s" || e.key === "S") { if (!e.repeat) stand() } else if (["1", "2", "3"].includes(e.key)) tell({pace: PACES[e.key - 1]});
+  else if (by && !radio && open()) { e.preventDefault(); if (e.repeat && !started) return; const at = wanted || now.goal || [now.turn.me.x, now.turn.me.y]; go(at[0] + by[0], at[1] + by[1]) }
+});
+async function begin(what) { const name = $("name").value.trim(); for (const b of [$("first"), $("second")]) b.disabled = true; const wrong = await tell({begin: what, name}); for (const b of [$("first"), $("second")]) b.disabled = false; $("wrong").textContent = wrong || ""; if (wrong && LIVE) $("name").focus() }
+$("form").onsubmit = e => { e.preventDefault(); begin($("first").value) }; $("second").onclick = () => begin($("second").value); $("again").onclick = () => begin("exam");
+
+/* ---- the stars of the project page ---- */
+function stars() {
+  const sky = $("stars"), g = sky.getContext("2d"), ratio = Math.min(2, devicePixelRatio || 1); let r = 7; const random = () => (r = r * 16807 % 2147483647) / 2147483647; sky.width = innerWidth * ratio; sky.height = innerHeight * ratio; g.scale(ratio, ratio);
+  for (let k = Math.min(420, innerWidth * innerHeight / 3200); k > 0; k--) { const near = random() ** 2.2, warm = random(); g.globalAlpha = 0.16 + 0.5 * random() * random(); g.fillStyle = warm < 0.14 ? "#ffd2b0" : warm > 0.8 ? "#b9d6ff" : "#fff"; g.beginPath(); g.arc(random() * innerWidth, random() * innerHeight, 0.4 + 0.6 * near, 0, 7); g.fill() }
+}
+stars(); addEventListener("resize", stars); tell = (LIVE ? live : demo)(show); requestAnimationFrame(draw);
+</script>
+</body>
+</html>
