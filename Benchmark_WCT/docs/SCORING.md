@@ -13,7 +13,7 @@ How long the evader stayed free. The chaser wants it short, the evader wants it 
 |---|---|
 | a tag | the time of the tag |
 | no tag | the whole 30 s |
-| the evader falls | the time of its fall: these robots do not get up again |
+| the evader falls | the time of its fall: the game ends there |
 | the chaser falls | the whole 30 s: it will tag no one any more |
 
 No chase is left out, so nobody gains by falling when a chase is being lost. (Until 2026-12-23 a game between brains that ended in a
@@ -196,7 +196,7 @@ from what it decides (`--match wander,rules`).
 | **the line** | an athlete who touches the floor beyond it loses the chase | not judged: walls 1 m behind it hold the robots in | the policies place their feet too roughly. In 1676 of 1840 recorded games a robot stepped over the line, and the line would have decided 825 of them otherwise (45 %) |
 | **the tag** | made with a hand | any touch with any part of the body | the policies do not reach out. 425 of 712 tags were made with an arm |
 | **the time** | 20 s | 30 s | the robots are less than half as fast as the athlete of the human scale: 1.9 m/s or more in one twentieth of a chase, against 4 m/s |
-| **a fall** | the athlete gets up | the robot is out | no policy here gets up again |
+| **a fall** | the athlete gets up | the robot is out | only one policy here was trained to get up again ([`platforms-getup`](USAGE.md#another-cerebellum)), and the game does not wait for it |
 | **the start** | the chaser on the Starter Plate | in the 12 m Quad on the floor behind the Frontline | a robot that only walks cannot vault the Frontline |
 
 Both robots play by the same rules, so a comparison stays fair; but a robot that wins here has not shown that it would under the

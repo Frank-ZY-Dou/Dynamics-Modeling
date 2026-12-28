@@ -1,0 +1,109 @@
+{
+ "label": "g03_rules-on-platforms_vs_rules-on-platforms-getup_seed1",
+ "field": "wct",
+ "track": "global",
+ "index": 3,
+ "chaser": "rules-on-platforms",
+ "evader": "rules-on-platforms-getup",
+ "seed": 1,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "platforms",
+   "policy": "policies/wct_platforms",
+   "moves": "data/wct_platforms/quad12/moves.json",
+   "doors": "data/wct_platforms/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "platforms-getup",
+   "policy": "policies/wct_platforms_getup",
+   "moves": "data/wct_platforms_getup/quad12/moves.json",
+   "doors": "data/wct_platforms_getup/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 1,
+  "players": {
+   "chaser": "rules-on-platforms",
+   "evader": "rules-on-platforms-getup"
+  },
+  "start": "plate",
+  "evader_start": [
+   -2.8,
+   1.6
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -2.28,
+    -0.23,
+    0.72
+   ],
+   "evader": [
+    -0.16,
+    -0.07,
+    0.75
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.41,
+   "evader": 0.96
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 33,
+    "brake": 41,
+    "slow": 5
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 15,
+    "slow": 23
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 7.4
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.52
+ },
+ "states_sha256": "d64389bda82fb3b3a532bc081f2e587dd164e7dc9d2b1695d4741182100149b3"
+}

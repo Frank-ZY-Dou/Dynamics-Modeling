@@ -82,13 +82,14 @@ python benchmark/film.py records/match1_wct_arena g34_sonnet_vs_opus_seed5 --out
 
 ## Another cerebellum
 
-Eight low-level controllers come with this folder. Each has a name to play under:
+Nine low-level controllers come with this folder. Each has a name to play under:
 
 | name | what | where |
 |---|---|---|
 | `moves-robust-s2` | the default: the controller of match 1 | [`policy/`](../policy), [`data/wct_moves_robust_s2`](../data/wct_moves_robust_s2) |
 | `walls-clean-s4` | the controller of match 2, trained with walls in its clips | [`policies/wct_walls_clean_s4/`](../policies/wct_walls_clean_s4), [`data/wct_walls_clean_s4`](../data/wct_walls_clean_s4) |
 | `platforms` | trained for the run-ups that a chase leaves and for low, thin decks: it crosses platforms more reliably | [`policies/wct_platforms/`](../policies/wct_platforms), [`data/wct_platforms`](../data/wct_platforms) |
+| `platforms-getup` | the network of `platforms` trained further: it also gets up after a fall, with the command to stand | [`policies/wct_platforms_getup/`](../policies/wct_platforms_getup), [`data/wct_platforms_getup`](../data/wct_platforms_getup) |
 | `released` | Super Visual Mimic's own policy; it never learned to turn on the spot | fetched by `fetch_svm.py`, [`data/released_policy`](../data/released_policy) |
 | `groot-decoupled` | the decoupled whole-body control of GR00T N1.5 and N1.6 for legs and waist, blind, with the arms held still | [`policies/groot_decoupled/`](../policies/groot_decoupled), [`data/groot_decoupled`](../data/groot_decoupled) |
 | `sonic` | NVIDIA's motion tracker with its planner: the planner draws a motion from a speed and a direction, the tracker follows it; blind | [`policies/sonic/`](../policies/sonic), [`data/sonic`](../data/sonic); its networks are fetched by [`humanoid/fetch_sonic.py`](../humanoid/fetch_sonic.py) |

@@ -1,0 +1,111 @@
+{
+ "label": "g25_rules-on-moves-robust-s2_vs_rules-on-platforms-getup_seed4",
+ "field": "wct",
+ "track": "global",
+ "index": 25,
+ "chaser": "rules-on-moves-robust-s2",
+ "evader": "rules-on-platforms-getup",
+ "seed": 4,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": null,
+ "doors": null,
+ "brain": {
+  "chaser": "rules",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "platforms-getup",
+   "policy": "policies/wct_platforms_getup",
+   "moves": "data/wct_platforms_getup/quad12/moves.json",
+   "doors": "data/wct_platforms_getup/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 4,
+  "players": {
+   "chaser": "rules-on-moves-robust-s2",
+   "evader": "rules-on-platforms-getup"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.6,
+   4.0
+  ],
+  "outcome": "tag",
+  "seconds": 28.78,
+  "body_tag": true,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    2.83,
+    0.63,
+    0.71
+   ],
+   "evader": [
+    2.52,
+    0.46,
+    0.75
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": [
+    "rtb_to_sled"
+   ]
+  },
+  "room_at_end": {
+   "chaser": 0.51,
+   "evader": 0.2
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 9,
+    "brake": 25,
+    "slow": 11
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 6
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 8.68
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.42
+ },
+ "states_sha256": "0fcccef0dc5e5665a8bd62bd53d4e8760662a5a188bda49f819dcc74b770658e"
+}

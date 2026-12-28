@@ -6,6 +6,7 @@
 | `wct_walls_clean_s4/` | the policy of [`../policies/wct_walls_clean_s4`](../policies/wct_walls_clean_s4), which played match 2 | `walls-clean-s4` |
 | `released_policy/` | Super Visual Mimic's own policy | `released` |
 | `wct_platforms/` | the policy of [`../policies/wct_platforms`](../policies/wct_platforms), measured in World Chase Tag's eight arenas | `platforms` |
+| `wct_platforms_getup/` | the policy of [`../policies/wct_platforms_getup`](../policies/wct_platforms_getup), measured in World Chase Tag's nine arenas | `platforms-getup` |
 
 The files directly in a folder are the measurements in version 3 of the 12 m WCT Quad (`--arena quad`), in which
 matches 1 and 2 were played. Below each folder, `quad12/` holds the same four files for version 4, where a game is
@@ -25,3 +26,13 @@ and with walls: the baseline on the same seeds, and the cerebellum's own line on
 `wct_platforms/` also holds `crossings.json` and `crossings_reference.json`, 200 trials on each of 23 platform sides of the 12 m Quad for that
 policy and for `moves-robust-s2`; `crossings_<name>.json`, the same for five other cerebellums; and `chases.json` and `chases_reference.json`, 540 games of the fixed rules under each from other starts
 ([`training/evaluate_crossings.py`](../training/evaluate_crossings.py)).
+
+`wct_platforms_getup/` also holds the trials of three tests that this policy, `platforms` and `moves-robust-s2` took on the same seeds. For every test there are
+three files: `<test>.json` for this policy, `<test>_platforms.json` and `<test>_reference.json` for the other two.
+
+| file | what | script |
+|---|---|---|
+| `crossings` | 200 trials on each of 23 platform sides of the 12 m Quad, seeds 60000 to 60199 | [`evaluate_crossings.py`](../training/evaluate_crossings.py) |
+| `getup` | getting up, from lying and after a push, 256 seeds each, 61000 to 61255 | [`evaluate_getup.py`](../training/evaluate_getup.py) |
+| `line_present` | 256 games of the fixed rules with the present driver, seeds 62000 to 62255: every step over the boundary line | [`evaluate_line.py`](../training/evaluate_line.py) |
+| `line_changed` | the same starts, with a driver that keeps its distance from the line. That driver is an experiment of this script and not part of the benchmark | the same |

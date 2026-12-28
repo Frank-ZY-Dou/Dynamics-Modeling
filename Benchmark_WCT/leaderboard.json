@@ -421,6 +421,23 @@
     "colour": "#8fe3a1",
     "title": "Platforms"
    }
+  },
+  "wct_platforms_getup": {
+   "name": "`wct_platforms_getup`",
+   "what": "the network of `wct_platforms` trained further to get up after a fall ([model card](policies/wct_platforms_getup/MODEL_CARD.md))",
+   "weights": "[`policies/wct_platforms_getup/`](policies/wct_platforms_getup)",
+   "data": "data/wct_platforms_getup",
+   "policy": "policies/wct_platforms_getup",
+   "spot_turns": true,
+   "play": "platforms-getup",
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "PGU",
+    "maker": "Dechen Gao",
+    "colour": "#c9a0ff",
+    "title": "Platforms Get-up"
+   }
   }
  },
  "matches": [
@@ -1379,6 +1396,20 @@
    "records": "records/platforms_vs_cerebellums",
    "what": "round robin of `wct_platforms` and the two cerebellums trained before it, under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
    "played": "2026-12-26",
+   "arena": "quad12"
+  },
+  {
+   "title": "Cerebellum match 15",
+   "records": "records/platforms_getup_vs_cerebellums",
+   "what": "round robin of `wct_platforms_getup` and the first two cerebellums trained here, under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-27",
+   "arena": "quad12"
+  },
+  {
+   "title": "Cerebellum match 16",
+   "records": "records/platforms_getup_vs_platforms",
+   "what": "`wct_platforms_getup` against `wct_platforms`, the policy it was trained from, under the fixed rules, both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-27",
    "arena": "quad12"
   }
  ],
