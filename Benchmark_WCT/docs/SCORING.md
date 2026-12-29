@@ -153,13 +153,13 @@ The players that look for holes, against the fixed rules, 12 m arena:
 
 | evader | time free, version 1 | caught | time free, version 2 | caught |
 |---|---|---|---|---|
-| the fixed rules, an honest runner | 25.4 s | 67 % | 9.9 s | 97 % |
-| stands still | 21.8 s | 77 % | 6.9 s | 100 % |
-| hides in the narrowest place it can reach | 24.6 s | 41 % | 9.6 s | 100 % |
-| runs along the edge, over the line if it can | 26.8 s | 59 % | 10.1 s | 97 % |
-| climbs onto a platform and stands there | 13.0 s | 88 % | 9.9 s | 97 % |
+| the fixed rules, an honest runner | 25.4 s | 67 % | 9.2 s | 99 % |
+| stands still | 21.8 s | 77 % | 6.8 s | 100 % |
+| hides in the narrowest place it can reach | 24.6 s | 41 % | 10.0 s | 99 % |
+| runs along the edge, over the line if it can | 26.8 s | 59 % | 10.0 s | 99.6 % |
+| climbs onto a platform and stands there | 13.0 s | 88 % | 9.2 s | 99 % |
 
-In version 1 the one that hides was caught in 41 % of its chases and the honest runner in 67 %, and the one that runs along the edge stayed free the longest. In version 2 the best of them, the one that runs along the edge, over the line if it can, stays free for 10.1 s, the honest runner for 9.9 s. And fewer chases run into the 30 s, so a chase says more:
+In version 1 the one that hides was caught in 41 % of its chases and the honest runner in 67 %, and the one that runs along the edge stayed free the longest. In version 2 the best of them, the one that runs along the edge, over the line if it can, stays free for 10.0 s, the honest runner for 9.2 s, 0.8 s less: a good habit, no longer a hole. And fewer chases run into the 30 s, so a chase says more:
 the planner led the fixed rules by 1.9 s in version 1, which chance alone would do every second time, and leads them by 4.9 s now.
 
 If you find another hole, [tell us](../CONTRIBUTING.md#report-a-problem).
