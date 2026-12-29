@@ -183,22 +183,22 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 
 - [Frank Zhiyang Dou](https://frank-zy-dou.github.io/): the benchmark itself, with its game, arenas, cerebellums, human
   scale and records.
-- [Jingdong Zhang](https://github.com/Evergreen0929): the brains Qwen4-35B-A3B and Qwen3.8-27B and their human scale, the RoboMaster 2022
-  Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
-  ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)); GPT-6.3 Astra and the player program for the Codex client
-  ([#12](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/12)); and himself, the first person who took the exam ([#26](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/26)).
 - [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)); the Map-based MPC brain, which plans on the floor map of any arena ([#10](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/10)); the cerebellum
   `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)), and `wct_platforms_getup`, trained
   further to get up after a fall ([#20](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/20)); the option that keeps robots off the boundary line ([#22](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/22)); and the page on which a
   person is the brain ([#25](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/25)).
-- [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
-  ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
+- [Jingdong Zhang](https://github.com/Evergreen0929): the brains Qwen4-35B-A3B and Qwen3.8-27B and their human scale, the RoboMaster 2022
+  Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
+  ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)); GPT-6.3 Astra and the player program for the Codex client
+  ([#12](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/12)); and the first person who took the exam, Jingdong Zhang in person ([#26](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/26)).
 - [Zhengming Yu](https://github.com/Yzmblog): the Blacklist Flight Club arena of 2018, measured from two recordings
   ([#14](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/14)), and the tool that says which point to measure next ([#21](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/21)).
 - [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games
   ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)), and so do the other scripts ([#23](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/23)); Claude Opus 5.6 and the player program for the Claude Code client
   ([#27](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/27)).
+- [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
+  ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
 - [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).
 
 An entry that is accepted puts its author on this list: [how to contribute](CONTRIBUTING.md).
