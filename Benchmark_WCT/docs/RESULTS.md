@@ -74,7 +74,7 @@ that is a line of code. On a real robot one would have to cut the other one out 
 
 ## The body makes the chaser, the brain the runner
 
-The league keeps the brain and changes the body: 10,368 chases, everyone against everyone in nine arenas, the fixed rules steering both robots. As chasers the nine cerebellums lie up to 10.1 s from each other, as evaders up to 2.9 s. The exam keeps the body and changes the brain, and there it is the other way round. No brain has chased much better so far than the fixed rules, which run at the other one: these catch themselves after 7.9 s on average, the best of the 8 others that know where the other robot is after 7.9 s. But the best runner stays free from them for 20.8 s. So in a chase it is the body that has to arrive, and where to flee to is a choice among many ways that end differently. ([Both boards](../LEADERBOARD.md).)
+The league keeps the brain and changes the body: 10,368 chases, everyone against everyone in nine arenas, the fixed rules steering both robots. As chasers the nine cerebellums lie up to 10.1 s from each other, as evaders up to 2.9 s. The exam keeps the body and changes the brain, and there it is the other way round. No brain has chased much better so far than the fixed rules, which run at the other one: these catch themselves after 7.9 s on average, the best of the 9 others that know where the other robot is after 7.9 s. But the best runner stays free from them for 20.8 s. So in a chase it is the body that has to arrive, and where to flee to is a choice among many ways that end differently. ([Both boards](../LEADERBOARD.md).)
 
 ## What suits one controller makes another fall
 

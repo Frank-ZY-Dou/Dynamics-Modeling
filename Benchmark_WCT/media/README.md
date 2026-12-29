@@ -1,13 +1,15 @@
 # media
 
-The film of the front page is game 7 of match 3, in version 4 of the 12 m arena (the first two rows). The first film
+The film of the front page is game 23 of the exam of Qwen3.8-27B in version 2 of the game (the first two rows); that of version 1 was game 7 of match 3. The first film
 and its pictures: game 34 of match 1, Sonnet 5.5 (red, chasing) against Opus 5.5 (blue), seed 5: a tag after
 18.82 s, played in version 3 of the 12 m arena. They were rendered again on 2026-12-22, when the project had its name RobotWCT, which the boards and the
 graphics now carry; the file names keep the folder's name.
 
 | file | what |
 |---|---|
-| `benchmark_wct_qwen_g07.mp4` | the film of the front page: game 7 of match 3, Qwen3.8-27B (red, chasing) against Qwen4-35B-A3B (blue), a tag after 25.98 s in version 4 of the 12 m arena; cut from six cameras that [`../render/director.py`](../render/director.py) placed close to the robots; 1920 x 1080, 25 frames a second, real time, every frame one recorded state; the last frame is held 2.6 s with the result |
+| `robotwct_v2_qwen38.mp4` | the film of the front page: game 23 of the exam of Qwen3.8-27B ([`../records/exam/qwen38`](../records/exam/qwen38)), who runs (blue) from the fixed rules (red) and is tagged after 22.88 s, in version 2 of the game; cut from four cameras that [`../render/director.py`](../render/director.py) placed; 1920 x 1080, 25 frames a second, real time, every frame one recorded state; the last frame is held 2.6 s with the result |
+| `preview_v2_qwen38.webp` | the same from 10.5 s on, in real time at 12.5 frames a second, 880 pixels wide, for the front page |
+| `benchmark_wct_qwen_g07.mp4` | the film of version 1: game 7 of match 3, Qwen3.8-27B (red, chasing) against Qwen4-35B-A3B (blue), a tag after 25.98 s in version 4 of the 12 m arena; cut from six cameras that [`../render/director.py`](../render/director.py) placed close to the robots; 1920 x 1080, 25 frames a second, real time, every frame one recorded state; the last frame is held 2.6 s with the result |
 | `preview_qwen_g07.webp` | the same from 11 s on, in real time at 12.5 frames a second, 880 pixels wide, for the front page |
 | `dodge.webp` | the picture of [the first finding](../docs/RESULTS.md#controllers-dodge-the-robot-that-they-chase) of version 2: a chase of the fixed rules in the 12 m arena, seed 2142, played on twice from the state at 4.08 s and drawn at 5.44 s, and two experiments in nine arenas |
 | `cards.webp` | the brains' cards: the scores of the reference match (`../benchmark/leaderboard.py --cards`) drawn by [`../render/cards.py`](../render/cards.py); every robot in its brain's colour, in a stride of one of its own recorded games |

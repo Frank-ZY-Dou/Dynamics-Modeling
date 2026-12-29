@@ -37,7 +37,7 @@ As of 29 December 2026. If you take one of these, [say so first](#before-you-sta
 
 | | missing | where it stands |
 |---|---|---|
-| **brains** | the closed models: Claude, GPT and Gemini have not taken the new exam | Qwen3.8-27B, Gemma 4 26B A4B, gpt-oss-20b, Inkling 2 Mini and Nemotron 3 Nano 30B A3B have. Qwen4-35B-A3B and Ministral 3 are being played by us |
+| **brains** | the closed models: Claude, GPT and Gemini have not taken the new exam | Qwen3.8-27B, Gemma 4 26B A4B, Qwen4-35B-A3B, gpt-oss-20b, Inkling 2 Mini and Nemotron 3 Nano 30B A3B have. Ministral 3 14B Reasoning is being played by us |
 | | a brain that is better than a planner | the [Map-based MPC brain](LEADERBOARD.md#brains) leads the fixed rules by 12.3 s |
 | | a brain that chases better than to run at the other one | nobody does so far: the fixed rules catch themselves after 7.9 s |
 | | the onboard camera | one program without a model so far |

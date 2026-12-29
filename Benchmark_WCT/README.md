@@ -16,11 +16,11 @@
 </p>
 
 <p align="center">
-  <a href="media/benchmark_wct_qwen_g07.mp4?raw=1"><img src="media/preview_qwen_g07.webp" width="880" alt="Rendered replay from cameras close to the robots: Qwen3.8-27B (red) chases Qwen4-35B-A3B (blue) round the 12 m arena and tags it"></a>
+  <a href="media/robotwct_v2_qwen38.mp4?raw=1"><img src="media/preview_v2_qwen38.webp" width="880" alt="Rendered replay from cameras close to the robots: the fixed rules (red) chase Qwen3.8-27B (blue) through the 12 m arena and tag it"></a>
 </p>
 <p align="center">
-  <sub>A recorded game of version 1, rendered: Qwen3.8-27B (red) chases Qwen4-35B-A3B (blue) and tags it after 26 s. Every frame is one
-  recorded state. <a href="media/benchmark_wct_qwen_g07.mp4?raw=1">Full-quality film</a></sub>
+  <sub>A game of the exam, rendered: Qwen3.8-27B (blue) runs from the fixed rules (red) and stays free for 22.9 s. Every frame is one
+  recorded state. <a href="media/robotwct_v2_qwen38.mp4?raw=1">Full-quality film</a></sub>
 </p>
 
 Two Unitree G1 humanoids ([Unitree Robotics, 2024](docs/REFERENCES.md#unitree2024)) play tag in simulation ([Todorov, Erez and Tassa, 2012](docs/REFERENCES.md#todorov2012)): one chases, one runs, for 30 seconds, in arenas rebuilt from World Chase
