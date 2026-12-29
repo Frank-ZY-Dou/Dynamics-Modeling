@@ -18,29 +18,30 @@ running its own, it is measured alone under the reference brain, and it is measu
 
 ## Who beats whom
 
-| | brain | NEO | PLN | OPU | MPC | AST | MAP | SOL | SON | Q38 | TER | QW4 | GEM | HAI | RUL | OSS | MIN | NEM | INK | JDZ | won | rating |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| NEO | **Gemini 4 Neon** |  | · | 🟩 +0.6 | · | · | · | · | 🟩 +1.3 | 🟩 +6.5 | · | 🟩 +4.9 | · | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | · | · | · | · | 7 of 7 | **+6.4 s**<br><sub>+2.7 to +10.6</sub> |
-| PLN | **Planner** | · |  | · | 🟥 −0.1 | · | 🟩 +1.4 | · | · | · | · | · | 🟩 +3.9 | · | 🟩 +1.9 | 🟩 **+9.1** | 🟩 **+10.2** | 🟩 +8.5 | 🟩 **+10.5** | · | 7 of 8 | **+5.4 s**<br><sub>+2.0 to +9.2</sub> |
-| OPU | **Claude Opus 5.5** | 🟥 −0.6 | · |  | · | · | · | · | 🟩 +1.1 | 🟩 +4.1 | · | 🟩 +1.7 | · | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | · | · | · | · | 6 of 7 | **+5.3 s**<br><sub>+2.3 to +8.2</sub> |
-| MPC | **MPC brain** | · | 🟩 +0.1 | · |  | · | 🟩 +0.4 | · | · | · | · | · | 🟩 +4.8 | · | 🟩 **+10.9** | 🟥 −1.3 | · | 🟩 **+12.8** | 🟩 **+6.8** | · | 6 of 7 | **+5.3 s**<br><sub>+1.8 to +8.7</sub> |
-| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · |  | · | 🟩 +0.8 | · | · | 🟩 +0.4 | · | · | · | 🟩 +5.5 | · | · | · | · | · | 3 of 3 | **+4.9 s**<br><sub>−0.8 to +10.4</sub> |
-| MAP | **Map-based MPC brain** | · | 🟥 −1.4 | · | 🟥 −0.4 | · |  | · | · | · | · | · | · | · | 🟩 +4.6 | · | · | · | · | · | 1 of 3 | **+4.5 s**<br><sub>+0.5 to +8.4</sub> |
-| SOL | **GPT-6.2 Sol (Codex)** | · | · | · | · | 🟥 −0.8 | · |  | · | · | 🟩 +1.4 | · | · | · | 🟩 +4.2 | · | · | · | · | · | 2 of 3 | **+4.4 s**<br><sub>−1.9 to +10.5</sub> |
-| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | · | 🟥 −1.1 | · | · | · | · |  | 🟩 +2.3 | · | 🟩 +0.1 | · | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | · | · | · | · | 5 of 7 | **+4.0 s**<br><sub>−0.3 to +8.7</sub> |
-| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | · | 🟥 −4.1 | · | · | · | · | 🟥 −2.3 |  | · | 🟩 +1.4 | · | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | · | · | · | · | 4 of 7 | **+3.6 s**<br><sub>+1.0 to +6.3</sub> |
-| TER | **GPT-6.1 Terra (Codex)** | · | · | · | · | 🟥 −0.4 | · | 🟥 −1.4 | · | · |  | · | · | · | 🟩 +3.2 | · | · | · | · | · | 1 of 3 | **+3.6 s**<br><sub>−1.4 to +8.4</sub> |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | · | 🟥 −1.7 | · | · | · | · | 🟥 −0.1 | 🟥 −1.4 | · |  | · | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | · | · | 🟩 +6.4 | · | 4 of 8 | **+2.8 s**<br><sub>−1.1 to +6.9</sub> |
-| GEM | **Gemma 4 26B A4B** | · | 🟥 −3.9 | · | 🟥 −4.8 | · | · | · | · | · | · | · |  | · | 🟩 +3.4 | 🟩 +2.4 | · | 🟩 +7.8 | 🟩 **+10.5** | · | 4 of 6 | **+2.7 s**<br><sub>−0.8 to +6.5</sub> |
-| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | · | 🟥 −1.3 | · | · | · | · | 🟥 −1.9 | 🟥 −1.9 | · | 🟥 −1.5 | · |  | 🟩 +3.3 | 🟥 −2.6 | · | · | · | · | 1 of 7 | **+2.0 s**<br><sub>−1.4 to +5.3</sub> |
-| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.9 | 🟥 −1.7 | 🟥 **−10.9** | 🟥 −5.5 | 🟥 −4.6 | 🟥 −4.2 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −3.2 | 🟥 −5.5 | 🟥 −3.4 | 🟥 −3.3 |  | 🟩 +5.4 | 🟩 +3.1 | 🟩 +7.5 | 🟩 +2.6 | 🟩 **+9.4** | 5 of 18 | 0 |
-| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 **−9.1** | 🟩 +1.3 | · | · | · | 🟥 −1.6 | 🟥 −7.0 | · | 🟥 −1.1 | 🟥 −2.4 | 🟩 +2.6 | 🟥 −5.4 |  | 🟩 +6.2 | 🟩 +7.2 | 🟩 +4.4 | · | 5 of 13 | **+0.0 s**<br><sub>−2.6 to +2.9</sub> |
-| MIN | **Ministral 3 14B Reasoning** | · | 🟥 **−10.2** | · | · | · | · | · | · | · | · | · | · | · | 🟥 −3.1 | 🟥 −6.2 |  | · | · | · | 0 of 3 | **−4.7 s**<br><sub>−7.0 to −2.2</sub> |
-| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟥 −8.5 | · | 🟥 **−12.8** | · | · | · | · | · | · | · | 🟥 −7.8 | · | 🟥 −7.5 | 🟥 −7.2 | · |  | 🟩 +6.4 | · | 1 of 6 | **−4.9 s**<br><sub>−8.6 to −1.0</sub> |
-| INK | **Inkling 2 Mini** | · | 🟥 **−10.5** | · | 🟥 **−6.8** | · | · | · | · | · | · | 🟥 −6.4 | 🟥 **−10.5** | · | 🟥 −2.6 | 🟥 −4.4 | · | 🟥 −6.4 |  | · | 0 of 7 | **−5.2 s**<br><sub>−8.5 to −1.6</sub> |
-| JDZ | **Jingdong Zhang (a person)** | · | · | · | · | · | · | · | · | · | · | · | · | · | 🟥 **−9.4** | · | · | · | · |  | 0 of 1 | not yet |
+| | brain | NEO | PLN | OPU | MPC | AST | MAP | SOL | SON | Q38 | TER | QW4 | GEM | HAI | RUL | OSS | MIN | NEM | INK | O56 | JDZ | won | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
+| NEO | **Gemini 4 Neon** |  | · | 🟩 +0.6 | · | · | · | · | 🟩 +1.3 | 🟩 +6.5 | · | 🟩 +4.9 | · | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | · | · | · | · | · | 7 of 7 | **+6.4 s**<br><sub>+2.7 to +10.6</sub> |
+| PLN | **Planner** | · |  | · | 🟥 −0.1 | · | 🟩 +1.4 | · | · | · | · | · | 🟩 +3.9 | · | 🟩 +1.9 | 🟩 **+9.1** | 🟩 **+10.2** | 🟩 +8.5 | 🟩 **+10.5** | · | · | 7 of 8 | **+5.4 s**<br><sub>+2.0 to +9.2</sub> |
+| OPU | **Claude Opus 5.5** | 🟥 −0.6 | · |  | · | · | · | · | 🟩 +1.1 | 🟩 +4.1 | · | 🟩 +1.7 | · | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | · | · | · | · | · | 6 of 7 | **+5.3 s**<br><sub>+2.3 to +8.2</sub> |
+| MPC | **MPC brain** | · | 🟩 +0.1 | · |  | · | 🟩 +0.4 | · | · | · | · | · | 🟩 +4.8 | · | 🟩 **+10.9** | 🟥 −1.3 | · | 🟩 **+12.8** | 🟩 **+6.8** | · | · | 6 of 7 | **+5.3 s**<br><sub>+1.8 to +8.7</sub> |
+| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · |  | · | 🟩 +0.8 | · | · | 🟩 +0.4 | · | · | · | 🟩 +5.5 | · | · | · | · | · | · | 3 of 3 | **+4.9 s**<br><sub>−0.8 to +10.4</sub> |
+| MAP | **Map-based MPC brain** | · | 🟥 −1.4 | · | 🟥 −0.4 | · |  | · | · | · | · | · | · | · | 🟩 +4.6 | · | · | · | · | · | · | 1 of 3 | **+4.5 s**<br><sub>+0.5 to +8.4</sub> |
+| SOL | **GPT-6.2 Sol (Codex)** | · | · | · | · | 🟥 −0.8 | · |  | · | · | 🟩 +1.4 | · | · | · | 🟩 +4.2 | · | · | · | · | · | · | 2 of 3 | **+4.4 s**<br><sub>−1.9 to +10.5</sub> |
+| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | · | 🟥 −1.1 | · | · | · | · |  | 🟩 +2.3 | · | 🟩 +0.1 | · | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | · | · | · | · | · | 5 of 7 | **+4.0 s**<br><sub>−0.3 to +8.7</sub> |
+| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | · | 🟥 −4.1 | · | · | · | · | 🟥 −2.3 |  | · | 🟩 +1.4 | · | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | · | · | · | · | · | 4 of 7 | **+3.6 s**<br><sub>+1.0 to +6.3</sub> |
+| TER | **GPT-6.1 Terra (Codex)** | · | · | · | · | 🟥 −0.4 | · | 🟥 −1.4 | · | · |  | · | · | · | 🟩 +3.2 | · | · | · | · | · | · | 1 of 3 | **+3.6 s**<br><sub>−1.4 to +8.4</sub> |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | · | 🟥 −1.7 | · | · | · | · | 🟥 −0.1 | 🟥 −1.4 | · |  | · | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | · | · | 🟩 +6.4 | · | · | 4 of 8 | **+2.8 s**<br><sub>−1.1 to +6.9</sub> |
+| GEM | **Gemma 4 26B A4B** | · | 🟥 −3.9 | · | 🟥 −4.8 | · | · | · | · | · | · | · |  | · | 🟩 +3.4 | 🟩 +2.4 | · | 🟩 +7.8 | 🟩 **+10.5** | · | · | 4 of 6 | **+2.7 s**<br><sub>−0.8 to +6.5</sub> |
+| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | · | 🟥 −1.3 | · | · | · | · | 🟥 −1.9 | 🟥 −1.9 | · | 🟥 −1.5 | · |  | 🟩 +3.3 | 🟥 −2.6 | · | · | · | · | · | 1 of 7 | **+2.0 s**<br><sub>−1.4 to +5.3</sub> |
+| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.9 | 🟥 −1.7 | 🟥 **−10.9** | 🟥 −5.5 | 🟥 −4.6 | 🟥 −4.2 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −3.2 | 🟥 −5.5 | 🟥 −3.4 | 🟥 −3.3 |  | 🟩 +5.4 | 🟩 +3.1 | 🟩 +7.5 | 🟩 +2.6 | 🟥 −6.9 | 🟩 **+9.4** | 5 of 19 | 0 |
+| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 **−9.1** | 🟩 +1.3 | · | · | · | 🟥 −1.6 | 🟥 −7.0 | · | 🟥 −1.1 | 🟥 −2.4 | 🟩 +2.6 | 🟥 −5.4 |  | 🟩 +6.2 | 🟩 +7.2 | 🟩 +4.4 | · | · | 5 of 13 | **+0.0 s**<br><sub>−2.6 to +2.9</sub> |
+| MIN | **Ministral 3 14B Reasoning** | · | 🟥 **−10.2** | · | · | · | · | · | · | · | · | · | · | · | 🟥 −3.1 | 🟥 −6.2 |  | · | · | · | · | 0 of 3 | **−4.7 s**<br><sub>−7.0 to −2.2</sub> |
+| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟥 −8.5 | · | 🟥 **−12.8** | · | · | · | · | · | · | · | 🟥 −7.8 | · | 🟥 −7.5 | 🟥 −7.2 | · |  | 🟩 +6.4 | · | · | 1 of 6 | **−4.9 s**<br><sub>−8.6 to −1.0</sub> |
+| INK | **Inkling 2 Mini** | · | 🟥 **−10.5** | · | 🟥 **−6.8** | · | · | · | · | · | · | 🟥 −6.4 | 🟥 **−10.5** | · | 🟥 −2.6 | 🟥 −4.4 | · | 🟥 −6.4 |  | · | · | 0 of 7 | **−5.2 s**<br><sub>−8.5 to −1.6</sub> |
+| O56 | **Claude Opus 5.6 (Claude Code)** | · | · | · | · | · | · | · | · | · | · | · | · | · | 🟩 +6.9 | · | · | · | · |  | · | 1 of 1 | not yet |
+| JDZ | **Jingdong Zhang (a person)** | · | · | · | · | · | · | · | · | · | · | · | · | · | 🟥 **−9.4** | · | · | · | · | · |  | 0 of 1 | not yet |
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet; not yet: rated once it has met 3 others. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 51 %, GPT-6.3 Astra (Codex) leads 20 %, Map-based MPC brain leads 8 %. 62 of 171 pairs played.
+Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet; not yet: rated once it has met 3 others. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 51 %, GPT-6.3 Astra (Codex) leads 20 %, Map-based MPC brain leads 8 %. 63 of 190 pairs played.
 
 ### Chasing and evading, apart
 
@@ -48,51 +49,53 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 
 **Chasing.** How many seconds the brain of the row takes to catch that of the column, on average. Less is better.
 
-| | brain | NEO | PLN | SOL | OPU | MPC | TER | QW4 | AST | RUL | Q38 | NEM | MAP | OSS | SON | GEM | HAI | INK | MIN | JDZ | caught | average chase time | chase |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
-| NEO | **Gemini 4 Neon** |  | · | · | 🟥 27.1 | · | · | 🟩 20.1 | · | 🟩 20.3 | 🟩 23.1 | · | · | 🟩 19.7 | ⬜ 26.2 | · | ⬜ 25.3 | · | · | · | 38 of 56 | 23.1 s | **+2.7 s** |
-| PLN | **Planner** | · |  | · | · | 🟥 28.6 | · | · | · | ⬜ 25.8 | · | 🟩 15.1 | ⬜ 26.3 | 🟩 20.9 | · | 🟩 24.8 | · | 🟩 19.5 | 🟩 19.7 | · | 45 of 64 | 22.6 s | **+1.5 s** |
-| SOL | **GPT-6.2 Sol (Codex)** | · | · |  | · | · | 🟩 24.8 | · | 🟥 27.3 | 🟩 21.8 | · | · | · | · | · | · | · | · | · | · | 16 of 24 | 24.6 s | **+0.9 s** |
-| OPU | **Claude Opus 5.5** | 🟥 27.7 | · | · |  | · | · | 🟩 23.3 | · | 🟩 24.0 | 🟩 24.9 | · | · | 🟩 20.9 | 🟥 27.3 | · | 🟥 27.4 | · | · | · | 38 of 56 | 25.1 s | **+0.6 s** |
-| MPC | **MPC brain** | · | 🟥 28.5 | · | · |  | · | · | · | 🟩 17.9 | · | 🟩 16.8 | 🟥 27.7 | 🟥 27.1 | · | 🟩 24.7 | · | 🟩 22.8 | · | · | 38 of 56 | 23.6 s | **+0.4 s** |
-| TER | **GPT-6.1 Terra (Codex)** | · | · | ⬜ 26.2 | · | · |  | · | 🟥 28.1 | 🟩 21.6 | · | · | · | · | · | · | · | · | · | · | 14 of 24 | 25.3 s | **+0.4 s** |
-| QW4 | **Qwen4-35B-A3B** | 🟩 25.0 | · | · | ⬜ 25.1 | · | · |  | · | 🟩 21.2 | 🟥 29.2 | · | · | ⬜ 26.0 | ⬜ 26.3 | · | 🟥 28.3 | 🟩 21.2 | · | · | 35 of 64 | 25.3 s | **+0.2 s** |
-| AST | **GPT-6.3 Astra (Codex)** | · | · | ⬜ 26.5 | · | · | 🟥 27.6 | · |  | 🟩 20.7 | · | · | · | · | · | · | · | · | · | · | 18 of 24 | 24.9 s | **+0.2 s** |
-| RUL | **Fixed rules** | 🟩 23.3 | 🟥 27.7 | ⬜ 26.0 | ⬜ 25.8 | 🟥 28.8 | 🟩 24.8 | ⬜ 26.7 | ⬜ 26.1 |  | 🟥 28.5 | 🟩 18.5 | 🟥 28.2 | 🟩 19.7 | 🟥 28.1 | 🟥 29.3 | ⬜ 26.5 | 🟩 23.4 | ⬜ 26.9 | 🟩 17.7 | 89 of 144 | 25.3 s | **+0.0 s** |
-| Q38 | **Qwen3.8-27B** | 🟥 29.6 | · | · | 🟥 29.0 | · | · | 🟥 27.8 | · | 🟩 21.4 |  | · | · | 🟩 20.7 | 🟥 28.6 | · | ⬜ 26.8 | · | · | · | 27 of 56 | 26.3 s | **−0.4 s** |
-| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟩 23.7 | · | · | 🟥 29.6 | · | · | · | ⬜ 26.0 | · |  | · | 🟩 23.8 | · | 🟥 27.9 | · | 🟩 21.9 | · | · | 15 of 48 | 25.5 s | **−0.5 s** |
-| MAP | **Map-based MPC brain** | · | 🟥 27.7 | · | · | 🟥 28.1 | · | · | · | 🟩 23.6 | · | · |  | · | · | · | · | · | · | · | 15 of 24 | 26.5 s | **−0.6 s** |
-| OSS | **gpt-oss-20b** | 🟥 28.6 | 🟥 30.0 | · | 🟥 29.9 | ⬜ 25.8 | · | 🟥 27.1 | · | ⬜ 25.2 | 🟥 27.7 | 🟩 16.6 | · |  | 🟥 28.9 | 🟥 27.2 | 🟩 23.4 | 🟩 25.0 | 🟩 23.1 | · | 44 of 104 | 26.0 s | **−0.7 s** |
-| SON | **Claude Sonnet 5.5** | 🟥 27.6 | · | · | 🟥 28.4 | · | · | ⬜ 26.2 | · | 🟩 23.9 | ⬜ 26.3 | · | · | 🟥 27.3 |  | · | 🟥 27.4 | · | · | · | 20 of 56 | 26.7 s | **−1.0 s** |
-| GEM | **Gemma 4 26B A4B** | · | 🟥 28.7 | · | · | 🟥 29.5 | · | · | · | ⬜ 25.9 | · | 🟩 20.1 | · | 🟩 24.8 | · |  | · | 🟩 19.5 | · | · | 23 of 48 | 24.7 s | **−1.1 s** |
-| HAI | **Claude Haiku 5.5** | 🟥 27.6 | · | · | 🟥 28.7 | · | · | 🟥 29.8 | · | 🟩 23.1 | 🟥 28.7 | · | · | ⬜ 26.1 | 🟥 29.3 | · |  | · | · | · | 23 of 56 | 27.6 s | **−1.7 s** |
-| INK | **Inkling 2 Mini** | · | 🟥 30.0 | · | · | 🟥 29.6 | · | 🟥 27.5 | · | ⬜ 26.0 | · | 🟥 28.3 | · | 🟥 29.4 | · | 🟥 30.0 | · |  | · | · | 10 of 56 | 28.7 s | **−4.1 s** |
-| MIN | **Ministral 3 14B Reasoning** | · | 🟥 29.9 | · | · | · | · | · | · | 🟥 30.0 | · | · | · | 🟥 29.3 | · | · | · | · |  | · | 2 of 24 | 29.7 s | **−5.3 s** |
-| JDZ | **Jingdong Zhang (a person)** | · | · | · | · | · | · | · | · | ⬜ 27.0 | · | · | · | · | · | · | · | · | · |  | 4 of 8 | 27.0 s | not yet |
+| | brain | NEO | PLN | SOL | OPU | MPC | TER | QW4 | AST | RUL | Q38 | NEM | MAP | OSS | SON | GEM | HAI | INK | MIN | O56 | JDZ | caught | average chase time | chase |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| NEO | **Gemini 4 Neon** |  | · | · | 🟥 27.1 | · | · | 🟩 20.1 | · | 🟩 20.3 | 🟩 23.1 | · | · | 🟩 19.7 | ⬜ 26.2 | · | ⬜ 25.3 | · | · | · | · | 38 of 56 | 23.1 s | **+2.7 s** |
+| PLN | **Planner** | · |  | · | · | 🟥 28.6 | · | · | · | ⬜ 25.8 | · | 🟩 15.1 | ⬜ 26.3 | 🟩 20.9 | · | 🟩 24.8 | · | 🟩 19.5 | 🟩 19.7 | · | · | 45 of 64 | 22.6 s | **+1.5 s** |
+| SOL | **GPT-6.2 Sol (Codex)** | · | · |  | · | · | 🟩 24.8 | · | 🟥 27.3 | 🟩 21.8 | · | · | · | · | · | · | · | · | · | · | · | 16 of 24 | 24.6 s | **+0.9 s** |
+| OPU | **Claude Opus 5.5** | 🟥 27.7 | · | · |  | · | · | 🟩 23.3 | · | 🟩 24.0 | 🟩 24.9 | · | · | 🟩 20.9 | 🟥 27.3 | · | 🟥 27.4 | · | · | · | · | 38 of 56 | 25.1 s | **+0.6 s** |
+| MPC | **MPC brain** | · | 🟥 28.5 | · | · |  | · | · | · | 🟩 17.9 | · | 🟩 16.8 | 🟥 27.7 | 🟥 27.1 | · | 🟩 24.7 | · | 🟩 22.8 | · | · | · | 38 of 56 | 23.6 s | **+0.4 s** |
+| TER | **GPT-6.1 Terra (Codex)** | · | · | ⬜ 26.2 | · | · |  | · | 🟥 28.1 | 🟩 21.6 | · | · | · | · | · | · | · | · | · | · | · | 14 of 24 | 25.3 s | **+0.4 s** |
+| QW4 | **Qwen4-35B-A3B** | 🟩 25.0 | · | · | ⬜ 25.1 | · | · |  | · | 🟩 21.2 | 🟥 29.2 | · | · | ⬜ 26.0 | ⬜ 26.3 | · | 🟥 28.3 | 🟩 21.2 | · | · | · | 35 of 64 | 25.3 s | **+0.2 s** |
+| AST | **GPT-6.3 Astra (Codex)** | · | · | ⬜ 26.5 | · | · | 🟥 27.6 | · |  | 🟩 20.7 | · | · | · | · | · | · | · | · | · | · | · | 18 of 24 | 24.9 s | **+0.2 s** |
+| RUL | **Fixed rules** | 🟩 23.3 | 🟥 27.7 | ⬜ 26.0 | ⬜ 25.8 | 🟥 28.8 | 🟩 24.8 | ⬜ 26.7 | ⬜ 26.1 |  | 🟥 28.5 | 🟩 18.5 | 🟥 28.2 | 🟩 19.7 | 🟥 28.1 | 🟥 29.3 | ⬜ 26.5 | 🟩 23.4 | ⬜ 26.9 | 🟥 28.0 | 🟩 17.7 | 93 of 152 | 25.5 s | **+0.0 s** |
+| Q38 | **Qwen3.8-27B** | 🟥 29.6 | · | · | 🟥 29.0 | · | · | 🟥 27.8 | · | 🟩 21.4 |  | · | · | 🟩 20.7 | 🟥 28.6 | · | ⬜ 26.8 | · | · | · | · | 27 of 56 | 26.3 s | **−0.4 s** |
+| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟩 23.7 | · | · | 🟥 29.6 | · | · | · | ⬜ 26.0 | · |  | · | 🟩 23.8 | · | 🟥 27.9 | · | 🟩 21.9 | · | · | · | 15 of 48 | 25.5 s | **−0.5 s** |
+| MAP | **Map-based MPC brain** | · | 🟥 27.7 | · | · | 🟥 28.1 | · | · | · | 🟩 23.6 | · | · |  | · | · | · | · | · | · | · | · | 15 of 24 | 26.5 s | **−0.6 s** |
+| OSS | **gpt-oss-20b** | 🟥 28.6 | 🟥 30.0 | · | 🟥 29.9 | ⬜ 25.8 | · | 🟥 27.1 | · | ⬜ 25.2 | 🟥 27.7 | 🟩 16.6 | · |  | 🟥 28.9 | 🟥 27.2 | 🟩 23.4 | 🟩 25.0 | 🟩 23.1 | · | · | 44 of 104 | 26.0 s | **−0.7 s** |
+| SON | **Claude Sonnet 5.5** | 🟥 27.6 | · | · | 🟥 28.4 | · | · | ⬜ 26.2 | · | 🟩 23.9 | ⬜ 26.3 | · | · | 🟥 27.3 |  | · | 🟥 27.4 | · | · | · | · | 20 of 56 | 26.7 s | **−1.0 s** |
+| GEM | **Gemma 4 26B A4B** | · | 🟥 28.7 | · | · | 🟥 29.5 | · | · | · | ⬜ 25.9 | · | 🟩 20.1 | · | 🟩 24.8 | · |  | · | 🟩 19.5 | · | · | · | 23 of 48 | 24.7 s | **−1.1 s** |
+| HAI | **Claude Haiku 5.5** | 🟥 27.6 | · | · | 🟥 28.7 | · | · | 🟥 29.8 | · | 🟩 23.1 | 🟥 28.7 | · | · | ⬜ 26.1 | 🟥 29.3 | · |  | · | · | · | · | 23 of 56 | 27.6 s | **−1.7 s** |
+| INK | **Inkling 2 Mini** | · | 🟥 30.0 | · | · | 🟥 29.6 | · | 🟥 27.5 | · | ⬜ 26.0 | · | 🟥 28.3 | · | 🟥 29.4 | · | 🟥 30.0 | · |  | · | · | · | 10 of 56 | 28.7 s | **−4.1 s** |
+| MIN | **Ministral 3 14B Reasoning** | · | 🟥 29.9 | · | · | · | · | · | · | 🟥 30.0 | · | · | · | 🟥 29.3 | · | · | · | · |  | · | · | 2 of 24 | 29.7 s | **−5.3 s** |
+| O56 | **Claude Opus 5.6 (Claude Code)** | · | · | · | · | · | · | · | · | 🟩 21.1 | · | · | · | · | · | · | · | · | · |  | · | 7 of 8 | 21.1 s | not yet |
+| JDZ | **Jingdong Zhang (a person)** | · | · | · | · | · | · | · | · | ⬜ 27.0 | · | · | · | · | · | · | · | · | · | · |  | 4 of 8 | 27.0 s | not yet |
 
 **Evading.** How many seconds the brain of the row stays free from that of the column, on average. More is better.
 
-| | brain | MAP | SON | MPC | OPU | AST | Q38 | PLN | GEM | HAI | NEO | SOL | TER | QW4 | OSS | MIN | RUL | INK | NEM | JDZ | escaped | average time free | run |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
-| MAP | **Map-based MPC brain** |  | · | 🟩 27.7 | · | · | · | ⬜ 26.3 | · | · | · | · | · | · | · | · | 🟩 28.2 | · | · | · | 11 of 24 | 27.4 s | **+5.1 s** |
-| SON | **Claude Sonnet 5.5** | · |  | · | 🟩 27.3 | · | 🟩 28.6 | · | · | 🟩 29.3 | ⬜ 26.2 | · | · | ⬜ 26.3 | 🟩 28.9 | · | 🟩 28.1 | · | · | · | 30 of 56 | 27.8 s | **+5.0 s** |
-| MPC | **MPC brain** | 🟩 28.1 | · |  | · | · | · | 🟩 28.6 | 🟩 29.5 | · | · | · | · | · | ⬜ 25.8 | · | 🟩 28.8 | 🟩 29.6 | 🟩 29.6 | · | 34 of 56 | 28.6 s | **+4.8 s** |
-| OPU | **Claude Opus 5.5** | · | 🟩 28.4 | · |  | · | 🟩 29.0 | · | · | 🟩 28.7 | 🟩 27.1 | · | · | ⬜ 25.1 | 🟩 29.9 | · | ⬜ 25.8 | · | · | · | 31 of 56 | 27.7 s | **+4.7 s** |
-| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · |  | · | · | · | · | · | 🟩 27.3 | 🟩 28.1 | · | · | · | ⬜ 26.1 | · | · | · | 9 of 24 | 27.2 s | **+4.7 s** |
-| Q38 | **Qwen3.8-27B** | · | ⬜ 26.3 | · | 🟥 24.9 | · |  | · | · | 🟩 28.7 | 🟥 23.1 | · | · | 🟩 29.2 | 🟩 27.7 | · | 🟩 28.5 | · | · | · | 30 of 56 | 26.9 s | **+4.0 s** |
-| PLN | **Planner** | 🟩 27.7 | · | 🟩 28.5 | · | · | · |  | 🟩 28.7 | · | · | · | · | · | 🟩 30.0 | 🟩 29.9 | 🟩 27.7 | 🟩 30.0 | 🟥 23.7 | · | 40 of 64 | 28.3 s | **+3.8 s** |
-| GEM | **Gemma 4 26B A4B** | · | · | 🟥 24.7 | · | · | · | 🟥 24.8 |  | · | · | · | · | · | 🟩 27.2 | · | 🟩 29.3 | 🟩 30.0 | 🟩 27.9 | · | 31 of 48 | 27.3 s | **+3.8 s** |
-| HAI | **Claude Haiku 5.5** | · | 🟩 27.4 | · | 🟩 27.4 | · | ⬜ 26.8 | · | · |  | ⬜ 25.3 | · | · | 🟩 28.3 | 🟥 23.4 | · | ⬜ 26.5 | · | · | · | 28 of 56 | 26.4 s | **+3.7 s** |
-| NEO | **Gemini 4 Neon** | · | 🟩 27.6 | · | 🟩 27.7 | · | 🟩 29.6 | · | · | 🟩 27.6 |  | · | · | 🟥 25.0 | 🟩 28.6 | · | 🟥 23.3 | · | · | · | 30 of 56 | 27.1 s | **+3.7 s** |
-| SOL | **GPT-6.2 Sol (Codex)** | · | · | · | · | ⬜ 26.5 | · | · | · | · | · |  | ⬜ 26.2 | · | · | · | ⬜ 26.0 | · | · | · | 8 of 24 | 26.2 s | **+3.5 s** |
-| TER | **GPT-6.1 Terra (Codex)** | · | · | · | · | 🟩 27.6 | · | · | · | · | · | 🟥 24.8 |  | · | · | · | 🟥 24.8 | · | · | · | 11 of 24 | 25.7 s | **+3.2 s** |
-| QW4 | **Qwen4-35B-A3B** | · | ⬜ 26.2 | · | 🟥 23.3 | · | 🟩 27.8 | · | · | 🟩 29.8 | 🟥 20.1 | · | · |  | 🟩 27.1 | · | ⬜ 26.7 | 🟩 27.5 | · | · | 32 of 64 | 26.1 s | **+2.6 s** |
-| OSS | **gpt-oss-20b** | · | 🟩 27.3 | 🟩 27.1 | 🟥 20.9 | · | 🟥 20.7 | 🟥 20.9 | 🟥 24.8 | ⬜ 26.1 | 🟥 19.7 | · | · | ⬜ 26.0 |  | 🟩 29.3 | 🟥 19.7 | 🟩 29.4 | 🟥 23.8 | · | 47 of 104 | 24.3 s | **+0.7 s** |
-| MIN | **Ministral 3 14B Reasoning** | · | · | · | · | · | · | 🟥 19.7 | · | · | · | · | · | · | 🟥 23.1 |  | ⬜ 26.9 | · | · | · | 9 of 24 | 23.2 s | **+0.6 s** |
-| RUL | **Fixed rules** | 🟥 23.6 | 🟥 23.9 | 🟥 17.9 | 🟥 24.0 | 🟥 20.7 | 🟥 21.4 | ⬜ 25.8 | ⬜ 25.9 | 🟥 23.1 | 🟥 20.3 | 🟥 21.8 | 🟥 21.6 | 🟥 21.2 | ⬜ 25.2 | 🟩 30.0 |  | ⬜ 26.0 | ⬜ 26.0 | ⬜ 27.0 | 65 of 144 | 23.6 s | **+0.0 s** |
-| INK | **Inkling 2 Mini** | · | · | 🟥 22.8 | · | · | · | 🟥 19.5 | 🟥 19.5 | · | · | · | · | 🟥 21.2 | 🟥 25.0 | · | 🟥 23.4 |  | 🟥 21.9 | · | 19 of 56 | 21.9 s | **−1.0 s** |
-| NEM | **Nemotron 3 Nano 30B A3B** | · | · | 🟥 16.8 | · | · | · | 🟥 15.1 | 🟥 20.1 | · | · | · | · | · | 🟥 16.6 | · | 🟥 18.5 | 🟩 28.3 |  | · | 12 of 48 | 19.3 s | **−4.3 s** |
-| JDZ | **Jingdong Zhang (a person)** | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 🟥 17.7 | · | · |  | 1 of 8 | 17.7 s | not yet |
+| | brain | MAP | SON | MPC | OPU | AST | Q38 | PLN | GEM | HAI | NEO | SOL | TER | QW4 | OSS | MIN | RUL | INK | NEM | O56 | JDZ | escaped | average time free | run |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|---|
+| MAP | **Map-based MPC brain** |  | · | 🟩 27.7 | · | · | · | ⬜ 26.3 | · | · | · | · | · | · | · | · | 🟩 28.2 | · | · | · | · | 11 of 24 | 27.4 s | **+5.1 s** |
+| SON | **Claude Sonnet 5.5** | · |  | · | 🟩 27.3 | · | 🟩 28.6 | · | · | 🟩 29.3 | ⬜ 26.2 | · | · | ⬜ 26.3 | 🟩 28.9 | · | 🟩 28.1 | · | · | · | · | 30 of 56 | 27.8 s | **+5.0 s** |
+| MPC | **MPC brain** | 🟩 28.1 | · |  | · | · | · | 🟩 28.6 | 🟩 29.5 | · | · | · | · | · | ⬜ 25.8 | · | 🟩 28.8 | 🟩 29.6 | 🟩 29.6 | · | · | 34 of 56 | 28.6 s | **+4.8 s** |
+| OPU | **Claude Opus 5.5** | · | 🟩 28.4 | · |  | · | 🟩 29.0 | · | · | 🟩 28.7 | 🟩 27.1 | · | · | ⬜ 25.1 | 🟩 29.9 | · | ⬜ 25.8 | · | · | · | · | 31 of 56 | 27.7 s | **+4.7 s** |
+| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · |  | · | · | · | · | · | 🟩 27.3 | 🟩 28.1 | · | · | · | ⬜ 26.1 | · | · | · | · | 9 of 24 | 27.2 s | **+4.7 s** |
+| Q38 | **Qwen3.8-27B** | · | ⬜ 26.3 | · | 🟥 24.9 | · |  | · | · | 🟩 28.7 | 🟥 23.1 | · | · | 🟩 29.2 | 🟩 27.7 | · | 🟩 28.5 | · | · | · | · | 30 of 56 | 26.9 s | **+4.0 s** |
+| PLN | **Planner** | 🟩 27.7 | · | 🟩 28.5 | · | · | · |  | 🟩 28.7 | · | · | · | · | · | 🟩 30.0 | 🟩 29.9 | 🟩 27.7 | 🟩 30.0 | 🟥 23.7 | · | · | 40 of 64 | 28.3 s | **+3.8 s** |
+| GEM | **Gemma 4 26B A4B** | · | · | 🟥 24.7 | · | · | · | 🟥 24.8 |  | · | · | · | · | · | 🟩 27.2 | · | 🟩 29.3 | 🟩 30.0 | 🟩 27.9 | · | · | 31 of 48 | 27.3 s | **+3.8 s** |
+| HAI | **Claude Haiku 5.5** | · | 🟩 27.4 | · | 🟩 27.4 | · | ⬜ 26.8 | · | · |  | ⬜ 25.3 | · | · | 🟩 28.3 | 🟥 23.4 | · | ⬜ 26.5 | · | · | · | · | 28 of 56 | 26.4 s | **+3.7 s** |
+| NEO | **Gemini 4 Neon** | · | 🟩 27.6 | · | 🟩 27.7 | · | 🟩 29.6 | · | · | 🟩 27.6 |  | · | · | 🟥 25.0 | 🟩 28.6 | · | 🟥 23.3 | · | · | · | · | 30 of 56 | 27.1 s | **+3.7 s** |
+| SOL | **GPT-6.2 Sol (Codex)** | · | · | · | · | ⬜ 26.5 | · | · | · | · | · |  | ⬜ 26.2 | · | · | · | ⬜ 26.0 | · | · | · | · | 8 of 24 | 26.2 s | **+3.5 s** |
+| TER | **GPT-6.1 Terra (Codex)** | · | · | · | · | 🟩 27.6 | · | · | · | · | · | 🟥 24.8 |  | · | · | · | 🟥 24.8 | · | · | · | · | 11 of 24 | 25.7 s | **+3.2 s** |
+| QW4 | **Qwen4-35B-A3B** | · | ⬜ 26.2 | · | 🟥 23.3 | · | 🟩 27.8 | · | · | 🟩 29.8 | 🟥 20.1 | · | · |  | 🟩 27.1 | · | ⬜ 26.7 | 🟩 27.5 | · | · | · | 32 of 64 | 26.1 s | **+2.6 s** |
+| OSS | **gpt-oss-20b** | · | 🟩 27.3 | 🟩 27.1 | 🟥 20.9 | · | 🟥 20.7 | 🟥 20.9 | 🟥 24.8 | ⬜ 26.1 | 🟥 19.7 | · | · | ⬜ 26.0 |  | 🟩 29.3 | 🟥 19.7 | 🟩 29.4 | 🟥 23.8 | · | · | 47 of 104 | 24.3 s | **+0.7 s** |
+| MIN | **Ministral 3 14B Reasoning** | · | · | · | · | · | · | 🟥 19.7 | · | · | · | · | · | · | 🟥 23.1 |  | ⬜ 26.9 | · | · | · | · | 9 of 24 | 23.2 s | **+0.6 s** |
+| RUL | **Fixed rules** | 🟥 23.6 | 🟥 23.9 | 🟥 17.9 | 🟥 24.0 | 🟥 20.7 | 🟥 21.4 | ⬜ 25.8 | ⬜ 25.9 | 🟥 23.1 | 🟥 20.3 | 🟥 21.8 | 🟥 21.6 | 🟥 21.2 | ⬜ 25.2 | 🟩 30.0 |  | ⬜ 26.0 | ⬜ 26.0 | 🟥 21.1 | ⬜ 27.0 | 66 of 152 | 23.5 s | **+0.0 s** |
+| INK | **Inkling 2 Mini** | · | · | 🟥 22.8 | · | · | · | 🟥 19.5 | 🟥 19.5 | · | · | · | · | 🟥 21.2 | 🟥 25.0 | · | 🟥 23.4 |  | 🟥 21.9 | · | · | 19 of 56 | 21.9 s | **−1.0 s** |
+| NEM | **Nemotron 3 Nano 30B A3B** | · | · | 🟥 16.8 | · | · | · | 🟥 15.1 | 🟥 20.1 | · | · | · | · | · | 🟥 16.6 | · | 🟥 18.5 | 🟩 28.3 |  | · | · | 12 of 48 | 19.3 s | **−4.3 s** |
+| O56 | **Claude Opus 5.6 (Claude Code)** | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 🟩 28.0 | · | · |  | · | 4 of 8 | 28.0 s | not yet |
+| JDZ | **Jingdong Zhang (a person)** | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 🟥 17.7 | · | · | · |  | 1 of 8 | 17.7 s | not yet |
 
 ### Pair by pair
 
@@ -155,6 +158,7 @@ The same chases in two tables, one for each role, 8 chases a cell. A chase witho
 | **Fixed rules** against Ministral 3 14B Reasoning | +3.1 s | 0.12 | 8 of 8 | 4 of 8 | [`records/ministral3_vs_rules`](records/ministral3_vs_rules) |
 | **Fixed rules** against Nemotron 3 Nano 30B A3B | +7.5 s | 0.11 | 6 of 8 | 1 of 8 | [`records/nemotron3_vs_rules`](records/nemotron3_vs_rules) |
 | **Fixed rules** against Inkling 2 Mini | +2.6 s | 0.59 | 6 of 8 | 3 of 8 | [`records/inkling2_vs_rules`](records/inkling2_vs_rules) |
+| **Claude Opus 5.6 (Claude Code)** against Fixed rules | +6.9 s | 0.06 | 4 of 8 | 1 of 8 | [`records/opus56_vs_rules`](records/opus56_vs_rules) |
 | **Fixed rules** against Jingdong Zhang (a person) | +9.4 s | 0.03 | 4 of 8 | 1 of 8 | [`records/JingdongZhang_vs_rules`](records/JingdongZhang_vs_rules) |
 | **gpt-oss-20b** against Ministral 3 14B Reasoning | +6.2 s | 0.06 | 7 of 8 | 3 of 8 | [`records/pairs/ministral3_vs_gptoss`](records/pairs/ministral3_vs_gptoss) |
 | **gpt-oss-20b** against Nemotron 3 Nano 30B A3B | +7.2 s | 0.19 | 5 of 8 | 2 of 8 | [`records/pairs/nemotron3_vs_gptoss`](records/pairs/nemotron3_vs_gptoss) |
@@ -291,6 +295,7 @@ Where every brain and every cerebellum on this page comes from.
 | **GPT-6.3 Astra (Codex)** | [OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026c](docs/REFERENCES.md#openai2026c)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 7,419 answers the model called a tool first and answered in a second model call; every other answer was one model call |
 | **GPT-6.2 Sol (Codex)** | [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol) ([OpenAI, 2026b](docs/REFERENCES.md#openai2026b)), model `gpt-6.2-sol`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 48 of its 4,084 answers the model called a tool first and answered in a second model call; every other answer was one model call |
 | **GPT-6.1 Terra (Codex)** | [OpenAI](https://openai.com/index/introducing-gpt-6-1-terra/) ([OpenAI, 2026a](docs/REFERENCES.md#openai2026a)), model `gpt-6.1-terra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 3,925 answers did the model call a tool: every answer was one model call |
+| **Claude Opus 5.6 (Claude Code)** | [Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-opus-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py) | medium effort, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game |
 | **gpt-oss-20b** | [OpenAI](https://huggingface.co/openai/gpt-oss-20b) ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), open weights `openai/gpt-oss-20b` at revision `6cee5e8`, served in their own MXFP4 on one NVIDIA A100 by vLLM 0.11.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as gpt-oss` | `reasoning_effort` medium, sampling of the server (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Inkling 2 Mini** | [Thinking Machines Lab](https://huggingface.co/thinkingmachines/Inkling-2-Mini) ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)), open weights `thinkingmachines/Inkling-2-Mini` at revision `5703cc2`, served on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Nemotron 3 Nano 30B A3B** | [NVIDIA](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8) ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)), open weights `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8` at revision `9bee194`, served in FP8 on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | thinking on, as the model does by itself, sampling of the model's `generation_config.json` (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
@@ -413,10 +418,11 @@ Every brain can play this one, offline or not: both roles against the reference 
 | **GPT-6.2 Sol (Codex)** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 48 of its 4,084 answers the model called a tool first and answered in a second model call; every other answer was one model call | 5 of 8 (62 %) | 21.8 s | 4 of 8 (50 %) | 26.0 s | 1 | [`records/sol62_vs_rules`](records/sol62_vs_rules) |
 | **GPT-6.1 Terra (Codex)** | `wct_moves_robust_s2` | medium effort. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 3,925 answers did the model call a tool: every answer was one model call | 6 of 8 (75 %) | 21.6 s | 5 of 8 (62 %) | 24.8 s | 1 | [`records/terra61_vs_rules`](records/terra61_vs_rules) |
 | **Jingdong Zhang (a person)** | `wct_moves_robust_s2` | a person who points at the floor on the page of [`examples/human_brain.py`](examples/human_brain.py), in a world that waits; practice from starts 5000 to 5003 before it; this is his first complete run, and a second one is in `records/JingdongZhang_vs_rules_again` | 4 of 8 (50 %) | 27.0 s | 1 of 8 (12 %) | 17.7 s | 0 | [`records/JingdongZhang_vs_rules`](records/JingdongZhang_vs_rules) |
+| **Claude Opus 5.6 (Claude Code)** | `wct_moves_robust_s2` | medium effort, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game | 7 of 8 (88 %) | 21.1 s | 4 of 8 (50 %) | 28.0 s | 0 | [`records/opus56_vs_rules`](records/opus56_vs_rules) |
 
 ### The brains' cards
 
-<p align="center"><img src="media/cards.webp" width="880" alt="MPC brain 68; Qwen3.8-27B 62; Qwen4-35B-A3B 59; GPT-6.3 Astra 59; Map-based MPC brain 58; Claude Sonnet 5.5 57; GPT-6.2 Sol 57; Gemma 4 26B A4B 56; Claude Haiku 5.5 56; GPT-6.1 Terra 55; Gemini 4 Neon 55; Planner 53; Claude Opus 5.5 53; Fixed rules 50; Inkling 2 Mini 46; Ministral 3 14B Reasoning 45; gpt-oss-20b 41; Nemotron 3 Nano 30B A3B 38; Jingdong Zhang 34"></p>
+<p align="center"><img src="media/cards.webp" width="880" alt="MPC brain 68; Qwen3.8-27B 62; Claude Opus 5.6 62; Qwen4-35B-A3B 59; GPT-6.3 Astra 59; Map-based MPC brain 58; Claude Sonnet 5.5 57; GPT-6.2 Sol 57; Gemma 4 26B A4B 56; Claude Haiku 5.5 56; GPT-6.1 Terra 55; Gemini 4 Neon 55; Planner 53; Claude Opus 5.5 53; Fixed rules 50; Inkling 2 Mini 46; Ministral 3 14B Reasoning 45; gpt-oss-20b 41; Nemotron 3 Nano 30B A3B 38; Jingdong Zhang 34"></p>
 
 The match above as scores of 100, one card a brain. Overall is the mean of chase and run: the fixed rules, whom everyone plays, have 50 by construction. [What each score means](docs/SCORING.md#the-card).
 
@@ -424,6 +430,7 @@ The match above as scores of 100, one card a brain. Overall is the mean of chase
 |---|---|---|---|---|---|---|
 | **MPC brain** | **68** | 40 | 96 | – | 100 | 100 |
 | **Qwen3.8-27B** | **62** | 29 | 95 | 1 | 98 | 94 |
+| **Claude Opus 5.6 (Claude Code)** | **62** | 30 | 93 | 43 | 100 | 100 |
 | **Qwen4-35B-A3B** | **59** | 29 | 89 | 6 | 98 | 100 |
 | **GPT-6.3 Astra (Codex)** | **59** | 31 | 87 | 15 | 100 | 100 |
 | **Map-based MPC brain** | **58** | 21 | 94 | – | 100 | 100 |
@@ -473,6 +480,7 @@ In every other table the world waits while a brain thinks. Here it does not: bot
 | brain | overall | free longer than the rules by | p | the same when the world waits | tokens an answer (median) | they take | answers a chase |
 |---|---|---|---|---|---|---|---|
 | **Map-based MPC brain** | **58** | +4.6 s | 0.23 | +4.6 s | 0 | 0.0 s | 52 |
+| **Claude Opus 5.6 (Claude Code)** | **56** | +3.7 s | 0.38 | +6.9 s | 18 | 0.0 s | 34 |
 | **GPT-6.3 Astra (Codex)** | **56** | +3.4 s | 0.23 | +5.5 s | 16 | 0.0 s | 52 |
 | **GPT-6.2 Sol (Codex)** | **54** | +2.5 s | 0.35 | +4.2 s | 16 | 0.0 s | 52 |
 | **GPT-6.1 Terra (Codex)** | **43** | −4.2 s | 0.33 | +3.2 s | 16 | 0.0 s | 48 |
@@ -492,32 +500,33 @@ In every other table the world waits while a brain thinks. Here it does not: bot
 | **Qwen3.8-27B** | **21** | −17.2 s | 0.008 | +7.1 s | 1,852 | 1.9 s | 7 |
 | **Nemotron 3 Nano 30B A3B** | **19** | −18.8 s | 0.008 | −7.5 s | 4,065 | 4.1 s | 4 |
 
-·: not played. Records: [`records/clock1000/gptoss_vs_rules`](records/clock1000/gptoss_vs_rules), [`records/clock1000/gptoss-low_vs_rules`](records/clock1000/gptoss-low_vs_rules), [`records/clock1000/gemma4_vs_rules`](records/clock1000/gemma4_vs_rules), [`records/clock1000/gemma4-off_vs_rules`](records/clock1000/gemma4-off_vs_rules), [`records/clock1000/inkling2_vs_rules`](records/clock1000/inkling2_vs_rules), [`records/clock1000/inkling2-low_vs_rules`](records/clock1000/inkling2-low_vs_rules), [`records/clock1000/nemotron3_vs_rules`](records/clock1000/nemotron3_vs_rules), [`records/clock1000/nemotron3-off_vs_rules`](records/clock1000/nemotron3-off_vs_rules), [`records/clock1000/ministral3_vs_rules`](records/clock1000/ministral3_vs_rules), [`records/clock1000/ministral3-off_vs_rules`](records/clock1000/ministral3-off_vs_rules), [`records/clock1000/mpcmap_vs_rules`](records/clock1000/mpcmap_vs_rules), [`records/clock1000/qwen4_vs_rules`](records/clock1000/qwen4_vs_rules), [`records/clock1000/qwen4-off_vs_rules`](records/clock1000/qwen4-off_vs_rules), [`records/clock1000/astra_vs_rules`](records/clock1000/astra_vs_rules), [`records/clock1000/sol62_vs_rules`](records/clock1000/sol62_vs_rules), [`records/clock1000/terra61_vs_rules`](records/clock1000/terra61_vs_rules), [`records/clock1000/qwen38_vs_rules`](records/clock1000/qwen38_vs_rules), [`records/clock1000/qwen38-low_vs_rules`](records/clock1000/qwen38-low_vs_rules), [`records/clock1000/qwen38-off_vs_rules`](records/clock1000/qwen38-off_vs_rules).
+·: not played. Records: [`records/clock1000/gptoss_vs_rules`](records/clock1000/gptoss_vs_rules), [`records/clock1000/gptoss-low_vs_rules`](records/clock1000/gptoss-low_vs_rules), [`records/clock1000/gemma4_vs_rules`](records/clock1000/gemma4_vs_rules), [`records/clock1000/gemma4-off_vs_rules`](records/clock1000/gemma4-off_vs_rules), [`records/clock1000/inkling2_vs_rules`](records/clock1000/inkling2_vs_rules), [`records/clock1000/inkling2-low_vs_rules`](records/clock1000/inkling2-low_vs_rules), [`records/clock1000/nemotron3_vs_rules`](records/clock1000/nemotron3_vs_rules), [`records/clock1000/nemotron3-off_vs_rules`](records/clock1000/nemotron3-off_vs_rules), [`records/clock1000/ministral3_vs_rules`](records/clock1000/ministral3_vs_rules), [`records/clock1000/ministral3-off_vs_rules`](records/clock1000/ministral3-off_vs_rules), [`records/clock1000/mpcmap_vs_rules`](records/clock1000/mpcmap_vs_rules), [`records/clock1000/qwen4_vs_rules`](records/clock1000/qwen4_vs_rules), [`records/clock1000/qwen4-off_vs_rules`](records/clock1000/qwen4-off_vs_rules), [`records/clock1000/astra_vs_rules`](records/clock1000/astra_vs_rules), [`records/clock1000/sol62_vs_rules`](records/clock1000/sol62_vs_rules), [`records/clock1000/terra61_vs_rules`](records/clock1000/terra61_vs_rules), [`records/clock1000/qwen38_vs_rules`](records/clock1000/qwen38_vs_rules), [`records/clock1000/qwen38-low_vs_rules`](records/clock1000/qwen38-low_vs_rules), [`records/clock1000/qwen38-off_vs_rules`](records/clock1000/qwen38-off_vs_rules), [`records/clock1000/opus56_vs_rules`](records/clock1000/opus56_vs_rules).
 
 **Against each other, 1,000 tokens a second**
 
-| | brain | RUL | Q38 off | GEM | Q38 low | OSS | INK | Q38 | NEM | MIN | MAP | AST | OSS low | SOL | MIN off | INK low | QW4 off | GEM off | NEM off | TER | QW4 | rating |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
-| RUL | **Fixed rules** |  | 🟩 +6.6 | 🟩 +5.2 | 🟩 **+9.8** | 🟩 **+14.9** | 🟩 **+13.0** | 🟩 **+17.2** | 🟩 **+18.8** | 🟩 **+15.7** | 🟥 −4.6 | 🟥 −3.4 | 🟩 **+7.7** | 🟥 −2.5 | 🟩 **+10.8** | 🟩 **+8.5** | 🟩 +6.6 | 🟩 +7.3 | 🟩 **+14.0** | 🟩 +4.2 | 🟩 +8.1 | 0 |
-| Q38 off | **Qwen3.8-27B, no thinking** | 🟥 −6.6 |  | · | 🟩 +8.8 | · | · | 🟩 +5.1 | · | · | · | · | · | · | · | · | · | · | · | · | · | **−6.6 s**<br><sub>−9.8 to −3.5</sub> |
-| GEM | **Gemma 4 26B A4B** | 🟥 −5.2 | · |  | · | 🟩 +2.2 | 🟩 +7.4 | · | 🟩 **+10.1** | 🟩 **+8.4** | · | · | · | · | · | · | · | 🟥 −3.7 | · | · | · | **−7.5 s**<br><sub>−11.5 to −3.4</sub> |
-| Q38 low | **Qwen3.8-27B, low effort** | 🟥 **−9.8** | 🟥 −8.8 | · |  | · | · | 🟩 +5.3 | · | · | · | · | · | · | · | · | · | · | · | · | · | **−11.7 s**<br><sub>−16.5 to −6.9</sub> |
-| OSS | **gpt-oss-20b** | 🟥 **−14.9** | · | 🟥 −2.2 | · |  | 🟩 +4.3 | · | 🟩 **+5.2** | 🟩 +4.5 | · | · | 🟥 **−14.0** | · | · | · | · | · | · | · | · | **−11.8 s**<br><sub>−15.0 to −8.1</sub> |
-| INK | **Inkling 2 Mini** | 🟥 **−13.0** | · | 🟥 −7.4 | · | 🟥 −4.3 |  | · | 🟩 +4.2 | 🟩 +7.5 | · | · | · | · | · | 🟥 **−10.1** | · | · | · | · | · | **−13.5 s**<br><sub>−17.9 to −8.5</sub> |
-| Q38 | **Qwen3.8-27B** | 🟥 **−17.2** | 🟥 −5.1 | · | 🟥 −5.3 | · | · |  | · | · | · | · | · | · | · | · | · | · | · | · | · | **−15.3 s**<br><sub>−19.3 to −11.0</sub> |
-| NEM | **Nemotron 3 Nano 30B A3B** | 🟥 **−18.8** | · | 🟥 **−10.1** | · | 🟥 **−5.2** | 🟥 −4.2 | · |  | 🟩 +3.3 | · | · | · | · | · | · | · | · | 🟥 −7.9 | · | · | **−17.1 s**<br><sub>−20.7 to −12.8</sub> |
-| MIN | **Ministral 3 14B Reasoning** | 🟥 **−15.7** | · | 🟥 **−8.4** | · | 🟥 −4.5 | 🟥 −7.5 | · | 🟥 −3.3 |  | · | · | · | · | 🟥 **−12.6** | · | · | · | · | · | · | **−17.8 s**<br><sub>−22.9 to −11.6</sub> |
-| MAP | **Map-based MPC brain** | 🟩 +4.6 | · | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | · | · | · | not yet |
-| AST | **GPT-6.3 Astra (Codex)** | 🟩 +3.4 | · | · | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | · | · | not yet |
-| OSS low | **gpt-oss-20b, low effort** | 🟥 **−7.7** | · | · | · | 🟩 **+14.0** | · | · | · | · | · | · |  | · | · | · | · | · | · | · | · | not yet |
-| SOL | **GPT-6.2 Sol (Codex)** | 🟩 +2.5 | · | · | · | · | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | not yet |
-| MIN off | **Ministral 3 14B Reasoning, no thinking** | 🟥 **−10.8** | · | · | · | · | · | · | · | 🟩 **+12.6** | · | · | · | · |  | · | · | · | · | · | · | not yet |
-| INK low | **Inkling 2 Mini, low effort** | 🟥 **−8.5** | · | · | · | · | 🟩 **+10.1** | · | · | · | · | · | · | · | · |  | · | · | · | · | · | not yet |
-| QW4 off | **Qwen4-35B-A3B, no thinking** | 🟥 −6.6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · |  | · | · | · | 🟩 **+6.9** | not yet |
-| GEM off | **Gemma 4 26B A4B, no thinking** | 🟥 −7.3 | · | 🟩 +3.7 | · | · | · | · | · | · | · | · | · | · | · | · | · |  | · | · | · | not yet |
-| NEM off | **Nemotron 3 Nano 30B A3B, no thinking** | 🟥 **−14.0** | · | · | · | · | · | · | 🟩 +7.9 | · | · | · | · | · | · | · | · | · |  | · | · | not yet |
-| TER | **GPT-6.1 Terra (Codex)** | 🟥 −4.2 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |  | · | not yet |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −8.1 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 🟥 **−6.9** | · | · | · |  | not yet |
+| | brain | RUL | Q38 off | GEM | Q38 low | OSS | INK | Q38 | NEM | MIN | MAP | O56 | AST | OSS low | SOL | MIN off | INK low | QW4 off | GEM off | NEM off | TER | QW4 | rating |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| RUL | **Fixed rules** |  | 🟩 +6.6 | 🟩 +5.2 | 🟩 **+9.8** | 🟩 **+14.9** | 🟩 **+13.0** | 🟩 **+17.2** | 🟩 **+18.8** | 🟩 **+15.7** | 🟥 −4.6 | 🟥 −3.7 | 🟥 −3.4 | 🟩 **+7.7** | 🟥 −2.5 | 🟩 **+10.8** | 🟩 **+8.5** | 🟩 +6.6 | 🟩 +7.3 | 🟩 **+14.0** | 🟩 +4.2 | 🟩 +8.1 | 0 |
+| Q38 off | **Qwen3.8-27B, no thinking** | 🟥 −6.6 |  | · | 🟩 +8.8 | · | · | 🟩 +5.1 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | **−6.6 s**<br><sub>−9.8 to −3.5</sub> |
+| GEM | **Gemma 4 26B A4B** | 🟥 −5.2 | · |  | · | 🟩 +2.2 | 🟩 +7.4 | · | 🟩 **+10.1** | 🟩 **+8.4** | · | · | · | · | · | · | · | · | 🟥 −3.7 | · | · | · | **−7.5 s**<br><sub>−11.5 to −3.4</sub> |
+| Q38 low | **Qwen3.8-27B, low effort** | 🟥 **−9.8** | 🟥 −8.8 | · |  | · | · | 🟩 +5.3 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | **−11.7 s**<br><sub>−16.5 to −6.9</sub> |
+| OSS | **gpt-oss-20b** | 🟥 **−14.9** | · | 🟥 −2.2 | · |  | 🟩 +4.3 | · | 🟩 **+5.2** | 🟩 +4.5 | · | · | · | 🟥 **−14.0** | · | · | · | · | · | · | · | · | **−11.8 s**<br><sub>−15.0 to −8.1</sub> |
+| INK | **Inkling 2 Mini** | 🟥 **−13.0** | · | 🟥 −7.4 | · | 🟥 −4.3 |  | · | 🟩 +4.2 | 🟩 +7.5 | · | · | · | · | · | · | 🟥 **−10.1** | · | · | · | · | · | **−13.5 s**<br><sub>−17.9 to −8.5</sub> |
+| Q38 | **Qwen3.8-27B** | 🟥 **−17.2** | 🟥 −5.1 | · | 🟥 −5.3 | · | · |  | · | · | · | · | · | · | · | · | · | · | · | · | · | · | **−15.3 s**<br><sub>−19.3 to −11.0</sub> |
+| NEM | **Nemotron 3 Nano 30B A3B** | 🟥 **−18.8** | · | 🟥 **−10.1** | · | 🟥 **−5.2** | 🟥 −4.2 | · |  | 🟩 +3.3 | · | · | · | · | · | · | · | · | · | 🟥 −7.9 | · | · | **−17.1 s**<br><sub>−20.7 to −12.8</sub> |
+| MIN | **Ministral 3 14B Reasoning** | 🟥 **−15.7** | · | 🟥 **−8.4** | · | 🟥 −4.5 | 🟥 −7.5 | · | 🟥 −3.3 |  | · | · | · | · | · | 🟥 **−12.6** | · | · | · | · | · | · | **−17.8 s**<br><sub>−22.9 to −11.6</sub> |
+| MAP | **Map-based MPC brain** | 🟩 +4.6 | · | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | · | · | · | · | not yet |
+| O56 | **Claude Opus 5.6 (Claude Code)** | 🟩 +3.7 | · | · | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | · | · | · | not yet |
+| AST | **GPT-6.3 Astra (Codex)** | 🟩 +3.4 | · | · | · | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | · | · | not yet |
+| OSS low | **gpt-oss-20b, low effort** | 🟥 **−7.7** | · | · | · | 🟩 **+14.0** | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | · | not yet |
+| SOL | **GPT-6.2 Sol (Codex)** | 🟩 +2.5 | · | · | · | · | · | · | · | · | · | · | · | · |  | · | · | · | · | · | · | · | not yet |
+| MIN off | **Ministral 3 14B Reasoning, no thinking** | 🟥 **−10.8** | · | · | · | · | · | · | · | 🟩 **+12.6** | · | · | · | · | · |  | · | · | · | · | · | · | not yet |
+| INK low | **Inkling 2 Mini, low effort** | 🟥 **−8.5** | · | · | · | · | 🟩 **+10.1** | · | · | · | · | · | · | · | · | · |  | · | · | · | · | · | not yet |
+| QW4 off | **Qwen4-35B-A3B, no thinking** | 🟥 −6.6 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |  | · | · | · | 🟩 **+6.9** | not yet |
+| GEM off | **Gemma 4 26B A4B, no thinking** | 🟥 −7.3 | · | 🟩 +3.7 | · | · | · | · | · | · | · | · | · | · | · | · | · | · |  | · | · | · | not yet |
+| NEM off | **Nemotron 3 Nano 30B A3B, no thinking** | 🟥 **−14.0** | · | · | · | · | · | · | 🟩 +7.9 | · | · | · | · | · | · | · | · | · | · |  | · | · | not yet |
+| TER | **GPT-6.1 Terra (Codex)** | 🟥 −4.2 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |  | · | not yet |
+| QW4 | **Qwen4-35B-A3B** | 🟥 −8.1 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 🟥 **−6.9** | · | · | · |  | not yet |
 
 Row against column, 16 chases a pair: how many seconds longer the brain of the row stayed free than it let the other, both paying for their tokens at the same rate. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05; ·: not played yet. Rating: seconds stronger than the fixed rules, once a brain has met 3 others. Records: [`records/clock1000/gemma4_vs_gemma4-off`](records/clock1000/gemma4_vs_gemma4-off), [`records/clock1000/gptoss_vs_gptoss-low`](records/clock1000/gptoss_vs_gptoss-low), [`records/clock1000/inkling2_vs_inkling2-low`](records/clock1000/inkling2_vs_inkling2-low), [`records/clock1000/ministral3_vs_ministral3-off`](records/clock1000/ministral3_vs_ministral3-off), [`records/clock1000/nemotron3_vs_nemotron3-off`](records/clock1000/nemotron3_vs_nemotron3-off), [`records/clock1000/qwen38-low_vs_qwen38-off`](records/clock1000/qwen38-low_vs_qwen38-off), [`records/clock1000/qwen38_vs_qwen38-low`](records/clock1000/qwen38_vs_qwen38-low), [`records/clock1000/qwen38_vs_qwen38-off`](records/clock1000/qwen38_vs_qwen38-off), [`records/clock1000/qwen4_vs_qwen4-off`](records/clock1000/qwen4_vs_qwen4-off), [`records/clock1000/gemma4_vs_gptoss`](records/clock1000/gemma4_vs_gptoss), [`records/clock1000/gemma4_vs_inkling2`](records/clock1000/gemma4_vs_inkling2), [`records/clock1000/gemma4_vs_ministral3`](records/clock1000/gemma4_vs_ministral3), [`records/clock1000/gemma4_vs_nemotron3`](records/clock1000/gemma4_vs_nemotron3), [`records/clock1000/gptoss_vs_inkling2`](records/clock1000/gptoss_vs_inkling2), [`records/clock1000/gptoss_vs_nemotron3`](records/clock1000/gptoss_vs_nemotron3), [`records/clock1000/inkling2_vs_nemotron3`](records/clock1000/inkling2_vs_nemotron3), [`records/clock1000/ministral3_vs_gptoss`](records/clock1000/ministral3_vs_gptoss), [`records/clock1000/ministral3_vs_inkling2`](records/clock1000/ministral3_vs_inkling2), [`records/clock1000/ministral3_vs_nemotron3`](records/clock1000/ministral3_vs_nemotron3).
 
