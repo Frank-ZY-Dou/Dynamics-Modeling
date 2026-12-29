@@ -231,6 +231,8 @@ class Release:
                 self.meta, guest = guests.load(policy, other, self.meta)
             elif differ := [key for key in self.MUST_AGREE if not same(self.meta[key], other[key])]:
                 raise ValueError(f"the policy in {policy} was made for another robot or camera: {differ}")
+            if other.get("hands"):
+                self.meta["hands"] = True         # it wants hands that hold (hands.py)
         if mujoco.__version__ != self.meta["mujoco"]:
             raise RuntimeError(f"model.mjb needs MuJoCo {self.meta['mujoco']}, this is {mujoco.__version__}")
         self.template = g1.Template(self.scene(), self.meta["root_body"], self.meta["gyro_adr"])
@@ -312,6 +314,7 @@ class Pilot:
         c, s = math.cos(camera["pitch"]), math.sin(camera["pitch"])
         self.rays = (rays * self.ray_cos[:, None]) @ np.array([[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]]).T
         self.mount = np.array(camera["pos"])
+        self.closed = (False, False) if meta.get("hands") else None      # its hands, if it has asked for some that hold (hands.py)
         self.reset(seed)
 
     def reset(self, seed=0):
@@ -355,6 +358,9 @@ class Pilot:
         self.images = [*self.images[1:], image] if self.images else [image] * (high + 1)
         self.image = self.images[high - int(self.rng.integers(low, high + 1))]
         self.last_action = self.policy(self.history, self.image, int(command))
+        if self.closed is not None:
+            self.last_action, grip = np.split(self.last_action, [len(self.default)])
+            self.closed = bool(grip[0] > 0), bool(grip[1] > 0)
         return self.targets(self.last_action)
 
 
@@ -363,7 +369,7 @@ class World:
     """A model, its state and the pilots of its robots, stepped together."""
 
     def __init__(self, release, model, pilots):
-        self.model, self.data, self.pilots = model, mujoco.MjData(model), pilots
+        self.model, self.data, self.pilots, self.hands = model, mujoco.MjData(model), pilots, {}
         self.substeps = round(release.meta["control_dt"] / model.opt.timestep)
         self.dt = release.meta["control_dt"]
         self.stance = release.stance
@@ -374,6 +380,11 @@ class World:
     def hand_over(self, name, release):
         """Put robot `name` under the policy of another release."""
         self.pilots[name] = release.pilot(self.model, self.pilots[name].at, self.pilots[name].terrain)
+        if name in self.hands:
+            self.hands.pop(name).set(self.model, self.data, (False, False))
+        if self.pilots[name].closed is not None:
+            import hands
+            self.hands[name] = hands.Hands(self.model, name)
 
     def clear(self):
         mujoco.mj_resetData(self.model, self.data)
@@ -404,6 +415,8 @@ class World:
             if not np.isfinite(targets[name]).all():
                 raise ValueError(f"the controller of the {name} answers with numbers that are none")
             data.ctrl[pilot.at.actuator] = targets[name]
+        for name, pair in self.hands.items():
+            pair.set(self.model, data, self.pilots[name].closed)
         said = []
         for k in range(self.substeps):
             mujoco.mj_step1(self.model, data)             # places and contacts of one and the same instant: that is when the judge looks
@@ -484,12 +497,12 @@ def boxes_spec(boxes):
 ROBOT_RGBA = {"chaser": [0.85, 0.16, 0.12, 1.0], "evader": [0.12, 0.35, 0.85, 1.0]}
 
 
-def build(release, spec, robots, surface="training", timestep=None, seed=0, sees=None):
+def build(release, spec, robots, surface="training", timestep=None, seed=0, sees=None, hands=()):
     """Put `robots` (names) into the terrain `spec` (an MjSpec or a path) and return (World, report).
 
     surface: "training" gives the terrain the friction and contact softness the policy was trained on; "arena"
     keeps those of the arena file.  sees: the robots that have the others in their depth image (default: all); from that of
-    the rest the others are blanked out, and what stands behind them is seen."""
+    the rest the others are blanked out, and what stands behind them is seen.  hands: the robots whose hands can hold (hands.py)."""
     if not isinstance(spec, mujoco.MjSpec):
         spec = mujoco.MjSpec.from_file(str(spec))
     template, attached, robot = release.template, [], release.robot
@@ -501,6 +514,9 @@ def build(release, spec, robots, surface="training", timestep=None, seed=0, sees
         attached.append(template.spec(FIRST_ROBOT_GROUP + i, ROBOT_RGBA.get(name, [0.6, 0.6, 0.62, 1.0]),
                                       limbs, LIMB_GROUPS[i]))
         spec.attach(attached[-1], prefix=f"{name}/", frame=spec.worldbody.add_frame())
+    for name in hands:
+        import hands as grips
+        grips.add(spec, name)
     model = spec.compile()
     g1.copy_options(template.model.opt, model.opt)
     if timestep is not None:

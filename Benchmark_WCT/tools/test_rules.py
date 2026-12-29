@@ -87,7 +87,7 @@ import svm               # noqa: E402
 
 class Scripted:
     """A world whose robots stand where a script puts them: script(robot, ms) -> (x, y, hips, upright), touch(ms) -> None, or whether an arm touches."""
-    dt, substeps = 0.02, 4
+    dt, substeps, hands = 0.02, 4, {}
 
     def __init__(self, script, touch):
         self.model = mujoco.MjModel.from_xml_path(str(referee.ARENA))
@@ -123,7 +123,7 @@ def chase(script, touch=lambda ms: None, seconds=1.0, arena=referee.ARENA, world
     kept = svm.build, game.touching, game.touched, game.over_line
     svm.build = lambda *a, **k: (world, None)
     game.touching, game.touched, game.over_line = lambda w: w.touch(w.ms), lambda *a: set(), lambda *a: False
-    one = type("Release", (), {"policy": None})()
+    one = type("Release", (), {"policy": None, "meta": {}})()
     with tempfile.TemporaryDirectory() as there:
         moves = Path(there) / "moves.json"
         moves.write_text('{"trials": {"up": [], "over": []}}')

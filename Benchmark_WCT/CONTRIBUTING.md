@@ -42,6 +42,7 @@ As of 29 December 2026. If you take one of these, [say so first](#before-you-sta
 | | a brain that chases better than to run at the other one | nobody does so far: the fixed rules catch themselves after 7.9 s |
 | | the onboard camera | one program without a model so far |
 | **cerebellums** | one that crosses a platform in stride | those here take 8.4 to 8.5 s. Below five it would be the quicker way in 21 % of all moments ([why](docs/RESULTS.md#a-crossing-pays-only-if-it-is-quicker-than-the-way-round)) |
+| | one that uses its hands | none. An athlete grabs a tube and goes *through* the structure; the robots here go round it, on average 13.2 m on foot for 5.0 m in a straight line. The game gives you [a hand that is strong enough](#a-strong-hand): use it |
 | | one that has learned what to do about an opponent | none: most that have a depth camera [dodge the robot that they chase](docs/RESULTS.md#controllers-dodge-the-robot-that-they-chase) unless it is blanked out |
 | **arenas** | every arena of World Chase Tag that is not [here](docs/ARENAS.md) | nine are |
 
@@ -239,6 +240,17 @@ python benchmark/league.py --cerebellum NAME --draw DRAW_OF_THE_LEAGUE --out rec
 say where they are. A cerebellum whose weights nobody can get is listed as such: nobody can replay its games.
 
 Brains can then be played on it, `python benchmark/play.py --policy NAME ...`.
+
+### A strong hand
+
+The robot's own hand is a ball of 4 cm here: it touches, and it does not hold. So that the grip of a real hand is no excuse, the game has [one that is strong enough](humanoid/hands.py), for every cerebellum that wants it.
+
+- **Ask for it:** `"hands": true` in `meta.json`. The policy then answers with 31 numbers instead of 29; the last two close the left hand and the right, if they are above zero.
+- **What it does:** it closes on a structure within 2 cm of it, holds it whatever hangs on it, and opens when it is told to. It holds one point, about which it may turn, as round a tube. It does not hold the floor, nor the other robot.
+- **What it does not do:** the arms stay those of the robot. They would do: a slow pull-up on both takes at most 16 of the 25 N m that the motors of elbow and shoulder give.
+
+`python humanoid/hands.py` hangs the robot from a tube and lets it go. The driver sends its robot round a structure, or over a platform that it has proven. If yours goes through something else, [open an issue](#report-a-problem), so that the driver learns that way too.
+Say in the model card that it uses the hand. For all others nothing changes: their games come out the same, state for state.
 
 ## Enter an arena
 

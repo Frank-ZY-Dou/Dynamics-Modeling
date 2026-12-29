@@ -175,7 +175,8 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     spot: (x, y) at which the evader starts in place of what the seed says, for experiments.
     Returns (summary, world, the states at 25 Hz, the decisions)."""
     release, moves, spot_turns, proven, clock, motion, sees = map(both, (release, moves, spot_turns, proven, clock, motion, sees))
-    world, _ = svm.build(release[CHASER], arena, (CHASER, EVADER), "training", sees=[name for name in (CHASER, EVADER) if sees[name]])
+    world, _ = svm.build(release[CHASER], arena, (CHASER, EVADER), "training", sees=[name for name in (CHASER, EVADER) if sees[name]],
+                         hands=[name for name in (CHASER, EVADER) if release[name].meta.get("hands")])
     for name in (CHASER, EVADER):                 # the same robot and camera for every policy (svm.Release checks it)
         world.hand_over(name, release[name])
     parts, pipes = terrain.arena(world.model, (CHASER, EVADER))
@@ -293,6 +294,7 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
                "touched_last_second": {n: sorted(set().union(*recent[n])) for n in players},
                "room_at_end": {n: round(floor.room_at(*ends[n][:2]), 2) for n in players},
                "held_steps": {n: dict(d.held) for n, d in drivers.items()},
+               **({"hands": {n: [round(k * world.dt, 2) for k in pair.steps] for n, pair in world.hands.items()}} if world.hands else {}),      # seconds for which each hand held
                "thinking_s": {k: round(v, 2) for k, v in thinking.items()},
                "doors_used": {n: [e["where"] for e in d.log if e["what"] == "over"] for n, d in drivers.items()},
                "stuck": {n: sum(e["what"] == "stuck" for e in d.log) for n, d in drivers.items()},
