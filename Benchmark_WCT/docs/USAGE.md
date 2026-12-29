@@ -107,13 +107,14 @@ python benchmark/play.py --match rules@walls-clean-s4,rules@released --seeds 2 -
 ```
 
 A policy of your own must be exported by Super Visual Mimic's training code for the same robot and camera
-(`policy.onnx` and `meta.json`) and turn on the spot, as the one in `policy/` does. It is measured once, as the ones here were: how it answers its commands, its moves, and the crossings that the driver can prove. Then it
-can meet the others:
+(`policy.onnx` and `meta.json`) and turn on the spot, as the one in `policy/` does. It is measured once, as the ones here were: how it answers its commands, its moves, the crossings that the driver can prove, and how much room it
+needs beside structures. Then it can meet the others:
 
 ```bash
 python humanoid/motion.py --policy DIR --spot-turns --out runs/mine --workers 16
 python humanoid/moves.py --policy DIR --seeds 4 --arena arena/wct_quad_v4.xml --out runs/mine --workers 16
 python humanoid/doors.py --policy DIR --spot-turns --moves runs/mine/moves.json --motion runs/mine/motion.json --arena arena/wct_quad_v4.xml --out runs/mine --workers 16
+python humanoid/course.py --policy DIR --spot-turns --moves runs/mine/moves.json --doors runs/mine/doors.json --motion runs/mine/motion.json --workers 16
 python benchmark/play.py --match rules@mine,rules@moves-robust-s2 --cerebellum mine=DIR,runs/mine/moves.json,runs/mine/doors.json,runs/mine/motion.json --seeds 8 --out runs/mine_vs_s2
 ```
 

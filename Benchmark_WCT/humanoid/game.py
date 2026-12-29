@@ -55,6 +55,8 @@ BOARD = 8                         # places from which the evader starts under th
 FRESH = 1000                      # seeds from here on start it anywhere on the floor, drawn by the seed: places that no one can have prepared for
 NEAREST, FARTHEST = 4.0, 16.5     # metres of way on foot from the chaser to such a place: from farther off nobody is caught in time
 ROOM, APART = 0.5, 1.0            # metres from it to every structure, and between two places of the board
+BEAT = navigate.Driver.every      # control steps: the driver looks ten times a second, and an answer is taken up when it looks.  One that came between two looks cost its robot
+                                  # half a second to a second and a half a chase, whatever the brain had thought: the forecast takes a command for one that has acted for a whole beat
 
 # kind -> role -> make(floor, rng, context); floor: the map of that robot's controller; context: seconds, arena
 # (agents.describe of that map), the world, arena_name (the arena file's name), same_controller (both robots under one) and
@@ -113,8 +115,8 @@ def both(value):
 
 
 def thinking_steps(name, player, rate, dt):
-    """(tokens, seconds, control steps) that an answer took under a clock of `rate` tokens a second.  The fixed rules, and those that know
-    nothing of the game, take no time: they are the yardstick."""
+    """(tokens, seconds, control steps) that an answer took under a clock of `rate` tokens a second: whole beats of the driver, tenths of a second, rounded
+    up.  The fixed rules, and those that know nothing of the game, take no time: they are the yardstick."""
     if not hasattr(player, "reply") and not getattr(player, "takes_time", False):
         return 0, 0.0, 0
     tokens, computed = getattr(player, "tokens", None), getattr(player, "computed", None)
@@ -127,7 +129,7 @@ def thinking_steps(name, player, rate, dt):
     if computed is not None and not (isinstance(computed, (int, float)) and not isinstance(computed, bool) and 0 <= computed < math.inf):
         raise ValueError(f"the {name}'s program says that it computed for {computed!r} seconds")
     computed = float(computed or 0.0)
-    return tokens, computed, math.ceil(round((tokens / rate + computed) / dt, 6))
+    return tokens, computed, BEAT * math.ceil(round((tokens / rate + computed) / (BEAT * dt), 6))
 
 
 def evader_place(floor, world, seed, start):
@@ -167,7 +169,7 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     structures and never falls (person.py); it decides for itself, whatever `kinds` says of it.
     clock: None, and the world waits while a brain thinks; or tokens per second (one number for both, or {robot: its own}),
     and it does not: an answer of n tokens, thinking included, counts from n / clock seconds after its question on, that of a program
-    that writes none as many seconds later as it computed.  Until then the robot goes on to its last point (before the first answer it
+    that writes none as many seconds later as it computed, both rounded up to the next tenth of a second (BEAT).  Until then the robot goes on to its last point (before the first answer it
     stands), and its brain is asked again as soon as its answer counts, but not before half a second has gone by.  Both brains think at
     the same time in the time of the game: neither waits for the other, and how long a network or a queue takes changes nothing.
     spot: (x, y) at which the evader starts in place of what the seed says, for experiments.

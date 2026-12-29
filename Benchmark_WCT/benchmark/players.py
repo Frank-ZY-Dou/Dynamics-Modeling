@@ -13,7 +13,7 @@ gets one observation a turn, and its reply is read for the first JSON object in 
              line {"reply": "..."} to its standard output; for a game under a clock (play.py --clock) the line also
              says "tokens": how many it wrote for this reply, thinking included and all calls added up, and 0 if it is a
              program that writes none; such a program says "seconds" as well: the processor time that this reply took it, of
-             all its threads and processes together.  messages are the last turns, {"role": "user" or
+             all its threads and processes together, without what it got ready from the map alone when the game began.  messages are the last turns, {"role": "user" or
              "assistant", "content": ...}, the newest observation last; input is the same turns written as one text,
              as the models of match 1 got them (input_text).  examples/command_player.py is one such program.  A program may
              keep a memory of its own from turn to turn, but if a match is cut and goes on it is started anew, in the

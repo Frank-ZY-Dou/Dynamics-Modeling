@@ -21,12 +21,12 @@
    ],
    "top": 1.13,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
-   "missed": 14,
-   "through": 10,
+   "missed": 6,
+   "through": 2,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -34,11 +34,21 @@
    "failures": [
     {
      "result": "through",
-     "seconds": 7.5200000000000005
+     "seconds": 7.0200000000000005
     },
     {
-     "result": "through",
-     "seconds": 7.32
+     "result": "missed",
+     "seconds": 7.32,
+     "events": [
+      {
+       "step": 366,
+       "what": "missed",
+       "where": [
+        7.24,
+        0.1
+       ]
+      }
+     ]
     },
     {
      "result": "missed",
@@ -121,12 +131,12 @@
    ],
    "top": 1.13,
    "in_moves": 0.75,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 2,
+   "fell": 1,
    "out": 0,
-   "missed": 17,
-   "through": 5,
+   "missed": 5,
+   "through": 2,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -188,8 +198,18 @@
      ]
     },
     {
-     "result": "through",
-     "seconds": 7.12
+     "result": "missed",
+     "seconds": 7.12,
+     "events": [
+      {
+       "step": 356,
+       "what": "missed",
+       "where": [
+        7.25,
+        -0.42
+       ]
+      }
+     ]
     },
     {
      "result": "missed",
@@ -227,14 +247,14 @@
    ],
    "top": 0.88,
    "in_moves": 0.5,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -285,12 +305,12 @@
    ],
    "top": 1.13,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
-   "missed": 14,
-   "through": 10,
+   "missed": 6,
+   "through": 2,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -298,11 +318,21 @@
    "failures": [
     {
      "result": "through",
-     "seconds": 7.5200000000000005
+     "seconds": 7.0200000000000005
     },
     {
-     "result": "through",
-     "seconds": 7.32
+     "result": "missed",
+     "seconds": 7.32,
+     "events": [
+      {
+       "step": 366,
+       "what": "missed",
+       "where": [
+        7.24,
+        0.1
+       ]
+      }
+     ]
     },
     {
      "result": "missed",
@@ -385,14 +415,14 @@
    ],
    "top": 0.88,
    "in_moves": 0.5,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [

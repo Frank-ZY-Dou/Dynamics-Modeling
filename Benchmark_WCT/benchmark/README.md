@@ -74,7 +74,7 @@ invalid answer. Coordinates are numbers, not words. The simulation waits for the
 
 **On [the thinking clock](../docs/SCORING.md#the-thinking-clock)** (`--clock N`) it does not wait: every `N` tokens that a brain writes, thinking included, take one second
 of the game, at the same rate for both sides. The line then also says how many it wrote, `{"reply": "...", "tokens": 812}`,
-or `"tokens": 0` and `"seconds"`, its processor time for this reply, from a program that writes none. Until an answer counts the robot goes on to its last point, before the
+or `"tokens": 0` and `"seconds"`, its processor time for this reply, from a program that writes none (without what it got ready from the map alone when the game began). Until an answer counts the robot goes on to its last point, before the
 first one it stands; and the brain is asked again as soon as its answer counts, but not before half a second has gone by. The rules that a model gets say so,
 and every observation then has a field `thought`, the seconds that the last answer took. The clock runs on tokens and not on
 seconds because seconds belong to the computer that serves a model and to how many it serves at once, not to the model.

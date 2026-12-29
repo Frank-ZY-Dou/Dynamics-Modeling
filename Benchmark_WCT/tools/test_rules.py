@@ -14,6 +14,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "humanoid"), str(ROOT / "benchmark")]
 import agents            # noqa: E402
+import course            # noqa: E402
 import game              # noqa: E402
 import leaderboard       # noqa: E402
 import llm               # noqa: E402
@@ -213,6 +214,13 @@ for name, answer in (("a word for a number", {"go": ["1", 2]}), ("true for a num
     case(f"{name} is no answer there either", rgb.to_arena(answer, me), None)
 
 
+# ---- the measurements: every controller has been asked in the same way how much room it needs, and is steered with what came of it
+for key, entry in json.loads((ROOT / "leaderboard.json").read_text())["cerebellums"].items():
+    table = json.loads((ROOT / entry["data"] / "motion.json").read_text())
+    case(f"{key}: the same trials for its room as for all", [([t["room"], t["late"]], len(t["longer"])) for t in table.get("course", [])], [(list(way), len(course.STARTS)) for way in course.WAYS])
+    case(f"{key}: the driver keeps the room that they chose", list(table.get("room", ())), course.chosen(table["course"]) if table.get("course") else None)
+
+
 # ---- the thinking clock
 class Says:
     reply = True
@@ -229,15 +237,17 @@ def steps(*told):
 
 
 case("1,000 tokens take a second", steps(1000), 50)
-case("one token takes a control step", steps(1), 1)
-case("a program pays the time it computes", steps(0, 0.13), 7)
+case("one token takes a tenth of a second, the beat of the driver", steps(1), 5)
+case("a hundred tokens take no more", steps(100), 5)
+case("a program pays the time it computes, in tenths of a second", steps(0, 0.13), 10)
 case("a program that computes no time answers at once", steps(0, 0.0), 0)
 case("a program that does not say how long it computed", steps(0), "refused")
 for name, told in (("no number", (None,)), ("less than nothing", (-5,)), ("half a token", (0.5,)), ("true", (True,)), ("less than no time", (0, -1.0)), ("endless time", (0, float("inf")))):
     case(f"{name} is no count", steps(*told), "refused")
 case("the fixed rules take no time", game.thinking_steps("chaser", object(), 1000.0, 0.02)[2], 0)
 planner = type("Planner", (), {"takes_time": True, "tokens": 0, "computed": 0.13})()
-case("the planner pays like anybody else's program", game.thinking_steps("chaser", planner, 1000.0, 0.02)[2], 7)
+case("the planner pays like anybody else's program", game.thinking_steps("chaser", planner, 1000.0, 0.02)[2], 10)
+case("a brain is asked and answers on the driver's beat", (agents.DECIDE_EVERY % game.BEAT, game.BEAT), (0, 5))
 
 # ---- the clock of a chase
 end = lambda how, t: {"outcome": how, "seconds": t}                                     # noqa: E731

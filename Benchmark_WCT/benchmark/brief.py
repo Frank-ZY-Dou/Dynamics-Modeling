@@ -162,7 +162,7 @@ PERSON = ("yours under a controller, the other a stand-in for a person",
 # what a turn is while the world waits for the brains, and under a clock (humanoid/game.py play)
 TURNS = {False: "Every 0.5 s you see where both robots are and answer where yours should go.",
          True: "You see where both robots are and answer where yours should go. The game does not wait while you think: every\n"
-               "  {clock:g} tokens that you write, thinking included, take 1 s of the game. Until your answer is there your robot goes\n"
+               "  {clock:g} tokens that you write, thinking included, take 1 s of the game (rounded up to a tenth). Until your answer is there your robot goes\n"
                "  on to your last point (before your first answer it stands), and the other robot moves on as well. Then your new\n"
                "  answer counts, and you are asked again at once, but not more than twice a second."}
 THOUGHT = "\n  thought                  seconds of the game that your last answer took (null before the first)"

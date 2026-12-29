@@ -138,7 +138,7 @@ If it is cut, by a limit of your account or by a crash, give the same command ag
   `thoughtsTokenCount` plus `candidatesTokenCount` of Gemini's. [`examples/openai_player.py`](examples/openai_player.py) does it already.
 - If one answer takes several calls, or several agents, one after the other or side by side, add them all up.
 - A program that writes no tokens says `"tokens": 0` and `"seconds"`: the processor time that this answer took it, of all its threads and processes together ([`examples/command_player.py`](examples/command_player.py)). What it
-  prepares before the first question costs nothing.
+  gets ready from the map alone, before it looks at where the robots are, costs nothing.
 - The same brain with less thinking, or none, is an entrant of its own (`NAME-low`, `NAME-off`): on the clock, thinking less may pay.
 
 The camera track has one exam, in a world that waits: add `--track rgb` and leave out the second line. With `examples/openai_player.py` add `--log DIR` to the player's command: the calls belong to the
@@ -184,16 +184,19 @@ Mimic's exporter writes them. It should turn on the spot (commands 12 and 13): w
 built otherwise, with other inputs, gains or files, comes in through a pilot of its own in [`humanoid/guests.py`](humanoid/guests.py), which shows it the robot as its
 maker does: those of GR00T, Holosoma and Perceptive Humanoid Parkour are there to copy from.
 
-**2. Measure it.** How it answers its commands, once: the driver looks ahead with that. Then, in every arena in which it shall play, its moves and the crossings that the driver can prove:
+**2. Measure it.** How it answers its commands, once: the driver looks ahead with that. Then, in every arena in which it shall play, its moves and the crossings that the driver can prove. And at the end, once, in
+chases against the reference in the 12 m arena, how much room it needs beside structures:
 
 ```bash
 D=policies/NAME; A=wct_quad_v4; R=data/NAME/quad12          # the arena's file, and where its measurements go; the names of the other arenas: python benchmark/play.py --help
 python humanoid/motion.py --policy $D --spot-turns --out data/NAME --workers 16
 python humanoid/moves.py --policy $D --seeds 4 --arena arena/$A.xml --out $R --workers 16
 python humanoid/doors.py --policy $D --spot-turns --moves $R/moves.json --motion data/NAME/motion.json --arena arena/$A.xml --out $R --workers 16
+python humanoid/course.py --policy $D --spot-turns --moves data/NAME/quad12/moves.json --doors data/NAME/quad12/doors.json --motion data/NAME/motion.json --workers 16
 ```
 
-`motion.py` says how far the robot goes on when it is told to stand, and how far the forecast can be trusted: the better a controller does what it is told, the nearer to the line it may run.
+`motion.py` says how far the robot goes on when it is told to stand, and how far the forecast can be trusted: the better a controller does what it is told, the nearer to the line it may run. `course.py` tries five
+pairs of margins in 480 chases, the same trials as for every controller here, and keeps the least room unless another is clearly better.
 
 **3. Put it in this folder**: `policy.onnx` and `meta.json` into `policies/NAME/`, with a `MODEL_CARD.md` like
 [this one](policies/wct_walls_clean_s4/MODEL_CARD.md), and the measurements into `data/NAME/`. Add it to

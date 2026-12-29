@@ -11,6 +11,7 @@
 | `terrain.py` | the floor map of an arena: where a robot can stand, the platforms and their edges |
 | `navigate.py` | the driver: plans the way on the floor map, looks 1.6 s ahead, keeps off structures and inside the line, lines up and crosses platforms |
 | `motion.py` | how a robot answers its commands: measured once for every controller, for the driver to look ahead with |
+| `course.py` | how much room a robot needs beside structures: tried in chases against the reference, the same for every controller |
 | `moves.py` | what a policy can do at each platform: getting on, over and down, from many run-ups |
 | `doors.py` | how well the driver itself takes the robot over each platform, from anywhere: the quickest safe run-up, chosen on 24 trials and proven on 24 others; the crossings a game may use |
 | `agents.py`, `llm.py` | what a player sees and may answer; the fixed rules; the text a language model gets |

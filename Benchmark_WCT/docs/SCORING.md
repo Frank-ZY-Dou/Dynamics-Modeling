@@ -78,6 +78,9 @@ lottery ([`benchmark/league.py`](../benchmark/league.py)). The ratings are the n
 to it, as a team's splits into its offense and its defense (chapter 4 there). For the range under it the starts are drawn again within each arena. A cerebellum is rated when it has met all
 others in all nine arenas, so nobody is measured only where it does well.
 
+One driver steers them all, and it is suited to each in the same way. It looks ahead with a model of how this very controller answers its commands ([`humanoid/motion.py`](../humanoid/motion.py)), and how much room
+it keeps to structures has been tried with each in 480 chases against the reference, from starts that are used for nothing else ([`humanoid/course.py`](../humanoid/course.py)): 8 of the nine keep the least, 0.24 m and 0.15 s; PHP student needs 0.50 m and 0.30 s.
+
 A crossing over a platform is used only if the driver has proven it ([`humanoid/doors.py`](../humanoid/doors.py)): the robot goes over the board and not beside it, comes down on the far side and is still
 up a second and a half later. Of the run-ups with which that works in 22 of 24 trials, at most one ending in a fall or beyond the line, the one is chosen that costs the least time for a crossing that succeeds, and it has to
 show the same in 24 new trials. In a game it is begun when it is
@@ -91,12 +94,12 @@ their robots move in. So every brain takes the exam twice. Once the world waits 
 
 1. **One time.** Both brains think in the time of the game, at once, and neither waits for the other.
 2. **Thinking is paid in tokens.** An answer for which a brain wrote *n* tokens, thinking included, counts from *n* / 1,000 seconds after its
-   question on, rounded up to the next fiftieth of a second. The rate is the same for both sides.
+   question on, rounded up to the next tenth of a second, for ten times a second the driver looks, and then it takes up what has come. The rate is the same for both sides.
 3. **The robot does not stop.** Until the answer counts it goes on to its last point; before the first answer it stands. As soon as an answer counts the
    brain is asked again, but not before half a second has gone by, so nobody is asked more than twice a second.
 4. **All that was written counts.** If one answer takes several calls of a model, or several agents, one after the other or side by side, all their tokens add up.
 5. **A program that writes no tokens pays the processor time** that it takes for an answer, of all its threads and processes together, and says so (`"seconds"`).
-   What it prepares before the first question, from the map alone, costs nothing. The fixed rules, the yardstick, take no time.
+   What it gets ready from the map alone when a game begins costs nothing, for the arena is known to everybody. The fixed rules, the yardstick, take no time.
 6. **Nothing else does.** Reading is free, for everybody reads the same. How long a computer, a network or a queue took changes
    nothing: while a real answer is on its way the simulation stands still. So for a model a game comes out the same on every computer. A program's processor time hangs on the
    processor; it is in the record, and every game replays exactly.
@@ -189,7 +192,7 @@ Both robots play by the same rules, so a comparison stays fair; but a robot that
 ## What the numbers cannot say
 
 - **The driver does much of the work.** It plans the way round the obstacles for every brain, and it looks ahead with a model of the controller that it steers. A margin between
-  brains is what their decisions add to that, and a rating of a cerebellum is that of the controller with this driver.
+  brains is what their decisions add to that, and a rating of a cerebellum is that of the controller with this driver, which is suited to it in the way said above and in no other.
 - **One opponent.** The exam says how a brain does against the fixed rules. A brain that has learned to beat them may lose to another: that is what the pairs are for.
 - **Sixteen starts tell apart what differs by seconds.** The range under a margin says how far it can be trusted.
 - **It is a simulation.** None of this has been on a real robot.

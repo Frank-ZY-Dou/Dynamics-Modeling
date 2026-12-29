@@ -63,8 +63,6 @@ KEEP, CARE = 0.10, 1.0           # metres that hips keep to the line wherever a 
                                  # may go too far (Motion.stops, measured for every controller) is kept besides
 STAY_WITH = 0.04                 # metres by which another way to save itself must be better: a robot that changes its mind does neither
 AT_REST, SLIP = 0.2, 0.02        # metres per second: one that stands nearer to the line than it should may do what takes it no nearer than this many metres
-ROOM, LATE = 0.24, 0.15          # metres that hips keep to structures there, or what the robot has, if less; seconds for which it may go on as it goes and
-                                 # still touch none: one that turns at a run turns later than foretold, and what it brushes at two metres a second makes it fall
 TURN_COST = 1.3                  # metres of way that a radian off the way at the end of the look ahead counts for
 SWITCH = 0.12                    # metres of way for which another command is not worth it
 FAR_STOP = 2.0                   # metres from its goal at which a robot may have to be told to stand
@@ -472,8 +470,10 @@ class Driver:
         cells = lambda x, y: (np.clip(np.rint((x + floor.half) / floor.cell).astype(int), 0, floor.size - 1), np.clip(np.rint((y + floor.half) / floor.cell).astype(int), 0, floor.size - 1))
         i, j = cells(x, y)
         go = lambda at, start: np.diff(at, axis=1, prepend=start) / TICK             # metres a second over the last tick
-        late = floor.gear[cells(x + LATE * go(x, here[0]), y + LATE * go(y, here[1]))]
-        least = min(ROOM, float(floor.gear[floor._cell(*here)]) - 0.03)
+        # the room that hips keep to structures, or what the robot has, if less, also if it goes on for a while as it goes: one that turns at a run turns
+        # later than foretold, and what it brushes at two metres a second makes it fall.  How much, the driver has tried with this controller (course.py)
+        late = floor.gear[cells(x + self.motion.late * go(x, here[0]), y + self.motion.late * go(y, here[1]))]
+        least = min(self.motion.room, float(floor.gear[floor._cell(*here)]) - 0.03)
         if target is not None:
             least = min(least, float(floor.gear[floor._cell(*target)]) - 0.10)
         # how long each command does no harm, and what the robot has gained by then

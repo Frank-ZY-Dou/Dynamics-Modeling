@@ -21,12 +21,12 @@
    ],
    "top": 1.0799999999999998,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 1,
-   "out": 11,
-   "missed": 3,
-   "through": 9,
+   "fell": 0,
+   "out": 6,
+   "missed": 2,
+   "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -34,20 +34,20 @@
    "failures": [
     {
      "result": "out",
-     "seconds": 6.92,
+     "seconds": 6.9,
      "at": [
-      6.27,
-      -4.12,
-      0.72
+      6.24,
+      -4.1,
+      0.73
      ],
      "phase": "landed"
     },
     {
      "result": "out",
-     "seconds": 6.76,
+     "seconds": 6.74,
      "at": [
-      6.26,
-      -4.34,
+      6.24,
+      -4.33,
       0.7
      ],
      "phase": "landed"
@@ -64,11 +64,11 @@
     },
     {
      "result": "out",
-     "seconds": 7.96,
+     "seconds": 7.94,
      "at": [
-      6.28,
-      -3.41,
-      0.71
+      6.24,
+      -3.38,
+      0.72
      ],
      "phase": "cross"
     },
@@ -122,12 +122,12 @@
    ],
    "top": 1.0799999999999998,
    "in_moves": 0.5,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
-   "out": 4,
-   "missed": 6,
-   "through": 14,
+   "out": 2,
+   "missed": 3,
+   "through": 3,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -165,15 +165,15 @@
     },
     {
      "result": "through",
-     "seconds": 8.28
+     "seconds": 3.7
     },
     {
      "result": "out",
-     "seconds": 7.0600000000000005,
+     "seconds": 7.04,
      "at": [
-      6.26,
-      -3.33,
-      0.68
+      6.23,
+      -3.3,
+      0.69
      ],
      "phase": "cross"
     },
@@ -194,7 +194,7 @@
     },
     {
      "result": "through",
-     "seconds": 6.640000000000001
+     "seconds": 4.24
     }
    ]
   },
@@ -217,17 +217,21 @@
    ],
    "top": 0.59,
    "in_moves": 0.75,
-   "trials": 24,
-   "over": 20,
-   "fell": 2,
+   "trials": 8,
+   "over": 4,
+   "fell": 0,
    "out": 0,
-   "missed": 2,
+   "missed": 4,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 10.33,
+   "seconds": 9.98,
    "failures": [
+    {
+     "result": "missed",
+     "seconds": 16.18
+    },
     {
      "result": "missed",
      "seconds": 8.52,
@@ -244,36 +248,29 @@
      ]
     },
     {
-     "result": "fell",
-     "seconds": 11.040000000000001,
-     "at": [
-      -4.83,
-      -1.92,
-      0.13
-     ],
-     "phase": "cross"
-    },
-    {
-     "result": "fell",
-     "seconds": 12.52,
-     "at": [
-      -4.9,
-      -2.44,
-      0.09
-     ],
-     "phase": "cross"
+     "result": "missed",
+     "seconds": 19.16,
+     "events": [
+      {
+       "step": 958,
+       "what": "missed",
+       "where": [
+        -3.28,
+        -2.37
+       ]
+      }
+     ]
     },
     {
      "result": "missed",
-     "seconds": 8.52,
+     "seconds": 15.620000000000001,
      "events": [
       {
-       "step": 426,
+       "step": 781,
        "what": "missed",
        "where": [
-        1.18,
-        0.04,
-        1.15
+        -3.25,
+        -2.85
        ]
       }
      ]
@@ -308,7 +305,7 @@
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 9.66,
+   "seconds": 8.8,
    "failures": [
     {
      "result": "missed",
@@ -357,14 +354,14 @@
     },
     {
      "result": "missed",
-     "seconds": 8.86,
+     "seconds": 11.44,
      "events": [
       {
-       "step": 443,
-       "what": "missed",
+       "step": 572,
+       "what": "stuck",
        "where": [
-        -4.38,
-        -2.71
+        -4.325872568372735,
+        -2.6708579130306966
        ]
       }
      ]
@@ -405,28 +402,28 @@
    ],
    "top": 0.59,
    "in_moves": 0.5,
-   "trials": 24,
-   "over": 4,
-   "fell": 7,
+   "trials": 8,
+   "over": 1,
+   "fell": 3,
    "out": 0,
    "missed": 0,
-   "through": 13,
+   "through": 4,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 5.16,
+   "seconds": 3.86,
    "failures": [
     {
      "result": "through",
-     "seconds": 5.0600000000000005
+     "seconds": 4.5600000000000005
     },
     {
      "result": "through",
-     "seconds": 6.58
+     "seconds": 6.08
     },
     {
      "result": "through",
-     "seconds": 5.48
+     "seconds": 4.98
     },
     {
      "result": "fell",
@@ -440,7 +437,7 @@
     },
     {
      "result": "through",
-     "seconds": 5.64
+     "seconds": 5.14
     },
     {
      "result": "fell",
@@ -474,16 +471,37 @@
    "top": 0.59,
    "in_moves": 0.75,
    "trials": 24,
-   "over": 24,
-   "fell": 0,
+   "over": 22,
+   "fell": 2,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 8.84,
-   "failures": []
+   "seconds": 8.850000000000001,
+   "failures": [
+    {
+     "result": "fell",
+     "seconds": 18.14,
+     "at": [
+      -4.02,
+      -1.06,
+      0.32
+     ],
+     "phase": "landed"
+    },
+    {
+     "result": "fell",
+     "seconds": 9.32,
+     "at": [
+      -4.41,
+      -1.21,
+      0.45
+     ],
+     "phase": "cross"
+    }
+   ]
   },
   {
    "platform": "square_top",
@@ -505,15 +523,15 @@
    "top": 0.59,
    "in_moves": 1.0,
    "trials": 24,
-   "over": 20,
-   "fell": 1,
+   "over": 17,
+   "fell": 2,
    "out": 0,
-   "missed": 3,
+   "missed": 5,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 11.02,
+   "seconds": 11.18,
    "failures": [
     {
      "result": "missed",
@@ -526,6 +544,20 @@
         2.04,
         0.22,
         0.36
+       ]
+      }
+     ]
+    },
+    {
+     "result": "missed",
+     "seconds": 19.46,
+     "events": [
+      {
+       "step": 973,
+       "what": "missed",
+       "where": [
+        -3.65,
+        -2.01
        ]
       }
      ]
@@ -561,6 +593,20 @@
      ]
     },
     {
+     "result": "missed",
+     "seconds": 16.36,
+     "events": [
+      {
+       "step": 818,
+       "what": "missed",
+       "where": [
+        -2.81,
+        -1.88
+       ]
+      }
+     ]
+    },
+    {
      "result": "fell",
      "seconds": 10.78,
      "at": [
@@ -591,17 +637,45 @@
    ],
    "top": 0.59,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 18,
-   "fell": 4,
+   "trials": 8,
+   "over": 5,
+   "fell": 1,
    "out": 0,
    "missed": 2,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 11.77,
+   "seconds": 9.6,
    "failures": [
+    {
+     "result": "missed",
+     "seconds": 19.740000000000002,
+     "events": [
+      {
+       "step": 987,
+       "what": "missed",
+       "where": [
+        -3.43,
+        -2.15
+       ]
+      }
+     ]
+    },
+    {
+     "result": "missed",
+     "seconds": 18.88,
+     "events": [
+      {
+       "step": 944,
+       "what": "missed",
+       "where": [
+        -2.68,
+        -2.28
+       ]
+      }
+     ]
+    },
     {
      "result": "fell",
      "seconds": 8.94,
@@ -611,66 +685,6 @@
       0.11
      ],
      "phase": "cross"
-    },
-    {
-     "result": "missed",
-     "seconds": 8.52,
-     "events": [
-      {
-       "step": 426,
-       "what": "missed",
-       "where": [
-        1.51,
-        0.3,
-        0.15
-       ]
-      }
-     ]
-    },
-    {
-     "result": "fell",
-     "seconds": 11.4,
-     "at": [
-      -3.79,
-      -3.76,
-      0.08
-     ],
-     "phase": "cross"
-    },
-    {
-     "result": "fell",
-     "seconds": 8.56,
-     "at": [
-      -3.91,
-      -3.48,
-      0.1
-     ],
-     "phase": "cross"
-    },
-    {
-     "result": "fell",
-     "seconds": 11.16,
-     "at": [
-      -5.05,
-      -3.66,
-      0.08
-     ],
-     "phase": "cross"
-    },
-    {
-     "result": "missed",
-     "seconds": 8.52,
-     "events": [
-      {
-       "step": 426,
-       "what": "missed",
-       "where": [
-        1.17,
-        0.39,
-        0.41
-       ]
-      }
-     ]
     }
    ]
   },
@@ -693,12 +707,12 @@
    ],
    "top": 0.59,
    "in_moves": 0.75,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 7,
-   "out": 4,
-   "missed": 10,
-   "through": 3,
+   "fell": 2,
+   "out": 1,
+   "missed": 4,
+   "through": 1,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -749,7 +763,7 @@
     },
     {
      "result": "through",
-     "seconds": 8.0
+     "seconds": 4.86
     },
     {
      "result": "missed",
@@ -797,14 +811,14 @@
    ],
    "top": 0.59,
    "in_moves": 0.75,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -853,14 +867,14 @@
    ],
    "top": 0.59,
    "in_moves": 0.5,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -909,12 +923,12 @@
    ],
    "top": 0.84,
    "in_moves": 0.75,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 6,
+   "fell": 1,
    "out": 0,
    "missed": 3,
-   "through": 15,
+   "through": 4,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -922,11 +936,11 @@
    "failures": [
     {
      "result": "through",
-     "seconds": 7.74
+     "seconds": 4.96
     },
     {
      "result": "through",
-     "seconds": 7.34
+     "seconds": 4.18
     },
     {
      "result": "fell",
@@ -954,12 +968,22 @@
      ]
     },
     {
-     "result": "through",
-     "seconds": 11.34
+     "result": "missed",
+     "seconds": 11.34,
+     "events": [
+      {
+       "step": 567,
+       "what": "missed",
+       "where": [
+        -1.96,
+        -2.95
+       ]
+      }
+     ]
     },
     {
      "result": "through",
-     "seconds": 13.02
+     "seconds": 11.700000000000001
     }
    ]
   },
@@ -982,12 +1006,12 @@
    ],
    "top": 0.84,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 5,
-   "out": 6,
-   "missed": 9,
-   "through": 4,
+   "fell": 3,
+   "out": 2,
+   "missed": 1,
+   "through": 2,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -1020,14 +1044,14 @@
     },
     {
      "result": "through",
-     "seconds": 6.5200000000000005
+     "seconds": 6.0200000000000005
     },
     {
      "result": "out",
-     "seconds": 6.640000000000001,
+     "seconds": 6.62,
      "at": [
-      -6.27,
-      -0.74,
+      -6.23,
+      -0.73,
       0.74
      ],
      "phase": "cross"
@@ -1044,11 +1068,11 @@
     },
     {
      "result": "out",
-     "seconds": 7.44,
+     "seconds": 7.42,
      "at": [
-      -6.28,
-      -0.93,
-      0.62
+      -6.23,
+      -0.94,
+      0.64
      ],
      "phase": "cross"
     }
@@ -1073,14 +1097,14 @@
    ],
    "top": 0.84,
    "in_moves": 0.75,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -1129,14 +1153,14 @@
    ],
    "top": 0.84,
    "in_moves": 0.5,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -1185,14 +1209,14 @@
    ],
    "top": 0.3,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -1241,14 +1265,14 @@
    ],
    "top": 0.3,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -1297,14 +1321,14 @@
    ],
    "top": 0.3,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -1353,16 +1377,16 @@
    ],
    "top": 0.3,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 1,
-   "fell": 5,
-   "out": 1,
+   "trials": 8,
+   "over": 0,
+   "fell": 1,
+   "out": 0,
    "missed": 0,
-   "through": 17,
+   "through": 7,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 7.140000000000001,
+   "seconds": null,
    "failures": [
     {
      "result": "fell",
@@ -1376,23 +1400,23 @@
     },
     {
      "result": "through",
-     "seconds": 5.66
+     "seconds": 5.16
     },
     {
      "result": "through",
-     "seconds": 6.3
+     "seconds": 5.8
     },
     {
      "result": "through",
-     "seconds": 5.58
+     "seconds": 5.08
     },
     {
      "result": "through",
-     "seconds": 4.66
+     "seconds": 4.16
     },
     {
      "result": "through",
-     "seconds": 5.86
+     "seconds": 5.36
     }
    ]
   },
@@ -1415,12 +1439,12 @@
    ],
    "top": 0.3,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 7,
-   "out": 1,
+   "fell": 3,
+   "out": 0,
    "missed": 0,
-   "through": 16,
+   "through": 5,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -1437,16 +1461,22 @@
      "phase": "cross"
     },
     {
-     "result": "through",
-     "seconds": 5.62
+     "result": "fell",
+     "seconds": 7.5,
+     "at": [
+      -0.77,
+      0.18,
+      0.1
+     ],
+     "phase": "landed"
     },
     {
      "result": "through",
-     "seconds": 5.96
+     "seconds": 5.46
     },
     {
      "result": "through",
-     "seconds": 5.16
+     "seconds": 4.66
     },
     {
      "result": "fell",
@@ -1460,7 +1490,7 @@
     },
     {
      "result": "through",
-     "seconds": 6.2
+     "seconds": 5.7
     }
    ]
   },
@@ -1483,16 +1513,16 @@
    ],
    "top": 0.3,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 5,
-   "fell": 1,
+   "trials": 8,
+   "over": 2,
+   "fell": 0,
    "out": 0,
-   "missed": 15,
-   "through": 3,
+   "missed": 5,
+   "through": 1,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 8.32,
+   "seconds": 6.380000000000001,
    "failures": [
     {
      "result": "missed",
@@ -1524,8 +1554,22 @@
      ]
     },
     {
+     "result": "missed",
+     "seconds": 14.32,
+     "events": [
+      {
+       "step": 716,
+       "what": "missed",
+       "where": [
+        2.22,
+        -0.8
+       ]
+      }
+     ]
+    },
+    {
      "result": "through",
-     "seconds": 6.5200000000000005
+     "seconds": 6.0200000000000005
     },
     {
      "result": "missed",
@@ -1556,10 +1600,6 @@
        ]
       }
      ]
-    },
-    {
-     "result": "through",
-     "seconds": 13.9
     }
    ]
   },
@@ -1582,12 +1622,12 @@
    ],
    "top": 0.3,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 3,
+   "fell": 0,
    "out": 0,
-   "missed": 18,
-   "through": 3,
+   "missed": 8,
+   "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -1667,8 +1707,18 @@
      ]
     },
     {
-     "result": "through",
-     "seconds": 13.780000000000001
+     "result": "missed",
+     "seconds": 13.780000000000001,
+     "events": [
+      {
+       "step": 689,
+       "what": "missed",
+       "where": [
+        2.83,
+        -0.57
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1691,16 +1741,16 @@
    ],
    "top": 0.3,
    "in_moves": 0.75,
-   "trials": 24,
-   "over": 1,
-   "fell": 4,
+   "trials": 8,
+   "over": 0,
+   "fell": 0,
    "out": 2,
-   "missed": 14,
-   "through": 3,
+   "missed": 5,
+   "through": 1,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 7.26,
+   "seconds": null,
    "failures": [
     {
      "result": "missed",
@@ -1734,7 +1784,7 @@
     },
     {
      "result": "through",
-     "seconds": 8.38
+     "seconds": 7.88
     },
     {
      "result": "out",
@@ -1763,11 +1813,11 @@
     },
     {
      "result": "out",
-     "seconds": 10.28,
+     "seconds": 10.26,
      "at": [
-      6.27,
-      -1.55,
-      0.7
+      6.23,
+      -1.53,
+      0.72
      ],
      "phase": "cross"
     }
@@ -1792,17 +1842,45 @@
    ],
    "top": 0.5700000000000001,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 21,
-   "fell": 2,
+   "trials": 8,
+   "over": 5,
+   "fell": 0,
    "out": 0,
-   "missed": 1,
+   "missed": 3,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 9.98,
+   "seconds": 10.74,
    "failures": [
+    {
+     "result": "missed",
+     "seconds": 13.1,
+     "events": [
+      {
+       "step": 655,
+       "what": "stuck",
+       "where": [
+        -0.762699555176208,
+        2.025745437562835
+       ]
+      }
+     ]
+    },
+    {
+     "result": "missed",
+     "seconds": 15.26,
+     "events": [
+      {
+       "step": 763,
+       "what": "missed",
+       "where": [
+        -1.17,
+        1.74
+       ]
+      }
+     ]
+    },
     {
      "result": "missed",
      "seconds": 8.52,
@@ -1817,26 +1895,6 @@
        ]
       }
      ]
-    },
-    {
-     "result": "fell",
-     "seconds": 7.44,
-     "at": [
-      -1.89,
-      0.49,
-      0.11
-     ],
-     "phase": "cross"
-    },
-    {
-     "result": "fell",
-     "seconds": 9.28,
-     "at": [
-      -1.7,
-      0.61,
-      0.09
-     ],
-     "phase": "cross"
     }
    ]
   },
@@ -1859,16 +1917,16 @@
    ],
    "top": 0.5700000000000001,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 8,
-   "fell": 6,
-   "out": 2,
-   "missed": 4,
-   "through": 4,
+   "trials": 8,
+   "over": 1,
+   "fell": 3,
+   "out": 0,
+   "missed": 3,
+   "through": 1,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 8.59,
+   "seconds": 7.88,
    "failures": [
     {
      "result": "fell",
@@ -1906,7 +1964,21 @@
     },
     {
      "result": "through",
-     "seconds": 6.5
+     "seconds": 6.0
+    },
+    {
+     "result": "missed",
+     "seconds": 13.120000000000001,
+     "events": [
+      {
+       "step": 656,
+       "what": "stuck",
+       "where": [
+        -1.2704730184313604,
+        2.192234853098487
+       ]
+      }
+     ]
     },
     {
      "result": "missed",
@@ -1922,16 +1994,6 @@
        ]
       }
      ]
-    },
-    {
-     "result": "fell",
-     "seconds": 6.22,
-     "at": [
-      -1.05,
-      0.83,
-      0.12
-     ],
-     "phase": "cross"
     }
    ]
   },
@@ -1954,16 +2016,16 @@
    ],
    "top": 0.5700000000000001,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 15,
-   "fell": 7,
+   "trials": 8,
+   "over": 6,
+   "fell": 2,
    "out": 0,
-   "missed": 2,
+   "missed": 0,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 9.84,
+   "seconds": 10.510000000000002,
    "failures": [
     {
      "result": "fell",
@@ -1982,51 +2044,6 @@
       1.96,
       0.47,
       0.1
-     ],
-     "phase": "cross"
-    },
-    {
-     "result": "fell",
-     "seconds": 11.3,
-     "at": [
-      2.28,
-      0.43,
-      0.41
-     ],
-     "phase": "cross"
-    },
-    {
-     "result": "fell",
-     "seconds": 10.6,
-     "at": [
-      1.26,
-      0.54,
-      0.1
-     ],
-     "phase": "cross"
-    },
-    {
-     "result": "missed",
-     "seconds": 8.52,
-     "events": [
-      {
-       "step": 426,
-       "what": "missed",
-       "where": [
-        1.47,
-        -0.15,
-        0.6
-       ]
-      }
-     ]
-    },
-    {
-     "result": "fell",
-     "seconds": 8.02,
-     "at": [
-      2.04,
-      0.78,
-      0.08
      ],
      "phase": "cross"
     }
@@ -2052,16 +2069,26 @@
    "top": 0.5700000000000001,
    "in_moves": 0.75,
    "trials": 24,
-   "over": 20,
-   "fell": 0,
+   "over": 18,
+   "fell": 1,
    "out": 0,
-   "missed": 4,
+   "missed": 5,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 10.54,
+   "seconds": 10.5,
    "failures": [
+    {
+     "result": "fell",
+     "seconds": 17.52,
+     "at": [
+      2.33,
+      1.7,
+      0.61
+     ],
+     "phase": "cross"
+    },
     {
      "result": "missed",
      "seconds": 8.52,
@@ -2073,6 +2100,20 @@
         1.88,
         0.06,
         0.09
+       ]
+      }
+     ]
+    },
+    {
+     "result": "missed",
+     "seconds": 15.5,
+     "events": [
+      {
+       "step": 775,
+       "what": "stuck",
+       "where": [
+        2.1896388148687307,
+        1.3591185483013162
        ]
       }
      ]
@@ -2143,16 +2184,16 @@
    ],
    "top": 0.5700000000000001,
    "in_moves": 0.5,
-   "trials": 24,
-   "over": 6,
-   "fell": 12,
-   "out": 1,
-   "missed": 3,
-   "through": 2,
+   "trials": 8,
+   "over": 1,
+   "fell": 5,
+   "out": 0,
+   "missed": 1,
+   "through": 1,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 10.14,
+   "seconds": 6.82,
    "failures": [
     {
      "result": "fell",
@@ -2166,13 +2207,13 @@
     },
     {
      "result": "fell",
-     "seconds": 14.72,
+     "seconds": 14.64,
      "at": [
-      0.4,
-      3.08,
-      0.35
+      0.42,
+      2.98,
+      0.44
      ],
-     "phase": "landed"
+     "phase": "cross"
     },
     {
      "result": "fell",
@@ -2186,7 +2227,7 @@
     },
     {
      "result": "through",
-     "seconds": 9.32
+     "seconds": 7.140000000000001
     },
     {
      "result": "missed",
@@ -2235,16 +2276,81 @@
    "top": 0.53,
    "in_moves": 1.0,
    "trials": 24,
-   "over": 24,
-   "fell": 0,
+   "over": 17,
+   "fell": 6,
    "out": 0,
-   "missed": 0,
+   "missed": 1,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 10.559999999999999,
-   "failures": []
+   "seconds": 10.86,
+   "failures": [
+    {
+     "result": "fell",
+     "seconds": 13.0,
+     "at": [
+      0.58,
+      2.58,
+      0.45
+     ],
+     "phase": "landed"
+    },
+    {
+     "result": "fell",
+     "seconds": 13.86,
+     "at": [
+      1.85,
+      3.85,
+      0.09
+     ],
+     "phase": "landed"
+    },
+    {
+     "result": "fell",
+     "seconds": 14.56,
+     "at": [
+      3.76,
+      4.0,
+      0.49
+     ],
+     "phase": "cross"
+    },
+    {
+     "result": "fell",
+     "seconds": 12.780000000000001,
+     "at": [
+      3.83,
+      4.23,
+      0.33
+     ],
+     "phase": "cross"
+    },
+    {
+     "result": "missed",
+     "seconds": 15.540000000000001,
+     "events": [
+      {
+       "step": 777,
+       "what": "missed",
+       "where": [
+        3.47,
+        3.88
+       ]
+      }
+     ]
+    },
+    {
+     "result": "fell",
+     "seconds": 13.620000000000001,
+     "at": [
+      1.57,
+      2.41,
+      0.25
+     ],
+     "phase": "landed"
+    }
+   ]
   },
   {
    "platform": "green_top",
@@ -2265,36 +2371,26 @@
    ],
    "top": 0.53,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 10,
-   "fell": 9,
+   "trials": 8,
+   "over": 5,
+   "fell": 2,
    "out": 0,
-   "missed": 5,
+   "missed": 1,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 9.65,
+   "seconds": 8.8,
    "failures": [
     {
      "result": "fell",
-     "seconds": 13.540000000000001,
+     "seconds": 13.52,
      "at": [
-      1.99,
-      3.56,
-      0.38
+      1.96,
+      3.57,
+      0.44
      ],
-     "phase": "landed"
-    },
-    {
-     "result": "fell",
-     "seconds": 10.92,
-     "at": [
-      1.79,
-      3.8,
-      0.35
-     ],
-     "phase": "landed"
+     "phase": "cross"
     },
     {
      "result": "missed",
@@ -2320,26 +2416,6 @@
       0.15
      ],
      "phase": "cross"
-    },
-    {
-     "result": "fell",
-     "seconds": 11.42,
-     "at": [
-      1.79,
-      3.39,
-      0.39
-     ],
-     "phase": "landed"
-    },
-    {
-     "result": "fell",
-     "seconds": 11.18,
-     "at": [
-      1.49,
-      3.51,
-      0.33
-     ],
-     "phase": "landed"
     }
    ]
   },
@@ -2362,26 +2438,26 @@
    ],
    "top": 0.53,
    "in_moves": 0.75,
-   "trials": 24,
-   "over": 9,
-   "fell": 6,
+   "trials": 8,
+   "over": 3,
+   "fell": 3,
    "out": 1,
-   "missed": 5,
-   "through": 3,
+   "missed": 1,
+   "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 9.36,
+   "seconds": 7.36,
    "failures": [
     {
      "result": "fell",
      "seconds": 12.96,
      "at": [
       1.95,
-      3.83,
-      0.25
+      3.81,
+      0.23
      ],
-     "phase": "landed"
+     "phase": "cross"
     },
     {
      "result": "fell",
@@ -2410,11 +2486,11 @@
     },
     {
      "result": "out",
-     "seconds": 8.34,
+     "seconds": 8.3,
      "at": [
-      1.74,
-      6.27,
-      0.51
+      1.72,
+      6.23,
+      0.52
      ],
      "phase": "cross"
     },
@@ -2427,16 +2503,6 @@
       0.28
      ],
      "phase": "landed"
-    },
-    {
-     "result": "fell",
-     "seconds": 7.16,
-     "at": [
-      4.96,
-      4.65,
-      0.14
-     ],
-     "phase": "cross"
     }
    ]
   },
@@ -2459,14 +2525,14 @@
    ],
    "top": 0.53,
    "in_moves": 0.5,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -2515,11 +2581,11 @@
    ],
    "top": 0.96,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
-   "missed": 24,
+   "missed": 8,
    "through": 0,
    "late": 0,
    "no room": 0,
@@ -2631,11 +2697,11 @@
    ],
    "top": 0.96,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
-   "out": 1,
-   "missed": 23,
+   "out": 2,
+   "missed": 6,
    "through": 0,
    "late": 0,
    "no room": 0,
@@ -2672,11 +2738,11 @@
     },
     {
      "result": "out",
-     "seconds": 10.14,
+     "seconds": 10.06,
      "at": [
-      1.96,
-      6.25,
-      0.77
+      1.98,
+      6.23,
+      0.76
      ],
      "phase": "cross"
     },
@@ -2743,11 +2809,11 @@
    ],
    "top": 0.95,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 3,
-   "out": 10,
-   "missed": 11,
+   "fell": 0,
+   "out": 5,
+   "missed": 3,
    "through": 0,
    "late": 0,
    "no room": 0,
@@ -2766,11 +2832,11 @@
     },
     {
      "result": "out",
-     "seconds": 9.58,
+     "seconds": 9.5,
      "at": [
-      -1.93,
-      6.25,
-      0.69
+      -2.06,
+      6.23,
+      0.65
      ],
      "phase": "cross"
     },
@@ -2805,11 +2871,11 @@
     },
     {
      "result": "out",
-     "seconds": 7.0,
+     "seconds": 6.96,
      "at": [
-      -0.87,
-      6.25,
-      0.65
+      -0.91,
+      6.23,
+      0.68
      ],
      "phase": "cross"
     },
@@ -2844,34 +2910,34 @@
    ],
    "top": 0.95,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 1,
-   "fell": 7,
-   "out": 7,
-   "missed": 9,
+   "trials": 8,
+   "over": 0,
+   "fell": 1,
+   "out": 5,
+   "missed": 2,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 9.16,
+   "seconds": null,
    "failures": [
     {
      "result": "out",
-     "seconds": 8.72,
+     "seconds": 8.66,
      "at": [
-      -0.96,
-      6.25,
+      -1.03,
+      6.23,
       0.78
      ],
      "phase": "cross"
     },
     {
      "result": "out",
-     "seconds": 3.22,
+     "seconds": 2.98,
      "at": [
       -4.02,
-      6.25,
-      0.77
+      6.23,
+      0.78
      ],
      "phase": "line up"
     },
@@ -2887,11 +2953,11 @@
     },
     {
      "result": "out",
-     "seconds": 12.44,
+     "seconds": 12.42,
      "at": [
-      -1.75,
-      6.28,
-      0.59
+      -1.73,
+      6.23,
+      0.57
      ],
      "phase": "cross"
     },
@@ -2912,10 +2978,10 @@
     },
     {
      "result": "out",
-     "seconds": 2.7600000000000002,
+     "seconds": 2.62,
      "at": [
-      -4.12,
-      6.25,
+      -4.14,
+      6.23,
       0.78
      ],
      "phase": "line up"
@@ -2941,11 +3007,11 @@
    ],
    "top": 0.95,
    "in_moves": 0.5,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 1,
-   "out": 11,
-   "missed": 12,
+   "out": 3,
+   "missed": 4,
    "through": 0,
    "late": 0,
    "no room": 0,
@@ -2954,10 +3020,10 @@
    "failures": [
     {
      "result": "out",
-     "seconds": 7.94,
+     "seconds": 7.9,
      "at": [
-      -0.36,
-      6.25,
+      -0.35,
+      6.23,
       0.76
      ],
      "phase": "cross"
@@ -2978,20 +3044,20 @@
     },
     {
      "result": "out",
-     "seconds": 5.32,
+     "seconds": 5.28,
      "at": [
-      -0.26,
-      6.25,
+      -0.24,
+      6.23,
       0.76
      ],
      "phase": "cross"
     },
     {
      "result": "out",
-     "seconds": 7.12,
+     "seconds": 7.0600000000000005,
      "at": [
-      -0.44,
-      6.25,
+      -0.42,
+      6.23,
       0.76
      ],
      "phase": "cross"
@@ -3043,12 +3109,12 @@
    ],
    "top": 1.0799999999999998,
    "in_moves": 0.5,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
-   "out": 4,
-   "missed": 6,
-   "through": 14,
+   "out": 2,
+   "missed": 3,
+   "through": 3,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -3086,15 +3152,15 @@
     },
     {
      "result": "through",
-     "seconds": 8.28
+     "seconds": 3.7
     },
     {
      "result": "out",
-     "seconds": 7.0600000000000005,
+     "seconds": 7.04,
      "at": [
-      6.26,
-      -3.33,
-      0.68
+      6.23,
+      -3.3,
+      0.69
      ],
      "phase": "cross"
     },
@@ -3115,7 +3181,7 @@
     },
     {
      "result": "through",
-     "seconds": 6.640000000000001
+     "seconds": 4.24
     }
    ]
   },
@@ -3147,7 +3213,7 @@
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 9.66,
+   "seconds": 8.8,
    "failures": [
     {
      "result": "missed",
@@ -3196,14 +3262,14 @@
     },
     {
      "result": "missed",
-     "seconds": 8.86,
+     "seconds": 11.44,
      "events": [
       {
-       "step": 443,
-       "what": "missed",
+       "step": 572,
+       "what": "stuck",
        "where": [
-        -4.38,
-        -2.71
+        -4.325872568372735,
+        -2.6708579130306966
        ]
       }
      ]
@@ -3245,16 +3311,37 @@
    "top": 0.59,
    "in_moves": 0.75,
    "trials": 24,
-   "over": 24,
-   "fell": 0,
+   "over": 22,
+   "fell": 2,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 9.06,
-   "failures": []
+   "seconds": 8.850000000000001,
+   "failures": [
+    {
+     "result": "fell",
+     "seconds": 18.14,
+     "at": [
+      -4.02,
+      -1.06,
+      0.32
+     ],
+     "phase": "landed"
+    },
+    {
+     "result": "fell",
+     "seconds": 9.32,
+     "at": [
+      -4.41,
+      -1.21,
+      0.45
+     ],
+     "phase": "cross"
+    }
+   ]
   },
   {
    "platform": "square_top",
@@ -3276,15 +3363,15 @@
    "top": 0.59,
    "in_moves": 1.0,
    "trials": 24,
-   "over": 20,
-   "fell": 1,
+   "over": 17,
+   "fell": 2,
    "out": 0,
-   "missed": 3,
+   "missed": 5,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 11.02,
+   "seconds": 11.18,
    "failures": [
     {
      "result": "missed",
@@ -3297,6 +3384,20 @@
         2.04,
         0.22,
         0.36
+       ]
+      }
+     ]
+    },
+    {
+     "result": "missed",
+     "seconds": 19.46,
+     "events": [
+      {
+       "step": 973,
+       "what": "missed",
+       "where": [
+        -3.65,
+        -2.01
        ]
       }
      ]
@@ -3332,6 +3433,20 @@
      ]
     },
     {
+     "result": "missed",
+     "seconds": 16.36,
+     "events": [
+      {
+       "step": 818,
+       "what": "missed",
+       "where": [
+        -2.81,
+        -1.88
+       ]
+      }
+     ]
+    },
+    {
      "result": "fell",
      "seconds": 10.78,
      "at": [
@@ -3362,14 +3477,14 @@
    ],
    "top": 0.59,
    "in_moves": 0.75,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -3418,12 +3533,12 @@
    ],
    "top": 0.84,
    "in_moves": 0.75,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 6,
+   "fell": 1,
    "out": 0,
    "missed": 3,
-   "through": 15,
+   "through": 4,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -3431,11 +3546,11 @@
    "failures": [
     {
      "result": "through",
-     "seconds": 7.74
+     "seconds": 4.96
     },
     {
      "result": "through",
-     "seconds": 7.34
+     "seconds": 4.18
     },
     {
      "result": "fell",
@@ -3463,12 +3578,22 @@
      ]
     },
     {
-     "result": "through",
-     "seconds": 11.34
+     "result": "missed",
+     "seconds": 11.34,
+     "events": [
+      {
+       "step": 567,
+       "what": "missed",
+       "where": [
+        -1.96,
+        -2.95
+       ]
+      }
+     ]
     },
     {
      "result": "through",
-     "seconds": 13.02
+     "seconds": 11.700000000000001
     }
    ]
   },
@@ -3491,12 +3616,12 @@
    ],
    "top": 0.84,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 5,
-   "out": 6,
-   "missed": 9,
-   "through": 4,
+   "fell": 3,
+   "out": 2,
+   "missed": 1,
+   "through": 2,
    "late": 0,
    "no room": 0,
    "error": 0,
@@ -3529,14 +3654,14 @@
     },
     {
      "result": "through",
-     "seconds": 6.5200000000000005
+     "seconds": 6.0200000000000005
     },
     {
      "result": "out",
-     "seconds": 6.640000000000001,
+     "seconds": 6.62,
      "at": [
-      -6.27,
-      -0.74,
+      -6.23,
+      -0.73,
       0.74
      ],
      "phase": "cross"
@@ -3553,11 +3678,11 @@
     },
     {
      "result": "out",
-     "seconds": 7.44,
+     "seconds": 7.42,
      "at": [
-      -6.28,
-      -0.93,
-      0.62
+      -6.23,
+      -0.94,
+      0.64
      ],
      "phase": "cross"
     }
@@ -3582,14 +3707,14 @@
    ],
    "top": 0.84,
    "in_moves": 0.75,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -3638,14 +3763,14 @@
    ],
    "top": 0.3,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -3694,16 +3819,16 @@
    ],
    "top": 0.3,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 1,
-   "fell": 5,
-   "out": 1,
+   "trials": 8,
+   "over": 0,
+   "fell": 1,
+   "out": 0,
    "missed": 0,
-   "through": 17,
+   "through": 7,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 7.140000000000001,
+   "seconds": null,
    "failures": [
     {
      "result": "fell",
@@ -3717,23 +3842,23 @@
     },
     {
      "result": "through",
-     "seconds": 5.66
+     "seconds": 5.16
     },
     {
      "result": "through",
-     "seconds": 6.3
+     "seconds": 5.8
     },
     {
      "result": "through",
-     "seconds": 5.58
+     "seconds": 5.08
     },
     {
      "result": "through",
-     "seconds": 4.66
+     "seconds": 4.16
     },
     {
      "result": "through",
-     "seconds": 5.86
+     "seconds": 5.36
     }
    ]
   },
@@ -3756,16 +3881,16 @@
    ],
    "top": 0.3,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 5,
-   "fell": 1,
+   "trials": 8,
+   "over": 2,
+   "fell": 0,
    "out": 0,
-   "missed": 15,
-   "through": 3,
+   "missed": 5,
+   "through": 1,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 8.32,
+   "seconds": 6.380000000000001,
    "failures": [
     {
      "result": "missed",
@@ -3797,8 +3922,22 @@
      ]
     },
     {
+     "result": "missed",
+     "seconds": 14.32,
+     "events": [
+      {
+       "step": 716,
+       "what": "missed",
+       "where": [
+        2.22,
+        -0.8
+       ]
+      }
+     ]
+    },
+    {
      "result": "through",
-     "seconds": 6.5200000000000005
+     "seconds": 6.0200000000000005
     },
     {
      "result": "missed",
@@ -3829,10 +3968,6 @@
        ]
       }
      ]
-    },
-    {
-     "result": "through",
-     "seconds": 13.9
     }
    ]
   },
@@ -3855,17 +3990,45 @@
    ],
    "top": 0.5700000000000001,
    "in_moves": 1.0,
-   "trials": 24,
-   "over": 21,
-   "fell": 2,
+   "trials": 8,
+   "over": 5,
+   "fell": 0,
    "out": 0,
-   "missed": 1,
+   "missed": 3,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 9.98,
+   "seconds": 10.74,
    "failures": [
+    {
+     "result": "missed",
+     "seconds": 13.1,
+     "events": [
+      {
+       "step": 655,
+       "what": "stuck",
+       "where": [
+        -0.762699555176208,
+        2.025745437562835
+       ]
+      }
+     ]
+    },
+    {
+     "result": "missed",
+     "seconds": 15.26,
+     "events": [
+      {
+       "step": 763,
+       "what": "missed",
+       "where": [
+        -1.17,
+        1.74
+       ]
+      }
+     ]
+    },
     {
      "result": "missed",
      "seconds": 8.52,
@@ -3880,26 +4043,6 @@
        ]
       }
      ]
-    },
-    {
-     "result": "fell",
-     "seconds": 7.44,
-     "at": [
-      -1.89,
-      0.49,
-      0.11
-     ],
-     "phase": "cross"
-    },
-    {
-     "result": "fell",
-     "seconds": 9.28,
-     "at": [
-      -1.7,
-      0.61,
-      0.09
-     ],
-     "phase": "cross"
     }
    ]
   },
@@ -3923,16 +4066,26 @@
    "top": 0.5700000000000001,
    "in_moves": 0.75,
    "trials": 24,
-   "over": 20,
-   "fell": 0,
+   "over": 18,
+   "fell": 1,
    "out": 0,
-   "missed": 4,
+   "missed": 5,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 10.54,
+   "seconds": 10.5,
    "failures": [
+    {
+     "result": "fell",
+     "seconds": 17.52,
+     "at": [
+      2.33,
+      1.7,
+      0.61
+     ],
+     "phase": "cross"
+    },
     {
      "result": "missed",
      "seconds": 8.52,
@@ -3944,6 +4097,20 @@
         1.88,
         0.06,
         0.09
+       ]
+      }
+     ]
+    },
+    {
+     "result": "missed",
+     "seconds": 15.5,
+     "events": [
+      {
+       "step": 775,
+       "what": "stuck",
+       "where": [
+        2.1896388148687307,
+        1.3591185483013162
        ]
       }
      ]
@@ -4015,70 +4182,79 @@
    "top": 0.53,
    "in_moves": 1.0,
    "trials": 24,
-   "over": 20,
-   "fell": 1,
+   "over": 17,
+   "fell": 6,
    "out": 0,
-   "missed": 3,
+   "missed": 1,
    "through": 0,
    "late": 0,
    "no room": 0,
    "error": 0,
-   "seconds": 10.45,
+   "seconds": 10.86,
    "failures": [
     {
+     "result": "fell",
+     "seconds": 13.0,
+     "at": [
+      0.58,
+      2.58,
+      0.45
+     ],
+     "phase": "landed"
+    },
+    {
+     "result": "fell",
+     "seconds": 13.86,
+     "at": [
+      1.85,
+      3.85,
+      0.09
+     ],
+     "phase": "landed"
+    },
+    {
+     "result": "fell",
+     "seconds": 14.56,
+     "at": [
+      3.76,
+      4.0,
+      0.49
+     ],
+     "phase": "cross"
+    },
+    {
+     "result": "fell",
+     "seconds": 12.780000000000001,
+     "at": [
+      3.83,
+      4.23,
+      0.33
+     ],
+     "phase": "cross"
+    },
+    {
      "result": "missed",
-     "seconds": 8.52,
+     "seconds": 15.540000000000001,
      "events": [
       {
-       "step": 426,
+       "step": 777,
        "what": "missed",
        "where": [
-        1.54,
-        0.08,
-        0.05
+        3.47,
+        3.88
        ]
       }
      ]
     },
     {
      "result": "fell",
-     "seconds": 15.780000000000001,
+     "seconds": 13.620000000000001,
      "at": [
-      0.24,
-      2.78,
-      0.44
+      1.57,
+      2.41,
+      0.25
      ],
      "phase": "landed"
-    },
-    {
-     "result": "missed",
-     "seconds": 8.52,
-     "events": [
-      {
-       "step": 426,
-       "what": "missed",
-       "where": [
-        1.06,
-        0.09,
-        -0.32
-       ]
-      }
-     ]
-    },
-    {
-     "result": "missed",
-     "seconds": 8.52,
-     "events": [
-      {
-       "step": 426,
-       "what": "missed",
-       "where": [
-        1.27,
-        0.21,
-        2.81
-       ]
-      }
-     ]
     }
    ]
   },
@@ -4101,14 +4277,14 @@
    ],
    "top": 0.53,
    "in_moves": 0.5,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
    "missed": 0,
    "through": 0,
    "late": 0,
-   "no room": 24,
+   "no room": 8,
    "error": 0,
    "seconds": null,
    "failures": [
@@ -4157,11 +4333,11 @@
    ],
    "top": 0.96,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 0,
    "out": 0,
-   "missed": 24,
+   "missed": 8,
    "through": 0,
    "late": 0,
    "no room": 0,
@@ -4273,11 +4449,11 @@
    ],
    "top": 0.95,
    "in_moves": 1.0,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
-   "fell": 3,
-   "out": 10,
-   "missed": 11,
+   "fell": 0,
+   "out": 5,
+   "missed": 3,
    "through": 0,
    "late": 0,
    "no room": 0,
@@ -4296,11 +4472,11 @@
     },
     {
      "result": "out",
-     "seconds": 9.58,
+     "seconds": 9.5,
      "at": [
-      -1.93,
-      6.25,
-      0.69
+      -2.06,
+      6.23,
+      0.65
      ],
      "phase": "cross"
     },
@@ -4335,11 +4511,11 @@
     },
     {
      "result": "out",
-     "seconds": 7.0,
+     "seconds": 6.96,
      "at": [
-      -0.87,
-      6.25,
-      0.65
+      -0.91,
+      6.23,
+      0.68
      ],
      "phase": "cross"
     },
@@ -4374,11 +4550,11 @@
    ],
    "top": 0.95,
    "in_moves": 0.5,
-   "trials": 24,
+   "trials": 8,
    "over": 0,
    "fell": 1,
-   "out": 11,
-   "missed": 12,
+   "out": 3,
+   "missed": 4,
    "through": 0,
    "late": 0,
    "no room": 0,
@@ -4387,10 +4563,10 @@
    "failures": [
     {
      "result": "out",
-     "seconds": 7.94,
+     "seconds": 7.9,
      "at": [
-      -0.36,
-      6.25,
+      -0.35,
+      6.23,
       0.76
      ],
      "phase": "cross"
@@ -4411,20 +4587,20 @@
     },
     {
      "result": "out",
-     "seconds": 5.32,
+     "seconds": 5.28,
      "at": [
-      -0.26,
-      6.25,
+      -0.24,
+      6.23,
       0.76
      ],
      "phase": "cross"
     },
     {
      "result": "out",
-     "seconds": 7.12,
+     "seconds": 7.0600000000000005,
      "at": [
-      -0.44,
-      6.25,
+      -0.42,
+      6.23,
       0.76
      ],
      "phase": "cross"

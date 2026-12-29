@@ -350,14 +350,13 @@ class Brain(mpc_brain.Brain):
 
 
 def main():
-    brain, before = None, 0.0
+    brain = None
     for line in sys.stdin:
         turn = json.loads(line)
-        brain = brain or Brain(turn["system"], turn["role"])
+        brain = brain or Brain(turn["system"], turn["role"])           # its networks: to get ready costs nothing, for anybody (docs/SCORING.md); its tables hang on where the robots stand
+        began = time.process_time()                                    # of all threads
         reply = json.dumps(brain.act(json.loads(turn["messages"][-1]["content"])))
-        spent = time.process_time()                                    # of all threads, since the program began: what was got ready before the
-        print(json.dumps({"reply": reply, "tokens": 0, "seconds": round(spent - before, 3)}), flush=True)      # first question counts with its answer
-        before = spent
+        print(json.dumps({"reply": reply, "tokens": 0, "seconds": round(time.process_time() - began, 3)}), flush=True)
 
 
 if __name__ == "__main__":

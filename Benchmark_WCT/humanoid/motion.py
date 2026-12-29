@@ -12,7 +12,8 @@ products are among the terms, for a robot that turns at speed slides on in its o
 motion.json holds it, and how far it can be trusted when it matters, by the drills of the runs that were kept out of the fit, every fourth: 95 of
 100 times a robot that saves itself goes no farther out than was foretold and `stops` more, metres and metres for every metre per second at which it
 moves out, one pair for a robot that is told to stand and one for a robot that is told to turn away.  So much more room the driver keeps to the
-line: a controller that does what it is told may go nearer to it.
+line: a controller that does what it is told may go nearer to it.  How much room the driver keeps to structures (`room`) is tried in chases afterwards,
+and written into the same file (course.py).
 """
 import argparse
 import json
@@ -36,6 +37,8 @@ LAGS, AGES = 6, 4                            # motions and commands that the nex
 RIDGE, SURE = 1e-2, 0.95                     # of the fit; the share of the drills that `stops` covers
 SAVING = (svm.STAND, svm.WALK + svm.LEFT_90, svm.WALK + svm.RIGHT_90)      # with which a robot can save itself from the line: it stands, or turns away
 STANDS, TURNS = "stand", "turn"               # the two kinds of them
+WAYS = ((0.24, 0.15), (0.32, 0.15), (0.32, 0.30), (0.40, 0.30), (0.50, 0.30))      # what is tried for `room`, the least first: metres that hips keep to structures on the way that is foretold, and
+                                              # seconds for which the robot may go on as it goes and still keep them
 GOING = (svm.WALK, svm.WALK + svm.LEFT_45, svm.WALK + svm.RIGHT_45, svm.RUN, svm.RUN, svm.RUN + svm.LEFT_45, svm.RUN + svm.RIGHT_45)    # what a drill begins with
 MOST = np.array([3.0, 1.5, 3.5])             # metres and radians a second that no robot here exceeds: what is foretold stays below, too
 
@@ -80,11 +83,13 @@ class Motion:
         self.bent = np.array(table["bent"])                                 # (2, 3), of products()
         self.gate = np.array(table["gate"])                                 # (commands, 3, 3): what a command makes of the motion it finds
         self.stops = np.array([table["stops"][STANDS if c == svm.STAND else TURNS] for c in SAVING])      # (ways to save itself, 2): metres, and metres for a metre per second towards the line
+        self.room, self.late = table.get("room", WAYS[0])                    # of a controller for which it has not been tried yet: the least
         self.number = {c: k for k, c in enumerate(COMMANDS)}
 
     @classmethod
-    def read(cls, path):
-        return cls(json.loads(Path(path).read_text()))
+    def read(cls, given):
+        """From motion.json, its path or what it holds."""
+        return cls(given if isinstance(given, dict) else json.loads(Path(given).read_text()))
 
     def roll(self, state, commands, count):
         """(x, y, heading, the state after it): where robots go in `count` ticks, each [robot, tick].  commands: the number of the command that each
