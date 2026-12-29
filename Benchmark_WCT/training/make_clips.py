@@ -4,6 +4,7 @@
     python training/make_clips.py --source DATA/parkour16 --out DATA/wct [--seed 0] [--workers 16]
     python training/make_clips.py --moves DATA/moves --base DATA/wct --out DATA/wct_moves
     python training/make_clips.py --moves DATA/runups --base DATA/wct_moves --out DATA/wct_runups [--low-decks]
+    python training/make_clips.py --moves DATA/sprints --base DATA/SET --out DATA/wct_sprints --sprints
     python training/make_clips.py --check DATA/wct/report.json
 
 The released policy was trained on free-standing solid blocks.  Measured with humanoid/diagnose.py (job 2272672):
@@ -143,10 +144,10 @@ def over(points, b, margin=0.0):
 
 
 # ------------------------------------------------------------------------------------------- the robot
-def start_worker(low_decks=False):
+def start_worker(low_decks=False, sprints=False):
     """Spheres that fill the robot's collision geoms: (body, position in its frame, radius)."""
-    global _model, _data, _points, _low_decks
-    _low_decks = low_decks
+    global _model, _data, _points, _low_decks, _sprints
+    _low_decks, _sprints = low_decks, sprints
     meta = json.loads((ASSETS / "meta.json").read_text())
     _model = mujoco.MjModel.from_binary_path(str(ASSETS / "model.mjb"))
     _data = mujoco.MjData(_model)
@@ -490,7 +491,7 @@ def rebuild(job):
             raise ValueError(f"terrain of shape {clip['terrain_boxes'].shape}")
         swept, rows = sweep(clip), []
         group, rest = source.stem.split("__", 1)
-        if "vel_cmd" in clip and clip["vel_cmd"].shape[1] > BACK and clip["vel_cmd"][:, BACK].any():
+        if not _sprints and "vel_cmd" in clip and clip["vel_cmd"].shape[1] > BACK and clip["vel_cmd"][:, BACK].any():
             commands = clip["vel_cmd"].copy()
             commands[:, STAND] += commands[:, BACK]
             commands[:, BACK] = 0.0
@@ -548,6 +549,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--low-decks", action="store_true", help="deeper, thinner low steps in the groups near...")
+    parser.add_argument("--sprints", action="store_true", help="command 14 is the fast run of php_sprints.py, not a step back")
     args = parser.parse_args()
     if args.check:
         return check(args.check)
@@ -608,7 +610,7 @@ def add_moves(args):
 def run(jobs, args):
     """Rebuild the clips of `jobs` on a pool, write the report and check it."""
     began = time.perf_counter()
-    with processes.pool(args.workers, start_worker, (args.low_decks,)) as pool:
+    with processes.pool(args.workers, start_worker, (args.low_decks, args.sprints)) as pool:
         rows = [row for group in pool.map(rebuild, jobs, chunksize=4) for row in group]
     print(f"{len(jobs)} clips read, {len(rows)} written in {time.perf_counter() - began:.0f} s")
     failed = [r for r in rows if "error" in r]

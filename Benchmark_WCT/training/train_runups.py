@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""`train_wct.py robust` with more practice of the run-up to a platform, and with clips of getting up.
+"""`train_wct.py robust` with more practice of the run-up to a platform, with clips of getting up and of a fast run, and with hard pushes.
 
-    python training/train_runups.py [--starts] [--share S] [--thin S] [--low-share S] [--getup-share S] [--hold N] [--ema D]
-                                    [flags of svm train]
+    python training/train_runups.py [--starts] [--share S] [--thin S] [--low-share S] [--getup-share S] [--sprint-share S]
+                                    [--shove V] [--hold N] [--ema D] [flags of svm train]
 
   --starts       resets on a floor run-up are displaced by what the driver of a game leaves: up to 0.15 m along the
                  way, 0.35 m aside and 0.3 rad (humanoid/navigate.py: AT_MARK, OFF_MARK, TRUE)
@@ -14,6 +14,10 @@
                  other two shares are raised to hold beside it.  On these clips an episode ends at a height error of 0.45 m
                  instead of 0.25 m and at a tilt error of 1.3 instead of 0.8, in the simulator and in the learned model of
                  the dynamics
+  --sprint-share S  at least this share of all resets, and at most 0.35, goes to frames with command 14, the fast run of
+                 php_sprints.py, from 0.3 s before it to 1 s after it
+  --shove V      besides the recipe's pushes of up to 0.3 m/s, a hard one every 2 to 5 s: the velocity of the pelvis jumps by up
+                 to V m/s along x and along y, and its rate of turn by up to 0.6 V rad/s about each axis
   --hold N       the policy stays as it is for the first N updates, 0.4 per iteration, while the model of the dynamics learns
                  the new states
   --ema D        keep a running mean of the policy's weights with decay D per update; snapshots hold it as actor.pt and
@@ -23,6 +27,7 @@ The method, the networks, the rewards and the learning rates are Super Visual Mi
 repository and changes nothing there.
 """
 
+import copy
 import sys
 from dataclasses import dataclass, fields
 import torch
@@ -32,6 +37,7 @@ from supervisualmimic.terrain.command import TerrainMotionCommand, TerrainMotion
 import train_wct
 
 NEAR, STAND_FRAMES = 0.9, 25  # metres to the box where a run-up ends; frames of standing before it that count
+SPRINT, BEFORE, AFTER = 14, 15, 50  # the command of the fast run; frames before and after it that are practised with it
 ORIGINAL = 8  # the version of a clip's terrain that make_clips.py leaves as it was
 USUAL, RISING = {"height": 0.25, "tilt": 0.8}, {"height": 0.45, "tilt": 1.3}  # errors that end an episode: metres, and gravity's z
 limits = {}  # the same per frame of the clips, filled by RunupCommand.getups
@@ -47,12 +53,13 @@ def gap(xy, b):
 
 
 class RunupCommand(TerrainMotionCommand):
-    """SVM's motion command, which also knows the run-up frames, the low decks and the get-up clips."""
+    """SVM's motion command, which also knows the run-up frames, the low decks, the get-up clips and the fast runs."""
 
     def __init__(self, cfg, env):
         super().__init__(cfg, env)
         self.low_decks()
         self.getups()
+        self.sprints()
         n, ends = self.motion.time_step_total, self.motion.motion_ends.tolist()
         self.left = torch.zeros(n, device=self.device)  # metres to the box; 0: not a run-up frame
         self.way = torch.zeros(n, 2, device=self.device)  # unit vector of the run-up
@@ -141,11 +148,30 @@ class RunupCommand(TerrainMotionCommand):
         self.rise /= self.rise.sum().clamp(min=1)
         print(f"[GETUP] {clips} clips, {int(self.rising.sum())} of {n} frames, {int((self.rise > 0).sum())} of {self.bin_count} bins")
 
+    def sprints(self):
+        """Find the frames of the fast run, with the change into it and out of it."""
+        n, ends = self.motion.time_step_total, self.motion.motion_ends.tolist()
+        fast = self.direction.argmax(1) == SPRINT
+        if self.cfg.sprint_share > 0 and not fast.any():
+            raise SystemExit("--sprint-share needs a clip set with command 14 (php_sprints.py)")
+        practised = fast.clone()
+        for lo, hi in zip([0, *ends[:-1]], ends):
+            k = fast[lo:hi].nonzero()
+            if len(k):
+                practised[lo + max(0, int(k[0]) - BEFORE) : min(hi, lo + int(k[-1]) + AFTER)] = True
+        self.fast = torch.zeros(self.bin_count, device=self.device).scatter_add_(
+            0, torch.arange(n, device=self.device) * self.bin_count // n, practised.float()
+        )
+        self.fast /= self.fast.sum().clamp(min=1)
+        print(
+            f"[SPRINT] {int(fast.sum())} frames, {int(practised.sum())} with the changes, of {n}; {int((self.fast > 0).sum())} of {self.bin_count} bins"
+        )
+
     def set_sampling_distribution(self, weights):
         """SVM's weights of the start frames, with the shares asked for."""
         p = weights.detach().to(self.device, dtype=torch.float).clamp_min(0)
         p = p / p.sum()
-        asked = float(p[self.rise > 0].sum())
+        asked, sprint_asked = float(p[self.rise > 0].sum()), float(p[self.fast > 0].sum())
 
         def give(p, bins, least, most=1.0):
             """Scale the weights so that the share of these bins lies between least and most."""
@@ -154,21 +180,29 @@ class RunupCommand(TerrainMotionCommand):
             g = m.clamp(least, most)
             return torch.where(on, p * g / m if m > 0 else bins * g, p * (1 - g) / (1 - m))
 
-        # The get-up clips come last and shrink the others, so with them the others ask for more at first.
-        rest = 1 - self.cfg.getup_share
+        # The fast runs and the get-up clips come last and shrink the others, so with them the others ask for more at first.
+        rest = 1 - self.cfg.getup_share - self.cfg.sprint_share
         runup, low = self.cfg.runup_share / rest, self.cfg.low_share / rest
         if low > 0:
-            p = give(p, self.near_low, low / (1 - runup) if self.cfg.getup_share > 0 else low)
+            p = give(p, self.near_low, low / (1 - runup) if rest < 1 else low)
         if runup > 0:
             p = give(p, self.practice, runup, max(runup, 0.40))  # bounded both ways: hard run-ups must not starve the rest
+        if self.cfg.sprint_share > 0:
+            least = self.cfg.sprint_share / (1 - self.cfg.getup_share)
+            share = min(max(sprint_asked, least), max(least, 0.35))
+            p = give(p, self.fast, share, share)
         if self.cfg.getup_share > 0:
             share = min(max(asked, self.cfg.getup_share), max(self.cfg.getup_share, 0.45))
             p = give(p, self.rise, share, share)
         super().set_sampling_distribution(p)
         self.calls = getattr(self, "calls", 0) + 1
         if self.calls % 200 == 1:
-            shares = [float(p[bins > 0].sum()) for bins in (self.practice, self.near_low, self.rise)]
-            print("[SHARE] run-ups {:.3f}, low decks {:.3f}, get-up {:.3f}".format(*shares) + f" (asked {asked:.3f})", flush=True)
+            shares = [float(p[bins > 0].sum()) for bins in (self.practice, self.near_low, self.fast, self.rise)]
+            print(
+                "[SHARE] run-ups {:.3f}, low decks {:.3f}, fast runs {:.3f}, get-up {:.3f}".format(*shares)
+                + f" (asked {sprint_asked:.3f} and {asked:.3f})",
+                flush=True,
+            )
 
     def _resample_command(self, env_ids):
         super()._resample_command(env_ids)  # the usual start, and the boxes
@@ -216,6 +250,7 @@ class RunupCfg(TerrainMotionCommandCfg):
     thin: float = 0.0
     low_share: float = 0.0
     getup_share: float = 0.0
+    sprint_share: float = 0.0
 
     def build(self, env):
         return RunupCommand(self, env)
@@ -246,6 +281,16 @@ def widen_limits(args):
         return usual(self, *a)
 
     WorldModelEnv._compute_term_prob = per_frame
+
+
+def shove(args, speed):
+    """Hard pushes beside those of the recipe."""
+    push = copy.deepcopy(args.env.events["push_robot"])
+    push.interval_range_s = (2.0, 5.0)
+    reach = {"x": speed, "y": speed, "z": 0.1, "roll": 0.6 * speed, "pitch": 0.6 * speed, "yaw": 0.6 * speed}
+    push.params = {**push.params, "velocity_range": {axis: (-v, v) for axis, v in reach.items()}}
+    args.env.events["shove"] = push
+    print(f"[SHOVE] every {push.interval_range_s} s, {push.params['velocity_range']}")
 
 
 def hold_policy(updates):
@@ -326,6 +371,7 @@ def main():
     argv = [a for a in argv if a != "--starts"]
     share, thin, low_share, decay = (number(argv, flag) for flag in ("--share", "--thin", "--low-share", "--ema"))
     getup_share, hold = number(argv, "--getup-share"), int(number(argv, "--hold"))
+    sprint_share, hardest = number(argv, "--sprint-share"), number(argv, "--shove")
     if hold:
         hold_policy(hold)
     if decay:
@@ -336,6 +382,8 @@ def main():
         usual(kind, args)
         if getup_share:
             widen_limits(args)
+        if hardest:
+            shove(args, hardest)
         old = args.env.commands["motion"]
         args.env.commands["motion"] = RunupCfg(
             **{f.name: getattr(old, f.name) for f in fields(old) if f.init},
@@ -344,6 +392,7 @@ def main():
             thin=thin,
             low_share=low_share,
             getup_share=getup_share,
+            sprint_share=sprint_share,
         )
 
     train_wct.settings = settings

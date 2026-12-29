@@ -133,17 +133,17 @@ def main():
     from motion_matching.run import run_generation
     sys.path.insert(0, str(SOURCE))
     import php_to_npz
-    for k, (name, (make, count)) in enumerate(GROUPS.items()):
+    for k, (name, (make, count, *faster)) in enumerate(GROUPS.items()):          # faster: play the motions at this rate
         rng = np.random.default_rng([args.seed, k])
         configs = [{"name": f"{i:03d}", "steps": make(rng)} for i in range(count)]
-        setattr(scenarios, name, lambda configs=configs: (configs, 1.0))
+        setattr(scenarios, name, lambda configs=configs, rate=faster[0] if faster else 1.0: (configs, rate))
         print(f"== {name}: {count} motions", flush=True)
         run_generation(argparse.Namespace(scenario=name, force=True, jobs=args.jobs))
         php_to_npz.convert(input=f"motion_matching_results/{name}", output_dir=str(args.out), prefix=name,
                            overwrite=True, max_sink=0.02, max_boxes=12)
     report(args.out)
     made = len(list(args.out.glob("*.npz")))
-    wanted = sum(count for _, count in GROUPS.values())
+    wanted = sum(group[1] for group in GROUPS.values())
     print(f"== MOVES: {'PASS' if made >= 0.7 * wanted else 'FAIL'} ({made} of {wanted} motions became clips)")
     return 0 if made >= 0.7 * wanted else 1
 
