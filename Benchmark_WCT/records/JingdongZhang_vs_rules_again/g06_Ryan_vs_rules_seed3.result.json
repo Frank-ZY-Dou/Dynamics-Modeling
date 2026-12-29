@@ -1,0 +1,109 @@
+{
+ "label": "g06_Ryan_vs_rules_seed3",
+ "field": "wct",
+ "track": "global",
+ "index": 6,
+ "chaser": "Ryan",
+ "evader": "rules",
+ "seed": 3,
+ "brief": 2,
+ "arena": "wct_quad_v4_walls",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+ "brain": {
+  "chaser": "Ryan",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "spot_turns": true
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 3,
+  "players": {
+   "chaser": "Ryan",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.2,
+   2.0
+  ],
+  "outcome": "evaded",
+  "seconds": 30.0,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    3.55,
+    1.3,
+    0.69
+   ],
+   "evader": [
+    3.25,
+    0.81,
+    0.78
+   ]
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 1.09,
+   "evader": 0.95
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 7,
+    "brake": 35,
+    "slow": 10
+   },
+   "evader": {
+    "stay": 54,
+    "brake": 1,
+    "slow": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 26.79,
+   "evader": 3.01
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.47
+ },
+ "states_sha256": "8274ce8fa0de58fdf58caaf19b5acc26e9b6e9798899b05f18111ef8a8a811de"
+}

@@ -269,6 +269,16 @@
     "colour": "#ff7d86"
    }
   },
+  "JingdongZhang": {
+   "name": "Jingdong Zhang (a person)",
+   "settings": "a person who points at the floor on the page of [`examples/human_brain.py`](examples/human_brain.py), in a world that waits; practice from starts 5000 to 5003 before it; this is his first complete run, and a second one is in `records/JingdongZhang_vs_rules_again`",
+   "source": "[Jingdong Zhang](https://github.com/Evergreen0929), by hand",
+   "card": {
+    "code": "JDZ",
+    "maker": "a person",
+    "colour": "#7fd1b9"
+   }
+  },
   "rules": {
    "name": "Fixed rules (the reference brain)",
    "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)",
@@ -958,6 +968,13 @@
   {
    "brain": "terra61",
    "records": "records/terra61_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "JingdongZhang",
+   "records": "records/JingdongZhang_vs_rules",
    "cerebellum": "wct_moves_robust_s2",
    "track": "global",
    "arena": "quad12"
