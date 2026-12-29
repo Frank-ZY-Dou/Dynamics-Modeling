@@ -18,9 +18,9 @@ SVM's repository at commit `6db2a228973fe1f2b6962bb3fbda704062ad55df` (fetched b
 | `train_runups.py` | `train_wct.py robust` with more practice of the run-up: displaced starts, a share of the episodes, thin low decks, a running mean of the weights; and a share of the episodes on get-up clips |
 | `average_snapshots.py` | one policy from the mean of several snapshots |
 | `score_table.py` | the scores of runs side by side: held-out clips crossed, the robot on its feet at the end |
-| `evaluate_crossings.py` | two cerebellums side by side: 200 trials on every platform side of the 12 m Quad, and falls in games from other starts |
-| `evaluate_getup.py` | whether a cerebellum gets up: from lying still, and after a push |
-| `evaluate_line.py` | how often a robot steps over the boundary line, with the present driver and, as an experiment, with one that treats the line as an obstacle |
+| [`../version1/training/evaluate_crossings.py`](../version1/training/evaluate_crossings.py) | two cerebellums side by side: 200 trials on every platform side of the 12 m Quad, and falls in games from other starts |
+| [`../version1/training/evaluate_getup.py`](../version1/training/evaluate_getup.py) | whether a cerebellum gets up: from lying still, and after a push |
+| [`../version1/training/evaluate_line.py`](../version1/training/evaluate_line.py) | how often a robot steps over the boundary line, with the present driver and, as an experiment, with one that treats the line as an obstacle |
 
 | recipe | what it changes |
 |---|---|
@@ -140,25 +140,23 @@ the same for the three policies compared.
 Seeds 5000 to 5539, 12000 to 12255 and 20000 to 20255 were used up by the tests of earlier versions, among them the mean `A`.
 
 ```bash
-python training/evaluate_crossings.py choose    --policy POLICY --out CROSSINGS.json                     # seeds 100 to 131
-python training/evaluate_crossings.py crossings --policy POLICY --out CROSSINGS.json --first 60000 --count 200
-python training/evaluate_getup.py --policy POLICY --out GETUP.json --first 61000 --count 256
-python training/evaluate_line.py play --policy POLICY --doors DOORS.json --out PRESENT.json --first 62000 --count 256
-python training/evaluate_line.py play --policy POLICY --doors DOORS.json --out CHANGED.json --first 62000 --count 256 \
+python version1/training/evaluate_crossings.py choose    --policy POLICY --out CROSSINGS.json                     # seeds 100 to 131
+python version1/training/evaluate_crossings.py crossings --policy POLICY --out CROSSINGS.json --first 60000 --count 200
+python version1/training/evaluate_getup.py --policy POLICY --out GETUP.json --first 61000 --count 256
+python version1/training/evaluate_line.py play --policy POLICY --doors DOORS.json --out PRESENT.json --first 62000 --count 256
+python version1/training/evaluate_line.py play --policy POLICY --doors DOORS.json --out CHANGED.json --first 62000 --count 256 \
     --driver changed --starts PRESENT.json
-python training/evaluate_line.py report PRESENT.json CHANGED.json
+python version1/training/evaluate_line.py report PRESENT.json CHANGED.json
 ```
 
-For the line test, `DOORS.json` is `data/wct_platforms/quad12/doors.json` for `wct_platforms` and for the new policy, and
-`data/wct_moves_robust_s2/quad12/doors.json` for the default. The changed driver exists only inside `evaluate_line.py`; the driver in
-`humanoid/` is as before. The policy has no input that shows the line, so this training does not teach it to stay inside. The
+These tests were made in version 1 of the game and run with its code. For the line test, `DOORS.json` is `version1/data/wct_platforms/quad12/doors.json` for `wct_platforms` and for the new policy, and
+`version1/data/wct_moves_robust_s2/quad12/doors.json` for the default. The changed driver exists only inside `evaluate_line.py`. The policy has no input that shows the line, so this training does not teach it to stay inside. The
 numbers are in the [model card](../policies/wct_platforms_getup/MODEL_CARD.md).
 
 ## Before a policy plays
 
-A trained policy may play only after it is measured in the arena, with the commands of
-[`../LEADERBOARD.md`](../LEADERBOARD.md#enter-a-cerebellum): its moves, its proven crossings, and 64 games of the fixed
-rules without and with walls. Its falls must be rare, or the games between brains measure the controller instead of the
+A trained policy may play only after it is measured, with the commands of
+[`../CONTRIBUTING.md`](../CONTRIBUTING.md#enter-a-cerebellum): how it answers its commands, its moves and its proven crossings. Its falls must be rare, or the games between brains measure the controller instead of the
 players. The numbers of the policies are in their model cards: [`policy/`](../policy/MODEL_CARD.md),
 [`policies/wct_walls_clean_s4/`](../policies/wct_walls_clean_s4/MODEL_CARD.md), [`policies/wct_platforms/`](../policies/wct_platforms/MODEL_CARD.md),
 [`policies/wct_platforms_getup/`](../policies/wct_platforms_getup/MODEL_CARD.md).

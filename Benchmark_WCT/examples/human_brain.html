@@ -139,7 +139,7 @@ dialog h2 { font-size: 26px; font-weight: 740; font-stretch: 114%; } dialog p { 
     <p class="wrong" id="wrong" role="alert"></p>
     <div class="row"><button class="btn main" type="submit" id="first"></button><button class="btn" type="button" id="second"></button></div>
   </form>
-  <p class="small" id="small"></p><p class="small" id="unfit" hidden>Games recorded on this computer cannot be checked by others: that takes x86-64 Linux without AVX-512. Practise here, and play the 16 that count on such a machine (<a href="https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/main/Benchmark_WCT/CONTRIBUTING.md#set-up">how to set one up</a>).</p>
+  <p class="small" id="small"></p><p class="small" id="unfit" hidden>Games recorded on this computer cannot be checked by others: that takes x86-64 Linux without AVX-512. Practise here, and play the 32 that count on such a machine (<a href="https://github.com/Frank-ZY-Dou/Dynamics-Modeling/blob/main/Benchmark_WCT/CONTRIBUTING.md#set-up">how to set one up</a>).</p>
 </section>
 
 <main id="game" hidden>
@@ -165,7 +165,7 @@ dialog h2 { font-size: 26px; font-weight: 740; font-stretch: 114%; } dialog p { 
 <section class="sheet" id="end" hidden>
   <h1 id="endhead" tabindex="-1"></h1><p class="score" id="score"></p>
   <div class="two"><div><h2 class="chaser">As chaser</h2><p><b id="chase"></b>to catch it, on average (30 s if it got away)</p></div><div><h2 class="evader">As evader</h2><p><b id="free"></b>free, on average</p></div></div>
-  <p class="boardhead" id="boardhead" hidden>Seconds free longer than the fixed rules, over the same 16 games</p>
+  <p class="boardhead" id="boardhead" hidden>Seconds free longer than the fixed rules, over the same exam</p>
   <ol class="board" id="board"></ol>
   <p class="small" id="next"></p><pre id="commands" hidden></pre>
   <div class="row"><button class="btn main" type="button" id="again" hidden>Play again</button></div>
@@ -176,7 +176,7 @@ dialog h2 { font-size: 26px; font-weight: 740; font-stretch: 114%; } dialog p { 
   <h2 id="howhead">How to play</h2>
   <p><b>Point at the floor.</b> Your robot goes there and finds the way round the structures by itself. Hold and drag to lead it along.</p>
   <p><b>Dots are floor it can walk to.</b> Shaded places are out of reach. A point too close to a structure moves to the nearest place with room.</p>
-  <p><b>A chase lasts 30 seconds.</b> Any touch ends it, and a robot that falls has lost.</p>
+  <p><b>A chase lasts 30 seconds.</b> Any touch ends it. A robot that falls, or runs over the line round the floor, has lost.</p>
   <p><b>Take your time.</b> The world waits while you pause.</p>
   <p><kbd>space</kbd> pause &ensp; <kbd>S</kbd> stand still &ensp; <kbd>arrows</kbd> move the point &ensp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> speed</p>
   <form method="dialog"><button class="btn main">Got it</button></form>
@@ -364,7 +364,7 @@ const secs = v => v.toFixed(1) + " s", signed = v => (v > 0 ? "+" : v < 0 ? "−
 const good = r => r.role === "chaser" ? r.free < 30 : r.free >= 30;
 function outcome(r) {
   const mine = r.role === "chaser", t = secs(r.seconds);
-  return {tag: mine ? "Caught it after " + t : "Caught after " + t, evaded: mine ? "It got away" : "You got away", "chaser fell": mine ? "Your robot fell after " + t : "The chaser fell: you got away", "evader fell": mine ? "It fell after " + t + ". You win this one" : "Your robot fell after " + t}[r.how] || r.how;
+  return {tag: mine ? "Caught it after " + t : "Caught after " + t, evaded: mine ? "It got away" : "You got away", "chaser fell": mine ? "Your robot fell after " + t : "The chaser fell: you got away", "evader fell": mine ? "It fell after " + t + ". You win this one" : "Your robot fell after " + t, "chaser out": mine ? "Your robot ran over the line after " + t : "The chaser ran over the line: you got away", "evader out": mine ? "It ran over the line after " + t + ". You win this one" : "Your robot ran over the line after " + t}[r.how] || r.how;
 }
 function words() {
   const page = PHASE[now.phase], shown = ["welcome", "game", "end"].find(id => !$(id).hidden);
@@ -388,18 +388,18 @@ function words() {
 function welcome() {
   const between = now.phase === "ready", first = $("first"), second = $("second");
   $("naming").hidden = !LIVE || between; if (LIVE && now.name && !$("name").value) $("name").value = now.name; second.hidden = !LIVE || !now.practice; $("unfit").hidden = !LIVE || now.recordable !== false;
-  text("lead", between ? `The next ${now.exam} games count. Every language model gets the same starts, each once as chaser and once as evader.` : LIVE ? "Point at the floor and your robot goes there. You play the same games as every language model, against the same opponent: the benchmark’s fixed rules." : "Point at the floor and your robot goes there. Four short chases against the benchmark’s fixed rules.");
+  text("lead", between ? `The next ${now.exam} games count. Every brain takes the same exam: 16 starts, each once as chaser and once as evader.` : LIVE ? "Point at the floor and your robot goes there. You play the same games as every language model, against the same opponent: the benchmark’s fixed rules." : "Point at the floor and your robot goes there. Four short chases against the benchmark’s fixed rules.");
   text("first", LIVE && now.practice && !between ? "Practise first" : LIVE ? `Start the ${now.exam} games` : "Play"); text("second", between ? "Practise once more" : `Go straight to the ${now.exam} games`); first.value = between || !now.practice ? "exam" : "practice"; second.value = between ? "practice" : "exam";
-  text("small", LIVE ? "About half an hour, with as many pauses as you like. Keep the program running until the last game: a run cannot be continued later, and the first complete one is your entry." : "This is a demonstration: the real arena and the real controls, but a simple model of motion in place of the physics simulation. Nothing here counts for the leaderboard.");
+  text("small", LIVE ? "Well under an hour, with as many pauses as you like. If the program ends before the last game, start it again with --resume: the exam goes on where it was. The first complete one is your entry." : "This is a demonstration: the real arena and the real controls, but a simple model of motion in place of the physics simulation. Nothing here counts for the leaderboard.");
 }
 function finish() {
-  if (now.phase === "failed") { text("endhead", "The game stopped"); text("score", now.results.length ? `${now.results.length} of ${now.games} games were played, and the run cannot be continued. Move its folder aside, keep it, start again, and mention it when you send in your games.` : "Start the program again. This is what the benchmark said:"); $("next").textContent = "This is what the benchmark said:"; $("next").hidden = !now.results.length; $("end").querySelector(".two").hidden = true; $("commands").hidden = false; return text("commands", now.error || "") }
+  if (now.phase === "failed") { text("endhead", "The game stopped"); text("score", now.results.length ? `${now.results.length} of ${now.games} games were played. Start the program again with your --name and --resume, and the exam goes on where it was.` : "Start the program again. This is what the benchmark said:"); $("next").textContent = "This is what the benchmark said:"; $("next").hidden = !now.results.length; $("end").querySelector(".two").hidden = true; $("commands").hidden = false; return text("commands", now.error || "") }
   const s = now.summary, m = s.margin, row = $("board"); text("endhead", LIVE ? `All ${now.games} played` : "That’s it"); text("chase", secs(s.chase)); text("free", secs(s.free));
   text("score", m === 0 ? "On average you stayed free as long as your opponent did." : `On average you stayed free ${Math.abs(m).toFixed(1)} s ${m > 0 ? "longer than your opponent" : "less than your opponent"} did.`);
   row.replaceChildren(...(s.others.length ? [...s.others.map(o => [o[0], o[2]]), [now.name + " (you)", m, 1]].sort((a, b) => b[1] - a[1]).map(([name, v, you]) => { const li = document.createElement("li"), b = document.createElement("b"); li.className = you ? "you" : ""; li.append(name, b); b.textContent = signed(v); return li }) : []));
   $("again").hidden = LIVE; $("commands").hidden = !LIVE; speak($("score").textContent);
   $("boardhead").hidden = !s.others.length;
-  $("next").textContent = LIVE ? (s.others.length ? "Gaps of a few seconds may be chance. " : "") + (s.practised ? `In this session you practised from starts ${s.practised[0]} to ${s.practised[1]}: say so in the pull request. ` : "") + "Your games are in " + s.folder + ". To check and score them:" : "Those were four chases in a simplified world. To play the 16 that count, in the real simulation, set up the benchmark and run:";
+  $("next").textContent = LIVE ? (s.others.length ? "Gaps of a few seconds may be chance. " : "") + (s.practised ? `In this session you practised from starts ${s.practised[0]} to ${s.practised[1]}: say so in the pull request. ` : "") + "Your games are in " + s.folder + ". To check and score them:" : "Those were four chases in a simplified world. To play the 32 that count, in the real simulation, set up the benchmark and run:";
   if (!LIVE) $("commands").hidden = false; text("commands", LIVE ? `python benchmark/scoring.py ${s.quoted}\npython benchmark/play.py --replay ${s.quoted} --out runs/verify` : "python examples/human_brain.py");
 }
 

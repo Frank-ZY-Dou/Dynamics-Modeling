@@ -4,6 +4,11 @@ The policy only knows "walk", "run", "turn while doing so" and "stand".  What it
 measured by moves.py.  Here every move that works becomes a door: a place and a heading to start from, a place where it
 ends, and what it costs.  `ArenaMap` finds the quickest way with doors in it; `Driver` follows it and answers with one
 command at a time, the same interface a language model will use one level up: say where to go, not how.
+
+On the floor the driver looks ahead: ten times a second it works out where each command would take the robot in the next 1.6 s, and takes
+the one that brings it farthest on its way among those after which it can still stop, or turn away, before the line.  How a robot answers a
+command is measured once for every controller (motion.py): told to stand, one that runs goes on for a metre.  (Version 1 reckoned with less
+and saw corners too late: in nine chases of ten a robot left the arena.)
 """
 from __future__ import annotations
 
@@ -16,25 +21,21 @@ from pathlib import Path
 import numpy as np
 
 import svm
+from motion import AGES, AHEAD, COMMANDS, LAGS, SAVING, STEPS, TICK, Motion, State, moved
 from terrain import FloorMap
 
 PACE = 2.0                       # metres per second that turn seconds into metres of running
 SURE = 0.75                      # least measured success of a move that is used
-PROVEN, FALLS = 0.90, 0.05       # of the driver's own trials of a door (doors.py): least success, most falls
+PROVEN, FALLS, TRIALS = 0.90, 0.05, 24     # of the driver's own trials of a door (doors.py): least success, most falls, and how many it takes
 LOOK_AHEAD = 0.9                 # metres on a lane
 ALIGNED, OFF_LANE = 0.26, 0.30   # radians and metres within which a move may start
-# How the released policy moves, measured on the 38,000 upright frames of job 2272929: a walking turn turns at about
-# 0.95 rad/s at any pace, so its radius grows with the pace (0.1 m standing, 0.7 m at 0.7 m/s, 1 m at 0.9 m/s), and a
-# robot told to stand slides on for about 0.4 s of its speed.  Seven falls of nine in that job came from a robot that
-# slid past a goal near the 1.1 m frontline board and then turned round on a wide arc into it.
-TURN_RATE = 0.95                 # radians per second of a walking turn
-WALK_PACE = 0.8                  # metres per second that a walking robot settles at, in about half a second
-BRAKE = 0.40                     # seconds of its speed that a robot slides after it is told to stand
+# Seven falls of nine in job 2272929 came from a robot that slid past a goal near the 1.1 m frontline board and then turned round on a wide
+# arc into it: near a wall the driver brakes early and does not turn round for a goal just behind the robot.
+BRAKE = 0.40                     # seconds of its speed that a robot slides after it is told to stand, at a walk
 ARRIVE, STAY = 0.30, 0.55        # metres: a robot stops this near its goal; near a wall it does not turn round for
                                  # a goal behind it within STAY
 NEAR_WALL = 0.9                  # metres: a goal with less room than this is near a wall
-CLEAR = 0.35                     # metres of room that the arc of a turn keeps, or what the robot has, if less
-TURNING = (svm.WALK + svm.LEFT_90, svm.WALK + svm.RIGHT_90)
+CLOSE = 1.5                      # metres: from here on a robot goes straight for the other one, if nothing stands between them
 SPOT_LEFT, SPOT_RIGHT = 12, 13   # turns on the spot: only in our own policies (training/make_clips.py --moves)
 # A policy that turns on the spot turns on the Starter Plate too, and then went off its corner on a slant, close to the
 # Frontline: nine chasers of 64 stumbled into it there (job 2273958).  Straight off the west or east edge it walks down
@@ -46,9 +47,27 @@ SPOT_LEFT, SPOT_RIGHT = 12, 13   # turns on the spot: only in our own policies (
 AT_MARK, OFF_MARK = 0.08, 0.38   # metres from the run-up point: near enough to stop; too far to start from
 TRUE = 0.10                      # radians off the heading at which the run-up may start
 SETTLE = 12                      # control steps of standing, square, before it
-LINE_UP = 500                    # control steps after which a door is given up
-STANDS = 0.78                    # metres: the pelvis of a robot that stands, above what it stands on
+LINE_UP, CROSS = 400, 300        # control steps after which a door is given up: before the robot has set out, and before it is over the board; from there on it has as
+                                 # long again to come down on the other side, for on foot there is no other way off a board
+HOLD = 2.0                       # seconds by which a crossing must be quicker than the way round to be begun: in the middle of it a robot cannot follow what the other one
+                                 # does.  Without it, chasers that crossed (7 chases of 96) needed 6 s longer than the same ones on foot
+STANDS, ABOVE = 0.78, 0.4        # metres: the pelvis of a robot that stands, above what it stands on; that it must have been above a board it crossed
 DOWN, SQUARE = 0.35, 0.20        # metres past the edge; radians off the heading within which it may walk off
+
+
+# ---- looking ahead
+MOVING = tuple(c for c in COMMANDS if c != svm.STAND)
+SOON = 3                         # ticks for which a command is held to be given when it is asked whether the robot can still save itself afterwards: it
+                                 # looks again after one, but a robot that has begun to walk out is not stopped by the next command
+KEEP, CARE = 0.10, 1.0           # metres that hips keep to the line wherever a command takes them; and how much of what a robot that saves itself
+                                 # may go too far (Motion.stops, measured for every controller) is kept besides
+STAY_WITH = 0.04                 # metres by which another way to save itself must be better: a robot that changes its mind does neither
+AT_REST, SLIP = 0.2, 0.02        # metres per second: one that stands nearer to the line than it should may do what takes it no nearer than this many metres
+ROOM, LATE = 0.24, 0.15          # metres that hips keep to structures there, or what the robot has, if less; seconds for which it may go on as it goes and
+                                 # still touch none: one that turns at a run turns later than foretold, and what it brushes at two metres a second makes it fall
+TURN_COST = 1.3                  # metres of way that a radian off the way at the end of the look ahead counts for
+SWITCH = 0.12                    # metres of way for which another command is not worth it
+FAR_STOP = 2.0                   # metres from its goal at which a robot may have to be told to stand
 
 
 @dataclass(frozen=True)
@@ -63,7 +82,8 @@ class Door:
     heading: tuple
     end: tuple
     top: float
-    cost: float
+    cost: float                      # metres of way for which it counts
+    seconds: float | None = None     # what it takes, as it was measured
 
     def at(self, distance):
         """The point of the lane `distance` metres before the edge."""
@@ -75,13 +95,24 @@ class Door:
         return -(dx * self.heading[0] + dy * self.heading[1]), dy * self.heading[0] - dx * self.heading[1]
 
 
+def over(part, x, y, z):
+    """Whether hips at (x, y, z) are over a board, (low corner, high corner), as those of a robot that crosses it, and not beside it."""
+    low, high = part
+    return low[0] <= x <= high[0] and low[1] <= y <= high[1] and z > high[2] + ABOVE
+
+
+def proven(d):
+    """Whether a door of doors.json was taken well enough: often enough, and with hardly a fall or a robot that ran off."""
+    return d["trials"] >= TRIALS and d["over"] / d["trials"] >= PROVEN and (d["fell"] + d.get("out", 0)) / d["trials"] <= FALLS
+
+
 def proven_doors(path, parts):
     """The doors that the driver itself took well enough in doors.py."""
     out = []
     for d in json.loads(Path(path).read_text())["doors"]:
-        if d["over"] / d["trials"] >= PROVEN and d["fell"] / d["trials"] <= FALLS:
+        if proven(d):
             out.append(Door("over", d["platform"], d["side"], d["gait"], d["run_up"], tuple(d["edge"]), tuple(d["heading"]),
-                            tuple(d["end"]), d["top"], d["seconds"] * PACE * d["trials"] / d["over"]))
+                            tuple(d["end"]), d["top"], PACE * (d["seconds"] * d["trials"] / d["over"] + HOLD), d["seconds"]))
     return out
 
 
@@ -119,12 +150,14 @@ class ArenaMap(FloorMap):
 
     def __init__(self, parts, doors=(), **options):
         super().__init__(parts, **options)
+        self.parts = parts
         self.steps_down = [(low, high) for low, high in parts.values() if 0.2 < high[2] < 0.45 and high[2] - low[2] < 0.03
                            and min(high[:2] - low[:2]) > 0.6]                                  # the Starter Plate
         self.doors = [d for d in doors if d.move == "over" and self._usable(d)]
         self.ups = [d for d in doors if d.move == "up" and self._usable(d, lands=False)]
         self.starts = [self.index(*d.at(d.run_up)) for d in self.doors]
         self.ends = [self.index(*d.end) for d in self.doors]
+        self._ways, self._fields = None, {}                             # the steps from every cell; the last fields of `reach`
 
     def _usable(self, door, lands=True):
         """Both ends of a door must lie on free floor."""
@@ -156,56 +189,79 @@ class ArenaMap(FloorMap):
         return None if best is None else best[1:]
 
     def reach(self, x, y, towards=False, shut=()):
-        """Cost of the quickest way from (x, y) to every free cell, or with `towards` from every cell to (x, y).
+        """Cost of the quickest way from (x, y) to every free cell, or with `towards` from every cell to (x, y): to be read, not
+        written, for the last fields are kept.  shut: indices of doors that may not be used."""
+        start, shut = self.index(x, y), frozenset(shut)
+        key = start, towards, shut
+        if key not in self._fields:
+            if len(self._fields) >= 48:
+                self._fields.pop(next(iter(self._fields)))
+            self._fields[key] = self._search(start, towards, shut)
+        return self._fields[key]
 
-        shut: indices of doors that may not be used."""
-        cost = np.full((self.size, self.size), np.inf)
-        start = self.index(x, y)
-        cost[start] = 0.0
-        jumps = {}
+    def _steps(self):
+        """For every cell, numbered row by row, its free neighbours and what the step to each costs."""
+        free, toll, size, out = self.free, self.toll.tolist(), self.size, [()] * self.size ** 2
+        open_, steps = free.tolist(), self.steps
+        for i, j in np.argwhere(free).tolist():
+            ways = []
+            for di, dj, length in steps:
+                a, b = i + di, j + dj
+                if 0 <= a < size and 0 <= b < size and open_[a][b] and not (di and dj and not (open_[a][j] and open_[i][b])):
+                    ways.append((a * size + b, length * 0.5 * (toll[i][j] + toll[a][b])))
+            out[i * size + j] = tuple(ways)
+        return out
+
+    def _search(self, start, towards, shut):
+        """Dijkstra's search over the steps and the doors."""
+        if self._ways is None:
+            self._ways = self._steps()
+        size, ways, far, push, pop = self.size, self._ways, math.inf, heapq.heappush, heapq.heappop
+        cost, jumps = [far] * size ** 2, {}
         for k, door in enumerate(self.doors):
             if k not in shut:
-                here, there = (self.ends[k], self.starts[k]) if towards else (self.starts[k], self.ends[k])
-                jumps.setdefault(here, []).append((there, door.cost))
-        queue = [(0.0, start)]
-        free, toll, size = self.free, self.toll, self.size
+                (a, b), (c, d) = (self.ends[k], self.starts[k]) if towards else (self.starts[k], self.ends[k])
+                jumps.setdefault(a * size + b, []).append((c * size + d, door.cost))
+        begin = start[0] * size + start[1]
+        cost[begin], queue = 0.0, [(0.0, begin)]
         while queue:
-            here, (i, j) = heapq.heappop(queue)
-            if here > cost[i, j]:
+            here, cell = pop(queue)
+            if here > cost[cell]:
                 continue
-            for (a, b), price in jumps.get((i, j), ()):
-                if here + price < cost[a, b] - 1e-9:
-                    cost[a, b] = here + price
-                    heapq.heappush(queue, (cost[a, b], (a, b)))
-            for di, dj, length in self.steps:
-                a, b = i + di, j + dj
-                if not (0 <= a < size and 0 <= b < size and free[a, b]):
-                    continue
-                there = here + length * 0.5 * (toll[i, j] + toll[a, b])
-                if there < cost[a, b] - 1e-9:
-                    if di and dj and not (free[a, j] and free[i, b]):
-                        continue
-                    cost[a, b] = there
-                    heapq.heappush(queue, (there, (a, b)))
-        return cost
+            for other, price in (*jumps[cell], *ways[cell]) if cell in jumps else ways[cell]:
+                there = here + price
+                if there < cost[other] - 1e-9:
+                    cost[other] = there
+                    push(queue, (there, other))
+        out = np.array(cost).reshape(size, size)
+        out.setflags(write=False)
+        return out
 
     def way(self, cost, x, y, longest=4.0, shut=()):
         """(points, door) down a field made with `towards`: the points to the goal or to the first door, if any."""
-        cell, points, travelled = self.index(x, y), [], 0.0
+        if self._ways is None:
+            self._ways = self._steps()
+        cell, points, travelled, size = self.index(x, y), [], 0.0, self.size
         points.append(self.point(cell))
         while cost[cell] > 0.0 and np.isfinite(cost[cell]) and travelled < longest:
             for k, door in enumerate(self.doors):
                 if k not in shut and self.starts[k] == cell and cost[self.ends[k]] + door.cost <= cost[cell] + 1e-6:
                     return points, k
-            options = [(cost[cell[0] + di, cell[1] + dj], (cell[0] + di, cell[1] + dj), length)
-                       for di, dj, length in self.steps
-                       if 0 <= cell[0] + di < self.size and 0 <= cell[1] + dj < self.size]
-            value, following, length = min(options, key=lambda option: option[0])
-            if value >= cost[cell]:
+            # the step that the search took: the one after which the cost of the step and what is left come to the least
+            value, other = min((float(cost[divmod(n, size)]) + price, n) for n, price in self._ways[cell[0] * size + cell[1]])
+            following = divmod(other, size)
+            if not cost[following] < cost[cell]:
                 break
-            cell, travelled = following, travelled + length
+            travelled += self.cell * math.dist(cell, following)
+            cell = following
             points.append(self.point(cell))
         return points, None
+
+    def reachable(self, cost, x, y):
+        """The point nearest to (x, y) from which a field made with `towards` leads to its goal."""
+        cells = np.argwhere(np.isfinite(cost))
+        i, j = (x + self.half) / self.cell, (y + self.half) / self.cell
+        return self.point(tuple(int(v) for v in cells[int(np.argmin((cells[:, 0] - i) ** 2 + (cells[:, 1] - j) ** 2))]))
 
 
 def bearing(position, yaw, goal):
@@ -233,43 +289,6 @@ def steer(floor, position, yaw, goal, gait=None, slack=0.14, side=None):
     return gait
 
 
-def arc_room(floor, position, yaw, turn, speed, dt=0.1):
-    """Least room on the way of a walking turn through `turn` radians (sign: + left) by a robot now at `speed`."""
-    (x, y), heading, v, turned, least = position, yaw, speed, 0.0, math.inf
-    while turned < abs(turn):
-        v += (WALK_PACE - v) * min(1.0, dt / 0.5)
-        heading += math.copysign(TURN_RATE * dt, turn)
-        turned += TURN_RATE * dt
-        x, y = x + v * dt * math.cos(heading), y + v * dt * math.sin(heading)
-        least = min(least, floor.room_at(x, y))
-    return least
-
-
-def safer_side(floor, position, yaw, turn, speed):
-    """(side, clear): which way to make a big turn, +1 left or -1 right, and whether that way keeps clear of
-    obstacles.  The shorter way unless only the longer one keeps clear; when neither does, the one with more room."""
-    need = min(CLEAR, floor.room_at(*position) - 0.02)
-    other = turn - math.copysign(2 * math.pi, turn)
-    near, far = arc_room(floor, position, yaw, turn, speed), arc_room(floor, position, yaw, other, speed)
-    short, long_way = (1 if turn > 0 else -1), (1 if other > 0 else -1)
-    if near >= need:
-        return short, True
-    if far >= need:
-        return long_way, True
-    return (short if near >= far else long_way), False
-
-
-def slides_clear(floor, position, yaw, speed):
-    """Whether a robot told to stand now slides to a stop clear of obstacles and of bars on the floor (job 2272962:
-    four robots told to stand at walking pace slid onto the foot of the west frontline brace and fell there)."""
-    reach = BRAKE * speed
-    for share in (0.5, 1.0):
-        x, y = position[0] + share * reach * math.cos(yaw), position[1] + share * reach * math.sin(yaw)
-        if floor.room_at(x, y) < CLEAR or floor.bar_at(x, y) < CLEAR:
-            return False
-    return True
-
-
 def way_out(floor, x, y, yaw):
     """The command that takes a stuck robot away from what it stands at (measured in job 2272672)."""
     side = floor.side_of_obstacle(x, y, yaw)
@@ -280,101 +299,225 @@ def way_out(floor, x, y, yaw):
 class Driver:
     """Takes one robot to a goal.  Call `command` at every control step; it thinks again when it has to."""
     floor: ArenaMap
-    every: int = 10                                   # control steps between two looks at the way: 5 Hz
+    line: tuple                                       # (east-west, south-north): metres from the middle to the line
+    motion: Motion                                    # how this robot answers its commands (motion.py)
+    every: int = 5                                    # control steps between two looks ahead: 10 Hz
     door: int | None = None
     phase: str = "floor"                              # floor, get down, line up, cross, get away
     until: int = 0
     last: int = svm.STAND
     still: int = 0
     banned: dict = data_field(default_factory=dict)   # door index -> step from which it may be used again
-    gait: int | None = None                           # svm.WALK to never run on the floor; None lets steer choose
+    gait: int | None = None                           # svm.WALK to never run on the floor; None lets the driver choose
+    after: tuple | None = None                        # (x, y) of the other robot if it goes for that one: then it does not brake near a wall,
+                                                      # and with nothing between them it goes straight for it
     log: list = data_field(default_factory=list)
-    side: int | None = None                           # the way a big turn under way goes: +1 left, -1 right
     spot_turns: bool = False                          # the policy turns on the spot (SPOT_LEFT, SPOT_RIGHT)
-    held: dict = data_field(default_factory=lambda: {"stay": 0, "brake": 0, "slow": 0})  # control steps held standing
+    held: dict = data_field(default_factory=lambda: {"stay": 0, "brake": 0, "slow": 0, "line": 0})  # looks at which it was told to stand, and why
     off: tuple | None = None                          # (heading, edge) of the way down from a low deck
     marked: bool = False                              # at the run-up point of the door: stopping, squaring, settling
     ready: int = 0                                    # control steps it has stood square there
     began: int = 0                                    # step at which the lining up began
+    above: bool = False                               # it has been over the board that it crosses, and not beside it
+    stuck_at: tuple = (0.0, 0.0)
+    insist: bool = False                              # it does not give up a door because the way has changed: for measuring one (doors.py)
+    trail: list = data_field(default_factory=list)    # (x, y, heading) of the last control steps, as many as the motion model looks back, and one more
+    given: list = data_field(default_factory=list)    # the commands of the same steps
 
-    def command(self, step, pose, speed, goal, cost=None):
-        """The command for this control step.  `cost` is a field towards the goal, if the caller has one."""
+    def command(self, step, pose, velocity, goal, news=False):
+        """The command for this control step.  velocity: over the floor, (east, north) metres per second.  goal: a point of the floor, or None
+        to stand.  news: whether the goal, or the wish to stand, is new since the last step."""
         x, y, z, yaw, upright = (float(v) for v in pose)
+        speed = float(svm.hypot(*velocity))
+        self.trail = [*self.trail[-LAGS * STEPS:], (x, y, yaw)]
+        self.last = self._command(step, x, y, z, yaw, upright, speed, goal, news)
+        self.given = [*self.given[-LAGS * STEPS:], self.last]
+        return self.last
+
+    def _command(self, step, x, y, z, yaw, upright, speed, goal, news):
+        if goal is None:
+            if not self.on_top(z, upright):
+                self.still = 0
+                return svm.STAND if self.phase != "floor" or speed < 0.3 else self._stand()
+            goal = self.floor.point(self.floor.index(x, y))                  # nobody rests on a structure: on over it, or down to the floor
         moving = self.last not in (svm.STAND, SPOT_LEFT, SPOT_RIGHT)       # a turn on the spot is meant to stay put
         self.still = self.still + 1 if moving and speed < 0.15 else 0
         if self.phase == "get away":
-            if step < self.until:
+            if step < self.until and math.dist((x, y), self.stuck_at) < 0.6 and self._safe(self.last):
                 return self.last
             self.phase = "floor"
         if self.still >= 40 and self.phase != "cross" or self.still >= 100:
             if self.door is not None:
                 self.banned[self.door] = step + 500
             self._note(step, "stuck", (x, y))
-            self.phase, self.door, self.still, self.until = "get away", None, 0, step + 75
-            self.last = way_out(self.floor, x, y, yaw)
-            return self.last
+            self.phase, self.door, self.above, self.still, self.until, self.stuck_at = "get away", None, False, 0, step + 75, (x, y)
+            away = way_out(self.floor, x, y, yaw)
+            if self._safe(away):
+                return away
+            self.phase = "floor"
         if self.phase == "cross":
             return self._cross(step, x, y, z, upright)
         if self.phase == "get down":
             return self._get_down(step, x, y, z, yaw, speed)
+        if self.phase == "line up" and not self.insist and (news or step % 10 == 0) and not self._wanted(step, (x, y), goal):
+            self.phase, self.door, self.marked = "floor", None, False                 # the way does not lead over it any more
         if self.phase == "line up" and self.spot_turns:
             return self._take_mark(step, (x, y), yaw, speed)
         if self.spot_turns and self.phase == "floor" and self.floor.deck_under(x, y, z) is not None \
                 and math.dist((x, y), goal) > ARRIVE:
-            cost = cost if cost is not None else self.floor.reach(*goal, towards=True)
+            cost = self.floor.reach(*goal, towards=True)
             self.off = self.floor.way_down(self.floor.deck_under(x, y, z), x, y, yaw, cost)
             if self.off is not None:
-                self.phase, self.until, self.side = "get down", step + 400, None
+                self.phase, self.until = "get down", step + 400
                 self._note(step, "down", round(math.degrees(self.off[0])))
                 return self._get_down(step, x, y, z, yaw, speed)
-        if step % self.every == 0 or self.last == svm.STAND:
-            self.last = self._think(step, (x, y), yaw, goal, cost, speed)
+        if news or step % self.every == 0:
+            return self._think(step, (x, y), yaw, goal, speed)
         return self.last
 
-    def _think(self, step, here, yaw, goal, cost, speed=0.0):
+    def on_top(self, z, upright):
+        """Whether the robot is on a structure: in the middle of a crossing, or standing on something."""
+        return self.phase in ("cross", "get down") or z > STANDS + 0.2 and upright > 0.5
+
+    def _now(self, robots=1):
+        """What the motion model needs to know of this moment, once for each of some robots that set out from here."""
+        while len(self.trail) < LAGS * STEPS + 1:                    # before the first tick it stood
+            self.trail.insert(0, self.trail[0])
+        given = [svm.STAND] * (LAGS * STEPS + 1 - len(self.given)) + self.given
+        past = [moved(self.trail[-1 - (k + 1) * STEPS], self.trail[-1 - k * STEPS]) for k in range(LAGS)]
+        return State.of(self.trail[-1], past, [self.motion.number[given[-1 - k * STEPS]] for k in range(AGES - 1)], robots)
+
+    # ---- on the floor
+    def _think(self, step, here, yaw, goal, speed):
         shut = {k for k, when in self.banned.items() if when > step}
         if self.phase == "line up":
             return self._line_up(step, here, yaw)
+        floor = self.floor
+        if self.after is not None and math.dist(here, self.after) < CLOSE and floor.open_to(here, self.after):
+            return self._ahead(here, yaw, speed, target=self.after)          # it has the other one before it
         distance = math.dist(here, goal)
         if distance < ARRIVE:
-            self.side = None
-            return svm.STAND
-        near_wall = self.floor.room_at(*goal) < NEAR_WALL
-        if near_wall and self.last == svm.STAND and distance < STAY and abs(bearing(here, yaw, goal)) > 0.65:
-            self.held["stay"] += 1                   # turning round near a wall for so little is what makes it fall
-            return svm.STAND
-        if near_wall and distance < ARRIVE + BRAKE * speed:
-            self.held["brake"] += 1                  # it would slide past the goal, towards the wall
-            return svm.STAND
-        if cost is None:
-            cost = self.floor.reach(*goal, towards=True, shut=shut)
-        points, door = self.floor.way(cost, *here, shut=shut)
+            return self._stand()
+        if self.after is None:
+            if self.last == svm.STAND and distance < STAY and abs(bearing(here, yaw, goal)) > 0.65 and floor.room_at(*goal) < NEAR_WALL:
+                self.held["stay"] += 1               # turning round near a wall for so little is what makes it fall
+                return svm.STAND
+            if distance < FAR_STOP and math.dist(self._stops_at(), goal) < ARRIVE:
+                self.held["brake"] += 1              # told to stand now, it comes to rest at its goal
+                return self._stand()
+        cost = floor.reach(*goal, towards=True, shut=shut)
+        if not math.isfinite(cost[floor.index(*here)]):                       # no way there: as near as there is one
+            goal = floor.reachable(floor.reach(*here, shut=shut), *goal)
+            cost = floor.reach(*goal, towards=True, shut=shut)
+            if math.dist(here, goal) < ARRIVE:
+                return self._stand()
+        points, door = floor.way(cost, *here, shut=shut)
         if door is not None and math.dist(here, points[-1]) < 1.2:
             self.phase, self.door, self.marked, self.ready, self.began = "line up", door, False, 0, step
-            self._note(step, "door", self.floor.doors[door].platform + " " + self.floor.doors[door].side)
+            self._note(step, "door", floor.doors[door].platform + " " + floor.doors[door].side)
             return self._take_mark(step, here, yaw, speed) if self.spot_turns else self._line_up(step, here, yaw)
-        best = goal
-        if len(points) >= 3 or door is not None:
-            best = points[min(1, len(points) - 1)]
-            for point in points[1:]:
-                if math.dist(points[0], point) > 2.5 or not self.floor.sees(points[0], point):
-                    break
-                best = point
-        turn = bearing(here, yaw, best)
-        if abs(turn) <= 0.65:
-            self.side = None
-        elif self.last in (SPOT_LEFT, SPOT_RIGHT):
-            return self.last                         # a turn on the spot goes on until the way lies ahead
-        elif self.side is None or self.last not in TURNING:
-            side, clear = safer_side(self.floor, here, yaw, turn, speed)
-            if not clear and speed > 0.3 and slides_clear(self.floor, here, yaw, speed):
-                self.held["slow"] += 1               # neither way round keeps clear at this pace: stand, then turn
-                return svm.STAND
-            if not clear and self.spot_turns and speed <= 0.3:
-                self.side = None
-                return SPOT_LEFT if turn > 0 else SPOT_RIGHT
-            self.side = side
-        return steer(self.floor, here, yaw, best, gait=self.gait, side=self.side)
+        return self._ahead(here, yaw, speed, cost=cost, points=points, goal=goal)
+
+    def _inside(self, x, y):
+        """Metres by which places are inside the line, less what hips keep to it."""
+        return np.minimum(self.line[0] - np.abs(x), self.line[1] - np.abs(y)) - KEEP
+
+    def _saved(self, state):
+        """By how many metres each of some robots stays inside the line if from now on it saves itself as well as it can: stands, or turns away."""
+        n, ways = len(state.x), len(SAVING)
+        rest, more = np.repeat(self.motion.stops, n, axis=0).T
+        a, b, *_ = self.motion.roll(state.times(ways), np.repeat([self.motion.number[c] for c in SAVING], n), AHEAD)
+        middle = state.heading - 0.5 * TICK * state.past[:, 2]                 # the heading halfway through the last tick, in which its way is given
+        cos, sin, ahead, left = np.cos(middle), np.sin(middle), state.past[:, 0], state.past[:, 1]
+        east, north = np.tile(ahead * cos - left * sin, ways), np.tile(ahead * sin + left * cos, ways)
+        # each side of the arena with the margin of the speed at which the robot moves towards it
+        sides = ((a, self.line[0], east), (-a, self.line[0], -east), (b, self.line[1], north), (-b, self.line[1], -north))
+        kept = [line - at.max(axis=1) - KEEP - CARE * (rest + more * np.maximum(out, 0.0)) for at, line, out in sides]
+        return np.minimum.reduce(kept).reshape(ways, n).max(axis=0)
+
+    def _safety(self, commands):
+        """Metres by which a robot stays inside the line if it gets each of some commands now, and saves itself as soon as another one can act."""
+        x, y, _ = self.trail[-1]
+        if min(self.line[0] - abs(x), self.line[1] - abs(y)) > 4.0:
+            return np.full(len(commands), 4.0)
+        now = self._now(len(commands))
+        a, b, _, then = self.motion.roll(now, np.array([self.motion.number[c] for c in commands]), SOON)
+        return np.minimum(self._inside(a, b).min(axis=1), self._saved(then))
+
+    def _safe(self, command):
+        return float(self._safety([command])[0]) >= 0.0
+
+    def _stand(self):
+        """To stand, unless that is not how the robot is best kept inside the line."""
+        safe = self._safety(SAVING)
+        if safe[0] >= 0.0:
+            return SAVING[0]
+        self.held["line"] += 1
+        worth = safe + STAY_WITH * np.array([c == self.last for c in SAVING])
+        return SAVING[int(np.argmax(np.where((safe >= 0.0) | (safe.max() < 0.0), worth, -np.inf)))]      # if one keeps it inside, one of those that do
+
+    def _stops_at(self):
+        """Where the robot comes to rest if it is told to stand now."""
+        a, b, *_ = self.motion.roll(self._now(), np.array([self.motion.number[svm.STAND]]), AHEAD)
+        return float(a[0, -1]), float(b[0, -1])
+
+    def _ahead(self, here, yaw, speed, cost=None, points=None, goal=None, target=None):
+        """The command that takes the robot farthest on its way: to `target`, a point it can go straight to, or down the field `cost`."""
+        floor, number = self.floor, self.motion.number
+        moving = [c for c in MOVING if self.spot_turns or c not in (SPOT_LEFT, SPOT_RIGHT)]
+        if self.gait == svm.WALK or floor.crosses_bar(here, (here[0] + 1.5 * math.cos(yaw), here[1] + 1.5 * math.sin(yaw))):
+            moving = [c for c in moving if not svm.RUN <= c < svm.ROLL]
+        now, row = self._now(len(moving)), np.arange(len(moving))
+        x, y, heading, _ = self.motion.roll(now, np.array([number[c] for c in moving]), AHEAD)
+        cells = lambda x, y: (np.clip(np.rint((x + floor.half) / floor.cell).astype(int), 0, floor.size - 1), np.clip(np.rint((y + floor.half) / floor.cell).astype(int), 0, floor.size - 1))
+        i, j = cells(x, y)
+        go = lambda at, start: np.diff(at, axis=1, prepend=start) / TICK             # metres a second over the last tick
+        late = floor.gear[cells(x + LATE * go(x, here[0]), y + LATE * go(y, here[1]))]
+        least = min(ROOM, float(floor.gear[floor._cell(*here)]) - 0.03)
+        if target is not None:
+            least = min(least, float(floor.gear[floor._cell(*target)]) - 0.10)
+        # how long each command does no harm, and what the robot has gained by then
+        fine = np.logical_and.accumulate((self._inside(x, y) >= 0.0) & (np.minimum(floor.gear[i, j], late) >= least), axis=1)
+        good = np.maximum(fine.sum(axis=1) - 1, 0)
+        a, b, h = x[row, good], y[row, good], heading[row, good]
+        if target is not None:
+            # at every tick, for it will not run past, nor turn on: the best moment counts, of those in which the command has begun to act
+            ticks, left = np.arange(AHEAD), np.hypot(x - target[0], y - target[1])
+            turn = np.arctan2(target[1] - y, target[0] - x) - heading
+            off = np.where(left < 0.5, 0.0, np.abs(np.arctan2(np.sin(turn), np.cos(turn))))
+            price = left + 0.5 * TURN_COST * off + 0.4 * TICK * ticks
+            price = np.where((ticks <= good[:, None]) & (ticks >= np.minimum(good, SOON - 1)[:, None]), price, np.inf).min(axis=1)
+        else:
+            price = cost[i[row, good], j[row, good]].copy()
+            for k in np.flatnonzero(~np.isfinite(price)):                    # off the map of the free floor: from the nearest free cell on
+                cell = floor.index(a[k], b[k])
+                price[k] = cost[cell] + 5.0 * math.dist(floor.point(cell), (a[k], b[k])) if math.isfinite(cost[cell]) else 1e6
+            price += TURN_COST * np.array([self._astray(cost, a[k], b[k], h[k], goal) for k in row])
+            price += TICK * (AHEAD - 1 - good)                                   # time that it will need for another command; what stands behind a target does not matter
+        price += np.where(good < 3, 3.0, 0.0)                                    # harm at once
+        if self.last in moving:
+            price[moving.index(self.last)] -= SWITCH
+        safe = self._safety(moving) >= min(0.0, self._safety([svm.STAND])[0] - SLIP if speed < AT_REST else 0.0)
+        if safe.any():
+            return moving[int(np.argmin(np.where(safe, np.round(price, 9), np.inf)))]      # rounded: two that are alike are alike on every machine
+        return self._stand()
+
+    def _astray(self, cost, x, y, heading, goal):
+        """Radians between a heading at a place and the way on from there."""
+        points, _ = self.floor.way(cost, x, y, longest=0.6)
+        ahead = points[-1] if len(points) > 1 else goal
+        if math.dist((x, y), ahead) < 0.25:
+            return 0.0
+        return abs(bearing((x, y), heading, ahead))
+
+    # ---- over a structure
+    def _wanted(self, step, here, goal):
+        """Whether the way to the goal still leads over the door that the robot is lining up for."""
+        shut = {k for k, when in self.banned.items() if when > step}
+        cost, start = self.floor.reach(*goal, towards=True, shut=shut), self.floor.starts[self.door]
+        over = float(cost[self.floor.ends[self.door]]) + self.floor.doors[self.door].cost - PACE * HOLD           # it has begun: that it is quicker is enough
+        there = self.floor.reach(*here, shut=shut)[start]
+        return over + float(there) <= float(cost[self.floor.index(*here)]) + 0.5
 
     def _get_down(self, step, x, y, z, yaw, speed):
         """Turn on the deck until square to its edge, then walk straight off it."""
@@ -400,11 +543,11 @@ class Driver:
         to_go, aside = door.lane(*here)
         ahead = math.atan2(door.heading[1], door.heading[0]) - yaw
         ahead = math.atan2(math.sin(ahead), math.cos(ahead))
-        if to_go <= door.run_up + 0.15 and abs(ahead) < ALIGNED and abs(aside) < OFF_LANE:
-            self.phase, self.until = "cross", step + 600
+        if door.run_up - 0.5 < to_go <= door.run_up + 0.15 and abs(ahead) < ALIGNED and abs(aside) < OFF_LANE:
+            self.phase, self.until = "cross", step + CROSS
             self.last = door.gait
             return self.last
-        if to_go < 0.8 or abs(aside) > 1.5 or to_go > door.run_up + 2.5:         # too close to turn, or lost
+        if to_go < 0.8 or abs(aside) > 1.5 or to_go > door.run_up + 2.5 or step - self.began > LINE_UP:    # too close to turn, lost, or late
             self._note(step, "missed", (round(to_go, 2), round(aside, 2), round(ahead, 2)))
             self.banned[self.door] = step + 150
             self.phase, self.door = "floor", None
@@ -437,10 +580,10 @@ class Driver:
             else:
                 self.last, self.ready = svm.STAND, self.ready + 1
                 if self.ready > SETTLE and speed < 0.15:
-                    self.phase, self.until, self.marked = "cross", step + 600, False
+                    self.phase, self.until, self.marked = "cross", step + CROSS, False
                     self.last = door.gait
             return self.last
-        if step % self.every == 0 or self.last == svm.STAND:
+        if step % 10 == 0 or self.last == svm.STAND:
             turn = bearing(here, yaw, mark)
             if abs(turn) > (0.25 if self.last in (SPOT_LEFT, SPOT_RIGHT) else 0.65):
                 self.last = SPOT_LEFT if turn > 0 else SPOT_RIGHT
@@ -452,13 +595,15 @@ class Driver:
         door = self.floor.doors[self.door]
         along = (x - door.edge[0]) * door.heading[0] + (y - door.edge[1]) * door.heading[1]
         length = math.dist(door.edge, door.end) - 0.2
+        self.above = self.above or over(self.floor.parts[door.platform], x, y, z)
         if along > length and z < 1.0 and upright > 0.75:
-            self._note(step, "over", door.platform + " " + door.side)
-            self.phase, self.door = "floor", None
+            self._note(step, *(("over", door.platform + " " + door.side) if self.above else ("missed", (round(x, 2), round(y, 2)))))
+            self.phase, self.door, self.above = "floor", None, False
             self.last = svm.WALK
-        elif step > self.until:
+        elif step > self.until + CROSS * self.above:
+            self._note(step, "missed", (round(x, 2), round(y, 2)))
             self.banned[self.door] = step + 500
-            self.phase, self.door = "floor", None
+            self.phase, self.door, self.above = "floor", None, False
         return self.last
 
     def _note(self, step, what, where):

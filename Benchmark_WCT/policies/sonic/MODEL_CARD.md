@@ -76,7 +76,7 @@ Alone on a flat floor ([`check_guest.py`](../../humanoid/check_guest.py), one ru
 | from a run to standing | 1.1 s, 1.5 m | 1.4 s, 1.5 m |
 | falls | 0 of 20 | 0 (of 23, without the roll) |
 
-In four runs of 25 s of random commands it did not fall. In the league of cerebellums it is among those level at the top, and fell in 3 of its 480 games ([the table](../../LEADERBOARD.md#who-beats-whom-cerebellum-against-cerebellum)); on the
+In four runs of 25 s of random commands it did not fall. In the league of cerebellums it is among those level at the top, and fell in 3 of its 480 games ([the table](../../version1/LEADERBOARD.md#who-beats-whom-cerebellum-against-cerebellum)); on the
 human scale it comes to 10.3 % (8.7 to 11.7).
 
 ## Limits

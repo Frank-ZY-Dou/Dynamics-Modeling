@@ -16,6 +16,9 @@ CHEST = 0.75                 # metres: what is wholly higher meets a robot's che
 CHEST_ROOM = 0.10            # more room kept from such things (job 2272929: seven falls of nine began at the 1.1 m
                              # frontline board, which a robot's chest hits before the policy sees it)
 AREA = 6.0                   # half width of the competition area
+LINE = 0.025                 # metres from the middle of the painted line to its outer edge: hips beyond it are out (game.py)
+BESIDE_LINE = 0.10           # metres less than from a structure that ways and turns keep from the line: a foot may be put on it
+GOAL_LINE = 0.35             # metres that goals keep to the outer edge of the line
 
 
 def solid_parts(model):
@@ -176,23 +179,21 @@ class FloorMap:
     feet of frames, lower than 10 cm) are no obstacle, but a step near one counts for eight, so that a way crosses them
     straight and only where it must: the policy trips over them (job 2272891, two falls of three).
 
-    The map covers the whole competition area, `half` = 6 m: cut at 5.7 m, the way from the Starter Plate round the west
-    frontline brace ran 0.26 m beside its foot, and five chasers of 64 fell there (job 2272962).  For an area that is
-    not that square, `bounds` gives half its length and half its width (extent): the grid stays square, as wide as the
-    longer side, and the floor beyond the shorter side's lines is no place to be.
+    The map covers the competition area, `half` = 6 m; for an area that is not that square, `bounds` gives half its length and half
+    its width (extent): the grid stays square, as wide as the longer side.  The line round it counts nearly as a structure does: ways and
+    turns keep off it, only BESIDE_LINE closer, and goals keep GOAL_LINE metres to it.  (In version 1 of the game the map ended there and
+    the line cost nothing: ways ran along it, and in nine chases of ten a robot left the arena.)
 
-    The line itself takes no room unless `line_margin` is given: then it counts as an obstacle that begins that many metres
-    inside it, and ways, goals and turns keep off it as they keep off a structure."""
+    room    metres to the nearest structure, or to the line plus BESIDE_LINE, if that is less
+    gear    metres to the nearest structure alone;      edge    metres to the outer edge of the line, negative beyond it"""
 
-    def __init__(self, parts, radius=0.32, cell=0.1, half=AREA, comfort=0.75, tubes=None, bounds=None,
-                 line_margin=None):
+    def __init__(self, parts, radius=0.32, cell=0.1, half=AREA, comfort=0.75, tubes=None, bounds=None):
         self.bounds = tuple(bounds) if bounds else (half, half)
         half = max(self.bounds)
         self.cell, self.half = cell, half
         self.size = int(round(2 * half / cell)) + 1
         centre = -half + cell * np.arange(self.size)
         self.centre = centre
-        self.sent = {}                                                 # (x, y) -> which of two equally near points a recorded game went to
         self.room = np.full((self.size, self.size), np.inf)            # [ix, iy], metres to the nearest obstacle
         self.bar = np.full((self.size, self.size), np.inf)             # [ix, iy], metres to the nearest bar on the floor
         self.chest = np.full((self.size, self.size), np.inf)           # [ix, iy], metres to the nearest thing at chest height
@@ -227,12 +228,10 @@ class FloorMap:
                 self.chest = np.minimum(self.chest, far)
                 far = (far - CHEST_ROOM).clip(min=0.0)
             self.room = np.minimum(self.room, far)
-        if line_margin is not None:
-            to_line = np.minimum((self.bounds[0] - np.abs(centre))[:, None], (self.bounds[1] - np.abs(centre))[None, :])
-            self.room = np.minimum(self.room, (to_line - line_margin).clip(min=0.0))
+        self.gear, line = self.room, (self.bounds[0] + LINE, self.bounds[1] + LINE)
+        self.edge = np.minimum((line[0] - np.abs(centre))[:, None], (line[1] - np.abs(centre))[None, :])
+        self.room = np.minimum(self.gear, (self.edge + BESIDE_LINE).clip(min=0.0))
         self.free = self.room > radius
-        if min(self.bounds) < half:                                    # an oblong area: nothing beyond its side lines
-            self.free &= (np.abs(centre)[:, None] <= self.bounds[0] + 1e-9) & (np.abs(centre)[None, :] <= self.bounds[1] + 1e-9)
         self.toll = 1.0 + 4.0 * ((comfort - self.room) / (comfort - radius)).clip(0.0, 1.0)
         self.toll = np.where(self.bar < radius, 8.0, self.toll)
         self.steps = [(i, j, cell * math.hypot(i, j)) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]
@@ -257,34 +256,45 @@ class FloorMap:
                         stack.append((a, b))
         return label == int(np.argmax(sizes)) if len(sizes) > 1 else self.free.copy()
 
+    def fit(self, room, chest=0.0, edge=GOAL_LINE):
+        """Mask of the cells with the room of a goal: `room` metres to every structure, `chest` metres to everything at chest
+        height and `edge` metres to the line."""
+        return (self.gear >= room - 1e-9) & (self.chest >= chest - 1e-9) & (self.edge >= edge - 1e-9)
+
+    def goals(self, room, chest):
+        """Mask of the places that a brain of ours chooses goals from: those with the room of a goal.  In an arena so full of things at chest height that
+        hardly any is left, that distance is waived."""
+        full, wide = self.main & self.fit(room, chest), self.main & self.fit(room)
+        return full if 10 * int(full.sum()) >= int(wide.sum()) else wide
+
     def _cell(self, x, y):
         return (min(max(int(round((x + self.half) / self.cell)), 0), self.size - 1),
                 min(max(int(round((y + self.half) / self.cell)), 0), self.size - 1))
 
     def room_at(self, x, y):
-        """Metres from the point (x, y) itself to the nearest obstacle, 0 inside one.  Unlike `index`, it does not
-        move to the nearest free cell first."""
+        """Metres of room at the point (x, y) itself, 0 inside a structure.  Unlike `index`, it does not move to the nearest free
+        cell first."""
         return float(self.room[self._cell(x, y)])
 
     def bar_at(self, x, y):
         """Metres from the point (x, y) itself to the nearest bar on the floor."""
         return float(self.bar[self._cell(x, y)])
 
-    def roomy(self, x, y, room, chest=0.0, within=1.5):
-        """The point of the main floor nearest to (x, y) that keeps `room` metres to every obstacle and `chest` metres
-        to everything at chest height, if one lies within `within` metres; else the nearest that keeps `room` metres,
-        if one lies so near; else the free point nearest to (x, y)."""
-        for need in ((room, chest), (room, 0.0)):
+    def roomy(self, x, y, room, chest=0.0, edge=GOAL_LINE, within=1.5):
+        """The point of the main floor nearest to (x, y) that keeps `room` metres to every structure, `chest` metres to everything at
+        chest height and `edge` metres to the line, if one lies within `within` metres; else the nearest that keeps `room` and `edge`
+        metres, however far it is: no point, wherever it lies, leads to a narrow place.  Of points equally near the first counts, from
+        west to east and from south to north."""
+        for need, most in (((room, chest, edge), within), ((room, 0.0, edge), math.inf), ((0.0, 0.0, -math.inf), math.inf)):
             cells = self._roomy.get(need)
             if cells is None:
-                cells = self._roomy[need] = np.argwhere(self.main & (self.room >= need[0]) & (self.chest >= need[1]))
+                cells = self._roomy[need] = np.argwhere(self.main & self.fit(*need))
             if len(cells):
                 far = hypot(cells[:, 0] - (x + self.half) / self.cell, cells[:, 1] - (y + self.half) / self.cell)
                 k = int(np.argmin(far))
-                if far[k] * self.cell <= within:
-                    goal, told = self.point(cells[k]), self.sent.get((x, y))
-                    return told if told and abs(math.dist(told, (x, y)) - math.dist(goal, (x, y))) < 1e-9 else goal
-        return self.point(self.index(x, y))
+                if far[k] * self.cell <= most:
+                    return self.point(cells[k])
+        raise ValueError("this arena has no floor")
 
     def index(self, x, y):
         """The free cell nearest to a point."""
@@ -310,13 +320,17 @@ class FloorMap:
     def point(self, cell):
         return float(self.centre[cell[0]]), float(self.centre[cell[1]])
 
-    def field(self, x, y):
+    def metres(self, x, y):
+        """Metres on foot from every free cell to a point, as they are, without tolls; inf where there is no way."""
+        return self.field(x, y, tolls=False)
+
+    def field(self, x, y, tolls=True):
         """Walking distance, with the tolls, from every free cell to a point; inf where there is no way."""
         distance = np.full((self.size, self.size), np.inf)
         start = self.index(x, y)
         distance[start] = 0.0
         queue = [(0.0, start)]
-        free, toll, size = self.free, self.toll, self.size
+        free, toll, size = self.free, self.toll if tolls else np.ones_like(self.toll), self.size
         while queue:
             here, (i, j) = heapq.heappop(queue)
             if here > distance[i, j]:
@@ -358,6 +372,22 @@ class FloorMap:
             return False
         room = min(room, self.room[x[0], y[0]], self.room[x[-1], y[-1]])
         return bool(self.free[x, y].all() and (self.room[x, y] >= room).all())
+
+    def least(self, a, b, what):
+        """The least value of a map (gear, edge, room) on the straight way from a to b."""
+        count = max(2, int(math.dist(a, b) / (0.5 * self.cell)) + 1)
+        i = np.clip(np.rint((np.linspace(a[0], b[0], count) + self.half) / self.cell).astype(int), 0, self.size - 1)
+        j = np.clip(np.rint((np.linspace(a[1], b[1], count) + self.half) / self.cell).astype(int), 0, self.size - 1)
+        return float(what[i, j].min())
+
+    def open_to(self, a, b, room=0.20):
+        """Whether nothing stands between a robot at a and another at b: the straight way keeps `room` metres to every structure, or
+        as many as the robot at b has itself, if that is less."""
+        there = float(self.gear[self._cell(*b)])
+        if there <= 0.0:                                               # it is within the outline of a structure: under a ramp, say
+            return math.dist(a, b) < 0.8
+        least = self.least(a, b, self.gear)
+        return least > 0.0 and least >= min(room, there - self.cell)
 
     def crosses_bar(self, a, b, radius=0.35):
         """Whether going straight from a to b passes over a bar on the floor."""

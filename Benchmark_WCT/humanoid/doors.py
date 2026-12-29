@@ -10,13 +10,17 @@ navigate.py does all of it: the robot stands 0.3 to 1.5 m behind the run-up and 
 the driver lines it up, takes it over and away.  A policy that turns on the spot is lined up as moves.py starts it:
 standing at the run-up point, square to the edge.
 
-A trial is `over` when the driver has it over and it is still up 1.5 s later; `through` when it got to the other side but
-was never above the deck: the robot model has no collision shape at its neck, and a thin beam at that height can slip
-between head and shoulders, which no real robot would survive; `fell` when the pelvis stays under 0.45 m for half a
-second; `missed` when the driver gives the door up; else `late` after 20 s.  For every side the two run-ups
-that did best in moves.py are tried, and the better one is kept.
+A trial is `over` when the robot was over the board, has come down beyond its far edge, as the driver of a game counts it, and is still up 1.5 s
+later; `through` when it got to the other side but was never above the deck: the robot model has no collision shape at its neck, and a thin beam at
+that height can slip between head and shoulders, which no real robot would survive; `fell` and `out` as the referee of a game judges it
+(referee.py); `missed` when the driver gives the door up; else `late` after 20 s.  For every side the run-ups that did best in moves.py are tried,
+the best at a walk and the best at a run among them: a third of --trials each, and the rest for those that can still be good enough after them.
+Of those that are, the one is kept that takes the least time for a crossing that succeeds, for a crossing is worth taking only if it is quicker
+than the way round; and it has to show that it is good enough again, in --trials new trials.  These are what doors.json says of it: what was chosen
+because it went well is not proven by the trials that it was chosen for.
 
-doors.json: for every door its gait and run-up, the trials and what became of them, the median seconds.
+doors.json: for every door its gait and run-up, the trials and what became of them, and the median seconds of a crossing: from when the robot is
+within half a metre of the run-up point, for the way there is counted with the other ways, until it is down on the other side.
 navigate.proven_doors uses those that are over in at least PROVEN of the trials and fall in at most FALLS of them.
 """
 import argparse
@@ -34,12 +38,13 @@ import navigate
 import processes
 import svm
 import terrain
-from match import ARENA, DOWN
+from referee import ARENA, Footing, hips_out
 
 NAME = "chaser"
+MOTION = Path(__file__).resolve().parent.parent / "data" / "wct_moves_robust_s2" / "motion.json"
 LEAST = 0.5                      # least success in moves.py of a run-up that is tried
-CHOICES = 2                      # run-ups tried for every side
-ABOVE = 0.4                      # metres that the pelvis must have been above the deck, over its outline, for a crossing
+NEAR = 0.5                       # metres from the run-up point within which a crossing begins
+CHOICES = 2                      # run-ups tried for every side, and one at the other gait if they are at the same
 
 
 def candidates(path, parts):
@@ -51,7 +56,9 @@ def candidates(path, parts):
     out = []
     for (platform, side), options in sides.items():
         rated = sorted(options.items(), key=lambda kv: (-np.mean([r["success"] for r in kv[1]]), -min(kv[0][1], 2.1)))
-        for (gait, distance), rows in rated[:CHOICES]:
+        some = rated[:CHOICES]
+        some += [option for option in rated if option[0][0] not in {gait for (gait, _), _ in some}][:1]
+        for (gait, distance), rows in some:
             rate = float(np.mean([r["success"] for r in rows]))
             if rate < LEAST:
                 continue
@@ -65,8 +72,13 @@ def candidates(path, parts):
     return out
 
 
+def along(door, x, y):
+    """Metres beyond the edge of a door, along it."""
+    return (x - door.edge[0]) * door.heading[0] + (y - door.edge[1]) * door.heading[1]
+
+
 def trial(job):
-    assets, policy, door, seed, spot_turns, arena = job
+    assets, policy, door, seed, spot_turns, arena, motion = job
     try:
         world, _ = svm.build(svm.Release(assets, policy), arena, (NAME,), "training")
         parts, pipes = terrain.arena(world.model, (NAME,))
@@ -82,30 +94,34 @@ def trial(job):
             px, py = the.at(the.run_up + back)
             x, y = px - aside * the.heading[1], py + aside * the.heading[0]
             cell = floor.index(x, y)
-            if floor.room_at(x, y) > 0.4 and max(abs(x), abs(y)) < 5.9 and near[cell] < 4.0:
+            if floor.gear[floor._cell(x, y)] > 0.4 and floor.edge[floor._cell(x, y)] > 0.2 and near[cell] < 4.0:
                 break
         else:
             x, y = the.at(the.run_up)
         world.place(NAME, x, y, rng.uniform(-math.pi, math.pi), z=0.0, seed=seed)
         world.settle()
-        driver = navigate.Driver(floor, spot_turns=spot_turns)
-        driver.phase, driver.door, driver.began = "line up", 0, 25
-        goal, down, landed, above, (low, high) = the.end, 0, None, False, parts[door["platform"]]
+        line, feet = tuple(half + terrain.LINE for half in floor.bounds), Footing()
+        driver = navigate.Driver(floor, line, navigate.Motion.read(motion or MOTION), spot_turns=spot_turns)
+        driver.phase, driver.door, driver.began, driver.insist = "line up", 0, 25, True
+        goal, landed, above, began, board = the.end, None, False, None, parts[door["platform"]]
+        mark, far = the.at(the.run_up), math.dist(the.edge, the.end) - 0.6                # where it begins; the depth of the board
         for step in range(round(20.0 / world.dt)):
             pose = world.pose(NAME)
-            command = svm.STAND if step < 25 else driver.command(step, pose, world.speed(NAME), goal)
+            command = svm.STAND if step < 25 else driver.command(step, pose, world.velocity(NAME), goal)
             world.step({NAME: command})
             x, y, z = world.pose(NAME)[:3]
-            down = down + 1 if z < DOWN else 0
-            above = above or (low[0] <= x <= high[0] and low[1] <= y <= high[1] and z > high[2] + ABOVE)
+            above = above or navigate.over(board, x, y, z)
+            if began is None and step >= 25 and (math.dist((x, y), mark) <= NEAR or driver.phase == "cross"):
+                began = step
             events = [e["what"] for e in driver.log]
-            if down > 25:
-                return {"result": "fell", "seconds": step * world.dt, "at": [round(float(v), 2) for v in world.pose(NAME)[:3]],
+            ended = "fell" if feet.look(step, world.pose(NAME)) else "out" if hips_out(world.pose(NAME), line) else None
+            if ended:
+                return {"result": ended, "seconds": step * world.dt, "at": [round(float(v), 2) for v in world.pose(NAME)[:3]],
                         "phase": driver.phase if landed is None else "landed"}
-            if landed is None and "over" in events:
-                landed = step
-            if landed is not None and step - landed > 75:
-                return {"result": "over" if above else "through", "seconds": landed * world.dt}
+            if landed is None and ("over" in events or "missed" in events and driver.phase == "floor" and along(the, x, y) > far):
+                landed = step                                       # on the other side
+            if landed is not None and step - landed > 75 and not feet.down:       # one that is down now gets up or has fallen
+                return {"result": "over" if above and "over" in events else "missed" if above else "through", "seconds": (landed - began) * world.dt}
             if landed is None and ("missed" in events or "stuck" in events or driver.phase == "floor"):
                 return {"result": "missed", "seconds": step * world.dt, "events": driver.log[-2:]}
         return {"result": "late", "seconds": None, "phase": driver.phase}
@@ -118,6 +134,7 @@ def main():
     parser.add_argument("--assets", default=str(svm.ASSETS))
     parser.add_argument("--policy", help="directory of `svm export`, in place of the released policy")
     parser.add_argument("--moves", required=True, help="moves.json written by moves.py for that policy")
+    parser.add_argument("--motion", help="motion.json written by motion.py for that policy (default: that of the reference controller)")
     parser.add_argument("--out", required=True)
     parser.add_argument("--trials", type=int, default=24)
     parser.add_argument("--workers", type=int, default=16)
@@ -129,38 +146,59 @@ def main():
     import mujoco
     parts = terrain.arena(mujoco.MjModel.from_xml_path(str(args.arena)))[0]
     doors, began = candidates(args.moves, parts), time.time()
-    jobs = [(args.assets, args.policy, door, seed, args.spot_turns, str(args.arena)) for door in doors for seed in range(args.trials)]
     print(f"doors to try: {len(doors)}, {args.trials} trials each", flush=True)
     with processes.pool(args.workers) as pool:
-        results = list(pool.map(trial, jobs, chunksize=2))
-    kept, rows, errors = {}, [], 0
-    for k, door in enumerate(doors):
-        mine = results[k * args.trials: (k + 1) * args.trials]
-        tally = {what: sum(r["result"] == what for r in mine) for what in ("over", "fell", "missed", "through", "late", "no room", "error")}
-        errors += tally["error"]
-        times = [r["seconds"] for r in mine if r["result"] == "over"]
-        row = {**door, "trials": len(mine), **tally, "seconds": float(np.median(times)) if times else None,
-               "falls": [r for r in mine if r["result"] == "fell"][:4]}
-        rows.append(row)
-        key = (door["platform"], door["side"])
-        if key not in kept or (row["over"], -row["fell"]) > (kept[key]["over"], -kept[key]["fell"]):
-            kept[key] = row
-    best = list(kept.values())
-    good = [d for d in best if d["over"] / d["trials"] >= navigate.PROVEN and d["fell"] / d["trials"] <= navigate.FALLS]
-    (out / "doors.json").write_text(json.dumps({"policy": args.policy, "moves": args.moves, "doors": best, "tried": rows,
-                                                "trials": [{**r, "door": k // args.trials} for k, r in enumerate(results)]}, indent=1))
-    print("\n| door | top m | gait | run-up m | moves.py | over | fell | missed | through | late | median s | used |\n|---|---|---|---|---|---|---|---|---|---|---|---|")
-    for d in sorted(rows, key=lambda d: (d["platform"], d["side"], -d["over"])):
-        used = "yes" if any(d is g for g in good) else "no"
-        print(f"| {d['platform']} from {d['side']} | {d['top']:.2f} | {'run' if d['gait'] >= svm.RUN else 'walk'} | {d['run_up']:.1f} | "
-              f"{d['in_moves']:.2f} | {d['over']}/{d['trials']} | {d['fell']} | {d['missed']} | {d['through']} | {d['late']} | "
-              f"{'–' if d['seconds'] is None else format(d['seconds'], '.1f')} | {used} |")
-    for r in results:
-        if r["result"] == "error":
-            print(r["error"])
-            break
-    print(f"\n== DOORS: {'PASS' if not errors else 'ERROR'} ({len(good)} of {len(best)} doors good enough, {time.time() - began:.0f} s)")
+        run = lambda some: list(pool.map(trial, [(args.assets, args.policy, door, seed, args.spot_turns, str(args.arena), args.motion) for door, seed in some], chunksize=2))
+        told = certify(doors, args.trials, run)
+    (out / "doors.json").write_text(json.dumps({"policy": args.policy, "moves": args.moves, **told}, indent=1) + "\n")
+    say(told)
+    errors = [r["error"] for d in (*told["tried"], *told["doors"]) for r in d["failures"] if r["result"] == "error"]
+    if errors:
+        print(errors[0])
+    print(f"\n== DOORS: {'PASS' if not errors else 'ERROR'} ({sum(map(navigate.proven, told['doors']))} of {len(told['doors'])} doors proven, {time.time() - began:.0f} s)")
     return 1 if errors else 0
+
+
+def tally(door, results):
+    """What came of some trials of a door."""
+    times = [r["seconds"] for r in results if r["result"] == "over"]
+    return {**door, "trials": len(results), **{what: sum(r["result"] == what for r in results) for what in ("over", "fell", "out", "missed", "through", "late", "no room", "error")},
+            "seconds": float(np.median(times)) if times else None, "failures": [r for r in results if r["result"] != "over"][:6]}
+
+
+def hopeless(row, trials):
+    """Whether a door cannot be good enough any more, however its other trials end."""
+    return row["over"] + trials - row["trials"] < navigate.PROVEN * trials or row["fell"] + row["out"] > navigate.FALLS * trials
+
+
+def certify(doors, trials, run):
+    """{tried, doors}: every candidate with its first trials, and for every side the quickest that was good enough, with new trials, or else
+    the one that came nearest to it.  run: a function from [(door, seed)] to what came of each."""
+    first = math.ceil(trials / 3)
+    found = run([(door, seed) for door in doors for seed in range(first)])
+    found = [found[k * first: (k + 1) * first] for k in range(len(doors))]
+    left = [k for k, door in enumerate(doors) if not hopeless(tally(door, found[k]), trials)]
+    more = run([(doors[k], seed) for k in left for seed in range(first, trials)])
+    for n, k in enumerate(left):
+        found[k] = found[k] + more[n * (trials - first): (n + 1) * (trials - first)]
+    tried = [tally(door, results) for door, results in zip(doors, found)]
+    best, order = {}, lambda row: (navigate.proven(row), -row["seconds"] / row["over"] if navigate.proven(row) else (row["over"] - row["fell"] - row["out"]) / row["trials"])
+    for row, door in zip(tried, doors):
+        key = door["platform"], door["side"]
+        if key not in best or order(row) > order(best[key][0]):
+            best[key] = row, door
+    again = [door for row, door in best.values() if navigate.proven(row)]
+    found = run([(door, trials + seed) for door in again for seed in range(trials)])
+    new = {(door["platform"], door["side"]): tally(door, found[k * trials: (k + 1) * trials]) for k, door in enumerate(again)}
+    return {"tried": tried, "doors": [new.get(key, row) for key, (row, _) in best.items()]}
+
+
+def say(told):
+    print("\n| door | top m | gait | run-up m | moves.py | over | fell | out | missed | through | late | median s | used |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for d in sorted(told["doors"], key=lambda d: (d["platform"], d["side"])):
+        print(f"| {d['platform']} from {d['side']} | {d['top']:.2f} | {'run' if d['gait'] >= svm.RUN else 'walk'} | {d['run_up']:.1f} | "
+              f"{d['in_moves']:.2f} | {d['over']}/{d['trials']} | {d['fell']} | {d['out']} | {d['missed']} | {d['through']} | {d['late']} | "
+              f"{'–' if d['seconds'] is None else format(d['seconds'], '.1f')} | {'yes' if navigate.proven(d) else 'no'} |")
 
 
 if __name__ == "__main__":

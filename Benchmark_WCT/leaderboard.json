@@ -1,87 +1,91 @@
 {
+ "version": 2,
+ "draw": 6770387,
  "arenas": {
-  "quad": {
-   "name": "WCT Quad, version 3",
-   "file": "wct_quad_walls",
-   "what": "version 3 of the model of World Chase Tag's 12 m arena, superseded: its Sisters stand at 1.60 m, so a robot walks under them from the Starter Plate into the arena, which the real arena does not allow. Kept because matches 1 and 2 were played in it ([what version 4 corrects](arena/README.md#the-wct-quad))",
-   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad))",
-   "superseded": true
-  },
   "quad12": {
    "name": "WCT Quad",
-   "file": "wct_quad_v4_walls",
+   "file": "wct_quad_v4",
    "what": "the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m; version 4 of its model. The Frontline closes the south to a robot that only walks, so the chaser starts on the floor behind it",
-   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad), the drawings of an installed arena and, for the Sisters, broadcast frames of WCT 4; every number is traced in [`arena/README.md`](arena/README.md) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad), [2020](docs/REFERENCES.md#wct2020))"
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad), the drawings of an installed arena and, for the Sisters, broadcast frames of WCT 4; every number is traced in [`arena/README.md`](arena/README.md) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad), [2020](docs/REFERENCES.md#wct2020))",
+   "league": true
   },
   "quad8": {
    "name": "WCT 8 m Quad",
-   "file": "wct_quad8_walls",
+   "file": "wct_quad8",
    "what": "World Chase Tag's small arena, the Compact Quad: 8.1 x 8.1 m; two caged platforms and two frames of long boards, joined into a ring by four beams at about 1.15 m. It is built to be vaulted: a walking robot stays outside the ring, on the floor along its west and south",
-   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad); [American Parkour, 2023](docs/REFERENCES.md#apk2023))"
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad); [American Parkour, 2023](docs/REFERENCES.md#apk2023))",
+   "league": true
   },
   "wct2026": {
    "name": "WCT 7 Quad, 2026",
-   "file": "wct_2026_walls",
+   "file": "wct_2026",
    "what": "the 12 m Quad as it stood at World Chase Tag's world championship WCT 7 (Evry-Courcouronnes near Paris, June 2026): the layout of `quad12` board for board, in the measures of that event, inside its sloping bank. Two rails along the east tower close the east of the arena to a robot that only walks",
-   "source": "World Chase Tag's broadcast ([WCT7 Open Semi-Final](https://www.youtube.com/watch?v=6evVY388P6k)), 3,043 readings in 22 frames from above and from all sides, boards good to about 1 cm in the arena's own scale, which is good to 3 %; two frames kept out of the fit are foretold to 1.5 and 2.1 cm; see [`arena/make_wct2026.py`](arena/make_wct2026.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2026c](docs/REFERENCES.md#wct2026c))"
+   "source": "World Chase Tag's broadcast ([WCT7 Open Semi-Final](https://www.youtube.com/watch?v=6evVY388P6k)), 3,043 readings in 22 frames from above and from all sides, boards good to about 1 cm in the arena's own scale, which is good to 3 %; two frames kept out of the fit are foretold to 1.5 and 2.1 cm; see [`arena/make_wct2026.py`](arena/make_wct2026.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2026c](docs/REFERENCES.md#wct2026c))",
+   "league": true
   },
   "wct2021": {
    "name": "WCT Backyard, 2021",
-   "file": "wct_2021_walls",
+   "file": "wct_2021",
    "what": "the garden arena of World Chase Tag's Backyard Flight Club of 2021: 13.0 x 11.6 m, the 12 m Quad's kit in a layout of its own: two square tables, two towers with a sloping board between them, platforms in cages of tubes, a high beam with a ladder of rails, a row of beams along the hedge. Bars and struts between the structures close ways that an athlete steps through; the floor left to a walking robot is one long way round",
-   "source": "no drawing is public: measured from World Chase Tag's 4K video of the event ([BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80)), 748 readings in 23 frames, boards good to 2 to 3 cm; two frames kept out of the fit are foretold to 2.6 and 5.9 cm; see [`arena/make_wct2021.py`](arena/make_wct2021.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2021](docs/REFERENCES.md#wct2021))"
+   "source": "no drawing is public: measured from World Chase Tag's 4K video of the event ([BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80)), 748 readings in 23 frames, boards good to 2 to 3 cm; two frames kept out of the fit are foretold to 2.6 and 5.9 cm; see [`arena/make_wct2021.py`](arena/make_wct2021.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2021](docs/REFERENCES.md#wct2021))",
+   "league": true
   },
   "flight2018": {
    "name": "Blacklist Flight Club, 2018",
-   "file": "flight2018_walls",
+   "file": "flight2018",
    "what": "the arena of World Chase Tag's Blacklist Flight Club (Noisy-le-Grand near Paris, March 2018): 7.1 x 7.2 m with two dark platforms, two T-shaped structures, a narrow beam and three tube frames",
-   "source": "no drawing is public: measured from two recordings, World Chase Tag's from the side ([Volume 2](https://www.youtube.com/watch?v=7OFLmqmeDPQ)) and a television report from above ([BlackList Parkour](https://www.youtube.com/watch?v=Tjr6Ow0-TDg)), 256 readings in 10 frames; four frames kept out of the fit are foretold to 2.8 to 4.8 cm, and a second measurement made apart from it lies 6 cm away; see [`arena/measure/flight2018.md`](arena/measure/flight2018.md) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2018d](docs/REFERENCES.md#wct2018d); [BlackList Parkour, 2018](docs/REFERENCES.md#blacklist2018))"
+   "source": "no drawing is public: measured from two recordings, World Chase Tag's from the side ([Volume 2](https://www.youtube.com/watch?v=7OFLmqmeDPQ)) and a television report from above ([BlackList Parkour](https://www.youtube.com/watch?v=Tjr6Ow0-TDg)), 256 readings in 10 frames; four frames kept out of the fit are foretold to 2.8 to 4.8 cm, and a second measurement made apart from it lies 6 cm away; see [`arena/measure/flight2018.md`](arena/measure/flight2018.md) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2018d](docs/REFERENCES.md#wct2018d); [BlackList Parkour, 2018](docs/REFERENCES.md#blacklist2018))",
+   "league": true
   },
   "wct2017": {
    "name": "WCT 2 arena, 2017",
-   "file": "wct_2017_walls",
+   "file": "wct_2017",
    "what": "the arena World Chase Tag built for its second championship (York Hall, London, July 2017): 12.4 x 12.4 m, painted boards on scaffold tubes: a front line of beams, tables, two ramps, a high table with two posts of 2 m, a caged platform. Every structure is something to go round, and the floor is in one piece",
-   "source": "no drawing is public: measured from World Chase Tag's own videos of the event ([WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and three more), 262 readings in seven frames from two camera positions, good to 0.1 to 0.3 m; see [`arena/make_wct2017.py`](arena/make_wct2017.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2017c](docs/REFERENCES.md#wct2017c), [2018a](docs/REFERENCES.md#wct2018a), [2018b](docs/REFERENCES.md#wct2018b), [2018c](docs/REFERENCES.md#wct2018c))"
+   "source": "no drawing is public: measured from World Chase Tag's own videos of the event ([WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and three more), 262 readings in seven frames from two camera positions, good to 0.1 to 0.3 m; see [`arena/make_wct2017.py`](arena/make_wct2017.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2017c](docs/REFERENCES.md#wct2017c), [2018a](docs/REFERENCES.md#wct2018a), [2018b](docs/REFERENCES.md#wct2018b), [2018c](docs/REFERENCES.md#wct2018c))",
+   "league": true
   },
   "wct2016": {
    "name": "WCT arena, 2016",
-   "file": "wct_2016_walls",
+   "file": "wct_2016",
    "what": "the arena of the first Chase Tag championship (\"The Storror Chase Off\", Trinity Buoy Wharf, London, December 2016): 13.5 x 13.0 m, dark boards on tube frames: a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms, two ramps. Every structure is something to go round, and the floor is in one piece",
-   "source": "World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016b](docs/REFERENCES.md#wct2016), [2017a](docs/REFERENCES.md#wct2017a), [2017b](docs/REFERENCES.md#wct2017b))"
+   "source": "World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016b](docs/REFERENCES.md#wct2016), [2017a](docs/REFERENCES.md#wct2017a), [2017b](docs/REFERENCES.md#wct2017b))",
+   "league": true
   },
   "meetup13": {
    "name": "WCT Meetup 13, 2016",
-   "file": "wct_meetup13_walls",
+   "file": "wct_meetup13",
    "what": "the arena of World Chase Tag's Meetup 13 (The Chainstore, London, March 2016): 11.1 x 9.6 m of a gym's rubber floor with five vault boxes joined by single tubes, a six-sided box, benches, a low rail and a tractor's tyre. Its east and its west meet in two gaps of 0.75 m",
-   "source": "no drawing is public: measured from World Chase Tag's video of the day ([Meetup 13](https://www.youtube.com/watch?v=QiqztJM3mRA)), 1,213 readings in 29 frames, boxes good to 2 cm; three frames kept out of the fit are foretold to 1.4 to 2.9 cm; see [`arena/make_meetup13.py`](arena/make_meetup13.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016a](docs/REFERENCES.md#wct2016m13))"
+   "source": "no drawing is public: measured from World Chase Tag's video of the day ([Meetup 13](https://www.youtube.com/watch?v=QiqztJM3mRA)), 1,213 readings in 29 frames, boxes good to 2 cm; three frames kept out of the fit are foretold to 1.4 to 2.9 cm; see [`arena/make_meetup13.py`](arena/make_meetup13.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016a](docs/REFERENCES.md#wct2016m13))",
+   "league": true
   },
   "wct2015": {
    "name": "Chainstore, 2015",
-   "file": "wct_2015_walls",
+   "file": "wct_2015",
    "what": "the parkour gym in which World Chase Tag filmed an early form of its game, Ultimate Tag (The Chainstore, London, December 2015): a hall of 20.8 x 11.9 m, open floor with vault boxes and bars in the west, blocks, a platform, stairs, decks and frames of tube in the east",
-   "source": "no drawing is public: measured from World Chase Tag's video ([Ultimate Tag at The Chainstore](https://www.youtube.com/watch?v=59zZFmS4Jgw)), 687 readings in 12 frames from nine camera places, parts good to 5 to 10 cm; two frames kept out of the fit are foretold to 3.9 and 4.8 cm; see [`arena/make_wct2015.py`](arena/make_wct2015.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2015](docs/REFERENCES.md#wct2015))"
+   "source": "no drawing is public: measured from World Chase Tag's video ([Ultimate Tag at The Chainstore](https://www.youtube.com/watch?v=59zZFmS4Jgw)), 687 readings in 12 frames from nine camera places, parts good to 5 to 10 cm; two frames kept out of the fit are foretold to 3.9 and 4.8 cm; see [`arena/make_wct2015.py`](arena/make_wct2015.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2015](docs/REFERENCES.md#wct2015))",
+   "league": true
   },
   "kabaddi": {
    "name": "Kabaddi court",
-   "file": "kabaddi_court_walls",
+   "file": "kabaddi_court",
    "what": "the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor",
    "source": "the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml) ([Wikipedia, 2026](docs/REFERENCES.md#wikipedia2026))"
   },
   "khokho": {
    "name": "Kho-kho field",
-   "file": "khokho_court_walls",
+   "file": "khokho_court",
    "what": "the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them",
    "source": "the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml) ([Kho Kho World Cup India 2025, 2024](docs/REFERENCES.md#khokho2024))"
   },
   "parkour": {
    "name": "Parkour park",
-   "file": "parkour_park_walls",
+   "file": "parkour_park",
    "what": "Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round",
    "source": "the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml) ([Lappset, no date](docs/REFERENCES.md#lappset))"
   },
   "rmua2022": {
    "name": "RoboMaster 2022 Battlefield",
-   "file": "rmua_2022_walls",
+   "file": "rmua_2022",
    "what": "the field for autonomous ground robots at the RoboMaster 2022 University AI Challenge (Shenzhen, June 2022), 8.08 x 4.48 m with nine fixed blocks, a low perimeter wall that carries a fence of 2 m, and four corner frames",
    "source": "chapter 2 of the [RoboMaster 2022 University AI Challenge Rules Manual V1.1](https://www.robomaster.com/en-US/resource/pages/announcement/1376) and the 3D model of the field that its page 9 links; what comes from which, and what is chosen here, is in [`arena/make_rmua2022.py`](arena/make_rmua2022.py) ([RoboMaster Organizing Committee, 2022](docs/REFERENCES.md#robomaster2022))"
   }
@@ -100,9 +104,9 @@
  },
  "brains": {
   "haiku": {
-   "name": "Claude Haiku 5.5",
+   "name": "Claude Haiku 5.5 (Claude Code)",
    "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a)), model `claude-haiku-5-5`, called through the Claude Code command-line client 2.1.310",
+   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a)), model `claude-haiku-5-5`, called through the Claude Code command-line client 2.1.310, which adds about 1,000 characters of its own to every request, nothing of them about the game: a version line, a line that calls the model a Claude agent, and a note on the environment (folder, platform, how to handle files, the model's name, the date)",
    "card": {
     "code": "HAI",
     "maker": "Anthropic",
@@ -110,9 +114,9 @@
    }
   },
   "sonnet": {
-   "name": "Claude Sonnet 5.5",
+   "name": "Claude Sonnet 5.5 (Claude Code)",
    "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026c](docs/REFERENCES.md#anthropic2026c)), model `claude-sonnet-5-5`, called through the Claude Code command-line client 2.1.310",
+   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026c](docs/REFERENCES.md#anthropic2026c)), model `claude-sonnet-5-5`, called through the Claude Code command-line client 2.1.310, which adds about 1,000 characters of its own to every request, nothing of them about the game: a version line, a line that calls the model a Claude agent, and a note on the environment (folder, platform, how to handle files, the model's name, the date)",
    "card": {
     "code": "SON",
     "maker": "Anthropic",
@@ -120,9 +124,9 @@
    }
   },
   "opus": {
-   "name": "Claude Opus 5.5",
+   "name": "Claude Opus 5.5 (Claude Code)",
    "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026b](docs/REFERENCES.md#anthropic2026b)), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310",
+   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026b](docs/REFERENCES.md#anthropic2026b)), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310, which adds about 1,000 characters of its own to every request, nothing of them about the game: a version line, a line that calls the model a Claude agent, and a note on the environment (folder, platform, how to handle files, the model's name, the date)",
    "card": {
     "code": "OPU",
     "maker": "Anthropic",
@@ -130,9 +134,9 @@
    }
   },
   "neon": {
-   "name": "Gemini 4 Neon",
+   "name": "Gemini 4 Neon (Antigravity)",
    "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1, which adds about 400 tokens of its own to every request",
    "card": {
     "code": "NEO",
     "maker": "Google DeepMind",
@@ -247,7 +251,8 @@
     "code": "PLN",
     "maker": "no model",
     "colour": "#a9b4c2"
-   }
+   },
+   "program": true
   },
   "mpc": {
    "name": "MPC brain",
@@ -257,7 +262,8 @@
     "code": "MPC",
     "maker": "no language model",
     "colour": "#12ab9f"
-   }
+   },
+   "program": true
   },
   "mpcmap": {
    "name": "Map-based MPC brain",
@@ -267,7 +273,8 @@
     "code": "MAP",
     "maker": "no language model",
     "colour": "#c3e04a"
-   }
+   },
+   "program": true
   },
   "ministral3": {
    "name": "Ministral 3 14B Reasoning",
@@ -297,12 +304,44 @@
     "code": "RUL",
     "maker": "no model",
     "colour": "#d9d6cf"
-   }
+   },
+   "program": true
   },
   "seeker": {
    "name": "Seeker (the camera track's reference brain)",
    "settings": "no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`)",
-   "source": "this repository: [`benchmark/seeker.py`](benchmark/seeker.py)"
+   "source": "this repository: [`benchmark/seeker.py`](benchmark/seeker.py)",
+   "program": true
+  },
+  "still": {
+   "name": "Stands still",
+   "settings": "no model: stands where it is, whatever happens; what a score is worth",
+   "source": "this repository: [`humanoid/agents.py`](humanoid/agents.py)",
+   "program": true
+  },
+  "wander": {
+   "name": "Wanders about",
+   "settings": "no model: walks from one random place to the next",
+   "source": "this repository: [`humanoid/agents.py`](humanoid/agents.py)",
+   "program": true
+  },
+  "hider": {
+   "name": "Hides in narrow places",
+   "settings": "no model: chases like the fixed rules; flees to the narrowest place that it can reach first, and stays",
+   "source": "this repository: [`humanoid/exploits.py`](humanoid/exploits.py)",
+   "program": true
+  },
+  "edger": {
+   "name": "Hugs the line",
+   "settings": "no model: chases like the fixed rules; flees along the edge of the arena",
+   "source": "this repository: [`humanoid/exploits.py`](humanoid/exploits.py)",
+   "program": true
+  },
+  "percher": {
+   "name": "Climbs and stays",
+   "settings": "no model: chases like the fixed rules; flees onto a platform and asks to stand there",
+   "source": "this repository: [`humanoid/exploits.py`](humanoid/exploits.py)",
+   "program": true
   }
  },
  "cerebellums": {
@@ -460,1069 +499,9 @@
    }
   }
  },
- "matches": [
-  {
-   "title": "Match 1",
-   "records": "records/match1_wct_arena",
-   "cerebellum": "wct_moves_robust_s2",
-   "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-21",
-   "track": "global",
-   "arena": "quad"
-  },
-  {
-   "title": "Match 2",
-   "records": "records/match2_walls_clean_s4",
-   "cerebellum": "wct_walls_clean_s4",
-   "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-22",
-   "track": "global",
-   "arena": "quad"
-  },
-  {
-   "title": "Match 3",
-   "records": "records/match3_qwen_quad12",
-   "cerebellum": "wct_moves_robust_s2",
-   "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-23",
-   "track": "global",
-   "arena": "quad12"
-  }
- ],
- "pairs": [
-  {
-   "records": "records/pairs/gemma4_vs_gptoss",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/gemma4_vs_inkling2",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/gemma4_vs_mpc",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/gemma4_vs_nemotron3",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/gemma4_vs_search",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/gptoss_vs_haiku",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/gptoss_vs_neon",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/gptoss_vs_opus",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/gptoss_vs_qwen38",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/gptoss_vs_qwen4",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/gptoss_vs_sonnet",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/haiku_vs_opus",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/haiku_vs_qwen38",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/haiku_vs_qwen4",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/haiku_vs_sonnet",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/inkling2_vs_gptoss",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/inkling2_vs_qwen4",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/ministral3_vs_gptoss",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/ministral3_vs_search",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/mpc_vs_gptoss",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/mpc_vs_inkling2",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/mpc_vs_nemotron3",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/mpc_vs_search",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/mpcmap_vs_mpc",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/pairs/mpcmap_vs_search",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/pairs/nemotron3_vs_gptoss",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/nemotron3_vs_inkling2",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/neon_vs_haiku",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/neon_vs_opus",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/neon_vs_qwen38",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/neon_vs_qwen4",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/neon_vs_sonnet",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/opus_vs_qwen38",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/opus_vs_qwen4",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/opus_vs_sonnet",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/qwen38_vs_sonnet",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/qwen4_vs_sonnet",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-24"
-  },
-  {
-   "records": "records/pairs/search_vs_gptoss",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/search_vs_inkling2",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/search_vs_nemotron3",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-25"
-  },
-  {
-   "records": "records/pairs/astra_vs_sol62",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/pairs/astra_vs_terra61",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/pairs/sol62_vs_terra61",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "played": "2026-12-26"
-  }
- ],
- "reference": [
-  {
-   "brain": "qwen4",
-   "records": "records/qwen4_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "qwen38",
-   "records": "records/qwen38_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "haiku",
-   "records": "records/haiku_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "opus",
-   "records": "records/opus_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "sonnet",
-   "records": "records/sonnet_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "gptoss",
-   "records": "records/gptoss_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "neon",
-   "records": "records/neon_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "inkling2",
-   "records": "records/inkling2_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "nemotron3",
-   "records": "records/nemotron3_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "gemma4",
-   "records": "records/gemma4_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "search",
-   "records": "records/search_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "mpc",
-   "records": "records/mpc_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "mpcmap",
-   "records": "records/mpcmap_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "ministral3",
-   "records": "records/ministral3_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "ministral3",
-   "records": "records/rgb_ministral3_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb",
-   "arena": "quad12"
-  },
-  {
-   "brain": "inkling2",
-   "records": "records/rgb_inkling2_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb",
-   "arena": "quad12"
-  },
-  {
-   "brain": "gemma4",
-   "records": "records/rgb_gemma4_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb",
-   "arena": "quad12"
-  },
-  {
-   "brain": "qwen4",
-   "records": "records/rgb_qwen4_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb",
-   "arena": "quad12"
-  },
-  {
-   "brain": "qwen38",
-   "records": "records/rgb_qwen38_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb",
-   "arena": "quad12"
-  },
-  {
-   "brain": "astra",
-   "records": "records/rgb_astra_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb",
-   "arena": "quad12"
-  },
-  {
-   "brain": "sol62",
-   "records": "records/rgb_sol62_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb",
-   "arena": "quad12"
-  },
-  {
-   "brain": "terra61",
-   "records": "records/rgb_terra61_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb",
-   "arena": "quad12"
-  },
-  {
-   "brain": "seeker",
-   "records": "records/rgb_seeker_vs_rules_quad12",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb",
-   "arena": "quad12"
-  },
-  {
-   "brain": "seeker",
-   "records": "records/rgb_seeker_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "rgb",
-   "arena": "quad"
-  },
-  {
-   "brain": "astra",
-   "records": "records/astra_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "sol62",
-   "records": "records/sol62_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "terra61",
-   "records": "records/terra61_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "JingdongZhang",
-   "records": "records/JingdongZhang_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  },
-  {
-   "brain": "opus56",
-   "records": "records/opus56_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12"
-  }
- ],
- "clocked": [
-  {
-   "brain": "gptoss",
-   "records": "records/clock1000/gptoss_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "gptoss-low",
-   "title": "gpt-oss-20b, low effort",
-   "records": "records/clock1000/gptoss-low_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "waits": "records/clock0/gptoss-low_vs_rules"
-  },
-  {
-   "brain": "gemma4",
-   "records": "records/clock1000/gemma4_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "gemma4-off",
-   "title": "Gemma 4 26B A4B, no thinking",
-   "records": "records/clock1000/gemma4-off_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "waits": "records/clock0/gemma4-off_vs_rules"
-  },
-  {
-   "brain": "inkling2",
-   "records": "records/clock1000/inkling2_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "inkling2-low",
-   "title": "Inkling 2 Mini, low effort",
-   "records": "records/clock1000/inkling2-low_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "waits": "records/clock0/inkling2-low_vs_rules"
-  },
-  {
-   "brain": "nemotron3",
-   "records": "records/clock1000/nemotron3_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "nemotron3-off",
-   "title": "Nemotron 3 Nano 30B A3B, no thinking",
-   "records": "records/clock1000/nemotron3-off_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "waits": "records/clock0/nemotron3-off_vs_rules"
-  },
-  {
-   "brain": "ministral3",
-   "records": "records/clock1000/ministral3_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "ministral3-off",
-   "title": "Ministral 3 14B Reasoning, no thinking",
-   "records": "records/clock1000/ministral3-off_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "waits": "records/clock0/ministral3-off_vs_rules"
-  },
-  {
-   "brain": "mpcmap",
-   "records": "records/clock1000/mpcmap_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "qwen4",
-   "records": "records/clock1000/qwen4_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "qwen4-off",
-   "title": "Qwen4-35B-A3B, no thinking",
-   "records": "records/clock1000/qwen4-off_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "waits": "records/clock0/qwen4-off_vs_rules"
-  },
-  {
-   "brain": "astra",
-   "records": "records/clock1000/astra_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "sol62",
-   "records": "records/clock1000/sol62_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "terra61",
-   "records": "records/clock1000/terra61_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "qwen38",
-   "records": "records/clock1000/qwen38_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  },
-  {
-   "brain": "qwen38-low",
-   "title": "Qwen3.8-27B, low effort",
-   "records": "records/clock1000/qwen38-low_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "waits": "records/clock0/qwen38-low_vs_rules"
-  },
-  {
-   "brain": "qwen38-off",
-   "title": "Qwen3.8-27B, no thinking",
-   "records": "records/clock1000/qwen38-off_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "waits": "records/clock0/qwen38-off_vs_rules"
-  },
-  {
-   "brain": "opus56",
-   "records": "records/clock1000/opus56_vs_rules",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000
-  }
- ],
- "clocked_pairs": [
-  {
-   "records": "records/clock1000/gemma4_vs_gemma4-off",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/gptoss_vs_gptoss-low",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/inkling2_vs_inkling2-low",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/ministral3_vs_ministral3-off",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/nemotron3_vs_nemotron3-off",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/qwen38-low_vs_qwen38-off",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/qwen38_vs_qwen38-low",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/qwen38_vs_qwen38-off",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/qwen4_vs_qwen4-off",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/gemma4_vs_gptoss",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/gemma4_vs_inkling2",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/gemma4_vs_ministral3",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/gemma4_vs_nemotron3",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/gptoss_vs_inkling2",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/gptoss_vs_nemotron3",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/inkling2_vs_nemotron3",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/ministral3_vs_gptoss",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/ministral3_vs_inkling2",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  },
-  {
-   "records": "records/clock1000/ministral3_vs_nemotron3",
-   "cerebellum": "wct_moves_robust_s2",
-   "track": "global",
-   "arena": "quad12",
-   "clock": 1000,
-   "played": "2026-12-26"
-  }
- ],
- "marks": [
-  {
-   "brain": "still",
-   "name": "stands still",
-   "records": "records/still_vs_rules"
-  },
-  {
-   "brain": "wander",
-   "name": "walks from one random place to the next",
-   "records": "records/wander_vs_rules"
-  }
- ],
- "duels": [
-  {
-   "title": "Cerebellum match 1",
-   "records": "records/cerebellums_fixed_rules",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-22",
-   "arena": "quad"
-  },
-  {
-   "title": "Cerebellum match 2",
-   "records": "records/cerebellums_fixed_rules_kabaddi",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-22",
-   "arena": "kabaddi"
-  },
-  {
-   "title": "Cerebellum match 3",
-   "records": "records/cerebellums_fixed_rules_khokho",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-22",
-   "arena": "khokho"
-  },
-  {
-   "title": "Cerebellum match 4",
-   "records": "records/cerebellums_fixed_rules_parkour",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-22",
-   "arena": "parkour"
-  },
-  {
-   "title": "Cerebellum match 5",
-   "records": "records/cerebellums_fixed_rules_quad8",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-22",
-   "arena": "quad8"
-  },
-  {
-   "title": "Cerebellum match 6",
-   "records": "records/cerebellums_fixed_rules_quad12",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-22",
-   "arena": "quad12"
-  },
-  {
-   "title": "Cerebellum match 7",
-   "records": "records/cerebellums_fixed_rules_wct2017",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-22",
-   "arena": "wct2017"
-  },
-  {
-   "title": "Cerebellum match 8",
-   "records": "records/cerebellums_fixed_rules_wct2016",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-23",
-   "arena": "wct2016"
-  },
-  {
-   "title": "Cerebellum match 9",
-   "records": "records/cerebellums_fixed_rules_wct2021",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-23",
-   "arena": "wct2021"
-  },
-  {
-   "title": "Cerebellum match 10",
-   "records": "records/cerebellums_fixed_rules_rmua2022",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-23",
-   "arena": "rmua2022"
-  },
-  {
-   "title": "Cerebellum match 11",
-   "records": "records/cerebellums_fixed_rules_wct2026",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-26",
-   "arena": "wct2026"
-  },
-  {
-   "title": "Cerebellum match 12",
-   "records": "records/cerebellums_fixed_rules_meetup13",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-26",
-   "arena": "meetup13"
-  },
-  {
-   "title": "Cerebellum match 13",
-   "records": "records/cerebellums_fixed_rules_wct2015",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-26",
-   "arena": "wct2015"
-  },
-  {
-   "title": "Cerebellum match 14",
-   "records": "records/platforms_vs_cerebellums",
-   "what": "round robin of `wct_platforms` and the two cerebellums trained before it, under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-26",
-   "arena": "quad12"
-  },
-  {
-   "title": "Cerebellum match 15",
-   "records": "records/cerebellums_fixed_rules_flight2018",
-   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-27",
-   "arena": "flight2018"
-  },
-  {
-   "title": "Cerebellum match 16",
-   "records": "records/platforms_getup_vs_cerebellums",
-   "what": "round robin of `wct_platforms_getup` and the first two cerebellums trained here, under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-27",
-   "arena": "quad12"
-  },
-  {
-   "title": "Cerebellum match 17",
-   "records": "records/platforms_getup_vs_platforms",
-   "what": "`wct_platforms_getup` against `wct_platforms`, the policy it was trained from, under the fixed rules, both ways on seeds 0 to 7, arena with walls, 30 s",
-   "played": "2026-12-27",
-   "arena": "quad12"
-  }
- ],
- "fresh_starts": {
-  "records": "records/fresh_starts.json",
-  "human_scale": "records/human_scale_fresh",
-  "exam": [
-   {
-    "brain": "astra",
-    "records": "records/exam_fresh/astra_vs_rules"
-   },
-   {
-    "brain": "gemma4",
-    "records": "records/exam_fresh/gemma4_vs_rules"
-   },
-   {
-    "brain": "gptoss",
-    "records": "records/exam_fresh/gptoss_vs_rules"
-   },
-   {
-    "brain": "inkling2",
-    "records": "records/exam_fresh/inkling2_vs_rules"
-   },
-   {
-    "brain": "ministral3",
-    "records": "records/exam_fresh/ministral3_vs_rules"
-   },
-   {
-    "brain": "mpc",
-    "records": "records/exam_fresh/mpc_vs_rules"
-   },
-   {
-    "brain": "mpcmap",
-    "records": "records/exam_fresh/mpcmap_vs_rules"
-   },
-   {
-    "brain": "nemotron3",
-    "records": "records/exam_fresh/nemotron3_vs_rules"
-   },
-   {
-    "brain": "qwen38",
-    "records": "records/exam_fresh/qwen38_vs_rules"
-   },
-   {
-    "brain": "qwen4",
-    "records": "records/exam_fresh/qwen4_vs_rules"
-   },
-   {
-    "brain": "search",
-    "records": "records/exam_fresh/search_vs_rules"
-   }
-  ]
- },
- "human_scale": {
-  "records": "records/human_scale",
-  "brains": "records/human_scale_brains",
-  "people": {
-   "human-140": "a person who only walks, 1.4 m/s",
-   "human-270": "a jogger, 2.7 m/s"
-  }
- },
+ "exams": [],
+ "pairs": [],
  "league": {
-  "records": "records/cerebellum_league.json",
-  "whole": "records/cerebellum_league_quad12",
-  "played": "2026-12-28"
+  "records": "records/league"
  }
 }

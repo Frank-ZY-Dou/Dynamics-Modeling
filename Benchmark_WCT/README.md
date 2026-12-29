@@ -19,7 +19,7 @@
   <a href="media/benchmark_wct_qwen_g07.mp4?raw=1"><img src="media/preview_qwen_g07.webp" width="880" alt="Rendered replay from cameras close to the robots: Qwen3.8-27B (red) chases Qwen4-35B-A3B (blue) round the 12 m arena and tags it"></a>
 </p>
 <p align="center">
-  <sub>A recorded game, rendered: Qwen3.8-27B (red) chases Qwen4-35B-A3B (blue) and tags it after 26 s. Every frame is one
+  <sub>A recorded game of version 1, rendered: Qwen3.8-27B (red) chases Qwen4-35B-A3B (blue) and tags it after 26 s. Every frame is one
   recorded state. <a href="media/benchmark_wct_qwen_g07.mp4?raw=1">Full-quality film</a></sub>
 </p>
 
@@ -27,101 +27,45 @@ Two Unitree G1 humanoids ([Unitree Robotics, 2024](docs/REFERENCES.md#unitree202
 Tag's own. Each robot has a **brain**, the high-level controller that decides where to go, and a **cerebellum**, the
 low-level controller that moves its body. RobotWCT holds one fixed and measures the other.
 
+> **Version 2 of the game, 29 December 2026.** The line counts now, a robot that only stands is caught at each of the 204 places that we tried in the 12 m arena, a brain is examined from starts that nobody could know, and more:
+> [what it mends, and how the holes were found](docs/SCORING.md#what-version-2-mends). Its board is being filled. Everything that was played before is kept, and replays, in [`version1/`](version1).
+
 ## Highlights
 
 - **Brain and cerebellum, tested apart.** A brain is any program that names a point every 0.5 s: a language model, an agent,
   a planner. A cerebellum is a whole-body policy. Same cerebellum and different brains compares decisions; same brain
   and different cerebellums compares control.
-- **Everyone against everyone.** One table for the models of all makers, 16 chases a pair: [who beats whom](#who-beats-whom).
-- **Two abilities, by the clock.** Every entrant chases and runs from the same starts. A chaser is better the sooner it
-  catches, an evader the longer it stays free, and no chase is left out.
+- **One exam for every brain.** 32 chases against the same opponent, in both roles, half of them from starts that a public lottery draws after the entry was handed in: nobody can prepare for them, or choose them.
+- **A league for the cerebellums.** Everyone against everyone in nine arenas, more than 10,000 chases.
+- **Two abilities, by the clock.** A chaser is better the sooner it catches, an evader the longer it stays free, and no chase is left out.
 - **Thinking takes time.** A brain takes the exam twice: in a world that waits while it thinks, and in one that does not. There both
   brains think in the time of the game, and every 1,000 tokens take a second of it, for both alike: [the thinking clock](docs/SCORING.md#the-thinking-clock).
-- **A human scale.** Entrants also play the same stand-in for an athlete, from standing still (0 %) to full pace (100 %). The
-  best cerebellum so far is at 12 %, a person who only walks at 36 %.
 - **Arenas that exist.** Nine of World Chase Tag's own arenas and four other grounds, built from public drawings, rule
-  books and footage, each with its source. They ask for different things: in seven of the nine the same cerebellum comes
-  first again when everybody starts elsewhere ([how](docs/RESULTS.md#results-cerebellums)).
+  books and footage, each with its source.
 - **Exact replays, offline.** A game is deterministic and needs no GPU. Every recorded game replays state for state,
   with no model, so every number on the board can be checked.
-- **Checked for luck.** Every clear gap between the cerebellums came out again from starts nobody had seen, a score measured
-  twice, by different people, moved by a point or two, and a robot that only stands still gets 21 of 100: [how the board is
-  checked](docs/SCORING.md#how-the-board-is-checked).
-- **Two tracks.** A brain is given the positions and the map, or only the picture from its robot's own camera ([first results](docs/RESULTS.md#from-the-robots-own-camera)).
+- **Whose fault was it?** [Seconds gained](docs/SCORING.md#whose-seconds-the-brains-or-the-bodys) splits a recorded chase and lets a reference take over the brain, or the body: what each was worth, in seconds.
+- **A first finding.** Controllers that were trained on terrain take the other robot for an obstacle and step round the one they chase. [What it costs, and what mends it](docs/RESULTS.md).
+- **Played against itself.** Players that look for holes in the rules, and one that only stands, are part of the benchmark ([`humanoid/exploits.py`](humanoid/exploits.py)).
+- **Two tracks.** A brain is given the positions and the map, or only the picture from its robot's own camera.
 - **Open to everyone.** A model behind any OpenAI-compatible API plays as it is. [Bring yours](CONTRIBUTING.md).
 
 ## Leaderboard
 
-### Who beats whom
+<!-- tables: written by benchmark/leaderboard.py; do not edit by hand -->
 
-<!-- who beats whom: written by benchmark/leaderboard.py; do not edit by hand -->
+*Version 2 of the game is new: its board is being played.*
 
-| | brain | NEO | PLN | OPU | MPC | AST | MAP | SOL | SON | Q38 | TER | QW4 | GEM | HAI | RUL | OSS | MIN | NEM | INK | O56 | JDZ | won | rating |
-|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|---|
-| NEO | **Gemini 4 Neon** |  | · | 🟩 +0.6 | · | · | · | · | 🟩 +1.3 | 🟩 +6.5 | · | 🟩 +4.9 | · | 🟩 +2.3 | 🟩 +3.0 | 🟩 **+8.9** | · | · | · | · | · | 7 of 7 | **+6.4 s**<br><sub>+2.7 to +10.6</sub> |
-| PLN | **Planner** | · |  | · | 🟥 −0.1 | · | 🟩 +1.4 | · | · | · | · | · | 🟩 +3.9 | · | 🟩 +1.9 | 🟩 **+9.1** | 🟩 **+10.2** | 🟩 +8.5 | 🟩 **+10.5** | · | · | 7 of 8 | **+5.4 s**<br><sub>+2.0 to +9.2</sub> |
-| OPU | **Claude Opus 5.5** | 🟥 −0.6 | · |  | · | · | · | · | 🟩 +1.1 | 🟩 +4.1 | · | 🟩 +1.7 | · | 🟩 +1.3 | 🟩 +1.7 | 🟩 **+9.1** | · | · | · | · | · | 6 of 7 | **+5.3 s**<br><sub>+2.3 to +8.2</sub> |
-| MPC | **MPC brain** | · | 🟩 +0.1 | · |  | · | 🟩 +0.4 | · | · | · | · | · | 🟩 +4.8 | · | 🟩 **+10.9** | 🟥 −1.3 | · | 🟩 **+12.8** | 🟩 **+6.8** | · | · | 6 of 7 | **+5.3 s**<br><sub>+1.8 to +8.7</sub> |
-| AST | **GPT-6.3 Astra (Codex)** | · | · | · | · |  | · | 🟩 +0.8 | · | · | 🟩 +0.4 | · | · | · | 🟩 +5.5 | · | · | · | · | · | · | 3 of 3 | **+4.9 s**<br><sub>−0.8 to +10.4</sub> |
-| MAP | **Map-based MPC brain** | · | 🟥 −1.4 | · | 🟥 −0.4 | · |  | · | · | · | · | · | · | · | 🟩 +4.6 | · | · | · | · | · | · | 1 of 3 | **+4.5 s**<br><sub>+0.5 to +8.4</sub> |
-| SOL | **GPT-6.2 Sol (Codex)** | · | · | · | · | 🟥 −0.8 | · |  | · | · | 🟩 +1.4 | · | · | · | 🟩 +4.2 | · | · | · | · | · | · | 2 of 3 | **+4.4 s**<br><sub>−1.9 to +10.5</sub> |
-| SON | **Claude Sonnet 5.5** | 🟥 −1.3 | · | 🟥 −1.1 | · | · | · | · |  | 🟩 +2.3 | · | 🟩 +0.1 | · | 🟩 +1.9 | 🟩 +4.2 | 🟩 +1.6 | · | · | · | · | · | 5 of 7 | **+4.0 s**<br><sub>−0.3 to +8.7</sub> |
-| Q38 | **Qwen3.8-27B** | 🟥 −6.5 | · | 🟥 −4.1 | · | · | · | · | 🟥 −2.3 |  | · | 🟩 +1.4 | · | 🟩 +1.9 | 🟩 +7.1 | 🟩 +7.0 | · | · | · | · | · | 4 of 7 | **+3.6 s**<br><sub>+1.0 to +6.3</sub> |
-| TER | **GPT-6.1 Terra (Codex)** | · | · | · | · | 🟥 −0.4 | · | 🟥 −1.4 | · | · |  | · | · | · | 🟩 +3.2 | · | · | · | · | · | · | 1 of 3 | **+3.6 s**<br><sub>−1.4 to +8.4</sub> |
-| QW4 | **Qwen4-35B-A3B** | 🟥 −4.9 | · | 🟥 −1.7 | · | · | · | · | 🟥 −0.1 | 🟥 −1.4 | · |  | · | 🟩 +1.5 | 🟩 +5.5 | 🟩 +1.1 | · | · | 🟩 +6.4 | · | · | 4 of 8 | **+2.8 s**<br><sub>−1.1 to +6.9</sub> |
-| GEM | **Gemma 4 26B A4B** | · | 🟥 −3.9 | · | 🟥 −4.8 | · | · | · | · | · | · | · |  | · | 🟩 +3.4 | 🟩 +2.4 | · | 🟩 +7.8 | 🟩 **+10.5** | · | · | 4 of 6 | **+2.7 s**<br><sub>−0.8 to +6.5</sub> |
-| HAI | **Claude Haiku 5.5** | 🟥 −2.3 | · | 🟥 −1.3 | · | · | · | · | 🟥 −1.9 | 🟥 −1.9 | · | 🟥 −1.5 | · |  | 🟩 +3.3 | 🟥 −2.6 | · | · | · | · | · | 1 of 7 | **+2.0 s**<br><sub>−1.4 to +5.3</sub> |
-| RUL | **Fixed rules** | 🟥 −3.0 | 🟥 −1.9 | 🟥 −1.7 | 🟥 **−10.9** | 🟥 −5.5 | 🟥 −4.6 | 🟥 −4.2 | 🟥 −4.2 | 🟥 −7.1 | 🟥 −3.2 | 🟥 −5.5 | 🟥 −3.4 | 🟥 −3.3 |  | 🟩 +5.4 | 🟩 +3.1 | 🟩 +7.5 | 🟩 +2.6 | 🟥 −6.9 | 🟩 **+9.4** | 5 of 19 | 0 |
-| OSS | **gpt-oss-20b** | 🟥 **−8.9** | 🟥 **−9.1** | 🟥 **−9.1** | 🟩 +1.3 | · | · | · | 🟥 −1.6 | 🟥 −7.0 | · | 🟥 −1.1 | 🟥 −2.4 | 🟩 +2.6 | 🟥 −5.4 |  | 🟩 +6.2 | 🟩 +7.2 | 🟩 +4.4 | · | · | 5 of 13 | **+0.0 s**<br><sub>−2.6 to +2.9</sub> |
-| MIN | **Ministral 3 14B Reasoning** | · | 🟥 **−10.2** | · | · | · | · | · | · | · | · | · | · | · | 🟥 −3.1 | 🟥 −6.2 |  | · | · | · | · | 0 of 3 | **−4.7 s**<br><sub>−7.0 to −2.2</sub> |
-| NEM | **Nemotron 3 Nano 30B A3B** | · | 🟥 −8.5 | · | 🟥 **−12.8** | · | · | · | · | · | · | · | 🟥 −7.8 | · | 🟥 −7.5 | 🟥 −7.2 | · |  | 🟩 +6.4 | · | · | 1 of 6 | **−4.9 s**<br><sub>−8.6 to −1.0</sub> |
-| INK | **Inkling 2 Mini** | · | 🟥 **−10.5** | · | 🟥 **−6.8** | · | · | · | · | · | · | 🟥 −6.4 | 🟥 **−10.5** | · | 🟥 −2.6 | 🟥 −4.4 | · | 🟥 −6.4 |  | · | · | 0 of 7 | **−5.2 s**<br><sub>−8.5 to −1.6</sub> |
-| O56 | **Claude Opus 5.6 (Claude Code)** | · | · | · | · | · | · | · | · | · | · | · | · | · | 🟩 +6.9 | · | · | · | · |  | · | 1 of 1 | not yet |
-| JDZ | **Jingdong Zhang (a person)** | · | · | · | · | · | · | · | · | · | · | · | · | · | 🟥 **−9.4** | · | · | · | · | · |  | 0 of 1 | not yet |
+<!-- end of tables -->
 
-Row against column: how many seconds longer the brain of the row stayed free than it let the other, on average over 8 starts with the roles exchanged, 16 chases a pair. 🟩 the row won, 🟥 it lost; **bold**: p ≤ 0.05, which chance alone gives one pair in twenty; ·: not played yet; not yet: rated once it has met 3 others. Both robots run on Moves-robust S2, in the arena WCT Quad, so only the decisions differ. Rating: how many seconds stronger a brain is than the fixed rules, from all pairs at once ([Scoring](docs/SCORING.md#everyone-against-everyone)); under it the middle 95 % of what it would be if the 8 starts were drawn again. Of such draws Gemini 4 Neon leads 51 %, GPT-6.3 Astra (Codex) leads 20 %, Map-based MPC brain leads 8 %. 63 of 190 pairs played.
+All entries, the thinking clock, pair by pair, arena by arena, and every entry's source: [`LEADERBOARD.md`](LEADERBOARD.md). How a chase becomes a number: [`docs/SCORING.md`](docs/SCORING.md).
 
-Ahead of the fixed rules at chasing: Gemini 4 Neon (+2.7 s), Planner (+1.5 s), GPT-6.2 Sol (+0.9 s) and 5 more. At evading: Map-based MPC brain (+5.1 s), Claude Sonnet 5.5 (+5.0 s), MPC brain (+4.8 s) and 12 more. [Each role in its own table](LEADERBOARD.md#chasing-and-evading-apart).
-
-<!-- end of who beats whom -->
-
-### How good are they?
-
-An entrant has two abilities, in the numbers World Chase Tag gives for its athletes ([World Chase Tag, 2026a](docs/REFERENCES.md#wct2026a)): how often and how fast it catches, how
-often it escapes and how long it stays free ([Scoring](docs/SCORING.md)). Everybody in this table has met the same opponents, a stand-in for
-an athlete at 15 speeds from standing still to full pace, 1,200 games each in five arenas under the same fixed rules. A chase
-lasts 30 s at most. The human scale sets both abilities between somebody who never moves (0 %) and the athlete at full pace (100 %):
-
-| cerebellum | human scale | caught, as chaser | average chase time | escaped, as evader | average time free |
-|---|---|---|---|---|---|
-| *a jogger, 2.7 m/s* | **72 % (71 to 74)** | 86 % | 8.6 s | 84 % | 26.6 s |
-| *a person who only walks, 1.4 m/s* | **36 % (35 to 37)** | 58 % | 17.9 s | 68 % | 22.8 s |
-| GR00T decoupled ([`policies/groot_decoupled/`](policies/groot_decoupled/MODEL_CARD.md)) | **12 % (11 to 14)** | 25 % | 25.9 s | 38 % | 16.9 s |
-| SONIC ([`policies/sonic/`](policies/sonic/MODEL_CARD.md)) | **10 % (9 to 12)** | 22 % | 26.4 s | 37 % | 17.1 s |
-| `wct_moves_robust_s2` ([`policy/`](policy/MODEL_CARD.md)) | **10 % (9 to 11)** | 16 % | 27.3 s | 40 % | 17.3 s |
-| `wct_platforms` ([`policies/wct_platforms/`](policies/wct_platforms/MODEL_CARD.md)) | **9 % (8 to 10)** | 14 % | 27.6 s | 39 % | 17.4 s |
-| `wct_platforms_getup` ([`policies/wct_platforms_getup/`](policies/wct_platforms_getup/MODEL_CARD.md)) | **9 % (8 to 10)** | 14 % | 27.6 s | 39 % | 17.2 s |
-| `wct_walls_clean_s4` ([`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4/MODEL_CARD.md)) | **8 % (7 to 10)** | 16 % | 27.4 s | 36 % | 16.9 s |
-| Holosoma FastSAC ([`policies/holosoma_fastsac/`](policies/holosoma_fastsac/MODEL_CARD.md)) | **8 % (6 to 9)** | 16 % | 28.0 s | 34 % | 15.8 s |
-| PHP student ([`policies/php_student/`](policies/php_student/MODEL_CARD.md)) | **7 % (6 to 8)** | 12 % | 28.1 s | 35 % | 16.7 s |
-| Super Visual Mimic's released policy ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) | **0 % (-1 to 1)** | 5 % | 29.3 s | 15 % | 11.6 s |
-
-Swap the brain on the same robot and it moves a little: GPT-6.3 Astra (Codex), the best so far, takes it to 17.4 % (13.5 to 21.4) where the fixed rules reach 11.1 % (9.6 to 12.6).
-Of the language models it leads them the most, and two programs lead them too, the Map-based MPC brain (16.9 %) and the MPC brain (13.7 %); with four starts none of these leads is proven: [brains on the human scale](LEADERBOARD.md#brains-on-the-human-scale).
+**In version 1** nineteen brains, a person among them, and nine cerebellums played: [who beat whom](version1/README.md#who-beat-whom), [the whole board](version1/LEADERBOARD.md), [what came of it](version1/docs/RESULTS.md).
 
 <p align="center">
-  <a href="LEADERBOARD.md#the-brains-cards"><img src="media/cards.webp" width="880" alt="The brains' cards: for each its overall score and its scores for chase, run, thinking speed, valid answers and staying on its feet"></a>
+  <a href="version1/LEADERBOARD.md#the-brains-cards"><img src="media/cards.webp" width="880" alt="The brains' cards of version 1: for each its overall score and its scores for chase, run, thinking speed, valid answers and staying on its feet"></a>
 </p>
-<p align="center"><sub>Every brain takes the same exam, 16 chases against the fixed rules, which have 50 by construction. <a href="docs/SCORING.md#the-card">What the scores mean</a>. Eight starts are few: <a href="docs/SCORING.md#how-the-board-is-checked">from 16 others</a> five open models scored 41 to 52.</sub></p>
-<p align="center">
-  <a href="LEADERBOARD.md#the-cerebellums-cards"><img src="media/cards_cerebellums.webp" width="640" alt="The cerebellums' cards: Platforms 54, GR00T decoupled 53, Walls-clean S4 51, SONIC 50, Moves-robust S2 50, Platforms Get-up 41, Holosoma FastSAC 40, PHP student 30, Super Visual Mimic 23"></a>
-</p>
-<p align="center"><sub>The same exam for the cerebellums, under one brain: 16 chases against Moves-robust S2. Moves-robust S2, Walls-clean S4 and the two Platforms policies were trained for it, the others run as their makers released them. <a href="LEADERBOARD.md#who-beats-whom-cerebellum-against-cerebellum">Everyone against everyone, in nine arenas</a>.</sub></p>
-
-**Language models entered so far:** Claude Haiku 5.5, Claude Opus 5.5 and Claude Sonnet 5.5 ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a), [2026b](docs/REFERENCES.md#anthropic2026b), [2026c](docs/REFERENCES.md#anthropic2026c)), Claude Opus 5.6 through the Claude Code client ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), Gemini 4 Neon ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), GPT-6.3 Astra, GPT-6.2 Sol and GPT-6.1 Terra through the Codex client ([OpenAI, 2026c](docs/REFERENCES.md#openai2026c), [2026b](docs/REFERENCES.md#openai2026b), [2026a](docs/REFERENCES.md#openai2026a)), and the open weights gpt-oss-20b ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), Qwen3.8-27B and Qwen4-35B-A3B ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a), [2026b](docs/REFERENCES.md#qwen2026b)), Gemma 4 26B A4B ([Gemma Team, 2026](docs/REFERENCES.md#gemma2026)), Nemotron 3 Nano 30B A3B ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)), Inkling 2 Mini ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)) and Ministral 3 14B Reasoning ([Liu, A.H. et al., 2026](docs/REFERENCES.md#liu2026ministral)). GPT-6.2 Sol (Codex) and GPT-6.1 Terra (Codex) are not on the human scale yet. Three programs without a language model play too: the fixed rules, a planner that solves the pursuit game on the floor map ([both](benchmark/README.md)), and the MPC brain, which plans with a critic learned from games ([`examples/mpc_brain.py`](examples/mpc_brain.py)). And a person has played: Jingdong Zhang, pointing at the floor on the page of [`examples/human_brain.py`](examples/human_brain.py).
-
-Every match, every entry's source and the numbers behind them are in
-[`LEADERBOARD.md`](LEADERBOARD.md); what the results mean, and what limits them, in [`docs/RESULTS.md`](docs/RESULTS.md).
+<p align="center"><sub>The brains of version 1. They are invited to the new exam.</sub></p>
 
 ## Quick start
 
@@ -132,13 +76,13 @@ git clone https://github.com/Frank-ZY-Dou/Dynamics-Modeling
 cd Dynamics-Modeling/Benchmark_WCT
 pip install -r requirements.txt
 python humanoid/fetch_svm.py     # the robot model and the reference policy of Super Visual Mimic, pinned; needs git once
-bash tools/check.sh              # seconds: hashes, syntax, arena models, tables from the records
+bash tools/check.sh              # hashes, syntax, arena models, the rules case by case, tables from the records
 ```
 
 ```bash
 python benchmark/play.py --match rules,echo --seeds 2 --out runs/first                           # play a first match
-python benchmark/play.py --replay records/match3_qwen_quad12 --out runs/replay --workers 16     # replay a recorded match
-python benchmark/film.py records/match1_wct_arena g34_sonnet_vs_opus_seed5 --out runs/films     # film a recorded game on the CPU
+python benchmark/play.py --replay version1/records/match3_qwen_quad12 --out runs/replay --workers 16           # replay a recorded match
+python benchmark/film.py version1/records/match1_wct_arena g34_sonnet_vs_opus_seed5 --out runs/films           # film a recorded game on the CPU
 ```
 
 A replay is exact on processors without AVX-512 ([which were tried](docs/USAGE.md#quick-start)). Other arenas, the camera track, matches between cerebellums and the
@@ -157,7 +101,8 @@ all under [the same setting](CONTRIBUTING.md#the-same-setting-for-everybody). [L
 | an **arena** | a real arena of World Chase Tag, or one of its class, measured from its video with [our method](arena/measure/README.md) | [enter an arena](CONTRIBUTING.md#enter-an-arena) |
 
 ```bash
-python benchmark/play.py --match mine,rules --player "mine=command:python examples/command_player.py" --seeds 8 --out runs/mine
+python benchmark/play.py --match mine,rules --player "mine=command:python examples/command_player.py" --seeds 4 --from-seed 1000 --out runs/mine      # try it
+python benchmark/play.py --exam mine --draw ROUND:VALUE --player "mine=command:python examples/my_brain.py" --out records/exam/mine               # the exam
 ```
 
 An entry stays on the board as long as its records replay, and puts its author among the [contributors](#contributors).
@@ -184,15 +129,16 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 | read | for |
 |---|---|
 | [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) | what is measured, the two layers and the two tracks, what happens in a game |
-| [`docs/SCORING.md`](docs/SCORING.md) | how a chase becomes a number, how the board is checked, where the game is looser than World Chase Tag |
-| [`docs/RESULTS.md`](docs/RESULTS.md) | the results so far and their limits |
+| [`docs/SCORING.md`](docs/SCORING.md) | how a chase becomes a number, the exam, the clock, what version 2 mends, where the game is looser than World Chase Tag |
+| [`docs/RESULTS.md`](docs/RESULTS.md) | what version 2 has shown so far: controllers that dodge what they chase, what crossing a platform is worth |
+| [`version1/`](version1/README.md) | version 1 of the game: its board, its records, its results and the code that replays them |
 | [`docs/ARENAS.md`](docs/ARENAS.md) | every arena and where its measures come from |
 | [`docs/MATERIALS.md`](docs/MATERIALS.md) | every video, drawing and page the arenas were made from, with its link and its owner |
 | [`docs/USAGE.md`](docs/USAGE.md) | replays, matches, the camera track, your own model or policy, rendering |
 | [`LEADERBOARD.md`](LEADERBOARD.md) | the board, and every entry's source |
 | [`docs/REFERENCES.md`](docs/REFERENCES.md) | the papers, reports, rules and drawings it all rests on, in full |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | how to enter a brain, a cerebellum or an arena, the rules, and what happens to a pull request |
-| [`benchmark/README.md`](benchmark/README.md) | what a brain is told, the player protocol, the human scale and its limits |
+| [`benchmark/README.md`](benchmark/README.md) | what a brain is told, the player protocol, the camera track |
 | [`records/README.md`](records/README.md) · [`arena/README.md`](arena/README.md) · [`render/README.md`](render/README.md) · [`training/README.md`](training/README.md) | the recorded games, the arena models, the films, the training |
 
 <details>
@@ -200,18 +146,19 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 
 | path | contents |
 |---|---|
-| [`arena/`](arena) | the arenas in MuJoCo: the WCT Quad (version 4, measured from drawings and broadcast frames; version 3 beside it for its records), World Chase Tag's 8 m Quad, its arenas of 2021, 2017 and 2016 (measured from its videos), a kabaddi court, a kho-kho field and a parkour park, each with boundary walls; the Quad's checks |
-| [`humanoid/`](humanoid) | the robot in MuJoCo, the policy at its controls, floor map, driver, crossings, the game and its referee |
-| [`benchmark/`](benchmark) | players, matches and replays, the briefing a model gets, the tables, the plain film |
+| [`arena/`](arena) | the arenas in MuJoCo: the WCT Quad (version 4, measured from drawings and broadcast frames; version 3 beside it for its records), World Chase Tag's 8 m Quad, its arenas of 2021, 2017 and 2016 (measured from its videos), a kabaddi court, a kho-kho field and a parkour park; the Quad's checks |
+| [`humanoid/`](humanoid) | the robot in MuJoCo, the policy at its controls, floor map, driver, crossings, the game and its referee, and players that look for holes in the rules |
+| [`benchmark/`](benchmark) | players, matches, exams, the league and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |
 | [`policy/`](policy) | the default cerebellum, the controller of match 1, with its [model card](policy/MODEL_CARD.md) |
 | [`policies/`](policies) | further cerebellums, each with its model card and licence: three trained here, the others as their makers released them |
-| [`data/`](data) | the moves and proven crossings of every cerebellum, and its games between the fixed rules |
-| [`records/`](records) | every observation, answer, reply and state of the recorded matches, between brains and between cerebellums |
+| [`data/`](data) | how every cerebellum answers its commands, its moves and its proven crossings |
+| [`records/`](records) | every observation, answer, reply and state of the recorded games |
+| [`version1/`](version1) | version 1 of the game, whole |
 | [`render/`](render) | the photographic replay |
 | [`training/`](training) | how the policies were trained |
 | [`examples/`](examples) | brains to start from: a program without a model, one for any model behind an API, the two MPC brains, and the page on which a person plays |
-| [`docs/`](docs) | how it works, the scoring, the results, the arenas, and how to use every part |
+| [`docs/`](docs) | how it works, the scoring, the arenas, and how to use every part |
 | [`media/`](media) | the film and the pictures |
 | [`tools/check.sh`](tools/check.sh) | a check of this folder that needs no download |
 | [`LICENSE`](LICENSE), [`LICENSES/`](LICENSES), [`NOTICE`](NOTICE) | [the licences](#licence), and the notices of the parts that come from others |
@@ -225,7 +172,7 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 - [Jingdong Zhang](https://github.com/Evergreen0929): the brains Qwen4-35B-A3B and Qwen3.8-27B and their human scale, the RoboMaster 2022
   Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
   ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)); GPT-6.3 Astra and the player program for the Codex client
-  ([#12](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/12)).
+  ([#12](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/12)); and himself, the first person who took the exam ([#26](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/26)).
 - [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)); the Map-based MPC brain, which plans on the floor map of any arena ([#10](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/10)); the cerebellum
   `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)), and `wct_platforms_getup`, trained
@@ -236,7 +183,8 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 - [Zhengming Yu](https://github.com/Yzmblog): the Blacklist Flight Club arena of 2018, measured from two recordings
   ([#14](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/14)), and the tool that says which point to measure next ([#21](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/21)).
 - [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games
-  ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)), and so do the other scripts ([#23](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/23)).
+  ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)), and so do the other scripts ([#23](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/23)); Claude Opus 5.6 and the player program for the Claude Code client
+  ([#27](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/27)).
 - [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).
 
 An entry that is accepted puts its author on this list: [how to contribute](CONTRIBUTING.md).

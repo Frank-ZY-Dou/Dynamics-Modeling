@@ -60,19 +60,19 @@ superseded (the chaser on the Starter Plate):
 Obeys a command within 0.8 m of an obstacle: stand 84 of 90, turn away 67 of 90, turn on the spot 76 of 90. Falls
 beside obstacles: 8 of 720. In version 3 its driver proved 2 of 22 platform crossings good enough (at least 90 % success, at most
 5 % falls, in 24 trials each from anywhere):
-[`../../data/wct_walls_clean_s4/doors.json`](../../data/wct_walls_clean_s4/doors.json).
+[`../../data/wct_walls_clean_s4/doors.json`](../../version1/data/wct_walls_clean_s4/doors.json).
 
 Against the other cerebellums, each robot under its own and the fixed rules on both sides: see
-[the leaderboard](../../LEADERBOARD.md#cerebellums).
+[the leaderboard](../../version1/LEADERBOARD.md#cerebellums).
 
 ## The same file that played
 
 - Match 2 was played with this file. Every game record in
-  [`../../records/match2_walls_clean_s4`](../../records/match2_walls_clean_s4) names the policy it used, and the file was
+  [`../../records/match2_walls_clean_s4`](../../version1/records/match2_walls_clean_s4) names the policy it used, and the file was
   not written again after its export, which came almost four hours before the match began.
 - `python benchmark/play.py --replay records/match2_walls_clean_s4` plays all 48 games again with it, from the recorded
   replies of the models. Every observation the models saw, every outcome and every recorded state come out as recorded.
-- In [`../../records/cerebellums_fixed_rules`](../../records/cerebellums_fixed_rules) it drives one robot of a game while
+- In [`../../records/cerebellums_fixed_rules`](../../version1/records/cerebellums_fixed_rules) it drives one robot of a game while
   another policy drives the other.
 - The file holds the network's weights and the names of its tensors. It holds no paths, user names, host names or
   metadata fields.

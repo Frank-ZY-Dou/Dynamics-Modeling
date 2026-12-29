@@ -97,9 +97,9 @@ with it, the result on 17 sides is 86.7 % against 62.6 %.
 | GR00T decoupled | 0.1 % | 0.6 % | 44 % |
 | Holosoma FastSAC | 0.0 % | 9.0 % | 50 % |
 
-These five played the same test, each with its own best approach; SONIC was not played. Every trial: [`crossings.json`](../../data/wct_platforms/crossings.json) and, for the reference,
-[`crossings_reference.json`](../../data/wct_platforms/crossings_reference.json); the others are in `crossings_<name>.json` beside them; the script is
-[`evaluate_crossings.py`](../../training/evaluate_crossings.py). On four of the 16 sides, walking and running tied for this
+These five played the same test, each with its own best approach; SONIC was not played. Every trial: [`crossings.json`](../../version1/data/wct_platforms/crossings.json) and, for the reference,
+[`crossings_reference.json`](../../version1/data/wct_platforms/crossings_reference.json); the others are in `crossings_<name>.json` beside them; the script is
+[`evaluate_crossings.py`](../../version1/training/evaluate_crossings.py). On four of the 16 sides, walking and running tied for this
 policy on the seeds of the choice, and walking was used here. The script now chooses running in a tie, which gives 89.1 % instead of 89.0 %.
 
 **The benchmark's own measurement in World Chase Tag's eight arenas**: crossings that the driver may use (at least 90 % over and at most 5 % falls in 24 trials). The
@@ -128,7 +128,7 @@ In 540 further games in the 12 m Quad with walls, from other starts (seeds 5000 
 `wct_moves_robust_s2`: a difference of −1.7 points, with a 95 % interval that ends at −0.2. On that floor it is the steadier of the two.
 
 **Games.** It does not win more games. In the 12 m Quad each of the three policies won 16 of its 32 games, and this one has 8.8 % (7.9 to 9.8) on
-[the human scale](../../LEADERBOARD.md#the-human-scale), where `wct_moves_robust_s2` has 10.0 % (8.7 to 11.3), with 6 falls in 1,200 games against 31. The
+[the human scale](../../version1/LEADERBOARD.md#the-human-scale), where `wct_moves_robust_s2` has 10.0 % (8.7 to 11.3), with 6 falls in 1,200 games against 31. The
 fixed rules seldom send a robot over a platform, so these games hardly ask for what it does better.
 
 ## How it was chosen
@@ -144,7 +144,7 @@ new run with the final files. Seeds 5000 and up played no part in any choice.
 
 ## The same file that played
 
-- Every game record in [`../../records/platforms_vs_cerebellums`](../../records/platforms_vs_cerebellums) names the policy it used, and the file was not
+- Every game record in [`../../records/platforms_vs_cerebellums`](../../version1/records/platforms_vs_cerebellums) names the policy it used, and the file was not
   written again after its export.
 - `python benchmark/play.py --replay records/platforms_vs_cerebellums` plays all 48 games again: every one comes out exactly as recorded.
 - The file holds the network's weights and the names of its tensors. It holds no paths, user names, host names or metadata fields.

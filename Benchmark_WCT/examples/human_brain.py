@@ -3,7 +3,8 @@
 
     python examples/human_brain.py                              # opens http://127.0.0.1:8765
 
-You play the same 16 games against the fixed rules as every other brain: 8 starts, once as chaser and once as evader.
+You take the same exam as every other brain: 32 games against the fixed rules, 16 starts, once as chaser and once as evader.  Eight of the starts
+come from a public lottery (benchmark/draw.py), which is asked when your exam begins, so nobody can know them before.
 You see what a language model is told, drawn instead of written: the map, where both robots are, where they are heading,
 how fast they are, their ways, and the time left.  Left out are the heights of the structures and the list of crossings:
 the robot chooses those by itself.  The page asks for your name and lets you practise first, from starts 5000 and on;
@@ -15,7 +16,8 @@ games of practice are not kept, and at the end the page says which starts they w
   space                     stops and starts the game.  The world waits for you as long as you like, as it does for the models
   1, 2, 3                   a quarter, half (at first) or all of the speed of life, if the computer keeps up
 
-The games go to records/YOUR_NAME_vs_rules, in the format of every other brain's.  Standard library only; the server
+The games go to records/exam/YOUR_NAME, in the format of every other brain's.  If the program is ended before the last game, start it again with
+--name YOUR_NAME --resume: what you have played is kept, and a game that was cut goes on where it was.  Standard library only; the server
 answers to this computer alone.  On a remote machine: ssh -L 8765:127.0.0.1:8765 THAT_MACHINE, then open the address here.
 The page takes its typeface from Google Fonts, as the project page does; without a network it uses one of the computer's.
 
@@ -44,7 +46,7 @@ PAGE = Path(__file__).resolve().with_name("human_brain.html")
 HALF_SECOND = 0.5
 PACES = (0.25, 0.5, 1.0)
 NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,30}")              # as benchmark/play.py takes them
-TAKEN = ("rules", "search", "still", "wander", "echo", "person", "seeker")
+TAKEN = ("rules", "search", "still", "wander", "hider", "edger", "percher", "echo", "person", "seeker", "chaser", "evader")
 
 
 class Stopped(Exception):
@@ -240,7 +242,7 @@ def told_by(result, name):
     role, how, seconds = "chaser" if brains["chaser"] == name else "evader", s["outcome"], float(s["seconds"])
     ends = s.get("ends") or {}
     me, other = ends.get(role), ends.get("evader" if role == "chaser" else "chaser")
-    return {"role": role, "how": how, "seconds": seconds, "free": 30.0 if how in ("evaded", "chaser fell") else seconds,
+    return {"role": role, "how": how, "seconds": seconds, "free": 30.0 if how in ("evaded", "chaser fell", "chaser out") else seconds,
             "ends": [me[:2], other[:2]] if me and other else None}
 
 
@@ -251,16 +253,16 @@ def margin(rows):
 
 
 def others():
-    """What the brains of the leaderboard reached in the same 16 games: [name, code, margin], best first."""
+    """What the brains of the leaderboard reached in the same exam: [name, code, margin], best first."""
     found = []
     try:
         board = json.loads((ROOT / "leaderboard.json").read_text())
-        for entry in board["reference"]:
+        for entry in board["exams"]:
             files = sorted((ROOT / entry["records"]).glob("g*.result.json"))
-            if entry.get("track") != "global" or entry.get("arena") != "quad12" or entry["cerebellum"] != "wct_moves_robust_s2" or len(files) != 16:
+            if entry.get("track", "global") != "global" or entry.get("clock") or len(files) != 32:
                 continue
             brain = board["brains"][entry["brain"]]
-            found.append([brain["name"], brain.get("card", {}).get("code", ""), margin([told_by(json.loads(f.read_text()), entry["brain"]) for f in files])[2]])
+            found.append([entry.get("title") or brain["name"], brain.get("card", {}).get("code", ""), margin([told_by(json.loads(f.read_text()), entry["brain"]) for f in files])[2]])
     except (OSError, KeyError, ValueError):                      # a checkout without the records: the page leaves the comparison out
         return []
     return sorted(found, key=lambda one: -one[2])
@@ -274,12 +276,22 @@ def shown(folder):
         return str(folder.resolve())
 
 
-def play(table, name, out, seeds, first, address, extra):
-    """One call of benchmark/play.py, one game at a time, with the page as one of the two brains."""
+def drawn_now():
+    """The first round of the public lottery from now on, ROUND:VALUE; it is less than half a minute away."""
+    try:
+        said = subprocess.run([sys.executable, str(ROOT / "benchmark" / "draw.py"), "--after", "now"], capture_output=True, text=True, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise RuntimeError(f"the lottery that draws half of the starts cannot be asked: {error}")
+    if said.returncode:
+        raise RuntimeError(f"the lottery that draws half of the starts cannot be asked ({said.stderr.strip()[-300:]}); without a network give --draw ROUND:VALUE")
+    return said.stdout.strip()
+
+
+def play(table, name, out, games, plan, address, extra):
+    """One call of benchmark/play.py, one game at a time, with the page as one of the two brains.  plan: which games, as play.py takes it."""
     seen, me = set(), f"{shlex.quote(sys.executable)} {shlex.quote(str(Path(__file__).resolve()))} --seat {address}"
     rows, log = [], tempfile.TemporaryFile("w+")
-    game = subprocess.Popen([sys.executable, str(ROOT / "benchmark/play.py"), "--match", f"{name},rules", "--player", f"{name}=command:{me}",
-                             "--seeds", str(seeds), "--from-seed", str(first), "--workers", "1", "--out", str(out), *extra],
+    game = subprocess.Popen([sys.executable, str(ROOT / "benchmark/play.py"), *plan, "--player", f"{name}=command:{me}", "--workers", "1", "--out", str(out), *extra],
                             stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     try:
         while True:
@@ -305,9 +317,9 @@ def play(table, name, out, seeds, first, address, extra):
             if table.wish == "stop":
                 raise Stopped
             time.sleep(0.1)
-        if game.returncode or len(rows) != 2 * seeds:
+        if game.returncode or len(rows) != games:
             log.seek(0)
-            raise RuntimeError(f"benchmark/play.py ended with {game.returncode} after {len(rows)} of {2 * seeds} games:\n{log.read()[-1500:]}")
+            raise RuntimeError(f"benchmark/play.py ended with {game.returncode} after {len(rows)} of {games} games:\n{log.read()[-1500:]}")
         return rows
     finally:
         try:
@@ -321,14 +333,16 @@ def play(table, name, out, seeds, first, address, extra):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--name", help="your name on the board: letters, digits and hyphens (default: the page asks)")
-    parser.add_argument("--seeds", type=int, default=8, help="starts, each in both roles (default 8, the exam of every brain)")
-    parser.add_argument("--from-seed", type=int, default=0, help="the first start (default 0; from 1000 on the evader starts anywhere)")
+    parser.add_argument("--draw", metavar="ROUND:VALUE", help="the draw of eight starts of the exam, from benchmark/draw.py (default: the first after the exam has begun)")
+    parser.add_argument("--resume", action="store_true", help="go on with an exam that was cut; needs --name")
+    parser.add_argument("--seeds", type=int, help="no exam but so many starts from --from-seed on, each in both roles")
+    parser.add_argument("--from-seed", type=int, default=1000, help="with --seeds: the first start (default 1000; from there on the evader starts anywhere)")
     parser.add_argument("--practice", type=int, default=2, help="starts of a round of practice, each in both roles (default 2; 0: none)")
-    parser.add_argument("--out", type=Path, help="folder of the games (default records/NAME_vs_rules)")
+    parser.add_argument("--out", type=Path, help="folder of the games (default records/exam/NAME)")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--pace", type=float, default=0.5, choices=PACES, help="speed of the game at first: 1 is the speed of life (default 0.5)")
     parser.add_argument("--no-browser", action="store_true", help="only say where the page is")
-    for option in ("--assets", "--arena", "--policy", "--moves", "--doors"):
+    for option in ("--assets", "--arena", "--policy", "--moves", "--doors", "--motion"):
         parser.add_argument(option, help="as benchmark/play.py takes it")
     parser.add_argument("--clock", help=argparse.SUPPRESS)
     parser.add_argument("--seat", help=argparse.SUPPRESS)
@@ -337,9 +351,14 @@ def main():
         return seat(args.seat)
     if args.clock is not None:
         parser.error("the thinking clock counts tokens, and a person writes none: play in the world that waits")
-    if args.seeds < 1 or args.practice < 0:
+    if (args.seeds is not None and args.seeds < 1) or args.practice < 0:
         parser.error("--seeds must be at least 1, and --practice not negative")
-    given = {o: getattr(args, o) for o in ("assets", "arena", "policy", "moves", "doors") if getattr(args, o) is not None}
+    if args.resume and not args.name:
+        parser.error("--resume needs the --name under which you have begun")
+    given = {o: getattr(args, o) for o in ("assets", "arena", "policy", "moves", "doors", "motion") if getattr(args, o) is not None}
+    games = 32 if args.seeds is None else 2 * args.seeds
+    if args.seeds is None and set(given) - {"assets"}:
+        parser.error("the exam is the same for everybody: --arena, --policy and its measurements go with --seeds")
     extra = [word for option, value in given.items() for word in (f"--{option}", value)]
 
     def end(*_):                                                 # the terminal was closed: the games end with this program
@@ -347,8 +366,8 @@ def main():
     for name in ("SIGTERM", "SIGHUP"):
         if hasattr(signal, name) and signal.getsignal(getattr(signal, name)) != signal.SIG_IGN:
             signal.signal(getattr(signal, name), end)
-    folder = lambda name: args.out or ROOT / "records" / f"{name}_vs_rules"
-    table, address = Table(args.pace, args.name, args.practice > 0, 2 * args.seeds, folder), f"http://127.0.0.1:{args.port}"
+    folder = lambda name: args.out or (ROOT / "records" / "exam" / name if args.seeds is None else ROOT / "runs" / f"{name}_vs_rules")
+    table, address = Table(args.pace, args.name, args.practice > 0 and not args.resume, games, folder), f"http://127.0.0.1:{args.port}"
     if args.name and table.wrong(args.name):
         parser.error(table.wrong(args.name))
     try:
@@ -367,15 +386,21 @@ def main():
             table.practised = [5000, first + args.practice - 1]
             with tempfile.TemporaryDirectory() as d:
                 try:
-                    play(table, table.name, Path(d) / "practice", args.practice, first, address, extra)
+                    play(table, table.name, Path(d) / "practice", 2 * args.practice,
+                         ["--match", f"{table.name},rules", "--seeds", str(args.practice), "--from-seed", str(first)], address, extra)
                     time.sleep(3.0)                              # the end of the last game stays in sight
                 except Stopped:
                     pass
             first += args.practice
             table.begin("ready", 0)
         out = folder(table.name)
-        table.begin("exam", 2 * args.seeds)
-        rows = play(table, table.name, out, args.seeds, args.from_seed, address, extra)
+        table.begin("exam", games)
+        begun = [json.loads(f.read_text()).get("draw") for f in out.glob("g*.result.json")] if args.resume else []
+        plan = ["--exam", table.name, "--draw", args.draw or next(filter(None, begun), None) or drawn_now()] if args.seeds is None else ["--match", f"{table.name},rules", "--seeds", str(args.seeds), "--from-seed", str(args.from_seed)]
+        for f in out.glob("g*.result.json") if args.resume else ():      # what play.py wrote of a game that was cut: it writes it again
+            if "summary" not in json.loads(f.read_text()):
+                f.unlink()
+        rows = play(table, table.name, out, games, plan + ["--resume"] * args.resume, address, extra)
     except RuntimeError as error:
         print(error, file=sys.stderr, flush=True)
         with table.lock:
@@ -383,7 +408,7 @@ def main():
             table.changed()
         return stay(1)
     chase, free, longer = margin(rows)
-    same = (args.seeds, args.from_seed) == (8, 0) and not set(given) - {"assets"}
+    same = args.seeds is None
     with table.lock:
         table.summary = {"chase": chase, "free": free, "margin": longer, "folder": shown(out), "quoted": shlex.quote(shown(out)),
                          "practised": table.practised, "others": others() if same else []}

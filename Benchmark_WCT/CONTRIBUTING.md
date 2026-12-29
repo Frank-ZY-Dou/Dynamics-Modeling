@@ -4,10 +4,13 @@
 home. The games need no GPU. Every entry is played again here, game by game, and then stands on the
 [leaderboard](LEADERBOARD.md) and the [project page](https://frank-zy-dou.github.io/projects/RobotWCT/) with your name.
 
+> **Version 2 of the game** is played since 29 December 2026: [what it mends](docs/SCORING.md#what-version-2-mends). New entries are played in it. What was played in version 1 stays in
+> [`version1/`](version1), with its board and with your name, and replays there; whoever wants to be on the new board plays the new exam.
+
 | you bring | what it is | what it takes |
 |---|---|---|
-| **[a brain](#enter-a-brain)** | decides every 0.5 s where its robot goes: a language model, an agent, a planner, a learned policy | 16 games. For a language model that is about 750 answers, each from some 2,800 tokens of input |
-| **[a cerebellum](#enter-a-cerebellum)** | a whole-body policy for the Unitree G1 that goes where it is told | its moves and crossings measured, then its games against the others; CPU only |
+| **[a brain](#enter-a-brain)** | decides every 0.5 s where its robot goes: a language model, an agent, a planner, a learned policy | 32 games. For a language model that is about 1,000 answers, each from some 2,800 tokens of input |
+| **[a cerebellum](#enter-a-cerebellum)** | a whole-body policy for the Unitree G1 that goes where it is told | how it moves and what it crosses measured, then its games against the others; CPU only |
 | **[an arena](#enter-an-arena)** | a real arena of World Chase Tag, or one of its kind, measured from its video with [our method](arena/measure/README.md) | its readings and its fit, and the cerebellums of the board measured in it |
 | **[a better method](arena/measure/README.md#make-it-better)** | a step forward in how arenas are measured | the arenas that are here come out again, at least as well |
 | **[a change to the code](#change-the-code)** | a fix, a test, a tool, a clearer sentence | a small pull request |
@@ -19,8 +22,8 @@ home. The games need no GPU. Every entry is played again here, game by game, and
    They are measured with [one method](arena/measure/README.md), in which a language-model agent looks, reads, writes, fits and doubts. If it falls short on your footage, make the method better, and every
    arena after yours gains. Please do not start a pipeline of your own beside it.
 2. **More brains and more cerebellums: the more, the more fully tested and the newer, the better.** A model that came out last week tells more than one that everybody has tried; agents that plan ahead,
-   learned high-level policies, whole-body controllers that can do what these cannot (keep their feet inside the line, climb what an athlete climbs). And what is on the board already is not done:
-   [pairs that have not met](LEADERBOARD.md#who-beats-whom), the [thinking clock](LEADERBOARD.md#on-the-thinking-clock), the [human scale](benchmark/README.md#the-human-scale), the onboard camera track.
+   learned high-level policies, whole-body controllers that can do what these cannot (keep their feet inside the line, climb as fast as an athlete climbs, get up again). And what is on the board already is not
+   done: the [thinking clock](LEADERBOARD.md#on-the-thinking-clock), pairs that have not met, the onboard camera track.
 3. **Fair comparisons, and only those.** Everybody plays under [the same setting](#the-same-setting-for-everybody), and the time a brain takes to think is counted in the simulation, by one clock for both sides.
 
 Doubts are as welcome: replays on processors we have not tried ([which were](docs/USAGE.md#quick-start)), and holes in [the scoring](docs/SCORING.md).
@@ -31,25 +34,25 @@ Doubts are as welcome: replays on processors we have not tried ([which were](doc
 
 ## Before you start
 
-**1. Look whether it has been done.** Always, and before you spend anything on it. The same sixteen games a second time help nobody.
+**1. Look whether it has been done.** Always, and before you spend anything on it. The same games a second time help nobody.
 
 | look here | for |
 |---|---|
-| [the leaderboard](LEADERBOARD.md) | brains, cerebellums, which pairs have met, who has been on the clock, on the human scale, on the camera track |
+| [the leaderboard](LEADERBOARD.md) | brains, cerebellums, which pairs have met, who has been on the clock and on the camera track |
 | [the arenas](docs/ARENAS.md) | every arena that is in, and which event it was |
 | [the materials](docs/MATERIALS.md) | every video, drawing and page that something here was made from, with its link |
 | [the records](records/README.md) | everything that was played, second runs and additional matches included |
 | [the pull requests, open and closed](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pulls?q=is%3Apr+Benchmark_WCT), and [the issues](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/issues) | what somebody is working on now, and what was tried and not taken |
 
-If it is there, take what is missing beside it: another opponent, the clock, the human scale, the next arena. To play something again is worth a pull request if it answers a question (a newer version of the
+If it is there, take what is missing beside it: the clock, another opponent, the next arena. To play something again is worth a pull request if it answers a question (a newer version of the
 model, other starts, another machine), and then the pull request says which.
 
 **2. Say that you are at it.** Open a draft pull request, `Benchmark_WCT: NAME as a brain (in progress)`, or an [issue](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/issues), `[RobotWCT] NAME as a brain`, so that nobody else begins the same.
-Without news for two weeks it is free again.
+Without news for two weeks it is free again. A brain needs the draft before its exam: half of the starts are drawn when it is opened.
 
 **3. Then:**
 
-- **A brain or a cerebellum needs no permission.** Play its games and open the pull request.
+- **A brain or a cerebellum needs no permission.** Play its games and send them.
 - **Ask in the issue first** about a new arena, a change to how games are played or scored, a new dependency, and anything over 50 MB. The repository holds other projects too: begin the title with `[RobotWCT]`.
 - **An issue is for the question, the pull request for everything else.** Files, sources and progress go into the pull request.
 - **One pull request, one thing.** An entry and a change to the code go into two.
@@ -60,13 +63,13 @@ Two numbers may stand side by side only if they were made in the same way. So th
 
 | what | the setting |
 |---|---|
-| the arena | version 4 of the 12 m WCT Quad with its walls, unless another is named; 30 s a chase |
-| the starts and the roles | seeds 0 to 7, every start played twice with the roles exchanged, against the same opponent |
-| the other layer | brains: both robots under `wct_moves_robust_s2`; cerebellums: both steered by the fixed rules |
+| the game | version 2; the 12 m WCT Quad in its present version, unless another arena is named; 30 s a chase |
+| the starts and the roles | 16 starts, each played twice with the roles exchanged, against the same opponent: the seeds 0 to 7, and eight that a [public lottery](docs/SCORING.md#the-exam-of-a-brain) draws after the entry was handed in |
+| the other layer | brains: both robots under `wct_moves_robust_s2`, exactly as it stands in this folder; cerebellums: both steered by the fixed rules |
 | what a brain is told | the benchmark's own text and nothing else, the same for both sides, every 0.5 s of the game |
-| **the time to think** | in the first exam the world waits, for everybody. In the second it does not: [on the thinking clock](docs/SCORING.md#the-thinking-clock) both brains think at once while both robots run on, and an answer counts one second later for every 1,000 tokens written, the hidden reasoning included, at the same rate for both sides |
+| **the time to think** | in the first exam the world waits, for everybody. In the second it does not: [on the thinking clock](docs/SCORING.md#the-thinking-clock) both brains think at once while both robots run on, and an answer counts one second later for every 1,000 tokens written, the hidden reasoning and all calls included, at the same rate for both sides; a program without tokens pays its processor time |
 | the settings of a model | the same in every game it plays, and written on the board. The same model with less thinking is an entrant of its own |
-| attempts | the first complete run counts; nothing is tuned on the starts that are scored |
+| attempts | the first complete run counts, and one that was cut goes on where it was (`--resume`); nothing is tuned on the starts that are scored |
 
 Tokens and not seconds, because how long a server or a network takes says nothing about the brain and changes from day to day; so the game is the same on every machine and replays exactly.
 
@@ -96,8 +99,9 @@ If you have no other machine, say so in an issue before you spend anything on an
 |---|---|
 | a model behind an OpenAI-compatible chat API (vLLM, SGLang, llama.cpp, a hosted service) | [`examples/openai_player.py`](examples/openai_player.py), as it is; for OpenAI's gpt-oss add `--system-as gpt-oss` |
 | an OpenAI model through the Codex command-line client, with its login and no API key | [`examples/codex_player.py`](examples/codex_player.py). The client adds tools and notes of its own to every question, so the entry is named an agent |
+| a Claude model through the Claude Code command-line client, with its login and no API key | [`examples/claude_player.py`](examples/claude_player.py). Here too the client adds notes of its own, and the entry carries its name |
 | a program of your own, in any language | [`examples/command_player.py`](examples/command_player.py) |
-| you | [`examples/human_brain.py`](examples/human_brain.py): a page in your browser draws the arena and both robots, and you point where yours shall go. The sixteen chases of the exam take about half an hour, after as much practice as you like; the world waits whenever you press space. Play on a machine whose games [can be checked](#set-up) |
+| you | [`examples/human_brain.py`](examples/human_brain.py): a page in your browser draws the arena and both robots, and you point where yours shall go. The 32 chases of the exam take well under an hour, after as much practice as you like; the world waits whenever you press space. Play on a machine whose games [can be checked](#set-up) |
 | a brain for the onboard camera track | [`benchmark/seeker.py`](benchmark/seeker.py) and [what it is given](benchmark/README.md#the-onboard-rgb-camera-track) |
 
 Give a language model `system` as the system prompt and `input` as the one message, unchanged, and pass on what it says. If yours gets
@@ -111,61 +115,67 @@ python benchmark/play.py --match NAME,rules --player "NAME=command:python my_bra
 
 `runs/try/match.md` shows invalid answers and falls. Change what you like now, on seeds you will not be scored on: from 1000 on the evader starts anywhere on the floor.
 
-**3. Take the exam, twice.** 16 games against the fixed rules, 8 starts in both roles, the same for every brain; once in a world that waits while
+**3. Hand it in.** Commit and push your program or, for a model, its line in `leaderboard.json` with its settings (step 6), and open a **draft pull request**. Half of the exam's starts
+are drawn by [a public lottery](https://drand.love) in the half minute after that, so that nobody can prepare for them, or choose them:
+
+```bash
+DRAW=$(python benchmark/draw.py 28)          # 28: the number of your pull request.  The first one that you open for this entry counts
+```
+
+**4. Take the exam, twice.** 32 chases against the fixed rules, 16 starts in both roles; once in a world that waits while
 your brain thinks, and once on [the thinking clock](docs/SCORING.md#the-thinking-clock), where thinking takes time:
 
 ```bash
-python benchmark/play.py --match NAME,rules --player "NAME=command:python my_brain.py" --seeds 8 --out records/NAME_vs_rules
-python benchmark/play.py --match NAME,rules --player "NAME=command:python my_brain.py" --seeds 8 --clock 1000 --out records/clock1000/NAME_vs_rules
-python benchmark/scoring.py records/NAME_vs_rules            # its two abilities, and the exact test against the rules
+python benchmark/play.py --exam NAME --draw $DRAW --player "NAME=command:python examples/my_brain.py" --out records/exam/NAME
+python benchmark/play.py --exam NAME --draw $DRAW --player "NAME=command:python examples/my_brain.py" --clock 1000 --out records/clock1000/NAME
 ```
+
+If it is cut, by a limit of your account or by a crash, give the same command again with `--resume`: every reply is written down as it comes, and the match goes on after the last one. Do not begin anew.
 
 **For the clock your program says how many tokens it wrote**, thinking included, beside every reply: `{"reply": "...", "tokens": 812}`.
 
 - Take the number that the model's service reports: `usage.completion_tokens` of an OpenAI-compatible API, `usage.output_tokens` of Anthropic's,
   `thoughtsTokenCount` plus `candidatesTokenCount` of Gemini's. [`examples/openai_player.py`](examples/openai_player.py) does it already.
-- If one answer takes several calls, or several agents, add up those that follow each other; of those that run side by side the longest line counts.
-- A program that writes no tokens says `"tokens": 0`, and its entry says how long one decision takes it on one core.
+- If one answer takes several calls, or several agents, one after the other or side by side, add them all up.
+- A program that writes no tokens says `"tokens": 0` and `"seconds"`: the processor time that this answer took it, of all its threads and processes together ([`examples/command_player.py`](examples/command_player.py)). What it
+  prepares before the first question costs nothing.
 - The same brain with less thinking, or none, is an entrant of its own (`NAME-low`, `NAME-off`): on the clock, thinking less may pay.
 
-For the camera track add `--track rgb`. With `examples/openai_player.py` add `--log DIR` to the player's command: the calls belong to the
-entry (step 5).
+The camera track has one exam, in a world that waits: add `--track rgb` and leave out the second line. With `examples/openai_player.py` add `--log DIR` to the player's command: the calls belong to the
+entry (step 6).
 
-**4. Go further, if you can.** Neither is needed to enter:
+**5. Meet another brain, if you like.** It moves no rank, but it is the better match to watch:
 
 ```bash
-# against another brain: a cell of the table of who beats whom, 16 games in the 12 m Quad on the reference cerebellum
-python benchmark/play.py --match NAME,OTHER --player "NAME=command:..." --player "OTHER=command:..." --seeds 8 --out records/pairs/NAME_vs_OTHER
-# on the human scale: 32 games against a stand-in for an athlete, about 1,600 answers
-python benchmark/human_scale.py --brain NAME --player "NAME=command:..." --cerebellum moves-robust-s2 --arena quad12 --seeds 4 --search --keep --out records/human_scale_brains
+python benchmark/play.py --match NAME,OTHER --draw $DRAW --seeds 16 --player "NAME=command:..." --player "OTHER=command:..." --out records/pairs/NAME_vs_OTHER
 ```
 
-**5. Put it on the board.** In [`leaderboard.json`](leaderboard.json) add the brain and its match:
+**6. Put it on the board.** In [`leaderboard.json`](leaderboard.json) add the brain and its exams:
 
 ```json
-"brains":    {"NAME": {"name": "Full Name 1.0",
-                       "source": "[Maker](https://...), model `exact-name` at revision or date, called through ...",
-                       "settings": "effort, temperature, top_p, output limit; tools or none; model calls per answer",
-                       "card": {"code": "ABC", "maker": "Maker", "colour": "#12ab9f"}}},
-"reference": [{"brain": "NAME", "records": "records/NAME_vs_rules", "cerebellum": "wct_moves_robust_s2", "track": "global", "arena": "quad12"}],
-"clocked":   [{"brain": "NAME", "records": "records/clock1000/NAME_vs_rules", "cerebellum": "wct_moves_robust_s2", "arena": "quad12", "clock": 1000}]
+"brains": {"NAME": {"name": "Full Name 1.0",
+                    "source": "[Maker](https://...), model `exact-name` at revision or date, called through ...",
+                    "settings": "effort, temperature, top_p, output limit; tools or none; model calls per answer",
+                    "card": {"code": "ABC", "maker": "Maker", "colour": "#12ab9f"}}},
+"exams":  [{"brain": "NAME", "records": "records/exam/NAME", "pull": 28},
+           {"brain": "NAME", "records": "records/clock1000/NAME", "clock": 1000, "pull": 28}],
+"pairs":  [{"records": "records/pairs/NAME_vs_OTHER"}]
 ```
 
-The `card` is your livery: three letters and a colour of your own, for [your card](docs/SCORING.md#the-card) and your robot. We render the portrait from one of
+The `card` is your livery: three letters and a colour of your own, for your card on the project page and your robot. We render the portrait from one of
 your games. If the model or the method has a paper or a report, cite it in `source`, (Author, year), and add it to [`docs/REFERENCES.md`](docs/REFERENCES.md) in the
 same style.
 
-A match against another brain goes into `pairs`, `{"records": "records/pairs/NAME_vs_OTHER", "cerebellum": "wct_moves_robust_s2", "track": "global", "arena": "quad12", "played": "DATE"}`,
-and fills its two cells of [who beats whom](LEADERBOARD.md#who-beats-whom) by itself. For a language model keep, beside every game, its calls as `gNN_….calls.jsonl`, one line a call: model, settings,
+For a language model keep, beside every game, its calls as `gNN_….calls.jsonl`, one line a call: model, settings,
 seconds, tokens, why it stopped, and what became of a call that failed ([what a record holds](records/README.md)). Then:
 
 ```bash
-python benchmark/leaderboard.py                                                          # writes LEADERBOARD.md and the table of README.md
-python benchmark/play.py --replay records/NAME_vs_rules --out runs/verify --workers 8     # must say: 16 exactly as recorded
-bash tools/check.sh                                                                      # must end with: all checks passed
+python benchmark/leaderboard.py                                                          # writes LEADERBOARD.md and the short tables of README.md
+python benchmark/play.py --replay records/exam/NAME --out runs/verify --workers 8         # must say: 32 exactly as recorded
+bash tools/check.sh records/exam/NAME                                                    # must end with: all checks passed
 ```
 
-**6. Open [the pull request](#the-pull-request).**
+**7. Push the records and mark [the pull request](#the-pull-request) as ready.**
 
 ## Enter a cerebellum
 
@@ -174,38 +184,33 @@ Mimic's exporter writes them. It should turn on the spot (commands 12 and 13): w
 built otherwise, with other inputs, gains or files, comes in through a pilot of its own in [`humanoid/guests.py`](humanoid/guests.py), which shows it the robot as its
 maker does: those of GR00T, Holosoma and Perceptive Humanoid Parkour are there to copy from.
 
-**2. Measure it** in version 4 of the 12 m Quad: its moves, the crossings its driver can prove, then the reference games, 64 without walls and 64 with
-them (these scripts take version 3 unless told):
+**2. Measure it.** How it answers its commands, once: the driver looks ahead with that. Then, in every arena in which it shall play, its moves and the crossings that the driver can prove:
 
 ```bash
-python humanoid/moves.py --out runs/NAME --policy DIR --seeds 4 --workers 16 --arena arena/wct_quad_v4.xml
-python humanoid/doors.py --moves runs/NAME/moves.json --out runs/NAME --policy DIR --spot-turns --workers 16 --arena arena/wct_quad_v4.xml
-python humanoid/game.py --moves runs/NAME/moves.json --doors runs/NAME/doors.json --out runs/NAME --policy DIR --spot-turns --chases 64 --workers 16 --arena arena/wct_quad_v4.xml
-python humanoid/game.py --moves runs/NAME/moves.json --doors runs/NAME/doors.json --out runs/NAME --policy DIR --spot-turns --chases 64 --workers 16 --arena arena/wct_quad_v4_walls.xml
+D=policies/NAME; A=wct_quad_v4; R=data/NAME/quad12          # the arena's file, and where its measurements go; the names of the other arenas: python benchmark/play.py --help
+python humanoid/motion.py --policy $D --spot-turns --out data/NAME --workers 16
+python humanoid/moves.py --policy $D --seeds 4 --arena arena/$A.xml --out $R --workers 16
+python humanoid/doors.py --policy $D --spot-turns --moves $R/moves.json --motion data/NAME/motion.json --arena arena/$A.xml --out $R --workers 16
 ```
 
+`motion.py` says how far the robot goes on when it is told to stand, and how far the forecast can be trusted: the better a controller does what it is told, the nearer to the line it may run.
+
 **3. Put it in this folder**: `policy.onnx` and `meta.json` into `policies/NAME/`, with a `MODEL_CARD.md` like
-[this one](policies/wct_walls_clean_s4/MODEL_CARD.md); `moves.json`, `doors.json` and the two `game_rules_vs_rules_*.json` into `data/NAME/quad12/`. Add it to
+[this one](policies/wct_walls_clean_s4/MODEL_CARD.md), and the measurements into `data/NAME/`. Add it to
 `cerebellums` in [`leaderboard.json`](leaderboard.json), with `"policy": "policies/NAME"`, `"data": "data/NAME"`, `"spot_turns": true`, as `play` the name it
 plays under (letters, digits and hyphens), its `source` (who trained it, with what code and data) and the `licence` of its weights.
 
-**4. Play it against the others**, each robot under its own cerebellum and the fixed rules on both sides:
+**If it was trained with another robot before it**, say `"sees_robots": true`. A controller with a depth camera that knows terrain alone takes the other robot for an obstacle and dodges it, so by
+default that one is blanked out of its depth image. One that has learned what to do about an opponent may see it.
+
+**4. Play it against the others**, each robot under its own cerebellum and the fixed rules on both sides, in all nine of World Chase Tag's arenas: it is rated when it has met everybody in all of them. The starts are
+those of the league, which is there already, so only its own games are played, 288 against every opponent:
 
 ```bash
-python benchmark/play.py --match rules@NAME,rules@moves-robust-s2,rules@walls-clean-s4 --seeds 8 --out records/NAME_vs_cerebellums
+python benchmark/league.py --cerebellum NAME --draw DRAW_OF_THE_LEAGUE --out records/league --workers 16      # it stands at the top of every file of records/league
 ```
 
-Add that folder to `duels` in `leaderboard.json`. (`play.py` takes a cerebellum's measurements for the arena of the game from `data/NAME/<arena>/`.)
-
-**5. Put it on [the human scale](benchmark/README.md#the-human-scale)**, if you can: step 2 in World Chase Tag's other four arenas too
-(`arena/wct_quad8.xml`, `wct_2021.xml`, `wct_2017.xml`, `wct_2016.xml`, into `data/NAME/quad8/`, `wct2021/`, `wct2017/`, `wct2016/`), then 1,200 games against
-the stand-in for an athlete. The tables of the others stay as they are:
-
-```bash
-python benchmark/human_scale.py --cerebellum NAME --arena quad12,quad8,wct2021,wct2017,wct2016 --out records/human_scale --workers 16
-```
-
-**6.** Run `python benchmark/leaderboard.py` and `bash tools/check.sh`, and open [the pull request](#the-pull-request). Add the weights if you may share them, or
+**5.** Run `python benchmark/leaderboard.py` and `bash tools/check.sh`, and open [the pull request](#the-pull-request). Add the weights if you may share them, or
 say where they are. A cerebellum whose weights nobody can get is listed as such: nobody can replay its games.
 
 Brains can then be played on it, `python benchmark/play.py --policy NAME ...`.
@@ -226,15 +231,16 @@ them; draw it into a photograph or a broadcast frame all the same.
 **List its materials**: every video, picture, drawing and document by others that you used goes onto [the list of materials](docs/MATERIALS.md#add-yours), with its link, its owner and what you read from it
 (which seconds, which page), so that the owner can be asked. The material itself stays out of the pull request.
 
-**2. Write it**: `arena/make_NAME.py` takes its numbers from the fit and writes `arena/NAME.xml` and `arena/NAME_walls.xml`, with what [`arena/README.md`](arena/README.md) asks of an arena file, and marks how sure every part is.
-Register it in `ARENAS` in [`benchmark/play.py`](benchmark/play.py), in `SETTING` in [`benchmark/brief.py`](benchmark/brief.py) (the two sentences a brain is told about it) and in `arenas` in [`leaderboard.json`](leaderboard.json).
+**2. Write it**: `arena/make_NAME.py` takes its numbers from the fit and writes `arena/NAME.xml`, with what [`arena/README.md`](arena/README.md) asks of an arena file, and marks how sure every part is.
+Register it in `ARENAS` in [`benchmark/play.py`](benchmark/play.py), in `SETTING` in [`benchmark/brief.py`](benchmark/brief.py) (the two sentences a brain is told about it) and in `arenas` in [`leaderboard.json`](leaderboard.json), with
+`"league": true` if it is one of World Chase Tag's.
 
-**3. Measure the cerebellums of the board in it**: step 2 of [Enter a cerebellum](#enter-a-cerebellum) with `--arena arena/NAME.xml` (`arena/NAME_walls.xml` for the games with walls), into `data/<cerebellum>/NAME/`.
+**3. Measure the cerebellums of the board in it**: `moves.py` and `doors.py` of [Enter a cerebellum](#enter-a-cerebellum) with `--arena arena/NAME.xml`, into `data/<cerebellum>/NAME/`.
 
-**4. Play their round robin there**, add it to `duels`, run `python benchmark/leaderboard.py` and `bash tools/check.sh`, and open [the pull request](#the-pull-request):
+**4. Play the league there**, run `python benchmark/leaderboard.py` and `bash tools/check.sh`, and open [the pull request](#the-pull-request):
 
 ```bash
-python benchmark/play.py --arena NAME --match rules@moves-robust-s2,rules@walls-clean-s4,rules@released --seeds 8 --out records/cerebellums_fixed_rules_NAME
+python benchmark/league.py --arena NAME --draw DRAW_OF_THE_LEAGUE --out records/league --workers 16
 ```
 
 Use only drawings, photographs and film that you may use, and name them. A frame of somebody's video does not go into the repository.
@@ -242,7 +248,8 @@ Use only drawings, photographs and film that you may use, and name them. A frame
 ## Change the code
 
 - **The records must still replay.** A change that alters one recorded game is a new version of the game, and that needs an issue first. Replay at least
-  `records/match3_qwen_quad12` and `records/cerebellums_fixed_rules_quad12`.
+  one exam, and a sample of the league: `python benchmark/league.py --check records/league --sample 60`.
+- **The rules must still hold:** `python tools/test_rules.py` tries them case by case. A rule that you mend gets a case of its own there.
 - **No new dependency** without an issue: [`requirements.txt`](requirements.txt) is short on purpose.
 - **Match the code around it.** A script says at its top what it does and how it is called; names are whole words; a comment says why.
 - **Numbers come from records.** No table is typed by hand: `python benchmark/leaderboard.py` writes the board.
@@ -252,16 +259,17 @@ Use only drawings, photographs and film that you may use, and name them. A frame
 
 They keep the board fair, and every entry on it follows them.
 
-1. **The game.** The arena with its boundary walls (the 12 m WCT Quad in its present version unless another is named), the chaser where the arena says, 30 s, an answer
-   every 0.5 s, seeds 0 to 7.
+1. **The game.** Version 2, the 12 m WCT Quad in its present version unless another arena is named, the chaser where the arena says, 30 s, an answer
+   every 0.5 s, the 16 starts of the exam.
 2. **One layer at a time.** Between brains both robots run under one cerebellum; between cerebellums both are steered by one brain. An entry that changes both is
    welcome in `records/`, but it ranks neither layer.
 3. **A brain sees what its track gives it**, and nothing else of the simulation. In its first exam it may think as long as it likes, for the simulation waits.
    In the second its thinking is paid for on [the thinking clock](docs/SCORING.md#the-thinking-clock): by its tokens, at one rate for both sides, in the same time that both robots move in.
 4. **Every turn counts.** No valid answer counts as standing and as an invalid answer, whatever the reason on the brain's side: a reply that cannot be read, or a request
    that the model's own service refused. A fault on the way (a network error, an account's limit) is not an answer: that call is made again.
-5. **Every chase counts.** A fall counts on the clock like a tag ([Scoring](docs/SCORING.md)).
-6. **The first complete run is the entry.** If you played it more than once, say so and bring every run. Nothing is tuned on the seeds it is scored on.
+5. **Every chase counts.** A fall counts on the clock like a tag, and so does leaving the arena ([Scoring](docs/SCORING.md)).
+6. **The first complete run is the entry.** A run that was cut is not begun anew but goes on (`--resume`). If you played it more than once, say so and bring every run. Nothing is tuned on the starts it is scored on,
+   and an entry that is handed in again keeps the draw of its first pull request.
    Every seed your brain was tried on is said in the pull request.
 7. **Say what answered**: the model and its exact version, its settings, how it was called and when, and everything it was given beyond the benchmark's own
    text. A replay proves the game; for who answered, your word stands.
@@ -284,8 +292,9 @@ Title: `Benchmark_WCT: NAME as a brain` (or `as a cerebellum`, `as an arena`). C
 - [ ] one entry, or one change
 - [ ] the same setting as everybody's, or it says here what differs
 - [ ] every game of every run is there: `.result.json`, `.decisions.jsonl`, `.npz`, `wct.mjb`, and `.calls.jsonl` for a language model
+- [ ] the draw is that of this pull request: `python benchmark/draw.py NUMBER --check ROUND:VALUE` says "right"
 - [ ] `play.py --replay` says that every game is exactly as recorded
-- [ ] a brain has taken the exam twice, in a world that waits and on the thinking clock (`--clock 1000`), and says the tokens of every reply
+- [ ] a brain has taken the exam twice (`--exam`), in a world that waits and on the thinking clock (`--clock 1000`), and says the tokens of every reply, or the processor seconds
 - [ ] every video, picture, drawing and document by others that I used is on the list of materials (`docs/materials.json`), and none of them is in the pull request
 - [ ] an arena was measured with `arena/measure/`: its readings, its fit and two frames that the fit has not seen are there
 - [ ] `python benchmark/leaderboard.py` was run and `LEADERBOARD.md` is in the pull request
@@ -293,7 +302,7 @@ Title: `Benchmark_WCT: NAME as a brain` (or `as a cerebellum`, `as an arena`). C
 - [ ] no keys, account names, e-mail addresses, home folders or private prompts in any file
 ```
 
-**Sizes.** 16 games are about 7 MB. Weights up to 50 MB may go into the folder; larger ones stay where they are, with a link and a SHA-256. No videos, no
+**Sizes.** 32 games are about 4 MB. Weights up to 50 MB may go into the folder; larger ones stay where they are, with a link and a SHA-256. No videos, no
 datasets, no compiled programs.
 
 **Privacy.** Read your logs before you send them. An API key that was ever in a commit is public: revoke it, then rewrite the branch.
@@ -306,7 +315,7 @@ datasets, no compiled programs.
    model does not run here.
 2. **We play it again.** Every recorded game is replayed on our side and compared state for state.
 3. **We count it again.** The tables are made anew from the records, and the numbers in your description are held against them.
-4. **We ask**, in the pull request, if something does not fit. If your entry would take the first place, we may ask for more games, on starts that the board does not use (`--from-seed`).
+4. **We ask**, in the pull request, if something does not fit. If your entry would take the first place, we may ask for more games, on starts of a later draw.
 5. **We merge it** as one commit with you as its author, and put it on the leaderboard, in the README and on the project page.
 
 It is not taken if the same thing is here already, if its games do not replay, if it is not clear what answered, if somebody else's rights stand in the way, or if it breaks [a rule](#the-rules). It can be

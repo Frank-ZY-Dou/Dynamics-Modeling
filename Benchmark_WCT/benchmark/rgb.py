@@ -23,6 +23,7 @@ import math
 
 from PIL import Image
 
+import agents
 import camera
 import llm
 import players
@@ -30,9 +31,9 @@ import players
 RULES = """You steer one humanoid robot in a game of chase tag (World Chase Tag rules, adapted to robots).
 
 - Two robots, the same model and the same controller, in a 12 x 12 m arena full of platforms, beams and tube frames,
-  with walls round it. The chaser is red, the evader is blue.
+  with a line on the floor round it. The chaser is red, the evader is blue.
 - The chaser wins by touching the evader within {seconds:g} s; the evader wins by not being touched. A robot that falls
-  loses. {start}
+  loses, and so does one whose hips cross the line round the arena. {start}
 - You are not told where the robots are. Every 0.5 s you get one picture from the camera on your robot's chest,
   {width} x {height} pixels. The camera is about {above:.1f} m above the floor and looks ahead and {pitch:.0f} degrees
   down. The picture spans {across:.0f} degrees from left to right and {updown:.0f} degrees from top to bottom, so the
@@ -40,13 +41,14 @@ RULES = """You steer one humanoid robot in a game of chase tag (World Chase Tag 
 - You answer where your robot should go, as a point in its own frame at this moment: metres ahead of it and metres to
   its left (negative: behind it, to its right). The controller plans the way there round the obstacles, runs when it
   can, and turns by itself. To look round, name a point beside or behind the robot.
-- A point too close to an obstacle is moved to the nearest free place.
-- With each picture you get: role, time and time_left in seconds, your speed in m/s, and last: what became of your last
-  answer: start, going, arrived, standing, crossing or crossed (a platform), missed (a move over a platform failed), stuck.
+- A point too close to an obstacle or to the line is moved to the nearest free place. The controller keeps its ways inside
+  the line and brakes before it, but a robot that runs at the line slides on.
+- With each picture you get: role, time and time_left in seconds, your speed in m/s, and last: what has
+  happened since: start, going, arrived, standing, crossing or crossed (a platform), missed (a move over a platform failed), stuck.
 
 Answer with one JSON object and nothing else, one of:
   {{"go": [ahead, left]}}                    go to that point
-  {{"go": [ahead, left], "gait": "walk"}}    the same, never running
+  {{"go": [ahead, left], "gait": "walk"}}    the same, at a walk
   {{"stand": true}}                          stay where you are
 """
 
@@ -68,17 +70,12 @@ def to_arena(answer, me):
     """An answer in the robot's own frame as an answer in the arena's frame (agents.read); None if it is not one."""
     if not isinstance(answer, dict):
         return None
-    if answer.get("stand") is True and "go" not in answer:
+    go, stand = answer.get("go"), answer.get("stand")
+    if stand is True and "go" not in answer:
         return {"stand": True}
-    go = answer.get("go")
-    if not isinstance(go, (list, tuple)) or len(go) != 2:
+    if stand not in (None, False) or not isinstance(go, (list, tuple)) or len(go) != 2 or not all(map(agents.number, go)):
         return None
-    try:
-        ahead, left = (float(v) for v in go)
-    except (TypeError, ValueError):
-        return None
-    if not (math.isfinite(ahead) and math.isfinite(left)):
-        return None
+    ahead, left = map(float, go)
     turn = math.radians(me["heading"])
     out = {"go": [round(me["x"] + ahead * math.cos(turn) - left * math.sin(turn), 3),
                   round(me["y"] + ahead * math.sin(turn) + left * math.cos(turn), 3)]}

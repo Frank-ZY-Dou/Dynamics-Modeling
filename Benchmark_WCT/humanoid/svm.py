@@ -222,6 +222,7 @@ class Release:
     def __init__(self, directory=ASSETS, policy=None):
         self.dir = Path(directory)
         self.meta = json.loads((self.dir / "meta.json").read_text())
+        self.robot = dict(self.meta)              # of the reference robot itself: a world is built from it, whatever controller comes in
         guest = None
         if policy is not None:
             other = json.loads((Path(policy) / "meta.json").read_text())
@@ -291,6 +292,8 @@ class Address:
 
 class Pilot:
     """The policy at the controls of one robot: what it is shown, and what becomes of its answer."""
+
+    moves_itself = False                      # a stand-in for a person does (person.py): it is carried and not driven
 
     def __init__(self, release, address, terrain, seed=0):
         meta, camera = release.meta, release.meta["camera"]
@@ -390,20 +393,42 @@ class World:
         """Bring the kinematics up to date after placing the robots."""
         mujoco.mj_forward(self.model, self.data)
 
-    def step(self, commands):
-        """One control step.  Every robot decides on the same state before any of them moves."""
-        targets = {name: pilot.think(self.data, commands[name]) for name, pilot in self.pilots.items()}
+    def step(self, commands, judge=None):
+        """One control step.  Every robot decides on the same state before any of them moves.  judge(world) is asked between the steps of
+        the physics, of which a control step has several; returns [(seconds since its beginning, what it said)], without its Nones."""
+        data, before = self.data, self.state()
+        targets = {name: pilot.think(data, commands[name]) for name, pilot in self.pilots.items()}
+        if not any(pilot.moves_itself for pilot in self.pilots.values()) and not np.array_equal(before, self.state()):
+            raise ValueError("a controller has changed the state of the world while it was to look at it")
         for name, pilot in self.pilots.items():
-            self.data.ctrl[pilot.at.actuator] = targets[name]
-        for _ in range(self.substeps):
-            mujoco.mj_step(self.model, self.data)
-        mujoco.mj_forward(self.model, self.data)
+            if not np.isfinite(targets[name]).all():
+                raise ValueError(f"the controller of the {name} answers with numbers that are none")
+            data.ctrl[pilot.at.actuator] = targets[name]
+        said = []
+        for k in range(self.substeps):
+            mujoco.mj_step1(self.model, data)             # places and contacts of one and the same instant: that is when the judge looks
+            if judge is not None and k:
+                said.append((k * self.model.opt.timestep, judge(self)))
+            mujoco.mj_step2(self.model, data)
+        mujoco.mj_forward(self.model, data)
+        return [(at, what) for at, what in said if what is not None]
+
+    def state(self):
+        """Everything that the next step of the physics hangs on: places, speeds, controls, forces from outside, what the solver starts from."""
+        out = np.empty(mujoco.mj_stateSize(self.model, mujoco.mjtState.mjSTATE_INTEGRATION))
+        mujoco.mj_getState(self.model, self.data, out, mujoco.mjtState.mjSTATE_INTEGRATION)
+        return out
 
     def pose(self, name):
         """(x, y, z, yaw, upright) of a pelvis; upright is 1 when it stands and -1 on its head."""
         at = self.pilots[name].at
         x, y, z, w, i, j, k = self.data.qpos[at.root_qpos: at.root_qpos + 7]
         return x, y, z, math.atan2(2 * (w * k + i * j), 1 - 2 * (j * j + k * k)), 1 - 2 * (i * i + j * j)
+
+    def velocity(self, name):
+        """Metres per second of a pelvis over the floor, east and north."""
+        at = self.pilots[name].at
+        return tuple(float(v) for v in self.data.qvel[at.root_dof: at.root_dof + 2])
 
     def speed(self, name):
         at = self.pilots[name].at
@@ -459,17 +484,18 @@ def boxes_spec(boxes):
 ROBOT_RGBA = {"chaser": [0.85, 0.16, 0.12, 1.0], "evader": [0.12, 0.35, 0.85, 1.0]}
 
 
-def build(release, spec, robots, surface="training", timestep=None, seed=0):
+def build(release, spec, robots, surface="training", timestep=None, seed=0, sees=None):
     """Put `robots` (names) into the terrain `spec` (an MjSpec or a path) and return (World, report).
 
     surface: "training" gives the terrain the friction and contact softness the policy was trained on; "arena"
-    keeps those of the arena file."""
+    keeps those of the arena file.  sees: the robots that have the others in their depth image (default: all); from that of
+    the rest the others are blanked out, and what stands behind them is seen."""
     if not isinstance(spec, mujoco.MjSpec):
         spec = mujoco.MjSpec.from_file(str(spec))
-    template, attached = release.template, []
+    template, attached, robot = release.template, [], release.robot
     if len(robots) > len(LIMB_GROUPS):
         raise ValueError(f"MuJoCo's six geom groups leave room for {len(LIMB_GROUPS)} robots")
-    shapes = release.meta["capsules"]
+    shapes = robot["capsules"]
     limbs = list(zip(shapes["bodies"], shapes["start"], shapes["end"], shapes["radius"]))
     for i, name in enumerate(robots):
         attached.append(template.spec(FIRST_ROBOT_GROUP + i, ROBOT_RGBA.get(name, [0.6, 0.6, 0.62, 1.0]),
@@ -487,7 +513,7 @@ def build(release, spec, robots, surface="training", timestep=None, seed=0):
         others = [g for g in solid if g not in planes]
         g1.copy_surface(template.model, template.planes[0], model, planes)
         if others:
-            g1.copy_surface(template.model, release.meta["boxes"]["geoms"][0], model, others)
+            g1.copy_surface(template.model, robot["boxes"]["geoms"][0], model, others)
     elif surface != "arena":
         raise ValueError(f"unknown surface {surface!r}")
     stray = [model.geom(g).name for g in solid if model.geom_group[g] != TERRAIN_GROUP]
@@ -498,8 +524,9 @@ def build(release, spec, robots, surface="training", timestep=None, seed=0):
     for i, name in enumerate(robots):
         # Its own limbs, but of the other robots also the solid parts: those include the torso and the head.
         others = [FIRST_ROBOT_GROUP + k for k in range(len(robots)) if k != i]
-        address = Address.find(model, f"{name}/", template, release.meta)
-        seen = GeomTerrain(model, [TERRAIN_GROUP, *LIMB_GROUPS[: len(robots)], *others], shows_limbs=True)
+        address = Address.find(model, f"{name}/", template, robot)
+        groups = [*LIMB_GROUPS[: len(robots)], *others] if sees is None or name in sees else [LIMB_GROUPS[i]]
+        seen = GeomTerrain(model, [TERRAIN_GROUP, *groups], shows_limbs=True)
         pilots[name] = release.pilot(model, address, seen, seed + i)
     report = {"restored": changed, "derived": {name: template.derived_gap(model, f"{name}/") for name in robots}}
     return World(release, model, pilots), report

@@ -21,7 +21,10 @@ import numpy as np
 
 import svm
 
-MUST_AGREE = ("joint_names", "control_dt")       # with the robot of the release; all else is the guest's own
+MUST_AGREE = ("joint_names", "control_dt")       # with the robot of the release
+OWN = ("default_joint_pos", "action_scale", "obs_terms", "obs_dim", "history_length", "commands", "command_turn_rate")      # of the settings that the
+                                                 # reference robot has, those that a guest may set anew; its body, its motors' order and its
+                                                 # camera are not among them
 SONIC_SEED = 1234                                # the planner draws by a seed: always the same, so that a game replays
 
 
@@ -286,6 +289,9 @@ def load(directory, own, robot):
     differ = [key for key in MUST_AGREE if not svm.same(robot[key], own[key])]
     if differ or len(own["commands"]) != len(robot["commands"]):
         raise ValueError(f"the controller in {directory} was made for another robot or other commands: {differ}")
+    taken = [key for key in own if key in robot and key not in OWN and not svm.same(robot[key], own[key])]
+    if taken:
+        raise ValueError(f"the controller in {directory} would change what is the same for everybody: {', '.join(taken)}")
     meta = {**robot, **own}
     return meta, FAMILIES[own["family"]][0](Path(directory), meta)
 

@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# Check this folder without any download, model or GPU, in about ten seconds:
+# Check this folder without any download, model or GPU, in about a minute:
 #
-#   bash tools/check.sh
+#   bash tools/check.sh                      everything below
+#   bash tools/check.sh records/exam/mine    and these games of yours as well
 #
-# 1. the policies are the ones that played (policy/SHA256SUMS, policies/*/SHA256SUMS); 2. every Python and shell script
-# parses; 3. the arena models pass their static checks and generated files match their scripts; 4. the
-# tables of the matches come out again from the records; 5. the leaderboard is what the records give; 6. with numpy, the
-# human scale is what its games give.  Needs bash, coreutils and Python 3.10 or later; no packages but for the last.
+# 1. the policies are the ones that played (policy/SHA256SUMS, policies/*/SHA256SUMS); 2. every Python and shell script parses; 3. the arena
+# models pass their static checks and generated files match their scripts; 4. the rules of the game hold, case by case; 5. the leaderboard is
+# what the records give, and every match that it counts is whole.  Needs bash, coreutils and Python 3.10 or later; 4 needs numpy and
+# mujoco too and is left out without them.  Whether recorded games come out again is for `benchmark/play.py --replay`.
 # Exit status 0 only if everything passes.
 set -u
 cd "$(dirname "$0")/.." || exit 2
@@ -29,11 +30,10 @@ while IFS= read -r file; do
 done < <(find . -name '*.sh' -not -path './third_party/*' -not -path './runs/*')
 if [ -z "$broken" ]; then say ok "syntax of $count scripts"; else say FAIL "syntax:$broken"; fi
 
-if "$PY" -I -B arena/check_arena.py > /dev/null 2>&1; then say ok "arena model, static check"; else say FAIL "arena model, static check"; fi
-if [ -f arena/wct_quad_v4.xml ]; then
-  if "$PY" -I -B arena/check_arena.py arena/wct_quad_v4.xml > /dev/null 2>&1; then say ok "arena model, version 4, static check"
-  else say FAIL "arena model, version 4, static check"; fi
-fi
+for model in "" arena/wct_quad_v4.xml; do
+  if "$PY" -I -B arena/check_arena.py $model > /dev/null 2>&1; then say ok "static check of the arena model ${model:-arena/wct_quad.xml}"
+  else say FAIL "static check of the arena model ${model:-arena/wct_quad.xml}"; fi
+done
 for make in arena/make_*.py; do
   if "$PY" -I -B "$make" --check > /dev/null 2>&1; then say ok "an arena's files are what $make writes"
   else say FAIL "an arena's files are not what $make writes: run python $make --check"; fi
@@ -41,32 +41,15 @@ done
 if found=$("$PY" -I -B tools/materials.py --check 2>&1); then say ok "every source that an arena names is on the list of materials ($found)"
 else say FAIL "the list of materials: $found"; fi
 
-tables() {                                            # $1: the records of a match, $2: the data of the cerebellum it was played under,
-  local rules="${3:-game_rules_vs_rules_plate_30s_wct_quad_walls.json}"   # $3: the fixed rules' game in the match's arena (version 3 if not given)
-  if diff <("$PY" -I -B benchmark/analyse.py "records/$1" --rules "data/$2/$rules" 2>&1) \
-          "records/tables/$1.md" > /dev/null; then
-    say ok "the tables of records/$1 come out again"
-  else
-    say FAIL "the tables differ from records/tables/$1.md"
-  fi
-}
-tables match1_wct_arena wct_moves_robust_s2
-if [ -d records/match2_walls_clean_s4 ]; then tables match2_walls_clean_s4 wct_walls_clean_s4; fi
-if [ -d records/match3_qwen_quad12 ]; then
-  tables match3_qwen_quad12 wct_moves_robust_s2 quad12/game_rules_vs_rules_plate_30s_wct_quad_v4_walls.json
-fi
+if ! "$PY" -I -B -c 'import numpy, mujoco' > /dev/null 2>&1; then echo "-      the rules of the game are left out: no numpy or no mujoco"
+elif said=$("$PY" -B tools/test_rules.py 2>&1); then say ok "$said"
+else say FAIL "the rules of the game: $(echo "$said" | tail -n 3)"; fi
 
-if "$PY" -I -B benchmark/leaderboard.py --check > /dev/null 2>&1; then say ok "LEADERBOARD.md is what the records give"
-else say FAIL "LEADERBOARD.md is out of date: run python benchmark/leaderboard.py"; fi
+if said=$("$PY" -I -B benchmark/leaderboard.py --check 2>&1); then say ok "LEADERBOARD.md is what the records give"
+else say FAIL "LEADERBOARD.md: $(echo "$said" | tail -n 1)"; fi
 
-if "$PY" -I -B benchmark/start_checks.py --check; then say ok "arena pairings, starts and exact retest counts"
-else say FAIL "fresh starts or recorded counts differ"; fi
-
-for scale in records/human_scale records/human_scale_brains records/human_scale_brains_again records/human_scale_fresh; do
-  [ -d "$scale" ] || continue
-  if ! "$PY" -I -B -c 'import numpy' > /dev/null 2>&1; then echo "-      $scale is left out: no numpy"
-  elif "$PY" -I -B benchmark/human_scale.py --check "$scale" > /dev/null 2>&1; then say ok "$scale/human_scale.json is what its games give"
-  else say FAIL "$scale/human_scale.json is not what its games give"; fi
+for mine in "$@"; do
+  if said=$("$PY" -I -B benchmark/leaderboard.py --entry "$mine" 2>&1); then say ok "$said"; else say FAIL "$mine: $(echo "$said" | tail -n 1)"; fi
 done
 
 [ "$bad" -eq 0 ] && echo "all checks passed" || echo "$bad check(s) failed"

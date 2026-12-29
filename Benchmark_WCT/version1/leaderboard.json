@@ -1,0 +1,1528 @@
+{
+ "arenas": {
+  "quad": {
+   "name": "WCT Quad, version 3",
+   "file": "wct_quad_walls",
+   "what": "version 3 of the model of World Chase Tag's 12 m arena, superseded: its Sisters stand at 1.60 m, so a robot walks under them from the Starter Plate into the arena, which the real arena does not allow. Kept because matches 1 and 2 were played in it ([what version 4 corrects](arena/README.md#the-wct-quad))",
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) and the drawings of an installed arena; every number is traced in [`arena/README.md`](arena/README.md) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad))",
+   "superseded": true
+  },
+  "quad12": {
+   "name": "WCT Quad",
+   "file": "wct_quad_v4_walls",
+   "what": "the competition arena of World Chase Tag, the Quad: 12 x 12 m, structures of boards on steel tubes up to 1.85 m; version 4 of its model. The Frontline closes the south to a robot that only walks, so the chaser starts on the floor behind it",
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad), the drawings of an installed arena and, for the Sisters, broadcast frames of WCT 4; every number is traced in [`arena/README.md`](arena/README.md) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad), [2020](docs/REFERENCES.md#wct2020))"
+  },
+  "quad8": {
+   "name": "WCT 8 m Quad",
+   "file": "wct_quad8_walls",
+   "what": "World Chase Tag's small arena, the Compact Quad: 8.1 x 8.1 m; two caged platforms and two frames of long boards, joined into a ring by four beams at about 1.15 m. It is built to be vaulted: a walking robot stays outside the ring, on the floor along its west and south",
+   "source": "[World Chase Tag's specification](https://www.worldchasetag.com/quad) for the size; the top view shown by its licensee for the Americas (the [clearance diagram](https://americanparkour.com/news/world-chase-tag-americas-offers-new-8-meter-quad/)) for the layout, and that picture's perspective and the same modules of the 12 m arena for the heights; every reading is in [`arena/make_quad8.py`](arena/make_quad8.py) ([World Chase Tag, no date](docs/REFERENCES.md#wctquad); [American Parkour, 2023](docs/REFERENCES.md#apk2023))"
+  },
+  "wct2026": {
+   "name": "WCT 7 Quad, 2026",
+   "file": "wct_2026_walls",
+   "what": "the 12 m Quad as it stood at World Chase Tag's world championship WCT 7 (Evry-Courcouronnes near Paris, June 2026): the layout of `quad12` board for board, in the measures of that event, inside its sloping bank. Two rails along the east tower close the east of the arena to a robot that only walks",
+   "source": "World Chase Tag's broadcast ([WCT7 Open Semi-Final](https://www.youtube.com/watch?v=6evVY388P6k)), 3,043 readings in 22 frames from above and from all sides, boards good to about 1 cm in the arena's own scale, which is good to 3 %; two frames kept out of the fit are foretold to 1.5 and 2.1 cm; see [`arena/make_wct2026.py`](arena/make_wct2026.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2026c](docs/REFERENCES.md#wct2026c))"
+  },
+  "wct2021": {
+   "name": "WCT Backyard, 2021",
+   "file": "wct_2021_walls",
+   "what": "the garden arena of World Chase Tag's Backyard Flight Club of 2021: 13.0 x 11.6 m, the 12 m Quad's kit in a layout of its own: two square tables, two towers with a sloping board between them, platforms in cages of tubes, a high beam with a ladder of rails, a row of beams along the hedge. Bars and struts between the structures close ways that an athlete steps through; the floor left to a walking robot is one long way round",
+   "source": "no drawing is public: measured from World Chase Tag's 4K video of the event ([BYFC - 1v1 Parkour Tag Finals](https://www.youtube.com/watch?v=hYAtiX-8p80)), 748 readings in 23 frames, boards good to 2 to 3 cm; two frames kept out of the fit are foretold to 2.6 and 5.9 cm; see [`arena/make_wct2021.py`](arena/make_wct2021.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2021](docs/REFERENCES.md#wct2021))"
+  },
+  "flight2018": {
+   "name": "Blacklist Flight Club, 2018",
+   "file": "flight2018_walls",
+   "what": "the arena of World Chase Tag's Blacklist Flight Club (Noisy-le-Grand near Paris, March 2018): 7.1 x 7.2 m with two dark platforms, two T-shaped structures, a narrow beam and three tube frames",
+   "source": "no drawing is public: measured from two recordings, World Chase Tag's from the side ([Volume 2](https://www.youtube.com/watch?v=7OFLmqmeDPQ)) and a television report from above ([BlackList Parkour](https://www.youtube.com/watch?v=Tjr6Ow0-TDg)), 256 readings in 10 frames; four frames kept out of the fit are foretold to 2.8 to 4.8 cm, and a second measurement made apart from it lies 6 cm away; see [`arena/measure/flight2018.md`](arena/measure/flight2018.md) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2018d](docs/REFERENCES.md#wct2018d); [BlackList Parkour, 2018](docs/REFERENCES.md#blacklist2018))"
+  },
+  "wct2017": {
+   "name": "WCT 2 arena, 2017",
+   "file": "wct_2017_walls",
+   "what": "the arena World Chase Tag built for its second championship (York Hall, London, July 2017): 12.4 x 12.4 m, painted boards on scaffold tubes: a front line of beams, tables, two ramps, a high table with two posts of 2 m, a caged platform. Every structure is something to go round, and the floor is in one piece",
+   "source": "no drawing is public: measured from World Chase Tag's own videos of the event ([WCT 2 - Match 4](https://www.youtube.com/watch?v=D28gAjgfK3s) and three more), 262 readings in seven frames from two camera positions, good to 0.1 to 0.3 m; see [`arena/make_wct2017.py`](arena/make_wct2017.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2017c](docs/REFERENCES.md#wct2017c), [2018a](docs/REFERENCES.md#wct2018a), [2018b](docs/REFERENCES.md#wct2018b), [2018c](docs/REFERENCES.md#wct2018c))"
+  },
+  "wct2016": {
+   "name": "WCT arena, 2016",
+   "file": "wct_2016_walls",
+   "what": "the arena of the first Chase Tag championship (\"The Storror Chase Off\", Trinity Buoy Wharf, London, December 2016): 13.5 x 13.0 m, dark boards on tube frames: a front line of two beams with a low board between them, two low tables, two towers with a sloping board, three platforms, two ramps. Every structure is something to go round, and the floor is in one piece",
+   "source": "World Chase Tag's own plan of it, without measures ([Explanation of Team Chase-Off rules](https://www.youtube.com/watch?v=_xxfFsWpTuQ)), for what stands where; the measures from its videos of the event ([Evasion Compilation](https://www.youtube.com/watch?v=COJKU8s2pMw), [Highlights 2](https://www.youtube.com/watch?v=syj1OCHD7jc)), 175 readings in seven frames from four camera places, good to 0.1 to 0.3 m; see [`arena/make_wct2016.py`](arena/make_wct2016.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016b](docs/REFERENCES.md#wct2016), [2017a](docs/REFERENCES.md#wct2017a), [2017b](docs/REFERENCES.md#wct2017b))"
+  },
+  "meetup13": {
+   "name": "WCT Meetup 13, 2016",
+   "file": "wct_meetup13_walls",
+   "what": "the arena of World Chase Tag's Meetup 13 (The Chainstore, London, March 2016): 11.1 x 9.6 m of a gym's rubber floor with five vault boxes joined by single tubes, a six-sided box, benches, a low rail and a tractor's tyre. Its east and its west meet in two gaps of 0.75 m",
+   "source": "no drawing is public: measured from World Chase Tag's video of the day ([Meetup 13](https://www.youtube.com/watch?v=QiqztJM3mRA)), 1,213 readings in 29 frames, boxes good to 2 cm; three frames kept out of the fit are foretold to 1.4 to 2.9 cm; see [`arena/make_meetup13.py`](arena/make_meetup13.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2016a](docs/REFERENCES.md#wct2016m13))"
+  },
+  "wct2015": {
+   "name": "Chainstore, 2015",
+   "file": "wct_2015_walls",
+   "what": "the parkour gym in which World Chase Tag filmed an early form of its game, Ultimate Tag (The Chainstore, London, December 2015): a hall of 20.8 x 11.9 m, open floor with vault boxes and bars in the west, blocks, a platform, stairs, decks and frames of tube in the east",
+   "source": "no drawing is public: measured from World Chase Tag's video ([Ultimate Tag at The Chainstore](https://www.youtube.com/watch?v=59zZFmS4Jgw)), 687 readings in 12 frames from nine camera places, parts good to 5 to 10 cm; two frames kept out of the fit are foretold to 3.9 and 4.8 cm; see [`arena/make_wct2015.py`](arena/make_wct2015.py) and [`arena/README.md`](arena/README.md) ([World Chase Tag, 2015](docs/REFERENCES.md#wct2015))"
+  },
+  "kabaddi": {
+   "name": "Kabaddi court",
+   "file": "kabaddi_court_walls",
+   "what": "the men's court of standard-style kabaddi: 13 x 10 m with a lobby along each side, open floor",
+   "source": "the International Kabaddi Federation's Rules of Kabaddi, as given in [Wikipedia](https://en.wikipedia.org/wiki/Kabaddi); see [`arena/kabaddi_court.xml`](arena/kabaddi_court.xml) ([Wikipedia, 2026](docs/REFERENCES.md#wikipedia2026))"
+  },
+  "khokho": {
+   "name": "Kho-kho field",
+   "file": "khokho_court_walls",
+   "what": "the playfield of the Kho Kho World Cup 2025: 22 x 16 m, two posts 19 m apart, open floor between them",
+   "source": "the [rule book of the Kho Kho World Cup India 2025](https://khokhochampions.com/wp-content/uploads/2024/11/WORLD-CUP-RULE-BOOK.pdf) and its layout drawing; see [`arena/khokho_court.xml`](arena/khokho_court.xml) ([Kho Kho World Cup India 2025, 2024](docs/REFERENCES.md#khokho2024))"
+  },
+  "parkour": {
+   "name": "Parkour park",
+   "file": "parkour_park_walls",
+   "what": "Lappset's example area Parkour S: 13 x 10 m with a climbing frame, a cube on its corner, monkey bars, vault rails, balance bars and balls; nothing is climbed, the frames are gone round",
+   "source": "the maker's data sheets of the [area](https://webapi.lappset.com/server/api/v1/en/pdf/220591) and of each product for the sizes, the plan in its [brochure](https://premierplaysolutions.co.uk/brochure/LAPPSET_PARKOUR_SOLUTIONS_EN.pdf) (page 20) for the places; see [`arena/parkour_park.xml`](arena/parkour_park.xml) ([Lappset, no date](docs/REFERENCES.md#lappset))"
+  },
+  "rmua2022": {
+   "name": "RoboMaster 2022 Battlefield",
+   "file": "rmua_2022_walls",
+   "what": "the field for autonomous ground robots at the RoboMaster 2022 University AI Challenge (Shenzhen, June 2022), 8.08 x 4.48 m with nine fixed blocks, a low perimeter wall that carries a fence of 2 m, and four corner frames",
+   "source": "chapter 2 of the [RoboMaster 2022 University AI Challenge Rules Manual V1.1](https://www.robomaster.com/en-US/resource/pages/announcement/1376) and the 3D model of the field that its page 9 links; what comes from which, and what is chosen here, is in [`arena/make_rmua2022.py`](arena/make_rmua2022.py) ([RoboMaster Organizing Committee, 2022](docs/REFERENCES.md#robomaster2022))"
+  }
+ },
+ "tracks": {
+  "global": {
+   "name": "Global information",
+   "status": "open",
+   "what": "where both robots are (position, heading, speed, footing), the map of the arena, the planned ways"
+  },
+  "rgb": {
+   "name": "Onboard RGB camera",
+   "status": "open",
+   "what": "only the picture from the robot's own camera: no positions, no map"
+  }
+ },
+ "brains": {
+  "haiku": {
+   "name": "Claude Haiku 5.5",
+   "settings": "medium effort, no tools, one model call per answer",
+   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026a](docs/REFERENCES.md#anthropic2026a)), model `claude-haiku-5-5`, called through the Claude Code command-line client 2.1.310, which adds about 1,000 characters of its own to every request, nothing of them about the game: a version line, a line that calls the model a Claude agent, and a note on the environment (folder, platform, how to handle files, the model's name, the date)",
+   "card": {
+    "code": "HAI",
+    "maker": "Anthropic",
+    "colour": "#35b07a"
+   }
+  },
+  "sonnet": {
+   "name": "Claude Sonnet 5.5",
+   "settings": "medium effort, no tools, one model call per answer",
+   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026c](docs/REFERENCES.md#anthropic2026c)), model `claude-sonnet-5-5`, called through the Claude Code command-line client 2.1.310, which adds about 1,000 characters of its own to every request, nothing of them about the game: a version line, a line that calls the model a Claude agent, and a note on the environment (folder, platform, how to handle files, the model's name, the date)",
+   "card": {
+    "code": "SON",
+    "maker": "Anthropic",
+    "colour": "#f27ecb"
+   }
+  },
+  "opus": {
+   "name": "Claude Opus 5.5",
+   "settings": "medium effort, no tools, one model call per answer",
+   "source": "[Anthropic](https://www.anthropic.com) ([Anthropic, 2026b](docs/REFERENCES.md#anthropic2026b)), model `claude-opus-5-5`, called through the Claude Code command-line client 2.1.310, which adds about 1,000 characters of its own to every request, nothing of them about the game: a version line, a line that calls the model a Claude agent, and a note on the environment (folder, platform, how to handle files, the model's name, the date)",
+   "card": {
+    "code": "OPU",
+    "maker": "Anthropic",
+    "colour": "#ffd166"
+   }
+  },
+  "neon": {
+   "name": "Gemini 4 Neon",
+   "settings": "medium effort, no tools, one model call per answer",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1, which adds about 400 tokens of its own to every request",
+   "card": {
+    "code": "NEO",
+    "maker": "Google DeepMind",
+    "colour": "#5872d2"
+   }
+  },
+  "qwen4": {
+   "name": "Qwen4-35B-A3B",
+   "settings": "`reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "QW4",
+    "maker": "Qwen",
+    "colour": "#1db8ce"
+   }
+  },
+  "qwen38": {
+   "name": "Qwen3.8-27B",
+   "settings": "`reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a)), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "Q38",
+    "maker": "Qwen",
+    "colour": "#a76ef8"
+   }
+  },
+  "astra": {
+   "name": "GPT-6.3 Astra (Codex)",
+   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 7,419 answers the model called a tool first and answered in a second model call; every other answer was one model call",
+   "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026c](docs/REFERENCES.md#openai2026c)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "card": {
+    "code": "AST",
+    "maker": "OpenAI",
+    "colour": "#e23b5a"
+   }
+  },
+  "sol62": {
+   "name": "GPT-6.2 Sol (Codex)",
+   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 48 of its 4,084 answers the model called a tool first and answered in a second model call; every other answer was one model call",
+   "source": "[OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol) ([OpenAI, 2026b](docs/REFERENCES.md#openai2026b)), model `gpt-6.2-sol`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "card": {
+    "code": "SOL",
+    "maker": "OpenAI",
+    "colour": "#b8860b"
+   }
+  },
+  "terra61": {
+   "name": "GPT-6.1 Terra (Codex)",
+   "settings": "medium effort. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 3,925 answers did the model call a tool: every answer was one model call",
+   "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-1-terra/) ([OpenAI, 2026a](docs/REFERENCES.md#openai2026a)), model `gpt-6.1-terra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "card": {
+    "code": "TER",
+    "maker": "OpenAI",
+    "colour": "#8a4f2a"
+   }
+  },
+  "opus56": {
+   "name": "Claude Opus 5.6 (Claude Code)",
+   "settings": "medium effort, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "source": "[Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-opus-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
+   "card": {
+    "code": "O56",
+    "maker": "Anthropic",
+    "colour": "#d12fd1"
+   }
+  },
+  "gptoss": {
+   "name": "gpt-oss-20b",
+   "settings": "`reasoning_effort` medium, sampling of the server (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[OpenAI](https://huggingface.co/openai/gpt-oss-20b) ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), open weights `openai/gpt-oss-20b` at revision `6cee5e8`, served in their own MXFP4 on one NVIDIA A100 by vLLM 0.11.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as gpt-oss`",
+   "card": {
+    "code": "OSS",
+    "maker": "OpenAI",
+    "colour": "#e8743b"
+   }
+  },
+  "inkling2": {
+   "name": "Inkling 2 Mini",
+   "settings": "`reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Thinking Machines Lab](https://huggingface.co/thinkingmachines/Inkling-2-Mini) ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)), open weights `thinkingmachines/Inkling-2-Mini` at revision `5703cc2`, served on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "INK",
+    "maker": "Thinking Machines Lab",
+    "colour": "#c98b5e"
+   }
+  },
+  "nemotron3": {
+   "name": "Nemotron 3 Nano 30B A3B",
+   "settings": "thinking on, as the model does by itself, sampling of the model's `generation_config.json` (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[NVIDIA](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8) ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)), open weights `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8` at revision `9bee194`, served in FP8 on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "NEM",
+    "maker": "NVIDIA",
+    "colour": "#9ccf2f"
+   }
+  },
+  "gemma4": {
+   "name": "Gemma 4 26B A4B",
+   "settings": "thinking on (`enable_thinking`), sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 64), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Google](https://huggingface.co/google/gemma-4-26B-A4B-it) ([Gemma Team, 2026](docs/REFERENCES.md#gemma2026)), open weights `google/gemma-4-26B-A4B-it` at revision `4d7ae49`, served in BF16 on two NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "GEM",
+    "maker": "Google DeepMind",
+    "colour": "#8fb3ff"
+   }
+  },
+  "search": {
+   "name": "Planner",
+   "settings": "no model: solves the chase on the map as a game of two and follows the best line of play (`humanoid/search.py`); one CPU core",
+   "source": "this repository: [`humanoid/search.py`](humanoid/search.py), its settings chosen on 112 starts that are not scored, against the fixed rules",
+   "card": {
+    "code": "PLN",
+    "maker": "no model",
+    "colour": "#a9b4c2"
+   }
+  },
+  "mpc": {
+   "name": "MPC brain",
+   "settings": "no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core",
+   "source": "this repository: [`examples/mpc_brain.py`](examples/mpc_brain.py) with the weights `examples/mpc_brain.npz`, trained on games in the 12 m Quad, mostly against the fixed rules, which are also the exam's opponent; the final networks were trained without games on the exam's seeds, but many training and tuning games began from the exam's eight starting positions",
+   "card": {
+    "code": "MPC",
+    "maker": "no language model",
+    "colour": "#12ab9f"
+   }
+  },
+  "mpcmap": {
+   "name": "Map-based MPC brain",
+   "settings": "no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core, 0.13 s a decision (median) and some seconds for the first of a game, in which it solves the map",
+   "source": "this repository: [`examples/mpc_map_brain.py`](examples/mpc_map_brain.py) with the weights `examples/mpc_map_brain.npz`, fitted to recorded games in six arenas (`quad12`, `quad8`, `wct2021`, `kabaddi`, `khokho`, `rmua2022`), about 12 % of the decisions against the fixed rules, which are also the exam's opponent",
+   "card": {
+    "code": "MAP",
+    "maker": "no language model",
+    "colour": "#c3e04a"
+   }
+  },
+  "ministral3": {
+   "name": "Ministral 3 14B Reasoning",
+   "settings": "thinking on, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Mistral AI](https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512) ([Liu, A.H. et al., 2026](docs/REFERENCES.md#liu2026ministral)), open weights `mistralai/Ministral-3-14B-Reasoning-2512` at revision `5d85865`, served in BF16 on two NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as mistral-reasoning`",
+   "card": {
+    "code": "MIN",
+    "maker": "Mistral AI",
+    "colour": "#ff7d86"
+   }
+  },
+  "JingdongZhang": {
+   "name": "Jingdong Zhang (a person)",
+   "settings": "a person who points at the floor on the page of [`examples/human_brain.py`](examples/human_brain.py), in a world that waits; practice from starts 5000 to 5003 before it; this is his first complete run, and a second one is in `records/JingdongZhang_vs_rules_again`",
+   "source": "[Jingdong Zhang](https://github.com/Evergreen0929), by hand",
+   "card": {
+    "code": "JDZ",
+    "maker": "a person",
+    "colour": "#7fd1b9"
+   }
+  },
+  "rules": {
+   "name": "Fixed rules (the reference brain)",
+   "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)",
+   "source": "this repository: [`humanoid/agents.py`](humanoid/agents.py)",
+   "card": {
+    "code": "RUL",
+    "maker": "no model",
+    "colour": "#d9d6cf"
+   }
+  },
+  "seeker": {
+   "name": "Seeker (the camera track's reference brain)",
+   "settings": "no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`)",
+   "source": "this repository: [`benchmark/seeker.py`](benchmark/seeker.py)"
+  }
+ },
+ "cerebellums": {
+  "wct_moves_robust_s2": {
+   "name": "`wct_moves_robust_s2`",
+   "what": "Super Visual Mimic's network retrained for this arena, with turns on the spot ([model card](policy/MODEL_CARD.md))",
+   "weights": "[`policy/`](policy)",
+   "data": "data/wct_moves_robust_s2",
+   "play": "moves-robust-s2",
+   "policy": "policy",
+   "spot_turns": true,
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "MOV",
+    "maker": "RobotWCT",
+    "colour": "#7cc4ff",
+    "title": "Moves-robust S2"
+   }
+  },
+  "wct_walls_clean_s4": {
+   "name": "`wct_walls_clean_s4`",
+   "what": "the same network trained on clips with walls beside the way, without randomized motor gains and pushes ([model card](policies/wct_walls_clean_s4/MODEL_CARD.md))",
+   "weights": "[`policies/wct_walls_clean_s4/`](policies/wct_walls_clean_s4)",
+   "data": "data/wct_walls_clean_s4",
+   "policy": "policies/wct_walls_clean_s4",
+   "spot_turns": true,
+   "play": "walls-clean-s4",
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "WAL",
+    "maker": "RobotWCT",
+    "colour": "#f4f1ea",
+    "title": "Walls-clean S4"
+   }
+  },
+  "svm_released": {
+   "name": "Super Visual Mimic, released policy",
+   "what": "as its authors released it; it does not turn on the spot",
+   "weights": "fetched by `humanoid/fetch_svm.py`",
+   "data": "data/released_policy",
+   "play": "released",
+   "policy": null,
+   "spot_turns": false,
+   "source": "the authors of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)): the policy of their web demo, [supervisualmimic.github.io](https://github.com/SuperVisualMimic/supervisualmimic.github.io) at commit `1cbf225`, not changed here",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "SVM",
+    "maker": "Liu et al., 2026",
+    "colour": "#8f7bff",
+    "title": "Super Visual Mimic"
+   }
+  },
+  "groot_decoupled": {
+   "name": "GR00T decoupled",
+   "what": "the decoupled whole-body control of GR00T N1.5 and N1.6 for legs and waist, blind, with the arms held still ([model card](policies/groot_decoupled/MODEL_CARD.md))",
+   "weights": "[`policies/groot_decoupled/`](policies/groot_decoupled)",
+   "data": "data/groot_decoupled",
+   "policy": "policies/groot_decoupled",
+   "spot_turns": true,
+   "play": "groot-decoupled",
+   "source": "NVIDIA: [GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) at commit `1e1ec4f`, not changed",
+   "licence": "NVIDIA Open Model License",
+   "card": {
+    "code": "GRT",
+    "maker": "NVIDIA",
+    "colour": "#76b900",
+    "title": "GR00T decoupled"
+   }
+  },
+  "holosoma_fastsac": {
+   "name": "Holosoma FastSAC",
+   "what": "Amazon FAR's walking policy for the G1, told a speed and a turning rate, blind ([model card](policies/holosoma_fastsac/MODEL_CARD.md))",
+   "weights": "[`policies/holosoma_fastsac/`](policies/holosoma_fastsac)",
+   "data": "data/holosoma_fastsac",
+   "policy": "policies/holosoma_fastsac",
+   "spot_turns": true,
+   "play": "holosoma-fastsac",
+   "source": "Amazon FAR: [Holosoma](https://github.com/amazon-far/holosoma) ([Amazon FAR et al., 2025](docs/REFERENCES.md#holosoma2025)) at commit `efd7676`, not changed",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "HOL",
+    "maker": "Amazon FAR",
+    "colour": "#5ad1a5",
+    "title": "Holosoma FastSAC"
+   }
+  },
+  "php_student": {
+   "name": "PHP student",
+   "what": "the depth student of Perceptive Humanoid Parkour, as its authors released it: steps, climbs and runs; it does not turn on the spot ([model card](policies/php_student/MODEL_CARD.md))",
+   "weights": "[`policies/php_student/`](policies/php_student)",
+   "data": "data/php_student",
+   "policy": "policies/php_student",
+   "spot_turns": false,
+   "play": "php-student",
+   "source": "the authors of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)): their release `student-assets-v1`, not changed",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "PHP",
+    "maker": "Wu et al., 2026",
+    "colour": "#ffb454",
+    "title": "PHP student"
+   }
+  },
+  "sonic": {
+   "name": "SONIC",
+   "what": "NVIDIA's motion tracker with its planner: the planner draws a motion from a speed and a direction, the tracker follows it; blind ([model card](policies/sonic/MODEL_CARD.md))",
+   "weights": "fetched by [`humanoid/fetch_sonic.py`](humanoid/fetch_sonic.py); settings in [`policies/sonic/`](policies/sonic)",
+   "data": "data/sonic",
+   "policy": "policies/sonic",
+   "spot_turns": true,
+   "play": "sonic",
+   "source": "NVIDIA: [GEAR-SONIC](https://huggingface.co/nvidia/GEAR-SONIC) ([Luo et al., 2025](docs/REFERENCES.md#luo2025)) at revision `6733128`, not changed; its networks (865 MB) are fetched by [`humanoid/fetch_sonic.py`](humanoid/fetch_sonic.py), not included",
+   "licence": "NVIDIA Open Model License",
+   "card": {
+    "code": "SNC",
+    "maker": "NVIDIA",
+    "colour": "#ff6b9a",
+    "title": "SONIC"
+   }
+  },
+  "wct_platforms": {
+   "name": "`wct_platforms`",
+   "what": "the same network trained further on run-ups that start off the ideal line and on low, thin decks: crosses platforms more often ([model card](policies/wct_platforms/MODEL_CARD.md))",
+   "weights": "[`policies/wct_platforms/`](policies/wct_platforms)",
+   "data": "data/wct_platforms",
+   "policy": "policies/wct_platforms",
+   "spot_turns": true,
+   "play": "platforms",
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "PLT",
+    "maker": "Dechen Gao",
+    "colour": "#8fe3a1",
+    "title": "Platforms"
+   }
+  },
+  "wct_platforms_getup": {
+   "name": "`wct_platforms_getup`",
+   "what": "the network of `wct_platforms` trained further to get up after a fall ([model card](policies/wct_platforms_getup/MODEL_CARD.md))",
+   "weights": "[`policies/wct_platforms_getup/`](policies/wct_platforms_getup)",
+   "data": "data/wct_platforms_getup",
+   "policy": "policies/wct_platforms_getup",
+   "spot_turns": true,
+   "play": "platforms-getup",
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "PGU",
+    "maker": "Dechen Gao",
+    "colour": "#c9a0ff",
+    "title": "Platforms Get-up"
+   }
+  }
+ },
+ "matches": [
+  {
+   "title": "Match 1",
+   "records": "records/match1_wct_arena",
+   "cerebellum": "wct_moves_robust_s2",
+   "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-21",
+   "track": "global",
+   "arena": "quad"
+  },
+  {
+   "title": "Match 2",
+   "records": "records/match2_walls_clean_s4",
+   "cerebellum": "wct_walls_clean_s4",
+   "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "track": "global",
+   "arena": "quad"
+  },
+  {
+   "title": "Match 3",
+   "records": "records/match3_qwen_quad12",
+   "cerebellum": "wct_moves_robust_s2",
+   "what": "round robin, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-23",
+   "track": "global",
+   "arena": "quad12"
+  }
+ ],
+ "pairs": [
+  {
+   "records": "records/pairs/gemma4_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/gemma4_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/gemma4_vs_mpc",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/gemma4_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/gemma4_vs_search",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/gptoss_vs_haiku",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/gptoss_vs_neon",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/gptoss_vs_opus",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/gptoss_vs_qwen38",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/gptoss_vs_qwen4",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/gptoss_vs_sonnet",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/haiku_vs_opus",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/haiku_vs_qwen38",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/haiku_vs_qwen4",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/haiku_vs_sonnet",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/inkling2_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/inkling2_vs_qwen4",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/ministral3_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/ministral3_vs_search",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/mpc_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/mpc_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/mpc_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/mpc_vs_search",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/mpcmap_vs_mpc",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/pairs/mpcmap_vs_search",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/pairs/nemotron3_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/nemotron3_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/neon_vs_haiku",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/neon_vs_opus",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/neon_vs_qwen38",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/neon_vs_qwen4",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/neon_vs_sonnet",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/opus_vs_qwen38",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/opus_vs_qwen4",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/opus_vs_sonnet",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/qwen38_vs_sonnet",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/qwen4_vs_sonnet",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-24"
+  },
+  {
+   "records": "records/pairs/search_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/search_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/search_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-25"
+  },
+  {
+   "records": "records/pairs/astra_vs_sol62",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/pairs/astra_vs_terra61",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/pairs/sol62_vs_terra61",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "played": "2026-12-26"
+  }
+ ],
+ "reference": [
+  {
+   "brain": "qwen4",
+   "records": "records/qwen4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "qwen38",
+   "records": "records/qwen38_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "haiku",
+   "records": "records/haiku_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "opus",
+   "records": "records/opus_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "sonnet",
+   "records": "records/sonnet_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "gptoss",
+   "records": "records/gptoss_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "neon",
+   "records": "records/neon_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "inkling2",
+   "records": "records/inkling2_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "nemotron3",
+   "records": "records/nemotron3_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "gemma4",
+   "records": "records/gemma4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "search",
+   "records": "records/search_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "mpc",
+   "records": "records/mpc_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "mpcmap",
+   "records": "records/mpcmap_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "ministral3",
+   "records": "records/ministral3_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "ministral3",
+   "records": "records/rgb_ministral3_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "inkling2",
+   "records": "records/rgb_inkling2_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "gemma4",
+   "records": "records/rgb_gemma4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "qwen4",
+   "records": "records/rgb_qwen4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "qwen38",
+   "records": "records/rgb_qwen38_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "astra",
+   "records": "records/rgb_astra_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "sol62",
+   "records": "records/rgb_sol62_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "terra61",
+   "records": "records/rgb_terra61_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "seeker",
+   "records": "records/rgb_seeker_vs_rules_quad12",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad12"
+  },
+  {
+   "brain": "seeker",
+   "records": "records/rgb_seeker_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "rgb",
+   "arena": "quad"
+  },
+  {
+   "brain": "astra",
+   "records": "records/astra_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "sol62",
+   "records": "records/sol62_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "terra61",
+   "records": "records/terra61_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "JingdongZhang",
+   "records": "records/JingdongZhang_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  },
+  {
+   "brain": "opus56",
+   "records": "records/opus56_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12"
+  }
+ ],
+ "clocked": [
+  {
+   "brain": "gptoss",
+   "records": "records/clock1000/gptoss_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "gptoss-low",
+   "title": "gpt-oss-20b, low effort",
+   "records": "records/clock1000/gptoss-low_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/gptoss-low_vs_rules"
+  },
+  {
+   "brain": "gemma4",
+   "records": "records/clock1000/gemma4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "gemma4-off",
+   "title": "Gemma 4 26B A4B, no thinking",
+   "records": "records/clock1000/gemma4-off_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/gemma4-off_vs_rules"
+  },
+  {
+   "brain": "inkling2",
+   "records": "records/clock1000/inkling2_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "inkling2-low",
+   "title": "Inkling 2 Mini, low effort",
+   "records": "records/clock1000/inkling2-low_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/inkling2-low_vs_rules"
+  },
+  {
+   "brain": "nemotron3",
+   "records": "records/clock1000/nemotron3_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "nemotron3-off",
+   "title": "Nemotron 3 Nano 30B A3B, no thinking",
+   "records": "records/clock1000/nemotron3-off_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/nemotron3-off_vs_rules"
+  },
+  {
+   "brain": "ministral3",
+   "records": "records/clock1000/ministral3_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "ministral3-off",
+   "title": "Ministral 3 14B Reasoning, no thinking",
+   "records": "records/clock1000/ministral3-off_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/ministral3-off_vs_rules"
+  },
+  {
+   "brain": "mpcmap",
+   "records": "records/clock1000/mpcmap_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "qwen4",
+   "records": "records/clock1000/qwen4_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "qwen4-off",
+   "title": "Qwen4-35B-A3B, no thinking",
+   "records": "records/clock1000/qwen4-off_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/qwen4-off_vs_rules"
+  },
+  {
+   "brain": "astra",
+   "records": "records/clock1000/astra_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "sol62",
+   "records": "records/clock1000/sol62_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "terra61",
+   "records": "records/clock1000/terra61_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "qwen38",
+   "records": "records/clock1000/qwen38_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  },
+  {
+   "brain": "qwen38-low",
+   "title": "Qwen3.8-27B, low effort",
+   "records": "records/clock1000/qwen38-low_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/qwen38-low_vs_rules"
+  },
+  {
+   "brain": "qwen38-off",
+   "title": "Qwen3.8-27B, no thinking",
+   "records": "records/clock1000/qwen38-off_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "waits": "records/clock0/qwen38-off_vs_rules"
+  },
+  {
+   "brain": "opus56",
+   "records": "records/clock1000/opus56_vs_rules",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000
+  }
+ ],
+ "clocked_pairs": [
+  {
+   "records": "records/clock1000/gemma4_vs_gemma4-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gptoss_vs_gptoss-low",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/inkling2_vs_inkling2-low",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/ministral3_vs_ministral3-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/nemotron3_vs_nemotron3-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/qwen38-low_vs_qwen38-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/qwen38_vs_qwen38-low",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/qwen38_vs_qwen38-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/qwen4_vs_qwen4-off",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gemma4_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gemma4_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gemma4_vs_ministral3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gemma4_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gptoss_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/gptoss_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/inkling2_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/ministral3_vs_gptoss",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/ministral3_vs_inkling2",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  },
+  {
+   "records": "records/clock1000/ministral3_vs_nemotron3",
+   "cerebellum": "wct_moves_robust_s2",
+   "track": "global",
+   "arena": "quad12",
+   "clock": 1000,
+   "played": "2026-12-26"
+  }
+ ],
+ "marks": [
+  {
+   "brain": "still",
+   "name": "stands still",
+   "records": "records/still_vs_rules"
+  },
+  {
+   "brain": "wander",
+   "name": "walks from one random place to the next",
+   "records": "records/wander_vs_rules"
+  }
+ ],
+ "duels": [
+  {
+   "title": "Cerebellum match 1",
+   "records": "records/cerebellums_fixed_rules",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "quad"
+  },
+  {
+   "title": "Cerebellum match 2",
+   "records": "records/cerebellums_fixed_rules_kabaddi",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "kabaddi"
+  },
+  {
+   "title": "Cerebellum match 3",
+   "records": "records/cerebellums_fixed_rules_khokho",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "khokho"
+  },
+  {
+   "title": "Cerebellum match 4",
+   "records": "records/cerebellums_fixed_rules_parkour",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "parkour"
+  },
+  {
+   "title": "Cerebellum match 5",
+   "records": "records/cerebellums_fixed_rules_quad8",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "quad8"
+  },
+  {
+   "title": "Cerebellum match 6",
+   "records": "records/cerebellums_fixed_rules_quad12",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "quad12"
+  },
+  {
+   "title": "Cerebellum match 7",
+   "records": "records/cerebellums_fixed_rules_wct2017",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-22",
+   "arena": "wct2017"
+  },
+  {
+   "title": "Cerebellum match 8",
+   "records": "records/cerebellums_fixed_rules_wct2016",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-23",
+   "arena": "wct2016"
+  },
+  {
+   "title": "Cerebellum match 9",
+   "records": "records/cerebellums_fixed_rules_wct2021",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-23",
+   "arena": "wct2021"
+  },
+  {
+   "title": "Cerebellum match 10",
+   "records": "records/cerebellums_fixed_rules_rmua2022",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-23",
+   "arena": "rmua2022"
+  },
+  {
+   "title": "Cerebellum match 11",
+   "records": "records/cerebellums_fixed_rules_wct2026",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-26",
+   "arena": "wct2026"
+  },
+  {
+   "title": "Cerebellum match 12",
+   "records": "records/cerebellums_fixed_rules_meetup13",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-26",
+   "arena": "meetup13"
+  },
+  {
+   "title": "Cerebellum match 13",
+   "records": "records/cerebellums_fixed_rules_wct2015",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-26",
+   "arena": "wct2015"
+  },
+  {
+   "title": "Cerebellum match 14",
+   "records": "records/platforms_vs_cerebellums",
+   "what": "round robin of `wct_platforms` and the two cerebellums trained before it, under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-26",
+   "arena": "quad12"
+  },
+  {
+   "title": "Cerebellum match 15",
+   "records": "records/cerebellums_fixed_rules_flight2018",
+   "what": "round robin of the three cerebellums under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-27",
+   "arena": "flight2018"
+  },
+  {
+   "title": "Cerebellum match 16",
+   "records": "records/platforms_getup_vs_cerebellums",
+   "what": "round robin of `wct_platforms_getup` and the first two cerebellums trained here, under the fixed rules, every pair both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-27",
+   "arena": "quad12"
+  },
+  {
+   "title": "Cerebellum match 17",
+   "records": "records/platforms_getup_vs_platforms",
+   "what": "`wct_platforms_getup` against `wct_platforms`, the policy it was trained from, under the fixed rules, both ways on seeds 0 to 7, arena with walls, 30 s",
+   "played": "2026-12-27",
+   "arena": "quad12"
+  }
+ ],
+ "fresh_starts": {
+  "records": "records/fresh_starts.json",
+  "human_scale": "records/human_scale_fresh",
+  "exam": [
+   {
+    "brain": "astra",
+    "records": "records/exam_fresh/astra_vs_rules"
+   },
+   {
+    "brain": "gemma4",
+    "records": "records/exam_fresh/gemma4_vs_rules"
+   },
+   {
+    "brain": "gptoss",
+    "records": "records/exam_fresh/gptoss_vs_rules"
+   },
+   {
+    "brain": "inkling2",
+    "records": "records/exam_fresh/inkling2_vs_rules"
+   },
+   {
+    "brain": "ministral3",
+    "records": "records/exam_fresh/ministral3_vs_rules"
+   },
+   {
+    "brain": "mpc",
+    "records": "records/exam_fresh/mpc_vs_rules"
+   },
+   {
+    "brain": "mpcmap",
+    "records": "records/exam_fresh/mpcmap_vs_rules"
+   },
+   {
+    "brain": "nemotron3",
+    "records": "records/exam_fresh/nemotron3_vs_rules"
+   },
+   {
+    "brain": "qwen38",
+    "records": "records/exam_fresh/qwen38_vs_rules"
+   },
+   {
+    "brain": "qwen4",
+    "records": "records/exam_fresh/qwen4_vs_rules"
+   },
+   {
+    "brain": "search",
+    "records": "records/exam_fresh/search_vs_rules"
+   }
+  ]
+ },
+ "human_scale": {
+  "records": "records/human_scale",
+  "brains": "records/human_scale_brains",
+  "people": {
+   "human-140": "a person who only walks, 1.4 m/s",
+   "human-270": "a jogger, 2.7 m/s"
+  }
+ },
+ "league": {
+  "records": "records/cerebellum_league.json",
+  "whole": "records/cerebellum_league_quad12",
+  "played": "2026-12-28"
+ }
+}

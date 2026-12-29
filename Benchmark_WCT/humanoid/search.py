@@ -15,6 +15,7 @@ The settings below were chosen on 112 starts from seed 1000 on (`--from-seed`), 
 It sees what the fixed rules see (agents.py), both robots and the floor map.  Numpy only; a table takes a few seconds and is kept."""
 import heapq
 import math
+import time
 
 import numpy as np
 
@@ -119,7 +120,9 @@ def carried(robot, floor, lag):
 
 
 class Searcher:
-    """The brain `search`, in either role."""
+    """The brain `search`, in either role.  Under a clock it pays for its processor time (game.thinking_steps): takes_time, computed."""
+
+    takes_time, tokens, computed = True, 0, 0.0
 
     def __init__(self, role, floor, **pace):
         self.role, self.floor, self.table = role, floor, table(floor, {**PACE, **pace})
@@ -132,6 +135,12 @@ class Searcher:
         return TURN[self.role] * min(1.0, robot["speed"] / 1.2) * (1.0 - along) / 2.0
 
     def act(self, obs):
+        began = time.thread_time()
+        answer = self.answer(obs)
+        self.computed = round(time.thread_time() - began, 3)
+        return answer
+
+    def answer(self, obs):
         t, floor, me, other = self.table, self.floor, obs["me"], obs["other"]
         lag = LAG[self.role]
         mine, theirs = t.place(*carried(me, floor, lag)), t.place(*carried(other, floor, lag))

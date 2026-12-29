@@ -267,7 +267,8 @@ def main():
                                   "seconds": round(time.time() - began, 3), "reply_chars": len(reply), **call}) + "\n")
         # for a game under a clock (play.py --clock): what the model wrote for this reply, thinking included, as the client counts it;
         # if the thread held more than one model call (`items`), this is the sum of them
-        print(json.dumps({"reply": reply, "tokens": call["usage"].get("output_tokens") or 0}), flush=True)
+        tokens = call["usage"].get("output_tokens") or 0
+        print(json.dumps({"reply": reply, "tokens": tokens, **({} if tokens else {"seconds": 0.0})}), flush=True)
 
 
 if __name__ == "__main__":

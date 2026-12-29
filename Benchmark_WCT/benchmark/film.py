@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A quick film of a recorded game, on the CPU: python benchmark/film.py FOLDER LABEL [LABEL ...] [--out DIR]
 
-FOLDER holds recorded games (records/match1_wct_arena, or the --out of play.py) and the model they were played in,
+FOLDER holds recorded games (version1/records/match1_wct_arena, or the --out of play.py) and the model they were played in,
 wct.mjb; LABEL is a game in it, such as g34_sonnet_vs_opus_seed5.  Writes DIR/LABEL.mp4 (1280 x 720, every pixel a
 ray cast by MuJoCo) and LABEL.png, a sheet of twelve frames, with the players' names, their speeds, the gap, the
 point each named and the result.  Needs no GPU and no Blender; render/ makes the photographic film.
@@ -17,17 +17,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "humanoid"))
 import render  # noqa: E402
 
-NAMES = {"haiku": "Haiku 5.5", "sonnet": "Sonnet 5.5", "opus": "Opus 5.5", "gpt": "GPT-6 Astra", "rules": "fixed rules",
-         "qwen38": "Qwen3.8-27B", "qwen4": "Qwen4-35B-A3B"}
-TITLES = {"wct_quad_walls": "WCT arena", "wct_quad": "WCT arena", "kabaddi_court_walls": "Kabaddi court", "khokho_court_walls": "Kho-kho field",
-          "parkour_park_walls": "Parkour park", "wct_quad8_walls": "WCT 8 m arena", "wct_quad8": "WCT 8 m arena",
-          "wct_quad_v4_walls": "WCT arena", "wct_quad_v4": "WCT arena", "wct_2017_walls": "WCT 2 arena, 2017", "wct_2017": "WCT 2 arena, 2017",
-          "wct_2016_walls": "WCT arena, 2016", "wct_2016": "WCT arena, 2016", "wct_2021_walls": "WCT Backyard, 2021",
-          "wct_2021": "WCT Backyard, 2021",
-          "flight2018_walls": "Blacklist Flight Club, 2018", "flight2018": "Blacklist Flight Club, 2018",
-          "wct_2015_walls": "Chainstore, 2015", "wct_2015": "Chainstore, 2015",
-          "wct_meetup13_walls": "Meetup 13, 2016", "wct_meetup13": "Meetup 13, 2016",
-          "wct_2026_walls": "WCT 7 Quad, 2026", "wct_2026": "WCT 7 Quad, 2026", "rmua_2022_walls": "RoboMaster 2022 Battlefield", "rmua_2022": "RoboMaster 2022 Battlefield"}
+NAMES = {name: brain["name"] for name, brain in json.loads((HERE.parent / "leaderboard.json").read_text())["brains"].items()}
+TITLES = {"wct_quad": "WCT arena", "wct_quad_v4": "WCT arena", "wct_quad8": "WCT 8 m arena", "wct_2026": "WCT 7 Quad, 2026", "wct_2021": "WCT Backyard, 2021",
+          "wct_2017": "WCT 2 arena, 2017", "wct_2016": "WCT arena, 2016", "wct_2015": "Chainstore, 2015", "wct_meetup13": "Meetup 13, 2016",
+          "flight2018": "Blacklist Flight Club, 2018", "kabaddi_court": "Kabaddi court", "khokho_court": "Kho-kho field", "parkour_park": "Parkour park",
+          "rmua_2022": "RoboMaster 2022 Battlefield"}
 
 
 def caption_of(folder, label):
@@ -40,7 +34,7 @@ def caption_of(folder, label):
     words = {"tag": f"TAG at {s['seconds']:.1f} s", "evaded": f"EVADED: {s['seconds']:g} s without a touch"}
     return {"names": {role: NAMES.get(r[role], r[role]) for role in ("chaser", "evader")}, "goals": goals,
             "end": (s["seconds"], words.get(s["outcome"], f"{s['outcome']} at {s['seconds']:.1f} s")),
-            "title": f"{TITLES.get(r.get('arena', 'wct_quad_walls'), r.get('arena'))}, seed {r['seed']}"}
+            "title": f"{TITLES.get(r.get('arena', 'wct_quad').removesuffix('_walls'), r.get('arena'))}, seed {r['seed']}"}
 
 
 def view_of(model):
@@ -65,7 +59,7 @@ def main():
     model, out = args.folder / "wct.mjb", args.out or HERE.parent / "runs" / "films"
     out.mkdir(parents=True, exist_ok=True)
     if not model.exists():
-        raise SystemExit(f"no {model}: play.py writes it with the games; for older games copy records/match1_wct_arena/wct.mjb, "
+        raise SystemExit(f"no {model}: play.py writes it with the games; for older games copy version1/records/match1_wct_arena/wct.mjb, "
                          "the same arena and robots")
     for label in args.labels:
         states = np.load(args.folder / f"{label}.npz")["qpos"].astype(np.float64)

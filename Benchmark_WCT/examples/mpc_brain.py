@@ -20,6 +20,7 @@ training and tuning games began from the exam's eight starting positions."""
 import json
 import math
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -331,11 +332,14 @@ class Brain:
 
 
 def main():
-    brain = None
+    brain, before = None, 0.0
     for line in sys.stdin:
         turn = json.loads(line)
         brain = brain or Brain(turn["system"], turn["role"])
-        print(json.dumps({"reply": json.dumps(brain.act(json.loads(turn["messages"][-1]["content"]))), "tokens": 0}), flush=True)
+        reply = json.dumps(brain.act(json.loads(turn["messages"][-1]["content"])))
+        spent = time.process_time()                                    # of all threads, since the program began: what was got ready before the
+        print(json.dumps({"reply": reply, "tokens": 0, "seconds": round(spent - before, 3)}), flush=True)      # first question counts with its answer
+        before = spent
 
 
 if __name__ == "__main__":

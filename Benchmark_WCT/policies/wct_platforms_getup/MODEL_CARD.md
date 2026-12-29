@@ -161,7 +161,7 @@ Falls in 64 games without walls / 64 with walls:
 | `wct_platforms` | 0 / 0 | 0 / 5 | 0 / 3 | 0 / 1 | 0 / 3 | 7 / 25 | 2 / 2 | 2 / 4 | 0 / 11 | 65 of 1,152 |
 | **`wct_platforms_getup`** | 0 / 0 | 0 / 4 | 0 / 0 | 0 / 0 | 1 / 2 | 7 / 13 | 0 / 0 | 2 / 4 | 0 / 6 | 39 of 1,152 |
 
-**Games.** The two matches, and the [human scale](../../LEADERBOARD.md#the-human-scale):
+**Games.** The two matches, and the [human scale](../../version1/LEADERBOARD.md#the-human-scale):
 
 | cerebellum | games won | own falls |
 | --- | --- | --- |
@@ -181,8 +181,8 @@ Falls in 64 games without walls / 64 with walls:
 | `wct_platforms` | 8.8 % (7.9 to 9.8) | 4.8 % (4.0 to 5.7) | 12.9 % (11.0 to 14.7) | 6 of 1,200 |
 | **`wct_platforms_getup`** | 8.8 % (7.5 to 10.0) | 4.8 % (3.9 to 5.7) | 12.7 % (10.7 to 14.8) | 8 of 1,200 |
 
-Every trial of the three tests is in [`data/wct_platforms_getup`](../../data/README.md); the scripts are [`evaluate_crossings.py`](../../training/evaluate_crossings.py),
-[`evaluate_getup.py`](../../training/evaluate_getup.py) and [`evaluate_line.py`](../../training/evaluate_line.py).
+Every trial of the three tests is in [`data/wct_platforms_getup`](../../version1/data/README.md); the scripts are [`evaluate_crossings.py`](../../version1/training/evaluate_crossings.py),
+[`evaluate_getup.py`](../../version1/training/evaluate_getup.py) and [`evaluate_line.py`](../../version1/training/evaluate_line.py).
 
 ## How it was chosen
 

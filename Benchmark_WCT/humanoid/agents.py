@@ -7,17 +7,17 @@ navigate.py carries an answer out until the next one: it plans the way, lines up
 
 Observation (a dict that json.dumps can write):
     role, time, time_left
-    me, other: {x, y, z, heading (degrees, 0 = east, 90 = north), speed, on ("floor" or a platform), down (fallen)}
+    me, other: {x, y, z, heading (degrees, 0 = east, 90 = north), speed, on ("floor" or a platform), down (its hips are low)}
     apart: metres on foot between the two, the moves over platforms included
-    last: what became of the previous answer: "going", "arrived", "stuck", "crossing", "crossed", "missed"
+    last: what has happened since the last question ("stuck", "crossed", "missed"), else how things stand: "going", "arrived", "standing", "crossing"
 Map (once, at the start): the 12 x 12 m area, every solid part with its plan and height, the moves over platforms that
 were measured to work (`describe`).
 
 Answers:
     {"go": [x, y]}                go to a point on the floor (the driver chooses the way and the gait)
-    {"go": [x, y], "gait": "walk"}   the same without running
+    {"go": [x, y], "gait": "walk"}   the same without running; "run", the same as no gait, is taken too
     {"stand": true}               stand where it is
-Anything else counts as standing, and is counted.
+Coordinates are numbers.  Anything else, and an answer that asks for both, counts as standing, and is counted.
 """
 from __future__ import annotations
 
@@ -25,17 +25,20 @@ import math
 
 import numpy as np
 
+import referee
 import svm
+import terrain
 
 DECIDE_EVERY = 25                 # control steps between two answers: 0.5 s
-WALL = "wall_"                    # geoms of the boundary walls (arena/wct_quad_walls.xml): touching one is out of bounds
 GOAL_ROOM = 0.6                   # metres: a goal nearer to an obstacle moves out to the nearest place this far from
                                   # all of them (job 2272929: robots that stopped by the 1.1 m frontline board fell)
 GOAL_CHEST = 1.1                  # metres it keeps from anything at chest height: a robot that faces such a board from
                                   # nearer than 1 m walks into it and climbs, even when told to stand (jobs 2272929, 2272962)
+AT_IT = 0.5                       # metres: a point this near to the other robot means the robot, and where that one stands, this one may go
+FARTHEST = 1000.0                 # metres: a number beyond this is no place
 
 
-def describe(floor, parts, model=None, judge_line=False):
+def describe(floor, parts, model=None):
     """The map a player gets at the start: the arena's structures, a floor plan, and the measured moves.
 
     floor_map: one string per 0.5 m from north (y = 6) to south, one character per 0.5 m from west (x = -6): '.' where
@@ -43,9 +46,8 @@ def describe(floor, parts, model=None, judge_line=False):
     its north line to its south line and from its west line to its east line (floor.bounds)."""
     half_x, half_y = getattr(floor, "bounds", (6.0, 6.0))
     structures = {}
-    walls = [name for name in parts if name.startswith(WALL)]
     for name, (low, high) in parts.items():
-        if high[2] < 0.10 or name.startswith(WALL):
+        if high[2] < 0.10:
             continue
         group = model.body(int(model.geom_bodyid[model.geom(name).id])).name if model is not None else name
         s = structures.setdefault(group, {"name": group, "low": np.array(low, float), "high": np.array(high, float),
@@ -68,19 +70,12 @@ def describe(floor, parts, model=None, judge_line=False):
             row += "." if sum(near) >= 0.5 * max(len(near), 1) else "#"
         rows.append(row)
     moves = [{"id": k, "over": d.platform, "from_side": d.side, "start": [round(v, 2) for v in d.at(d.run_up)],
-              "end": [round(v, 2) for v in d.end], "seconds": round(d.cost / 2.0, 1)} for k, d in enumerate(floor.doors)]
+              "end": [round(v, 2) for v in d.end], "seconds": round(d.cost / 2.0 if d.seconds is None else d.seconds, 1)} for k, d in enumerate(floor.doors)]
     out = {"area": {"x": [-half_x, half_x], "y": [-half_y, half_y]}, "robot": {"height": 1.32, "run": "about 2 m/s", "walk": "0.9 m/s"},
            "structures": plan, "floor_map": rows, "moves_over_platforms": moves}
-    if walls and (half_x, half_y) != (6.0, 6.0):         # another arena: its lines are its boundary
-        out["boundary"] = (f"walls stand 1 m beyond the lines (x = {-half_x:g} and {half_x:g}, y = {-half_y:g} and {half_y:g}) and "
-                           "keep robots in; touching them is no fault")
-    elif walls and judge_line:
-        out["boundary"] = ("the official line is x = -6.05 and 6.05, y = -6.05 and 6.05; a robot that touches the "
-                           "floor beyond it is out of bounds: a chaser out loses the chase, an evader out counts as "
-                           "tagged. Walls 1 m beyond the line keep robots in")
-    elif walls:
-        out["boundary"] = ("walls stand 1 m beyond the official line (x and y = -6.05 and 6.05) and keep robots in; "
-                           "touching them is no fault")
+    line_x, line_y = half_x + terrain.LINE, half_y + terrain.LINE
+    out["line"] = (f"x = {-line_x:g} and {line_x:g}, y = {-line_y:g} and {line_y:g}: a robot whose hips are beyond it is out; a chaser out has "
+                   "lost the chase, an evader out counts as touched")
     return out
 
 
@@ -92,7 +87,7 @@ def body(world, name, parts):
             on = part
             break
     return {"x": round(x, 2), "y": round(y, 2), "z": round(z, 2), "heading": round(math.degrees(yaw)),
-            "speed": round(world.speed(name), 2), "on": on, "down": z < 0.45}
+            "speed": round(world.speed(name), 2), "on": on, "down": referee.is_down(world.pose(name))}
 
 
 def observe(world, floor, parts, me, other, step, steps, last, apart):
@@ -101,23 +96,33 @@ def observe(world, floor, parts, me, other, step, steps, last, apart):
             "apart": None if not np.isfinite(apart) else round(float(apart), 1), "last": last}
 
 
-def read(answer, floor, room=GOAL_ROOM, chest=GOAL_CHEST):
-    """(goal point or None for standing, gait or None, whether the answer was valid)."""
-    if isinstance(answer, dict) and answer.get("stand") is True and "go" not in answer:
-        return None, None, True
-    if isinstance(answer, dict) and isinstance(answer.get("go"), (list, tuple)) and len(answer["go"]) == 2:
-        try:
-            x, y = (float(v) for v in answer["go"])
-        except (TypeError, ValueError):
-            return None, None, False
-        if not (math.isfinite(x) and math.isfinite(y)):
-            return None, None, False
-        gait = answer.get("gait")
-        gait = svm.WALK if gait == "walk" else None if gait in (None, "run") else -1
-        if gait == -1:
-            return None, None, False
-        return floor.roomy(x, y, room, chest), gait, True
-    return None, None, False
+def number(value):
+    """Whether a value of an answer is a number that can be a coordinate."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and abs(value) <= FARTHEST          # false for nan, too
+
+
+def read(answer, floor, observation, free=False):
+    """(goal point or None for standing, gait or None, whether the answer was valid, (x, y) of the other robot if the answer goes for it).
+
+    A point moves out to the nearest place with the room of a goal.  Only a point at the other robot, as the observation shows it on the
+    floor, needs no more room than that robot has: where it stands, this one may go.  free: for a stand-in for a person, which needs none."""
+    nothing = None, None, False, None
+    if not isinstance(answer, dict):
+        return nothing
+    stand, go, gait = answer.get("stand"), answer.get("go"), answer.get("gait")
+    if stand is True and "go" not in answer:
+        return None, None, True, None
+    if stand not in (None, False) or not isinstance(go, (list, tuple)) or len(go) != 2 or not all(map(number, go)) or gait not in (None, "walk", "run"):
+        return nothing
+    (x, y), gait = map(float, go), svm.WALK if gait == "walk" else None
+    room, chest, edge, after = GOAL_ROOM, GOAL_CHEST, terrain.GOAL_LINE, None
+    other = observation["other"]
+    if free:
+        room, chest, edge = 0.0, 0.0, -math.inf
+    elif other["on"] == "floor" and math.dist((x, y), (other["x"], other["y"])) <= AT_IT:
+        after, cell = (other["x"], other["y"]), floor._cell(other["x"], other["y"])
+        room, chest, edge = min(room, float(floor.gear[cell])), min(chest, float(floor.chest[cell])), min(edge, float(floor.edge[cell]))
+    return floor.roomy(x, y, room, chest, edge), gait, True, after
 
 
 class RuleChaser:
@@ -140,7 +145,7 @@ class Wanderer:
 
     def __init__(self, floor, rng):
         cells = floor.cells[(floor.cells % 3 == 0).all(axis=1)]
-        keep = (floor.room[tuple(cells.T)] > GOAL_ROOM) & (floor.chest[tuple(cells.T)] >= GOAL_CHEST)
+        keep = floor.goals(GOAL_ROOM, GOAL_CHEST)[tuple(cells.T)]
         self.floor, self.cells, self.rng, self.goal, self.since = floor, cells[keep], rng, None, 0.0
 
     def act(self, obs):
@@ -155,7 +160,7 @@ class RuleEvader:
 
     def __init__(self, floor, rng):
         cells = floor.cells[(floor.cells % 3 == 0).all(axis=1)]
-        keep = (floor.room[tuple(cells.T)] > GOAL_ROOM) & (floor.chest[tuple(cells.T)] >= GOAL_CHEST)
+        keep = floor.goals(GOAL_ROOM, GOAL_CHEST)[tuple(cells.T)]
         self.floor, self.cells, self.rng, self.goal = floor, cells[keep], rng, None
 
     def act(self, obs):

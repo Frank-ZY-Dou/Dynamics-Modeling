@@ -12,6 +12,7 @@ that lies farthest from the chaser, of a few.
 import json
 import math
 import sys
+import time
 
 CORNERS = [(-4.5, -4.5), (-4.5, 4.5), (4.5, 4.5), (4.5, -4.5), (0.0, 4.8), (-4.8, 0.0), (4.8, 0.0)]
 
@@ -28,7 +29,10 @@ def main():
     for line in sys.stdin:
         turn = json.loads(line)
         observation = json.loads(turn["messages"][-1]["content"])
-        print(json.dumps({"reply": json.dumps(answer(turn["role"], observation)), "tokens": 0}), flush=True)
+        began = time.process_time()
+        reply = json.dumps(answer(turn["role"], observation))
+        # for a game on the thinking clock: the tokens that a model wrote for this reply, or 0 and the processor time that a program took
+        print(json.dumps({"reply": reply, "tokens": 0, "seconds": round(time.process_time() - began, 3)}), flush=True)
 
 
 if __name__ == "__main__":

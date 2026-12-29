@@ -16,7 +16,7 @@ MAKE = runpy.run_path(str(HERE / "make_flight2018.py"), run_name="arena")
 sys.path.insert(0, str(HERE.parent / "humanoid"))
 import navigate
 import terrain
-from match import APART
+from game import NEAREST as APART
 
 
 def check_landmarks(model, data, tubes, fit):

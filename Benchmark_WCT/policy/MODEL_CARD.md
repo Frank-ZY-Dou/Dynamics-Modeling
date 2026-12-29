@@ -58,11 +58,11 @@ superseded (the chaser on the Starter Plate):
 
 Obeys a command within 0.8 m of an obstacle: stand 84 of 90, turn away 55 of 90, turn on the spot 79 of 90. Falls
 beside obstacles: 8 of 720. In version 3 its driver proved 3 of 23 platform crossings good enough (at least 90 % success, at most
-5 % falls, in 24 trials each from anywhere): [`../data/wct_moves_robust_s2/doors.json`](../data/wct_moves_robust_s2/doors.json).
+5 % falls, in 24 trials each from anywhere): [`../data/wct_moves_robust_s2/doors.json`](../version1/data/wct_moves_robust_s2/doors.json).
 
 ## The same file that played
 
-- Match 1 was played with this file. Every game record in [`../records/match1_wct_arena`](../records/match1_wct_arena)
+- Match 1 was played with this file. Every game record in [`../records/match1_wct_arena`](../version1/records/match1_wct_arena)
   names the policy it used, and the file was not written again after its export, which came three hours before the
   match began.
 - `python benchmark/play.py --replay records/match1_wct_arena` plays all 48 games again with it, from the recorded

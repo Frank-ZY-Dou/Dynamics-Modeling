@@ -146,7 +146,7 @@ class Ground:
 class Person:
     """The body, the driver and the mind of one robot in one: it stands in for svm.Pilot, navigate.Driver and a player."""
 
-    spot_turns, gait, side = True, None, None
+    spot_turns, gait, after, moves_itself = True, None, None, True
 
     def __init__(self, world, name, other, chasing, ground, pace, other_pace=None):
         """other_pace: metres per second if the other is a person too, None for a robot."""
@@ -216,7 +216,7 @@ class Person:
         return [] if best[1] is None else ground.way(came, best[1])[1:]
 
     # ---- what the game asks of a driver
-    def command(self, step, pose, speed, goal, cost=None):
+    def command(self, step, pose, velocity, goal, news=False):
         self._find()
         if self.chasing:
             them = tuple(float(v) for v in self.world.pose(self.other)[:2])
@@ -293,9 +293,10 @@ def embody(world, name, chaser, ground, paces):
     world.pilots[name] = person
     step = world.step
 
-    def carried(commands):
-        step(commands)
+    def carried(commands, judge=None):
+        said = step(commands, judge)
         person.carry()
         mujoco.mj_forward(world.model, world.data)
+        return said
     world.step = carried
     return person

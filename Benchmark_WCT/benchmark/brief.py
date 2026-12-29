@@ -21,20 +21,23 @@ import math
 
 import agents
 import llm
+import terrain
 
 RULES = """You steer one humanoid robot in a game of chase tag (World Chase Tag rules, adapted to robots).
 
 - Two robots, {robots}, {arena}.
 - The chaser wins by touching the evader within {seconds:g} s; the evader wins by not being touched. A robot that falls
-  loses. {start}
+  loses, and so does one whose hips cross the line round the arena. {start}
 - {turns} You name a point; the controller plans the
   way there round the obstacles, runs when it can, and turns and brakes by itself.
 - {ways}
-- A point closer than {goal_room:g} m to an obstacle, or than {goal_chest:g} m to a beam or board at chest height, is
-  moved to the nearest point that far from all of them. Near a wall the controller brakes early and will not turn round
+- The controller keeps its ways inside the line and brakes before it, but a robot that runs at the line slides on.
+- A point closer than {goal_room:g} m to an obstacle, than {goal_chest:g} m to a beam or board at chest height, or than {goal_line:g} m to
+  the line, is moved to the nearest point that far from all of them. Only a point within {at_it:g} m of the other robot is
+  not: yours goes as near to that one as it can. Near a wall the controller brakes early and will not turn round
   for a point just behind the robot.
 - Where its way leads over a platform, the controller may climb it, only by the measured moves in the map. It chooses
-  them by itself; they are not places to go to.
+  them by itself; they are not places to go to or to stop at: a robot told to stand there goes on over it.
 - Coordinates are metres: x east, y north, {span}. Headings are degrees, 0 = east, 90 = north.
 
 Each observation holds:
@@ -44,12 +47,12 @@ Each observation holds:
   way_to_goal              m: metres still to go along the planned way; via: a point about 2 m along it
   chaser_way               the shortest way from the chaser to the evader: m, metres along it; via: a point about 2 m
                            along it from the chaser
-  last                     what became of your last answer: start, going, arrived, standing, crossing or crossed (a
+  last                     what has happened since you were asked last: start, going, arrived, standing, crossing or crossed (a
                            platform), missed (a move over a platform failed), stuck{thought}
 
 Answer with one JSON object and nothing else, one of:
   {{"go": [x, y]}}                      go to that point on the floor
-  {{"go": [x, y], "gait": "walk"}}      the same, never running
+  {{"go": [x, y], "gait": "walk"}}      the same, at a walk
   {{"stand": true}}                     stay where you are
 """
 
@@ -161,17 +164,19 @@ TURNS = {False: "Every 0.5 s you see where both robots are and answer where your
          True: "You see where both robots are and answer where yours should go. The game does not wait while you think: every\n"
                "  {clock:g} tokens that you write, thinking included, take 1 s of the game. Until your answer is there your robot goes\n"
                "  on to your last point (before your first answer it stands), and the other robot moves on as well. Then your new\n"
-               "  answer counts, and at the next half second you are asked again."}
+               "  answer counts, and you are asked again at once, but not more than twice a second."}
 THOUGHT = "\n  thought                  seconds of the game that your last answer took (null before the first)"
 
 
-def rules(seconds, arena="wct_quad", same_controller=True, person=False, clock=None):
-    """The rules as a model gets them, for one arena (the name of its file, with or without _walls).  person: whether the
-    other robot is a stand-in for a person.  clock: tokens per second if the game does not wait for the brains."""
-    setting = dict(SETTING[arena.removesuffix("_walls")])
+def rules(seconds, arena="wct_quad_v4", same_controller=True, person=False, clock=None, crossings=False):
+    """The rules as a model gets them, for one arena (the name of its file).  person: whether the other robot is a stand-in for a
+    person.  clock: tokens per second if the game does not wait for the brains.  crossings: whether this robot has proven moves over platforms."""
+    setting = dict(SETTING[arena])
+    if crossings and "climbed" in setting["ways"]:
+        setting["ways"] += " The only exceptions are the moves in the map."
     if person:
         setting["start"] += "\n" + PERSON[1]
-    return RULES.format(seconds=seconds, goal_room=agents.GOAL_ROOM, goal_chest=agents.GOAL_CHEST,
+    return RULES.format(seconds=seconds, goal_room=agents.GOAL_ROOM, goal_chest=agents.GOAL_CHEST, goal_line=terrain.GOAL_LINE, at_it=agents.AT_IT,
                         turns=TURNS[bool(clock)].format(clock=clock or 0), thought=THOUGHT if clock else "",
                         robots=PERSON[0] if person else ROBOTS[same_controller], **setting)
 
@@ -201,11 +206,11 @@ def way_between(floor, start, goal, ahead=2.0):
 class BriefPlayer(llm.TextPlayer):
     """llm.TextPlayer with the rules above and the ways added to every observation."""
 
-    def __init__(self, reply, role, seconds, arena_map, floor, memory=6, arena="wct_quad", same_controller=True, person=False,
+    def __init__(self, reply, role, seconds, arena_map, floor, memory=6, arena="wct_quad_v4", same_controller=True, person=False,
                  clock=None):
         super().__init__(reply, role, seconds, arena_map, memory)
-        self.floor, self.goal, self.clock, self.tokens, self.thought = floor, None, clock, None, None
-        self.system = (rules(seconds, arena, same_controller, person, clock)
+        self.floor, self.goal, self.clock, self.tokens, self.computed, self.thought = floor, None, clock, None, None, None
+        self.system = (rules(seconds, arena, same_controller, person, clock, bool(floor.doors))
                        + f"\nYou are the {role}.\n\nThe arena (fixed for the whole chase):\n"
                        + json.dumps(arena_map, separators=(",", ":")))
 
@@ -220,8 +225,9 @@ class BriefPlayer(llm.TextPlayer):
 
     def act(self, observation):
         answer = super().act(self.seen(observation))
-        self.goal, _, _ = agents.read(answer, self.floor)
+        self.goal = agents.read(answer, self.floor, observation)[0]
         self.tokens = getattr(self.reply, "tokens", 0)       # what it wrote for this answer, for a game under a clock
+        self.computed = getattr(self.reply, "seconds", None if self.tokens else 0.0)     # and how long a program computed that writes nothing
         if self.clock and self.tokens is not None:
-            self.thought = round(self.tokens / self.clock, 2)
+            self.thought = round(self.tokens / self.clock + (self.computed or 0.0), 2)
         return answer

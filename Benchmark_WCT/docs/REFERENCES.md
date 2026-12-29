@@ -10,7 +10,7 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="liao2026"></a>Liao, Q., Shao, Y., Long, J., Zakka, K., Horowitz, R., Abbeel, P. and Sreenath, K. (2026) 'SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model', *Conference on Robot Learning (CoRL 2026)*. arXiv:2610.28480. Available at: [arxiv.org/abs/2610.28480](https://arxiv.org/abs/2610.28480).<br><sub>Used for the code that Super Visual Mimic builds on.</sub>
 
-<a id="liu2026"></a>Liu, Y., You, H., Yu, X., Yu, E.Y., Ji, Y., Zhang, S., Fan, C. and Abraham, I. (2026) 'Super Visual Mimic: Learning Perceptive Humanoid Control in Hours', arXiv:2612.23596. Available at: [arxiv.org/abs/2612.23596](https://arxiv.org/abs/2612.23596).<br><sub>Used for the training code and the network of our four cerebellums, and the released policy beside them on the board.</sub>
+<a id="liu2026"></a>Liu, Y., You, H., Yu, X., Yu, E.Y., Ji, Y., Zhang, S., Fan, C. and Abraham, I. (2026) 'Super Visual Mimic: Learning Perceptive Humanoid Control in Hours', arXiv:2612.23596. Available at: [arxiv.org/abs/2612.23596](https://arxiv.org/abs/2612.23596).<br><sub>Used for the training code and the network of our three cerebellums, and the released policy beside them on the board.</sub>
 
 <a id="luo2025"></a>Luo, Z. et al. (2025) 'SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control', arXiv:2511.07820. Available at: [arxiv.org/abs/2511.07820](https://arxiv.org/abs/2511.07820).<br><sub>Used for a cerebellum on the board, its motion tracker with the planner.</sub>
 
@@ -72,13 +72,17 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="davis2000"></a>Davis, B., Bull, R., Roscoe, J. and Roscoe, D. (2000) *Physical Education and the Study of Sport*. 4th edn. Mosby. Its norms for the Illinois agility run as given by Topend Sports. Available at: [topendsports.com/testing/norms/illinois.htm](https://www.topendsports.com/testing/norms/illinois.htm) (Accessed: 23 December 2026).<br><sub>Used for the pace of the stand-in for an athlete.</sub>
 
-<a id="efron1979"></a>Efron, B. (1979) 'Bootstrap Methods: Another Look at the Jackknife', *The Annals of Statistics*, 7(1), pp. 1–26. [doi:10.1214/aos/1176344552](https://doi.org/10.1214/aos/1176344552).<br><sub>Used for the intervals of the human scale.</sub>
+<a id="efron1979"></a>Efron, B. (1979) 'Bootstrap Methods: Another Look at the Jackknife', *The Annals of Statistics*, 7(1), pp. 1–26. [doi:10.1214/aos/1176344552](https://doi.org/10.1214/aos/1176344552).<br><sub>Used for how firm a margin or a rating is: the starts drawn again.</sub>
 
 <a id="fisher1935"></a>Fisher, R.A. (1935) *The Design of Experiments*. Edinburgh: Oliver and Boyd.<br><sub>Used for the exact test that says whether a difference is more than chance.</sub>
 
-<a id="massey1997"></a>Massey, K. (1997) *Statistical Models Applied to the Rating of Sports Teams*. Honors project in mathematics. Bluefield College. Available at: [masseyratings.com/theory/massey97.pdf](https://masseyratings.com/theory/massey97.pdf).<br><sub>Used for the rating of the table of who beats whom: least squares over all pairs at once (chapter 4).</sub>
+<a id="massey1997"></a>Massey, K. (1997) *Statistical Models Applied to the Rating of Sports Teams*. Honors project in mathematics. Bluefield College. Available at: [masseyratings.com/theory/massey97.pdf](https://masseyratings.com/theory/massey97.pdf).<br><sub>Used for the parts of a rating, for chasing and for evading (chapter 4), and version 1's rating of who beats whom.</sub>
 
 <a id="mnih2015"></a>Mnih, V. et al. (2015) 'Human-level control through deep reinforcement learning', *Nature*, 518(7540), pp. 529–533. [doi:10.1038/nature14236](https://doi.org/10.1038/nature14236).<br><sub>Used for the idea of a score set between a player that does nothing and a person.</sub>
+
+<a id="shapley1953"></a>Shapley, L.S. (1953) 'A Value for n-Person Games', in Kuhn, H.W. and Tucker, A.W. (eds) *Contributions to the Theory of Games*, Volume II. Princeton: Princeton University Press, pp. 307–318. [doi:10.1515/9781400881970-018](https://doi.org/10.1515/9781400881970-018).<br><sub>Used for the share of a window that a brain or a body gets when more than one of them differed from the references.</sub>
+
+<a id="syta2017"></a>Syta, E., Jovanovic, P., Kokoris Kogias, E., Gailly, N., Gasser, L., Khoffi, I., Fischer, M.J. and Ford, B. (2017) 'Scalable Bias-Resistant Distributed Randomness', in *2017 IEEE Symposium on Security and Privacy*, pp. 444–460. [doi:10.1109/SP.2017.45](https://doi.org/10.1109/SP.2017.45).<br><sub>Used for the work that came before drand, the public lottery that draws half of the starts of an exam.</sub>
 
 <a id="tang2026"></a>Tang, J., Yang, X., Zhang, Z., Wang, Z., Cheng, Q., Zhao, H., Li, M., Li, W., Xia, X. and Pei, J. (2026) 'Realtime-Bench: Can Frontier Models Solve Real-time Interactive Problems?', arXiv:2610.22155. Available at: [arxiv.org/abs/2610.22155](https://arxiv.org/abs/2610.22155).<br><sub>Used for the thinking clock: a paused clock, a wall clock and a token clock side by side.</sub>
 

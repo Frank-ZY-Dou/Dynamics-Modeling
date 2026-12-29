@@ -5,10 +5,10 @@ One number says how a chase went: how long the evader stayed free.  The chaser w
 
     a tag                                 the time of the tag
     no tag                                the whole time, LIMIT
-    the evader falls                      the time of its fall: the game waits for no robot to get up, so it is caught there
-    the chaser falls                      the whole time: it will tag no one any more
+    the evader falls, or leaves the arena the time of that: the game waits for no robot to get up or to come back, so it is caught there
+    the chaser falls, or leaves the arena the whole time: it will tag no one any more
 
-No game is left out, so nobody gains by falling when a game is being lost.
+No game is left out, so nobody gains by falling, or by running off, when a game is being lost.
 
 Every entrant plays both roles on the same starts and so has two abilities, each with a rate and a time, the four numbers
 World Chase Tag gives for an athlete (worldchasetag.com/chasers): caught and average chase time as chaser, escaped and
@@ -24,24 +24,44 @@ point, and at equal points the longer total time free wins.
 
 Is a difference more than chance?  From every start both entrants of a pair ran once, so each start gives one number: how
 much longer the one stayed free than the other.  If it made no difference who ran, every such number could as well have
-the other sign.  All ways to set the signs are tried (DRAWS of them where there are more), and p is the share in which the
-mean lies at least as far from zero.  Unlike an interval drawn from eight starts this is exact, however few there are.
+the other sign.  Of all ways to set the signs, p is the share in which the mean lies at least as far from zero: counted, not
+sampled, so that it is exact however few or many starts there are.
 
     python benchmark/scoring.py FOLDER...                  the abilities and the matches of recorded games, folder by folder
     python benchmark/scoring.py --save ROWS.json FOLDER... and write every game's result, one line each, to a small file
 
 Standard library only."""
 import argparse
+import hashlib
 import json
 import math
 import random
+import re
 import sys
-from itertools import combinations, product
+from itertools import combinations
 from pathlib import Path
 
-DRAWS = 20000
 STEP = 0.5                                                  # seconds between two answers of a game
 LIMIT = 30.0                                                # seconds; World Chase Tag's chases last 20, for people
+CLOCK = 1000.0                                              # tokens that take a second of the game, on the thinking clock of the board
+KNOWN, DRAWN = 8, 8                                         # starts of an exam: the board's, and those drawn after the entry was handed in
+DRAWS = 100_000                                             # drawn seeds begin here; those from 1000 up to it start the evader anywhere, too, and are for trying
+
+
+def drawn(draw, count):
+    """The seeds of `count` different starts that nobody could know or choose, from ROUND:VALUE of the public lottery (draw.py)."""
+    if not re.fullmatch(r"[1-9][0-9]*:[0-9a-f]{64}", draw):
+        raise ValueError(f"{draw!r} is not ROUND:VALUE as benchmark/draw.py prints it")
+    out, k = [], 0
+    while len(out) < count:
+        seed = DRAWS + int(hashlib.sha256(f"{draw} {k}".encode()).hexdigest()[:12], 16) % 900_000
+        out, k = out + [seed] * (seed not in out), k + 1
+    return out
+
+
+def exam_seeds(draw):
+    """The starts of an exam: the board's eight, and eight of this draw."""
+    return [*range(KNOWN), *drawn(draw, DRAWN)]
 
 
 def outcome(game):
@@ -51,12 +71,12 @@ def outcome(game):
 
 
 def caught(game):
-    return outcome(game)[0] in ("tag", "evader fell")
+    return outcome(game)[0] in ("tag", "evader fell", "evader out")
 
 
-def free(game, limit=LIMIT):
-    """How long the evader stayed free, in seconds."""
-    return outcome(game)[1] if caught(game) else limit
+def free(game, limit=None):
+    """How long the evader stayed free, in seconds.  limit: how long the chase lasts; by default what the record says of it, and LIMIT if it says nothing."""
+    return outcome(game)[1] if caught(game) else limit or game.get("limit") or LIMIT
 
 
 def mean(values):
@@ -64,16 +84,17 @@ def mean(values):
     return sum(values) / len(values) if values else None
 
 
-def profile(chased, fled, limit=LIMIT):
+def profile(chased, fled, limit=None):
     """An entrant's two abilities, from the games it played as chaser and as evader."""
     made, allowed = sum(not caught(g) for g in fled), sum(not caught(g) for g in chased)
     chase_time, free_time = mean(free(g, limit) for g in chased), mean(free(g, limit) for g in fled)
     return {"chases": len(chased), "caught": len(chased) - allowed, "chase_time": chase_time, "runs": len(fled), "escaped": made,
             "free_time": free_time, "margin": free_time - chase_time if chased and fled else 0.0, "difference": made - allowed,
-            "own_falls": sum(outcome(g)[0] == "chaser fell" for g in chased) + sum(outcome(g)[0] == "evader fell" for g in fled)}
+            **{key: sum(outcome(g)[0] == f"chaser {what}" for g in chased) + sum(outcome(g)[0] == f"evader {what}" for g in fled)
+               for key, what in (("own_falls", "fell"), ("own_exits", "out"))}}
 
 
-def profiles(games, limit=LIMIT):
+def profiles(games, limit=None):
     """entrant -> its profile, best first.  games: {(chaser, evader, start): record}."""
     names = sorted({n for key in games for n in key[:2]})
     made = {n: profile([g for k, g in games.items() if k[0] == n], [g for k, g in games.items() if k[1] == n], limit) for n in names}
@@ -84,18 +105,18 @@ def card(p, seconds=None, turns=None, invalid=0, limit=LIMIT):
     """The scores on an entrant's card, 0 to 100, from its profile in the reference match, where everyone plays the same opponent.
 
     chase       the share of the clock it saves as chaser: 0 catches nobody
-    run         the share of the clock it stays free as evader: 100 is never caught, and one that only stands gets 42
+    run         the share of the clock it stays free as evader: 100 is never caught
     overall     the mean of the two, which is 50 and its margin as a share of the clock: the opponent itself has 50
     thinking    the speed of a live game that its median answer reaches: 100 answers within the STEP between two answers
     answers     turns with a valid answer
-    footing     games in which its own robot kept its feet
+    footing     games in which its own robot kept its feet and stayed inside the line
 
     seconds: its median time for an answer, 0 for a program that needs none worth naming; None: not known."""
     chase, run = 100 * (1 - p["chase_time"] / limit), 100 * p["free_time"] / limit
     return {"overall": round((chase + run) / 2), "chase": round(chase), "run": round(run),
             "thinking": None if seconds is None else 100 if seconds <= STEP else max(1, round(100 * STEP / seconds)),
             "answers": round(100 * (1 - invalid / turns)) if turns else None,
-            "footing": round(100 * (1 - p["own_falls"] / (p["chases"] + p["runs"])))}
+            "footing": round(100 * (1 - (p["own_falls"] + p["own_exits"]) / (p["chases"] + p["runs"])))}
 
 
 def order(p):
@@ -103,7 +124,7 @@ def order(p):
     return -round(p["margin"], 6), -p["difference"], -p["escaped"]
 
 
-def matches(games, limit=LIMIT):
+def matches(games, limit=None):
     """[(first, second, evasions of each, total time free of each, winner or None)]: every pair as a match, on the starts both
     played in both roles."""
     out = []
@@ -113,27 +134,37 @@ def matches(games, limit=LIMIT):
             continue
         mine, theirs = [games[b, a, s] for s in starts], [games[a, b, s] for s in starts]      # a runs from b; b runs from a
         points = tuple(sum(not caught(g) for g in run) for run in (mine, theirs))
-        clock = tuple(round(sum(free(g, limit) for g in run), 2) for run in (mine, theirs))
+        clock = tuple(round(sum(free(g, limit) for g in run), 3) for run in (mine, theirs))              # to the millisecond, as it is measured
         first = points if points[0] != points[1] else clock
         out.append((a, b, points, clock, None if first[0] == first[1] else a if first[0] > first[1] else b))
     return out
 
 
-def by_start(games, a, b, limit=LIMIT):
+def by_start(games, a, b, limit=None):
     """{start: how many seconds longer a stayed free than b} over the starts both ran from the other."""
     return {s: free(games[b, a, s], limit) - free(games[a, b, s], limit) for s in sorted({k[2] for k in games}) if (a, b, s) in games and (b, a, s) in games}
 
 
-def longer(games, a, b, limit=LIMIT):
+def longer(games, a, b, limit=None):
     """(starts, how many seconds longer a stayed free than b on average, p) over the starts both ran from the other."""
     gaps = list(by_start(games, a, b, limit).values())
-    moved = [g for g in gaps if abs(g) > 1e-9]
-    if not moved:
-        return len(gaps), 0.0, 1.0
-    far, rng = abs(sum(moved)) - 1e-9, random.Random(0)
-    ways = product((1, -1), repeat=len(moved)) if len(moved) <= 14 else ([rng.choice((1, -1)) for _ in moved] for _ in range(DRAWS))
-    hits = [abs(sum(w * g for w, g in zip(way, moved))) >= far for way in ways]
-    return len(gaps), sum(gaps) / len(gaps), sum(hits) / len(hits)
+    return len(gaps), mean(gaps) or 0.0, chance(gaps)
+
+
+def chance(gaps):                                           # any iterable of seconds
+    """Of all ways to set the signs of these differences, the share in which their sum lies at least as far from zero.
+
+    Exact for any number of them: they are taken in milliseconds, and one long number counts, digit by digit, the ways that lead to each sum."""
+    steps = [round(1000 * g) for g in gaps]
+    unit = math.gcd(*steps) if steps else 0
+    if not unit or not sum(steps):
+        return 1.0
+    moved, far = [abs(s) // unit for s in steps if s], abs(sum(steps)) // unit
+    bits, ways = len(moved) + 1, 1                          # a digit has room for all 2 ** len(moved) ways
+    for s in moved:                                         # digit k: how many of the ways give the plus sign to differences that add up to k
+        ways += ways << s * bits
+    first = (sum(moved) + far) // 2                         # from here on the sum is at least `far`; as many ways lead to one as low
+    return min(1.0, 2 * ((ways >> first * bits) % ((1 << bits) - 1)) / 2 ** len(moved))
 
 
 def solved(rows):
@@ -184,29 +215,30 @@ def spread(gaps, share=0.95, zero=None, group=None):
 
     The starts are drawn again, as many as there are, with replacement and the same draw for every pair, because all pairs met from the same starts.
     low to high holds the middle 95 % of an entrant's ratings over the draws, first is the share of the draws in which it comes out on top.  A rating is linear
-    in the margins, so the rating of a draw is the mean of the ratings from its single starts.  Up to 8 starts all draws there are are counted, each
-    with its probability; beyond, 20,000 are drawn with a fixed seed.  group: a function from a start to the arena it lies in; the starts are then drawn
+    in the margins, so the rating of a draw is the mean of the ratings from its single starts.  Up to 8 starts all draws there are are counted, each as
+    often as it comes; beyond, 20,000 are drawn with a fixed seed.  group: a function from a start to the arena it lies in; the starts are then drawn
     again within each arena, as many as it has, so that every arena keeps its weight."""
     (starts,) = {tuple(g) for g in gaps.values()}                                      # every pair from the same starts
     each, n = [ratings({pair: g[s] for pair, g in gaps.items()}, zero) for s in starts], len(starts)
-    if n <= 8:
-        draws = [(math.factorial(n) / math.prod(map(math.factorial, w)) / n ** n, w) for w in shares(n, n)]
+    if n <= 8 and not group:
+        total, draws = n ** n, [(math.factorial(n) // math.prod(map(math.factorial, w)), w) for w in shares(n, n)]
     else:
-        rng, draws, places = random.Random(0), [], {}
+        total, rng, draws, places = 20000, random.Random(0), [], {}
         for k, s in enumerate(starts):
             places.setdefault(group(s) if group else None, []).append(k)
-        for _ in range(20000):
-            drawn = [place[rng.randrange(len(place))] for place in places.values() for _ in place]
-            draws.append((1 / 20000, [drawn.count(k) for k in range(n)]))
+        for _ in range(total):
+            again = [place[rng.randrange(len(place))] for place in places.values() for _ in place]
+            draws.append((1, [again.count(k) for k in range(n)]))
     made = [(p, {name: sum(k * r[name] for k, r in zip(w, each) if k) / n for name in each[0]}) for p, w in draws]
-    out = {}
+    first = [(p, [name for name, v in r.items() if v > max(r.values()) - 1e-9]) for p, r in made]      # who shares the first place shares the draw
+    out, cut = {}, round(1000 * (1 - share) / 2)                                        # thousandths of the draws below and above; whole numbers, for no rounding may move an end
     for name in each[0]:
-        mine, below, ends = sorted((r[name], p) for p, r in made), 0.0, []
+        mine, below, ends = sorted((r[name], p) for p, r in made), 0, []
         for value, p in mine:
             below += p
-            if len(ends) < 1 and below >= (1 - share) / 2 or len(ends) == 1 and below >= (1 + share) / 2:
+            while len(ends) < 2 and 1000 * below >= (cut, 1000 - cut)[len(ends)] * total:
                 ends.append(value)
-        out[name] = (ends[0], ends[-1] if len(ends) > 1 else mine[-1][0], sum(p for p, r in made if max(r, key=r.get) == name))
+        out[name] = (*ends, sum(p / len(tops) for p, tops in first if name in tops) / total)
     return out
 
 
@@ -225,7 +257,7 @@ def abilities(times, zero=None):
 
     The two parts of a rating, in seconds: chase, how much sooner an entrant catches than the average one, and run, how much longer it
     stays free, against the same opponents.  They are the parts for which level - chase of the chaser + run of the evader comes closest
-    to all times at once (least squares), each with a mean of 0; with `zero` they are counted from that entrant's.  Because every pair has met in both roles, chase + run is the
+    to all times at once (least squares), each with a mean of 0; with `zero` they are counted from that entrant's, and level is the time of its own chase of itself.  Because every pair has met in both roles, chase + run is the
     entrant's rating above: so a team's rating is split into its offense and its defense (Massey 1997, chapter 4)."""
     names = sorted({n for pair in times for n in pair})
     if {(e, c) for c, e in times} != set(times):
@@ -242,7 +274,7 @@ def abilities(times, zero=None):
     rows[2 * size - 1] = [0.0] * size + [1.0] * size + [0.0, 0.0]
     *made, level = solved(rows)
     chase, run = (made[at[zero]], made[size + at[zero]]) if zero in at else (0.0, 0.0)
-    return level, {n: (made[i] - chase, made[size + i] - run) for n, i in at.items()}
+    return level - chase + run, {n: (made[i] - chase, made[size + i] - run) for n, i in at.items()}
 
 
 def load(folder):
@@ -255,6 +287,73 @@ def load(folder):
     return out
 
 
+def answered(path):
+    """Whose answers a file of decisions holds."""
+    return {json.loads(line).get("player") for line in path.read_text().splitlines()} if path.exists() else set()
+
+
+def whole(folder, pairs=None, seeds=None, **setting):
+    """load(), if the folder holds one whole match and nothing else; else ValueError says what is wrong with it.
+
+    Every file of a result must be a game that ended without a fault, named as `play.py --replay` finds it, once, with the answers of both robots and the sum
+    of its states beside it; every pair must have met in both roles from the same starts.  pairs: the pairs that must be there, and no others; seeds: the starts; setting: what every record must say of itself,
+    for example game=2, track="global", arena="wct_quad_v4", limit=30.0, clock=None.  So what is counted is what a replay has checked."""
+    folder, games, wrong = Path(folder), {}, []
+    for path in sorted(folder.glob("*.result.json")):
+        r = json.loads(path.read_text())
+        label = f"g{int(r['index']):02d}_{r['chaser']}_vs_{r['evader']}_seed{r['seed']}"
+        key = r["chaser"], r["evader"], int(r["seed"])
+        if path.name != f"{label}.result.json" or r.get("label") != label:
+            wrong.append(f"{path.name} is not the name of its game, {label}")
+        elif "summary" not in r or "error" in r:
+            wrong.append(f"{label} did not end as it should")
+        elif key in games:
+            wrong.append(f"{r['chaser']} chased {r['evader']} from start {r['seed']} twice")
+        elif not r.get("states_sha256") or {"chaser", "evader"} - answered(path.with_name(f"{label}.decisions.jsonl")):
+            wrong.append(f"{label} lacks its states or the answers of a robot")
+        for name, value in setting.items():
+            if r.get(name) != value:
+                wrong.append(f"{label}: {name} is {r.get(name)!r} and not {value!r}")
+        games[key] = r
+    met = {frozenset(k[:2]) for k in games}
+    if pairs is not None and met != {frozenset(p) for p in pairs}:
+        wrong.append(f"the pairs {sorted(map(sorted, met))} and not {sorted(map(sorted, pairs))}")
+    for pair in met:
+        a, b = sorted(pair)
+        there, back = ({k[2] for k in games if k[:2] == way} for way in ((a, b), (b, a)))
+        if there != back or (seeds is not None and there != set(seeds)):
+            wrong.append(f"{a} and {b} met from the starts {sorted(there)} and {sorted(back)}" + (f" and not {sorted(seeds)}" if seeds is not None else ""))
+    if wrong or not games:
+        raise ValueError(f"{folder}: " + ("; ".join(wrong[:5]) + (f"; and {len(wrong) - 5} more" if len(wrong) > 5 else "") if wrong else "no games"))
+    return games
+
+
+def rated(met, least=3, kin=None):
+    """Who can be rated: every entrant that has met at least `least` others who can be rated themselves.  met: {entrant: those it has met}; kin: {entrant: its
+    family}: variants of one model count as one opponent, and one's own not at all, so that nobody rises on relatives entered for it."""
+    kin, left = kin or {}, set(met)
+    family = lambda n: kin.get(n, n)
+    while True:
+        out = {n for n in left if len({family(b) for b in met[n] if b in left} - {family(n)}) < min(least, len({family(m) for m in met}) - 1)}
+        if not out:
+            return left
+        left -= out
+
+
+def without_one(margins, zero=None):
+    """{entrant: (lowest, highest rating if any one pair had not met)}: how much hangs on the choice of a single opponent."""
+    kept = {}
+    for gone in margins:
+        try:
+            made = ratings({pair: more for pair, more in margins.items() if pair != gone}, zero)
+        except ValueError:                                                       # without this pair somebody has met nobody
+            continue
+        for n, r in made.items():
+            low, high = kept.get(n, (r, r))
+            kept[n] = min(low, r), max(high, r)
+    return kept
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("folders", nargs="+")
@@ -264,13 +363,13 @@ def main():
     for folder in args.folders:
         games = load(folder)
         print(f"{folder}: {len(games)} games")
-        print("| entrant | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls |\n" + "|---" * 8 + "|")
+        print("| entrant | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls | ran off |\n" + "|---" * 9 + "|")
         for n, p in profiles(games).items():
-            print(f"| {n} | {p['margin']:+.1f} s | {p['caught']} of {p['chases']} | {p['chase_time']:.1f} s | {p['escaped']} of {p['runs']} | {p['free_time']:.1f} s | {p['difference']:+d} | {p['own_falls']} |")
+            print(f"| {n} | {p['margin']:+.1f} s | {p['caught']} of {p['chases']} | {p['chase_time']:.1f} s | {p['escaped']} of {p['runs']} | {p['free_time']:.1f} s | {p['difference']:+d} | {p['own_falls']} | {p['own_exits']} |")
         for a, b, points, clock, winner in matches(games):
             _, more, p = longer(games, a, b)
             print(f"{a} {points[0]} : {points[1]} {b} in evasions, total time free {clock[0]:.1f} s to {clock[1]:.1f} s: {winner or 'nobody'} wins; "
-                  f"{a} free {more:+.1f} s a run against {b}, p = {p:.3f}")
+                  f"{a} free {more:+.1f} s a run against {b}, {'p < 0.001' if p < 0.0005 else f'p = {p:.3f}'}")
         saved[Path(folder).name] = [{"chaser": c, "evader": e, "seed": k, "from": r["summary"]["evader_start"], "outcome": r["summary"]["outcome"],
                                      "seconds": r["summary"]["seconds"]} for (c, e, k), r in games.items()]
     if args.save:

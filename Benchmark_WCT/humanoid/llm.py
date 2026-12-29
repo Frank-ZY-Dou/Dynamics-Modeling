@@ -16,13 +16,13 @@ import agents
 RULES = """You steer one humanoid robot in a game of chase tag (World Chase Tag rules, adapted to robots).
 
 - Two robots, the same model and the same controller, in a 12 x 12 m arena full of platforms, beams and tube frames.
-- The chaser wins by touching the evader within {seconds:g} s; the evader wins by not being touched. A robot that falls
-  loses. The chaser starts on the Starter Plate south of the arena; the evader starts on open floor.
+- The chaser wins by touching the evader within {seconds:g} s; the evader wins by not being touched. A robot that falls, or
+  whose hips cross the line round the arena, loses. The evader starts on open floor.
 - Every 0.5 s you see where both robots are and answer where yours should go. The controller plans the way around
   obstacles and runs when it can; it climbs over a platform only along the measured moves listed in the map.
 - A point closer than {goal_room:g} m to an obstacle, or than {goal_chest:g} m to a beam or board at chest height, is
-  moved to the nearest point that far from all of them. Near a wall the controller brakes early and will not turn round
-  for a point just behind the robot.
+  moved to the nearest point that far from all of them, unless the other robot stands there. Near a wall the controller
+  brakes early and will not turn round for a point just behind the robot.
 - Coordinates are metres: x east, y north, the arena from -6 to 6 on both. Headings are degrees, 0 = east, 90 = north.
 
 Answer with one JSON object and nothing else, one of:
@@ -42,16 +42,14 @@ def turn_text(observation):
 
 
 def parse(reply):
-    """The first JSON object in a reply, or None."""
+    """The first JSON object in a reply, with whatever is in it, or None."""
     if not isinstance(reply, str):
         return None
-    for match in re.finditer(r"\{[^{}]*\}", reply):
+    for match in re.finditer(r"\{", reply):
         try:
-            value = json.loads(match.group(0))
-        except json.JSONDecodeError:
+            return json.JSONDecoder().raw_decode(reply, match.start())[0]
+        except (json.JSONDecodeError, RecursionError):
             continue
-        if isinstance(value, dict):
-            return value
     return None
 
 

@@ -105,7 +105,8 @@ def annotate(image, k, states, fps, info, view, size):
         return [(float(size[0] / 2 + a / scale), float(size[1] / 2 - b / scale)) for a, b in zip(d @ right / depth, d @ up / depth)]
     layer = Image.new("RGBA", image.size, (0, 0, 0, 0))
     draw, half, t = ImageDraw.Draw(layer), states.shape[1] // 2, k / fps
-    draw.rounded_rectangle([12, 12, 470, 122], radius=10, fill=(255, 255, 255, 215))
+    longest = max(draw.textlength(f"{name}: {player}, 0.0 m/s", font=mid) for name, player in info["names"].items())
+    draw.rounded_rectangle([12, 12, max(470, 40 + longest), 122], radius=10, fill=(255, 255, 255, 215))
     draw.text((26, 16), f"t = {t:5.2f} s", fill=(30, 30, 30, 255), font=big)
     places = {name: states[: k + 1, i * half: i * half + 2] for i, name in enumerate(info["names"])}
     if len(places) == 2:
