@@ -40,6 +40,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="anthropic2026c"></a>Anthropic (2026c) *System Card: Claude Sonnet 5.5*. 28 September. Available at: [anthropic.com/claude-sonnet-5-5-system-card](https://www.anthropic.com/claude-sonnet-5-5-system-card).<br><sub>Used for a brain on the board.</sub>
 
+<a id="anthropic2026d"></a>Anthropic (2026d) *System Card: Claude Opus 5.6 and Sonnet 5.6*. 21 December. Available at: [anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card).<br><sub>Used for a brain on the board.</sub>
+
 <a id="gemma2026"></a>Gemma Team (2026) 'Gemma 4 Technical Report', by S. El Abd et al. arXiv:2607.02770. Available at: [arxiv.org/abs/2607.02770](https://arxiv.org/abs/2607.02770).<br><sub>Used for Gemma 4 26B A4B, a brain on the board.</sub>
 
 <a id="glm2025"></a>GLM-4.5 Team (2025) 'GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models', by A. Zeng et al. arXiv:2508.06471. Available at: [arxiv.org/abs/2508.06471](https://arxiv.org/abs/2508.06471).<br><sub>Used for the family of GLM-4.7-Flash, a brain on the board.</sub>
