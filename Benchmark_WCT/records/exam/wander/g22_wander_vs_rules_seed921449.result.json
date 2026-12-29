@@ -1,0 +1,125 @@
+{
+ "game": 2,
+ "label": "g22_wander_vs_rules_seed921449",
+ "field": "wct",
+ "track": "global",
+ "index": 22,
+ "chaser": "wander",
+ "evader": "rules",
+ "seed": 921449,
+ "draw": "6770603:2a33e6b0cf15dc7d36427ece8795ff71e3da9a43abc5c13f29dc188e71e55e0a",
+ "limit": 30.0,
+ "arena": "wct_quad_v4",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+ "brain": {
+  "chaser": "wander",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "motion": "data/wct_moves_robust_s2/motion.json",
+   "spot_turns": true,
+   "sees_robots": false
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "motion": "data/wct_moves_robust_s2/motion.json",
+   "spot_turns": true,
+   "sees_robots": false
+  }
+ },
+ "trials": {},
+ "summary": {
+  "seed": 921449,
+  "players": {
+   "chaser": "wander",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -5.3,
+   1.9
+  ],
+  "outcome": "chaser fell",
+  "seconds": 19.94,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -1.66,
+    0.18,
+    0.13
+   ],
+   "evader": [
+    -0.98,
+    0.22,
+    0.77
+   ]
+  },
+  "over_line": {
+   "chaser": null,
+   "evader": null
+  },
+  "touched_last_second": {
+   "chaser": [
+    "ltb_south",
+    "ltb_top",
+    "ltb_west"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.59,
+   "evader": 0.59
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0,
+    "line": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 5,
+    "slow": 0,
+    "line": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 0.36
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.6
+ },
+ "states_sha256": "c6a5b4762312f29c11fa758a31dc0ee3e763c0e7979a82352b6cd0a5791fe386"
+}

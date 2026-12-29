@@ -55,8 +55,8 @@ BOARD = 8                         # places from which the evader starts under th
 FRESH = 1000                      # seeds from here on start it anywhere on the floor, drawn by the seed: places that no one can have prepared for
 NEAREST, FARTHEST = 4.0, 16.5     # metres of way on foot from the chaser to such a place: from farther off nobody is caught in time
 ROOM, APART = 0.5, 1.0            # metres from it to every structure, and between two places of the board
-BEAT = navigate.Driver.every      # control steps: the driver looks ten times a second, and an answer is taken up when it looks.  One that came between two looks cost its robot
-                                  # half a second to a second and a half a chase, whatever the brain had thought: the forecast takes a command for one that has acted for a whole beat
+BEAT = navigate.Driver.every      # control steps: the driver looks ten times a second, and an answer is taken up when it looks.  Being late costs a chaser some 0.6 s a chase for
+                                  # every tenth of a second; an answer 0.16 s late, between two looks, cost it half a second more than one 0.20 s late, on the beat (320 starts)
 
 # kind -> role -> make(floor, rng, context); floor: the map of that robot's controller; context: seconds, arena
 # (agents.describe of that map), the world, arena_name (the arena file's name), same_controller (both robots under one) and
@@ -210,7 +210,7 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
                        "clock": clock[name]}
                 for name in (CHASER, EVADER)}
     players = {name: people.get(name) or PLAYERS[kinds[name]][name](floors[name], draws[name], contexts[name]) for name in (CHASER, EVADER)}
-    drivers = {name: people.get(name) or navigate.Driver(floors[name], line, navigate.Motion.read(motion[name] or MOTION), spot_turns=spot_turns[name])
+    drivers = {name: people.get(name) or navigate.Driver(floors[name], line, navigate.Motion.read(motion[name] or MOTION, Path(arena).stem), spot_turns=spot_turns[name])
                for name in players}
     for name in players:
         contexts[name]["driver"] = drivers[name]             # for benchmark/gained.py, which changes who steers a robot in the middle of a game

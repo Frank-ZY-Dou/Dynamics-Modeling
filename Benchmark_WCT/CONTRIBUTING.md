@@ -4,12 +4,17 @@
 home. The games need no GPU. Every entry is played again here, game by game, and then stands on the
 [leaderboard](LEADERBOARD.md) and the [project page](https://frank-zy-dou.github.io/projects/RobotWCT/) with your name.
 
-> **Version 2 of the game** is played since 29 December 2026: [what it mends](docs/SCORING.md#what-version-2-mends). New entries are played in it. What was played in version 1 stays in
-> [`version1/`](version1), with its board and with your name, and replays there; whoever wants to be on the new board plays the new exam.
+> **New: version 2 of the game, since 29 December 2026.** Pull before you play: the new board counts games of version 2 alone. What was played in version 1 stays in [`version1/`](version1), with its board and with your name, and replays there.
+>
+> - **The rules are stricter.** Who runs over the line is out, and standing still, hiding in a narrow place or resting on a platform no longer pays: [what changed, and why](docs/SCORING.md#what-version-2-mends).
+> - **A brain takes one exam, twice,** in place of matches against others: 32 chases against the fixed rules in a world that waits, and the same on the [thinking clock](docs/SCORING.md#the-thinking-clock). A public lottery draws half of the starts, from the moment
+>   your pull request was opened. So [open the draft first](#before-you-start), then play.
+> - **A cerebellum plays in a league of nine arenas.** Before that the driver is suited to it: four programs measure how it moves, what it crosses and how much room it needs. No GPU.
+> - **New tools.** [`benchmark/gained.py`](benchmark/gained.py) says whose seconds were lost, the brain's or the body's, and `--resume` goes on with an exam that was cut.
 
 | you bring | what it is | what it takes |
 |---|---|---|
-| **[a brain](#enter-a-brain)** | decides every 0.5 s where its robot goes: a language model, an agent, a planner, a learned policy | 32 games. For a language model that is about 1,000 answers, each from some 2,800 tokens of input |
+| **[a brain](#enter-a-brain)** | decides every 0.5 s where its robot goes: a language model, an agent, a planner, a learned policy | 32 games, and the same on the thinking clock. For a language model the first 32 take up to 1,000 answers, each from some 2,800 tokens of input |
 | **[a cerebellum](#enter-a-cerebellum)** | a whole-body policy for the Unitree G1 that goes where it is told | how it moves and what it crosses measured, then its games against the others; CPU only |
 | **[an arena](#enter-an-arena)** | a real arena of World Chase Tag, or one of its kind, measured from its video with [our method](arena/measure/README.md) | its readings and its fit, and the cerebellums of the board measured in it |
 | **[a better method](arena/measure/README.md#make-it-better)** | a step forward in how arenas are measured | the arenas that are here come out again, at least as well |
@@ -25,6 +30,20 @@ home. The games need no GPU. Every entry is played again here, game by game, and
    learned high-level policies, whole-body controllers that can do what these cannot (keep their feet inside the line, climb as fast as an athlete climbs, get up again). And what is on the board already is not
    done: the [thinking clock](LEADERBOARD.md#on-the-thinking-clock), pairs that have not met, the onboard camera track.
 3. **Fair comparisons, and only those.** Everybody plays under [the same setting](#the-same-setting-for-everybody), and the time a brain takes to think is counted in the simulation, by one clock for both sides.
+
+### What is missing most
+
+As of 29 December 2026. If you take one of these, [say so first](#before-you-start).
+
+| | missing | where it stands |
+|---|---|---|
+| **brains** | the closed models: Claude, GPT and Gemini have not taken the new exam | Qwen3.8-27B, Gemma 4 26B A4B, gpt-oss-20b, Inkling 2 Mini and Nemotron 3 Nano 30B A3B have. Qwen4-35B-A3B and Ministral 3 are being played by us |
+| | a brain that is better than a planner | the [Map-based MPC brain](LEADERBOARD.md#brains) leads the fixed rules by 12.3 s |
+| | a brain that chases better than to run at the other one | nobody does so far: the fixed rules catch themselves after 7.9 s |
+| | the onboard camera | one program without a model so far |
+| **cerebellums** | one that crosses a platform in stride | those here take 8.4 to 8.5 s. Below five it would be the quicker way in 21 % of all moments ([why](docs/RESULTS.md#a-crossing-pays-only-if-it-is-quicker-than-the-way-round)) |
+| | one that has learned what to do about an opponent | none: most that have a depth camera [dodge the robot that they chase](docs/RESULTS.md#controllers-dodge-the-robot-that-they-chase) unless it is blanked out |
+| **arenas** | every arena of World Chase Tag that is not [here](docs/ARENAS.md) | nine are |
 
 Doubts are as welcome: replays on processors we have not tried ([which were](docs/USAGE.md#quick-start)), and holes in [the scoring](docs/SCORING.md).
 
@@ -184,19 +203,22 @@ Mimic's exporter writes them. It should turn on the spot (commands 12 and 13): w
 built otherwise, with other inputs, gains or files, comes in through a pilot of its own in [`humanoid/guests.py`](humanoid/guests.py), which shows it the robot as its
 maker does: those of GR00T, Holosoma and Perceptive Humanoid Parkour are there to copy from.
 
-**2. Measure it.** How it answers its commands, once: the driver looks ahead with that. Then, in every arena in which it shall play, its moves and the crossings that the driver can prove. And at the end, once, in
-chases against the reference in the 12 m arena, how much room it needs beside structures:
+**2. Measure it.** How it answers its commands, once: the driver looks ahead with that. Then, in each of the nine arenas of the league, its moves and the crossings that the driver can prove. And at the end, once, in
+chases against the reference in all of them, how much room it needs beside structures:
 
 ```bash
-D=policies/NAME; A=wct_quad_v4; R=data/NAME/quad12          # the arena's file, and where its measurements go; the names of the other arenas: python benchmark/play.py --help
-python humanoid/motion.py --policy $D --spot-turns --out data/NAME --workers 16
-python humanoid/moves.py --policy $D --seeds 4 --arena arena/$A.xml --out $R --workers 16
-python humanoid/doors.py --policy $D --spot-turns --moves $R/moves.json --motion data/NAME/motion.json --arena arena/$A.xml --out $R --workers 16
-python humanoid/course.py --policy $D --spot-turns --moves data/NAME/quad12/moves.json --doors data/NAME/quad12/doors.json --motion data/NAME/motion.json --workers 16
+D=policies/NAME; M=data/NAME
+python humanoid/motion.py --policy $D --spot-turns --out $M --workers 16
+for a in quad12=wct_quad_v4 quad8=wct_quad8 wct2026=wct_2026 wct2021=wct_2021 flight2018=flight2018 wct2017=wct_2017 wct2016=wct_2016 meetup13=wct_meetup13 wct2015=wct_2015; do
+  R=$M/${a%=*}; A=arena/${a#*=}.xml
+  python humanoid/moves.py --policy $D --seeds 4 --arena $A --out $R --workers 16
+  python humanoid/doors.py --policy $D --spot-turns --moves $R/moves.json --motion $M/motion.json --arena $A --out $R --workers 16
+done
+python humanoid/course.py --policy $D --spot-turns --data $M --workers 16
 ```
 
 `motion.py` says how far the robot goes on when it is told to stand, and how far the forecast can be trusted: the better a controller does what it is told, the nearer to the line it may run. `course.py` tries five
-pairs of margins in 480 chases, the same trials as for every controller here, and keeps the least room unless another is clearly better.
+pairs of margins in every arena, 1,440 chases, the same trials as for every controller here. Where another pair is better than the least by more than two seconds, the two play again from 64 new starts, and it is kept if it leads as clearly again.
 
 **3. Put it in this folder**: `policy.onnx` and `meta.json` into `policies/NAME/`, with a `MODEL_CARD.md` like
 [this one](policies/wct_walls_clean_s4/MODEL_CARD.md), and the measurements into `data/NAME/`. Add it to
@@ -238,7 +260,7 @@ them; draw it into a photograph or a broadcast frame all the same.
 Register it in `ARENAS` in [`benchmark/play.py`](benchmark/play.py), in `SETTING` in [`benchmark/brief.py`](benchmark/brief.py) (the two sentences a brain is told about it) and in `arenas` in [`leaderboard.json`](leaderboard.json), with
 `"league": true` if it is one of World Chase Tag's.
 
-**3. Measure the cerebellums of the board in it**: `moves.py` and `doors.py` of [Enter a cerebellum](#enter-a-cerebellum) with `--arena arena/NAME.xml`, into `data/<cerebellum>/NAME/`.
+**3. Measure the cerebellums of the board in it**: `moves.py` and `doors.py` of [Enter a cerebellum](#enter-a-cerebellum) with `--arena arena/NAME.xml`, into `data/<cerebellum>/NAME/`, and `course.py` with `--arena NAME`.
 
 **4. Play the league there**, run `python benchmark/leaderboard.py` and `bash tools/check.sh`, and open [the pull request](#the-pull-request):
 

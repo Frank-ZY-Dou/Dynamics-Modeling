@@ -6,6 +6,8 @@ What version 2 of the game has shown so far. The board is [here](../LEADERBOARD.
 
 ## Controllers dodge the robot that they chase
 
+<p align="center"><img src="../media/dodge.webp" width="880" alt="Left: a red robot runs past a blue one, and from the same moment on a transparent red one reaches it. Right: in nine arenas the chaser touches the evader sooner, and the chase is shorter, if the evader is blanked out of its depth image"></p>
+
 While the game was being mended, one fault would not go away: chasers ran past the evader, and over the line, however much room the driver kept. The forecast of a robot's motion that the driver looks ahead with is good to
 0.32 m a second ahead (90 times of 100) as long as the other robot is far. When that one stands within 1.1 m in front of it, it is off by 0.45 to 0.71 m, and on average the robot comes 0.05 to 0.33 m less far than foretold: it sees the other one in its depth
 camera, slows down and steps round it. It was trained on terrain, and an opponent is terrain to it. With the other robot taken out of the picture the same forecast is off by 0.06 to 0.44 m there.
@@ -19,7 +21,7 @@ What does that cost in a chase? The other robot was taken out of the picture, an
 | the evader alone | 9.6 s | 98 % | 0 |
 | neither | 9.6 s | 99 % | 1 |
 
-Start by start, seeing the other one costs 1.8 s a chase (95%: +1.1 to +2.5, p < 0.001) if both robots see and 1.3 s a chase (95%: +0.7 to +1.9, p < 0.001) if the chaser alone does. It is the chaser's sight that matters. A controller without eyes cannot have the fault, which may be one reason why, in version 1, the blind walker of GR00T came before the controllers that can see. Not every controller gains by looking away: the PHP student stays about as it is (15.0 s and 14.3 s).
+Start by start, seeing the other one costs 1.8 s a chase (95%: +1.1 to +2.5, p < 0.001) if both robots see and 1.3 s a chase (95%: +0.7 to +1.9, p < 0.001) if the chaser alone does. It is the chaser's sight that matters. A controller without eyes cannot have the fault, which may be one reason why, in version 1, the blind walker of GR00T came before the controllers that can see. Not every controller gains by looking away: the PHP student stays about as it is (17.3 s and 18.3 s).
 
 | cerebellum | its camera | time free if it sees the other robot | if that one is blanked out |
 |---|---|---|---|
@@ -28,7 +30,7 @@ Start by start, seeing the other one costs 1.8 s a chase (95%: +1.1 to +2.5, p <
 | `wct_platforms` | depth | 14.5 s, 81 % caught | 10.4 s, 100 % caught |
 | `wct_platforms_getup` | depth | 14.5 s, 93 % caught | 11.4 s, 100 % caught |
 | Super Visual Mimic, released policy | depth | 14.9 s, 80 % caught | 13.2 s, 91 % caught |
-| PHP student | depth | 15.0 s, 88 % caught | 14.3 s, 91 % caught |
+| PHP student | depth | 17.3 s, 71 % caught | 18.3 s, 69 % caught |
 | GR00T decoupled | none | 13.0 s, 100 % caught | the same |
 | Holosoma FastSAC | none | 20.6 s, 55 % caught | the same |
 | SONIC | none | 10.6 s, 100 % caught | the same |
@@ -49,27 +51,50 @@ It is not this arena alone. The same in each of World Chase Tag's nine, time fre
 
 In 26 of these 27 cells the chase is shorter without the sight of the other robot: by 2.8 s (95%: +2.3 to +3.4) on average for `wct_moves_robust_s2`, 3.5 s (95%: +2.7 to +4.3) on average for `wct_platforms_getup`, 1.8 s (95%: +0.9 to +2.7) on average for the released policy. Of the chasers under `wct_moves_robust_s2` 35 of 576 run over the line if they see the evader, and 4 if they do not.
 
+**The same moment, twice.** Is it the sight, or do chases differ in something else by then? A simulation can be split. In chases of the fixed rules in which the chaser sees the evader, we stopped at the moment when the two came within 2 m of each
+other for the first time, with nothing between them, and went on twice from the very same state: once as it was, and once with the evader taken out of the chaser's depth image from that step on, the one difference. Without the sight the chaser touched the evader within the next second and a half in 57 % of 701 such moments, with it in 37 %; 154 evaders were caught only without it and 14 only with it, and the rest of the chase lasted 5.3 s with it and 2.9 s without (p < 0.001). All robots run under `wct_moves_robust_s2`, but for the last two rows.
+
+| arena | such moments | caught within 1.5 s, the evader seen | not seen | caught only if it is seen | only if it is not | from then on it stays free for, seen | not seen |
+|---|---|---|---|---|---|---|---|
+| WCT Quad | 192 | 49 % | 66 % | 7 | 39 | 3.8 s | 2.4 s |
+| WCT 8 m Quad | 64 | 66 % | 94 % | 0 | 18 | 3.1 s | 1.2 s |
+| WCT 7 Quad, 2026 | 64 | 61 % | 78 % | 0 | 11 | 2.5 s | 1.5 s |
+| WCT Backyard, 2021 | 63 | 27 % | 43 % | 0 | 10 | 6.0 s | 3.6 s |
+| Blacklist Flight Club, 2018 | 63 | 21 % | 48 % | 2 | 19 | 7.2 s | 3.2 s |
+| WCT 2 arena, 2017 | 64 | 28 % | 47 % | 1 | 13 | 4.6 s | 2.9 s |
+| WCT arena, 2016 | 63 | 17 % | 44 % | 1 | 18 | 8.9 s | 4.4 s |
+| WCT Meetup 13, 2016 | 64 | 14 % | 23 % | 1 | 7 | 9.5 s | 5.3 s |
+| Chainstore, 2015 | 64 | 25 % | 52 % | 2 | 19 | 4.6 s | 2.9 s |
+| **all nine** | 701 | 37 % | 57 % | 14 | 154 | 5.3 s | 2.9 s |
+| WCT Quad, `wct_platforms_getup` | 95 | 6 % | 23 % | 3 | 19 | 6.4 s | 3.4 s |
+| WCT Quad, the released policy | 91 | 29 % | 38 % | 1 | 10 | 6.2 s | 3.8 s |
+
 Now the other robot is blanked out of every depth image, and what stands behind it is seen, unless a controller has learned what to do about an opponent and asks for it ([`sees_robots`](../CONTRIBUTING.md#enter-a-cerebellum)). In simulation
 that is a line of code. On a real robot one would have to cut the other one out of the picture and guess what it hides; that has not been tried here.
+
+## The body makes the chaser, the brain the runner
+
+The league keeps the brain and changes the body: 10,368 chases, everyone against everyone in nine arenas, the fixed rules steering both robots. As chasers the nine cerebellums lie up to 10.1 s from each other, as evaders up to 2.9 s. The exam keeps the body and changes the brain, and there it is the other way round. No brain has chased much better so far than the fixed rules, which run at the other one: these catch themselves after 7.9 s on average, the best of the 8 others that know where the other robot is after 7.9 s. But the best runner stays free from them for 20.8 s. So in a chase it is the body that has to arrive, and where to flee to is a choice among many ways that end differently. ([Both boards](../LEADERBOARD.md).)
 
 ## What suits one controller makes another fall
 
 The driver keeps the hips of a robot off structures, on the way that it foresees: by 0.24 m, also if it goes on for 0.15 s more as it goes. We had found that for our own reference and given it to all. Under it the PHP student, which was trained for parkour, fell in 27 of 96
-chases, mostly off one and the same table in the middle of the arena: when it passes close by, it climbs onto it. In a league that would have been put down to the controller, and it was our driver.
+chases in the 12 m arena, mostly off one and the same table in its middle: when it passes close by, it climbs onto it. With twice the room it fell in 5. So we gave it that, by a trial in this arena alone, and it was wrong again: in the 8 m arena many ways are narrower than that, and the robot stayed outside. From the same starts it was free from the reference 14.6 s less than the reference from it, and 2.5 s less once the driver let it in.
 
-So each controller was tried with five pairs of margins in the same 480 chases against the reference ([`humanoid/course.py`](../humanoid/course.py)), and it keeps the least room unless another pair is clearly better:
+Two things came of it. Where the way on is narrower than its margin, the driver now takes what room there is. And the margins are tried where the league is played: each controller with five pairs of them in each of the nine arenas, 1,440 chases against the reference
+([`humanoid/course.py`](../humanoid/course.py)). Where another pair is better than the least by more than two seconds, the two play again from 64 new starts, and it is kept if it leads by as much again, and clearly. Of the 81 pairs of a controller and an arena 16 came to a second trial, and one was changed by it: PHP student keeps 0.32 m and 0.30 s in WCT Quad, worth +4.5 s a start there.
 
-| cerebellum | with the least room it stays free longer than the reference from it by | falls in 96 chases | its best pair | with that | falls in 96 chases | kept |
-|---|---|---|---|---|---|---|
-| `wct_moves_robust_s2` | +0.0 s | 0 | 0.24 m and 0.15 s | +0.0 s | 0 | 0.24 m and 0.15 s |
-| `wct_walls_clean_s4` | −0.1 s | 0 | 0.32 m and 0.30 s | +0.3 s | 0 | 0.24 m and 0.15 s |
-| `wct_platforms` | +2.6 s | 0 | 0.24 m and 0.15 s | +2.6 s | 0 | 0.24 m and 0.15 s |
-| `wct_platforms_getup` | +1.5 s | 0 | 0.24 m and 0.15 s | +1.5 s | 0 | 0.24 m and 0.15 s |
-| Super Visual Mimic, released policy | +0.3 s | 1 | 0.24 m and 0.15 s | +0.3 s | 1 | 0.24 m and 0.15 s |
-| PHP student | −7.9 s | 13 | 0.50 m and 0.30 s | −0.9 s | 5 | 0.50 m and 0.30 s |
-| GR00T decoupled | −2.6 s | 0 | 0.32 m and 0.30 s | −2.2 s | 0 | 0.24 m and 0.15 s |
-| Holosoma FastSAC | −10.7 s | 0 | 0.32 m and 0.15 s | −10.3 s | 0 | 0.24 m and 0.15 s |
-| SONIC | −0.8 s | 0 | 0.40 m and 0.30 s | +0.4 s | 0 | 0.24 m and 0.15 s |
+| cerebellum | with the least room it stays free longer than the reference from it by, mean of nine arenas | falls in 288 chases | arenas in which another pair was better at first, by more than two seconds | kept after the second trial |
+|---|---|---|---|---|
+| `wct_moves_robust_s2` | +0.0 s | 0 | WCT Meetup 13, 2016 | the least room everywhere |
+| `wct_walls_clean_s4` | −1.1 s | 2 | WCT arena, 2016; WCT Meetup 13, 2016 | the least room everywhere |
+| `wct_platforms` | +1.4 s | 0 | Chainstore, 2015 | the least room everywhere |
+| `wct_platforms_getup` | +0.3 s | 0 | WCT arena, 2016; WCT Meetup 13, 2016 | the least room everywhere |
+| Super Visual Mimic, released policy | −3.3 s | 27 | WCT Quad; WCT 8 m Quad; Blacklist Flight Club, 2018; WCT arena, 2016; Chainstore, 2015 | the least room everywhere |
+| PHP student | −1.9 s | 12 | WCT Quad; WCT arena, 2016 | WCT Quad: 0.32 m and 0.30 s |
+| GR00T decoupled | −3.3 s | 0 | – | the least room everywhere |
+| Holosoma FastSAC | −11.1 s | 0 | – | the least room everywhere |
+| SONIC | −1.0 s | 1 | WCT Backyard, 2021; WCT arena, 2016; Chainstore, 2015 | the least room everywhere |
 
 ## A crossing pays only if it is quicker than the way round
 

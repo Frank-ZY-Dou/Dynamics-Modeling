@@ -217,8 +217,11 @@ for name, answer in (("a word for a number", {"go": ["1", 2]}), ("true for a num
 # ---- the measurements: every controller has been asked in the same way how much room it needs, and is steered with what came of it
 for key, entry in json.loads((ROOT / "leaderboard.json").read_text())["cerebellums"].items():
     table = json.loads((ROOT / entry["data"] / "motion.json").read_text())
-    case(f"{key}: the same trials for its room as for all", [([t["room"], t["late"]], len(t["longer"])) for t in table.get("course", [])], [(list(way), len(course.STARTS)) for way in course.WAYS])
-    case(f"{key}: the driver keeps the room that they chose", list(table.get("room", ())), course.chosen(table["course"]) if table.get("course") else None)
+    tried, said = table.get("course", {}), lambda some: [(t["room"], t["late"], len(t["longer"])) for t in some]
+    case(f"{key}: the same trials for its room as for all, in every arena of the league", {a: said(t["first"]) for a, t in tried.items()}, {a: [(*way, len(course.FIRST)) for way in course.WAYS] for a in course.ARENAS})
+    case(f"{key}: who led there played again, and nobody else", {a: said(t["again"]) for a, t in tried.items() if "again" in t},
+         {a: [(*course.WAYS[n], len(course.AGAIN)) for n in (0, k)] for a, t in tried.items() if (k := course.rival(t["first"])) is not None})
+    case(f"{key}: the driver keeps the room that they chose", table.get("room"), {a: course.chosen(t) for a, t in tried.items()})
 
 
 # ---- the thinking clock

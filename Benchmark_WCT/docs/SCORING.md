@@ -79,7 +79,8 @@ to it, as a team's splits into its offense and its defense (chapter 4 there). Fo
 others in all nine arenas, so nobody is measured only where it does well.
 
 One driver steers them all, and it is suited to each in the same way. It looks ahead with a model of how this very controller answers its commands ([`humanoid/motion.py`](../humanoid/motion.py)), and how much room
-it keeps to structures has been tried with each in 480 chases against the reference, from starts that are used for nothing else ([`humanoid/course.py`](../humanoid/course.py)): 8 of the nine keep the least, 0.24 m and 0.15 s; PHP student needs 0.50 m and 0.30 s.
+it keeps to structures, where there is room to keep, has been tried with each in each of the nine arenas, 1,440 chases against the reference and a second trial from new starts wherever another pair did better than the least by more than two seconds, all from starts that
+are used for nothing else ([`humanoid/course.py`](../humanoid/course.py)): it is 0.24 m and 0.15 s, but for PHP student 0.32 m and 0.30 s in WCT Quad.
 
 A crossing over a platform is used only if the driver has proven it ([`humanoid/doors.py`](../humanoid/doors.py)): the robot goes over the board and not beside it, comes down on the far side and is still
 up a second and a half later. Of the run-ups with which that works in 22 of 24 trials, at most one ending in a fall or beyond the line, the one is chosen that costs the least time for a crossing that succeeds, and it has to

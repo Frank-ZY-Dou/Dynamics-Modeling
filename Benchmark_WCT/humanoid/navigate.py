@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 import svm
-from motion import AGES, AHEAD, COMMANDS, LAGS, SAVING, STEPS, TICK, Motion, State, moved
+from motion import AGES, AHEAD, COMMANDS, LAGS, SAVING, STEPS, TICK, WAYS, Motion, State, moved
 from terrain import FloorMap
 
 PACE = 2.0                       # metres per second that turn seconds into metres of running
@@ -471,9 +471,11 @@ class Driver:
         i, j = cells(x, y)
         go = lambda at, start: np.diff(at, axis=1, prepend=start) / TICK             # metres a second over the last tick
         # the room that hips keep to structures, or what the robot has, if less, also if it goes on for a while as it goes: one that turns at a run turns
-        # later than foretold, and what it brushes at two metres a second makes it fall.  How much, the driver has tried with this controller (course.py)
+        # later than foretold, and what it brushes at two metres a second makes it fall.  How much, the driver has tried with this controller (course.py);
+        # where the way on is narrower than that, what it leaves, for a robot that keeps more room than there is stays outside
+        tight = floor.least(here, target, floor.gear) if target is not None else min(float(floor.gear[floor._cell(*p)]) for p in points)
         late = floor.gear[cells(x + self.motion.late * go(x, here[0]), y + self.motion.late * go(y, here[1]))]
-        least = min(self.motion.room, float(floor.gear[floor._cell(*here)]) - 0.03)
+        least = min(self.motion.room, max(WAYS[0][0], float(tight) - 0.03), float(floor.gear[floor._cell(*here)]) - 0.03)
         if target is not None:
             least = min(least, float(floor.gear[floor._cell(*target)]) - 0.10)
         # how long each command does no harm, and what the robot has gained by then

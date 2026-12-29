@@ -77,19 +77,19 @@ class State:
 class Motion:
     """The fitted function, and what the driver asks of it."""
 
-    def __init__(self, table):
+    def __init__(self, table, place=None):
         self.past = np.array(table["past"]).reshape(3 * LAGS, 3)
         self.act = np.array(table["act"])                                   # (AGES, commands, 3)
         self.bent = np.array(table["bent"])                                 # (2, 3), of products()
         self.gate = np.array(table["gate"])                                 # (commands, 3, 3): what a command makes of the motion it finds
         self.stops = np.array([table["stops"][STANDS if c == svm.STAND else TURNS] for c in SAVING])      # (ways to save itself, 2): metres, and metres for a metre per second towards the line
-        self.room, self.late = table.get("room", WAYS[0])                    # of a controller for which it has not been tried yet: the least
+        self.room, self.late = table.get("room", {}).get(place, WAYS[0])     # in the arena with this file (course.py); where it has not been tried, the least
         self.number = {c: k for k, c in enumerate(COMMANDS)}
 
     @classmethod
-    def read(cls, given):
-        """From motion.json, its path or what it holds."""
-        return cls(given if isinstance(given, dict) else json.loads(Path(given).read_text()))
+    def read(cls, given, place=None):
+        """From motion.json, its path or what it holds, for the arena whose file has the name `place`."""
+        return cls(given if isinstance(given, dict) else json.loads(Path(given).read_text()), place)
 
     def roll(self, state, commands, count):
         """(x, y, heading, the state after it): where robots go in `count` ticks, each [robot, tick].  commands: the number of the command that each

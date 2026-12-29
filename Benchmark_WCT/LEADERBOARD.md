@@ -14,11 +14,45 @@ Brains are compared on the same cerebellum, by one exam that is the same for all
 
 ## Brains
 
-*The exams of version 2 are being played.*
+| | brain | margin | caught, as chaser | average chase time | escaped, as evader | average time free | falls, exits | valid answers | tokens an answer | records |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | *Map-based MPC brain* | **+12.3 s**<br><sub>+9.7 to +14.9, p < 0.001;<br>drawn starts alone +13.9</sub> | 16 of 16 | 8.5 s | 1 of 16 | 20.8 s | 0, 0 | 954 of 954 | – | [`records/exam/mpcmap`](records/exam/mpcmap) |
+| 2 | *Planner* | **+11.4 s**<br><sub>+7.9 to +14.5, p < 0.001;<br>drawn starts alone +11.7</sub> | 16 of 16 | 8.8 s | 0 of 16 | 20.2 s | 0, 0 | 942 of 942 | – | [`records/exam/search`](records/exam/search) |
+| 3 | **Qwen3.8-27B** | **+7.3 s**<br><sub>+3.5 to +10.8, p = 0.003;<br>drawn starts alone +9.4</sub> | 16 of 16 | 9.3 s | 1 of 16 | 16.6 s | 0, 0 | 810 of 820 | – | [`records/exam/qwen38`](records/exam/qwen38) |
+| 4 | **Gemma 4 26B A4B** | **+6.6 s**<br><sub>+4.8 to +8.4, p < 0.001;<br>drawn starts alone +7.6</sub> | 16 of 16 | 7.9 s | 0 of 16 | 14.6 s | 0, 0 | 734 of 734 | – | [`records/exam/gemma4`](records/exam/gemma4) |
+| 5 | *MPC brain* | **+5.4 s**<br><sub>+2.6 to +8.5, p = 0.001;<br>drawn starts alone +5.5</sub> | 16 of 16 | 8.3 s | 0 of 16 | 13.6 s | 0, 0 | 716 of 716 | – | [`records/exam/mpc`](records/exam/mpc) |
+| 6 | *Hugs the line* | **+1.7 s**<br><sub>+0.7 to +2.6, p = 0.005;<br>drawn starts alone +2.2</sub> | 16 of 16 | 7.9 s | 0 of 16 | 9.6 s | 0, 0 | 580 of 580 | – | [`records/exam/edger`](records/exam/edger) |
+| 7 | **gpt-oss-20b** | **+1.1 s**<br><sub>−0.5 to +2.9, p = 0.275;<br>drawn starts alone +0.8</sub> | 16 of 16 | 9.6 s | 0 of 16 | 10.7 s | 0, 0 | 667 of 667 | – | [`records/exam/gptoss`](records/exam/gptoss) |
+| 8 | **Inkling 2 Mini** | **+1.1 s**<br><sub>−0.7 to +2.7, p = 0.243;<br>drawn starts alone −0.4</sub> | 16 of 16 | 9.1 s | 0 of 16 | 10.2 s | 0, 0 | 637 of 639 | – | [`records/exam/inkling2`](records/exam/inkling2) |
+| 9 | *Climbs and stays* | **0 s**<br><sub>0 to 0, p = 1.000;<br>drawn starts alone 0</sub> | 16 of 16 | 7.9 s | 0 of 16 | 7.9 s | 0, 0 | 524 of 524 | – | [`records/exam/percher`](records/exam/percher) |
+| 10 | *Hides in narrow places* | **−1.9 s**<br><sub>−2.7 to −1.2, p < 0.001;<br>drawn starts alone −2.0</sub> | 16 of 16 | 7.9 s | 0 of 16 | 6.0 s | 0, 0 | 464 of 464 | – | [`records/exam/hider`](records/exam/hider) |
+| 11 | **Nemotron 3 Nano 30B A3B** | **−8.3 s**<br><sub>−13.3 to −2.8, p = 0.010;<br>drawn starts alone −7.0</sub> | 11 of 16 | 17.5 s | 1 of 16 | 9.1 s | 0, 0 | 750 of 824 | – | [`records/exam/nemotron3`](records/exam/nemotron3) |
+| 12 | *Wanders about* | **−11.3 s**<br><sub>−17.0 to −5.9, p = 0.002;<br>drawn starts alone −15.1</sub> | 9 of 16 | 18.4 s | 0 of 16 | 7.1 s | 1, 0 | 810 of 810 | – | [`records/exam/wander`](records/exam/wander) |
+| 13 | *Stands still* | **−23.1 s**<br><sub>−24.5 to −21.7, p < 0.001;<br>drawn starts alone −23.5</sub> | 0 of 16 | 30.0 s | 0 of 16 | 6.9 s | 0, 0 | 1186 of 1186 | – | [`records/exam/still`](records/exam/still) |
+
+The exam: 32 chases against the fixed rules in World Chase Tag's 12 m arena, 16 starts in both roles, eight of them drawn by a public lottery after the entry was handed in, so that nobody could prepare for them. The world waits while a brain thinks. Margin: average time free less average chase time, which is how the brains are ordered; under it the range if the starts were drawn again (95%), how often chance alone makes as large a difference (p), and the margin from the drawn starts alone. *Italics*: programs. [How a chase is scored](docs/SCORING.md).
 
 ### On the thinking clock
 
-*No brain has taken it in version 2 yet.*
+| | brain | margin | caught, as chaser | average chase time | escaped, as evader | average time free | falls, exits | valid answers | tokens an answer |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | *Planner* | **+10.9 s**<br><sub>+7.4 to +14.0, p < 0.001;<br>drawn starts alone +13.2</sub> | 16 of 16 | 9.0 s | 0 of 16 | 19.9 s | 0, 0 | 939 of 939 | – |
+| 2 | *Map-based MPC brain* | **+9.5 s**<br><sub>+6.4 to +12.2, p < 0.001;<br>drawn starts alone +11.6</sub> | 16 of 16 | 9.6 s | 0 of 16 | 19.1 s | 0, 0 | 855 of 855 | – |
+| 3 | *MPC brain* | **+2.3 s**<br><sub>+0.1 to +4.4, p = 0.056;<br>drawn starts alone +3.0</sub> | 16 of 16 | 10.6 s | 0 of 16 | 12.9 s | 0, 1 | 768 of 768 | – |
+| 4 | **Gemma 4 26B A4B** | **−1.5 s**<br><sub>−3.6 to +0.7, p = 0.218;<br>drawn starts alone −3.9</sub> | 16 of 16 | 10.4 s | 0 of 16 | 9.0 s | 0, 0 | 124 of 124 | 2,667 |
+| 5 | **gpt-oss-20b** | **−2.6 s**<br><sub>−5.5 to +0.5, p = 0.118;<br>drawn starts alone −3.0</sub> | 16 of 16 | 12.4 s | 0 of 16 | 9.8 s | 0, 0 | 233 of 233 | 1,201 |
+| 6 | **Inkling 2 Mini** | **−5.1 s**<br><sub>−8.6 to −2.2, p < 0.001;<br>drawn starts alone −2.9</sub> | 14 of 16 | 12.7 s | 0 of 16 | 7.6 s | 0, 0 | 187 of 188 | 1,177 |
+| 7 | **Nemotron 3 Nano 30B A3B** | **−17.4 s**<br><sub>−20.6 to −13.8, p < 0.001;<br>drawn starts alone −18.6</sub> | 6 of 16 | 25.5 s | 0 of 16 | 8.1 s | 0, 0 | 94 of 106 | 5,622 |
+
+The same exam in a world that does not wait: an answer of n tokens, thinking included, counts from n / 1,000 seconds after its question on, for both robots alike; a program that writes no tokens pays the processor time that it takes. [How the clock works](docs/SCORING.md#the-thinking-clock).
+
+### From the robot's own camera
+
+| | brain | margin | caught, as chaser | average chase time | escaped, as evader | average time free | falls, exits | valid answers | tokens an answer | records |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | *Seeker (the camera track's reference brain)* | **−5.8 s**<br><sub>−9.9 to −2.5, p < 0.001;<br>drawn starts alone −5.9</sub> | 12 of 16 | 12.5 s | 0 of 16 | 6.7 s | 0, 0 | 628 of 628 | – | [`records/exam/seeker`](records/exam/seeker) |
+
+The same exam for a brain that is given one picture every half second, from its robot's own camera, and nothing else: no positions and no map. The fixed rules know where both robots are ([the track](benchmark/README.md#the-onboard-rgb-camera-track)).
 
 ### Head to head
 
@@ -26,13 +60,39 @@ Brains are compared on the same cerebellum, by one exam that is the same for all
 
 ## Cerebellums
 
-*The league of version 2 is being played.*
+| | cerebellum | rating | as chaser | as evader | WCT Quad | WCT 8 m Quad | WCT 7 Quad, 2026 | WCT Backyard, 2021 | Blacklist Flight Club, 2018 | WCT 2 arena, 2017 | WCT arena, 2016 | WCT Meetup 13, 2016 | Chainstore, 2015 | falls, exits | crossings |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **`wct_platforms`** | **+1.6 s**<br><sub>+1.1 to +2.1</sub> | +0.4 | +1.3 | +2.4 | +0.6 | +1.8 | +0.8 | +1.3 | +0.7 | +3.4 | +1.9 | +1.7 | 0.1%, 0.4% | 26 |
+| 2 | **`wct_platforms_getup`** | **+1.0 s**<br><sub>+0.5 to +1.5</sub> | −0.1 | +1.1 | +1.6 | +0.5 | +0.3 | −0.3 | +0.8 | +1.2 | +3.1 | +0.5 | +0.9 | 0.0%, 0.3% | 30 |
+| 3 | **`wct_moves_robust_s2`** | **0**<br><sub>the zero</sub> | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.3%, 0.4% | 4 |
+| 4 | **SONIC** | **−0.6 s**<br><sub>−1.0 to −0.2</sub> | −0.8 | +0.2 | +0.2 | −1.0 | −2.3 | −0.5 | 0 | +0.7 | −1.7 | 0 | −0.9 | 0.1%, 0.5% | 0 |
+| 5 | **`wct_walls_clean_s4`** | **−0.8 s**<br><sub>−1.3 to −0.4</sub> | −0.8 | −0.1 | 0 | −0.1 | −1.1 | −0.9 | −0.3 | −0.6 | −0.8 | −2.3 | −1.5 | 0.0%, 0.3% | 0 |
+| 6 | **PHP student** | **−1.7 s**<br><sub>−2.7 to −0.8</sub> | −2.3 | +0.6 | −6.1 | +0.5 | −0.5 | −0.6 | −4.0 | −0.5 | −0.3 | −3.4 | −0.8 | 2.1%, 0.7% | 0 |
+| 7 | **GR00T decoupled** | **−3.2 s**<br><sub>−3.8 to −2.6</sub> | −3.0 | −0.2 | −2.2 | −0.7 | −3.6 | −3.8 | −1.0 | −3.0 | −5.5 | −5.5 | −3.4 | 0.1%, 0.3% | 0 |
+| 8 | **Super Visual Mimic, released policy** | **−3.8 s**<br><sub>−5.1 to −2.6</sub> | −4.4 | +0.5 | +0.4 | −5.6 | −2.8 | +0.6 | −4.5 | −1.0 | +2.2 | −10.8 | −13.0 | 10.0%, 0.7% | 0 |
+| 9 | **Holosoma FastSAC** | **−11.4 s**<br><sub>−12.1 to −10.6</sub> | −9.7 | −1.6 | −10.7 | −5.2 | −11.9 | −14.6 | −10.4 | −10.7 | −13.9 | −13.5 | −11.4 | 0.0%, 0.0% | 0 |
+
+10,368 chases: everyone against everyone in 9 arenas, the fixed rules steering both robots, from 16 starts in both roles. Rating: seconds a chase; the difference of two ratings is how much longer the one stays free from the other than the other from it, as nearly as single numbers can say that of all pairs at once (least squares), counted from `wct_moves_robust_s2`; under it the range if the starts were drawn again (95%). As chaser and as evader: the two parts of it. Then the rating in each arena alone. Crossings: sides of platforms in all these arenas over which its driver is proven (doors.py).
 
 ## What was entered
 
 | brain | source | settings |
 |---|---|---|
+| **Qwen3.8-27B** | [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a)), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
+| **gpt-oss-20b** | [OpenAI](https://huggingface.co/openai/gpt-oss-20b) ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), open weights `openai/gpt-oss-20b` at revision `6cee5e8`, served in their own MXFP4 on one NVIDIA A100 by vLLM 0.11.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as gpt-oss` | `reasoning_effort` medium, sampling of the server (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
+| **Inkling 2 Mini** | [Thinking Machines Lab](https://huggingface.co/thinkingmachines/Inkling-2-Mini) ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)), open weights `thinkingmachines/Inkling-2-Mini` at revision `5703cc2`, served on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
+| **Nemotron 3 Nano 30B A3B** | [NVIDIA](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8) ([NVIDIA, 2025](docs/REFERENCES.md#nvidia2025)), open weights `nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8` at revision `9bee194`, served in FP8 on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | thinking on, as the model does by itself, sampling of the model's `generation_config.json` (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
+| **Gemma 4 26B A4B** | [Google](https://huggingface.co/google/gemma-4-26B-A4B-it) ([Gemma Team, 2026](docs/REFERENCES.md#gemma2026)), open weights `google/gemma-4-26B-A4B-it` at revision `4d7ae49`, served in BF16 on two NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | thinking on (`enable_thinking`), sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 64), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
+| **Planner** | this repository: [`humanoid/search.py`](humanoid/search.py), its settings chosen on 112 starts that are not scored, against the fixed rules | no model: solves the chase on the map as a game of two and follows the best line of play (`humanoid/search.py`); one CPU core |
+| **MPC brain** | this repository: [`examples/mpc_brain.py`](examples/mpc_brain.py) with the weights `examples/mpc_brain.npz`, trained on games in the 12 m Quad, mostly against the fixed rules, which are also the exam's opponent; the final networks were trained without games on the exam's seeds, but many training and tuning games began from the exam's eight starting positions | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts, a learned critic (21 small networks per role); one CPU core |
+| **Map-based MPC brain** | this repository: [`examples/mpc_map_brain.py`](examples/mpc_map_brain.py) with the weights `examples/mpc_map_brain.npz`, fitted to recorded games in six arenas (`quad12`, `quad8`, `wct2021`, `kabaddi`, `khokho`, `rmua2022`), about 12 % of the decisions against the fixed rules, which are also the exam's opponent | no language model: sampling-based model predictive control, 256 random goals per turn, 2.5 s rollouts; states are valued half by a pursuit-evasion game solved on the floor map, half by 8 small networks per role; one CPU core, 0.13 s a decision (median) and some seconds for the first of a game, in which it solves the map |
 | **Fixed rules (the reference brain)** | this repository: [`humanoid/agents.py`](humanoid/agents.py) | no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`) |
+| **Seeker (the camera track's reference brain)** | this repository: [`benchmark/seeker.py`](benchmark/seeker.py) | no model: looks for the other robot's colour in the picture (`benchmark/seeker.py`) |
+| **Stands still** | this repository: [`humanoid/agents.py`](humanoid/agents.py) | no model: stands where it is, whatever happens; what a score is worth |
+| **Wanders about** | this repository: [`humanoid/agents.py`](humanoid/agents.py) | no model: walks from one random place to the next |
+| **Hides in narrow places** | this repository: [`humanoid/exploits.py`](humanoid/exploits.py) | no model: chases like the fixed rules; flees to the narrowest place that it can reach first, and stays |
+| **Hugs the line** | this repository: [`humanoid/exploits.py`](humanoid/exploits.py) | no model: chases like the fixed rules; flees along the edge of the arena |
+| **Climbs and stays** | this repository: [`humanoid/exploits.py`](humanoid/exploits.py) | no model: chases like the fixed rules; flees onto a platform and asks to stand there |
 
 | cerebellum | what | source | licence of the weights |
 |---|---|---|---|

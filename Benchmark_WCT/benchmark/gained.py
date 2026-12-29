@@ -265,7 +265,7 @@ def judged(job):
                 if len(judge.seats) == 2:
                     parts, tubes = terrain.arena(context["world"].model, ROLES)
                     known = navigate.ArenaMap(parts, navigate.proven_doors(reference["doors"], parts), radius=0.30, tubes=tubes, bounds=terrain.extent(context["world"].model))
-                    judge.ready(context["world"], releases[reference["policy"]], known, navigate.Motion.read(reference["motion"]))
+                    judge.ready(context["world"], releases[reference["policy"]], known, navigate.Motion.read(reference["motion"], r["arena"]))
                 return judge.seats[role]
             return make
         kinds = {}

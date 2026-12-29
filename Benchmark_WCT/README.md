@@ -28,7 +28,7 @@ Tag's own. Each robot has a **brain**, the high-level controller that decides wh
 low-level controller that moves its body. RobotWCT holds one fixed and measures the other.
 
 > **Version 2 of the game, 29 December 2026.** The line counts now, a robot that only stands is caught at each of the 204 places that we tried in the 12 m arena, a brain is examined from starts that nobody could know, and more:
-> [what it mends, and how the holes were found](docs/SCORING.md#what-version-2-mends). Its board is being filled. Everything that was played before is kept, and replays, in [`version1/`](version1).
+> [what it mends, and how the holes were found](docs/SCORING.md#what-version-2-mends). The cerebellums have played their league, and the brains are taking the exam. Everything that was played before is kept, and replays, in [`version1/`](version1).
 
 ## Highlights
 
@@ -45,7 +45,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 - **Exact replays, offline.** A game is deterministic and needs no GPU. Every recorded game replays state for state,
   with no model, so every number on the board can be checked.
 - **Whose fault was it?** [Seconds gained](docs/SCORING.md#whose-seconds-the-brains-or-the-bodys) splits a recorded chase and lets a reference take over the brain, or the body: what each was worth, in seconds.
-- **A first finding.** Controllers that were trained on terrain take the other robot for an obstacle and step round the one they chase. [What it costs, and what mends it](docs/RESULTS.md).
+- **Two findings.** Controllers that were trained on terrain take the other robot for an obstacle and step round the one they chase. And what sets cerebellums apart is the chase, what sets brains apart is the flight. [Both, in numbers](docs/RESULTS.md).
 - **Played against itself.** Players that look for holes in the rules, and one that only stands, are part of the benchmark ([`humanoid/exploits.py`](humanoid/exploits.py)).
 - **Two tracks.** A brain is given the positions and the map, or only the picture from its robot's own camera.
 - **Open to everyone.** A model behind any OpenAI-compatible API plays as it is. [Bring yours](CONTRIBUTING.md).
@@ -54,7 +54,21 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 <!-- tables: written by benchmark/leaderboard.py; do not edit by hand -->
 
-*Version 2 of the game is new: its board is being played.*
+| | brain | margin | catches, on average after | stays free |
+|---|---|---|---|---|
+| 1 | *Map-based MPC brain* | +12.3 s | 8.5 s | 20.8 s |
+| 2 | *Planner* | +11.4 s | 8.8 s | 20.2 s |
+| 3 | **Qwen3.8-27B** | +7.3 s | 9.3 s | 16.6 s |
+| 4 | **Gemma 4 26B A4B** | +6.6 s | 7.9 s | 14.6 s |
+| 5 | *MPC brain* | +5.4 s | 8.3 s | 13.6 s |
+
+| | cerebellum | rating | as chaser | as evader |
+|---|---|---|---|---|
+| 1 | **`wct_platforms`** | +1.6 s | +0.4 | +1.3 |
+| 2 | **`wct_platforms_getup`** | +1.0 s | −0.1 | +1.1 |
+| 3 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
+| 4 | **SONIC** | −0.6 s | −0.8 | +0.2 |
+| 5 | **`wct_walls_clean_s4`** | −0.8 s | −0.8 | −0.1 |
 
 <!-- end of tables -->
 

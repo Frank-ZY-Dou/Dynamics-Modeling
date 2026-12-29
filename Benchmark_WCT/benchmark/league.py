@@ -46,6 +46,15 @@ def lost(job):
     return {"error": processes.LOST, "game": list(job[:4])}
 
 
+def lacks(job):
+    """What is not here of a cerebellum, or None: the networks of SONIC, for one, do not come with this folder."""
+    import svm
+    try:
+        svm.Release(*job)
+    except FileNotFoundError as error:
+        return str(error)
+
+
 def read(path):
     return json.loads(path.read_text()) if path.exists() else {"game": 2, "draw": None, "games": []}
 
@@ -70,6 +79,11 @@ def main():
     args = parser.parse_args()
     if args.check:
         rows = [(p.stem, g) for p in sorted(Path(args.check).glob("*.json")) for g in json.loads(p.read_text())["games"]]
+        sides = {name: side["policy"] for name, side in play.registered().items()}
+        for name, why in zip(sides, processes.each(lacks, [(args.assets, policy) for policy in sides.values()], args.workers, lambda job: processes.LOST)):
+            if why:
+                rows = [row for row in rows if name not in row[1][:2]]
+                print(f"the games of {name} are left out: {why}")
         chosen = [rows[k] for k in sorted(np.random.default_rng(args.which).choice(len(rows), min(args.sample, len(rows)), replace=False))]
         jobs = [(arena, *g[:3], args.assets) for arena, g in chosen]
         differ = 0
