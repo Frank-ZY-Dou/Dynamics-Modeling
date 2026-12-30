@@ -98,6 +98,32 @@ The league keeps the brain and changes the body: 12,960 chases, everyone against
 
 **From the same starts.** An entrant that comes later has eight other starts, for the lottery draws them anew. So we let the two best programs play from the 16 starts of the first commercial model as well, beside the board: there the map-based MPC brain comes to +10.9 s and the planner to +8.0 s, 2.0 s (95%: −0.3 to 4.4) and 5.0 s (1.1 to 8.8) less than GPT-6.3 Astra.
 
+## Where a better brain pays
+
+<p align="center"><img src="../media/where.webp" width="1000" alt="Nine arenas from above, sorted by how long an ideal evader lasts in them, and under each the seconds that a better brain gains: nothing on the left, up to fourteen seconds on the right, and nothing anywhere for the chaser"></p>
+
+In each of the nine arenas the planner and the map-based MPC brain played both roles against the fixed rules, everybody on the reference cerebellum, from the same 64 starts (2,880 chases). As evader the better of the two stays free 7.6 s longer than the fixed rules, mean of the nine arenas, and clearly longer in eight of them. As chaser it gains nothing on average, and something clear in one of the nine. The [exam](../LEADERBOARD.md) says the same of the language models: every one of them stays free longer than the fixed rules, and none catches sooner.
+
+| arena | an ideal evader lasts | the better brain gains by fleeing | and by chasing | the MPC brain gains by fleeing |
+|---|---|---|---|---|
+| WCT 8 m Quad | 19 moves | **+1.3 s** (+1.1 to +1.5) | 0 s (−0.1 to +0.1) | +1.0 s |
+| WCT 7 Quad, 2026 | 22 moves | **+0.1 s** (−0.4 to +0.8) | +0.1 s (−0.3 to +0.6) | −0.8 s |
+| WCT 2 arena, 2017 | 25 moves | **+4.8 s** (+2.9 to +6.9) | +0.7 s (−0.5 to +1.7) | −1.1 s |
+| WCT Backyard, 2021 | 34 moves | **+4.9 s** (+3.5 to +6.3) | +1.8 s (+0.7 to +3.0) | +3.3 s |
+| WCT Quad, 12 m | 45 moves | **+10.9 s** (+9.5 to +12.3) | −0.3 s (−0.7 to +0.1) | +5.6 s |
+| Blacklist Flight Club, 2018 | 50 moves | **+7.9 s** (+6.7 to +9.1) | −0.6 s (−1.6 to +0.2) | +3.5 s |
+| WCT arena, 2016 | for ever | **+12.0 s** (+9.8 to +14.0) | +0.6 s (−1.1 to +2.2) | +8.6 s |
+| Chainstore, 2015 | for ever | **+12.1 s** (+8.8 to +15.1) | 0 s (−1.8 to +1.7) | +5.0 s |
+| WCT Meetup 13, 2016 | for ever | **+14.0 s** (+11.4 to +16.5) | −2.3 s (−4.4 to −0.3) | +2.8 s |
+
+Brackets: the middle 95% when the starts are drawn again. A move of the map is a second at 1.2 m a second.
+
+How much there is to gain by fleeing well depends on the arena, and the map foretells most of it. The planner solves the chase on the floor map, as a game between two ideal runners of equal pace that walk and run but do not climb ([`humanoid/search.py`](../humanoid/search.py)). In three arenas such an evader can run round something for ever. In the others the floor that a robot reaches ends somewhere, and what counts is how far the ways lead. The nine arenas come in nearly the same order by the moves that an ideal evader lasts and by the seconds that the better brain gains (Spearman's rank correlation 0.95, p < 0.001). We chose this measure after the games. The one that we had written down before them, the share of starts from which an ideal evader is never caught, gives 0.76 (p = 0.014). The two brains use such a solution themselves; the MPC brain does not, and its gain follows the order too (0.70, p = 0.024).
+
+**Two rails, put in and taken out.** We tried this forecast on two arenas that we changed. The Quad of 2026 had two rails between the legs of its east tower that no drawing of the Quad shows. They shut its east side. We took them out, and put the same two into the 12 m Quad: 128 starts each, the evader at the same places with and without them. In the 12 m Quad the forecast holds. An ideal evader lasts 26 moves there with the rails instead of 45, and the gain of the map-based MPC brain falls from +10.5 s to +6.6 s. In the Quad of 2026 it fails. An ideal evader lasts 35 moves without the rails instead of 22, but the gain hardly changes (+0.6 s with them, +1.2 s without), for there everybody stays free longer, the fixed rules too (14.9 s instead of 10.1 s). The map shows why. Without the rails the evader of the fixed rules lasts 34 of the 35 moves by itself; in the 12 m Quad it lasts 22 of 45. So a long way out helps every evader, and a better brain pays where a simple one does not find it.
+
+So whoever enters a brain has most to gain as the evader, and nobody has yet shown a chaser that catches sooner than "run at the other" in more than one arena. The 12 m Quad, where the exam is held, is one of the arenas that tell brains apart.
+
 ## What suits one controller makes another fall
 
 The driver keeps the hips of a robot off structures, on the way that it foresees: by 0.24 m, also if it goes on for 0.15 s more as it goes. We had found that for our own reference and given it to all. Under it the PHP student, which was trained for parkour, fell in 27 of 96

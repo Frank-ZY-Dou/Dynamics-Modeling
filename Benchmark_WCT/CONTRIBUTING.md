@@ -39,7 +39,7 @@ As of 30 December 2026. If you take one of these, [say so first](#before-you-sta
 |---|---|---|
 | **brains** | the other closed models: Claude, Gemini, and the smaller ones of GPT | GPT-6.3 Astra (Codex), Qwen3.8-27B, Gemma 4 26B A4B, Qwen4-35B-A3B, gpt-oss-20b, Inkling 2 Mini, Ministral 3 14B Reasoning and Nemotron 3 Nano 30B A3B have taken the new exam. Announced: Claude Opus 5.6 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)), Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)), DeepSeek-V4.1-Flash ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) |
 | | a brain that beats the first on both boards | the [GPT-6.3 Astra (Codex)](LEADERBOARD.md#brains) leads the fixed rules by 12.9 s in a world that waits, and by 12.5 s on the thinking clock |
-| | a brain that chases better than to run at the other one | nobody does so far: the fixed rules catch themselves after 7.9 s |
+| | a brain that chases better than to run at the other one | nobody does so far: the fixed rules catch themselves after 7.9 s. In nine arenas our best brains [gain by fleeing, not by chasing](docs/RESULTS.md#where-a-better-brain-pays) |
 | | the onboard camera | one program without a model so far |
 | **cerebellums** | one that crosses a platform in stride | those here take 8.4 to 8.5 s. Below five it would be the quicker way in 21 % of all moments ([why](docs/RESULTS.md#a-crossing-pays-only-if-it-is-quicker-than-the-way-round)) |
 | | one that uses its hands | none. An athlete grabs a tube and goes *through* the structure; the robots here go round it, on average 13.2 m on foot for 5.0 m in a straight line. The game gives you [a hand that is strong enough](#a-strong-hand): use it |
