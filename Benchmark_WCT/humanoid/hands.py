@@ -32,7 +32,7 @@ class Hands:
     def __init__(self, model, robot):
         self.hold = [model.equality(f"{robot}/{side}_hold").id for side in SIDES]
         self.ball = [model.geom(f"{robot}/{side}_hand_collision").id for side in SIDES]
-        self.things = [g for g in range(model.ngeom) if model.geom_bodyid[g] == 0 or "/" not in model.geom(g).name]
+        self.things = [g for g in range(model.ngeom) if "/" not in model.body(int(model.geom_bodyid[g])).name]      # no body of a robot
         self.things = [g for g in self.things if model.geom_type[g] != mujoco.mjtGeom.mjGEOM_PLANE and (model.geom_contype[g] or model.geom_conaffinity[g])]
         self.steps = [0, 0]                                  # control steps for which each has held
 

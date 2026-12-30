@@ -102,7 +102,7 @@ their robots move in. So every brain takes the exam twice. Once the world waits 
 5. **A program that writes no tokens pays the processor time** that it takes for an answer, of all its threads and processes together, and says so (`"seconds"`).
    What it gets ready from the map alone when a game begins costs nothing, for the arena is known to everybody. The fixed rules, the yardstick, take no time.
 6. **Nothing else does.** Reading is free, for everybody reads the same. How long a computer, a network or a queue took changes
-   nothing: while a real answer is on its way the simulation stands still. So for a model a game comes out the same on every computer. A program's processor time hangs on the
+   nothing: while a real answer is on its way the simulation stands still. So a model's game does not hang on the computer that serves the model. A program's processor time hangs on the
    processor; it is in the record, and every game replays exactly.
 7. **The brain is told.** The rules that a model gets say how it pays, and every observation says how long its last answer took.
 
