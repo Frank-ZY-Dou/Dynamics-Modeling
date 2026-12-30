@@ -45,7 +45,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 - **Exact replays, offline.** A game is deterministic and needs no GPU. Every recorded game replays state for state,
   with no model, so every number on the board can be checked.
 - **Whose fault was it?** [Seconds gained](docs/SCORING.md#whose-seconds-the-brains-or-the-bodys) splits a recorded chase and lets a reference take over the brain, or the body: what each was worth, in seconds.
-- **Two findings.** Controllers that were trained on terrain take the other robot for an obstacle and step round the one they chase. And what sets cerebellums apart is the chase, what sets brains apart is the flight. [Both, in numbers](docs/RESULTS.md).
+- **Two findings.** Controllers that were trained on terrain hold back from the robot they chase, as from an obstacle. And what sets cerebellums apart is the chase, what sets brains apart is the flight. [Both, in numbers](docs/RESULTS.md).
 - **Played against itself.** Players that look for holes in the rules, and one that only stands, are part of the benchmark ([`humanoid/exploits.py`](humanoid/exploits.py)).
 - **Two tracks.** A brain is given the positions and the map, or only the picture from its robot's own camera.
 - **Open to everyone.** A model behind any OpenAI-compatible API plays as it is. [Bring yours](CONTRIBUTING.md).
@@ -56,19 +56,19 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 | | brain | margin | catches, on average after | stays free |
 |---|---|---|---|---|
-| 1 | *Map-based MPC brain* | +12.3 s | 8.5 s | 20.8 s |
-| 2 | *Planner* | +11.4 s | 8.8 s | 20.2 s |
-| 3 | **Claude Opus 5.6 (Claude Code)** | +10.6 s | 7.9 s | 18.5 s |
-| 4 | **Qwen3.8-27B** | +7.3 s | 9.3 s | 16.6 s |
-| 5 | **Gemma 4 26B A4B** | +6.6 s | 7.9 s | 14.6 s |
+| 1 | **GPT-6.3 Astra (Codex)** | +12.9 s | 8.6 s | 21.5 s |
+| 2 | *Map-based MPC brain* | +12.3 s | 8.5 s | 20.8 s |
+| 3 | *Planner* | +11.4 s | 8.8 s | 20.2 s |
+| 4 | **Claude Opus 5.6 (Claude Code)** | +10.6 s | 7.9 s | 18.5 s |
+| 5 | **Qwen3.8-27B** | +7.3 s | 9.3 s | 16.6 s |
 
 | | cerebellum | rating | as chaser | as evader |
 |---|---|---|---|---|
-| 1 | **`wct_platforms`** | +1.6 s | +0.4 | +1.3 |
-| 2 | **`wct_platforms_getup`** | +1.0 s | −0.1 | +1.1 |
+| 1 | **`wct_platforms`** | +1.5 s | +0.4 | +1.1 |
+| 2 | **`wct_platforms_getup`** | +0.9 s | −0.1 | +1.0 |
 | 3 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
 | 4 | **SONIC** | −0.6 s | −0.8 | +0.2 |
-| 5 | **`wct_walls_clean_s4`** | −0.8 s | −0.8 | −0.1 |
+| 5 | **`wct_moves_opponent`** | −0.9 s | −0.9 | 0 |
 
 <!-- end of tables -->
 
@@ -144,7 +144,7 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 |---|---|
 | [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) | what is measured, the two layers and the two tracks, what happens in a game |
 | [`docs/SCORING.md`](docs/SCORING.md) | how a chase becomes a number, the exam, the clock, what version 2 mends, where the game is looser than World Chase Tag |
-| [`docs/RESULTS.md`](docs/RESULTS.md) | what version 2 has shown so far: controllers that dodge what they chase, what crossing a platform is worth |
+| [`docs/RESULTS.md`](docs/RESULTS.md) | what version 2 has shown so far: controllers that hold back from what they chase, what crossing a platform is worth |
 | [`version1/`](version1/README.md) | version 1 of the game: its board, its records, its results and the code that replays them |
 | [`docs/ARENAS.md`](docs/ARENAS.md) | every arena and where its measures come from |
 | [`docs/MATERIALS.md`](docs/MATERIALS.md) | every video, drawing and page the arenas were made from, with its link and its owner |
@@ -197,6 +197,7 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 - [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games
   ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)), and so do the other scripts ([#23](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/23)); Claude Opus 5.6 and the player program for the Claude Code client
   ([#27](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/27)).
+- [Jionghao Wang](https://github.com/shanemankiw): GPT-6.3 Astra in both exams of version 2 ([#29](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/29)).
 - [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
   ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
 - [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).

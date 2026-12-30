@@ -165,8 +165,8 @@
   },
   "astra": {
    "name": "GPT-6.3 Astra (Codex)",
-   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 7,419 answers the model called a tool first and answered in a second model call; every other answer was one model call",
-   "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026c](docs/REFERENCES.md#openai2026c)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "settings": "Agent, medium effort, default sampling and output limits, one ephemeral session per decision. The client adds 10 tool definitions and two instruction messages. One exec event was logged on the first turn of clocked game g05. All output tokens, including reasoning, count toward the clock. Recorded 2026-12-30 UTC.",
+   "source": "Model `gpt-6.3-astra` via the [repository player](examples/codex_player.py), CLI 0.180.0 ([model details](docs/REFERENCES.md#openai2026c)), played by [Jionghao Wang](https://github.com/shanemankiw)",
    "card": {
     "code": "AST",
     "maker": "OpenAI",
@@ -497,9 +497,32 @@
     "colour": "#c9a0ff",
     "title": "Platforms Get-up"
    }
+  },
+  "wct_moves_opponent": {
+   "name": "`wct_moves_opponent`",
+   "what": "the reference trained further with another robot in its depth image, so that it no longer holds back from the one that it chases; it sees its opponent ([model card](policies/wct_moves_opponent/MODEL_CARD.md))",
+   "weights": "[`policies/wct_moves_opponent/`](policies/wct_moves_opponent)",
+   "data": "data/wct_moves_opponent",
+   "policy": "policies/wct_moves_opponent",
+   "spot_turns": true,
+   "sees_robots": true,
+   "play": "moves-opponent",
+   "source": "trained further from `wct_moves_robust_s2` for this benchmark ([`training/train_opponent.py`](training/train_opponent.py)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "OPP",
+    "maker": "RobotWCT",
+    "colour": "#ff9f7a",
+    "title": "Moves-opponent"
+   }
   }
  },
  "exams": [
+  {
+   "brain": "astra",
+   "records": "records/exam/astra",
+   "pull": 29
+  },
   {
    "brain": "edger",
    "records": "records/exam/edger"
@@ -569,6 +592,12 @@
   {
    "brain": "wander",
    "records": "records/exam/wander"
+  },
+  {
+   "brain": "astra",
+   "records": "records/clock1000/astra",
+   "clock": 1000,
+   "pull": 29
   },
   {
    "brain": "gemma4",
