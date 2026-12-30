@@ -59,8 +59,8 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 | 1 | **GPT-6.3 Astra (Codex)** | +12.9 s | 8.6 s | 21.5 s |
 | 2 | *Map-based MPC brain* | +12.3 s | 8.5 s | 20.8 s |
 | 3 | *Planner* | +11.4 s | 8.8 s | 20.2 s |
-| 4 | **Qwen3.8-27B** | +7.3 s | 9.3 s | 16.6 s |
-| 5 | **Gemma 4 26B A4B** | +6.6 s | 7.9 s | 14.6 s |
+| 4 | **Claude Opus 5.6 (Claude Code)** | +10.6 s | 7.9 s | 18.5 s |
+| 5 | **Qwen3.8-27B** | +7.3 s | 9.3 s | 16.6 s |
 
 | | cerebellum | rating | as chaser | as evader |
 |---|---|---|---|---|

@@ -195,7 +195,7 @@
   },
   "opus56": {
    "name": "Claude Opus 5.6 (Claude Code)",
-   "settings": "medium effort, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
    "source": "[Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-opus-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
    "card": {
     "code": "O56",
@@ -560,6 +560,11 @@
    "records": "records/exam/nemotron3"
   },
   {
+   "brain": "opus56",
+   "records": "records/exam/opus56",
+   "pull": 30
+  },
+  {
    "brain": "percher",
    "records": "records/exam/percher"
   },
@@ -628,6 +633,12 @@
    "brain": "nemotron3",
    "records": "records/clock1000/nemotron3",
    "clock": 1000
+  },
+  {
+   "brain": "opus56",
+   "records": "records/clock1000/opus56",
+   "clock": 1000,
+   "pull": 30
   },
   {
    "brain": "qwen38",
