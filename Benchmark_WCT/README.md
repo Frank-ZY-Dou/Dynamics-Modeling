@@ -56,7 +56,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 | | brain | margin | catches, on average after | stays free |
 |---|---|---|---|---|
-| 1 | **AST (agent)** | +12.9 s | 8.6 s | 21.5 s |
+| 1 | **GPT-6.3 Astra (Codex)** | +12.9 s | 8.6 s | 21.5 s |
 | 2 | *Map-based MPC brain* | +12.3 s | 8.5 s | 20.8 s |
 | 3 | *Planner* | +11.4 s | 8.8 s | 20.2 s |
 | 4 | **Qwen3.8-27B** | +7.3 s | 9.3 s | 16.6 s |
@@ -64,11 +64,11 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 | | cerebellum | rating | as chaser | as evader |
 |---|---|---|---|---|
-| 1 | **`wct_platforms`** | +1.6 s | +0.4 | +1.3 |
-| 2 | **`wct_platforms_getup`** | +1.0 s | −0.1 | +1.1 |
+| 1 | **`wct_platforms`** | +1.5 s | +0.4 | +1.1 |
+| 2 | **`wct_platforms_getup`** | +0.9 s | −0.1 | +1.0 |
 | 3 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
 | 4 | **SONIC** | −0.6 s | −0.8 | +0.2 |
-| 5 | **`wct_walls_clean_s4`** | −0.8 s | −0.8 | −0.1 |
+| 5 | **`wct_moves_opponent`** | −0.9 s | −0.9 | 0 |
 
 <!-- end of tables -->
 
@@ -197,6 +197,7 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 - [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games
   ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)), and so do the other scripts ([#23](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/23)); Claude Opus 5.6 and the player program for the Claude Code client
   ([#27](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/27)).
+- [Jionghao Wang](https://github.com/shanemankiw): GPT-6.3 Astra in both exams of version 2 ([#29](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/29)).
 - [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
   ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
 - [Wojciech Matusik](https://people.csail.mit.edu/wojciech/).

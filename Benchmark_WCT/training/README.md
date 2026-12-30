@@ -16,6 +16,7 @@ SVM's repository at commit `6db2a228973fe1f2b6962bb3fbda704062ad55df` (fetched b
 | `train_wct.py` | one training run: `svm train` with one of three recipes |
 | `getup_expert.py` | an expert that gets up from any pose on the floor, trained with PPO, and the clips `getup__*` of its motions |
 | `train_runups.py` | `train_wct.py robust` with more practice of the run-up: displaced starts, a share of the episodes, thin low decks, a running mean of the weights; and a share of the episodes on get-up clips |
+| `train_opponent.py` | `train_wct.py robust` with another robot in the depth image that is not in the world, so that a controller no longer dodges the one that it chases |
 | `average_snapshots.py` | one policy from the mean of several snapshots |
 | `score_table.py` | the scores of runs side by side: held-out clips crossed, the robot on its feet at the end |
 | [`../version1/training/evaluate_crossings.py`](../version1/training/evaluate_crossings.py) | two cerebellums side by side: 200 trials on every platform side of the 12 m Quad, and falls in games from other starts |
@@ -160,3 +161,17 @@ A trained policy may play only after it is measured, with the commands of
 players. The numbers of the policies are in their model cards: [`policy/`](../policy/MODEL_CARD.md),
 [`policies/wct_walls_clean_s4/`](../policies/wct_walls_clean_s4/MODEL_CARD.md), [`policies/wct_platforms/`](../policies/wct_platforms/MODEL_CARD.md),
 [`policies/wct_platforms_getup/`](../policies/wct_platforms_getup/MODEL_CARD.md).
+
+## The policy `wct_moves_opponent`
+
+`policies/wct_moves_opponent/` is `wct_moves_robust_s2`, trained on for 10,000 iterations with another robot in its depth image on half of the terrains.
+`REFERENCE` is the snapshot at 100,000 iterations that became `wct_moves_robust_s2`:
+
+```bash
+python training/train_opponent.py --share 0.5 --clips wct_moves --env.seed 22 --num-envs 3072 --runner.policy.batch-size 3072 \
+    --runner.snapshot-interval 2500 --runner.max-iterations 10001 --runner.init-from REFERENCE
+svm export --checkpoint-dir SNAPSHOT/10000 --out OUT
+```
+
+It took 1 h 48 min on one A100 40 GB. With 3,072 robots in place of 4,096 the second robot fits into 40 GB. The four snapshots played
+96 chases each from starts that are used for nothing else, and the last one, which did best, is used. What came of it, from other starts, is in its [model card](../policies/wct_moves_opponent/MODEL_CARD.md).

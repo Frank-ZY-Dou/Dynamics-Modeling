@@ -72,9 +72,27 @@ other for the first time, with nothing between them, and went on twice from the 
 Now the other robot is blanked out of every depth image, and what stands behind it is seen, unless a controller has learned what to do about an opponent and asks for it ([`sees_robots`](../CONTRIBUTING.md#enter-a-cerebellum)). In simulation
 that is a line of code. On a real robot one would have to cut the other one out of the picture and guess what it hides; that has not been tried here.
 
+**A controller that learned not to.** So we also trained `wct_moves_robust_s2` on, for 10,000 iterations, with another robot in its depth image that is not in the world: nothing collides with it, and the motion to follow stays the same
+([`train_opponent.py`](../training/train_opponent.py), under two hours on one A100). That is [`wct_moves_opponent`](../policies/wct_moves_opponent/MODEL_CARD.md), which sees its opponent in every game. How long the evader stays free:
+
+| arena | `wct_moves_robust_s2`, the robots see each other | `wct_moves_opponent`, they see each other | `wct_moves_opponent`, blanked out | `wct_moves_robust_s2`, blanked out |
+|---|---|---|---|---|
+| WCT Quad | 11.2 s | 8.5 s | 8.4 s | 8.5 s |
+| WCT 8 m Quad | 7.8 s | 7.0 s | 7.0 s | 7.2 s |
+| WCT 7 Quad, 2026 | 11.6 s | 10.7 s | 10.7 s | 10.1 s |
+| WCT Backyard, 2021 | 16.9 s | 15.9 s | 15.6 s | 14.2 s |
+| Blacklist Flight Club, 2018 | 13.4 s | 8.1 s | 7.7 s | 8.1 s |
+| WCT 2 arena, 2017 | 15.1 s | 14.9 s | 14.5 s | 14.0 s |
+| WCT arena, 2016 | 19.7 s | 15.8 s | 14.6 s | 14.6 s |
+| WCT Meetup 13, 2016 | 17.7 s | 14.0 s | 13.2 s | 13.4 s |
+| Chainstore, 2015 | 10.9 s | 10.3 s | 9.2 s | 9.6 s |
+| **all nine** | **13.8 s** | **11.7 s** | **11.2 s** | **11.1 s** |
+
+With both robots in each other's sight, 96 new starts in each arena, a chase ends 2.1 s (95%: +1.6 to +2.6) earlier than on `wct_moves_robust_s2`, in every one of the nine arenas, and 7 robots run over the line instead of 45. At the moments of the test above it touches the evader within a second and a half in 45 % of 702 if it sees it, and in 48 % if it does not; before the training these were 37 % and 57 %. Not all of the fault is gone: its own sight still costs it 0.5 s (95%: +0.2 to +0.8) a chase. It has learned to look past an opponent, not yet to use what it sees of one.
+
 ## The body makes the chaser, the brain the runner
 
-The league keeps the brain and changes the body: 10,368 chases, everyone against everyone in nine arenas, the fixed rules steering both robots. As chasers the nine cerebellums lie up to 10.1 s from each other, as evaders up to 2.9 s. The exam keeps the body and changes the brain, and there it is the other way round. No brain has chased much better so far than the fixed rules, which run at the other one: these catch themselves after 7.9 s on average, the best of the 10 others that know where the other robot is after 7.9 s. But the best runner stays free from them for 20.8 s. So in a chase it is the body that has to arrive, and where to flee to is a choice among many ways that end differently. ([Both boards](../LEADERBOARD.md).)
+The league keeps the brain and changes the body: 12,960 chases, everyone against everyone in nine arenas, the fixed rules steering both robots. As chasers the ten cerebellums lie up to 10.1 s from each other, as evaders up to 2.9 s. The exam keeps the body and changes the brain, and there it is the other way round. No brain has chased much better so far than the fixed rules, which run at the other one: these catch themselves after 7.9 s on average, the best of the 11 others that know where the other robot is after 7.9 s. But the best runner stays free from them for 21.5 s. So in a chase it is the body that has to arrive, and where to flee to is a choice among many ways that end differently. ([Both boards](../LEADERBOARD.md).)
 
 ## What suits one controller makes another fall
 
