@@ -179,6 +179,16 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 
 </details>
 
+## Hardware limits
+
+A 33.34 kg G1 model puts about **164 N on each hand** when hanging evenly from a bar. If it catches the same bar at 1 m/s with both arms extended, the peak on the more heavily loaded hand reaches **1.46 kN** in the default simulation. The highest 20 ms average is **1.03 kN**. No player in the measured games made this catch. In 192 replays, hands hit obstacles in 21 games, with a maximum sampled force of **514 N**.
+
+![Hand contacts during play and simulated loads when catching a bar](docs/hand_loads/loads.webp)
+
+Arm posture changes both the timing and the peak of a catch. The model cannot establish the breaking strength of a finger, gearbox or wrist mount. Hardware tests need the complete load history, including delayed peaks, grip slip and repeated loads.
+
+[Experiments, limitations and hardware guidance](docs/HARDWARE.md) · [Reproduction code](tools/hand_loads.py) · [Force curves](https://frank-zy-dou.github.io/projects/RobotWCT/#hardware)
+
 ## Contributors
 
 - [Frank Zhiyang Dou](https://frank-zy-dou.github.io/): the benchmark itself, with its game, arenas, cerebellums, human
