@@ -2,7 +2,14 @@
 
 A Unitree G1 with two Wuji Hand 2.2 hands recreates an [11.67-second dishwashing clip](https://x.com/_vztu/status/2135278593303629870) in MuJoCo. The right hand scrubs the top plate while the left grips the rim and throws the plate into the rear basin.
 
-[![A one-piece sponge under the tap, with the previous plate in flight](dishwashing/media/wipe.png)](https://raw.githubusercontent.com/Frank-ZY-Dou/Dynamics-Modeling/main/PlayGround_Reconstruction/dishwashing/media/dishwashing.mp4)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Frank-ZY-Dou/Dynamics-Modeling/main/PlayGround_Reconstruction/dishwashing/media/dishwashing.mp4">
+    <picture>
+      <source media="(min-width: 540px)" srcset="dishwashing/media/real-to-sim.webp">
+      <img src="dishwashing/media/real-to-sim.gif" alt="Original footage on the left and the G1 simulation on the right, played in sync" width="846">
+    </picture>
+  </a>
+</p>
 
 [Full sequence](https://raw.githubusercontent.com/Frank-ZY-Dou/Dynamics-Modeling/main/PlayGround_Reconstruction/dishwashing/media/dishwashing.mp4) · [Fixed camera](https://raw.githubusercontent.com/Frank-ZY-Dou/Dynamics-Modeling/main/PlayGround_Reconstruction/dishwashing/media/hands.mp4) · [First grip at 0.1×](https://raw.githubusercontent.com/Frank-ZY-Dou/Dynamics-Modeling/main/PlayGround_Reconstruction/dishwashing/media/first-grip.mp4) · [Code and replay](dishwashing/)
 
