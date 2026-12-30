@@ -135,8 +135,8 @@
   },
   "neon": {
    "name": "Gemini 4 Neon (Antigravity)",
-   "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1, which adds about 400 tokens of its own to every request",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Antigravity client adds about 400 tokens of its own to every request, so this is an agent by the rule of CONTRIBUTING.md",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon` (`gemini-4-neon-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
    "card": {
     "code": "NEO",
     "maker": "Google DeepMind",
