@@ -43,7 +43,7 @@ As of 30 December 2026. If you take one of these, [say so first](#before-you-sta
 | | the onboard camera | one program without a model so far |
 | **cerebellums** | one that crosses a platform in stride | those here take 8.4 to 8.5 s. Below five it would be the quicker way in 21 % of all moments ([why](docs/RESULTS.md#a-crossing-pays-only-if-it-is-quicker-than-the-way-round)) |
 | | one that uses its hands | none. An athlete grabs a tube and goes *through* the structure; the robots here go round it, on average 13.2 m on foot for 5.0 m in a straight line. The game gives you [a hand that is strong enough](#a-strong-hand): use it |
-| | one that uses what it sees of an opponent: cuts it off, reaches out for it | none: most that have a depth camera [dodge the robot that they chase](docs/RESULTS.md#controllers-dodge-the-robot-that-they-chase) unless it is blanked out, and [`wct_moves_opponent`](policies/wct_moves_opponent/MODEL_CARD.md) has learned only to look past it |
+| | one that uses what it sees of an opponent: cuts it off, reaches out for it | none: most that have a depth camera [hold back from the robot that they chase](docs/RESULTS.md#controllers-hold-back-from-the-robot-that-they-chase) unless it is blanked out, and [`wct_moves_opponent`](policies/wct_moves_opponent/MODEL_CARD.md) has learned only to look past it |
 | **arenas** | every arena of World Chase Tag that is not [here](docs/ARENAS.md) | nine are |
 
 Doubts are as welcome: replays on processors we have not tried ([which were](docs/USAGE.md#quick-start)), and holes in [the scoring](docs/SCORING.md).
@@ -226,7 +226,7 @@ pairs of margins in every arena, 1,440 chases, the same trials as for every cont
 `cerebellums` in [`leaderboard.json`](leaderboard.json), with `"policy": "policies/NAME"`, `"data": "data/NAME"`, `"spot_turns": true`, as `play` the name it
 plays under (letters, digits and hyphens), its `source` (who trained it, with what code and data) and the `licence` of its weights.
 
-**If it was trained with another robot before it**, say `"sees_robots": true`. A controller with a depth camera that knows terrain alone takes the other robot for an obstacle and dodges it, so by
+**If it was trained with another robot before it**, say `"sees_robots": true`. A controller with a depth camera that knows terrain alone holds back from the other robot as from an obstacle, so by
 default that one is blanked out of its depth image. One that has learned what to do about an opponent may see it.
 
 **4. Play it against the others**, each robot under its own cerebellum and the fixed rules on both sides, in all nine of World Chase Tag's arenas: it is rated when it has met everybody in all of them. The starts are

@@ -45,7 +45,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 - **Exact replays, offline.** A game is deterministic and needs no GPU. Every recorded game replays state for state,
   with no model, so every number on the board can be checked.
 - **Whose fault was it?** [Seconds gained](docs/SCORING.md#whose-seconds-the-brains-or-the-bodys) splits a recorded chase and lets a reference take over the brain, or the body: what each was worth, in seconds.
-- **Two findings.** Controllers that were trained on terrain take the other robot for an obstacle and step round the one they chase. And what sets cerebellums apart is the chase, what sets brains apart is the flight. [Both, in numbers](docs/RESULTS.md).
+- **Two findings.** Controllers that were trained on terrain hold back from the robot they chase, as from an obstacle. And what sets cerebellums apart is the chase, what sets brains apart is the flight. [Both, in numbers](docs/RESULTS.md).
 - **Played against itself.** Players that look for holes in the rules, and one that only stands, are part of the benchmark ([`humanoid/exploits.py`](humanoid/exploits.py)).
 - **Two tracks.** A brain is given the positions and the map, or only the picture from its robot's own camera.
 - **Open to everyone.** A model behind any OpenAI-compatible API plays as it is. [Bring yours](CONTRIBUTING.md).
@@ -144,7 +144,7 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 |---|---|
 | [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) | what is measured, the two layers and the two tracks, what happens in a game |
 | [`docs/SCORING.md`](docs/SCORING.md) | how a chase becomes a number, the exam, the clock, what version 2 mends, where the game is looser than World Chase Tag |
-| [`docs/RESULTS.md`](docs/RESULTS.md) | what version 2 has shown so far: controllers that dodge what they chase, what crossing a platform is worth |
+| [`docs/RESULTS.md`](docs/RESULTS.md) | what version 2 has shown so far: controllers that hold back from what they chase, what crossing a platform is worth |
 | [`version1/`](version1/README.md) | version 1 of the game: its board, its records, its results and the code that replays them |
 | [`docs/ARENAS.md`](docs/ARENAS.md) | every arena and where its measures come from |
 | [`docs/MATERIALS.md`](docs/MATERIALS.md) | every video, drawing and page the arenas were made from, with its link and its owner |

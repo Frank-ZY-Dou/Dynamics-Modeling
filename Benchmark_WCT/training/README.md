@@ -16,7 +16,7 @@ SVM's repository at commit `6db2a228973fe1f2b6962bb3fbda704062ad55df` (fetched b
 | `train_wct.py` | one training run: `svm train` with one of three recipes |
 | `getup_expert.py` | an expert that gets up from any pose on the floor, trained with PPO, and the clips `getup__*` of its motions |
 | `train_runups.py` | `train_wct.py robust` with more practice of the run-up: displaced starts, a share of the episodes, thin low decks, a running mean of the weights; and a share of the episodes on get-up clips |
-| `train_opponent.py` | `train_wct.py robust` with another robot in the depth image that is not in the world, so that a controller no longer dodges the one that it chases |
+| `train_opponent.py` | `train_wct.py robust` with another robot in the depth image that is not in the world, so that a controller no longer holds back from the one that it chases |
 | `average_snapshots.py` | one policy from the mean of several snapshots |
 | `score_table.py` | the scores of runs side by side: held-out clips crossed, the robot on its feet at the end |
 | [`../version1/training/evaluate_crossings.py`](../version1/training/evaluate_crossings.py) | two cerebellums side by side: 200 trials on every platform side of the 12 m Quad, and falls in games from other starts |

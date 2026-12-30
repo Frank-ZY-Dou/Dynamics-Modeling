@@ -3,7 +3,7 @@
 
     python training/train_opponent.py [--share 0.5] [flags of svm train]
 
-A controller that learned on terrain alone takes an opponent for an obstacle and steps round it (docs/RESULTS.md).  Here another robot stands before
+A controller that learned on terrain alone holds back from an opponent as from an obstacle (docs/RESULTS.md).  Here another robot stands before
 the camera, and nothing else changes: it has no body to touch, and the motion that is to be followed goes on as if it were not there.  So the shape of
 a robot in the picture comes to mean nothing, while boards and tables still do.
 

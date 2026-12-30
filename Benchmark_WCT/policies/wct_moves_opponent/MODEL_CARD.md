@@ -1,8 +1,8 @@
-# wct_moves_opponent: a controller that sees its opponent and does not dodge it
+# wct_moves_opponent: a controller that sees its opponent and does not hold back from it
 
 A depth-sensing locomotion policy for the Unitree G1 (29 joints). It is [`wct_moves_robust_s2`](../../policy/MODEL_CARD.md), the reference cerebellum of this
-benchmark, trained further with another robot in its depth image. Controllers that learned on terrain alone take an opponent for an obstacle and
-[step round it](../../docs/RESULTS.md#controllers-dodge-the-robot-that-they-chase); this one has learned that a robot in view is no reason to leave its way. So it is the
+benchmark, trained further with another robot in its depth image. Controllers that learned on terrain alone
+[hold back from an opponent](../../docs/RESULTS.md#controllers-hold-back-from-the-robot-that-they-chase) as from an obstacle; this one has learned that a robot in view is no reason to leave its way. So it is the
 first cerebellum here that plays with the other robot in its picture (`"sees_robots": true`). It plays as `moves-opponent` in `benchmark/play.py`. The weights are under the
 [Apache License 2.0](../../LICENSE). They were trained with code under the same licence, on motions made with a tool and from motion databases that Amazon FAR
 released under it ([`../../NOTICE`](../../NOTICE)).

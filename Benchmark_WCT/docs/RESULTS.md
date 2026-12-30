@@ -4,13 +4,13 @@
 
 What version 2 of the game has shown so far. The board is [here](../LEADERBOARD.md); what came of version 1, its models, its human scale and its league, is [there](../version1/docs/RESULTS.md).
 
-## Controllers dodge the robot that they chase
+## Controllers hold back from the robot that they chase
 
 <p align="center"><img src="../media/dodge.webp" width="880" alt="Left: a red robot runs past a blue one, and from the same moment on a transparent red one reaches it. Right: in nine arenas the chaser touches the evader sooner, and the chase is shorter, if the evader is blanked out of its depth image"></p>
 
 While the game was being mended, one fault would not go away: chasers ran past the evader, and over the line, however much room the driver kept. The forecast of a robot's motion that the driver looks ahead with is good to
 0.32 m a second ahead (90 times of 100) as long as the other robot is far. When that one stands within 1.1 m in front of it, it is off by 0.45 to 0.71 m, and on average the robot comes 0.05 to 0.33 m less far than foretold: it sees the other one in its depth
-camera, slows down and steps round it. It was trained on terrain, and an opponent is terrain to it. With the other robot taken out of the picture the same forecast is off by 0.06 to 0.44 m there.
+camera and slows down. It was trained on terrain, and an opponent, so we take it, is terrain to it. With the other robot taken out of the picture the same forecast is off by 0.06 to 0.44 m there.
 
 What does that cost in a chase? The other robot was taken out of the picture, and nothing else changed. The fixed rules steer both robots, `wct_moves_robust_s2` moves both, 192 starts:
 
@@ -54,6 +54,8 @@ In 26 of these 27 cells the chase is shorter without the sight of the other robo
 **The same moment, twice.** Is it the sight, or do chases differ in something else by then? A simulation can be split. In chases of the fixed rules in which the chaser sees the evader, we stopped at the moment when the two came within 2 m of each
 other for the first time, with nothing between them, and went on twice from the very same state: once as it was, and once with the evader taken out of the chaser's depth image from that step on, the one difference. Without the sight the chaser touched the evader within the next second and a half in 57 % of 701 such moments, with it in 37 %; 154 evaders were caught only without it and 14 only with it, and the rest of the chase lasted 5.3 s with it and 2.9 s without (p < 0.001). All robots run under `wct_moves_robust_s2`, but for the last two rows.
 
+The chaser that sees slows down. After 1.2 s it runs 0.2 m/s slower and is 10 cm farther from the evader, but on average no farther to the side. Where only the chaser without the sight touches, the seeing one is at that moment 21 cm behind it on its way and 21 cm beside it.
+
 | arena | such moments | caught within 1.5 s, the evader seen | not seen | caught only if it is seen | only if it is not | from then on it stays free for, seen | not seen |
 |---|---|---|---|---|---|---|---|
 | WCT Quad | 192 | 49 % | 66 % | 7 | 39 | 3.8 s | 2.4 s |
@@ -93,6 +95,8 @@ With both robots in each other's sight, 96 new starts in each arena, a chase end
 ## The body makes the chaser, the brain the runner
 
 The league keeps the brain and changes the body: 12,960 chases, everyone against everyone in nine arenas, the fixed rules steering both robots. As chasers the ten cerebellums lie up to 10.1 s from each other, as evaders up to 2.9 s. The exam keeps the body and changes the brain, and there it is the other way round. No brain has chased much better so far than the fixed rules, which run at the other one: these catch themselves after 7.9 s on average, the best of the 11 others that know where the other robot is after 7.9 s. But the best runner stays free from them for 21.5 s. So in a chase it is the body that has to arrive, and where to flee to is a choice among many ways that end differently. ([Both boards](../LEADERBOARD.md).)
+
+**From the same starts.** An entrant that comes later has eight other starts, for the lottery draws them anew. So we let the two best programs play from the 16 starts of the first commercial model as well, beside the board: there the map-based MPC brain comes to +10.9 s and the planner to +8.0 s, 2.0 s (95%: −0.3 to 4.4) and 5.0 s (1.1 to 8.8) less than GPT-6.3 Astra.
 
 ## What suits one controller makes another fall
 
