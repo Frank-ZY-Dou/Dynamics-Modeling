@@ -209,7 +209,7 @@ recorded games come out again, state for state.
 **On hands and knees.** A passage that is too low to walk through is marked in the arena's file by a site `low_x_...` or `low_y_...`, the box of its inside. A robot whose controller knows how to
 crawl goes down before it, crawls through and gets up on the other side, which takes it six to eleven seconds; for the others it is a wall. Near its mouths nobody has fallen for being low. None of ours
 was trained to crawl, but the planner of [SONIC](../policies/sonic/MODEL_CARD.md) has a mode for it. [`platforms_crawl`](../policies/platforms_crawl/MODEL_CARD.md) is a relay in one robot, `wct_platforms` on its feet and SONIC on its hands and knees:
-`--match rules@platforms-crawl,search@platforms-crawl`. It is measured as the ledges are, under a roof of 0.80 m: 24 of 24 trials for the relay, 20 of 24 for SONIC alone, who does not always get up again and is therefore not sent through.
+`--match rules@platforms-crawl,search@platforms-crawl`. It is measured as the ledges are, under a roof of 0.80 m: 24 of 24 trials for the relay, 20 of 24 for SONIC alone, who does not always get up again and is therefore not sent through. What that is worth: in the sixteen walled towns here, the fixed rules steering both robots, a chaser that crawls touches the evader in 41 of the 123 chases that begin with the wall between them, and one on the same feet that cannot in none; they end 3.9 s sooner (95%: 2.6 to 5.2).
 
 **What the ten cerebellums make of it.** Each made the same 96 trips between places drawn at random, eight in each of twelve towns (101 to 112), under the driver of the game:
 
