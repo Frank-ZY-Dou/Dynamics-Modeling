@@ -33,17 +33,17 @@ home. The games need no GPU. Every entry is played again here, game by game, and
 
 ### What is missing most
 
-As of 29 December 2026. If you take one of these, [say so first](#before-you-start).
+As of 30 December 2026. If you take one of these, [say so first](#before-you-start).
 
 | | missing | where it stands |
 |---|---|---|
-| **brains** | the closed models: Claude, GPT and Gemini have not taken the new exam | Qwen3.8-27B, Gemma 4 26B A4B, Qwen4-35B-A3B, gpt-oss-20b, Inkling 2 Mini, Ministral 3 14B Reasoning and Nemotron 3 Nano 30B A3B have. |
-| | a brain that is better than a planner | the [Map-based MPC brain](LEADERBOARD.md#brains) leads the fixed rules by 12.3 s |
-| | a brain that chases better than to run at the other one | nobody does so far: the fixed rules catch themselves after 7.9 s |
+| **brains** | the other closed models: Claude, Gemini, and the smaller ones of GPT | GPT-6.3 Astra (Codex), Qwen3.8-27B, Gemma 4 26B A4B, Qwen4-35B-A3B, gpt-oss-20b, Inkling 2 Mini, Ministral 3 14B Reasoning and Nemotron 3 Nano 30B A3B have taken the new exam. Announced: Claude Opus 5.6 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)), Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)), DeepSeek-V4.1-Flash ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) |
+| | a brain that beats the first on both boards | the [GPT-6.3 Astra (Codex)](LEADERBOARD.md#brains) leads the fixed rules by 12.9 s in a world that waits, and by 12.5 s on the thinking clock |
+| | a brain that chases better than to run at the other one | nobody does so far: the fixed rules catch themselves after 7.9 s. In nine arenas our best brains [gain by fleeing, not by chasing](docs/RESULTS.md#where-a-better-brain-pays) |
 | | the onboard camera | one program without a model so far |
 | **cerebellums** | one that crosses a platform in stride | those here take 8.4 to 8.5 s. Below five it would be the quicker way in 21 % of all moments ([why](docs/RESULTS.md#a-crossing-pays-only-if-it-is-quicker-than-the-way-round)) |
 | | one that uses its hands | none. An athlete grabs a tube and goes *through* the structure; the robots here go round it, on average 13.2 m on foot for 5.0 m in a straight line. The game gives you [a hand that is strong enough](#a-strong-hand): use it |
-| | one that has learned what to do about an opponent | none: most that have a depth camera [dodge the robot that they chase](docs/RESULTS.md#controllers-dodge-the-robot-that-they-chase) unless it is blanked out |
+| | one that uses what it sees of an opponent: cuts it off, reaches out for it | none: most that have a depth camera [hold back from the robot that they chase](docs/RESULTS.md#controllers-hold-back-from-the-robot-that-they-chase) unless it is blanked out, and [`wct_moves_opponent`](policies/wct_moves_opponent/MODEL_CARD.md) has learned only to look past it |
 | **arenas** | every arena of World Chase Tag that is not [here](docs/ARENAS.md) | nine are |
 
 Doubts are as welcome: replays on processors we have not tried ([which were](docs/USAGE.md#quick-start)), and holes in [the scoring](docs/SCORING.md).
@@ -226,7 +226,7 @@ pairs of margins in every arena, 1,440 chases, the same trials as for every cont
 `cerebellums` in [`leaderboard.json`](leaderboard.json), with `"policy": "policies/NAME"`, `"data": "data/NAME"`, `"spot_turns": true`, as `play` the name it
 plays under (letters, digits and hyphens), its `source` (who trained it, with what code and data) and the `licence` of its weights.
 
-**If it was trained with another robot before it**, say `"sees_robots": true`. A controller with a depth camera that knows terrain alone takes the other robot for an obstacle and dodges it, so by
+**If it was trained with another robot before it**, say `"sees_robots": true`. A controller with a depth camera that knows terrain alone holds back from the other robot as from an obstacle, so by
 default that one is blanked out of its depth image. One that has learned what to do about an opponent may see it.
 
 **4. Play it against the others**, each robot under its own cerebellum and the fixed rules on both sides, in all nine of World Chase Tag's arenas: it is rated when it has met everybody in all of them. The starts are

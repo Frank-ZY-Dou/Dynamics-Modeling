@@ -4,13 +4,13 @@
 
 What version 2 of the game has shown so far. The board is [here](../LEADERBOARD.md); what came of version 1, its models, its human scale and its league, is [there](../version1/docs/RESULTS.md).
 
-## Controllers dodge the robot that they chase
+## Controllers hold back from the robot that they chase
 
 <p align="center"><img src="../media/dodge.webp" width="880" alt="Left: a red robot runs past a blue one, and from the same moment on a transparent red one reaches it. Right: in nine arenas the chaser touches the evader sooner, and the chase is shorter, if the evader is blanked out of its depth image"></p>
 
 While the game was being mended, one fault would not go away: chasers ran past the evader, and over the line, however much room the driver kept. The forecast of a robot's motion that the driver looks ahead with is good to
 0.32 m a second ahead (90 times of 100) as long as the other robot is far. When that one stands within 1.1 m in front of it, it is off by 0.45 to 0.71 m, and on average the robot comes 0.05 to 0.33 m less far than foretold: it sees the other one in its depth
-camera, slows down and steps round it. It was trained on terrain, and an opponent is terrain to it. With the other robot taken out of the picture the same forecast is off by 0.06 to 0.44 m there.
+camera and slows down. It was trained on terrain, and an opponent, so we take it, is terrain to it. With the other robot taken out of the picture the same forecast is off by 0.06 to 0.44 m there.
 
 What does that cost in a chase? The other robot was taken out of the picture, and nothing else changed. The fixed rules steer both robots, `wct_moves_robust_s2` moves both, 192 starts:
 
@@ -54,6 +54,8 @@ In 26 of these 27 cells the chase is shorter without the sight of the other robo
 **The same moment, twice.** Is it the sight, or do chases differ in something else by then? A simulation can be split. In chases of the fixed rules in which the chaser sees the evader, we stopped at the moment when the two came within 2 m of each
 other for the first time, with nothing between them, and went on twice from the very same state: once as it was, and once with the evader taken out of the chaser's depth image from that step on, the one difference. Without the sight the chaser touched the evader within the next second and a half in 57 % of 701 such moments, with it in 37 %; 154 evaders were caught only without it and 14 only with it, and the rest of the chase lasted 5.3 s with it and 2.9 s without (p < 0.001). All robots run under `wct_moves_robust_s2`, but for the last two rows.
 
+The chaser that sees slows down. After 1.2 s it runs 0.2 m/s slower and is 10 cm farther from the evader, but on average no farther to the side. Where only the chaser without the sight touches, the seeing one is at that moment 21 cm behind it on its way and 21 cm beside it.
+
 | arena | such moments | caught within 1.5 s, the evader seen | not seen | caught only if it is seen | only if it is not | from then on it stays free for, seen | not seen |
 |---|---|---|---|---|---|---|---|
 | WCT Quad | 192 | 49 % | 66 % | 7 | 39 | 3.8 s | 2.4 s |
@@ -72,9 +74,55 @@ other for the first time, with nothing between them, and went on twice from the 
 Now the other robot is blanked out of every depth image, and what stands behind it is seen, unless a controller has learned what to do about an opponent and asks for it ([`sees_robots`](../CONTRIBUTING.md#enter-a-cerebellum)). In simulation
 that is a line of code. On a real robot one would have to cut the other one out of the picture and guess what it hides; that has not been tried here.
 
+**A controller that learned not to.** So we also trained `wct_moves_robust_s2` on, for 10,000 iterations, with another robot in its depth image that is not in the world: nothing collides with it, and the motion to follow stays the same
+([`train_opponent.py`](../training/train_opponent.py), under two hours on one A100). That is [`wct_moves_opponent`](../policies/wct_moves_opponent/MODEL_CARD.md), which sees its opponent in every game. How long the evader stays free:
+
+| arena | `wct_moves_robust_s2`, the robots see each other | `wct_moves_opponent`, they see each other | `wct_moves_opponent`, blanked out | `wct_moves_robust_s2`, blanked out |
+|---|---|---|---|---|
+| WCT Quad | 11.2 s | 8.5 s | 8.4 s | 8.5 s |
+| WCT 8 m Quad | 7.8 s | 7.0 s | 7.0 s | 7.2 s |
+| WCT 7 Quad, 2026 | 11.6 s | 10.7 s | 10.7 s | 10.1 s |
+| WCT Backyard, 2021 | 16.9 s | 15.9 s | 15.6 s | 14.2 s |
+| Blacklist Flight Club, 2018 | 13.4 s | 8.1 s | 7.7 s | 8.1 s |
+| WCT 2 arena, 2017 | 15.1 s | 14.9 s | 14.5 s | 14.0 s |
+| WCT arena, 2016 | 19.7 s | 15.8 s | 14.6 s | 14.6 s |
+| WCT Meetup 13, 2016 | 17.7 s | 14.0 s | 13.2 s | 13.4 s |
+| Chainstore, 2015 | 10.9 s | 10.3 s | 9.2 s | 9.6 s |
+| **all nine** | **13.8 s** | **11.7 s** | **11.2 s** | **11.1 s** |
+
+With both robots in each other's sight, 96 new starts in each arena, a chase ends 2.1 s (95%: +1.6 to +2.6) earlier than on `wct_moves_robust_s2`, in every one of the nine arenas, and 7 robots run over the line instead of 45. At the moments of the test above it touches the evader within a second and a half in 45 % of 702 if it sees it, and in 48 % if it does not; before the training these were 37 % and 57 %. Not all of the fault is gone: its own sight still costs it 0.5 s (95%: +0.2 to +0.8) a chase. It has learned to look past an opponent, not yet to use what it sees of one.
+
 ## The body makes the chaser, the brain the runner
 
-The league keeps the brain and changes the body: 10,368 chases, everyone against everyone in nine arenas, the fixed rules steering both robots. As chasers the nine cerebellums lie up to 10.1 s from each other, as evaders up to 2.9 s. The exam keeps the body and changes the brain, and there it is the other way round. No brain has chased much better so far than the fixed rules, which run at the other one: these catch themselves after 7.9 s on average, the best of the 10 others that know where the other robot is after 7.9 s. But the best runner stays free from them for 20.8 s. So in a chase it is the body that has to arrive, and where to flee to is a choice among many ways that end differently. ([Both boards](../LEADERBOARD.md).)
+The league keeps the brain and changes the body: 12,960 chases, everyone against everyone in nine arenas, the fixed rules steering both robots. As chasers the ten cerebellums lie up to 10.1 s from each other, as evaders up to 2.9 s. The exam keeps the body and changes the brain, and there it is the other way round. No brain has chased much better so far than the fixed rules, which run at the other one: these catch themselves after 7.9 s on average, the best of the 11 others that know where the other robot is after 7.9 s. But the best runner stays free from them for 21.5 s. So in a chase it is the body that has to arrive, and where to flee to is a choice among many ways that end differently. ([Both boards](../LEADERBOARD.md).)
+
+**From the same starts.** An entrant that comes later has eight other starts, for the lottery draws them anew. So we let the two best programs play from the 16 starts of the first commercial model as well, beside the board: there the map-based MPC brain comes to +10.9 s and the planner to +8.0 s, 2.0 s (95%: −0.3 to 4.4) and 5.0 s (1.1 to 8.8) less than GPT-6.3 Astra.
+
+## Where a better brain pays
+
+<p align="center"><img src="../media/where.webp" width="1000" alt="Nine arenas from above, sorted by how long an ideal evader lasts in them, and under each the seconds that a better brain gains: nothing on the left, up to fourteen seconds on the right, and nothing anywhere for the chaser"></p>
+
+In each of the nine arenas the planner and the map-based MPC brain played both roles against the fixed rules, everybody on the reference cerebellum, from the same 64 starts (2,880 chases). As evader the better of the two stays free 7.6 s longer than the fixed rules, mean of the nine arenas, and clearly longer in eight of them. As chaser it gains nothing on average, and something clear in one of the nine. The [exam](../LEADERBOARD.md) says the same of the language models: every one of them stays free longer than the fixed rules, and none catches sooner.
+
+| arena | an ideal evader lasts | the better brain gains by fleeing | and by chasing | the MPC brain gains by fleeing |
+|---|---|---|---|---|
+| WCT 8 m Quad | 19 moves | **+1.3 s** (+1.1 to +1.5) | 0 s (−0.1 to +0.1) | +1.0 s |
+| WCT 7 Quad, 2026 | 22 moves | **+0.1 s** (−0.4 to +0.8) | +0.1 s (−0.3 to +0.6) | −0.8 s |
+| WCT 2 arena, 2017 | 25 moves | **+4.8 s** (+2.9 to +6.9) | +0.7 s (−0.5 to +1.7) | −1.1 s |
+| WCT Backyard, 2021 | 34 moves | **+4.9 s** (+3.5 to +6.3) | +1.8 s (+0.7 to +3.0) | +3.3 s |
+| WCT Quad, 12 m | 45 moves | **+10.9 s** (+9.5 to +12.3) | −0.3 s (−0.7 to +0.1) | +5.6 s |
+| Blacklist Flight Club, 2018 | 50 moves | **+7.9 s** (+6.7 to +9.1) | −0.6 s (−1.6 to +0.2) | +3.5 s |
+| WCT arena, 2016 | for ever | **+12.0 s** (+9.8 to +14.0) | +0.6 s (−1.1 to +2.2) | +8.6 s |
+| Chainstore, 2015 | for ever | **+12.1 s** (+8.8 to +15.1) | 0 s (−1.8 to +1.7) | +5.0 s |
+| WCT Meetup 13, 2016 | for ever | **+14.0 s** (+11.4 to +16.5) | −2.3 s (−4.4 to −0.3) | +2.8 s |
+
+Brackets: the middle 95% when the starts are drawn again. A move of the map is a second at 1.2 m a second.
+
+How much there is to gain by fleeing well depends on the arena, and the map foretells most of it. The planner solves the chase on the floor map, as a game between two ideal runners of equal pace that walk and run but do not climb ([`humanoid/search.py`](../humanoid/search.py)). In three arenas such an evader can run round something for ever. In the others the floor that a robot reaches ends somewhere, and what counts is how far the ways lead. The nine arenas come in nearly the same order by the moves that an ideal evader lasts and by the seconds that the better brain gains (Spearman's rank correlation 0.95, p < 0.001). We chose this measure after the games. The one that we had written down before them, the share of starts from which an ideal evader is never caught, gives 0.76 (p = 0.014). The two brains use such a solution themselves; the MPC brain does not, and its gain follows the order too (0.70, p = 0.024).
+
+**Two rails, put in and taken out.** We tried this forecast on two arenas that we changed. The Quad of 2026 had two rails between the legs of its east tower that no drawing of the Quad shows. They shut its east side. We took them out, and put the same two into the 12 m Quad: 128 starts each, the evader at the same places with and without them. In the 12 m Quad the forecast holds. An ideal evader lasts 26 moves there with the rails instead of 45, and the gain of the map-based MPC brain falls from +10.5 s to +6.6 s. In the Quad of 2026 it fails. An ideal evader lasts 35 moves without the rails instead of 22, but the gain hardly changes (+0.6 s with them, +1.2 s without), for there everybody stays free longer, the fixed rules too (14.9 s instead of 10.1 s). The map shows why. Without the rails the evader of the fixed rules lasts 34 of the 35 moves by itself; in the 12 m Quad it lasts 22 of 45. So a long way out helps every evader, and a better brain pays where a simple one does not find it.
+
+So whoever enters a brain has most to gain as the evader, and nobody has yet shown a chaser that catches sooner than "run at the other" in more than one arena. The 12 m Quad, where the exam is held, is one of the arenas that tell brains apart.
 
 ## What suits one controller makes another fall
 
