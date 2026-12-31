@@ -127,7 +127,7 @@ The same exam for a brain that is given one picture every half second, from its 
 | 9 | **Holosoma FastSAC** | **−13.8 s**<br><sub>−14.8 to −12.7</sub> | −10.6 | −3.2 | 58%, 0% | 10 |
 | 10 | **GR00T decoupled** | **−14.9 s**<br><sub>−16.0 to −13.8</sub> | −10.9 | −4.0 | 59%, 6% | 8 |
 
-17,280 chases in 12 generated arenas that have no flat way ([stairs, ledges and gates](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down)), under the same rules and counted as above; the last column: the place in the league above. The starts were drawn by a lottery whose round was named beforehand.
+17,280 chases in 12 generated arenas that have no flat way ([stairs, ledges and gates](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down)), under the same rules and counted as above; the last column: the place in the league above. Half of the starts were drawn by a lottery whose round was named beforehand.
 
 ## What was entered
 

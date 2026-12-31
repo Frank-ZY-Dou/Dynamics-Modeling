@@ -189,13 +189,19 @@ python benchmark/play.py --match search,rules --arena map_117 --seeds 2 --from-s
 
 93 of them are here, in [`arena/generated/`](../arena/generated). An arena is 12 x 12 m and the same after half a turn, so that no side is better.
 
+<p align="center">
+  <img src="../media/levels_walled.jpg" width="290" alt="A walled town: the chaser crawls through one of the holes in the wall, the evader waits on a terrace">
+  <img src="../media/levels_under.jpg" width="290" alt="A low passage: the chaser is under the wall on hands and knees, the evader turns to run">
+  <img src="../media/levels_gates.jpg" width="290" alt="Gates on three terraces of a town: the chaser is still in one, the evader ducks away before the next">
+</p>
+
 | numbers | what they are |
 |---|---|
 | from 300 on | **a walled town**: such a town with a wall of 1.35 m through its middle, and in the wall two or four holes that are 1 m wide and 0.80 m high. Stairs, ledges, gates and low passages in one |
 | from 200 on | **low passages**: a wall of 1.35 m from line to line with holes that are 1 m wide and 0.80 m high, or a bridge of 0.90 m with a stair at each end and the same holes under its middle. Who wants to the other half goes down on hands and knees, or runs round by the stairs. Before and behind them stands what the numbers below 100 have |
 | from 100 on | **a town on a hillside**: sixteen terraces of 3 x 3 m between the floor and 0.90 m, no flat way anywhere. Neighbours one step apart are stepped onto; from 0.45 m on there is a stair at one place of the edge, and elsewhere one climbs up or drops off. Gates of 1.35 m stand on some, for a robot of 1.32 m |
 | below 100 | **a middle row from line to line**, a ridge of 0.75 m, a wall with tunnels, or both: who wants to the other half goes over or through. Before and behind it stand stepped hills, decks with a stair or a ramp, blocks to climb, tunnels, waves and fields of uneven tiles |
-| `levels` | the first of them, laid out by hand ([`arena/make_levels.py`](../arena/make_levels.py)): the arena of the film at the top of the [front page](../README.md) |
+| `levels` | the first of them, laid out by hand ([`arena/make_levels.py`](../arena/make_levels.py)): the arena of the second chase in the film at the top of the [front page](../README.md) |
 
 The measures are those of things that people build: steps of 15 cm with treads of 30 cm, ramps of 15 to 20 degrees. The script writes an arena only if a robot can get from the start to
 every place on which it can stand, and back.
