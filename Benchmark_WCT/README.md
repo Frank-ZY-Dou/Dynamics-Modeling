@@ -57,10 +57,10 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 | | brain | margin | catches, on average after | stays free |
 |---|---|---|---|---|
 | 1 | **Qwen3.5-2B, fine-tuned for this game** | +20.4 s | 8.2 s | 28.6 s |
-| 2 | **GPT-6.3 Astra (Codex)** | +12.9 s | 8.6 s | 21.5 s |
-| 3 | *Map-based MPC brain* | +12.3 s | 8.5 s | 20.8 s |
-| 4 | *Planner* | +11.4 s | 8.8 s | 20.2 s |
-| 5 | **Qwen3.8-27B** | +7.3 s | 9.3 s | 16.6 s |
+| 2 | **Gemini 4 Neon (Antigravity)** | +13.8 s | 9.5 s | 23.2 s |
+| 3 | **GPT-6.3 Astra (Codex)** | +12.9 s | 8.6 s | 21.5 s |
+| 4 | *Map-based MPC brain* | +12.3 s | 8.5 s | 20.8 s |
+| 5 | *Planner* | +11.4 s | 8.8 s | 20.2 s |
 
 | | cerebellum | rating | as chaser | as evader |
 |---|---|---|---|---|
@@ -178,6 +178,16 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 | [`LICENSE`](LICENSE), [`LICENSES/`](LICENSES), [`NOTICE`](NOTICE) | [the licences](#licence), and the notices of the parts that come from others |
 
 </details>
+
+## Hardware limits
+
+A 33.34 kg G1 model puts about **164 N on each hand** when hanging evenly from a bar. If it catches the same bar at 1 m/s with both arms extended, the peak on the more heavily loaded hand reaches **1.46 kN** in the default simulation. The highest 20 ms average is **1.03 kN**. No player in the measured games made this catch. In 192 replays, hands hit obstacles in 21 games, with a maximum sampled force of **514 N**.
+
+![Hand contacts during play and simulated loads when catching a bar](docs/hand_loads/loads.webp)
+
+Arm posture changes both the timing and the peak of a catch. The model cannot establish the breaking strength of a finger, gearbox or wrist mount. Hardware tests need the complete load history, including delayed peaks, grip slip and repeated loads.
+
+[Experiments, limitations and hardware guidance](docs/HARDWARE.md) · [Reproduction code](tools/hand_loads.py) · [Force curves](https://frank-zy-dou.github.io/projects/RobotWCT/#hardware)
 
 ## Contributors
 

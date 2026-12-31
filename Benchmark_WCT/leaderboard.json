@@ -135,8 +135,8 @@
   },
   "neon": {
    "name": "Gemini 4 Neon (Antigravity)",
-   "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1, which adds about 400 tokens of its own to every request",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Antigravity client adds about 400 tokens of its own to every request, so this is an agent by the rule of CONTRIBUTING.md",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon` (`gemini-4-neon-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
    "card": {
     "code": "NEO",
     "maker": "Google DeepMind",
@@ -161,16 +161,6 @@
     "code": "Q38",
     "maker": "Qwen",
     "colour": "#a76ef8"
-   }
-  },
-  "qwen35-2b-sft": {
-   "name": "Qwen3.5-2B, fine-tuned for this game",
-   "settings": "no thinking, temperature 0, at most 64 output tokens an answer; no tools, one model call per answer",
-   "source": "[Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2) (not public yet), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
-   "card": {
-    "code": "Q2B",
-    "maker": "Qwen, fine-tuned",
-    "colour": "#3f7d4e"
    }
   },
   "astra": {
@@ -205,7 +195,7 @@
   },
   "opus56": {
    "name": "Claude Opus 5.6 (Claude Code)",
-   "settings": "medium effort, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
    "source": "[Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-opus-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
    "card": {
     "code": "O56",
@@ -296,6 +286,16 @@
     "colour": "#ff7d86"
    }
   },
+  "kimi31": {
+   "name": "Kimi K3.1 Pro",
+   "settings": "`reasoning_effort` medium, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Moonshot AI](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) ([Moonshot AI, 2026](docs/REFERENCES.md#moonshot2026)), open weights `moonshotai/Kimi-K3.1-Pro`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) as `accounts/fireworks/models/kimi-k3p1-pro`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "K31",
+    "maker": "Moonshot AI",
+    "colour": "#f59e0b"
+   }
+  },
   "JingdongZhang": {
    "name": "Jingdong Zhang (a person)",
    "settings": "a person who points at the floor on the page of [`examples/human_brain.py`](examples/human_brain.py), in a world that waits; practice from starts 5000 to 5003 before it; this is his first complete run, and a second one is in `records/JingdongZhang_vs_rules_again`",
@@ -304,6 +304,16 @@
     "code": "JDZ",
     "maker": "a person",
     "colour": "#7fd1b9"
+   }
+  },
+  "XiaoyanCong": {
+   "name": "Xiaoyan Cong (a person)",
+   "settings": "a person who points at the floor on the page of [`examples/human_brain.py`](examples/human_brain.py), in a world that waits; practice on start 5000 before it; this is the first complete run",
+   "source": "[Xiaoyan Cong](https://oliver-cong02.github.io/), by hand",
+   "card": {
+    "code": "XYC",
+    "maker": "a person",
+    "colour": "#2f6bff"
    }
   },
   "rules": {
@@ -352,6 +362,26 @@
    "settings": "no model: chases like the fixed rules; flees onto a platform and asks to stand there",
    "source": "this repository: [`humanoid/exploits.py`](humanoid/exploits.py)",
    "program": true
+  },
+  "deepseek41": {
+   "name": "DeepSeek-V4.1-Flash-1214",
+   "settings": "`reasoning_effort` low, temperature 1.0 and top_p 1.0 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) ([DeepSeek-AI, 2026](docs/REFERENCES.md#deepseek2026)), open weights `deepseek-ai/DeepSeek-V4.1-Flash-1214`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) as `accounts/fireworks/models/deepseek-v4p1-flash-1214`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "DS4",
+    "maker": "DeepSeek",
+    "colour": "#2563eb"
+   }
+  },
+  "qwen35-2b-sft": {
+   "name": "Qwen3.5-2B, fine-tuned for this game",
+   "settings": "no thinking, temperature 0, at most 64 output tokens an answer; no tools, one model call per answer",
+   "source": "[Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2) (not public yet), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "Q2B",
+    "maker": "Qwen, fine-tuned",
+    "colour": "#3f7d4e"
+   }
   }
  },
  "cerebellums": {
@@ -534,6 +564,11 @@
    "pull": 29
   },
   {
+   "brain": "deepseek41",
+   "records": "records/exam/deepseek41",
+   "pull": 32
+  },
+  {
    "brain": "edger",
    "records": "records/exam/edger"
   },
@@ -554,6 +589,11 @@
    "records": "records/exam/inkling2"
   },
   {
+   "brain": "kimi31",
+   "records": "records/exam/kimi31",
+   "pull": 31
+  },
+  {
    "brain": "ministral3",
    "records": "records/exam/ministral3"
   },
@@ -568,6 +608,16 @@
   {
    "brain": "nemotron3",
    "records": "records/exam/nemotron3"
+  },
+  {
+   "brain": "neon",
+   "records": "records/exam/neon",
+   "pull": 36
+  },
+  {
+   "brain": "opus56",
+   "records": "records/exam/opus56",
+   "pull": 30
   },
   {
    "brain": "percher",
@@ -604,10 +654,21 @@
    "records": "records/exam/wander"
   },
   {
+   "brain": "XiaoyanCong",
+   "records": "records/exam/XiaoyanCong",
+   "pull": 35
+  },
+  {
    "brain": "astra",
    "records": "records/clock1000/astra",
    "clock": 1000,
    "pull": 29
+  },
+  {
+   "brain": "deepseek41",
+   "records": "records/clock1000/deepseek41",
+   "clock": 1000,
+   "pull": 32
   },
   {
    "brain": "gemma4",
@@ -623,6 +684,12 @@
    "brain": "inkling2",
    "records": "records/clock1000/inkling2",
    "clock": 1000
+  },
+  {
+   "brain": "kimi31",
+   "records": "records/clock1000/kimi31",
+   "clock": 1000,
+   "pull": 31
   },
   {
    "brain": "ministral3",
@@ -643,6 +710,18 @@
    "brain": "nemotron3",
    "records": "records/clock1000/nemotron3",
    "clock": 1000
+  },
+  {
+   "brain": "neon",
+   "records": "records/clock1000/neon",
+   "clock": 1000,
+   "pull": 36
+  },
+  {
+   "brain": "opus56",
+   "records": "records/clock1000/opus56",
+   "clock": 1000,
+   "pull": 30
   },
   {
    "brain": "qwen35-2b-sft",
