@@ -57,10 +57,10 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 | | brain | margin | catches, on average after | stays free |
 |---|---|---|---|---|
 | 1 | **Qwen3.5-2B, fine-tuned for this game** | +20.4 s | 8.2 s | 28.6 s |
-| 2 | **Gemini 4 Neon (Antigravity)** | +13.8 s | 9.5 s | 23.2 s |
-| 3 | **GPT-6.3 Astra (Codex)** | +12.9 s | 8.6 s | 21.5 s |
-| 4 | *Map-based MPC brain* | +12.3 s | 8.5 s | 20.8 s |
-| 5 | **GPT-6.2 Sol (Codex)** | +11.5 s | 8.6 s | 20.1 s |
+| 2 | **Gemini 4 Carbon (Antigravity)** | +14.5 s | 8.3 s | 22.8 s |
+| 3 | **Gemini 4 Neon (Antigravity)** | +13.8 s | 9.5 s | 23.2 s |
+| 4 | **GPT-6.3 Astra (Codex)** | +12.9 s | 8.6 s | 21.5 s |
+| 5 | *Map-based MPC brain* | +12.3 s | 8.5 s | 20.8 s |
 
 | | cerebellum | rating | as chaser | as evader |
 |---|---|---|---|---|
