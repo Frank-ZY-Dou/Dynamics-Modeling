@@ -425,7 +425,7 @@
   },
   "fable52": {
    "name": "Claude Fable 5.2 (Claude Code)",
-   "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "settings": "medium effort in every exam, no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
    "source": "[Anthropic](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) ([Anthropic, 2026e](docs/REFERENCES.md#anthropic2026e)), model `claude-fable-5-2`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
    "card": {
     "code": "FAB",
