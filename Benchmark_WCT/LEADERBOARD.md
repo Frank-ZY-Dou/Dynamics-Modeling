@@ -114,6 +114,8 @@ The same exam for a brain that is given one picture every half second, from its 
 
 12,960 chases: everyone against everyone in 9 arenas, the fixed rules steering both robots, from 16 starts in both roles. Rating: seconds a chase; the difference of two ratings is how much longer the one stays free from the other than the other from it, as nearly as single numbers can say that of all pairs at once (least squares), counted from `wct_moves_robust_s2`; under it the range if the starts were drawn again (95%). As chaser and as evader: the two parts of it. Then the rating in each arena alone. Crossings: sides of platforms in all these arenas over which its driver is proven (doors.py).
 
+Not rated yet: `wct_platforms_sprint` (lacks 288 chases).
+
 ### In towns on a hillside
 
 | | cerebellum | rating | as chaser | as evader | falls, exits | on flat floors |
@@ -130,6 +132,8 @@ The same exam for a brain that is given one picture every half second, from its 
 | 10 | **GR00T decoupled** | **−14.9 s**<br><sub>−16.0 to −13.8</sub> | −10.9 | −4.0 | 59%, 6% | 8 |
 
 17,280 chases in 12 generated arenas that have no flat way ([stairs, ledges and gates](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down)), under the same rules and counted as above; the last column: the place in the league above. Half of the starts were drawn by a lottery whose round was named beforehand.
+
+Not rated yet: `wct_platforms_sprint` (lacks 3,840 chases).
 
 ## What was entered
 
@@ -178,6 +182,7 @@ The same exam for a brain that is given one picture every half second, from its 
 | **SONIC** | NVIDIA's motion tracker with its planner: the planner draws a motion from a speed and a direction, the tracker follows it; blind ([model card](policies/sonic/MODEL_CARD.md)) | NVIDIA: [GEAR-SONIC](https://huggingface.co/nvidia/GEAR-SONIC) ([Luo et al., 2025](docs/REFERENCES.md#luo2025)) at revision `6733128`, not changed; its networks (865 MB) are fetched by [`humanoid/fetch_sonic.py`](humanoid/fetch_sonic.py), not included | NVIDIA Open Model License |
 | **`wct_platforms`** | the same network trained further on run-ups that start off the ideal line and on low, thin decks: crosses platforms more often ([model card](policies/wct_platforms/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
 | **`wct_platforms_getup`** | the network of `wct_platforms` trained further to get up after a fall ([model card](policies/wct_platforms_getup/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
+| **`wct_platforms_sprint`** | the network of `wct_platforms_getup` trained further to cross platforms in stride, to run faster and to withstand harder pushes ([model card](policies/wct_platforms_sprint/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms_getup`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)), on motions of three experts trained here with PPO, and on 160 recordings of an earlier version of itself | Apache-2.0 |
 | **`wct_moves_opponent`** | the reference trained further with another robot in its depth image, so that it no longer holds back from the one that it chases; it sees its opponent ([model card](policies/wct_moves_opponent/MODEL_CARD.md)) | trained further from `wct_moves_robust_s2` for this benchmark ([`training/train_opponent.py`](training/train_opponent.py)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
 
 <!-- end of tables -->

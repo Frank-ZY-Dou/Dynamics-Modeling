@@ -159,7 +159,15 @@ A small push is 0.6 m/s in a random direction every 1.5 s. A leap from nothing i
 
 So the quicker crossings do not change these games: the driver seldom takes a crossing, and only if it saves two seconds.
 
-@LEAGUE@
+I played the whole league of 31 December with it, on the seeds of its draw (6770603): 2,592 chases in nine arenas against the nine others whose networks I have. The games against SONIC are missing, because I did not have its networks, so the leaderboard shows it as not rated yet, with 288 chases to go. The programs of 23 of the chases crashed on the computer cluster; only these were played again. Against the eight opponents that both have met, on the same starts:
+
+| 2,304 chases each | `wct_platforms_getup` | `wct_platforms_sprint` |
+|---|---|---|
+| mean time as the chaser (shorter is better) | 11.2 s | 10.9 s |
+| mean time as the evader (longer is better) | 14.2 s | 14.0 s |
+| chases that it lost by a fall or by leaving the arena | 6 | 13 |
+
+The gain per chase is 0.1 s with a standard error of 0.15 s over the 16 starts, so the two are level.
 
 **Ground that goes up and down** (`humanoid/ground.py`, 24 trials each). Here it is worse than `wct_platforms_getup` in one respect, which counts in towns: ledges.
 
@@ -177,7 +185,7 @@ The limits for the final test were written down before it began: a fast run of a
 1 % of the runs; at least 33 proven sides with a median below 5 s; and no more falls in games. It met all of them. The older crossing test shows a small loss all the same, 1.4 points or 2.3 standard errors: above the first bound and below the second.
 The ledges had no limit there.
 
-**It is the fifth final test of this work.** Earlier versions had final tests of their own, each on new seeds and with limits set down before. Run S passed. A mean of snapshots broke one limit, for stepping over the boundary line in version 1 of the game; a later mean broke one for falls in version 1 under a driver that used the fast run. Since then the games of version 2, which is what is played now, take the place of both.
+**It is the fifth final test of this work.** Earlier versions had final tests of their own, each on new seeds and with limits set down before. The first (run S) passed. A mean of snapshots broke one limit, for stepping over the boundary line in version 1 of the game; a later mean broke one for falls in version 1 under a driver that used the fast run. Since then the games of version 2, which is what is played now, take the place of both.
 The version before this one (run F in the training notes) failed the fourth: with nothing in the way it leapt after some 2.6 s of running, ran at 2.09 m/s where `wct_platforms_getup` runs at 2.20, fell in 5 of 100 runs with small pushes
 and turned 11 degrees in the fast run. The limits stayed as they were, a limit for leaps from nothing was added, and training went on with the plain runs.
 
