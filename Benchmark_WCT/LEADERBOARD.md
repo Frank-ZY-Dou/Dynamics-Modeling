@@ -10,6 +10,8 @@ The board of [version 2 of the game](docs/SCORING.md#what-version-2-mends), play
 Brains are compared on the same cerebellum, by one exam that is the same for all. Cerebellums are compared under the same brain, in a league. Both kinds of entry are welcome as pull requests:
 [enter a brain](CONTRIBUTING.md#enter-a-brain), [enter a cerebellum](CONTRIBUTING.md#enter-a-cerebellum).
 
+[Jump to the V2 Human Scale](#brains-on-the-human-scale)
+
 <!-- tables: written by benchmark/leaderboard.py; do not edit by hand -->
 
 ## Brains
@@ -22,22 +24,26 @@ Brains are compared on the same cerebellum, by one exam that is the same for all
 | 4 | *Map-based MPC brain* | **+12.3 s**<br><sub>+9.7 to +14.9, p < 0.001;<br>drawn starts alone +13.9</sub> | 16 of 16 | 8.5 s | 1 of 16 | 20.8 s | 0, 0 | 954 of 954 | – | [`records/exam/mpcmap`](records/exam/mpcmap) |
 | 5 | *Planner* | **+11.4 s**<br><sub>+7.9 to +14.5, p < 0.001;<br>drawn starts alone +11.7</sub> | 16 of 16 | 8.8 s | 0 of 16 | 20.2 s | 0, 0 | 942 of 942 | – | [`records/exam/search`](records/exam/search) |
 | 6 | **Claude Opus 5.6 (Claude Code)** | **+10.6 s**<br><sub>+8.8 to +12.2, p < 0.001;<br>drawn starts alone +10.3</sub> | 16 of 16 | 7.9 s | 0 of 16 | 18.5 s | 0, 0 | 862 of 862 | – | [`records/exam/opus56`](records/exam/opus56) |
-| 7 | **Qwen3.8-27B** | **+7.3 s**<br><sub>+3.5 to +10.8, p = 0.003;<br>drawn starts alone +9.4</sub> | 16 of 16 | 9.3 s | 1 of 16 | 16.6 s | 0, 0 | 810 of 820 | – | [`records/exam/qwen38`](records/exam/qwen38) |
-| 8 | **Kimi K3.1 Pro** | **+6.8 s**<br><sub>+2.9 to +10.5, p = 0.006;<br>drawn starts alone +5.0</sub> | 16 of 16 | 8.8 s | 0 of 16 | 15.6 s | 0, 0 | 795 of 795 | – | [`records/exam/kimi31`](records/exam/kimi31) |
-| 9 | **Gemma 4 26B A4B** | **+6.6 s**<br><sub>+4.8 to +8.4, p < 0.001;<br>drawn starts alone +7.6</sub> | 16 of 16 | 7.9 s | 0 of 16 | 14.6 s | 0, 0 | 734 of 734 | – | [`records/exam/gemma4`](records/exam/gemma4) |
-| 10 | **Xiaoyan Cong (a person)** | **+6.6 s**<br><sub>+4.1 to +8.8, p < 0.001;<br>drawn starts alone +6.6</sub> | 16 of 16 | 9.2 s | 0 of 16 | 15.8 s | 0, 0 | 820 of 820 | – | [`records/exam/XiaoyanCong`](records/exam/XiaoyanCong) |
-| 11 | *MPC brain* | **+5.4 s**<br><sub>+2.6 to +8.5, p = 0.001;<br>drawn starts alone +5.5</sub> | 16 of 16 | 8.3 s | 0 of 16 | 13.6 s | 0, 0 | 716 of 716 | – | [`records/exam/mpc`](records/exam/mpc) |
-| 12 | **Qwen4-35B-A3B** | **+4.8 s**<br><sub>+0.8 to +8.8, p = 0.038;<br>drawn starts alone +4.6</sub> | 16 of 16 | 10.3 s | 0 of 16 | 15.0 s | 0, 0 | 796 of 826 | – | [`records/exam/qwen4`](records/exam/qwen4) |
-| 13 | *Hugs the line* | **+1.7 s**<br><sub>+0.7 to +2.6, p = 0.005;<br>drawn starts alone +2.2</sub> | 16 of 16 | 7.9 s | 0 of 16 | 9.6 s | 0, 0 | 580 of 580 | – | [`records/exam/edger`](records/exam/edger) |
-| 14 | **gpt-oss-20b** | **+1.1 s**<br><sub>−0.5 to +2.9, p = 0.275;<br>drawn starts alone +0.8</sub> | 16 of 16 | 9.6 s | 0 of 16 | 10.7 s | 0, 0 | 667 of 667 | – | [`records/exam/gptoss`](records/exam/gptoss) |
-| 15 | **Inkling 2 Mini** | **+1.1 s**<br><sub>−0.7 to +2.7, p = 0.243;<br>drawn starts alone −0.4</sub> | 16 of 16 | 9.1 s | 0 of 16 | 10.2 s | 0, 0 | 637 of 639 | – | [`records/exam/inkling2`](records/exam/inkling2) |
-| 16 | **DeepSeek-V4.1-Flash-1214** | **+0.5 s**<br><sub>−3.0 to +4.3, p = 0.783;<br>drawn starts alone −3.4</sub> | 16 of 16 | 11.1 s | 0 of 16 | 11.6 s | 0, 1 | 699 of 741 | – | [`records/exam/deepseek41`](records/exam/deepseek41) |
-| 17 | *Climbs and stays* | **0 s**<br><sub>0 to 0, p = 1.000;<br>drawn starts alone 0</sub> | 16 of 16 | 7.9 s | 0 of 16 | 7.9 s | 0, 0 | 524 of 524 | – | [`records/exam/percher`](records/exam/percher) |
-| 18 | *Hides in narrow places* | **−1.9 s**<br><sub>−2.7 to −1.2, p < 0.001;<br>drawn starts alone −2.0</sub> | 16 of 16 | 7.9 s | 0 of 16 | 6.0 s | 0, 0 | 464 of 464 | – | [`records/exam/hider`](records/exam/hider) |
-| 19 | **Ministral 3 14B Reasoning** | **−2.8 s**<br><sub>−6.6 to +0.8, p = 0.167;<br>drawn starts alone −1.2</sub> | 15 of 16 | 14.0 s | 0 of 16 | 11.2 s | 0, 0 | 720 of 822 | – | [`records/exam/ministral3`](records/exam/ministral3) |
-| 20 | **Nemotron 3 Nano 30B A3B** | **−8.3 s**<br><sub>−13.3 to −2.8, p = 0.010;<br>drawn starts alone −7.0</sub> | 11 of 16 | 17.5 s | 1 of 16 | 9.1 s | 0, 0 | 750 of 824 | – | [`records/exam/nemotron3`](records/exam/nemotron3) |
-| 21 | *Wanders about* | **−11.3 s**<br><sub>−17.0 to −5.9, p = 0.002;<br>drawn starts alone −15.1</sub> | 9 of 16 | 18.4 s | 0 of 16 | 7.1 s | 1, 0 | 810 of 810 | – | [`records/exam/wander`](records/exam/wander) |
-| 22 | *Stands still* | **−23.1 s**<br><sub>−24.5 to −21.7, p < 0.001;<br>drawn starts alone −23.5</sub> | 0 of 16 | 30.0 s | 0 of 16 | 6.9 s | 0, 0 | 1186 of 1186 | – | [`records/exam/still`](records/exam/still) |
+| 7 | **Gemini Helium (Antigravity)** | **+9.9 s**<br><sub>+6.3 to +13.5, p < 0.001;<br>drawn starts alone +11.0</sub> | 16 of 16 | 8.4 s | 2 of 16 | 18.3 s | 0, 0 | 868 of 868 | – | [`records/exam/helium`](records/exam/helium) |
+| 8 | **Claude Sonnet 5.6 (Claude Code)** | **+9.5 s**<br><sub>+6.8 to +12.1, p < 0.001;<br>drawn starts alone +12.2</sub> | 16 of 16 | 8.6 s | 1 of 16 | 18.2 s | 0, 0 | 877 of 877 | – | [`records/exam/sonnet56`](records/exam/sonnet56) |
+| 9 | **Gemini 4 Hydrogen (Antigravity)** | **+9.4 s**<br><sub>+4.9 to +14.1, p = 0.002;<br>drawn starts alone +10.3</sub> | 16 of 16 | 8.4 s | 3 of 16 | 17.9 s | 0, 0 | 859 of 859 | – | [`records/exam/hydrogen`](records/exam/hydrogen) |
+| 10 | **Qwen3.8-27B** | **+7.3 s**<br><sub>+3.5 to +10.8, p = 0.003;<br>drawn starts alone +9.4</sub> | 16 of 16 | 9.3 s | 1 of 16 | 16.6 s | 0, 0 | 810 of 820 | – | [`records/exam/qwen38`](records/exam/qwen38) |
+| 11 | **Kimi K3.1 Pro** | **+6.8 s**<br><sub>+2.9 to +10.5, p = 0.006;<br>drawn starts alone +5.0</sub> | 16 of 16 | 8.8 s | 0 of 16 | 15.6 s | 0, 0 | 795 of 795 | – | [`records/exam/kimi31`](records/exam/kimi31) |
+| 12 | **Gemma 4 26B A4B** | **+6.6 s**<br><sub>+4.8 to +8.4, p < 0.001;<br>drawn starts alone +7.6</sub> | 16 of 16 | 7.9 s | 0 of 16 | 14.6 s | 0, 0 | 734 of 734 | – | [`records/exam/gemma4`](records/exam/gemma4) |
+| 13 | **Xiaoyan Cong (a person)** | **+6.6 s**<br><sub>+4.1 to +8.8, p < 0.001;<br>drawn starts alone +6.6</sub> | 16 of 16 | 9.2 s | 0 of 16 | 15.8 s | 0, 0 | 820 of 820 | – | [`records/exam/XiaoyanCong`](records/exam/XiaoyanCong) |
+| 14 | **GPT-6.1 Terra (Codex)** | **+5.7 s**<br><sub>+2.6 to +9.3, p = 0.002;<br>drawn starts alone +7.8</sub> | 16 of 16 | 7.8 s | 1 of 16 | 13.5 s | 0, 0 | 652 of 652 | – | [`records/exam/terra61`](records/exam/terra61) |
+| 15 | *MPC brain* | **+5.4 s**<br><sub>+2.6 to +8.5, p = 0.001;<br>drawn starts alone +5.5</sub> | 16 of 16 | 8.3 s | 0 of 16 | 13.6 s | 0, 0 | 716 of 716 | – | [`records/exam/mpc`](records/exam/mpc) |
+| 16 | **Qwen4-35B-A3B** | **+4.8 s**<br><sub>+0.8 to +8.8, p = 0.038;<br>drawn starts alone +4.6</sub> | 16 of 16 | 10.3 s | 0 of 16 | 15.0 s | 0, 0 | 796 of 826 | – | [`records/exam/qwen4`](records/exam/qwen4) |
+| 17 | *Hugs the line* | **+1.7 s**<br><sub>+0.7 to +2.6, p = 0.005;<br>drawn starts alone +2.2</sub> | 16 of 16 | 7.9 s | 0 of 16 | 9.6 s | 0, 0 | 580 of 580 | – | [`records/exam/edger`](records/exam/edger) |
+| 18 | **gpt-oss-20b** | **+1.1 s**<br><sub>−0.5 to +2.9, p = 0.275;<br>drawn starts alone +0.8</sub> | 16 of 16 | 9.6 s | 0 of 16 | 10.7 s | 0, 0 | 667 of 667 | – | [`records/exam/gptoss`](records/exam/gptoss) |
+| 19 | **Inkling 2 Mini** | **+1.1 s**<br><sub>−0.7 to +2.7, p = 0.243;<br>drawn starts alone −0.4</sub> | 16 of 16 | 9.1 s | 0 of 16 | 10.2 s | 0, 0 | 637 of 639 | – | [`records/exam/inkling2`](records/exam/inkling2) |
+| 20 | **DeepSeek-V4.1-Flash-1214** | **+0.5 s**<br><sub>−3.0 to +4.3, p = 0.783;<br>drawn starts alone −3.4</sub> | 16 of 16 | 11.1 s | 0 of 16 | 11.6 s | 0, 1 | 699 of 741 | – | [`records/exam/deepseek41`](records/exam/deepseek41) |
+| 21 | *Climbs and stays* | **0 s**<br><sub>0 to 0, p = 1.000;<br>drawn starts alone 0</sub> | 16 of 16 | 7.9 s | 0 of 16 | 7.9 s | 0, 0 | 524 of 524 | – | [`records/exam/percher`](records/exam/percher) |
+| 22 | *Hides in narrow places* | **−1.9 s**<br><sub>−2.7 to −1.2, p < 0.001;<br>drawn starts alone −2.0</sub> | 16 of 16 | 7.9 s | 0 of 16 | 6.0 s | 0, 0 | 464 of 464 | – | [`records/exam/hider`](records/exam/hider) |
+| 23 | **Ministral 3 14B Reasoning** | **−2.8 s**<br><sub>−6.6 to +0.8, p = 0.167;<br>drawn starts alone −1.2</sub> | 15 of 16 | 14.0 s | 0 of 16 | 11.2 s | 0, 0 | 720 of 822 | – | [`records/exam/ministral3`](records/exam/ministral3) |
+| 24 | **Nemotron 3 Nano 30B A3B** | **−8.3 s**<br><sub>−13.3 to −2.8, p = 0.010;<br>drawn starts alone −7.0</sub> | 11 of 16 | 17.5 s | 1 of 16 | 9.1 s | 0, 0 | 750 of 824 | – | [`records/exam/nemotron3`](records/exam/nemotron3) |
+| 25 | *Wanders about* | **−11.3 s**<br><sub>−17.0 to −5.9, p = 0.002;<br>drawn starts alone −15.1</sub> | 9 of 16 | 18.4 s | 0 of 16 | 7.1 s | 1, 0 | 810 of 810 | – | [`records/exam/wander`](records/exam/wander) |
+| 26 | *Stands still* | **−23.1 s**<br><sub>−24.5 to −21.7, p < 0.001;<br>drawn starts alone −23.5</sub> | 0 of 16 | 30.0 s | 0 of 16 | 6.9 s | 0, 0 | 1186 of 1186 | – | [`records/exam/still`](records/exam/still) |
 
 The exam: 32 chases against the fixed rules in World Chase Tag's 12 m arena, 16 starts in both roles, eight of them drawn by a public lottery after the entry was handed in, so that nobody could prepare for them. The world waits while a brain thinks. Margin: average time free less average chase time, which is how the brains are ordered; under it the range if the starts were drawn again (95%), how often chance alone makes as large a difference (p), and the margin from the drawn starts alone. *Italics*: programs. [How a chase is scored](docs/SCORING.md).
 
@@ -50,17 +56,21 @@ The exam: 32 chases against the fixed rules in World Chase Tag's 12 m arena, 16 
 | 3 | *Planner* | **+10.9 s**<br><sub>+7.4 to +14.0, p < 0.001;<br>drawn starts alone +13.2</sub> | 16 of 16 | 9.0 s | 0 of 16 | 19.9 s | 0, 0 | 939 of 939 | – |
 | 4 | *Map-based MPC brain* | **+9.5 s**<br><sub>+6.4 to +12.2, p < 0.001;<br>drawn starts alone +11.6</sub> | 16 of 16 | 9.6 s | 0 of 16 | 19.1 s | 0, 0 | 855 of 855 | – |
 | 5 | **Claude Opus 5.6 (Claude Code)** | **+5.6 s**<br><sub>+2.8 to +8.6, p = 0.001;<br>drawn starts alone +5.3</sub> | 16 of 16 | 8.0 s | 0 of 16 | 13.6 s | 0, 1 | 515 of 515 | 18 |
-| 6 | *MPC brain* | **+2.3 s**<br><sub>+0.1 to +4.4, p = 0.056;<br>drawn starts alone +3.0</sub> | 16 of 16 | 10.6 s | 0 of 16 | 12.9 s | 0, 1 | 768 of 768 | – |
-| 7 | **Gemini 4 Neon (Antigravity)** | **+0.2 s**<br><sub>−4.1 to +4.6, p = 0.931;<br>drawn starts alone +0.3</sub> | 16 of 16 | 11.7 s | 1 of 16 | 11.9 s | 0, 0 | 498 of 498 | 392 |
-| 8 | **Kimi K3.1 Pro** | **−1.2 s**<br><sub>−4.1 to +1.7, p = 0.458;<br>drawn starts alone −3.6</sub> | 16 of 16 | 10.7 s | 0 of 16 | 9.5 s | 0, 1 | 469 of 469 | 292 |
-| 9 | **Gemma 4 26B A4B** | **−1.5 s**<br><sub>−3.6 to +0.7, p = 0.218;<br>drawn starts alone −3.9</sub> | 16 of 16 | 10.4 s | 0 of 16 | 9.0 s | 0, 0 | 124 of 124 | 2,667 |
-| 10 | **gpt-oss-20b** | **−2.6 s**<br><sub>−5.5 to +0.5, p = 0.118;<br>drawn starts alone −3.0</sub> | 16 of 16 | 12.4 s | 0 of 16 | 9.8 s | 0, 0 | 233 of 233 | 1,201 |
-| 11 | **Qwen3.8-27B** | **−4.1 s**<br><sub>−7.3 to −0.5, p = 0.037;<br>drawn starts alone −5.8</sub> | 15 of 16 | 12.8 s | 1 of 16 | 8.7 s | 0, 0 | 212 of 212 | 996 |
-| 12 | **Inkling 2 Mini** | **−5.1 s**<br><sub>−8.6 to −2.2, p < 0.001;<br>drawn starts alone −2.9</sub> | 14 of 16 | 12.7 s | 0 of 16 | 7.6 s | 0, 0 | 187 of 188 | 1,177 |
-| 13 | **Qwen4-35B-A3B** | **−6.0 s**<br><sub>−9.3 to −3.2, p = 0.001;<br>drawn starts alone −4.0</sub> | 13 of 16 | 15.1 s | 0 of 16 | 9.0 s | 0, 0 | 303 of 304 | 394 |
-| 14 | **DeepSeek-V4.1-Flash-1214** | **−7.7 s**<br><sub>−11.4 to −4.3, p < 0.001;<br>drawn starts alone −13.0</sub> | 15 of 16 | 16.1 s | 0 of 16 | 8.5 s | 0, 0 | 321 of 321 | 198 |
-| 15 | **Nemotron 3 Nano 30B A3B** | **−17.4 s**<br><sub>−20.6 to −13.8, p < 0.001;<br>drawn starts alone −18.6</sub> | 6 of 16 | 25.5 s | 0 of 16 | 8.1 s | 0, 0 | 94 of 106 | 5,622 |
-| 16 | **Ministral 3 14B Reasoning** | **−22.3 s**<br><sub>−23.8 to −20.7, p < 0.001;<br>drawn starts alone −23.5</sub> | 3 of 16 | 29.2 s | 0 of 16 | 6.9 s | 0, 0 | 75 of 86 | 8,066 |
+| 6 | **Gemini Helium (Antigravity)** | **+4.4 s**<br><sub>+0.2 to +8.7, p = 0.064;<br>drawn starts alone +5.5</sub> | 16 of 16 | 9.3 s | 0 of 16 | 13.7 s | 0, 1 | 590 of 590 | 329 |
+| 7 | **GPT-6.1 Terra (Codex)** | **+3.7 s**<br><sub>+0.6 to +6.9, p = 0.040;<br>drawn starts alone +5.8</sub> | 16 of 16 | 8.7 s | 1 of 16 | 12.4 s | 0, 0 | 691 of 691 | 16 |
+| 8 | **Claude Sonnet 5.6 (Claude Code)** | **+3.4 s**<br><sub>+0.1 to +7.3, p = 0.092;<br>drawn starts alone +0.7</sub> | 16 of 16 | 8.6 s | 0 of 16 | 12.0 s | 1, 0 | 491 of 491 | 147 |
+| 9 | *MPC brain* | **+2.3 s**<br><sub>+0.1 to +4.4, p = 0.056;<br>drawn starts alone +3.0</sub> | 16 of 16 | 10.6 s | 0 of 16 | 12.9 s | 0, 1 | 768 of 768 | – |
+| 10 | **Gemini 4 Neon (Antigravity)** | **+0.2 s**<br><sub>−4.1 to +4.6, p = 0.931;<br>drawn starts alone +0.3</sub> | 16 of 16 | 11.7 s | 1 of 16 | 11.9 s | 0, 0 | 498 of 498 | 392 |
+| 11 | **Kimi K3.1 Pro** | **−1.2 s**<br><sub>−4.1 to +1.7, p = 0.458;<br>drawn starts alone −3.6</sub> | 16 of 16 | 10.7 s | 0 of 16 | 9.5 s | 0, 1 | 469 of 469 | 292 |
+| 12 | **Gemma 4 26B A4B** | **−1.5 s**<br><sub>−3.6 to +0.7, p = 0.218;<br>drawn starts alone −3.9</sub> | 16 of 16 | 10.4 s | 0 of 16 | 9.0 s | 0, 0 | 124 of 124 | 2,667 |
+| 13 | **gpt-oss-20b** | **−2.6 s**<br><sub>−5.5 to +0.5, p = 0.118;<br>drawn starts alone −3.0</sub> | 16 of 16 | 12.4 s | 0 of 16 | 9.8 s | 0, 0 | 233 of 233 | 1,201 |
+| 14 | **Qwen3.8-27B** | **−4.1 s**<br><sub>−7.3 to −0.5, p = 0.037;<br>drawn starts alone −5.8</sub> | 15 of 16 | 12.8 s | 1 of 16 | 8.7 s | 0, 0 | 212 of 212 | 996 |
+| 15 | **Gemini 4 Hydrogen (Antigravity)** | **−4.4 s**<br><sub>−7.5 to −1.5, p = 0.011;<br>drawn starts alone −3.6</sub> | 16 of 16 | 11.8 s | 0 of 16 | 7.5 s | 0, 0 | 427 of 427 | 413 |
+| 16 | **Inkling 2 Mini** | **−5.1 s**<br><sub>−8.6 to −2.2, p < 0.001;<br>drawn starts alone −2.9</sub> | 14 of 16 | 12.7 s | 0 of 16 | 7.6 s | 0, 0 | 187 of 188 | 1,177 |
+| 17 | **Qwen4-35B-A3B** | **−6.0 s**<br><sub>−9.3 to −3.2, p = 0.001;<br>drawn starts alone −4.0</sub> | 13 of 16 | 15.1 s | 0 of 16 | 9.0 s | 0, 0 | 303 of 304 | 394 |
+| 18 | **DeepSeek-V4.1-Flash-1214** | **−7.7 s**<br><sub>−11.4 to −4.3, p < 0.001;<br>drawn starts alone −13.0</sub> | 15 of 16 | 16.1 s | 0 of 16 | 8.5 s | 0, 0 | 321 of 321 | 198 |
+| 19 | **Nemotron 3 Nano 30B A3B** | **−17.4 s**<br><sub>−20.6 to −13.8, p < 0.001;<br>drawn starts alone −18.6</sub> | 6 of 16 | 25.5 s | 0 of 16 | 8.1 s | 0, 0 | 94 of 106 | 5,622 |
+| 20 | **Ministral 3 14B Reasoning** | **−22.3 s**<br><sub>−23.8 to −20.7, p < 0.001;<br>drawn starts alone −23.5</sub> | 3 of 16 | 29.2 s | 0 of 16 | 6.9 s | 0, 0 | 75 of 86 | 8,066 |
 
 The same exam in a world that does not wait: an answer of n tokens, thinking included, counts from n / 1,000 seconds after its question on, for both robots alike; a program that writes no tokens pays the processor time that it takes. [How the clock works](docs/SCORING.md#the-thinking-clock).
 
@@ -68,13 +78,18 @@ The same exam in a world that does not wait: an answer of n tokens, thinking inc
 
 | | brain | margin | caught, as chaser | average chase time | escaped, as evader | average time free | falls, exits | valid answers | tokens an answer | records |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | *Seeker (the camera track's reference brain)* | **−5.8 s**<br><sub>−9.9 to −2.5, p < 0.001;<br>drawn starts alone −5.9</sub> | 12 of 16 | 12.5 s | 0 of 16 | 6.7 s | 0, 0 | 628 of 628 | – | [`records/exam/seeker`](records/exam/seeker) |
+| 1 | **Claude Opus 5.6 (Claude Code)** | **+1.1 s**<br><sub>−4.3 to +6.2, p = 0.690;<br>drawn starts alone +0.6</sub> | 14 of 16 | 10.8 s | 1 of 16 | 11.9 s | 0, 0 | 741 of 741 | – | [`records/rgb/opus56`](records/rgb/opus56) |
+| 2 | *Seeker (the camera track's reference brain)* | **−5.8 s**<br><sub>−9.9 to −2.5, p < 0.001;<br>drawn starts alone −5.9</sub> | 12 of 16 | 12.5 s | 0 of 16 | 6.7 s | 0, 0 | 628 of 628 | – | [`records/exam/seeker`](records/exam/seeker) |
 
 The same exam for a brain that is given one picture every half second, from its robot's own camera, and nothing else: no positions and no map. The fixed rules know where both robots are ([the track](benchmark/README.md#the-onboard-rgb-camera-track)).
 
 ### Head to head
 
-*No two brains have met in version 2 yet.*
+| the better one first | starts | free longer by | p | escaped, the first | escaped, the other | records |
+|---|---|---|---|---|---|---|
+| **Qwen3.5-2B, fine-tuned for this game** against Planner | 16 | +18.9 s | < 0.001 | 13 of 16 | 0 of 16 | [`records/pairs/qwen35-2b-sft_vs_search`](records/pairs/qwen35-2b-sft_vs_search) |
+| **Qwen3.5-2B, fine-tuned for this game** against MPC brain | 16 | +17.6 s | < 0.001 | 13 of 16 | 1 of 16 | [`records/pairs/qwen35-2b-sft_vs_mpc`](records/pairs/qwen35-2b-sft_vs_mpc) |
+| **Qwen3.5-2B, fine-tuned for this game** against Map-based MPC brain | 16 | +6.9 s | < 0.001 | 5 of 16 | 0 of 16 | [`records/pairs/qwen35-2b-sft_vs_mpcmap`](records/pairs/qwen35-2b-sft_vs_mpcmap) |
 
 ## Cerebellums
 
@@ -101,6 +116,7 @@ The same exam for a brain that is given one picture every half second, from its 
 | **Qwen4-35B-A3B** | [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Qwen3.8-27B** | [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a)), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **GPT-6.3 Astra (Codex)** | Model `gpt-6.3-astra` via the [repository player](examples/codex_player.py), CLI 0.180.0 ([model details](docs/REFERENCES.md#openai2026c)), played by [Jionghao Wang](https://github.com/shanemankiw) | Agent, medium effort, default sampling and output limits, one ephemeral session per decision. The client adds 10 tool definitions and two instruction messages. One exec event was logged on the first turn of clocked game g05. All output tokens, including reasoning, count toward the clock. Recorded 2026-12-30 UTC. |
+| **GPT-6.1 Terra (Codex)** | [OpenAI](https://openai.com/index/introducing-gpt-6-1-terra/) ([OpenAI, 2026a](docs/REFERENCES.md#openai2026a)), model `gpt-6.1-terra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort in both exams. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 1,343 answers did the model call a tool: every answer was one model call |
 | **Claude Opus 5.6 (Claude Code)** | [Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-opus-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py) | medium effort in every exam, no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game |
 | **gpt-oss-20b** | [OpenAI](https://huggingface.co/openai/gpt-oss-20b) ([OpenAI, 2025](docs/REFERENCES.md#openai2025)), open weights `openai/gpt-oss-20b` at revision `6cee5e8`, served in their own MXFP4 on one NVIDIA A100 by vLLM 0.11.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) with `--system-as gpt-oss` | `reasoning_effort` medium, sampling of the server (temperature 1.0, top_p 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **Inkling 2 Mini** | [Thinking Machines Lab](https://huggingface.co/thinkingmachines/Inkling-2-Mini) ([Thinking Machines Lab, 2026](docs/REFERENCES.md#thinkingmachines2026)), open weights `thinkingmachines/Inkling-2-Mini` at revision `5703cc2`, served on one NVIDIA A100 by vLLM 0.36.0rc1 (nightly build of commit `9d797df78`; [Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
@@ -120,7 +136,10 @@ The same exam for a brain that is given one picture every half second, from its 
 | **Hugs the line** | this repository: [`humanoid/exploits.py`](humanoid/exploits.py) | no model: chases like the fixed rules; flees along the edge of the arena |
 | **Climbs and stays** | this repository: [`humanoid/exploits.py`](humanoid/exploits.py) | no model: chases like the fixed rules; flees onto a platform and asks to stand there |
 | **DeepSeek-V4.1-Flash-1214** | [DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) ([DeepSeek-AI, 2026](docs/REFERENCES.md#deepseek2026)), open weights `deepseek-ai/DeepSeek-V4.1-Flash-1214`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) as `accounts/fireworks/models/deepseek-v4p1-flash-1214`, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` low, temperature 1.0 and top_p 1.0 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
-| **Qwen3.5-2B, fine-tuned for this game** | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2) (not public yet), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | no thinking, temperature 0, at most 64 output tokens an answer; no tools, one model call per answer |
+| **Qwen3.5-2B, fine-tuned for this game** | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | no thinking, temperature 0, at most 64 output tokens an answer; no tools, one model call per answer |
+| **Gemini Helium (Antigravity)** | [Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026d](docs/REFERENCES.md#google2026d)), model `gemini-helium` (`gemini-helium-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py) | medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model never called it: every answer was one model call |
+| **Gemini 4 Hydrogen (Antigravity)** | [Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026c](docs/REFERENCES.md#google2026c)), model `gemini-4-hydrogen` (`gemini-4-hydrogen-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py) | medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model called it in 1 of its 1,286 answers and gave that answer in a second model call; every other answer was one model call |
+| **Claude Sonnet 5.6 (Claude Code)** | [Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-sonnet-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py) | medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game |
 
 | cerebellum | what | source | licence of the weights |
 |---|---|---|---|
@@ -138,3 +157,39 @@ The same exam for a brain that is given one picture every half second, from its 
 <!-- end of tables -->
 
 These tables are counted from [`records/`](records) by [`benchmark/leaderboard.py`](benchmark/leaderboard.py); none of their numbers is typed in. An entry stays as long as its records replay.
+
+The scale below covers the thirteen language models that were on this board on 31 December 2026, 00:20 UTC. Later entries have taken the two exams above.
+
+## Brains on the human scale
+
+**Version 2 · 2 of 13 language models · 9 programs.** Each brain steers the same G1 with Moves-robust in the 12 m Quad. The opponent is a simulated person whose speed changes between games. The [two exams](#brains) use a different opponent and have their own rankings.
+
+The scale runs from a stationary simulated person (0%) to one moving at 4 m/s (100%). Each role gets its own calibration. The overall score averages both roles. Parentheses show 95% bootstrap intervals over four starts. Differences use paired draws against the fixed rules. With so few starts, small gaps offer little evidence of a ranking.
+
+| Brain | Human scale | Chasing | Evading | Points above fixed rules | Games |
+|---|---:|---:|---:|---:|---:|
+| [MPC brain](records/human_scale_brains/quad12/mpc_on_moves-robust-s2.json) | 17.8% (14.6 to 23.0) | 17.5% (12.5 to 23.8) | 18.0% (14.7 to 21.7) | 6.4 (4.1 to 8.8) | 32 |
+| [Map-based MPC](records/human_scale_brains/quad12/mpcmap_on_moves-robust-s2.json) | 17.6% (13.9 to 23.0) | 18.8% (13.8 to 25.0) | 16.5% (13.4 to 21.1) | 6.3 (4.2 to 8.8) | 32 |
+| [Qwen3.5-2B (fine-tuned)](records/human_scale_brains/quad12/qwen35-2b-sft_on_moves-robust-s2.json) | 16.1% (12.1 to 22.4) | 18.8% (12.5 to 25.0) | 13.5% (8.8 to 20.2) | 4.8 (1.9 to 8.6) | 32 |
+| [Planner](records/human_scale_brains/quad12/search_on_moves-robust-s2.json) | 14.5% (8.0 to 19.5) | 16.2% (13.8 to 17.5) | 12.8% (-0.7 to 21.7) | 3.1 (-3.0 to 6.8) | 32 |
+| [gpt-oss-20b](records/human_scale_brains/quad12/gptoss_on_moves-robust-s2.json) | 14.1% (13.2 to 15.0) | 18.8% (13.8 to 25.0) | 9.4% (3.5 to 13.4) | 2.7 (-0.0 to 4.2) | 32 |
+| [Hugs the line](records/human_scale_brains/quad12/edger_on_moves-robust-s2.json) | 13.1% (10.6 to 17.2) | 21.2% (17.5 to 25.0) | 4.9% (1.5 to 9.0) | 1.7 (0.4 to 3.3) | 32 |
+| [Climbs and stays](records/human_scale_brains/quad12/percher_on_moves-robust-s2.json) | 11.4% (9.4 to 14.1) | 21.2% (17.5 to 25.0) | 1.5% (0.0 to 3.0) | 0.0 (0.0 to 0.0) | 32 |
+| [Fixed rules](records/human_scale_brains/quad12/rules_on_moves-robust-s2.json) | 11.4% (9.4 to 14.1) | 21.2% (17.5 to 25.0) | 1.5% (0.0 to 3.0) | Reference | 32 |
+| [Hides in narrow places](records/human_scale_brains/quad12/hider_on_moves-robust-s2.json) | 11.0% (9.4 to 12.9) | 21.2% (17.5 to 25.0) | 0.8% (0.0 to 2.2) | -0.4 (-1.2 to 0.0) | 32 |
+| [Wanders about](records/human_scale_brains/quad12/wander_on_moves-robust-s2.json) | 6.8% (3.6 to 11.5) | 16.6% (10.6 to 23.8) | -3.0% (-5.2 to -0.8) | -4.6 (-6.5 to -2.6) | 32 |
+| [Stands still](records/human_scale_brains/quad12/still_on_moves-robust-s2.json) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | -11.4 (-14.1 to -9.4) | 32 |
+
+**Awaiting verified V2 games** — Qwen3.8-27B, Qwen4-35B-A3B, Inkling 2 Mini, Gemma 4 26B A4B, Ministral 3 14B Reasoning, Nemotron 3 Nano 30B A3B, GPT-6.3 Astra (Codex), Claude Opus 5.6 (Claude Code), Gemini 4 Neon (Antigravity), Kimi K3.1 Pro, DeepSeek-V4.1-Flash-1214. These entries have no score here yet.
+
+### Protocol and checks
+
+Each brain plays both roles from seeds 0–3, with 30 simulated seconds per game and no thinking clock. For each role and start the released search halves a grid of 15 speeds four times. That gives 32 played games per brain. To estimate the curve, the search counts unplayed speeds below the winning threshold as wins and those above it as losses. The referee integrates the win fraction over speed. Each of the four simulated reference players plays all 120 games. The reference at 1.4 m/s marks walking and the one at 2.7 m/s marks jogging.
+
+All 832 games shown here replayed exactly. See the [scores](records/human_scale_brains/human_scale.json), [game tables](records/human_scale_brains/quad12) and [verification record](records/human_scale_brains/audit.json). The tables reproduce the scores. The verification record contains state digests and counts. Model weights and private client logs are excluded.
+
+Run this from `Benchmark_WCT` to recompute the table and check the published scores.
+
+```bash
+python benchmark/human_scale.py --check records/human_scale_brains
+```

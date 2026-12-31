@@ -4,6 +4,7 @@
 |---|---|---|
 | `exam/<BRAIN>/` | the exam of a brain in a world that waits, `play.py --exam BRAIN` | 32 |
 | `clock1000/<BRAIN>/` | the exam on [the thinking clock](../docs/SCORING.md#the-thinking-clock), 1,000 tokens a second | 32 |
+| `rgb/<BRAIN>/` | the exam in [the onboard camera track](../benchmark/README.md#the-onboard-rgb-camera-track), of a brain that took the exam above, too; the Seeker's is in `exam/seeker/` | 32 |
 | `pairs/<A>_vs_<B>/` | two brains against each other | 16 or more |
 | `league/<ARENA>.json` | the league of the cerebellums, `benchmark/league.py`: outcomes only, one line a game; every game can be played again | 1,152 an arena |
 

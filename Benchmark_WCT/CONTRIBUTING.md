@@ -33,14 +33,14 @@ home. The games need no GPU. Every entry is played again here, game by game, and
 
 ### What is missing most
 
-As of 30 December 2026. If you take one of these, [say so first](#before-you-start).
+As of 31 December 2026. If you take one of these, [say so first](#before-you-start).
 
 | | missing | where it stands |
 |---|---|---|
 | **brains** | more human players, more models and independent programs | [All entries and settings](LEADERBOARD.md#brains) include a person playing by hand, general-purpose models and a model fine-tuned for this game |
 | | a brain that leads on both boards | [Qwen3.5-2B, fine-tuned for this game](LEADERBOARD.md#brains) leads the fixed rules by 20.4 s in a world that waits and 20.8 s on the thinking clock |
 | | a brain that can catch faster across arenas | In nine arenas the largest gains in our [original study](docs/RESULTS.md#where-a-better-brain-pays) came from evasion. How quickly can a new brain catch an opponent? |
-| | the onboard camera | one program without a model so far |
+| | the onboard camera | one program without a model and one language model so far; neither is ahead of the fixed rules beyond chance |
 | **cerebellums** | one that crosses a platform in stride | those here take 8.4 to 8.5 s. Below five it would be the quicker way in 21 % of all moments ([why](docs/RESULTS.md#a-crossing-pays-only-if-it-is-quicker-than-the-way-round)) |
 | | one that uses its hands | none. An athlete grabs a tube and goes *through* the structure; the robots here go round it, on average 13.2 m on foot for 5.0 m in a straight line. The game gives you [a hand that is strong enough](#a-strong-hand): use it |
 | | one that uses what it sees of an opponent: cuts it off, reaches out for it | none: most that have a depth camera [hold back from the robot that they chase](docs/RESULTS.md#controllers-hold-back-from-the-robot-that-they-chase) unless it is blanked out, and [`wct_moves_opponent`](policies/wct_moves_opponent/MODEL_CARD.md) has learned only to look past it |
