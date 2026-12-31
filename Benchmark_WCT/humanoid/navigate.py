@@ -22,7 +22,7 @@ import numpy as np
 
 import svm
 from motion import AGES, AHEAD, COMMANDS, LAGS, SAVING, STEPS, TICK, WAYS, Motion, State, moved
-from terrain import FloorMap
+from terrain import ASKEW, RELIEF, STEP, FloorMap
 
 PACE = 2.0                       # metres per second that turn seconds into metres of running
 SURE = 0.75                      # least measured success of a move that is used
@@ -65,6 +65,10 @@ STAY_WITH = 0.04                 # metres by which another way to save itself mu
 AT_REST, SLIP = 0.2, 0.02        # metres per second: one that stands nearer to the line than it should may do what takes it no nearer than this many metres
 TURN_COST = 1.3                  # metres of way that a radian off the way at the end of the look ahead counts for
 SWITCH = 0.12                    # metres of way for which another command is not worth it
+ON_STAIRS, ACROSS = 1.5, 1.0     # metres of way that a radian of turning on a stair counts for, and heading across it for the time of the look ahead
+AT_ONCE = 6                      # ticks: what a command does on uneven ground in this time counts
+SWERVE, SHARP, UNEVEN = 2.0, 1.0, 1.5     # metres of way that a turn at a run costs on a stair, a sharp turn there or on other uneven ground, and a turn at a run on the latter
+HIGH, FALL_OFF = 0.35, 1.5       # metres that a robot which runs on raised ground keeps from the edge besides terrain.BRINK; what coming nearer costs
 FAR_STOP = 2.0                   # metres from its goal at which a robot may have to be told to stand
 
 
@@ -143,12 +147,46 @@ def doors_from(path, parts, sure=SURE):
     return out
 
 
+# ---- ledges of ground that goes up and down (terrain.Levels): climbed up and dropped off, straight, from a place before them
+CLIMB = {"up": 0.0, "down": 0.0}                                 # metres that a controller has not shown (motion.json, `ledges`): it stays off them; stairs and ramps are floor for all
+TAKES = {"up": ((0.45, 1.6), (0.60, 3.0), (0.80, 4.0)), "down": ((0.45, 0.8), (0.80, 1.4))}      # (height, seconds more than on the flat), measured by levels/caps.py
+LANE, SIDE, BEFORE_LEDGE, BEYOND_LEDGE, HESITATE = 0.5, 0.45, {"up": 0.9, "down": 0.6}, {"up": 0.6, "down": 0.7}, 0.5      # metres between two lanes over a ledge, from a lane to the ledge's end, from the start of a lane to the edge
+                                                                 # and from there to its end; seconds by which a ledge must be quicker than the way round
+IN_STRIDE = (0.22, 0.28)                                         # radians off the lane and metres beside it with which a robot goes over a ledge without stopping before it
+
+
+def ledge_doors(floor, climb=None):
+    """The doors over the ledges of a floor map: up and down, a lane every half metre, where there is level ground enough on both sides."""
+    out, climb = [], {**CLIMB, **(climb or {})}
+    for k, (axis, at, first, last, low, high, up) in enumerate(floor.ledges):
+        height = high - low
+        lanes = [0.5 * (first + last)] if last - first < 2 * SIDE + LANE else list(np.arange(first + SIDE, last - SIDE + 1e-9, (last - first - 2 * SIDE) / max(1, int((last - first - 2 * SIDE) / LANE))))
+        if last - first < 2 * SIDE - 0.05:
+            continue
+        for way in ("up", "down"):
+            if height > climb[way] + 0.01:
+                continue
+            sign = 1.0 if (way == "up") == up else -1.0
+            seconds = float(np.interp(height, *zip(*TAKES[way])))
+            for lane in lanes:
+                point = lambda off: (at + off * sign, lane) if axis == 0 else (lane, at + off * sign)                 # noqa: E731
+                before, beyond = (low, high) if way == "up" else (high, low)
+                level = all(abs(float(floor.levels.under(*point(o))) - h) < 0.03 for o, h in ((-BEFORE_LEDGE[way], before), (-0.4, before), (-0.2, before), (0.2, beyond), (0.4, beyond), (BEYOND_LEDGE[way], beyond)))
+                if level and floor.free[floor._cell(*point(-BEFORE_LEDGE[way]))] and floor.free[floor._cell(*point(BEYOND_LEDGE[way]))]:
+                    heading = (sign, 0.0) if axis == 0 else (0.0, sign)
+                    out.append(Door("over", f"ledge {k}", way, svm.RUN if way == "up" and height < 0.55 else svm.WALK, BEFORE_LEDGE[way], point(0.0), heading, point(BEYOND_LEDGE[way]), high, PACE * (seconds + 0.8 + HESITATE), seconds + 0.8))
+    return out
+
+
 class ArenaMap(FloorMap):
     """A floor map with doors.  Distances are metres of running; a door costs as much as running in its time."""
 
     def __init__(self, parts, doors=(), **options):
+        climb = options.pop("climb", None)
         super().__init__(parts, **options)
         self.parts = parts
+        if self.levels:
+            doors = [*doors, *ledge_doors(self, climb)]
         self.steps_down = [(low, high) for low, high in parts.values() if 0.2 < high[2] < 0.45 and high[2] - low[2] < 0.03
                            and min(high[:2] - low[:2]) > 0.6]                                  # the Starter Plate
         self.doors = [d for d in doors if d.move == "over" and self._usable(d)]
@@ -206,9 +244,16 @@ class ArenaMap(FloorMap):
             for di, dj, length in steps:
                 a, b = i + di, j + dj
                 if 0 <= a < size and 0 <= b < size and open_[a][b] and not (di and dj and not (open_[a][j] and open_[i][b])):
-                    ways.append((a * size + b, length * 0.5 * (toll[i][j] + toll[a][b])))
+                    ways.append((a * size + b, length * 0.5 * (toll[i][j] + toll[a][b]) * (self.askew(i, j, di, dj) if self.levels else 1.0)))
             out[i * size + j] = tuple(ways)
         return out
+
+    def askew(self, i, j, di, dj):
+        """How much more a step costs on a stair that it does not go straight up or down."""
+        if not self.steep[i, j]:
+            return 1.0
+        along = abs(di * float(self.slope[0, i, j]) + dj * float(self.slope[1, i, j])) / (math.sqrt(2.0) if di and dj else 1.0)
+        return 1.0 + ASKEW * (1.0 - min(along, 1.0))
 
     def _search(self, start, towards, shut):
         """Dijkstra's search over the steps and the doors."""
@@ -411,6 +456,13 @@ class Driver:
                 return self._stand()
         points, door = floor.way(cost, *here, shut=shut)
         if door is not None and math.dist(here, points[-1]) < 1.2:
+            d = floor.doors[door]
+            if d.platform not in floor.parts:                                # a ledge: without a stop, if the robot comes at it straight
+                (to_go, aside), off = d.lane(*here), math.atan2(d.heading[1], d.heading[0]) - yaw
+                if abs(math.atan2(math.sin(off), math.cos(off))) < IN_STRIDE[0] and abs(aside) < IN_STRIDE[1] and 0.35 < to_go < d.run_up + 0.5:
+                    self._note(step, "door", d.platform + " " + d.side)
+                    self.phase, self.door, self.until, self.marked, self.last = "cross", door, step + CROSS, False, d.gait
+                    return self.last
             self.phase, self.door, self.marked, self.ready, self.began = "line up", door, False, 0, step
             self._note(step, "door", floor.doors[door].platform + " " + floor.doors[door].side)
             return self._take_mark(step, here, yaw, speed) if self.spot_turns else self._line_up(step, here, yaw)
@@ -497,6 +549,17 @@ class Driver:
             price += TURN_COST * np.array([self._astray(cost, a[k], b[k], h[k], goal) for k in row])
             price += TICK * (AHEAD - 1 - good)                                   # time that it will need for another command; what stands behind a target does not matter
         price += np.where(good < 3, 3.0, 0.0)                                    # harm at once
+        if floor.levels:                                                         # a stair is taken straight, without turning on it
+            steep = floor.steep[i, j] & (np.arange(AHEAD) <= np.maximum(good, SOON)[:, None])
+            turning = np.abs(np.diff(heading, axis=1, prepend=yaw))
+            across = np.abs(np.cos(heading) * floor.slope[1][i, j] - np.sin(heading) * floor.slope[0][i, j])
+            price += ON_STAIRS * (turning * steep).sum(axis=1) + ACROSS * (across * steep).mean(axis=1)
+            turns, runs = np.array([c not in (svm.WALK, svm.RUN) for c in moving]), np.array([svm.RUN <= c < svm.ROLL for c in moving])
+            sharp = np.array([c in (svm.WALK + svm.LEFT_90, svm.WALK + svm.RIGHT_90, svm.RUN + svm.LEFT_90, svm.RUN + svm.RIGHT_90, SPOT_LEFT, SPOT_RIGHT) for c in moving])
+            soon, rough = steep[:, :AT_ONCE].any(axis=1), (floor.relief[i, j][:, :AT_ONCE] > RELIEF).any(axis=1)
+            price += SWERVE * (turns & runs & soon) + UNEVEN * (turns & runs & rough) + (SHARP * (sharp & (soon | rough)) if speed > 0.3 else 0.0)
+            brink = (floor.ground[i, j] > STEP) & (floor.gear[i, j] < HIGH) & (np.arange(AHEAD) <= np.maximum(good, SOON)[:, None])
+            price += FALL_OFF * (runs & brink.any(axis=1))
         if self.last in moving:
             price[moving.index(self.last)] -= SWITCH
         safe = self._safety(moving) >= min(0.0, self._safety([svm.STAND])[0] - SLIP if speed < AT_REST else 0.0)
@@ -597,7 +660,7 @@ class Driver:
         door = self.floor.doors[self.door]
         along = (x - door.edge[0]) * door.heading[0] + (y - door.edge[1]) * door.heading[1]
         length = math.dist(door.edge, door.end) - 0.2
-        self.above = self.above or over(self.floor.parts[door.platform], x, y, z)
+        self.above = self.above or (over(self.floor.parts[door.platform], x, y, z) if door.platform in self.floor.parts else along > 0.1)
         if along > length and z < 1.0 and upright > 0.75:
             self._note(step, *(("over", door.platform + " " + door.side) if self.above else ("missed", (round(x, 2), round(y, 2)))))
             self.phase, self.door, self.above = "floor", None, False

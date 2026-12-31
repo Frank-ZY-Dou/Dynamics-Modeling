@@ -66,7 +66,7 @@ class Table:
                 a, b = i + di, j + dj
                 if not (0 <= a < floor.size and 0 <= b < floor.size and floor.free[a, b]) or (di and dj and not (floor.free[a, j] and floor.free[i, b])):
                     continue
-                there = here + length * 0.5 * (toll[i, j] + toll[a, b])
+                there = here + length * 0.5 * (toll[i, j] + toll[a, b]) * (floor.askew(i, j, di, dj) if floor.levels else 1.0)
                 if there <= longest and there < cost.get((a, b), np.inf) - 1e-9:
                     cost[a, b] = there
                     heapq.heappush(queue, (there, (a, b)))
@@ -102,7 +102,7 @@ class Table:
 
 
 def table(floor, pace):
-    key = floor.free.tobytes(), floor.room.tobytes(), tuple(sorted(pace.items())), SPACING, STEP, TOUCH
+    key = floor.free.tobytes(), floor.room.tobytes(), tuple(sorted(pace.items())), SPACING, STEP, TOUCH, floor.ground.tobytes() if floor.levels else b""
     if key not in TABLES:
         TABLES[key] = Table(floor, pace)
     return TABLES[key]
@@ -163,13 +163,16 @@ class Searcher:
             path.append(at)
         # the farthest place of the line that the driver's own way leads to along the line, and not round the other side of a block
         cost, walked, goal, here = floor.reach(me["x"], me["y"]), 0.0, path[0], mine
+        on_stair = lambda place: bool(floor.levels) and bool(floor.steep[tuple(t.cells[place])])          # noqa: E731 - no goal: the line goes on past it
         for place in path:
             walked += float(np.hypot(*(t.points[place] - t.points[here])))
             here = place
             direct = float(cost[tuple(t.cells[place])])
-            if walked > AHEAD[self.role] + 0.4 or direct < 0.72 * walked - 0.3:
+            if walked > AHEAD[self.role] + 0.4 and not on_stair(goal) or direct < 0.72 * walked - 0.3:
                 break
             goal = place
+        if on_stair(goal):
+            goal = next((place for place in reversed(path[: path.index(goal)]) if not on_stair(place)), goal)
         return {"go": [round(float(v), 2) for v in t.points[goal]]}
 
     def through(self, me, other, gap):

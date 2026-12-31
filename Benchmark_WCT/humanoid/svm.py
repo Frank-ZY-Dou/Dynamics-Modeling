@@ -370,6 +370,8 @@ class World:
 
     def __init__(self, release, model, pilots):
         self.model, self.data, self.pilots, self.hands = model, mujoco.MjData(model), pilots, {}
+        self.lift = None                          # (x, y) -> metres of the ground above the floor there, in an arena that goes up and down
+        self.below = None                         # the same of the lowest ground around it, for the referee
         self.substeps = round(release.meta["control_dt"] / model.opt.timestep)
         self.dt = release.meta["control_dt"]
         self.stance = release.stance
@@ -433,10 +435,17 @@ class World:
         return out
 
     def pose(self, name):
-        """(x, y, z, yaw, upright) of a pelvis; upright is 1 when it stands and -1 on its head."""
+        """(x, y, z, yaw, upright) of a pelvis; upright is 1 when it stands and -1 on its head.  z is its height above the ground under it."""
         at = self.pilots[name].at
         x, y, z, w, i, j, k = self.data.qpos[at.root_qpos: at.root_qpos + 7]
+        if self.lift is not None:
+            z = z - self.lift(x, y)
         return x, y, z, math.atan2(2 * (w * k + i * j), 1 - 2 * (j * j + k * k)), 1 - 2 * (i * i + j * j)
+
+    def hips(self, name):
+        """The pose for the referee: z above the lowest ground around, so that who climbs onto a deck has not fallen."""
+        x, y, z, yaw, upright = self.pose(name)
+        return (x, y, z, yaw, upright) if self.below is None else (x, y, z + self.lift(x, y) - self.below(x, y), yaw, upright)
 
     def velocity(self, name):
         """Metres per second of a pelvis over the floor, east and north."""

@@ -4,8 +4,9 @@
 
 This page: every arena, what it is in the world, and where its measures come from.
 
-Every arena is a real one, today's or a past event's, in its real measures as closely as its source gives them, and
-the source is named: what is tried here can be built. Nine are World Chase Tag's own:
+Every arena in the two tables is a real one, today's or a past event's, in its real measures as closely as its source gives them, and
+the source is named: what is tried here can be built. [Those whose ground goes up and down](#arenas-whose-ground-goes-up-and-down) are drawn
+by a number, as many as one likes. Nine are World Chase Tag's own:
 
 | arena | `--arena` | what it is in the world | size | source |
 |---|---|---|---|---|
@@ -175,3 +176,49 @@ python benchmark/play.py --arena khokho --match rules@walls-clean-s4,rules@moves
 python benchmark/play.py --arena parkour --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/parkour
 python benchmark/play.py --arena rmua2022 --policy walls-clean-s4 --match rules,echo --seeds 2 --out runs/rmua2022
 ```
+
+## Arenas whose ground goes up and down
+
+In the arenas above a robot runs round things. In these it runs up, down, over and through them. A number draws each one, so there are as many as there are numbers, and nobody can
+have prepared for the next:
+
+```bash
+python arena/generate.py 117                                        # writes arena/generated/map_117.xml, or says why this number is no good
+python benchmark/play.py --match search,rules --arena map_117 --seeds 2 --from-seed 7000 --out runs/hills
+```
+
+48 of them are here, in [`arena/generated/`](../arena/generated). An arena is 12 x 12 m and the same after half a turn, so that no side is better.
+
+| numbers | what they are |
+|---|---|
+| from 100 on | **a town on a hillside**: sixteen terraces of 3 x 3 m between the floor and 0.90 m, no flat way anywhere. Neighbours one step apart are stepped onto; from 0.45 m on there is a stair at one place of the edge, and elsewhere one climbs up or drops off. Gates of 1.35 m stand on some, for a robot of 1.32 m |
+| below 100 | **a middle row from line to line**, a ridge of 0.75 m, a wall with tunnels, or both: who wants to the other half goes over or through. Before and behind it stand stepped hills, decks with a stair or a ramp, blocks to climb, tunnels, waves and fields of uneven tiles |
+| `levels` | the first of them, laid out by hand ([`arena/make_levels.py`](../arena/make_levels.py)): the arena of the film at the top of the [front page](../README.md) |
+
+The measures are those of things that people build: steps of 15 cm with treads of 30 cm, ramps of 15 to 20 degrees. The script writes an arena only if a robot can get from the start to
+every place on which it can stand, and back.
+
+**What changes in the game.** The rules are the same. A geom whose name begins with `up_` is ground, and the floor map knows its height. Stairs and ramps are floor: the driver takes every
+robot over them, straight and without turning on them, and keeps off the edges. A ledge is a crossing: a robot climbs or drops off one only as high as its controller has shown in 24
+trials ([`humanoid/ground.py`](../humanoid/ground.py), at least 9 of 10 done). The hips of a robot count from the ground around it, so that who lies on a deck for a moment while climbing onto it has not
+fallen. A brain gets the parts of the ground and a map of its heights, and in every observation the height of what each robot stands on. In every other arena nothing has changed: their
+recorded games come out again, state for state.
+
+**What the ten cerebellums make of it.** Each made the same 96 trips between places drawn at random, eight in each of twelve towns (101 to 112), under the driver of the game:
+
+| cerebellum | trips that got there | climbs | drops off | up and down a stair of five steps, of 24 trials |
+|---|---|---|---|---|
+| `wct_platforms` | 79 of 96 | 0.80 m | 0.60 m | 23 |
+| `wct_platforms_getup` | 79 of 96 | 0.70 m | 0.60 m | 19 |
+| `wct_walls_clean_s4` | 78 of 96 | 0.45 m | 0.30 m | 19 |
+| `wct_moves_opponent` | 71 of 96 | 0.30 m | 0.45 m | 19 |
+| Super Visual Mimic, released policy | 66 of 96 | – | – | 11 |
+| `wct_moves_robust_s2` | 65 of 96 | 0.30 m | 0.60 m | 13 |
+| PHP student | 46 of 96 | – | – | 14 |
+| SONIC | 6 of 96 | – | – | 0 |
+| GR00T decoupled | 5 of 96 | – | – | 0 |
+| Holosoma FastSAC | 5 of 96 | – | – | 0 |
+
+The seven with a depth camera got there 46 to 79 times, the three that are blind 5 to 6 times. None of ours has had a flight of stairs in its training. On flat floors one does not see the difference: SONIC, which is blind, stands fourth of ten in [the league](../LEADERBOARD.md#cerebellums).
+
+No board counts these arenas yet. The league of the cerebellums and the first brains are being played in them.

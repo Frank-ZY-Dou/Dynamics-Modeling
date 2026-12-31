@@ -2,8 +2,9 @@
 
 How an arena is measured from its video, with the tools and a brief for an agent: [`measure/`](measure/README.md).
 
-Every arena here is a real one, today's or a past event's, in its real measures as closely as its source gives them,
-and each file says where its numbers come from.
+Every arena in this table is a real one, today's or a past event's, in its real measures as closely as its source gives them,
+and each file says where its numbers come from. The others, with stairs, ledges and gates, are drawn by [`generate.py`](generate.py) from a number,
+into [`generated/`](generated): [what they are and how a robot uses them](../docs/ARENAS.md#arenas-whose-ground-goes-up-and-down).
 
 | arena | files | what it is in the world |
 |---|---|---|

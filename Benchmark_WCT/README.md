@@ -16,15 +16,15 @@
 </p>
 
 <p align="center">
-  <a href="media/robotwct_v2_qwen38.mp4?raw=1"><img src="media/preview_v2_qwen38.webp" width="880" alt="Rendered replay from cameras close to the robots: the fixed rules (red) chase Qwen3.8-27B (blue) through the 12 m arena and tag it"></a>
+  <a href="media/robotwct_levels.mp4?raw=1"><img src="media/preview_levels.webp" width="880" alt="Rendered replay: the robot in blue runs up a stair, over a tower and down the stair on the other side, the robot in red after it"></a>
 </p>
 <p align="center">
-  <sub>A game of the exam, rendered: Qwen3.8-27B (blue) runs from the fixed rules (red) and stays free for 22.9 s. Every frame is one
-  recorded state. <a href="media/robotwct_v2_qwen38.mp4?raw=1">Full-quality film</a></sub>
+  <sub>Up the stairs, over the tower, down the other side: a recorded chase, rendered, in real time. <a href="media/robotwct_levels.mp4?raw=1">Full-quality film</a> ·
+  <a href="https://frank-zy-dou.github.io/projects/RobotWCT/#levels"><b>twelve more in 3D, in your browser</b></a> · <a href="media/robotwct_v2_qwen38.mp4?raw=1">a language model in the exam</a></sub>
 </p>
 
 Two Unitree G1 humanoids ([Unitree Robotics, 2024](docs/REFERENCES.md#unitree2024)) play tag in simulation ([Todorov, Erez and Tassa, 2012](docs/REFERENCES.md#todorov2012)): one chases, one runs, for 30 seconds, in arenas rebuilt from World Chase
-Tag's own. Each robot has a **brain**, the high-level controller that decides where to go, and a **cerebellum**, the
+Tag's own, and in arenas of stairs, ledges and gates that a number draws. Each robot has a **brain**, the high-level controller that decides where to go, and a **cerebellum**, the
 low-level controller that moves its body. RobotWCT holds one fixed and measures the other.
 
 > **Version 2 of the game, 29 December 2026.** The line counts now, a robot that only stands is caught at each of the 204 places that we tried in the 12 m arena, a brain is examined from starts that nobody could know, and more:
@@ -32,6 +32,8 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 ## Highlights
 
+- **Up, down, over and through.** [Arenas without a flat way](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down): stairs, ramps, ledges to climb and drop off, gates to run through. `python arena/generate.py 117` draws one
+  from a number, and there is always a next one that nobody has seen.
 - **Brain and cerebellum, tested apart.** A brain is any program that names a point every 0.5 s: a language model, an agent,
   a planner. A cerebellum is a whole-body policy. Same cerebellum and different brains compares decisions; same brain
   and different cerebellums compares control.
@@ -146,7 +148,8 @@ An entry stays on the board as long as its records replay, and puts its author a
 </p>
 
 World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `wct2017`, `wct2016`, `meetup13`, `wct2015`. Other grounds: `kabaddi`, `khokho`,
-`parkour`, `rmua2022`. What each one is, its size and its source: [`docs/ARENAS.md`](docs/ARENAS.md).
+`parkour`, `rmua2022`. With stairs, ledges and gates: `levels` and those of [`arena/generated/`](arena/generated), such as `map_117`. What each one is, its size and its source:
+[`docs/ARENAS.md`](docs/ARENAS.md).
 
 ## Documentation
 
@@ -170,7 +173,7 @@ World Chase Tag's own: `quad12`, `wct2026`, `quad8`, `wct2021`, `flight2018`, `w
 
 | path | contents |
 |---|---|
-| [`arena/`](arena) | the arenas in MuJoCo: the WCT Quad (version 4, measured from drawings and broadcast frames; version 3 beside it for its records), World Chase Tag's 8 m Quad, its arenas of 2021, 2017 and 2016 (measured from its videos), a kabaddi court, a kho-kho field and a parkour park; the Quad's checks |
+| [`arena/`](arena) | the arenas in MuJoCo: the WCT Quad (version 4, measured from drawings and broadcast frames; version 3 beside it for its records), World Chase Tag's 8 m Quad, its arenas of 2021, 2017 and 2016 (measured from its videos), a kabaddi court, a kho-kho field and a parkour park; the Quad's checks; the generator of arenas whose ground goes up and down |
 | [`humanoid/`](humanoid) | the robot in MuJoCo, the policy at its controls, floor map, driver, crossings, the game and its referee, and players that look for holes in the rules |
 | [`benchmark/`](benchmark) | players, matches, exams, the league and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |

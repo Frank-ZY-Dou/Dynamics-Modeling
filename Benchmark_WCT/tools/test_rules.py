@@ -87,7 +87,7 @@ import svm               # noqa: E402
 
 class Scripted:
     """A world whose robots stand where a script puts them: script(robot, ms) -> (x, y, hips, upright), touch(ms) -> None, or whether an arm touches."""
-    dt, substeps, hands = 0.02, 4, {}
+    dt, substeps, hands, lift, below = 0.02, 4, {}, None, None
 
     def __init__(self, script, touch):
         self.model = mujoco.MjModel.from_xml_path(str(referee.ARENA))
@@ -97,6 +97,8 @@ class Scripted:
     def pose(self, name):
         x, y, z, upright = self.script(name, self.ms)
         return x, y, z, 0.0, upright
+
+    hips = pose                                                                          # all on one floor
 
     def velocity(self, name):
         return 0.0, 0.0
@@ -319,6 +321,29 @@ for name, told in (("a word", "yes"), ("the name of a commit", "0" * 40), ("a va
         case(f"{name} is no draw", "taken", "refused")
     except ValueError:
         pass
+
+# ---- ground that goes up and down
+import navigate          # noqa: E402
+
+hills = mujoco.MjModel.from_xml_path(str(ROOT / "arena/levels.xml"))
+ground, (parts, pipes) = terrain.Levels(hills), terrain.arena(hills)
+case("the height of the ground: floor, deck, tower, second step, half way up a ramp",
+     [round(float(ground.height(*at)), 2) for at in ((0.0, -5.5), (3.0, 0.0), (0.0, 0.0), (-2.5, -1.75), (2.5, -2.4))], [0.0, 0.75, 1.2, 0.3, 0.37])
+case("ground is no obstacle", parts, {})
+floor = navigate.ArenaMap(parts, [], radius=0.30, tubes=pipes, bounds=terrain.extent(hills), levels=ground, climb={"up": 0.0, "down": 0.0})
+free = lambda x, y: bool(floor.free[floor._cell(x, y)])                                          # noqa: E731
+case("a robot stands on a deck, not at its edge, and on a stair", (free(3.0, 0.0), free(3.0, -0.9), free(-2.5, -1.6)), (True, False, True))
+case("nobody stops on a stair", bool(floor.fit(0.0)[floor._cell(-2.5, -1.6)]), False)
+case("a stair is dearer across than straight", (floor.askew(*floor._cell(-2.5, -1.6), 0, 1) < 1.2, floor.askew(*floor._cell(-2.5, -1.6), 1, 0) > 3.0), (True, True))
+case("no ledge without a controller that has shown it", len(floor.doors), 0)
+case("who lies on the edge of a deck while climbing it is not down", (round(ground.footing(0.0, 0.9), 2), ground.below(0.0, 0.9) < 0.1), (1.2, True))
+town = mujoco.MjModel.from_xml_path(str(ROOT / "arena/generated/map_108.xml"))
+walls, rails = terrain.arena(town)
+for able, sides in (({"up": 0.8, "down": 0.4}, {"up"}), ({"up": 0.4, "down": 0.8}, {"down"}), ({}, set())):
+    lanes = navigate.ArenaMap(walls, [], radius=0.30, tubes=rails, bounds=terrain.extent(town), levels=terrain.Levels(town), climb=able)
+    case(f"ledges of 0.45 to 0.75 m for a controller that has shown {able}", {d.side for d in lanes.doors}, sides)
+quad = mujoco.MjModel.from_xml_path(str(ROOT / "arena/wct_quad_v4.xml"))
+case("the other arenas have no such ground", len(terrain.Levels(quad)), 0)
 
 kin = {"q": "q", "q-low": "q", "q-off": "q"}
 case("one's own variants are no opponents", scoring.rated({"q": {"q-low", "q-off", "rules"}, "q-low": {"q", "q-off", "rules"}, "q-off": {"q", "q-low", "rules"}, "rules": {"q", "q-low", "q-off"}, "x": {"rules"}}, 3, kin), set())

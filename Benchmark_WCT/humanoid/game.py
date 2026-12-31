@@ -136,7 +136,8 @@ def evader_place(floor, world, seed, start):
     """Where the evader starts: under a seed below FRESH at one of the BOARD places of the arena, else anywhere.  By the arena alone, whoever plays:
     ways are on foot, without anybody's crossings."""
     metres = floor.metres(*start)
-    cells = np.argwhere(floor.main & floor.fit(ROOM) & (metres >= NEAREST) & (metres <= FARTHEST))
+    level = floor.relief <= terrain.RELIEF if floor.levels else True          # nobody starts in the middle of a stair
+    cells = np.argwhere(floor.main & floor.fit(ROOM) & (metres >= NEAREST) & (metres <= FARTHEST) & level)
     if not len(cells):
         raise ValueError("no place for the evader to start")
 
@@ -180,13 +181,20 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
     for name in (CHASER, EVADER):                 # the same robot and camera for every policy (svm.Release checks it)
         world.hand_over(name, release[name])
     parts, pipes = terrain.arena(world.model, (CHASER, EVADER))
+    levels = terrain.Levels(world.model)          # ground that goes up and down, if the arena has any
     bounds = terrain.extent(world.model)          # half the area's length and width: 6 m and 6 m in the World Chase Tag arena
     line = bounds[0] + terrain.LINE, bounds[1] + terrain.LINE
     floors = {}
+    def ledges(name):
+        """How high a ledge the robot may climb onto and drop off, as measured of its controller (motion.json, `ledges`)."""
+        table = motion[name] or MOTION
+        return (table if isinstance(table, dict) else json.loads(Path(table).read_text())).get("ledges", {}) if len(levels) else {}
     for name in (CHASER, EVADER):                 # one map for both robots when they share their crossings
-        shared = [floors[n] for n in floors if (proven[n], moves[n]) == (proven[name], moves[name])]
+        shared = [floors[n] for n in floors if (proven[n], moves[n], ledges(n)) == (proven[name], moves[name], ledges(name))]
         crossings = None if shared else navigate.proven_doors(proven[name], parts) if proven[name] else navigate.doors_from(moves[name], parts)
-        floors[name] = shared[0] if shared else navigate.ArenaMap(parts, crossings, radius=radius, tubes=pipes, bounds=bounds)
+        floors[name] = shared[0] if shared else navigate.ArenaMap(parts, crossings, radius=radius, tubes=pipes, bounds=bounds, **({"levels": levels, "climb": ledges(name)} if len(levels) else {}))
+    if len(levels):
+        world.lift, world.below = levels.footing, levels.below
     paces = pace if isinstance(pace, dict) else {CHASER: None, EVADER: None}
     people = {}
     if any(p is not None for p in paces.values()):
@@ -201,8 +209,8 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
         (cx, cy, _), cyaw, cz = terrain.sites(world.model, "spawn_chaser")[0], 90.0, 0.0
     ex, ey = spot or evader_place(floor, world, seed, (cx, cy))
     draws = {name: np.random.default_rng([seed, k]) for k, name in enumerate((CHASER, EVADER, "heading"))}      # nobody's draws touch another's
-    world.place(CHASER, cx, cy, math.radians(cyaw), z=cz, seed=10 * seed)
-    world.place(EVADER, ex, ey, draws["heading"].uniform(-math.pi, math.pi), seed=10 * seed + 1)
+    world.place(CHASER, cx, cy, math.radians(cyaw), z=cz + floor.lift(cx, cy), seed=10 * seed)
+    world.place(EVADER, ex, ey, draws["heading"].uniform(-math.pi, math.pi), z=floor.lift(ex, ey), seed=10 * seed + 1)
     world.settle()
     maps = {id(f): agents.describe(f, parts, world.model) for f in floors.values()}
     alike = floors[CHASER] is floors[EVADER] and release[CHASER].policy is release[EVADER].policy
@@ -225,7 +233,7 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
 
     def caught(world):
         """None, or whether the chaser, on its feet at this moment, touches the evader with an arm."""
-        return None if CHASER in feet and is_down(world.pose(CHASER)) else touching(world)
+        return None if CHASER in feet and is_down(world.hips(CHASER)) else touching(world)
 
     def take(name, goal, gait, after):
         goals[name], news[name] = goal, True
@@ -276,7 +284,7 @@ def play(release, moves, seed, kinds, start, radius, seconds, spot_turns=False, 
             recent[name] = (recent[name] + [touched(world, name, floor_geom)])[-50:]
             if crossed_line[name] is None and name not in people and over_line(world, name, floor_geom, line):
                 crossed_line[name] = round((step + 1) * world.dt, 2)
-        pose = {name: world.pose(name) for name in feet}
+        pose = {name: world.hips(name) for name in feet}
         fallen = [name for name in feet if feet[name].look(step, pose[name])]
         out = {name: step for name in feet if hips_out(pose[name], line)}
         if touches or fallen or out or step == steps - 1:
