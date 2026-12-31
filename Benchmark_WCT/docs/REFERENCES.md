@@ -68,6 +68,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="qwen2026b"></a>Qwen Team (2026b) *Qwen4-35B-A3B*. Hugging Face, December. Available at: [huggingface.co/Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).<br><sub>Used for a brain on the board.</sub>
 
+<a id="qwen2026c"></a>Qwen Team (2026c) *Qwen3.5: Towards Native Multimodal Agents*. February. Available at: [qwen.ai/blog?id=qwen3.5](https://qwen.ai/blog?id=qwen3.5).<br><sub>Used for the report its authors name for Qwen3.5-2B, from which a brain on the board was trained.</sub>
+
 <a id="thinkingmachines2026"></a>Thinking Machines Lab (2026) *Introducing Inkling 2 Mini*. 20 November. Available at: [thinkingmachines.ai/news/inkling-2-mini](https://thinkingmachines.ai/news/inkling-2-mini) (Accessed: 25 December 2026).<br><sub>Used for a brain on the board.</sub>
 
 ## The game and how it is scored
