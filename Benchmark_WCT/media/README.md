@@ -1,15 +1,15 @@
 # media
 
-The film of the front page is a chase on the arena `levels` (the first two rows). Before it, it was game 23 of the exam of Qwen3.8-27B in version 2 of the game, and in version 1 game 7 of match 3. The first film
+The film of the front page is three chases on arenas of our own (the first two rows). Before it, it was game 23 of the exam of Qwen3.8-27B in version 2 of the game, and in version 1 game 7 of match 3. The first film
 and its pictures: game 34 of match 1, Sonnet 5.5 (red, chasing) against Opus 5.5 (blue), seed 5: a tag after
 18.82 s, played in version 3 of the 12 m arena. They were rendered again on 2026-12-22, when the project had its name RobotWCT, which the boards and the
 graphics now carry; the file names keep the folder's name.
 
 | file | what |
 |---|---|
-| `robotwct_levels.mp4` | the film of the front page: the Planner (blue) runs from the fixed rules (red) up a stair, over a tower of 1.2 m and down the stair on the other side, both robots on `wct_platforms`; 3.6 to 13.1 s of a chase of 26.2 s, in a white studio, 1920 x 1080, 25 frames a second, real time, every frame one recorded state, with paler copies of each robot as it was 0.35 and 0.7 s before |
-| `preview_levels.webp` | the same at 12.5 frames a second, 880 pixels wide, for the front page |
-| `levels_stairs.jpg`, `levels_drop.jpg`, `levels_climb.jpg`, `levels_gate.jpg`, `levels_gates.jpg`, `levels_down.jpg` | moments of recorded chases on generated arenas (`map_123`, `map_120`, `map_004`, `map_117`, `map_116`, `map_115`), with paler copies of both robots as they were 0.35, 0.7 and 1.05 s before |
+| `robotwct_levels.mp4` | the film of the front page, parts of three recorded chases, one after the other. On `map_314`, seed 7001, with the fixed rules on both sides and both robots on `platforms_crawl`: 6.0 to 21.6 s of 21.6 s, the chaser (red) crawls through a hole of 0.80 m, gets up, runs up the stairs and touches the evader (blue). On `levels`, with both on `wct_platforms`: the Planner (blue) runs from the fixed rules up a stair, over a tower of 1.2 m and down the stair on the other side, 3.6 to 13.1 s of 26.2 s. On `map_117`, seed 7000, with both on `wct_platforms`: the Planner (red) chases the fixed rules through gates and down the steps between terraces. In a white studio, 1920 x 1080, 25 frames a second, real time, every frame one recorded state, with paler copies of each robot as it was 0.35 and 0.7 s before |
+| `preview_levels.webp` | the first of the three at 12.5 frames a second, 880 pixels wide, for the front page |
+| `levels_under.jpg`, `levels_walled.jpg`, `levels_stairs.jpg`, `levels_drop.jpg`, `levels_climb.jpg`, `levels_gate.jpg`, `levels_gates.jpg`, `levels_down.jpg` | moments of recorded chases on generated arenas (`map_204`, `map_305`, `map_123`, `map_120`, `map_004`, `map_117`, `map_116`, `map_115`), with paler copies of both robots as they were 0.35, 0.7 and 1.05 s before |
 | `robotwct_v2_qwen38.mp4` | game 23 of the exam of Qwen3.8-27B ([`../records/exam/qwen38`](../records/exam/qwen38)), who runs (blue) from the fixed rules (red) and is tagged after 22.88 s, in version 2 of the game; cut from four cameras that [`../render/director.py`](../render/director.py) placed; 1920 x 1080, 25 frames a second, real time, every frame one recorded state; the last frame is held 2.6 s with the result |
 | `preview_v2_qwen38.webp` | the same from 10.5 s on, in real time at 12.5 frames a second, 880 pixels wide |
 | `benchmark_wct_qwen_g07.mp4` | the film of version 1: game 7 of match 3, Qwen3.8-27B (red, chasing) against Qwen4-35B-A3B (blue), a tag after 25.98 s in version 4 of the 12 m arena; cut from six cameras that [`../render/director.py`](../render/director.py) placed close to the robots; 1920 x 1080, 25 frames a second, real time, every frame one recorded state; the last frame is held 2.6 s with the result |

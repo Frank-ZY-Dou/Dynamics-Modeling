@@ -1,0 +1,137 @@
+{
+ "game": 2,
+ "label": "g20_opus56_vs_rules_seed107625",
+ "field": "wct",
+ "track": "rgb",
+ "index": 20,
+ "chaser": "opus56",
+ "evader": "rules",
+ "seed": 107625,
+ "draw": "6774956:b9490e0d28ea2d6993245171b89f9693e76b439bb2b42e08ef8e365856681aa5",
+ "limit": 30.0,
+ "arena": "wct_quad_v4",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+ "brain": {
+  "chaser": "opus56",
+  "evader": "rules"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "motion": "data/wct_moves_robust_s2/motion.json",
+   "spot_turns": true,
+   "sees_robots": false
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "motion": "data/wct_moves_robust_s2/motion.json",
+   "spot_turns": true,
+   "sees_robots": false
+  }
+ },
+ "trials": {
+  "chaser": {
+   "model": "claude-opus-5-6",
+   "effort": "medium",
+   "answered": 12,
+   "not_answered": 0,
+   "seconds": 34.4,
+   "median_seconds": 3.12,
+   "usage": {
+    "cache_creation_input_tokens": 12897,
+    "cache_read_input_tokens": 8652,
+    "input_tokens": 24,
+    "output_tokens": 2348,
+    "thinking_tokens": 2144
+   }
+  }
+ },
+ "summary": {
+  "seed": 107625,
+  "players": {
+   "chaser": "opus56",
+   "evader": "rules"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.5,
+   1.8
+  ],
+  "outcome": "tag",
+  "seconds": 5.67,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -4.27,
+    2.11,
+    0.69
+   ],
+   "evader": [
+    -4.65,
+    2.2,
+    0.77
+   ]
+  },
+  "over_line": {
+   "chaser": null,
+   "evader": null
+  },
+  "touched_last_second": {
+   "chaser": [],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.77,
+   "evader": 0.67
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0,
+    "line": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0,
+    "line": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 37.49,
+   "evader": 0.05
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.13
+ },
+ "states_sha256": "510f490f7b09cff53cdf4949d1f393fdcfc9f4a6d9db05ce1fe309c72c6ee900"
+}

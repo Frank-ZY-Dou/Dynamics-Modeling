@@ -359,6 +359,10 @@ for able, lanes in (((0.80, 0.90), 2 * len(holes)), ((0.90, 1.00), 0), (None, 0)
     ends = seen.free[seen._cell(float(middle[0]), float(middle[1]) - 1.5)], bool(np.isfinite(seen.reach(float(middle[0]), float(middle[1]) - 1.5)[seen.index(float(middle[0]), float(middle[1]) + 1.5)]))
     case("and whether it reaches the other half", ends, (True, lanes > 0))
 case("a controller that knows no crawling has no such ways in the arenas without holes", terrain.burrows(quad), [])
+high = mujoco.MjModel.from_xml_path(str(ROOT / "arena/generated/map_300.xml"))
+(walls, rails), holes = terrain.arena(high), terrain.burrows(high)
+seen, middle = navigate.ArenaMap(walls, [], radius=0.30, tubes=rails, bounds=terrain.extent(high), levels=terrain.Levels(high), climb={"up": 0.8, "down": 0.6}, passages=holes), 0.5 * (holes[0][2] + holes[0][3])
+case("a hole of 0.80 m on a terrace of 0.90 m is no way on foot either", (round(float(holes[0][2][2]), 2), bool(seen.free[seen._cell(*middle[:2])])), (0.9, False))
 
 kin = {"q": "q", "q-low": "q", "q-off": "q"}
 case("one's own variants are no opponents", scoring.rated({"q": {"q-low", "q-off", "rules"}, "q-low": {"q", "q-off", "rules"}, "q-off": {"q", "q-low", "rules"}, "rules": {"q", "q-low", "q-off"}, "x": {"rules"}}, 3, kin), set())

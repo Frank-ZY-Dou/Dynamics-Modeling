@@ -141,6 +141,7 @@ this window instead of what the references would have done. If both the brain an
 
 What the evader's side gained less what the chaser's side gained is by how much longer the evader stayed free than the start was worth: nothing is left over, and nothing is fitted. Chance is the same in all branches,
 because a body that takes over goes on with the memory and the draws of the one before it. So a copy of a reference gains nothing at all: exactly 0.0 s in each of 64 chases in which we tried it.
+The tool works in the [arenas without a flat way](ARENAS.md#arenas-whose-ground-goes-up-and-down), too, but not in those with low passages, for the reference cannot crawl.
 
 ## What version 2 mends
 

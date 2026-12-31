@@ -316,7 +316,10 @@ class FloorMap:
                 gap_y = np.maximum(np.maximum(low[1] - centre, centre - high[1]), 0.0)[None, :]
                 self.bar = np.minimum(self.bar, hypot(gap_x, gap_y))
                 continue
-            if high[2] < 0.10 or low[2] > tall - 1e-6 * (tall < ROBOT_HEIGHT):
+            roof = tall - 1e-6 * (tall < ROBOT_HEIGHT)
+            if tall < ROBOT_HEIGHT:                                    # above the ground there, which may be a terrace
+                roof += levels.under(0.5 * (low[0] + high[0]), 0.5 * (low[1] + high[1]))
+            if high[2] < 0.10 or low[2] > roof:
                 continue
             gap_x = np.maximum(np.maximum(low[0] - centre, centre - high[0]), 0.0)[:, None]
             gap_y = np.maximum(np.maximum(low[1] - centre, centre - high[1]), 0.0)[None, :]

@@ -189,13 +189,19 @@ python benchmark/play.py --match search,rules --arena map_117 --seeds 2 --from-s
 
 93 of them are here, in [`arena/generated/`](../arena/generated). An arena is 12 x 12 m and the same after half a turn, so that no side is better.
 
+<p align="center">
+  <img src="../media/levels_walled.jpg" width="290" alt="A walled town: the chaser crawls through one of the holes in the wall, the evader waits on a terrace">
+  <img src="../media/levels_under.jpg" width="290" alt="A low passage: the chaser is under the wall on hands and knees, the evader turns to run">
+  <img src="../media/levels_gates.jpg" width="290" alt="Gates on three terraces of a town: the chaser is still in one, the evader ducks away before the next">
+</p>
+
 | numbers | what they are |
 |---|---|
 | from 300 on | **a walled town**: such a town with a wall of 1.35 m through its middle, and in the wall two or four holes that are 1 m wide and 0.80 m high. Stairs, ledges, gates and low passages in one |
 | from 200 on | **low passages**: a wall of 1.35 m from line to line with holes that are 1 m wide and 0.80 m high, or a bridge of 0.90 m with a stair at each end and the same holes under its middle. Who wants to the other half goes down on hands and knees, or runs round by the stairs. Before and behind them stands what the numbers below 100 have |
 | from 100 on | **a town on a hillside**: sixteen terraces of 3 x 3 m between the floor and 0.90 m, no flat way anywhere. Neighbours one step apart are stepped onto; from 0.45 m on there is a stair at one place of the edge, and elsewhere one climbs up or drops off. Gates of 1.35 m stand on some, for a robot of 1.32 m |
 | below 100 | **a middle row from line to line**, a ridge of 0.75 m, a wall with tunnels, or both: who wants to the other half goes over or through. Before and behind it stand stepped hills, decks with a stair or a ramp, blocks to climb, tunnels, waves and fields of uneven tiles |
-| `levels` | the first of them, laid out by hand ([`arena/make_levels.py`](../arena/make_levels.py)): the arena of the film at the top of the [front page](../README.md) |
+| `levels` | the first of them, laid out by hand ([`arena/make_levels.py`](../arena/make_levels.py)): the arena of the second chase in the film at the top of the [front page](../README.md) |
 
 The measures are those of things that people build: steps of 15 cm with treads of 30 cm, ramps of 15 to 20 degrees. The script writes an arena only if a robot can get from the start to
 every place on which it can stand, and back.
@@ -209,7 +215,7 @@ recorded games come out again, state for state.
 **On hands and knees.** A passage that is too low to walk through is marked in the arena's file by a site `low_x_...` or `low_y_...`, the box of its inside. A robot whose controller knows how to
 crawl goes down before it, crawls through and gets up on the other side, which takes it six to eleven seconds; for the others it is a wall. Near its mouths nobody has fallen for being low. None of ours
 was trained to crawl, but the planner of [SONIC](../policies/sonic/MODEL_CARD.md) has a mode for it. [`platforms_crawl`](../policies/platforms_crawl/MODEL_CARD.md) is a relay in one robot, `wct_platforms` on its feet and SONIC on its hands and knees:
-`--match rules@platforms-crawl,search@platforms-crawl`. It is measured as the ledges are, under a roof of 0.80 m: 24 of 24 trials for the relay, 20 of 24 for SONIC alone, who does not always get up again and is therefore not sent through.
+`--match rules@platforms-crawl,search@platforms-crawl`. It is measured as the ledges are, under a roof of 0.80 m: 24 of 24 trials for the relay, 20 of 24 for SONIC alone, who does not always get up again and is therefore not sent through. What that is worth: in the sixteen walled towns here, the fixed rules steering both robots, a chaser that crawls touches the evader in 41 of the 123 chases that begin with the wall between them, and one on the same feet that cannot in none; they end 3.9 s sooner (95%: 2.6 to 5.2). In the maps with low passages (200 to 231) it is 101 of 123 and none where a wall stands between the two. Where a bridge does, there is a way over it by the stairs at its ends, and crawling pays all the same: 42 of 77 against 10, for on the way over the robot falls or leaves the area in 53, mostly on or beside those stairs.
 
 **What the ten cerebellums make of it.** Each made the same 96 trips between places drawn at random, eight in each of twelve towns (101 to 112), under the driver of the game:
 

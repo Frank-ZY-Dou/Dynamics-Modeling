@@ -240,7 +240,7 @@ def towns_table(entered):
         lines.append(f"| {k} | **{name[n]}** | " + ("**0**<br><sub>the zero</sub>" if n == BODY else f"**{signed(rating, ' s')}**<br><sub>{signed(low)} to {signed(high)}</sub>")
                      + f" | {signed(parts[n][0])} | {signed(parts[n][1])} | {100 * lost[0] / len(own):.0f}%, {100 * lost[1] / len(own):.0f}% | {flat.index(n) + 1 if n in flat else '–'} |")
     lines += ["", f"{sum(len(g) for g in by_arena.values()):,} chases in {len(by_arena)} generated arenas that have no flat way ([stairs, ledges and gates](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down)), under the same rules and counted as above; "
-                  "the last column: the place in the league above. The starts were drawn by a lottery whose round was named beforehand."]
+                  "the last column: the place in the league above. Half of the starts were drawn by a lottery whose round was named beforehand."]
     if waiting:
         lines += ["", "Not rated yet: " + ", ".join(f"{name[n]} (lacks {k:,} chases)" for n, k in waiting.items()) + "."]
     return lines
