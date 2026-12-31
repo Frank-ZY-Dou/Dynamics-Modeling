@@ -10,6 +10,8 @@ The board of [version 2 of the game](docs/SCORING.md#what-version-2-mends), play
 Brains are compared on the same cerebellum, by one exam that is the same for all. Cerebellums are compared under the same brain, in a league. Both kinds of entry are welcome as pull requests:
 [enter a brain](CONTRIBUTING.md#enter-a-brain), [enter a cerebellum](CONTRIBUTING.md#enter-a-cerebellum).
 
+[Jump to the V2 Human Scale](#brains-on-the-human-scale)
+
 <!-- tables: written by benchmark/leaderboard.py; do not edit by hand -->
 
 ## Brains
@@ -154,3 +156,39 @@ The same exam for a brain that is given one picture every half second, from its 
 <!-- end of tables -->
 
 These tables are counted from [`records/`](records) by [`benchmark/leaderboard.py`](benchmark/leaderboard.py); none of their numbers is typed in. An entry stays as long as its records replay.
+
+The scale below covers the thirteen language models that were on this board on 31 December 2026, 00:20 UTC. Later entries have taken the two exams above.
+
+## Brains on the human scale
+
+**Version 2 · 2 of 13 language models · 9 programs.** Each brain steers the same G1 with Moves-robust in the 12 m Quad. The opponent is a simulated person whose speed changes between games. The [two exams](#brains) use a different opponent and have their own rankings.
+
+The scale runs from a stationary simulated person (0%) to one moving at 4 m/s (100%). Each role gets its own calibration. The overall score averages both roles. Parentheses show 95% bootstrap intervals over four starts. Differences use paired draws against the fixed rules. With so few starts, small gaps offer little evidence of a ranking.
+
+| Brain | Human scale | Chasing | Evading | Points above fixed rules | Games |
+|---|---:|---:|---:|---:|---:|
+| [MPC brain](records/human_scale_brains/quad12/mpc_on_moves-robust-s2.json) | 17.8% (14.6 to 23.0) | 17.5% (12.5 to 23.8) | 18.0% (14.7 to 21.7) | 6.4 (4.1 to 8.8) | 32 |
+| [Map-based MPC](records/human_scale_brains/quad12/mpcmap_on_moves-robust-s2.json) | 17.6% (13.9 to 23.0) | 18.8% (13.8 to 25.0) | 16.5% (13.4 to 21.1) | 6.3 (4.2 to 8.8) | 32 |
+| [Qwen3.5-2B (fine-tuned)](records/human_scale_brains/quad12/qwen35-2b-sft_on_moves-robust-s2.json) | 16.1% (12.1 to 22.4) | 18.8% (12.5 to 25.0) | 13.5% (8.8 to 20.2) | 4.8 (1.9 to 8.6) | 32 |
+| [Planner](records/human_scale_brains/quad12/search_on_moves-robust-s2.json) | 14.5% (8.0 to 19.5) | 16.2% (13.8 to 17.5) | 12.8% (-0.7 to 21.7) | 3.1 (-3.0 to 6.8) | 32 |
+| [gpt-oss-20b](records/human_scale_brains/quad12/gptoss_on_moves-robust-s2.json) | 14.1% (13.2 to 15.0) | 18.8% (13.8 to 25.0) | 9.4% (3.5 to 13.4) | 2.7 (-0.0 to 4.2) | 32 |
+| [Hugs the line](records/human_scale_brains/quad12/edger_on_moves-robust-s2.json) | 13.1% (10.6 to 17.2) | 21.2% (17.5 to 25.0) | 4.9% (1.5 to 9.0) | 1.7 (0.4 to 3.3) | 32 |
+| [Climbs and stays](records/human_scale_brains/quad12/percher_on_moves-robust-s2.json) | 11.4% (9.4 to 14.1) | 21.2% (17.5 to 25.0) | 1.5% (0.0 to 3.0) | 0.0 (0.0 to 0.0) | 32 |
+| [Fixed rules](records/human_scale_brains/quad12/rules_on_moves-robust-s2.json) | 11.4% (9.4 to 14.1) | 21.2% (17.5 to 25.0) | 1.5% (0.0 to 3.0) | Reference | 32 |
+| [Hides in narrow places](records/human_scale_brains/quad12/hider_on_moves-robust-s2.json) | 11.0% (9.4 to 12.9) | 21.2% (17.5 to 25.0) | 0.8% (0.0 to 2.2) | -0.4 (-1.2 to 0.0) | 32 |
+| [Wanders about](records/human_scale_brains/quad12/wander_on_moves-robust-s2.json) | 6.8% (3.6 to 11.5) | 16.6% (10.6 to 23.8) | -3.0% (-5.2 to -0.8) | -4.6 (-6.5 to -2.6) | 32 |
+| [Stands still](records/human_scale_brains/quad12/still_on_moves-robust-s2.json) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | -11.4 (-14.1 to -9.4) | 32 |
+
+**Awaiting verified V2 games** — Qwen3.8-27B, Qwen4-35B-A3B, Inkling 2 Mini, Gemma 4 26B A4B, Ministral 3 14B Reasoning, Nemotron 3 Nano 30B A3B, GPT-6.3 Astra (Codex), Claude Opus 5.6 (Claude Code), Gemini 4 Neon (Antigravity), Kimi K3.1 Pro, DeepSeek-V4.1-Flash-1214. These entries have no score here yet.
+
+### Protocol and checks
+
+Each brain plays both roles from seeds 0–3, with 30 simulated seconds per game and no thinking clock. For each role and start the released search halves a grid of 15 speeds four times. That gives 32 played games per brain. To estimate the curve, the search counts unplayed speeds below the winning threshold as wins and those above it as losses. The referee integrates the win fraction over speed. Each of the four simulated reference players plays all 120 games. The reference at 1.4 m/s marks walking and the one at 2.7 m/s marks jogging.
+
+All 832 games shown here replayed exactly. See the [scores](records/human_scale_brains/human_scale.json), [game tables](records/human_scale_brains/quad12) and [verification record](records/human_scale_brains/audit.json). The tables reproduce the scores. The verification record contains state digests and counts. Model weights and private client logs are excluded.
+
+Run this from `Benchmark_WCT` to recompute the table and check the published scores.
+
+```bash
+python benchmark/human_scale.py --check records/human_scale_brains
+```
