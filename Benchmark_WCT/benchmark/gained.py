@@ -252,7 +252,7 @@ def judged(job):
             row = json.loads(line)
             rows[row["player"]].append(row)
         sides = {role: play.recorded_under(r["cerebellum"][role], given) for role in ROLES}
-        key = next(k for k, file in play.ARENAS.items() if file == r["arena"])
+        key = next(k for k, file in play.ARENAS.items() if Path(file).name == r["arena"])
         reference = play.registered(key)[REFERENCE[1]]
         releases = {p: svm.Release(assets, p) for p in {sides["chaser"]["policy"], sides["evader"]["policy"], reference["policy"]}}
         judge = Judge(r["brain"], sides, rows, int(r["seed"]), window, r["limit"])
@@ -264,7 +264,11 @@ def judged(job):
                 judge.seats[role] = Seat(judge, role, floor, rng, context)
                 if len(judge.seats) == 2:
                     parts, tubes = terrain.arena(context["world"].model, ROLES)
-                    known = navigate.ArenaMap(parts, navigate.proven_doors(reference["doors"], parts), radius=0.30, tubes=tubes, bounds=terrain.extent(context["world"].model))
+                    levels = terrain.Levels(context["world"].model)       # ground that goes up and down: the reference has its own ledges
+                    if terrain.burrows(context["world"].model):
+                        raise ValueError("not in an arena with low passages: the reference cannot crawl, and would be shut in where it takes over")
+                    hills = {"levels": levels, "climb": json.loads(Path(reference["motion"]).read_text()).get("ledges", {})} if len(levels) else {}
+                    known = navigate.ArenaMap(parts, navigate.proven_doors(reference["doors"], parts), radius=0.30, tubes=tubes, bounds=terrain.extent(context["world"].model), **hills)
                     judge.ready(context["world"], releases[reference["policy"]], known, navigate.Motion.read(reference["motion"], r["arena"]))
                 return judge.seats[role]
             return make
@@ -274,7 +278,7 @@ def judged(job):
             game.PLAYERS[kinds[role]] = {role: seated(role)}
         each = lambda k: {role: sides[role][k] for role in ROLES}
         summary, _, states, _ = game.play({role: releases[sides[role]["policy"]] for role in ROLES}, each("moves"), int(r["seed"]), kinds, "plate", 0.30, r["limit"],
-                                spot_turns=each("spot_turns"), arena=str(play.ROOT / "arena" / f"{r['arena']}.xml"), proven=each("doors"), motion=each("motion"), sees=each("sees_robots"))
+                                spot_turns=each("spot_turns"), arena=str(play.ROOT / "arena" / f"{play.ARENAS[key]}.xml"), proven=each("doors"), motion=each("motion"), sees=each("sees_robots"))
         free = scoring.free({"summary": summary}, r["limit"])
         if judge.pipe is not None:                           # a branch: it says how it ended, and is over
             os.write(judge.pipe, json.dumps({"free": free, "outcome": summary["outcome"]}).encode())
