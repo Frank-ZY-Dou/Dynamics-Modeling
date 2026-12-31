@@ -60,7 +60,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 | 2 | **Gemini 4 Neon (Antigravity)** | +13.8 s | 9.5 s | 23.2 s |
 | 3 | **GPT-6.3 Astra (Codex)** | +12.9 s | 8.6 s | 21.5 s |
 | 4 | *Map-based MPC brain* | +12.3 s | 8.5 s | 20.8 s |
-| 5 | *Planner* | +11.4 s | 8.8 s | 20.2 s |
+| 5 | **GPT-6.2 Sol (Codex)** | +11.5 s | 8.6 s | 20.1 s |
 
 | | cerebellum | rating | as chaser | as evader |
 |---|---|---|---|---|
