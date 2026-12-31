@@ -296,6 +296,16 @@
     "colour": "#7fd1b9"
    }
   },
+  "XiaoyanCong": {
+   "name": "Xiaoyan Cong (a person)",
+   "settings": "a person who points at the floor on the page of [`examples/human_brain.py`](examples/human_brain.py), in a world that waits; practice on start 5000 before it; this is the first complete run",
+   "source": "[Xiaoyan Cong](https://oliver-cong02.github.io/), by hand",
+   "card": {
+    "code": "XYC",
+    "maker": "a person",
+    "colour": "#2f6bff"
+   }
+  },
   "rules": {
    "name": "Fixed rules (the reference brain)",
    "settings": "no model: chase the other robot; flee to where the lead is greatest (`humanoid/agents.py`)",
@@ -597,6 +607,11 @@
   {
    "brain": "wander",
    "records": "records/exam/wander"
+  },
+  {
+   "brain": "XiaoyanCong",
+   "records": "records/exam/XiaoyanCong",
+   "pull": 35
   },
   {
    "brain": "astra",
