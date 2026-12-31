@@ -135,8 +135,8 @@
   },
   "neon": {
    "name": "Gemini 4 Neon (Antigravity)",
-   "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1, which adds about 400 tokens of its own to every request",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Antigravity client adds about 400 tokens of its own to every request, so this is an agent by the rule of CONTRIBUTING.md",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon` (`gemini-4-neon-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
    "card": {
     "code": "NEO",
     "maker": "Google DeepMind",
@@ -165,8 +165,8 @@
   },
   "astra": {
    "name": "GPT-6.3 Astra (Codex)",
-   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 3 of its 7,419 answers the model called a tool first and answered in a second model call; every other answer was one model call",
-   "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-3-astra/) ([OpenAI, 2026c](docs/REFERENCES.md#openai2026c)), model `gpt-6.3-astra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
+   "settings": "Agent, medium effort, default sampling and output limits, one ephemeral session per decision. The client adds 10 tool definitions and two instruction messages. One exec event was logged on the first turn of clocked game g05. All output tokens, including reasoning, count toward the clock. Recorded 2026-12-30 UTC.",
+   "source": "Model `gpt-6.3-astra` via the [repository player](examples/codex_player.py), CLI 0.180.0 ([model details](docs/REFERENCES.md#openai2026c)), played by [Jionghao Wang](https://github.com/shanemankiw)",
    "card": {
     "code": "AST",
     "maker": "OpenAI",
@@ -195,7 +195,7 @@
   },
   "opus56": {
    "name": "Claude Opus 5.6 (Claude Code)",
-   "settings": "medium effort, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
    "source": "[Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-opus-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
    "card": {
     "code": "O56",
@@ -286,14 +286,14 @@
     "colour": "#ff7d86"
    }
   },
-  "deepseek41": {
-   "name": "DeepSeek-V4.1-Flash-1214",
-   "settings": "`reasoning_effort` low, temperature 1.0 and top_p 1.0 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
-   "source": "[DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) ([DeepSeek-AI, 2026](docs/REFERENCES.md#deepseek2026)), open weights `deepseek-ai/DeepSeek-V4.1-Flash-1214`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) as `accounts/fireworks/models/deepseek-v4p1-flash-1214`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+  "kimi31": {
+   "name": "Kimi K3.1 Pro",
+   "settings": "`reasoning_effort` medium, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Moonshot AI](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) ([Moonshot AI, 2026](docs/REFERENCES.md#moonshot2026)), open weights `moonshotai/Kimi-K3.1-Pro`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) as `accounts/fireworks/models/kimi-k3p1-pro`, called through [`examples/openai_player.py`](examples/openai_player.py)",
    "card": {
-    "code": "DS4",
-    "maker": "DeepSeek",
-    "colour": "#2563eb"
+    "code": "K31",
+    "maker": "Moonshot AI",
+    "colour": "#f59e0b"
    }
   },
   "JingdongZhang": {
@@ -304,6 +304,16 @@
     "code": "JDZ",
     "maker": "a person",
     "colour": "#7fd1b9"
+   }
+  },
+  "XiaoyanCong": {
+   "name": "Xiaoyan Cong (a person)",
+   "settings": "a person who points at the floor on the page of [`examples/human_brain.py`](examples/human_brain.py), in a world that waits; practice on start 5000 before it; this is the first complete run",
+   "source": "[Xiaoyan Cong](https://oliver-cong02.github.io/), by hand",
+   "card": {
+    "code": "XYC",
+    "maker": "a person",
+    "colour": "#2f6bff"
    }
   },
   "rules": {
@@ -352,6 +362,16 @@
    "settings": "no model: chases like the fixed rules; flees onto a platform and asks to stand there",
    "source": "this repository: [`humanoid/exploits.py`](humanoid/exploits.py)",
    "program": true
+  },
+  "deepseek41": {
+   "name": "DeepSeek-V4.1-Flash-1214",
+   "settings": "`reasoning_effort` low, temperature 1.0 and top_p 1.0 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) ([DeepSeek-AI, 2026](docs/REFERENCES.md#deepseek2026)), open weights `deepseek-ai/DeepSeek-V4.1-Flash-1214`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) as `accounts/fireworks/models/deepseek-v4p1-flash-1214`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "DS4",
+    "maker": "DeepSeek",
+    "colour": "#2563eb"
+   }
   }
  },
  "cerebellums": {
@@ -507,9 +527,32 @@
     "colour": "#c9a0ff",
     "title": "Platforms Get-up"
    }
+  },
+  "wct_moves_opponent": {
+   "name": "`wct_moves_opponent`",
+   "what": "the reference trained further with another robot in its depth image, so that it no longer holds back from the one that it chases; it sees its opponent ([model card](policies/wct_moves_opponent/MODEL_CARD.md))",
+   "weights": "[`policies/wct_moves_opponent/`](policies/wct_moves_opponent)",
+   "data": "data/wct_moves_opponent",
+   "policy": "policies/wct_moves_opponent",
+   "spot_turns": true,
+   "sees_robots": true,
+   "play": "moves-opponent",
+   "source": "trained further from `wct_moves_robust_s2` for this benchmark ([`training/train_opponent.py`](training/train_opponent.py)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026))",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "OPP",
+    "maker": "RobotWCT",
+    "colour": "#ff9f7a",
+    "title": "Moves-opponent"
+   }
   }
  },
  "exams": [
+  {
+   "brain": "astra",
+   "records": "records/exam/astra",
+   "pull": 29
+  },
   {
    "brain": "deepseek41",
    "records": "records/exam/deepseek41",
@@ -536,6 +579,11 @@
    "records": "records/exam/inkling2"
   },
   {
+   "brain": "kimi31",
+   "records": "records/exam/kimi31",
+   "pull": 31
+  },
+  {
    "brain": "ministral3",
    "records": "records/exam/ministral3"
   },
@@ -550,6 +598,16 @@
   {
    "brain": "nemotron3",
    "records": "records/exam/nemotron3"
+  },
+  {
+   "brain": "neon",
+   "records": "records/exam/neon",
+   "pull": 36
+  },
+  {
+   "brain": "opus56",
+   "records": "records/exam/opus56",
+   "pull": 30
   },
   {
    "brain": "percher",
@@ -581,6 +639,17 @@
    "records": "records/exam/wander"
   },
   {
+   "brain": "XiaoyanCong",
+   "records": "records/exam/XiaoyanCong",
+   "pull": 35
+  },
+  {
+   "brain": "astra",
+   "records": "records/clock1000/astra",
+   "clock": 1000,
+   "pull": 29
+  },
+  {
    "brain": "deepseek41",
    "records": "records/clock1000/deepseek41",
    "clock": 1000,
@@ -602,6 +671,12 @@
    "clock": 1000
   },
   {
+   "brain": "kimi31",
+   "records": "records/clock1000/kimi31",
+   "clock": 1000,
+   "pull": 31
+  },
+  {
    "brain": "ministral3",
    "records": "records/clock1000/ministral3",
    "clock": 1000
@@ -620,6 +695,18 @@
    "brain": "nemotron3",
    "records": "records/clock1000/nemotron3",
    "clock": 1000
+  },
+  {
+   "brain": "neon",
+   "records": "records/clock1000/neon",
+   "clock": 1000,
+   "pull": 36
+  },
+  {
+   "brain": "opus56",
+   "records": "records/clock1000/opus56",
+   "clock": 1000,
+   "pull": 30
   },
   {
    "brain": "qwen38",

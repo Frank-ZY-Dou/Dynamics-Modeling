@@ -67,8 +67,20 @@ python benchmark/play.py --exam NAME --draw ROUND:VALUE --player "NAME=command:p
 - **How firm a margin is.** Each start gives one number: how much longer the brain stayed free than the rules when they exchanged roles. The starts are drawn again, 16 out of
   the 16 with replacement, 20,000 times ([Efron, 1979](REFERENCES.md#efron1979)); the table gives the middle 95% of the margins that come out. And if it made no difference who ran, every such number could as well have the
   other sign: p is the share of all ways to set the signs in which the mean lies at least as far from zero ([Fisher, 1935](REFERENCES.md#fisher1935)). It is counted and not sampled, so it is exact.
+- **How much 16 starts can tell.** The programs cost only processor time, so each of them also played 256 other starts in both roles, 4,096 chases in all (the table below). The standard error of a margin from 16 starts is 0.8 to 2.8 s, by program, and 91 to 93 of 100 exams drawn from the 256 starts hold the long-run margin in their range. But one exam can flatter: the planner's margin is +11.4 s in its exam and +7.1 s in the long run. So one exam does not tell two entrants apart that lie two or three seconds from each other.
 - **A match is whole or it does not count.** Every game once, both roles from every start, nothing beside them, both robots under the reference cerebellum exactly as it stands in this folder:
   [`leaderboard.py`](../benchmark/leaderboard.py) refuses the rest.
+
+| program | margin in its exam, 16 starts | from 256 other starts | standard error of 16 starts | exams of 16 whose range holds the long-run margin |
+|---|---|---|---|---|
+| Map-based MPC brain | +12.3 s (+9.6 to +14.8) | +10.1 s (+9.3 to +10.8) | 1.5 s | 92 % |
+| Planner | +11.4 s (+8.0 to +14.6) | +7.1 s (+6.0 to +8.2) | 2.3 s | 93 % |
+| MPC brain | +5.4 s (+2.5 to +8.4) | +4.1 s (+3.2 to +4.9) | 1.7 s | 92 % |
+| Hugs the line | +1.7 s (+0.7 to +2.6) | +1.5 s (+1.0 to +1.9) | 0.9 s | 91 % |
+| Climbs and stays | 0 s (0 to 0) | 0 s (0 to 0) | 0.0 s | – |
+| Hides in narrow places | −1.9 s (−2.7 to −1.1) | −1.8 s (−2.2 to −1.4) | 0.9 s | 92 % |
+| Wanders about | −11.3 s (−17.1 to −5.8) | −13.1 s (−14.5 to −11.8) | 2.8 s | 93 % |
+| Stands still | −23.1 s (−24.5 to −21.7) | −23.0 s (−23.3 to −22.6) | 0.8 s | 93 % |
 
 ## The league of the cerebellums
 
@@ -141,7 +153,7 @@ replays them are in [`version1/`](../version1).
 | **The line was not judged,** and walls stood 1 m behind it | hips beyond the line in 883 of 976 chases between brains, by up to 0.86 m; the evader won chases outside the arena | there are no walls, and a robot whose hips cross the line is out. The driver looks 1.6 s ahead with a model of how this controller answers its commands ([`humanoid/motion.py`](../humanoid/motion.py)): in 576 chases of the fixed rules in all nine arenas 7 of 1,152 robots ran off |
 | **A robot could hide by standing still** in a narrow place: a chaser's point was moved out to where there is more room | not caught within 30 s at 84 of 255 places of the 12 m arena | a point at the other robot stays at it, and the last metre and a half are steered straight at it: now at 0 of 204 places there. In all nine arenas a chaser that hunts a robot which only stands fails at 12 of 2,994 places: at 7 the chaser falls on its way, at 5 it runs off |
 | **Three arenas let the chaser fall** from 0.8 m as the chase began: the files of 2015, 2021 and 2026 have its start at the height of a chest | in every chase there | both robots start on the floor, tried in every arena |
-| **Controllers dodge the robot that they chase.** Most have a depth camera and were trained on terrain alone: another robot is an obstacle to them | not known. In version 2's game it costs the chaser 1.8 s a chase if both robots see each other, and 9 of 384 robots run over the line instead of 1 | the other robot is blanked out of the depth image, unless a controller was trained with one before it and asks to see it (`sees_robots`) |
+| **Controllers hold back from the robot that they chase.** Most have a depth camera and were trained on terrain alone: they slow down before another robot as before an obstacle | not known. In version 2's game it costs the chaser 1.8 s a chase if both robots see each other, and 9 of 384 robots run over the line instead of 1 | the other robot is blanked out of the depth image, unless a controller was trained with one before it and asks to see it (`sees_robots`) |
 | **A chaser could win by falling** into the evader, and a fall late enough was none | any touch counted, down or not; a fall counted half a second after it began | a touch needs a chaser on its feet; a fall counts from its beginning; what came first counts |
 | **The starts were known,** all eight | a table of the best recorded answers would have scored 75, with the best brain at 68 | half of the exam starts where a public lottery says, after the entry was handed in |
 | **Resting on a platform,** out of reach | a robot that was told to stand in the middle of a crossing stood there | it goes on, over and down; and one that lies there has fallen |
