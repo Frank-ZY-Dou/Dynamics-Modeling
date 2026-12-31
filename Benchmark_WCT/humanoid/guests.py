@@ -172,6 +172,12 @@ def heading(quat):
     return math.atan2(2 * (w * k + i * j), 1 - 2 * (j * j + k * k))
 
 
+def crawling_heading(quat):
+    """The same for a robot that may be on its hands and knees, where the front of its pelvis looks at the floor: the way that its front and its spine point together."""
+    ahead = svm.rotation(quat) @ np.array([1.0, 0.0, 1.0])
+    return math.atan2(ahead[1], ahead[0])
+
+
 def turned(motion, angle):
     """The motion turned to the left about the place where it begins."""
     out, (cos, sin) = motion.copy(), (math.cos(angle), math.sin(angle))
@@ -225,7 +231,7 @@ class SonicPilot(svm.Pilot):
 
     def reset(self, seed=0):
         super().reset(seed)
-        self.plan, self.given, self.facing, self.ticks = None, None, 0.0, 0
+        self.plan, self.given, self.facing, self.ticks, self.low, self.rises = None, None, 0.0, 0, 0, 0
 
     def go_on(self, data, command):
         """Move the plan, 50 frames a second, on to this control step, where it has frame 0; draw it anew if it is time."""
@@ -234,19 +240,30 @@ class SonicPilot(svm.Pilot):
             self.plan = np.concatenate([data.qpos[at.root_qpos: at.root_qpos + 7], data.qpos[at.qpos]])[None]
         else:
             self.plan = self.plan[1:] if len(self.plan) > 1 else self.plan
-        off = heading(self.plan[0, 3:7]) - heading(data.qpos[at.root_qpos + 3: at.root_qpos + 7])
+        low = self.meta.get("crawl")
+        if command == svm.CRAWL:                              # down, then on; and up again by way of a squat, whatever it is told
+            self.low, self.rises = self.low + 1, sum(n for *_, n in low["up"])
+            order = next((o[:2] for k, o in enumerate(low["down"]) if self.low <= sum(n for *_, n in low["down"][: k + 1])), [low["mode"], low["speed"]])
+        elif self.rises:
+            self.low, self.rises = 0, self.rises - 1
+            order = next(o[:2] for k, o in enumerate(low["up"]) if self.rises >= sum(n for *_, n in low["up"][k + 1:]))
+        else:
+            order = None
+        towards = heading if order is None else crawling_heading
+        off = towards(self.plan[0, 3:7]) - towards(data.qpos[at.root_qpos + 3: at.root_qpos + 7])
         off, leash = math.atan2(math.sin(off), math.cos(off)), math.radians(how["leash"])
         if abs(off) > leash:
             back = math.copysign(leash, off) - off
             self.plan, self.facing = turned(self.plan, back), self.facing + back
-        mode, speed, way, turn = self.meta["command_plan"][command]
+        mode, speed, way, turn = self.meta["command_plan"][command] if order is None else (*order, 0.0, 0.0)
+        command = command if order is None else tuple(order)
         new, self.given = command != self.given, command
         self.ticks = 0 if new else self.ticks + 1
         if not new and (mode == 0 or self.ticks % how["every"]):
             return
         start, rate = float(how["ahead"]), how["fps"] * self.meta["control_dt"]
         if new or turn:                                       # straight on keeps the heading it had when it was told to
-            self.facing = heading(sampled(self.plan, np.array([start]))[0, 3:7]) + math.radians(turn)
+            self.facing = towards(sampled(self.plan, np.array([start]))[0, 3:7]) + math.radians(turn)
         drawn = self.policy.draw(sampled(self.plan, start + np.arange(4) / rate), mode, speed,
                                  self.facing + math.radians(way), self.facing)
         drawn = sampled(drawn, np.arange(int((len(drawn) - 1) / rate) + 1) * rate)
@@ -279,25 +296,69 @@ class SonicPilot(svm.Pilot):
         return self.targets(answer)
 
 
+class RelayPolicy:
+    """Two controllers for one robot: `feet` and `knees`, each a policy directory of its own beside this one."""
+
+    def __init__(self, directory, meta):
+        self.parts = {part: svm.Release(meta["assets"], (directory / where).resolve()) for part, where in meta["parts"].items()}
+
+
+class RelayPilot:
+    """A robot that goes from hand to hand: `feet` has it, but while it is told to crawl `knees` does.  On the other side `feet` takes it over as it is, on its hands
+    and knees, and gets up.  Each brings the gains of its motors, which a real G1 takes with every command too."""
+
+    moves_itself, closed = False, None
+
+    def __init__(self, release, model, address, terrain, seed=0):
+        self.meta, self.policy, self.at, self.terrain, self.model, self.parts, self.gains = release.meta, release.policy, address, terrain, model, {}, {}
+        for part, own in release.policy.parts.items():
+            self.parts[part] = own.pilot(model, address, terrain, seed)
+            self.gains[part] = model.actuator_gainprm[address.actuator].copy(), model.actuator_biasprm[address.actuator].copy()
+        self.reset(seed)
+
+    def reset(self, seed=0):
+        self.seed, self.now = seed, None
+        self.take("feet")
+
+    def take(self, part):
+        """Hand the robot to one of the two, which remembers nothing of what it did before."""
+        self.now = part
+        self.model.actuator_gainprm[self.at.actuator], self.model.actuator_biasprm[self.at.actuator] = self.gains[part]
+        self.parts[part].reset(self.seed)
+
+    def think(self, data, command):
+        wanted = "knees" if command == svm.CRAWL else "feet"
+        if wanted != self.now:
+            self.take(wanted)
+        return self.parts[self.now].think(data, command)
+
+    def __getattr__(self, name):                              # what others ask of a pilot (image, rays, mount, last_action): of the one who has the robot
+        if name in ("parts", "now"):
+            raise AttributeError(name)
+        return getattr(self.parts[self.now], name)
+
+
 FAMILIES = {"php_student": (PhpPolicy, PhpPilot), "holosoma_velocity": (HolosomaPolicy, HolosomaPilot),
-            "groot_decoupled": (GrootPolicy, GrootPilot), "sonic": (SonicPolicy, SonicPilot)}
+            "groot_decoupled": (GrootPolicy, GrootPilot), "sonic": (SonicPolicy, SonicPilot), "relay": (RelayPolicy, RelayPilot)}
 
 
 # ------------------------------------------------------------------------------------------- what svm.py asks for
-def load(directory, own, robot):
-    """(meta, policy) of the guest in `directory`: `own` is its meta.json, `robot` that of the release."""
+def load(directory, own, robot, assets=svm.ASSETS):
+    """(meta, policy) of the guest in `directory`: `own` is its meta.json, `robot` that of the release, `assets` the folder of the release."""
     differ = [key for key in MUST_AGREE if not svm.same(robot[key], own[key])]
     if differ or len(own["commands"]) != len(robot["commands"]):
         raise ValueError(f"the controller in {directory} was made for another robot or other commands: {differ}")
     taken = [key for key in own if key in robot and key not in OWN and not svm.same(robot[key], own[key])]
     if taken:
         raise ValueError(f"the controller in {directory} would change what is the same for everybody: {', '.join(taken)}")
-    meta = {**robot, **own}
+    meta = {**robot, **own, **({"assets": str(assets)} if "parts" in own else {})}
     return meta, FAMILIES[own["family"]][0](Path(directory), meta)
 
 
 def pilot(release, model, address, terrain, seed=0):
     """The guest at the controls of the robot at `address`, whose servos get its gains; their torque limits stay."""
+    if "parts" in release.meta:                               # each of its parts brings its own
+        return FAMILIES[release.meta["family"]][1](release, model, address, terrain, seed)
     stiffness, damping = np.array(release.meta["stiffness"]), np.array(release.meta["damping"])
     model.actuator_gainprm[address.actuator, 0] = stiffness
     model.actuator_biasprm[address.actuator, 1], model.actuator_biasprm[address.actuator, 2] = -stiffness, -damping

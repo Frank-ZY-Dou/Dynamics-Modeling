@@ -6,7 +6,8 @@
 | `clock1000/<BRAIN>/` | the exam on [the thinking clock](../docs/SCORING.md#the-thinking-clock), 1,000 tokens a second | 32 |
 | `rgb/<BRAIN>/` | the exam in [the onboard camera track](../benchmark/README.md#the-onboard-rgb-camera-track), of a brain that took the exam above, too; the Seeker's is in `exam/seeker/` | 32 |
 | `pairs/<A>_vs_<B>/` | two brains against each other | 16 or more |
-| `league/<ARENA>.json` | the league of the cerebellums, `benchmark/league.py`: outcomes only, one line a game; every game can be played again | 1,152 an arena |
+| `league/<ARENA>.json` | the league of the cerebellums, `benchmark/league.py`: outcomes only, one line a game; every game can be played again | 1,440 an arena |
+| `league_towns/<ARENA>.json` | the same league in [arenas without a flat way](../docs/ARENAS.md#arenas-whose-ground-goes-up-and-down), `map_101` to `map_112` | 1,440 an arena |
 
 What was played in version 1 of the game is in [`../version1/records`](../version1/records).
 
@@ -24,4 +25,5 @@ For every game `gNN_<chaser>_vs_<evader>_seed<S>`:
 ```bash
 python benchmark/play.py --replay records/exam/search --out runs/replay --workers 16      # a match again, every state compared
 python benchmark/league.py --check records/league --sample 60                              # a sample of the league again
+python benchmark/league.py --check records/league_towns --sample 60                        # and of the one in the towns
 ```

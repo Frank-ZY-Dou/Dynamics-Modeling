@@ -69,14 +69,34 @@ def describe(floor, parts, model=None):
                     for i, j in cells]
             row += "." if sum(near) >= 0.5 * max(len(near), 1) else "#"
         rows.append(row)
-    moves = [{"id": k, "over": d.platform, "from_side": d.side, "start": [round(v, 2) for v in d.at(d.run_up)],
+    moves = [{"id": k, "through" if d.gait == svm.CRAWL else "over": d.platform, "from_side": d.side, "start": [round(v, 2) for v in d.at(d.run_up)],
               "end": [round(v, 2) for v in d.end], "seconds": round(d.cost / 2.0 if d.seconds is None else d.seconds, 1)} for k, d in enumerate(floor.doors)]
     out = {"area": {"x": [-half_x, half_x], "y": [-half_y, half_y]}, "robot": {"height": 1.32, "run": "about 2 m/s", "walk": "0.9 m/s"},
            "structures": plan, "floor_map": rows, "moves_over_platforms": moves}
+    if getattr(floor, "levels", None):                                              # ground that goes up and down
+        out["ground"] = ground(floor)
     line_x, line_y = half_x + terrain.LINE, half_y + terrain.LINE
     out["line"] = (f"x = {-line_x:g} and {line_x:g}, y = {-line_y:g} and {line_y:g}: a robot whose hips are beyond it is out; a chaser out has "
                    "lost the chase, an evader out counts as touched")
     return out
+
+
+def ground(floor):
+    """What a player is told of ground that goes up and down: its parts, and its height every half metre.
+
+    parts: by name, the ground they cover and their lowest and highest upper edge.  height_map: like floor_map, one character per 0.5 m: the height of
+    the ground there in steps of 0.15 m, 0 to 9."""
+    parts = {}
+    for name, top, turn, half in zip(floor.levels.names, floor.levels.top, floor.levels.turn, floor.levels.half):
+        words = name.removeprefix(terrain.GROUND).split("_")
+        label = " ".join(w for w in words if not w.isdigit() and w not in ("up", "down"))          # all steps of one stair together
+        corners = np.array([top + a * half[0] * turn[:, 0] + b * half[1] * turn[:, 1] for a in (-1, 1) for b in (-1, 1)])
+        p = parts.setdefault(label, [corners.min(axis=0), corners.max(axis=0)])
+        p[0], p[1] = np.minimum(p[0], corners.min(axis=0)), np.maximum(p[1], corners.max(axis=0))
+    half_x, half_y = floor.bounds
+    rows = ["".join(str(min(9, int(round(float(floor.levels.under(x, y)) / 0.15)))) for x in np.arange(-half_x + 0.25, half_x, 0.5)) for y in np.arange(half_y - 0.25, -half_y, -0.5)]
+    return {"parts": [{"name": k, "x": [round(float(a[0]), 1), round(float(b[0]), 1)], "y": [round(float(a[1]), 1), round(float(b[1]), 1)],
+                       "height": [round(max(0.0, float(a[2])), 2), round(float(b[2]), 2)]} for k, (a, b) in parts.items()], "height_map": rows}
 
 
 def body(world, name, parts):
@@ -87,7 +107,8 @@ def body(world, name, parts):
             on = part
             break
     return {"x": round(x, 2), "y": round(y, 2), "z": round(z, 2), "heading": round(math.degrees(yaw)),
-            "speed": round(world.speed(name), 2), "on": on, "down": referee.is_down(world.pose(name))}
+            "speed": round(world.speed(name), 2), "on": on, "down": referee.is_down(world.hips(name)),
+            **({} if world.lift is None else {"ground": round(world.ground(x, y, float(world.data.qpos[world.pilots[name].at.root_qpos + 2])), 2)})}      # the height of what it is on
 
 
 def observe(world, floor, parts, me, other, step, steps, last, apart):

@@ -13,6 +13,7 @@
 | `motion.py` | how a robot answers its commands: measured once for every controller, for the driver to look ahead with |
 | `hands.py` | a strong hand, for a controller that wants one: it holds the structure that it touches until it is told to let go; everybody else plays as before |
 | `course.py` | how much room a robot needs beside structures: tried in chases against the reference, the same for every controller |
+| `ground.py` | what a controller can do with ground that goes up and down: ledges, stairs, ramps, gates and low passages, 24 trials each |
 | `moves.py` | what a policy can do at each platform: getting on, over and down, from many run-ups |
 | `doors.py` | how well the driver itself takes the robot over each platform, from anywhere: the quickest safe run-up, chosen on 24 trials and proven on 24 others; the crossings a game may use |
 | `agents.py`, `llm.py` | what a player sees and may answer; the fixed rules; the text a language model gets |

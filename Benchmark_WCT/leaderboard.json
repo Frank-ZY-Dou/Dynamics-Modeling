@@ -676,12 +676,6 @@
    "track": "rgb"
   },
   {
-   "brain": "opus56",
-   "records": "records/rgb/opus56",
-   "track": "rgb",
-   "pull": 39
-  },
-  {
    "brain": "sol62",
    "records": "records/exam/sol62",
    "pull": 44
@@ -834,6 +828,12 @@
    "records": "records/clock1000/terra61",
    "clock": 1000,
    "pull": 45
+  },
+  {
+   "brain": "opus56",
+   "records": "records/rgb/opus56",
+   "track": "rgb",
+   "pull": 39
   }
  ],
  "pairs": [
@@ -849,5 +849,32 @@
  ],
  "league": {
   "records": "records/league"
+ },
+ "relays": {
+  "platforms_crawl": {
+   "name": "`platforms_crawl`",
+   "what": "`wct_platforms` on its feet, SONIC on its hands and knees: for arenas with low passages ([model card](policies/platforms_crawl/MODEL_CARD.md))",
+   "data": "data/platforms_crawl",
+   "policy": "policies/platforms_crawl",
+   "spot_turns": true,
+   "play": "platforms-crawl"
+  }
+ },
+ "towns": {
+  "records": "records/league_towns",
+  "arenas": [
+   "map_101",
+   "map_102",
+   "map_103",
+   "map_104",
+   "map_105",
+   "map_106",
+   "map_107",
+   "map_108",
+   "map_109",
+   "map_110",
+   "map_111",
+   "map_112"
+  ]
  }
 }

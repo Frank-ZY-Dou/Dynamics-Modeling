@@ -92,9 +92,22 @@ that is a line of code. On a real robot one would have to cut the other one out 
 
 With both robots in each other's sight, 96 new starts in each arena, a chase ends 2.1 s (95%: +1.6 to +2.6) earlier than on `wct_moves_robust_s2`, in every one of the nine arenas, and 7 robots run over the line instead of 45. At the moments of the test above it touches the evader within a second and a half in 45 % of 702 if it sees it, and in 48 % if it does not; before the training these were 37 % and 57 %. Not all of the fault is gone: its own sight still costs it 0.5 s (95%: +0.2 to +0.8) a chase. It has learned to look past an opponent, not yet to use what it sees of one.
 
+## Stairs ask for sight
+
+On the flat floors of World Chase Tag's arenas a controller does not need eyes to run: SONIC, which is blind, stands fourth of ten in [the league](../LEADERBOARD.md#cerebellums). In [towns on a hillside](ARENAS.md#arenas-whose-ground-goes-up-and-down), terraces with stairs, ledges and gates and no flat way, it does. The same ten played the same league there, everyone against everyone, from 16 starts in both roles, in twelve arenas that a number drew: 17,280 chases, the fixed rules steering both robots.
+
+| cerebellums | flat floors: rating | they fall in | towns: rating | they fall in |
+|---|---|---|---|---|
+| the seven with a depth camera | −3.9 s to +1.5 s | 0.0 % to 9.8 % | −1.9 s to +3.1 s | 8 % to 19 % |
+| SONIC, blind | −0.6 s | 0.1 % | −12.8 s | 57 % |
+| GR00T decoupled, blind | −3.2 s | 0.1 % | −14.9 s | 59 % |
+| Holosoma FastSAC, blind | −11.5 s | 0.0 % | −13.8 s | 58 % |
+
+The three blind ones take the last three places: each of them falls in more than half of its chases. Among those that see, the order changes too: `wct_platforms_getup` is first (+3.1 s), and `wct_platforms`, first on flat floors, is third. What the camera alone is worth this does not say: the seven also had things to climb in their training, and of the three we do not know that. None of ours has had a flight of stairs. [The whole table](../LEADERBOARD.md#in-towns-on-a-hillside); `python benchmark/league.py --check records/league_towns --sample 60` plays a sample of its games again.
+
 ## The body makes the chaser, the brain the runner
 
-The league keeps the brain and changes the body: 12,960 chases, everyone against everyone in nine arenas, the fixed rules steering both robots. As chasers the ten cerebellums lie up to 10.1 s from each other, as evaders up to 2.9 s. The exam keeps the body and changes the brain, and there it is the other way round. No brain has chased much better so far than the fixed rules, which run at the other one: these catch themselves after 7.9 s on average, the best of the 21 others that know where the other robot is after 7.8 s. But the best runner stays free from them for 28.6 s. So in a chase it is the body that has to arrive, and where to flee to is a choice among many ways that end differently. ([Both boards](../LEADERBOARD.md).)
+The league keeps the brain and changes the body: 12,960 chases, everyone against everyone in nine arenas, the fixed rules steering both robots. As chasers the ten cerebellums lie up to 10.1 s from each other, as evaders up to 2.9 s. The exam keeps the body and changes the brain, and there it is the other way round. No brain has chased much better so far than the fixed rules, which run at the other one: these catch themselves after 7.9 s on average, the best of the 22 others that know where the other robot is after 7.8 s. But the best runner stays free from them for 28.6 s. So in a chase it is the body that has to arrive, and where to flee to is a choice among many ways that end differently. ([Both boards](../LEADERBOARD.md).)
 
 **From the same starts.** An entrant that comes later has eight other starts, for the lottery draws them anew. So we let the two best programs play from the 16 starts of the first commercial model as well, beside the board: there the map-based MPC brain comes to +10.9 s and the planner to +8.0 s, 2.0 s (95%: −0.3 to 4.4) and 5.0 s (1.1 to 8.8) less than GPT-6.3 Astra.
 
