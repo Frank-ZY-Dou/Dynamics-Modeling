@@ -96,6 +96,7 @@ The same exam for a brain that is given one picture every half second, from its 
 | **Qwen3.5-2B, fine-tuned for this game** against Planner | 16 | +18.9 s | < 0.001 | 13 of 16 | 0 of 16 | [`records/pairs/qwen35-2b-sft_vs_search`](records/pairs/qwen35-2b-sft_vs_search) |
 | **Qwen3.5-2B, fine-tuned for this game** against MPC brain | 16 | +17.6 s | < 0.001 | 13 of 16 | 1 of 16 | [`records/pairs/qwen35-2b-sft_vs_mpc`](records/pairs/qwen35-2b-sft_vs_mpc) |
 | **Qwen3.5-2B, fine-tuned for this game** against Map-based MPC brain | 16 | +6.9 s | < 0.001 | 5 of 16 | 0 of 16 | [`records/pairs/qwen35-2b-sft_vs_mpcmap`](records/pairs/qwen35-2b-sft_vs_mpcmap) |
+| **Qwen3.5-2B, fine-tuned for this game** against Claude Opus 5.6 (Claude Code) | 16 | +10.5 s | < 0.001 | 13 of 16 | 0 of 16 | [`records/pairs/qwen35-2b-sft_vs_opus56`](records/pairs/qwen35-2b-sft_vs_opus56) |
 
 ## Cerebellums
 
