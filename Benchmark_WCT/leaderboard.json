@@ -382,6 +382,16 @@
     "maker": "Qwen, fine-tuned",
     "colour": "#3f7d4e"
    }
+  },
+  "hydrogen": {
+   "name": "Gemini 4 Hydrogen (Antigravity)",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Antigravity client adds about 400 tokens of its own to every request, so this is an agent by the rule of CONTRIBUTING.md",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026c](docs/REFERENCES.md#google2026c)), model `gemini-4-hydrogen` (`gemini-4-hydrogen-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
+   "card": {
+    "code": "HYD",
+    "maker": "Google DeepMind",
+    "colour": "#74e0ff"
+   }
   }
  },
  "cerebellums": {
