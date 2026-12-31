@@ -50,6 +50,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="google2026"></a>Google DeepMind (2026) *Gemini 4 Neon: Model Card*. 18 November. Available at: [deepmind.google/models/model-cards/gemini-4-neon](https://deepmind.google/models/model-cards/gemini-4-neon/).<br><sub>Used for a brain on the board.</sub>
 
+<a id="google2026b"></a>Google DeepMind (2026b) *Gemini 4 Carbon: Model Card*. 10 November. Available at: [deepmind.google/models/model-cards/gemini-4-carbon](https://deepmind.google/models/model-cards/gemini-4-carbon/).<br><sub>Used for a brain on the board.</sub>
+
 <a id="google2026c"></a>Google DeepMind (2026c) *Gemini 4 Hydrogen: Model Card*. 12 November. Available at: [deepmind.google/models/model-cards/gemini-4-hydrogen](https://deepmind.google/models/model-cards/gemini-4-hydrogen/).<br><sub>Used for a brain on the board.</sub>
 
 <a id="google2026d"></a>Google DeepMind (2026d) *Gemini Helium: Model Card*. 18 December. Available at: [deepmind.google/models/model-cards/gemini-helium](https://deepmind.google/models/model-cards/gemini-helium/).<br><sub>Used for a brain on the board.</sub>

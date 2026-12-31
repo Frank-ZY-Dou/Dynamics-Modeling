@@ -383,6 +383,16 @@
     "colour": "#3f7d4e"
    }
   },
+  "carbon": {
+   "name": "Gemini 4 Carbon (Antigravity)",
+   "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model never called it: every answer was one model call",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026b](docs/REFERENCES.md#google2026b)), model `gemini-4-carbon` (`gemini-4-carbon-medium` at the client), called through the Antigravity command-line client (1.6.6, and 1.6.7 since it replaced itself 18 minutes into the first exam) by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
+   "card": {
+    "code": "CAR",
+    "maker": "Google DeepMind",
+    "colour": "#64748b"
+   }
+  },
   "helium": {
    "name": "Gemini Helium (Antigravity)",
    "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model never called it: every answer was one model call",
@@ -834,6 +844,17 @@
    "records": "records/rgb/opus56",
    "track": "rgb",
    "pull": 39
+  },
+  {
+   "brain": "carbon",
+   "records": "records/exam/carbon",
+   "pull": 41
+  },
+  {
+   "brain": "carbon",
+   "records": "records/clock1000/carbon",
+   "clock": 1000,
+   "pull": 41
   }
  ],
  "pairs": [
