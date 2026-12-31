@@ -12,12 +12,19 @@ SVM's repository at commit `6db2a228973fe1f2b6962bb3fbda704062ad55df` (fetched b
 | `make_clips.py` | rebuilds the terrain of SVM's `parkour16` clips to look and feel like the arena (`wct`, `wct_open`) and adds the moves (`wct_moves`) |
 | `make_walls.py` | `wct_walls`: `wct_moves` with one to four 2 m walls round every floor motion |
 | `php_runups.py` | run-ups to a platform as the driver of a chase leaves them; `make_clips.py` turns them into clips |
+| `php_sprints.py` | fast straight runs under a command of their own (14), for `make_clips.py --sprints` |
+| `php_crossings.py` | platforms crossed without stopping: climbs played faster, vaults and a hurdle, from short run-ups |
+| `record_crossings.py` | clips of a policy's own crossings of high platforms that are short along the way |
+| `clip_sets.py` | small changes to a clip set: leave out groups, or clips that sink into a platform; longer commands to turn |
 | `show_clips.py` | pictures of the clip sets, and the depth image the policy would see |
 | `train_wct.py` | one training run: `svm train` with one of three recipes |
 | `getup_expert.py` | an expert that gets up from any pose on the floor, trained with PPO, and the clips `getup__*` of its motions |
-| `train_runups.py` | `train_wct.py robust` with more practice of the run-up: displaced starts, a share of the episodes, thin low decks, a running mean of the weights; and a share of the episodes on get-up clips |
+| `stop_expert.py` | an expert that stops from a run in a short distance, trained on from the one above, and the clips `stop__*` of its motions |
+| `board_expert.py` | an expert that runs over a wide platform without stopping, trained with PPO, and the clips `near58frun*` of its motions |
+| `train_runups.py` | `train_wct.py robust` with more practice of the run-up: displaced starts, a share of the episodes, thin low decks, a running mean of the weights; a share of the episodes each on get-up clips, on fast runs, on platforms crossed without stopping and on running over a board; and hard pushes |
 | `train_opponent.py` | `train_wct.py robust` with another robot in the depth image that is not in the world, so that a controller no longer holds back from the one that it chases |
 | `average_snapshots.py` | one policy from the mean of several snapshots |
+| `evaluate_sprint.py` | how fast a cerebellum runs, whether it falls when its commands change, and how many hard pushes in a row it stands |
 | `score_table.py` | the scores of runs side by side: held-out clips crossed, the robot on its feet at the end |
 | [`../version1/training/evaluate_crossings.py`](../version1/training/evaluate_crossings.py) | two cerebellums side by side: 200 trials on every platform side of the 12 m Quad, and falls in games from other starts |
 | [`../version1/training/evaluate_getup.py`](../version1/training/evaluate_getup.py) | whether a cerebellum gets up: from lying still, and after a push |
@@ -154,13 +161,199 @@ These tests were made in version 1 of the game and run with its code. For the li
 `version1/data/wct_moves_robust_s2/quad12/doors.json` for the default. The changed driver exists only inside `evaluate_line.py`. The policy has no input that shows the line, so this training does not teach it to stay inside. The
 numbers are in the [model card](../policies/wct_platforms_getup/MODEL_CARD.md).
 
+## The policy `wct_platforms_sprint`
+
+`policies/wct_platforms_sprint/` is `wct_platforms_getup`, trained on with clips of a fast run, of quick stops, of platforms crossed
+without stopping and of running over a board, and with hard pushes. It is one network of the same shape, and every run practises every
+skill. The way to it was long: 17 runs and six means of snapshots, and what a run lacked decided on the clips of the next. All of
+them are listed here. `GETUP` below is `FINAL` of the section above, the weights of `wct_platforms_getup`.
+
+**1. Quick stops and fast runs.** 900 quick stops come from an expert, and 510 fast runs from the motion matcher. The fast runs have command
+14, which no policy trained here had used. They are straight: the policy cannot know of a bend that its command does not name, and learns to drift.
+
+```bash
+# the expert that stops: trained on from the get-up expert of the section above
+python training/stop_expert.py train --data DATA --out STOP1 --init STILL/at_500.pt --seed 22                       # used at 250
+python training/stop_expert.py train --data DATA --out STOP2 --init STOP1/at_250.pt --seed 23 --distance 3          # used at 500
+python training/stop_expert.py record STOP2/at_500.pt --data DATA --base getup_still --out getup_stop --count 900
+# the fast runs
+python training/php_sprints.py --out DATA/sprints --seed 228 --jobs 32                       # with the Python of PHP's environment
+python training/make_clips.py --moves DATA/sprints --base DATA/getup_stop --out DATA/wct_sprints --sprints
+```
+
+**2. Platforms crossed without stopping.** The motions come from PHP's matcher, three kinds of climb and four of vault and hurdle, and one
+group, `near94rthin`, from an earlier mean of this policy (M2 below, exported), because PHP has no motion for a high platform that is short along the
+way. Slow climbs under the command to run leave the set, and dash vaults leave it again, because the pelvis passes too low over the platform.
+
+```bash
+# php_crossings.py runs with the Python of PHP's environment and writes two faster databases into the folder of PHP's own
+export PHP_MOTION_DATABASE_DIR=...
+for NAME in climbs vaults high wall vaults_2 deep; do python training/php_crossings.py --set $NAME --out DATA/$NAME --jobs 32; done
+svm export --checkpoint-dir M2 --clips wct_moves --out M2_EXPORTED                        # M2: a mean of step 5
+python training/record_crossings.py --policy M2_EXPORTED --out DATA/high_short --runs 400 --count 160
+
+ADD="python training/make_clips.py --sprints"
+SETS="python training/clip_sets.py"
+$SETS without DATA/wct_sprints DATA/base --slow
+$ADD --moves DATA/climbs     --base DATA/base    --out DATA/cross_1  &&  $SETS sinking DATA/cross_1 --more .045
+$ADD --moves DATA/vaults     --base DATA/cross_1 --out DATA/cross_2  &&  $SETS sinking DATA/cross_2 --more .045
+$ADD --moves DATA/high       --base DATA/cross_2 --out DATA/cross_3  &&  $SETS sinking DATA/cross_3 --more .06
+$ADD --moves DATA/wall       --base DATA/cross_3 --out DATA/cross_4  &&  $SETS sinking DATA/cross_4 --more .06
+$ADD --moves DATA/high_short --base DATA/cross_4 --out DATA/cross_5
+$SETS without DATA/cross_5 DATA/base_6 neardash nearvaultd
+$ADD --moves DATA/vaults_2   --base DATA/base_6  --out DATA/cross_6  &&  $SETS sinking DATA/cross_6 --more .045
+$ADD --moves DATA/deep       --base DATA/cross_6 --out DATA/deeper   &&  $SETS sinking DATA/deeper --more .045
+$SETS turns DATA/deeper DATA/cross_7
+```
+
+**3. Running over a board.** PHP's climbs end in a crouch, so a platform of 1 m took seconds. These clips come from a second expert, trained
+with PPO like the one that gets up, which sees the true state of the robot and is used only to make clips. Eight stages, each from a
+snapshot of the one before:
+
+| stage | begin | grow | motors | high | slow | slower | thin | calm |
+|---|---|---|---|---|---|---|---|---|
+| seed | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 11 |
+| used at | 1,500 | 2,200 | 2,500 | 2,750 | 1,000 | 1,500 | 750 | 1,000 |
+
+```bash
+EXPERT="python training/board_expert.py"
+$EXPERT train begin --data DATA --base cross_7 --out BEGIN
+$EXPERT train grow  --data DATA --base cross_7 --out GROW --init BEGIN/at_1500.pt        # and so on, to calm
+$EXPERT record CALM/at_1000.pt --data DATA --base cross_7 --out over_thin   --count 800             # boards of 18 mm: 752 clips
+$EXPERT record CALM/at_1000.pt --data DATA --base cross_7 --out over_closed --count 400 --closed    # closed platforms: 399 clips
+mkdir DATA/over && cp DATA/over_thin/*.npz DATA/over_closed/*.npz DATA/over
+$SETS without DATA/cross_7 DATA/base_over near58fdeep near58f200 near76r                 # the slower ways over a wide platform
+$ADD --moves DATA/over --base DATA/base_over --out DATA/over_3
+```
+
+`over_1` holds 704 clips of an earlier recording, all on boards of 18 mm. `over_2` holds the same motions as `over_3`, but on wider
+boards, 1.2 m in the median; in `over_3` four of five were drawn 0.66 to 1.15 m wide. The present scripts make `over_3`.
+
+| set | clips for training | held out | new in it |
+|---|---|---|---|
+| `wct_sprints` | 4,793 | 675 | stops and fast runs |
+| `cross_2` | 5,166 | 714 | climbs of 0.58 m, dash and speed vaults |
+| `cross_3` | 5,288 | 728 | climbs of 0.94 m |
+| `cross_4` | 5,432 | 744 | a thin wall |
+| `cross_5` | 5,576 | 760 | high and short platforms, recorded from M2 |
+| `cross_6` | 5,972 | 804 | speed and cat vaults; no dash vaults of our own |
+| `cross_7` | 6,570 | 876 | climbs with a longer way on top; longer commands to turn on the spot |
+| `over_1` | 6,182 | 826 | running over a board, first recording; without the slower ways over a wide platform |
+| `over_2`, `over_3` | 6,584 | 871 | running over a board, second recording |
+
+The clips of `over_3`, training and held out, by what they show:
+
+| kind | groups | clips |
+|---|---|---|
+| running over a board of 18 mm, over a closed platform | `near58frun`, `near58frunc` | 752, 399 |
+| speed and cat vaults from a run-up, and the same at other heights | `nearvaults`, `nearvaultt`, `nearvaulttband`, `nearvaultc`, `nearvaultcup` | 100, 170, 170, 240, 240 |
+| climbs of 0.94 m from a run-up, the same at 1.00 m, high and short platforms | `near94r`, `near94rup`, `near94rthin` | 68, 68, 160 |
+| a thin wall from a run-up | `nearhurdle` | 160 |
+| low decks and climbs of `wct_runups_low` | `nearstepr`, `nearstepw`, `near58w`, `near58wup` | 240, 120, 140, 140 |
+| getting up, quick stops | `getup`, `stop` | 900, 900 |
+| fast runs | `sprints`, `sprintl`, `sprintsq`, `sprintx`, `sprintlq`, `sprintxq` | 140, 100, 80, 70, 70, 50 |
+| turns on the spot, stops and stops on platforms | `go`, `block`, `spot`, `top` | 120, 160, 80, 35 |
+| Super Visual Mimic's own | `locomotion`, `course`, and its climbs, steps, vaults, rolls and jumps | 595, 448, 540 |
+
+**4. Seventeen training runs**, each on one L40S 48 GB with 4,096 robots. "Used" are the snapshots that went into a mean or a next run; F is
+the last run, and its snapshot at 22,500 iterations is the policy.
+
+| run | starts from | clips | options | seed | used |
+|---|---|---|---|---|---|
+| S | `GETUP` | `wct_sprints` | `$A --sprint-share .10` | 811 | 5,000 |
+| P1 | `GETUP` | `wct_sprints` | `$A --sprint-share .10 --shove 2.5` | 812 | 1,250, 2,500 |
+| P2 | S at 5,000 | `wct_sprints` | `$A --sprint-share .10 --shove 2.0` | 814 | 1,250, 2,500 |
+| C1 | M1 | `cross_2` | `$A --sprint-share .10 --crossing-share .20 --shove 2.5` | 824 | 2,500 |
+| C2 | M1 | `cross_2` | `$B --crossing-share .20` | 826 | 3,125 |
+| C3, C4 | M1 | `cross_3` | `$B --crossing-share .22` | 827, 828 | 2,500, 3,125 of each |
+| C5 | M2 | `cross_4` | `$B --crossing-share .24` | 829 | 1,250, 2,500 |
+| C6 | M3 | `cross_5` | `$B --crossing-share .27 --actor-lr 1e-4` | 843 | 625, 1,250 |
+| C7 | M4 | `cross_5` | `$C --ema .998 --actor-lr 5e-5` | 851 | 624, 1,248 |
+| C8 | M4 | `cross_5` | `$C --ema .998 --actor-lr 1e-4` | 852 | 624 |
+| C9 | M5 | `cross_6` | `$C --ema .998 --actor-lr 1e-4` | 861 | 2,500 |
+| C10 | M5 | `cross_6` | `$C --ema .998 --actor-lr 2e-4` | 862 | 1,875, 2,500 |
+| L | M6 | `cross_7` | `$D --actor-lr 1e-4` | none | 10,000 |
+| R1 | L at 10,000 | `over_1` | `$D --actor-lr 1e-4 --run-over-share .15` | none | 10,000 |
+| R2 | R1 at 10,000 | `over_2` | `$D --actor-lr 3e-5 --run-over-share .15` | none | 2,500 |
+| F | R2 at 2,500 | `over_3` | `$D --actor-lr 1e-4 --run-over-share .15 --lane 1.5` | none | 22,500: the policy |
+
+```bash
+A="--starts --thin .667 --ema .998 --share .25 --low-share .2 --getup-share .15"
+B="--starts --thin .667 --ema .998 --share .25 --low-share .22 --getup-share .15 --sprint-share .08 --shove 2.5"
+C="--starts --thin .667 --share .20 --low-share .20 --getup-share .12 --sprint-share .06 --crossing-share .24 --shove 2.5"
+D="$C --ema .999 --thin-high .6 --limit 1.0 --cool-from 20000 --cool-to 40000"
+# for example P1 and F
+python training/train_runups.py $A --sprint-share .10 --shove 2.5 --clips wct_sprints --env.seed 812 \
+    --runner.snapshot-interval 1250 --runner.max-iterations 7501 --runner.init-from GETUP
+python training/train_runups.py $D --actor-lr 1e-4 --run-over-share .15 --lane 1.5 --clips over_3 \
+    --runner.snapshot-interval 2500 --runner.max-iterations 40001 --runner.init-from R2/2500
+```
+
+Snapshots were written every 1,250 iterations in S, P1, P2 and C1, every 312 in C7 and C8, every 625 in the other runs C and every
+2,500 from L on. S to C10 were asked for 1,249 to 10,001 iterations; S was stopped by hand after 5,000. L, R1, R2 and F
+were asked for 40,001 and stopped by hand too, F after 30,000. None of the runs was interrupted and started again.
+
+From iteration 20,000 on the steps of the policy shrink, down to 5 % at 40,000. Only F came so far: at 22,500 they were at 88 %.
+
+All runs have `--ema`, so a snapshot holds the policy twice: `actor.pt`, the running mean of the weights, and `actor_raw.pt`, the last
+weights. Everything here uses `actor.pt`: the starts of the next runs, the means below and the export. The policy is thus the running
+mean of F at 22,500 iterations, with a decay of .999 per update, or about the last 2,500 iterations. It is not a mean of several runs.
+The critic and the model of the dynamics are saved without a mean.
+
+**5. The means of the weights.** A snapshot named twice counts twice. The critic and the model of the dynamics are those of the last one named.
+
+```bash
+MEAN="python training/average_snapshots.py"
+$MEAN M1 P1/1250 P1/2500 P2/1250 P2/2500
+$MEAN M2 C1/2500 C2/3125 C3/2500 C3/3125 C4/2500 C4/3125
+$MEAN M3 M2 M2 C5/1250 C5/2500
+$MEAN M4 M2 M3 C6/625 C6/1250
+$MEAN M5 C8/624 C7/1248 C7/624
+$MEAN M6 M5 C9/2500 C10/1875 C10/2500
+svm export --checkpoint-dir F/22500 --clips wct_moves --out OUT
+```
+
+**6. What a repeat does not give back.**
+
+- The runs from L on had no `--env.seed`, so their random numbers cannot be drawn again. The others are not exact to the bit either: training
+  on a GPU is not.
+- The simulation in which the expert's motions were recorded had no fixed seed. `board_expert.py` now fixes it, so a repeat gives other clips of the
+  same kind.
+- The scripts grew along the way, and these are their last versions. C1 to C4 counted other frames into `--crossing-share`:
+  only beside tops above 0.45 m, and C2 also in Super Visual Mimic's climbs of 0.94 and 1.00 m. R1 missed the
+  board in 1 % of the terrains of the new clips, which stayed thicker than 18 mm there. The first stages of the expert ran with earlier
+  versions of its task, the first one without the platforms that grow. `over_1` was recorded with a stricter rule for the height of the pelvis.
+- Which snapshots went on, what was averaged and which clips came next was decided on development seeds, among many more runs than these. So the
+  numbers on development seeds flatter the policy.
+
+| test | development seeds |
+|---|---|
+| crossings | 100 to 195, 300 to 683, 700 to 827, 830 to 1085, 2000 to 4303 |
+| moves and proven crossings of the arenas | 1000 to 1047, 1200 to 1215, 1300 to 1315, 1400 to 1415, 1500 to 1531 |
+| platforms of set sizes | 0 to 291, 400 to 991 |
+| pushes | 2000 to 2255, 3000 to 4303, 5400 to 6423 |
+| getting up, also after a push | 9000 to 9127, 16000 to 21135 |
+| fast runs | 520000 to 525049 |
+| games | 540000 to 540047 |
+
+Seeds 74000 to 74199, 75000 to 75199, 530000 to 530199, 531000 to 536047 and 550000 to 556047 were used up by the final tests of earlier versions.
+Seeds 1000 to 1191 (platforms of set sizes), 1600 to 1615 (arenas), 4400 to 4527 (crossings), 6424 to 6935 (pushes) and 21136 to 21903
+(getting up) were first played by an earlier candidate, which fell behind `wct_platforms_getup` at getting up after a push and was dropped.
+The seeds and the numbers of the final test are in the [model card](../policies/wct_platforms_sprint/MODEL_CARD.md).
+
+```bash
+python training/evaluate_sprint.py --policy policies/wct_platforms_sprint --out NEW.json
+python training/evaluate_sprint.py --policy policies/wct_platforms_getup  --out OLD.json --fast 6      # it has no fast run: it is told to run
+python training/evaluate_sprint.py --report OLD.json NEW.json
+```
+
 ## Before a policy plays
 
 A trained policy may play only after it is measured, with the commands of
 [`../CONTRIBUTING.md`](../CONTRIBUTING.md#enter-a-cerebellum): how it answers its commands, its moves and its proven crossings. Its falls must be rare, or the games between brains measure the controller instead of the
 players. The numbers of the policies are in their model cards: [`policy/`](../policy/MODEL_CARD.md),
 [`policies/wct_walls_clean_s4/`](../policies/wct_walls_clean_s4/MODEL_CARD.md), [`policies/wct_platforms/`](../policies/wct_platforms/MODEL_CARD.md),
-[`policies/wct_platforms_getup/`](../policies/wct_platforms_getup/MODEL_CARD.md).
+[`policies/wct_platforms_getup/`](../policies/wct_platforms_getup/MODEL_CARD.md), [`policies/wct_platforms_sprint/`](../policies/wct_platforms_sprint/MODEL_CARD.md).
 
 ## The policy `wct_moves_opponent`
 
