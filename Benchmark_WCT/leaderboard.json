@@ -376,7 +376,7 @@
   "qwen35-2b-sft": {
    "name": "Qwen3.5-2B, fine-tuned for this game",
    "settings": "no thinking, temperature 0, at most 64 output tokens an answer; no tools, one model call per answer",
-   "source": "[Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2) (not public yet), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "source": "[Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
    "card": {
     "code": "Q2B",
     "maker": "Qwen, fine-tuned",
@@ -819,7 +819,17 @@
    "pull": 45
   }
  ],
- "pairs": [],
+ "pairs": [
+  {
+   "records": "records/pairs/qwen35-2b-sft_vs_search"
+  },
+  {
+   "records": "records/pairs/qwen35-2b-sft_vs_mpc"
+  },
+  {
+   "records": "records/pairs/qwen35-2b-sft_vs_mpcmap"
+  }
+ ],
  "league": {
   "records": "records/league"
  }
