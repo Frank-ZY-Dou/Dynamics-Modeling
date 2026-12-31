@@ -185,7 +185,7 @@
   },
   "terra61": {
    "name": "GPT-6.1 Terra (Codex)",
-   "settings": "medium effort. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 3,925 answers did the model call a tool: every answer was one model call",
+   "settings": "medium effort in both exams. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 1,343 answers did the model call a tool: every answer was one model call",
    "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-1-terra/) ([OpenAI, 2026a](docs/REFERENCES.md#openai2026a)), model `gpt-6.1-terra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
    "card": {
     "code": "TER",
@@ -680,6 +680,11 @@
    "records": "records/exam/still"
   },
   {
+   "brain": "terra61",
+   "records": "records/exam/terra61",
+   "pull": 45
+  },
+  {
    "brain": "wander",
    "records": "records/exam/wander"
   },
@@ -806,6 +811,12 @@
    "records": "records/clock1000/helium",
    "clock": 1000,
    "pull": 43
+  },
+  {
+   "brain": "terra61",
+   "records": "records/clock1000/terra61",
+   "clock": 1000,
+   "pull": 45
   }
  ],
  "pairs": [],
