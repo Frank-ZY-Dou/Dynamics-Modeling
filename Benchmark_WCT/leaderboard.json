@@ -383,6 +383,16 @@
     "colour": "#3f7d4e"
    }
   },
+  "hydrogen": {
+   "name": "Gemini 4 Hydrogen (Antigravity)",
+   "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model called it in 1 of its 1,286 answers and gave that answer in a second model call; every other answer was one model call",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026c](docs/REFERENCES.md#google2026c)), model `gemini-4-hydrogen` (`gemini-4-hydrogen-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
+   "card": {
+    "code": "HYD",
+    "maker": "Google DeepMind",
+    "colour": "#74e0ff"
+   }
+  },
   "sonnet56": {
    "name": "Claude Sonnet 5.6 (Claude Code)",
    "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
@@ -764,6 +774,17 @@
    "records": "records/clock1000/sonnet56",
    "clock": 1000,
    "pull": 40
+  },
+  {
+   "brain": "hydrogen",
+   "records": "records/exam/hydrogen",
+   "pull": 42
+  },
+  {
+   "brain": "hydrogen",
+   "records": "records/clock1000/hydrogen",
+   "clock": 1000,
+   "pull": 42
   }
  ],
  "pairs": [],
