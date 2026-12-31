@@ -214,7 +214,7 @@ Arm posture changes both the timing and the peak of a catch. The model cannot es
 - [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games
   ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)), and so do the other scripts ([#23](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/23)); Claude Opus 5.6 and the player program for the Claude Code client
   ([#27](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/27)), and the same model in both exams of version 2 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)); Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)) and DeepSeek-V4.1-Flash ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) in both exams;
-  and a Qwen3.5-2B that he trained for the game, which leads both boards ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)).
+  and a Qwen3.5-2B trained for the game, which leads both boards ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)).
 - [Zhengming Yu](https://github.com/Yzmblog): the Blacklist Flight Club arena of 2018, measured from two recordings
   ([#14](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/14)), and the tool that says which point to measure next ([#21](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/21)).
 - [Xiaoyan Cong](https://oliver-cong02.github.io/): Gemini 4 Neon in both exams of version 2, with the player program for the Antigravity client ([#36](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/36)); and the
