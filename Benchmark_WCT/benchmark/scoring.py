@@ -94,6 +94,11 @@ def profile(chased, fled, limit=None):
                for key, what in (("own_falls", "fell"), ("own_exits", "out"))}}
 
 
+def told(seconds):
+    """A mean time, or a dash for a role that was not played."""
+    return "–" if seconds is None else f"{seconds:.1f} s"
+
+
 def profiles(games, limit=None):
     """entrant -> its profile, best first.  games: {(chaser, evader, start): record}."""
     names = sorted({n for key in games for n in key[:2]})
@@ -365,7 +370,8 @@ def main():
         print(f"{folder}: {len(games)} games")
         print("| entrant | margin | caught, as chaser | average chase time | escaped, as evader | average time free | evasion difference | own falls | ran off |\n" + "|---" * 9 + "|")
         for n, p in profiles(games).items():
-            print(f"| {n} | {p['margin']:+.1f} s | {p['caught']} of {p['chases']} | {p['chase_time']:.1f} s | {p['escaped']} of {p['runs']} | {p['free_time']:.1f} s | {p['difference']:+d} | {p['own_falls']} | {p['own_exits']} |")
+            margin = f"{p['margin']:+.1f} s" if p["chases"] and p["runs"] else told(None)
+            print(f"| {n} | {margin} | {p['caught']} of {p['chases']} | {told(p['chase_time'])} | {p['escaped']} of {p['runs']} | {told(p['free_time'])} | {p['difference']:+d} | {p['own_falls']} | {p['own_exits']} |")
         for a, b, points, clock, winner in matches(games):
             _, more, p = longer(games, a, b)
             print(f"{a} {points[0]} : {points[1]} {b} in evasions, total time free {clock[0]:.1f} s to {clock[1]:.1f} s: {winner or 'nobody'} wins; "
