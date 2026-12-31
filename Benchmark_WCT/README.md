@@ -73,7 +73,7 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 <!-- end of tables -->
 
 **About the leader.** Fine-tuned Qwen3.5-2B leads both exams. Its two teacher policies trained against the same fixed rules used as the exam opponent.
-The [replays](records/exam/qwen35-2b-sft) are public. Access to the weights is restricted.
+The [replays](records/exam/qwen35-2b-sft) and [the weights](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2) are public.
 
 **Version 2 entries.** [Linzhan Mou](https://github.com/Friedrich-M) entered Claude Opus 5.6 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)), Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)),
 DeepSeek-V4.1-Flash-1214 ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) and fine-tuned Qwen3.5-2B ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)).

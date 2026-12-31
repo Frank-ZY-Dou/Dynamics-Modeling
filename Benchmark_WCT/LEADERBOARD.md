@@ -74,7 +74,11 @@ The same exam for a brain that is given one picture every half second, from its 
 
 ### Head to head
 
-*No two brains have met in version 2 yet.*
+| the better one first | starts | free longer by | p | escaped, the first | escaped, the other | records |
+|---|---|---|---|---|---|---|
+| **Qwen3.5-2B, fine-tuned for this game** against Planner | 16 | +18.9 s | < 0.001 | 13 of 16 | 0 of 16 | [`records/pairs/qwen35-2b-sft_vs_search`](records/pairs/qwen35-2b-sft_vs_search) |
+| **Qwen3.5-2B, fine-tuned for this game** against MPC brain | 16 | +17.6 s | < 0.001 | 13 of 16 | 1 of 16 | [`records/pairs/qwen35-2b-sft_vs_mpc`](records/pairs/qwen35-2b-sft_vs_mpc) |
+| **Qwen3.5-2B, fine-tuned for this game** against Map-based MPC brain | 16 | +6.9 s | < 0.001 | 5 of 16 | 0 of 16 | [`records/pairs/qwen35-2b-sft_vs_mpcmap`](records/pairs/qwen35-2b-sft_vs_mpcmap) |
 
 ## Cerebellums
 
@@ -120,7 +124,7 @@ The same exam for a brain that is given one picture every half second, from its 
 | **Hugs the line** | this repository: [`humanoid/exploits.py`](humanoid/exploits.py) | no model: chases like the fixed rules; flees along the edge of the arena |
 | **Climbs and stays** | this repository: [`humanoid/exploits.py`](humanoid/exploits.py) | no model: chases like the fixed rules; flees onto a platform and asks to stand there |
 | **DeepSeek-V4.1-Flash-1214** | [DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) ([DeepSeek-AI, 2026](docs/REFERENCES.md#deepseek2026)), open weights `deepseek-ai/DeepSeek-V4.1-Flash-1214`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) as `accounts/fireworks/models/deepseek-v4p1-flash-1214`, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` low, temperature 1.0 and top_p 1.0 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
-| **Qwen3.5-2B, fine-tuned for this game** | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2) (not public yet), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | no thinking, temperature 0, at most 64 output tokens an answer; no tools, one model call per answer |
+| **Qwen3.5-2B, fine-tuned for this game** | [Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | no thinking, temperature 0, at most 64 output tokens an answer; no tools, one model call per answer |
 
 | cerebellum | what | source | licence of the weights |
 |---|---|---|---|
