@@ -175,7 +175,7 @@
   },
   "sol62": {
    "name": "GPT-6.2 Sol (Codex)",
-   "settings": "medium effort in both exams. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md",
+   "settings": "medium effort in both exams. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 27 of its 1,864 answers the model called a tool first and answered in a second model call; every other answer was one model call",
    "source": "[OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol) ([OpenAI, 2026b](docs/REFERENCES.md#openai2026b)), model `gpt-6.2-sol`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
    "card": {
     "code": "SOL",
@@ -676,6 +676,11 @@
    "track": "rgb"
   },
   {
+   "brain": "sol62",
+   "records": "records/exam/sol62",
+   "pull": 44
+  },
+  {
    "brain": "still",
    "records": "records/exam/still"
   },
@@ -783,6 +788,12 @@
    "brain": "sonnet56",
    "records": "records/exam/sonnet56",
    "pull": 40
+  },
+  {
+   "brain": "sol62",
+   "records": "records/clock1000/sol62",
+   "clock": 1000,
+   "pull": 44
   },
   {
    "brain": "sonnet56",
