@@ -109,6 +109,23 @@ The same exam for a brain that is given one picture every half second, from its 
 
 12,960 chases: everyone against everyone in 9 arenas, the fixed rules steering both robots, from 16 starts in both roles. Rating: seconds a chase; the difference of two ratings is how much longer the one stays free from the other than the other from it, as nearly as single numbers can say that of all pairs at once (least squares), counted from `wct_moves_robust_s2`; under it the range if the starts were drawn again (95%). As chaser and as evader: the two parts of it. Then the rating in each arena alone. Crossings: sides of platforms in all these arenas over which its driver is proven (doors.py).
 
+### In towns on a hillside
+
+| | cerebellum | rating | as chaser | as evader | falls, exits | on flat floors |
+|---|---|---|---|---|---|---|
+| 1 | **`wct_platforms_getup`** | **+3.1 s**<br><sub>+1.8 to +4.3</sub> | +2.3 | +0.8 | 8%, 5% | 2 |
+| 2 | **`wct_walls_clean_s4`** | **+2.2 s**<br><sub>+1.0 to +3.4</sub> | +1.6 | +0.6 | 9%, 7% | 6 |
+| 3 | **`wct_platforms`** | **+0.4 s**<br><sub>−0.8 to +1.8</sub> | +0.5 | −0.1 | 14%, 6% | 1 |
+| 4 | **`wct_moves_opponent`** | **+0.1 s**<br><sub>−1.1 to +1.2</sub> | +0.1 | 0 | 14%, 6% | 5 |
+| 5 | **`wct_moves_robust_s2`** | **0**<br><sub>the zero</sub> | 0 | 0 | 14%, 8% | 3 |
+| 6 | **PHP student** | **−1.0 s**<br><sub>−2.2 to +0.2</sub> | −0.9 | −0.1 | 19%, 6% | 7 |
+| 7 | **Super Visual Mimic, released policy** | **−1.9 s**<br><sub>−3.0 to −0.7</sub> | −1.8 | −0.1 | 19%, 9% | 9 |
+| 8 | **SONIC** | **−12.8 s**<br><sub>−13.9 to −11.7</sub> | −9.8 | −3.0 | 57%, 2% | 4 |
+| 9 | **Holosoma FastSAC** | **−13.8 s**<br><sub>−14.8 to −12.7</sub> | −10.6 | −3.2 | 58%, 0% | 10 |
+| 10 | **GR00T decoupled** | **−14.9 s**<br><sub>−16.0 to −13.8</sub> | −10.9 | −4.0 | 59%, 6% | 8 |
+
+17,280 chases in 12 generated arenas that have no flat way ([stairs, ledges and gates](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down)), under the same rules and counted as above; the last column: the place in the league above. The starts were drawn by a lottery whose round was named beforehand.
+
 ## What was entered
 
 | brain | source | settings |

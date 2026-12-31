@@ -178,15 +178,40 @@ def ledge_doors(floor, climb=None):
     return out
 
 
+# ---- low passages (terrain.burrows): through them on hands and knees, for a controller that can (motion.json, `crawl`: the lowest and the highest roof under which it has shown it)
+BEFORE_LOW, OUT_OF_IT, UP_AGAIN = 0.95, 0.55, 0.2                # metres from the hips to the mouth when it goes down; from the far mouth to them when its feet are out; and to the end
+FROM_FAR = 2.4                                                   # metres from the place before the mouth at which it begins to line up
+WALKS_IN = (0.22, 0.16, 0.45)                                    # radians off the lane, metres beside it and metres before the place where it would stop, with which it goes down as it walks
+CRAWLS, GOES_DOWN, GETS_UP = 0.48, 2.2, 1.3                      # metres a second on hands and knees; seconds to stop square before the mouth and go down; to stand again
+
+
+def burrow_doors(floor, passages, roofs):
+    """The doors through low passages, both ways, whose roof is neither lower nor higher above the ground than those of `roofs`, (lowest, highest)."""
+    out = []
+    for name, axis, low, high in passages:
+        if not roofs[0] - 0.005 <= high[2] - low[2] <= roofs[1] + 0.005:
+            continue
+        lane, long = 0.5 * (low[1 - axis] + high[1 - axis]), float(high[axis] - low[axis])
+        for side, sign, face in (("on", 1.0, float(low[axis])), ("back", -1.0, float(high[axis]))):
+            point = lambda off: (face + off * sign, float(lane)) if axis == 0 else (float(lane), face + off * sign)      # noqa: E731
+            level = all(abs((floor.levels.under(*point(o)) if floor.levels else 0.0) - low[2]) < 0.03 for o in (-BEFORE_LOW, -0.5, -0.1, long + 0.1, long + 0.5, long + OUT_OF_IT + UP_AGAIN))
+            seconds = GOES_DOWN + (BEFORE_LOW + long + OUT_OF_IT) / CRAWLS + GETS_UP
+            if level:
+                out.append(Door("over", name, side, svm.CRAWL, BEFORE_LOW, point(0.0), (sign, 0.0) if axis == 0 else (0.0, sign), point(long + OUT_OF_IT + UP_AGAIN), float(high[2]), PACE * (seconds + HESITATE), seconds))
+    return out
+
+
 class ArenaMap(FloorMap):
     """A floor map with doors.  Distances are metres of running; a door costs as much as running in its time."""
 
     def __init__(self, parts, doors=(), **options):
-        climb = options.pop("climb", None)
+        climb, passages = options.pop("climb", None), options.pop("passages", ())
         super().__init__(parts, **options)
         self.parts = parts
         if self.levels:
             doors = [*doors, *ledge_doors(self, climb)]
+        if passages and climb and climb.get("under"):
+            doors = [*doors, *burrow_doors(self, passages, climb["under"])]
         self.steps_down = [(low, high) for low, high in parts.values() if 0.2 < high[2] < 0.45 and high[2] - low[2] < 0.03
                            and min(high[:2] - low[:2]) > 0.6]                                  # the Starter Plate
         self.doors = [d for d in doors if d.move == "over" and self._usable(d)]
@@ -194,6 +219,13 @@ class ArenaMap(FloorMap):
         self.starts = [self.index(*d.at(d.run_up)) for d in self.doors]
         self.ends = [self.index(*d.end) for d in self.doors]
         self._ways, self._fields = None, {}                             # the steps from every cell; the last fields of `reach`
+        self.passages = tuple(passages)
+        if passages:                                                    # halves that only a low passage joins are one floor for whoever gets through
+            self.stand_in(*self.point(tuple(int(v) for v in np.argwhere(self.main)[0])))
+
+    def stand_in(self, x, y):
+        """From now on the floor is what can be reached from a place and left for it again: for a robot that cannot crawl, the half of a walled arena in which it stands."""
+        self.main, self._roomy = self.free & np.isfinite(self.reach(x, y)) & np.isfinite(self.reach(x, y, towards=True)), {}
 
     def _usable(self, door, lands=True):
         """Both ends of a door must lie on free floor."""
@@ -374,7 +406,7 @@ class Driver:
         speed = float(svm.hypot(*velocity))
         self.trail = [*self.trail[-LAGS * STEPS:], (x, y, yaw)]
         self.last = self._command(step, x, y, z, yaw, upright, speed, goal, news)
-        self.given = [*self.given[-LAGS * STEPS:], self.last]
+        self.given = [*self.given[-LAGS * STEPS:], svm.WALK if self.last == svm.CRAWL else self.last]
         return self.last
 
     def _command(self, step, x, y, z, yaw, upright, speed, goal, news):
@@ -389,7 +421,7 @@ class Driver:
             if step < self.until and math.dist((x, y), self.stuck_at) < 0.6 and self._safe(self.last):
                 return self.last
             self.phase = "floor"
-        if self.still >= 40 and self.phase != "cross" or self.still >= 100:
+        if self.still >= 40 and self.phase != "cross" or self.still >= (100 if self.last != svm.CRAWL else 200):
             if self.door is not None:
                 self.banned[self.door] = step + 500
             self._note(step, "stuck", (x, y))
@@ -455,7 +487,7 @@ class Driver:
             if math.dist(here, goal) < ARRIVE:
                 return self._stand()
         points, door = floor.way(cost, *here, shut=shut)
-        if door is not None and math.dist(here, points[-1]) < 1.2:
+        if door is not None and math.dist(here, points[-1]) < (1.2 if floor.doors[door].gait != svm.CRAWL else FROM_FAR):
             d = floor.doors[door]
             if d.platform not in floor.parts:                                # a ledge: without a stop, if the robot comes at it straight
                 (to_go, aside), off = d.lane(*here), math.atan2(d.heading[1], d.heading[0]) - yaw
@@ -633,6 +665,11 @@ class Driver:
             self.phase, self.door, self.marked = "floor", None, False
             self.last = svm.STAND
             return self.last
+        low = door.gait == svm.CRAWL
+        if low and not self.marked and door.run_up - 0.05 < to_go < door.run_up + WALKS_IN[2] and abs(square) < WALKS_IN[0] and abs(aside) < WALKS_IN[1] and self.last == svm.WALK:
+            self.phase, self.until = "cross", step + CROSS                        # it comes straight at the mouth: down without a stop
+            self.last = door.gait
+            return self.last
         if self.marked and away > OFF_MARK:
             self.marked = False
         if not self.marked and away < AT_MARK + BRAKE * speed:
@@ -649,11 +686,12 @@ class Driver:
                     self.last = door.gait
             return self.last
         if step % 10 == 0 or self.last == svm.STAND:
-            turn = bearing(here, yaw, mark)
+            aim = door.at(max(to_go - LOOK_AHEAD, door.run_up - 0.6)) if low and to_go > door.run_up + 0.4 else mark      # onto the lane first, so that it comes straight at the mouth
+            turn = bearing(here, yaw, aim)
             if abs(turn) > (0.25 if self.last in (SPOT_LEFT, SPOT_RIGHT) else 0.65):
                 self.last = SPOT_LEFT if turn > 0 else SPOT_RIGHT
             else:
-                self.last = steer(self.floor, here, yaw, mark, gait=svm.WALK, slack=0.10)
+                self.last = steer(self.floor, here, yaw, aim, gait=svm.WALK, slack=0.10)
         return self.last
 
     def _cross(self, step, x, y, z, upright):
@@ -661,6 +699,8 @@ class Driver:
         along = (x - door.edge[0]) * door.heading[0] + (y - door.edge[1]) * door.heading[1]
         length = math.dist(door.edge, door.end) - 0.2
         self.above = self.above or (over(self.floor.parts[door.platform], x, y, z) if door.platform in self.floor.parts else along > 0.1)
+        if door.gait == svm.CRAWL and along > length:
+            self.last = svm.WALK                                     # out on the other side: up again
         if along > length and z < 1.0 and upright > 0.75:
             self._note(step, *(("over", door.platform + " " + door.side) if self.above else ("missed", (round(x, 2), round(y, 2)))))
             self.phase, self.door, self.above = "floor", None, False

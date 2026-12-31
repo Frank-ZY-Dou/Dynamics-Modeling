@@ -26,6 +26,8 @@ LOW_ROOF = 1.30              # metres: in an arena with ground of this kind a ro
 BRINK = 0.20                 # metres more that a robot on raised ground keeps from an edge: it can fall off, and one that turns at a run slides
 STEEP, BEFORE = 0.12, 5      # metres of relief from which ground is a stair, to be taken straight; cells before and behind it that count as part of it
 ASKEW = 4.0                  # what a metre across a stair costs more than one straight up or down it
+LOW = "low_"                 # a site, a box, whose name begins with `low_x_` or `low_y_` is the inside of a low passage along x or y: through it on hands and knees
+MOUTH, ASIDE = 1.3, 0.3      # metres before, behind and beside a low passage within which a robot that is low, or lies, has not fallen: it goes down there and gets up again
 
 
 def solid_parts(model):
@@ -58,6 +60,26 @@ def sites(model, prefix):
     """The positions of the sites whose names begin with `prefix`, in the order of their names."""
     names = sorted(model.site(k).name for k in range(model.nsite) if model.site(k).name.startswith(prefix))
     return [tuple(float(v) for v in model.site(name).pos) for name in names]
+
+
+def burrows(model):
+    """[(name, axis along which it leads, low corner, high corner)] of the low passages of an arena: the boxes of its sites `low_x_...` and `low_y_...`."""
+    out = []
+    for k in range(model.nsite):
+        name = model.site(k).name
+        if name.startswith(LOW):
+            at, half = np.array(model.site_pos[k], float), np.array(model.site_size[k], float)
+            out.append((name, "xy".index(name[len(LOW)]), at - half, at + half))
+    return sorted(out, key=lambda b: b[0])
+
+
+def crouching(passages):
+    """(x, y) -> whether a robot with its hips there may be on its hands and knees: in a low passage, or near its mouths."""
+    boxes = []
+    for _, axis, low, high in passages:
+        more = np.array([MOUTH, ASIDE] if axis == 0 else [ASIDE, MOUTH])
+        boxes.append((*(low[:2] - more), *(high[:2] + more)))
+    return lambda x, y: any(a <= x <= c and b <= y <= d for a, b, c, d in boxes)
 
 
 def arena(model, robots=()):
@@ -466,6 +488,19 @@ class FloorMap:
     def metres(self, x, y):
         """Metres on foot from every free cell to a point, as they are, without tolls; inf where there is no way."""
         return self.field(x, y, tolls=False)
+
+    def metres_through(self, x, y, passages):
+        """The same with the low passages of the arena, whoever may be able to crawl."""
+        far, todo = self.metres(x, y), list(passages)
+        for _ in range(len(todo)):                                     # a passage may lead to the next one
+            for _, axis, low, high in todo:
+                lane, ends = 0.5 * (low[1 - axis] + high[1 - axis]), (float(low[axis]) - 0.9, float(high[axis]) + 0.9)
+                a, b = [(e, lane) if axis == 0 else (lane, e) for e in ends]
+                for one, other in ((a, b), (b, a)):
+                    there = float(far[self.index(*one)])
+                    if there < math.inf and not math.isfinite(far[self.index(*other)]):
+                        far = np.minimum(far, there + math.dist(a, b) + self.metres(*other))
+        return far
 
     def field(self, x, y, tolls=True):
         """Walking distance, with the tolls, from every free cell to a point; inf where there is no way."""

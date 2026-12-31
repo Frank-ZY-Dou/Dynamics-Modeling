@@ -69,7 +69,7 @@ def describe(floor, parts, model=None):
                     for i, j in cells]
             row += "." if sum(near) >= 0.5 * max(len(near), 1) else "#"
         rows.append(row)
-    moves = [{"id": k, "over": d.platform, "from_side": d.side, "start": [round(v, 2) for v in d.at(d.run_up)],
+    moves = [{"id": k, "through" if d.gait == svm.CRAWL else "over": d.platform, "from_side": d.side, "start": [round(v, 2) for v in d.at(d.run_up)],
               "end": [round(v, 2) for v in d.end], "seconds": round(d.cost / 2.0 if d.seconds is None else d.seconds, 1)} for k, d in enumerate(floor.doors)]
     out = {"area": {"x": [-half_x, half_x], "y": [-half_y, half_y]}, "robot": {"height": 1.32, "run": "about 2 m/s", "walk": "0.9 m/s"},
            "structures": plan, "floor_map": rows, "moves_over_platforms": moves}
@@ -108,7 +108,7 @@ def body(world, name, parts):
             break
     return {"x": round(x, 2), "y": round(y, 2), "z": round(z, 2), "heading": round(math.degrees(yaw)),
             "speed": round(world.speed(name), 2), "on": on, "down": referee.is_down(world.hips(name)),
-            **({} if world.lift is None else {"ground": round(world.lift(x, y), 2)})}        # the height of what it stands on
+            **({} if world.lift is None else {"ground": round(world.ground(x, y, float(world.data.qpos[world.pilots[name].at.root_qpos + 2])), 2)})}      # the height of what it is on
 
 
 def observe(world, floor, parts, me, other, step, steps, last, apart):

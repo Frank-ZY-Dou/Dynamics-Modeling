@@ -179,7 +179,7 @@ python benchmark/play.py --arena rmua2022 --policy walls-clean-s4 --match rules,
 
 ## Arenas whose ground goes up and down
 
-In the arenas above a robot runs round things. In these it runs up, down, over and through them. A number draws each one, so there are as many as there are numbers, and nobody can
+In the arenas above a robot runs round things. In these it runs up, down, over and through them, and in some it crawls. A number draws each one, so there are as many as there are numbers, and nobody can
 have prepared for the next:
 
 ```bash
@@ -187,10 +187,12 @@ python arena/generate.py 117                                        # writes are
 python benchmark/play.py --match search,rules --arena map_117 --seeds 2 --from-seed 7000 --out runs/hills
 ```
 
-48 of them are here, in [`arena/generated/`](../arena/generated). An arena is 12 x 12 m and the same after half a turn, so that no side is better.
+93 of them are here, in [`arena/generated/`](../arena/generated). An arena is 12 x 12 m and the same after half a turn, so that no side is better.
 
 | numbers | what they are |
 |---|---|
+| from 300 on | **a walled town**: such a town with a wall of 1.35 m through its middle, and in the wall two or four holes that are 1 m wide and 0.80 m high. Stairs, ledges, gates and low passages in one |
+| from 200 on | **low passages**: a wall of 1.35 m from line to line with holes that are 1 m wide and 0.80 m high, or a bridge of 0.90 m with a stair at each end and the same holes under its middle. Who wants to the other half goes down on hands and knees, or runs round by the stairs. Before and behind them stands what the numbers below 100 have |
 | from 100 on | **a town on a hillside**: sixteen terraces of 3 x 3 m between the floor and 0.90 m, no flat way anywhere. Neighbours one step apart are stepped onto; from 0.45 m on there is a stair at one place of the edge, and elsewhere one climbs up or drops off. Gates of 1.35 m stand on some, for a robot of 1.32 m |
 | below 100 | **a middle row from line to line**, a ridge of 0.75 m, a wall with tunnels, or both: who wants to the other half goes over or through. Before and behind it stand stepped hills, decks with a stair or a ramp, blocks to climb, tunnels, waves and fields of uneven tiles |
 | `levels` | the first of them, laid out by hand ([`arena/make_levels.py`](../arena/make_levels.py)): the arena of the film at the top of the [front page](../README.md) |
@@ -203,6 +205,11 @@ robot over them, straight and without turning on them, and keeps off the edges. 
 trials ([`humanoid/ground.py`](../humanoid/ground.py), at least 9 of 10 done). The hips of a robot count from the ground around it, so that who lies on a deck for a moment while climbing onto it has not
 fallen. A brain gets the parts of the ground and a map of its heights, and in every observation the height of what each robot stands on. In every other arena nothing has changed: their
 recorded games come out again, state for state.
+
+**On hands and knees.** A passage that is too low to walk through is marked in the arena's file by a site `low_x_...` or `low_y_...`, the box of its inside. A robot whose controller knows how to
+crawl goes down before it, crawls through and gets up on the other side, which takes it six to eleven seconds; for the others it is a wall. Near its mouths nobody has fallen for being low. None of ours
+was trained to crawl, but the planner of [SONIC](../policies/sonic/MODEL_CARD.md) has a mode for it. [`platforms_crawl`](../policies/platforms_crawl/MODEL_CARD.md) is a relay in one robot, `wct_platforms` on its feet and SONIC on its hands and knees:
+`--match rules@platforms-crawl,search@platforms-crawl`. It is measured as the ledges are, under a roof of 0.80 m: 24 of 24 trials for the relay, 20 of 24 for SONIC alone, who does not always get up again and is therefore not sent through.
 
 **What the ten cerebellums make of it.** Each made the same 96 trips between places drawn at random, eight in each of twelve towns (101 to 112), under the driver of the game:
 
@@ -221,4 +228,4 @@ recorded games come out again, state for state.
 
 The seven with a depth camera got there 46 to 79 times, the three that are blind 5 to 6 times. None of ours has had a flight of stairs in its training. On flat floors one does not see the difference: SONIC, which is blind, stands fourth of ten in [the league](../LEADERBOARD.md#cerebellums).
 
-No board counts these arenas yet. The league of the cerebellums and the first brains are being played in them.
+**The league in these towns.** 17,280 chases between the ten cerebellums: the seven that see fall in 8 % to 19 % of theirs, the three that are blind in 57 % to 59 %. [The table](../LEADERBOARD.md#in-towns-on-a-hillside), and [what it says](RESULTS.md#stairs-ask-for-sight).

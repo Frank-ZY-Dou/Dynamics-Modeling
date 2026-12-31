@@ -345,6 +345,21 @@ for able, sides in (({"up": 0.8, "down": 0.4}, {"up"}), ({"up": 0.4, "down": 0.8
 quad = mujoco.MjModel.from_xml_path(str(ROOT / "arena/wct_quad_v4.xml"))
 case("the other arenas have no such ground", len(terrain.Levels(quad)), 0)
 
+# ---- low passages: on hands and knees, for a controller that can
+wall = mujoco.MjModel.from_xml_path(str(ROOT / "arena/generated/map_216.xml"))
+holes, (walls, rails), rises = terrain.burrows(wall), terrain.arena(wall), terrain.Levels(wall)
+near = terrain.crouching(holes)
+case("a wall with low holes: they are found, along y", sorted({(axis, round(float(high[2] - low[2]), 2)) for _, axis, low, high in holes}), [(1, 0.8)])
+middle = 0.5 * (holes[0][2] + holes[0][3])
+case("in a hole and 1 m before it a robot may be low", (near(*middle[:2]), near(middle[0], middle[1] - 1.0)), (True, True))
+case("2 m before it, or 1 m beside it, it may not", (near(middle[0], middle[1] - 2.0), near(middle[0] + 1.0, middle[1] - 1.0)), (False, False))
+for able, lanes in (((0.80, 0.90), 2 * len(holes)), ((0.90, 1.00), 0), (None, 0)):
+    seen = navigate.ArenaMap(walls, [], radius=0.30, tubes=rails, bounds=terrain.extent(wall), levels=rises, climb={"up": 0.8, "down": 0.6, **({"under": able} if able else {})}, passages=holes)
+    case(f"ways through the holes for a controller that crawls under a roof of {able or 'none'}", sum(d.gait == svm.CRAWL for d in seen.doors), lanes)
+    ends = seen.free[seen._cell(float(middle[0]), float(middle[1]) - 1.5)], bool(np.isfinite(seen.reach(float(middle[0]), float(middle[1]) - 1.5)[seen.index(float(middle[0]), float(middle[1]) + 1.5)]))
+    case("and whether it reaches the other half", ends, (True, lanes > 0))
+case("a controller that knows no crawling has no such ways in the arenas without holes", terrain.burrows(quad), [])
+
 kin = {"q": "q", "q-low": "q", "q-off": "q"}
 case("one's own variants are no opponents", scoring.rated({"q": {"q-low", "q-off", "rules"}, "q-low": {"q", "q-off", "rules"}, "q-off": {"q", "q-low", "rules"}, "rules": {"q", "q-low", "q-off"}, "x": {"rules"}}, 3, kin), set())
 case("equal ones share the first place", {n: round(s[2], 6) for n, s in scoring.spread({("a", "b"): {0: 0.0, 1: 0.0}}).items()}, {"a": 0.5, "b": 0.5})

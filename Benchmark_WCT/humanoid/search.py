@@ -147,6 +147,8 @@ class Searcher:
         gap = math.dist((me["x"], me["y"]), (other["x"], other["y"]))
         if self.role == "chaser" and gap < CLOSE and floor.sees((me["x"], me["y"]), (other["x"], other["y"]), 0.3):
             return self.through(me, other, gap)                                 # nothing to plan any more: into it, and not braking before it
+        if self.role == "chaser" and floor.levels and t.steps[mine, theirs] >= NEVER:
+            return {"go": [round(float(v), 2) for v in carried(other, floor, lag)]}      # whoever keeps running gets away: after it all the same, over the ledges too
         path, at, foe = [], mine, theirs
         for k in range(6):
             moves = t.moves[self.role][at]
@@ -157,7 +159,8 @@ class Searcher:
                 foe = int(answers[int(np.argmax(np.where(t.half["evader"][foe][:, at], 0.0, t.steps[at, answers])))])
             else:
                 left = np.where(t.half["evader"][at][:, foe], 0.0, t.steps[foe, moves]) - (self.turning(me, at, moves) if k == 0 else 0.0)
-                at = int(moves[int(np.argmax(left + 1e-3 * np.hypot(*(t.points[moves] - t.points[foe]).T)))])
+                far = np.minimum(floor.reach(*t.points[foe])[tuple(t.cells[moves].T)], 99.0) if floor.levels else np.hypot(*(t.points[moves] - t.points[foe]).T)
+                at = int(moves[int(np.argmax(left + 1e-3 * far))])
                 answers = t.moves["chaser"][foe]
                 foe = int(answers[int(np.argmin(np.where(t.half["chaser"][foe][:, at], 0.0, t.after[answers, at])))])
             path.append(at)
