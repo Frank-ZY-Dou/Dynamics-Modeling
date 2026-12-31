@@ -30,12 +30,13 @@ Brains are compared on the same cerebellum, by one exam that is the same for all
 | 12 | *Hugs the line* | **+1.7 s**<br><sub>+0.7 to +2.6, p = 0.005;<br>drawn starts alone +2.2</sub> | 16 of 16 | 7.9 s | 0 of 16 | 9.6 s | 0, 0 | 580 of 580 | – | [`records/exam/edger`](records/exam/edger) |
 | 13 | **gpt-oss-20b** | **+1.1 s**<br><sub>−0.5 to +2.9, p = 0.275;<br>drawn starts alone +0.8</sub> | 16 of 16 | 9.6 s | 0 of 16 | 10.7 s | 0, 0 | 667 of 667 | – | [`records/exam/gptoss`](records/exam/gptoss) |
 | 14 | **Inkling 2 Mini** | **+1.1 s**<br><sub>−0.7 to +2.7, p = 0.243;<br>drawn starts alone −0.4</sub> | 16 of 16 | 9.1 s | 0 of 16 | 10.2 s | 0, 0 | 637 of 639 | – | [`records/exam/inkling2`](records/exam/inkling2) |
-| 15 | *Climbs and stays* | **0 s**<br><sub>0 to 0, p = 1.000;<br>drawn starts alone 0</sub> | 16 of 16 | 7.9 s | 0 of 16 | 7.9 s | 0, 0 | 524 of 524 | – | [`records/exam/percher`](records/exam/percher) |
-| 16 | *Hides in narrow places* | **−1.9 s**<br><sub>−2.7 to −1.2, p < 0.001;<br>drawn starts alone −2.0</sub> | 16 of 16 | 7.9 s | 0 of 16 | 6.0 s | 0, 0 | 464 of 464 | – | [`records/exam/hider`](records/exam/hider) |
-| 17 | **Ministral 3 14B Reasoning** | **−2.8 s**<br><sub>−6.6 to +0.8, p = 0.167;<br>drawn starts alone −1.2</sub> | 15 of 16 | 14.0 s | 0 of 16 | 11.2 s | 0, 0 | 720 of 822 | – | [`records/exam/ministral3`](records/exam/ministral3) |
-| 18 | **Nemotron 3 Nano 30B A3B** | **−8.3 s**<br><sub>−13.3 to −2.8, p = 0.010;<br>drawn starts alone −7.0</sub> | 11 of 16 | 17.5 s | 1 of 16 | 9.1 s | 0, 0 | 750 of 824 | – | [`records/exam/nemotron3`](records/exam/nemotron3) |
-| 19 | *Wanders about* | **−11.3 s**<br><sub>−17.0 to −5.9, p = 0.002;<br>drawn starts alone −15.1</sub> | 9 of 16 | 18.4 s | 0 of 16 | 7.1 s | 1, 0 | 810 of 810 | – | [`records/exam/wander`](records/exam/wander) |
-| 20 | *Stands still* | **−23.1 s**<br><sub>−24.5 to −21.7, p < 0.001;<br>drawn starts alone −23.5</sub> | 0 of 16 | 30.0 s | 0 of 16 | 6.9 s | 0, 0 | 1186 of 1186 | – | [`records/exam/still`](records/exam/still) |
+| 15 | **DeepSeek-V4.1-Flash-1214** | **+0.5 s**<br><sub>−3.0 to +4.3, p = 0.783;<br>drawn starts alone −3.4</sub> | 16 of 16 | 11.1 s | 0 of 16 | 11.6 s | 0, 1 | 699 of 741 | – | [`records/exam/deepseek41`](records/exam/deepseek41) |
+| 16 | *Climbs and stays* | **0 s**<br><sub>0 to 0, p = 1.000;<br>drawn starts alone 0</sub> | 16 of 16 | 7.9 s | 0 of 16 | 7.9 s | 0, 0 | 524 of 524 | – | [`records/exam/percher`](records/exam/percher) |
+| 17 | *Hides in narrow places* | **−1.9 s**<br><sub>−2.7 to −1.2, p < 0.001;<br>drawn starts alone −2.0</sub> | 16 of 16 | 7.9 s | 0 of 16 | 6.0 s | 0, 0 | 464 of 464 | – | [`records/exam/hider`](records/exam/hider) |
+| 18 | **Ministral 3 14B Reasoning** | **−2.8 s**<br><sub>−6.6 to +0.8, p = 0.167;<br>drawn starts alone −1.2</sub> | 15 of 16 | 14.0 s | 0 of 16 | 11.2 s | 0, 0 | 720 of 822 | – | [`records/exam/ministral3`](records/exam/ministral3) |
+| 19 | **Nemotron 3 Nano 30B A3B** | **−8.3 s**<br><sub>−13.3 to −2.8, p = 0.010;<br>drawn starts alone −7.0</sub> | 11 of 16 | 17.5 s | 1 of 16 | 9.1 s | 0, 0 | 750 of 824 | – | [`records/exam/nemotron3`](records/exam/nemotron3) |
+| 20 | *Wanders about* | **−11.3 s**<br><sub>−17.0 to −5.9, p = 0.002;<br>drawn starts alone −15.1</sub> | 9 of 16 | 18.4 s | 0 of 16 | 7.1 s | 1, 0 | 810 of 810 | – | [`records/exam/wander`](records/exam/wander) |
+| 21 | *Stands still* | **−23.1 s**<br><sub>−24.5 to −21.7, p < 0.001;<br>drawn starts alone −23.5</sub> | 0 of 16 | 30.0 s | 0 of 16 | 6.9 s | 0, 0 | 1186 of 1186 | – | [`records/exam/still`](records/exam/still) |
 
 The exam: 32 chases against the fixed rules in World Chase Tag's 12 m arena, 16 starts in both roles, eight of them drawn by a public lottery after the entry was handed in, so that nobody could prepare for them. The world waits while a brain thinks. Margin: average time free less average chase time, which is how the brains are ordered; under it the range if the starts were drawn again (95%), how often chance alone makes as large a difference (p), and the margin from the drawn starts alone. *Italics*: programs. [How a chase is scored](docs/SCORING.md).
 
@@ -55,8 +56,9 @@ The exam: 32 chases against the fixed rules in World Chase Tag's 12 m arena, 16 
 | 10 | **Qwen3.8-27B** | **−4.1 s**<br><sub>−7.3 to −0.5, p = 0.037;<br>drawn starts alone −5.8</sub> | 15 of 16 | 12.8 s | 1 of 16 | 8.7 s | 0, 0 | 212 of 212 | 996 |
 | 11 | **Inkling 2 Mini** | **−5.1 s**<br><sub>−8.6 to −2.2, p < 0.001;<br>drawn starts alone −2.9</sub> | 14 of 16 | 12.7 s | 0 of 16 | 7.6 s | 0, 0 | 187 of 188 | 1,177 |
 | 12 | **Qwen4-35B-A3B** | **−6.0 s**<br><sub>−9.3 to −3.2, p = 0.001;<br>drawn starts alone −4.0</sub> | 13 of 16 | 15.1 s | 0 of 16 | 9.0 s | 0, 0 | 303 of 304 | 394 |
-| 13 | **Nemotron 3 Nano 30B A3B** | **−17.4 s**<br><sub>−20.6 to −13.8, p < 0.001;<br>drawn starts alone −18.6</sub> | 6 of 16 | 25.5 s | 0 of 16 | 8.1 s | 0, 0 | 94 of 106 | 5,622 |
-| 14 | **Ministral 3 14B Reasoning** | **−22.3 s**<br><sub>−23.8 to −20.7, p < 0.001;<br>drawn starts alone −23.5</sub> | 3 of 16 | 29.2 s | 0 of 16 | 6.9 s | 0, 0 | 75 of 86 | 8,066 |
+| 13 | **DeepSeek-V4.1-Flash-1214** | **−7.7 s**<br><sub>−11.4 to −4.3, p < 0.001;<br>drawn starts alone −13.0</sub> | 15 of 16 | 16.1 s | 0 of 16 | 8.5 s | 0, 0 | 321 of 321 | 198 |
+| 14 | **Nemotron 3 Nano 30B A3B** | **−17.4 s**<br><sub>−20.6 to −13.8, p < 0.001;<br>drawn starts alone −18.6</sub> | 6 of 16 | 25.5 s | 0 of 16 | 8.1 s | 0, 0 | 94 of 106 | 5,622 |
+| 15 | **Ministral 3 14B Reasoning** | **−22.3 s**<br><sub>−23.8 to −20.7, p < 0.001;<br>drawn starts alone −23.5</sub> | 3 of 16 | 29.2 s | 0 of 16 | 6.9 s | 0, 0 | 75 of 86 | 8,066 |
 
 The same exam in a world that does not wait: an answer of n tokens, thinking included, counts from n / 1,000 seconds after its question on, for both robots alike; a program that writes no tokens pays the processor time that it takes. [How the clock works](docs/SCORING.md#the-thinking-clock).
 
@@ -115,6 +117,7 @@ The same exam for a brain that is given one picture every half second, from its 
 | **Hides in narrow places** | this repository: [`humanoid/exploits.py`](humanoid/exploits.py) | no model: chases like the fixed rules; flees to the narrowest place that it can reach first, and stays |
 | **Hugs the line** | this repository: [`humanoid/exploits.py`](humanoid/exploits.py) | no model: chases like the fixed rules; flees along the edge of the arena |
 | **Climbs and stays** | this repository: [`humanoid/exploits.py`](humanoid/exploits.py) | no model: chases like the fixed rules; flees onto a platform and asks to stand there |
+| **DeepSeek-V4.1-Flash-1214** | [DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) ([DeepSeek-AI, 2026](docs/REFERENCES.md#deepseek2026)), open weights `deepseek-ai/DeepSeek-V4.1-Flash-1214`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) as `accounts/fireworks/models/deepseek-v4p1-flash-1214`, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` low, temperature 1.0 and top_p 1.0 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 
 | cerebellum | what | source | licence of the weights |
 |---|---|---|---|

@@ -362,6 +362,16 @@
    "settings": "no model: chases like the fixed rules; flees onto a platform and asks to stand there",
    "source": "this repository: [`humanoid/exploits.py`](humanoid/exploits.py)",
    "program": true
+  },
+  "deepseek41": {
+   "name": "DeepSeek-V4.1-Flash-1214",
+   "settings": "`reasoning_effort` low, temperature 1.0 and top_p 1.0 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) ([DeepSeek-AI, 2026](docs/REFERENCES.md#deepseek2026)), open weights `deepseek-ai/DeepSeek-V4.1-Flash-1214`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) as `accounts/fireworks/models/deepseek-v4p1-flash-1214`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "DS4",
+    "maker": "DeepSeek",
+    "colour": "#2563eb"
+   }
   }
  },
  "cerebellums": {
@@ -544,6 +554,11 @@
    "pull": 29
   },
   {
+   "brain": "deepseek41",
+   "records": "records/exam/deepseek41",
+   "pull": 32
+  },
+  {
    "brain": "edger",
    "records": "records/exam/edger"
   },
@@ -633,6 +648,12 @@
    "records": "records/clock1000/astra",
    "clock": 1000,
    "pull": 29
+  },
+  {
+   "brain": "deepseek41",
+   "records": "records/clock1000/deepseek41",
+   "clock": 1000,
+   "pull": 32
   },
   {
    "brain": "gemma4",
