@@ -66,7 +66,7 @@ class Table:
                 a, b = i + di, j + dj
                 if not (0 <= a < floor.size and 0 <= b < floor.size and floor.free[a, b]) or (di and dj and not (floor.free[a, j] and floor.free[i, b])):
                     continue
-                there = here + length * 0.5 * (toll[i, j] + toll[a, b])
+                there = here + length * 0.5 * (toll[i, j] + toll[a, b]) * (floor.askew(i, j, di, dj) if floor.levels else 1.0)
                 if there <= longest and there < cost.get((a, b), np.inf) - 1e-9:
                     cost[a, b] = there
                     heapq.heappush(queue, (there, (a, b)))
@@ -102,7 +102,7 @@ class Table:
 
 
 def table(floor, pace):
-    key = floor.free.tobytes(), floor.room.tobytes(), tuple(sorted(pace.items())), SPACING, STEP, TOUCH
+    key = floor.free.tobytes(), floor.room.tobytes(), tuple(sorted(pace.items())), SPACING, STEP, TOUCH, floor.ground.tobytes() if floor.levels else b""
     if key not in TABLES:
         TABLES[key] = Table(floor, pace)
     return TABLES[key]
@@ -147,6 +147,8 @@ class Searcher:
         gap = math.dist((me["x"], me["y"]), (other["x"], other["y"]))
         if self.role == "chaser" and gap < CLOSE and floor.sees((me["x"], me["y"]), (other["x"], other["y"]), 0.3):
             return self.through(me, other, gap)                                 # nothing to plan any more: into it, and not braking before it
+        if self.role == "chaser" and floor.levels and t.steps[mine, theirs] >= NEVER:
+            return {"go": [round(float(v), 2) for v in carried(other, floor, lag)]}      # whoever keeps running gets away: after it all the same, over the ledges too
         path, at, foe = [], mine, theirs
         for k in range(6):
             moves = t.moves[self.role][at]
@@ -157,19 +159,23 @@ class Searcher:
                 foe = int(answers[int(np.argmax(np.where(t.half["evader"][foe][:, at], 0.0, t.steps[at, answers])))])
             else:
                 left = np.where(t.half["evader"][at][:, foe], 0.0, t.steps[foe, moves]) - (self.turning(me, at, moves) if k == 0 else 0.0)
-                at = int(moves[int(np.argmax(left + 1e-3 * np.hypot(*(t.points[moves] - t.points[foe]).T)))])
+                far = np.minimum(floor.reach(*t.points[foe])[tuple(t.cells[moves].T)], 99.0) if floor.levels else np.hypot(*(t.points[moves] - t.points[foe]).T)
+                at = int(moves[int(np.argmax(left + 1e-3 * far))])
                 answers = t.moves["chaser"][foe]
                 foe = int(answers[int(np.argmin(np.where(t.half["chaser"][foe][:, at], 0.0, t.after[answers, at])))])
             path.append(at)
         # the farthest place of the line that the driver's own way leads to along the line, and not round the other side of a block
         cost, walked, goal, here = floor.reach(me["x"], me["y"]), 0.0, path[0], mine
+        on_stair = lambda place: bool(floor.levels) and bool(floor.steep[tuple(t.cells[place])])          # noqa: E731 - no goal: the line goes on past it
         for place in path:
             walked += float(np.hypot(*(t.points[place] - t.points[here])))
             here = place
             direct = float(cost[tuple(t.cells[place])])
-            if walked > AHEAD[self.role] + 0.4 or direct < 0.72 * walked - 0.3:
+            if walked > AHEAD[self.role] + 0.4 and not on_stair(goal) or direct < 0.72 * walked - 0.3:
                 break
             goal = place
+        if on_stair(goal):
+            goal = next((place for place in reversed(path[: path.index(goal)]) if not on_stair(place)), goal)
         return {"go": [round(float(v), 2) for v in t.points[goal]]}
 
     def through(self, me, other, gap):
