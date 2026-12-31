@@ -42,6 +42,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="anthropic2026d"></a>Anthropic (2026d) *System Card: Claude Opus 5.6 and Sonnet 5.6*. 21 December. Available at: [anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card).<br><sub>Used for a brain on the board.</sub>
 
+<a id="anthropic2026e"></a>Anthropic (2026e) *System Card: Claude Fable 5.2 and Claude Mythos 5.2*. 9 November. Available at: [anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card](https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card).<br><sub>Used for a brain on the board.</sub>
+
 <a id="deepseek2026"></a>DeepSeek-AI (2026) *DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression*. Hugging Face, December. Available at: [huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214).<br><sub>Used for DeepSeek-V4.1-Flash-1214, a brain on the board.</sub>
 
 <a id="gemma2026"></a>Gemma Team (2026) 'Gemma 4 Technical Report', by S. El Abd et al. arXiv:2607.02770. Available at: [arxiv.org/abs/2607.02770](https://arxiv.org/abs/2607.02770).<br><sub>Used for Gemma 4 26B A4B, a brain on the board.</sub>
