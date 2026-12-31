@@ -50,6 +50,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="liu2026ministral"></a>Liu, A.H. et al. (2026) 'Ministral 3', arXiv:2601.08584. Available at: [arxiv.org/abs/2601.08584](https://arxiv.org/abs/2601.08584).<br><sub>Used for Ministral 3 14B Reasoning, a brain on the board.</sub>
 
+<a id="moonshot2026"></a>Moonshot AI (2026) *Kimi K3.1 Pro*. December. Available at: [kimi.ai/blog/kimi-k3-1-pro](https://www.kimi.ai/blog/kimi-k3-1-pro) and [huggingface.co/moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro).<br><sub>Used for Kimi K3.1 Pro, a brain on the board.</sub>
+
 <a id="nvidia2025"></a>NVIDIA (2025) 'Nemotron 3 Nano: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning', by A. Blakeman et al. arXiv:2512.20848. Available at: [arxiv.org/abs/2512.20848](https://arxiv.org/abs/2512.20848).<br><sub>Used for a brain on the board.</sub>
 
 <a id="openai2025"></a>OpenAI (2025) 'gpt-oss-120b & gpt-oss-20b Model Card', by S. Agarwal and 123 others. arXiv:2508.10925. Available at: [arxiv.org/abs/2508.10925](https://arxiv.org/abs/2508.10925).<br><sub>Used for gpt-oss-20b, a brain on the board.</sub>
