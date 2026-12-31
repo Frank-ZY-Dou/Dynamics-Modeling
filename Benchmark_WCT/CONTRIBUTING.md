@@ -33,7 +33,7 @@ home. The games need no GPU. Every entry is played again here, game by game, and
 
 ### What is missing most
 
-As of 30 December 2026. If you take one of these, [say so first](#before-you-start).
+As of 31 December 2026. If you take one of these, [say so first](#before-you-start).
 
 | | missing | where it stands |
 |---|---|---|

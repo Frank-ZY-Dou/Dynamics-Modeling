@@ -175,7 +175,7 @@
   },
   "sol62": {
    "name": "GPT-6.2 Sol (Codex)",
-   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 48 of its 4,084 answers the model called a tool first and answered in a second model call; every other answer was one model call",
+   "settings": "medium effort in both exams. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 27 of its 1,864 answers the model called a tool first and answered in a second model call; every other answer was one model call",
    "source": "[OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol) ([OpenAI, 2026b](docs/REFERENCES.md#openai2026b)), model `gpt-6.2-sol`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
    "card": {
     "code": "SOL",
@@ -185,7 +185,7 @@
   },
   "terra61": {
    "name": "GPT-6.1 Terra (Codex)",
-   "settings": "medium effort. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 3,925 answers did the model call a tool: every answer was one model call",
+   "settings": "medium effort in both exams. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 1,343 answers did the model call a tool: every answer was one model call",
    "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-1-terra/) ([OpenAI, 2026a](docs/REFERENCES.md#openai2026a)), model `gpt-6.1-terra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
    "card": {
     "code": "TER",
@@ -376,7 +376,7 @@
   "qwen35-2b-sft": {
    "name": "Qwen3.5-2B, fine-tuned for this game",
    "settings": "no thinking, temperature 0, at most 64 output tokens an answer; no tools, one model call per answer",
-   "source": "[Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2) (not public yet), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "source": "[Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
    "card": {
     "code": "Q2B",
     "maker": "Qwen, fine-tuned",
@@ -391,6 +391,36 @@
     "code": "CAR",
     "maker": "Google DeepMind",
     "colour": "#64748b"
+   }
+  },
+  "helium": {
+   "name": "Gemini Helium (Antigravity)",
+   "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model never called it: every answer was one model call",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026d](docs/REFERENCES.md#google2026d)), model `gemini-helium` (`gemini-helium-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
+   "card": {
+    "code": "HEL",
+    "maker": "Google DeepMind",
+    "colour": "#dcb8ff"
+   }
+  },
+  "hydrogen": {
+   "name": "Gemini 4 Hydrogen (Antigravity)",
+   "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model called it in 1 of its 1,286 answers and gave that answer in a second model call; every other answer was one model call",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026c](docs/REFERENCES.md#google2026c)), model `gemini-4-hydrogen` (`gemini-4-hydrogen-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
+   "card": {
+    "code": "HYD",
+    "maker": "Google DeepMind",
+    "colour": "#74e0ff"
+   }
+  },
+  "sonnet56": {
+   "name": "Claude Sonnet 5.6 (Claude Code)",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "source": "[Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-sonnet-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
+   "card": {
+    "code": "S56",
+    "maker": "Anthropic",
+    "colour": "#9d174d"
    }
   }
  },
@@ -656,8 +686,18 @@
    "track": "rgb"
   },
   {
+   "brain": "sol62",
+   "records": "records/exam/sol62",
+   "pull": 44
+  },
+  {
    "brain": "still",
    "records": "records/exam/still"
+  },
+  {
+   "brain": "terra61",
+   "records": "records/exam/terra61",
+   "pull": 45
   },
   {
    "brain": "wander",
@@ -753,9 +793,64 @@
    "brain": "search",
    "records": "records/clock1000/search",
    "clock": 1000
+  },
+  {
+   "brain": "sonnet56",
+   "records": "records/exam/sonnet56",
+   "pull": 40
+  },
+  {
+   "brain": "sol62",
+   "records": "records/clock1000/sol62",
+   "clock": 1000,
+   "pull": 44
+  },
+  {
+   "brain": "sonnet56",
+   "records": "records/clock1000/sonnet56",
+   "clock": 1000,
+   "pull": 40
+  },
+  {
+   "brain": "hydrogen",
+   "records": "records/exam/hydrogen",
+   "pull": 42
+  },
+  {
+   "brain": "hydrogen",
+   "records": "records/clock1000/hydrogen",
+   "clock": 1000,
+   "pull": 42
+  },
+  {
+   "brain": "helium",
+   "records": "records/exam/helium",
+   "pull": 43
+  },
+  {
+   "brain": "helium",
+   "records": "records/clock1000/helium",
+   "clock": 1000,
+   "pull": 43
+  },
+  {
+   "brain": "terra61",
+   "records": "records/clock1000/terra61",
+   "clock": 1000,
+   "pull": 45
   }
  ],
- "pairs": [],
+ "pairs": [
+  {
+   "records": "records/pairs/qwen35-2b-sft_vs_search"
+  },
+  {
+   "records": "records/pairs/qwen35-2b-sft_vs_mpc"
+  },
+  {
+   "records": "records/pairs/qwen35-2b-sft_vs_mpcmap"
+  }
+ ],
  "league": {
   "records": "records/league"
  }
