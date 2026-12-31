@@ -383,6 +383,16 @@
     "colour": "#3f7d4e"
    }
   },
+  "helium": {
+   "name": "Gemini Helium (Antigravity)",
+   "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model never called it: every answer was one model call",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026d](docs/REFERENCES.md#google2026d)), model `gemini-helium` (`gemini-helium-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
+   "card": {
+    "code": "HEL",
+    "maker": "Google DeepMind",
+    "colour": "#dcb8ff"
+   }
+  },
   "hydrogen": {
    "name": "Gemini 4 Hydrogen (Antigravity)",
    "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model called it in 1 of its 1,286 answers and gave that answer in a second model call; every other answer was one model call",
@@ -785,6 +795,17 @@
    "records": "records/clock1000/hydrogen",
    "clock": 1000,
    "pull": 42
+  },
+  {
+   "brain": "helium",
+   "records": "records/exam/helium",
+   "pull": 43
+  },
+  {
+   "brain": "helium",
+   "records": "records/clock1000/helium",
+   "clock": 1000,
+   "pull": 43
   }
  ],
  "pairs": [],
