@@ -16,11 +16,13 @@
 </p>
 
 <p align="center">
-  <a href="media/robotwct_levels.mp4?raw=1"><img src="media/preview_levels.webp" width="880" alt="Rendered replay: the robot in red crawls through a hole in a wall on hands and knees, gets up, runs up the stairs after the robot in blue and touches it"></a>
+  <a href="https://frank-zy-dou.github.io/projects/RobotWCT/#film"><img src="media/hand_tags.webp" width="800" alt="A red Unitree G1 chases a blue G1 through six reconstructed venues and six generated courses. Both have articulated WUJI hands."></a>
 </p>
 <p align="center">
-  <sub>Under the wall on hands and knees, up the stairs, tagged: a recorded chase, rendered, in real time. <a href="media/robotwct_levels.mp4?raw=1">Full-quality film with two more</a> ·
-  <a href="https://frank-zy-dou.github.io/projects/RobotWCT/#levels"><b>twelve more in 3D, in your browser</b></a> · <a href="media/robotwct_v2_qwen38.mp4?raw=1">a language model in the exam</a></sub>
+  <sub><a href="https://frank-zy-dou.github.io/projects/RobotWCT/media/levels_1080.mp4?v=d336aecf9f3b"><b>Watch in 1080p</b></a> ·
+  <a href="https://frank-zy-dou.github.io/projects/RobotWCT/#levels">Inspect all 12 chases in 3D</a> ·
+  <a href="docs/HAND_TAGS.md">Hand contacts and 672 trials</a> · <a href="media/robotwct_levels.mp4?raw=1">Original V2 film</a> ·
+  <a href="media/robotwct_v2_qwen38.mp4?raw=1">A language model in the exam</a></sub>
 </p>
 
 Two Unitree G1 humanoids ([Unitree Robotics, 2024](docs/REFERENCES.md#unitree2024)) play tag in simulation ([Todorov, Erez and Tassa, 2012](docs/REFERENCES.md#todorov2012)): one chases, one runs, for 30 seconds, in arenas rebuilt from World Chase
@@ -147,6 +149,8 @@ An entry stays on the board as long as its records replay, and puts its author a
 
 **With stairs, ledges, gates and holes to crawl through**, none of them flat: each is drawn from a number, `map_101` to `map_124` and more in [`arena/generated/`](arena/generated), and `levels` is laid out by hand.
 Above, moments of recorded chases, with paler copies of both robots as they were up to a second before.
+
+**Try a new map.** Run `python arena/generate.py 151`, then `python benchmark/play.py --match search,rules --arena map_151 --policy platforms --seeds 2 --from-seed 87100 --out runs/151-v2`. The [hand-tag study](docs/HAND_TAGS.md) uses the same generator and a separate scoring rule. On the official V2 board any qualifying body contact still counts.
 
 <p align="center">
   <img src="media/arena_quad12.jpg" width="288" alt="The 12 m arena of World Chase Tag in a sports hall">
