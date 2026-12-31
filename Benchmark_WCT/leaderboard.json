@@ -588,6 +588,23 @@
     "title": "Platforms Get-up"
    }
   },
+  "wct_platforms_sprint": {
+   "name": "`wct_platforms_sprint`",
+   "what": "the network of `wct_platforms_getup` trained further to cross platforms in stride, to run faster and to withstand harder pushes ([model card](policies/wct_platforms_sprint/MODEL_CARD.md))",
+   "weights": "[`policies/wct_platforms_sprint/`](policies/wct_platforms_sprint)",
+   "data": "data/wct_platforms_sprint",
+   "policy": "policies/wct_platforms_sprint",
+   "spot_turns": true,
+   "play": "platforms-sprint",
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms_getup`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)), on motions of three experts trained here with PPO, and on 160 recordings of an earlier version of itself",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "PSP",
+    "maker": "Dechen Gao",
+    "colour": "#ffd84d",
+    "title": "Platforms Sprint"
+   }
+  },
   "wct_moves_opponent": {
    "name": "`wct_moves_opponent`",
    "what": "the reference trained further with another robot in its depth image, so that it no longer holds back from the one that it chases; it sees its opponent ([model card](policies/wct_moves_opponent/MODEL_CARD.md))",

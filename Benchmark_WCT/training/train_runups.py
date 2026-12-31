@@ -3,8 +3,8 @@
 crossed without stopping, and with hard pushes.
 
     python training/train_runups.py [--starts] [--share S] [--thin S] [--low-share S] [--getup-share S] [--sprint-share S]
-                                    [--crossing-share S] [--run-over-share S] [--thin-high S] [--lane W] [--limit G]
-                                    [--shove V] [--hold N] [--ema D] [--actor-lr LR] [--cool-from I --cool-to I]
+                                    [--crossing-share S] [--run-over-share S] [--plain-share S] [--thin-high S] [--lane W]
+                                    [--limit G] [--shove V] [--hold N] [--ema D] [--actor-lr LR] [--cool-from I --cool-to I]
                                     [flags of svm train]
 
   --starts       resets on a floor run-up are displaced by what the driver of a game leaves: up to 0.15 m along the
@@ -23,6 +23,8 @@ crossed without stopping, and with hard pushes.
                  at 0.28 to 1.05 m, in the clips that cross one without stopping (php_crossings.py and the two below)
   --run-over-share S  this share of all resets, and at most 1.1 times as much, goes to the clips near58frun*, in which a robot
                  runs over a board (board_expert.py)
+  --plain-share S  at least this share of all resets, and at most 0.30, goes to the clips runplain*, straight runs over empty floor
+                 (php_sprints.py --plain): where a run nearly always leads to a platform, the policy learns to leap from nothing
   --thin-high S  of the terrains on which a platform of 0.40 to 0.80 m is climbed, this share has it as an open board of 18 mm;
                  the top stays where it was.  No start has a foot inside such a board
   --lane W       in the rollouts through the learned model, on the run-up to a board that is run over, W per second and metre is
@@ -64,6 +66,7 @@ USUAL, RISING = {"height": 0.25, "tilt": 0.8}, {"height": 0.45, "tilt": 1.3}  # 
 limits = {}  # the same per frame of the clips, filled by RunupCommand.getups
 IN_STRIDE = ("near58f", "nearvault", "near94r", "nearhurdle")  # groups of clips that cross a platform without stopping
 RUN_OVER, ON_CLOSED, THIN = "near58frun", "near58frunc", 0.018  # those that run over a board, over a closed one; metres
+PLAIN = "runplain"  # those that run straight on over empty floor
 FREE, FURTHEST = 0.08, 1.0  # --lane: metres aside that cost nothing, and beyond which it costs no more
 lane = {}  # --lane: per frame of the clips and per terrain, filled by RunupCommand.boards_run_over
 
@@ -147,18 +150,21 @@ class RunupCommand(TerrainMotionCommand):
         ends = self.motion.motion_ends.tolist()
         rows, high = t.view(len(ends), self.num_variants, -1, 10), high.view(len(ends), self.num_variants, -1)
         near = torch.zeros(self.motion.time_step_total, dtype=torch.bool, device=self.device)
-        over, v = near.clone(), min(ORIGINAL, self.num_variants - 1)
+        over, plain, v = near.clone(), near.clone(), min(ORIGINAL, self.num_variants - 1)
         for k, (lo, hi) in enumerate(zip([0, *ends[:-1]], ends)):
             b = rows[k, v][high[k, v]]
             if len(b) and self.groups[k].startswith(IN_STRIDE):
                 near[lo:hi] = (gap(self.motion.root_pos_w[lo:hi, :2], b.expand(hi - lo, -1, -1)) < 0.6).any(1)
             over[lo:hi] = self.groups[k].startswith(RUN_OVER)
+            plain[lo:hi] = self.groups[k].startswith(PLAIN)
         if self.cfg.crossing_share > 0 and not near.any():
             raise SystemExit("--crossing-share needs a clip set with platforms crossed without stopping (php_crossings.py)")
         if self.cfg.run_over_share > 0 and not over.any():
             raise SystemExit(f"--run-over-share needs a clip set with {RUN_OVER}* (board_expert.py)")
-        self.near_high, self.over = self.per_bin(near), self.per_bin(over)
-        print(f"[CROSSING] {int(near.sum())} of {len(near)} frames beside a platform, {int(over.sum())} of running over a board")
+        if self.cfg.plain_share > 0 and not plain.any():
+            raise SystemExit(f"--plain-share needs a clip set with {PLAIN}* (php_sprints.py --plain)")
+        self.near_high, self.over, self.plain = self.per_bin(near), self.per_bin(over), self.per_bin(plain)
+        print(f"[CROSSING] {int(near.sum())} of {len(near)} frames beside a platform, {int(over.sum())} of running over a board, {int(plain.sum())} of plain runs")
 
     def boards_run_over(self):
         """Give each clip of running over a board the one it was recorded on, the first box of its terrains; note its run-ups."""
@@ -334,17 +340,20 @@ class RunupCommand(TerrainMotionCommand):
             if self.cfg.sprint_share > 0:
                 share = min(max(sprint_asked, self.cfg.sprint_share), max(self.cfg.sprint_share, 0.35))
                 p = give(p, self.fast, share, share)
+        if self.cfg.plain_share > 0:
+            least = self.cfg.plain_share / (1 - self.cfg.getup_share)
+            p = give(p, self.plain, least, max(least, 0.30))
         if self.cfg.getup_share > 0:
             share = min(max(asked, self.cfg.getup_share), max(self.cfg.getup_share, 0.45))
             p = give(p, self.rise, share, share)
         super().set_sampling_distribution(p)
         self.calls = getattr(self, "calls", 0) + 1
         if self.calls % 200 == 1:
-            kinds = (self.practice, self.near_low, self.fast, self.rise, self.near_high, self.over)
+            kinds = (self.practice, self.near_low, self.fast, self.rise, self.near_high, self.over, self.plain)
             shares = [float(p[bins > 0].sum()) for bins in kinds]
             print(
                 "[SHARE] run-ups {:.3f}, low decks {:.3f}, fast runs {:.3f}, get-up {:.3f}".format(*shares[:4])
-                + ", crossings {:.3f}, run over {:.3f}".format(*shares[4:])
+                + ", crossings {:.3f}, run over {:.3f}, plain runs {:.3f}".format(*shares[4:])
                 + f" (asked {sprint_asked:.3f} and {asked:.3f})",
                 flush=True,
             )
@@ -421,6 +430,7 @@ class RunupCfg(TerrainMotionCommandCfg):
     sprint_share: float = 0.0
     crossing_share: float = 0.0
     run_over_share: float = 0.0
+    plain_share: float = 0.0
     thin_high: float = 0.0
     lane: float = 0.0
 
@@ -620,7 +630,7 @@ def main():
     share, thin, low_share, decay = (number(argv, flag) for flag in ("--share", "--thin", "--low-share", "--ema"))
     getup_share, hold = number(argv, "--getup-share"), int(number(argv, "--hold"))
     sprint_share, hardest = number(argv, "--sprint-share"), number(argv, "--shove")
-    crossing_share, run_over_share = number(argv, "--crossing-share"), number(argv, "--run-over-share")
+    crossing_share, run_over_share, plain_share = (number(argv, flag) for flag in ("--crossing-share", "--run-over-share", "--plain-share"))
     thin_high, aside, most, actor_lr = (number(argv, flag) for flag in ("--thin-high", "--lane", "--limit", "--actor-lr"))
     cool_from, cool_to = number(argv, "--cool-from"), number(argv, "--cool-to")
     if most:
@@ -656,6 +666,7 @@ def main():
             sprint_share=sprint_share,
             crossing_share=crossing_share,
             run_over_share=run_over_share,
+            plain_share=plain_share,
             thin_high=thin_high,
             lane=aside,
         )

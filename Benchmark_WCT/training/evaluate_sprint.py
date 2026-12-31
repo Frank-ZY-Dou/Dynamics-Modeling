@@ -5,7 +5,8 @@
     python training/evaluate_sprint.py --report OLD.json NEW.json
 
   floor     one robot on an empty floor.  Six plans: the command to run (6) or --fast for 8 s and a stop; the same with a push of
-            0.6 m/s in a random direction every 1.5 s; --fast into a turn of 90 degrees per second; and 1.2 s of --fast
+            0.6 m/s in a random direction every 1.5 s, with the greatest height of the pelvis from the command until the
+            stop: a policy that leaps from nothing shows there, above LEAP; --fast into a turn of 90 degrees per second; and 1.2 s of --fast
   mixed     for each of SVM's commands 0 to 13: three times --fast and that command by turns, each for a random time, then a stop.
             Every second seed gets the small pushes
   pushes    on free floor of the 12 m Quad with walls, standing or walking, up to six hard pushes in a row, as in
@@ -33,7 +34,7 @@ sys.path.insert(0, str(ROOT / "version1" / "training"))
 import evaluate_getup as getup  # noqa: E402
 from evaluate_getup import svm  # noqa: E402
 
-RATE, FALLEN, NUDGE = 50, 0.45, 0.6                # control steps per second; metres; metres per second
+RATE, FALLEN, LEAP, NUDGE = 50, 0.45, 0.92, 0.6    # control steps per second; metres; metres; metres per second
 STAND, RUN, RUN_LEFT = 0, 6, 8
 ME = "runner"
 MIXED = range(14)
@@ -68,7 +69,8 @@ def on_floor(name, plan, seed):
     row = {"plan": name, "seed": seed, "fell": bool(poses[:, 2].min() < FALLEN)}
     if name in ("run", "fast", "run, pushed", "fast, pushed"):
         row.update(speed=speed[150:450].mean(), best_second=np.convolve(speed, np.ones(RATE) / RATE, "valid").max(),
-                   stop=speed[450:].sum() / RATE, turned=abs(yaw[449] - yaw[50]))
+                   stop=speed[450:].sum() / RATE, turned=abs(yaw[449] - yaw[50]),
+                   highest=poses[50:450, 2].max())
     elif name == "fast, turn":
         row.update(turned=yaw[224] - yaw[174])
     else:
@@ -127,7 +129,8 @@ def report(files):
             up = [row for row in rows if not row["fell"]]
             cells = [f"{key} {np.mean([row[key] for row in up]):.2f}" for key in rows[0] if key not in ("plan", "seed", "fell")] if up else []
             slowest = f"  slowest {min(row['speed'] for row in up):.2f}" if up and "speed" in up[0] else ""
-            print(f"  {name:<13} fell {len(rows) - len(up)} of {len(rows)}  {'  '.join(cells)}{slowest}")
+            leaps = f"  leapt from nothing {sum(row['highest'] > LEAP for row in rows)}" if "highest" in rows[0] else ""
+            print(f"  {name:<13} fell {len(rows) - len(up)} of {len(rows)}  {'  '.join(cells)}{slowest}{leaps}")
         if "mixed" in r:
             print(f"  mixed         fell {sum(row['fell'] for row in r['mixed'])} of {len(r['mixed'])}")
         if "pushes" in r:

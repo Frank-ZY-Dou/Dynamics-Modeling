@@ -4,7 +4,7 @@
 |---|---|---|
 | `wct_moves_robust_s2/` | the policy of [`../policy`](../policy), on which brains are examined | `moves-robust-s2` (the default) |
 | `wct_walls_clean_s4/` | the policy of [`../policies/wct_walls_clean_s4`](../policies/wct_walls_clean_s4) | `walls-clean-s4` |
-| `wct_platforms/`, `wct_platforms_getup/` | the policies of [`../policies/wct_platforms`](../policies/wct_platforms) and [`../policies/wct_platforms_getup`](../policies/wct_platforms_getup) | `platforms`, `platforms-getup` |
+| `wct_platforms/`, `wct_platforms_getup/`, `wct_platforms_sprint/` | the policies of [`../policies/wct_platforms`](../policies/wct_platforms), [`../policies/wct_platforms_getup`](../policies/wct_platforms_getup) and [`../policies/wct_platforms_sprint`](../policies/wct_platforms_sprint) | `platforms`, `platforms-getup`, `platforms-sprint` |
 | `released_policy/` | Super Visual Mimic's own policy | `released` |
 | `groot_decoupled/`, `sonic/`, `holosoma_fastsac/`, `php_student/` | the policies of [`../policies`](../policies) of the same names | `groot-decoupled`, `sonic`, `holosoma-fastsac`, `php-student` |
 
@@ -16,5 +16,8 @@
 - `<arena>/moves.json` (from [`humanoid/moves.py`](../humanoid/moves.py)): every trial of getting onto, over and off each platform from many run-ups, and `routes`, the summary a planner uses.
 - `<arena>/doors.json` (from [`humanoid/doors.py`](../humanoid/doors.py)): the crossings that the driver itself made from anywhere. `tried`: every candidate, 24 trials of those that could still be good enough after eight; `doors`: for every side the quickest that was good enough, with 24 new
   trials, or else the best of those that were not. A game uses only those with at least 90 % success and at most 5 % falls or robots that ran off.
+
+- `wct_platforms_sprint/tests/`: every trial of the tests of this policy and of `wct_platforms_getup` on the same seeds (`*_getup.json`): crossings and getting up as in
+  [`../version1/data`](../version1/data), the runs on open floor, the changes of command and the pushes of [`training/evaluate_sprint.py`](../training/evaluate_sprint.py).
 
 On the courts, in the park and on the Battlefield there is no board to cross. What was measured for version 1 of the game is in [`../version1/data`](../version1/data).

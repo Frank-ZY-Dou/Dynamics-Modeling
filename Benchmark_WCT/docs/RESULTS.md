@@ -188,7 +188,7 @@ The driver keeps the hips of a robot off structures, on the way that it foresees
 chases in the 12 m arena, mostly off one and the same table in its middle: when it passes close by, it climbs onto it. With twice the room it fell in 5. So we gave it that, by a trial in this arena alone, and it was wrong again: in the 8 m arena many ways are narrower than that, and the robot stayed outside. From the same starts it was free from the reference 14.6 s less than the reference from it, and 2.5 s less once the driver let it in.
 
 Two things came of it. Where the way on is narrower than its margin, the driver now takes what room there is. And the margins are tried where the league is played: each controller with five pairs of them in each of the nine arenas, 1,440 chases against the reference
-([`humanoid/course.py`](../humanoid/course.py)). Where another pair is better than the least by more than two seconds, the two play again from 64 new starts, and it is kept if it leads by as much again, and clearly. Of the 81 pairs of a controller and an arena 16 came to a second trial, and one was changed by it: PHP student keeps 0.32 m and 0.30 s in WCT Quad, worth +4.5 s a start there.
+([`humanoid/course.py`](../humanoid/course.py)). Where another pair is better than the least by more than two seconds, the two play again from 64 new starts, and it is kept if it leads by as much again, and clearly. Of the 90 pairs of a controller and an arena 19 came to a second trial, and one was changed by it: PHP student keeps 0.32 m and 0.30 s in WCT Quad, worth +4.5 s a start there.
 
 | cerebellum | with the least room it stays free longer than the reference from it by, mean of nine arenas | falls in 288 chases | arenas in which another pair was better at first, by more than two seconds | kept after the second trial |
 |---|---|---|---|---|
@@ -196,6 +196,7 @@ Two things came of it. Where the way on is narrower than its margin, the driver 
 | `wct_walls_clean_s4` | −1.1 s | 2 | WCT arena, 2016; WCT Meetup 13, 2016 | the least room everywhere |
 | `wct_platforms` | +1.4 s | 0 | Chainstore, 2015 | the least room everywhere |
 | `wct_platforms_getup` | +0.3 s | 0 | WCT arena, 2016; WCT Meetup 13, 2016 | the least room everywhere |
+| `wct_platforms_sprint` | +0.9 s | 1 | WCT Meetup 13, 2016; Chainstore, 2015; WCT arena, 2016 | the least room everywhere |
 | Super Visual Mimic, released policy | −3.3 s | 27 | WCT Quad; WCT 8 m Quad; Blacklist Flight Club, 2018; WCT arena, 2016; Chainstore, 2015 | the least room everywhere |
 | PHP student | −1.9 s | 12 | WCT Quad; WCT arena, 2016 | WCT Quad: 0.32 m and 0.30 s |
 | GR00T decoupled | −3.3 s | 0 | – | the least room everywhere |
@@ -204,12 +205,13 @@ Two things came of it. Where the way on is narrower than its margin, the driver 
 
 ## A crossing pays only if it is quicker than the way round
 
-Two of the cerebellums were trained to cross platforms, and they do. It hardly shows in a chase, because it takes them long. From the run-up point until the robot is down on the other side, in the 12 m arena:
+Three of the cerebellums were trained to cross platforms, and they do. It hardly shows in a chase. Two of them take long over it; the third, `wct_platforms_sprint`, does it in stride, but the driver seldom takes a crossing, and its games come out level with those of `wct_platforms_getup` so far. From the run-up point until the robot is down on the other side, in the 12 m arena:
 
 | cerebellum | sides that it crosses safely | seconds for one, median | as far as it runs in that time |
 |---|---|---|---|
 | `wct_platforms` | 5 of 25 | 8.4 s | 20 m |
 | `wct_platforms_getup` | 8 of 27 | 8.5 s | 19 m |
+| `wct_platforms_sprint` | 9 of 31 | 3.9 s | 9 m |
 | `wct_moves_robust_s2` | 1 of 26 | 9.5 s | 22 m |
 | GR00T decoupled | 0 of 10 | – | – |
 
