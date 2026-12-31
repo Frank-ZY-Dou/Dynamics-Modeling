@@ -139,6 +139,25 @@ How much there is to gain by fleeing well depends on the arena, and the map fore
 
 So whoever enters a brain has most to gain as the evader, and nobody has yet shown a chaser that catches sooner than "run at the other" in more than one arena. The 12 m Quad, where the exam is held, is one of the arenas that tell brains apart.
 
+## On stairs, the body decides both roles
+
+On flat floors a better brain keeps an evader free for longer ([above](#where-a-better-brain-pays)). In [towns on a hillside](ARENAS.md#arenas-whose-ground-goes-up-and-down) it does not, so far. The planner and the map-based MPC brain played the fixed rules in twelve of them, in both roles, from the same 16 starts in each as the rules themselves, all robots on `wct_platforms`: 768 chases, in a world that waits.
+
+| brain | role | seconds gained on the fixed rules (95 of 100) | ends with a tag, of 192 | it falls or runs out itself |
+|---|---|---|---|---|
+| the fixed rules | evader | 0 | 101 | 22 |
+| the planner | evader | 0.0 s (−2.4 to +2.6) | 86 | 30 |
+| the map-based MPC brain | evader | +1.3 s (−0.2 to +2.9) | 46 | 59 |
+| the fixed rules | chaser | 0 | 101 | 60 |
+| the planner | chaser | −0.6 s (−2.5 to +1.2) | 91 | 62 |
+| the map-based MPC brain | chaser | +0.1 s (−2.2 to +2.3) | 97 | 61 |
+
+The map-based MPC brain flees well: it is tagged in 46 chases, where the fixed rules are in 101. But it falls or runs out in 59, where they do in 22, and the seconds are gone. The body gives out before the plan pays. The bodies meanwhile lie far apart in these towns: the chasing halves of [their ratings](../LEADERBOARD.md#in-towns-on-a-hillside) by 13.2 s, the fleeing halves by 4.8 s. We had written down before the games that neither planner would gain more than four seconds as evader, nor anything beyond chance as chaser. Room for an entry: a brain that knows what its body can do on a stair, or a body that can do there what the brain asks.
+
+```bash
+python benchmark/play.py --match search@platforms,rules@platforms --arena map_101 --seeds 16 --from-seed 46000 --out runs/town      # one town, the planner in both roles
+```
+
 ## A brain trained for the exam, away from the exam
 
 The first place on both boards belongs to a model that was trained for this game ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)): a Qwen3.5-2B, fine-tuned on the answers of two teachers that learned the game against the fixed rules and nobody else, the opponent of the exam. Its author wrote with the entry that what it is worth against another opponent, in another arena or under another cerebellum had not been measured. We measured it, with the same weights, which are public now ([`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2)), on a card of ours: its two exams once more, and 1,920 chases away from them. The exams came out as entered: +19.7 s where the world waits and +20.8 s on the thinking clock (entered: +20.4 s and +20.8 s). In each exam 30 of the 32 chases ended in the same state as in the entry; in 4 and 6 chases the model gave another answer to the same text at some point, at temperature 0, on another card.
