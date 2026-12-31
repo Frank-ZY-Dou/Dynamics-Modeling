@@ -10,7 +10,9 @@
 
 - `motion.json` (from [`humanoid/motion.py`](../humanoid/motion.py)): how the robot answers its commands, fitted to 85 minutes of walking, running, turning and stopping on an empty floor; how far it goes on when it is told to stand
   (`stands_after`); and how far the forecast can be trusted (`off`, `stops`). Then, from [`humanoid/course.py`](../humanoid/course.py), how much room the driver keeps to structures with this controller (`room`, by the arena's file: metres, and seconds for which the
-  robot may go on as it goes and still keep them), and the chases against the reference in which that was tried, arena by arena (`course`).
+  robot may go on as it goes and still keep them), and the chases against the reference in which that was tried, arena by arena (`course`). And from [`humanoid/ground.py`](../humanoid/ground.py), for
+  [arenas whose ground goes up and down](../docs/ARENAS.md#arenas-whose-ground-goes-up-and-down), how high a ledge the controller climbs and drops off (`ledges`, with what was done of the 24 trials at each height, on stairs, ramps and through gates too) and
+  the lowest and the highest roof under which it crawls (`crawl`). In those arenas no crossing is measured beforehand, which is what `no_crossings.json` says: the driver finds the ledges on the map.
 - `<arena>/moves.json` (from [`humanoid/moves.py`](../humanoid/moves.py)): every trial of getting onto, over and off each platform from many run-ups, and `routes`, the summary a planner uses.
 - `<arena>/doors.json` (from [`humanoid/doors.py`](../humanoid/doors.py)): the crossings that the driver itself made from anywhere. `tried`: every candidate, 24 trials of those that could still be good enough after eight; `doors`: for every side the quickest that was good enough, with 24 new
   trials, or else the best of those that were not. A game uses only those with at least 90 % success and at most 5 % falls or robots that ran off.

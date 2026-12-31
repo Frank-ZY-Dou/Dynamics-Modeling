@@ -161,6 +161,8 @@ GENERATED = {"arena": "in a 12 x 12 m arena whose ground goes up and down: stair
              "ways": "The arena is the same after half a turn. The controller runs up and down stairs and ramps by itself, slower than on the floor,\n  climbs onto decks and blocks of up to 0.8 m and drops off them, which takes it two to five seconds, and runs through tunnels and\n"
                      "  gates. A point on a stair is moved to the nearest level place. In the map, `ground` tells the parts and the heights; in an\n  observation, `ground` is the height of what a robot stands on, and z that of its hips above it.",
              "span": "the arena from -6 to 6 on both"}
+LOW = (" Low passages, 0.8 m high,\n  lead through a wall or under a bridge: whoever's controller can crawls through them on hands and knees, which takes it six to ten\n  seconds from standing to standing"
+       " (`through` in the list of moves), and has not fallen there.")
 ROBOTS = {True: "the same model and the same controller", False: "the same model, each under a controller of its own"}
 # ... and of an opponent that stands in for a person (humanoid/person.py): what it can do that a robot cannot
 PERSON = ("yours under a controller, the other a stand-in for a person",
@@ -183,6 +185,8 @@ def rules(seconds, arena="wct_quad_v4", same_controller=True, person=False, cloc
     """The rules as a model gets them, for one arena (the name of its file).  person: whether the other robot is a stand-in for a
     person.  clock: tokens per second if the game does not wait for the brains.  crossings: whether this robot has proven moves over platforms."""
     setting = dict(SETTING[arena] if arena in SETTING else GENERATED)
+    if arena.startswith("map_") and int(arena[4:]) >= 200:                    # arena/generate.py, BURROWS
+        setting["ways"] += LOW
     if crossings and "climbed" in setting["ways"]:
         setting["ways"] += " The only exceptions are the moves in the map."
     if person:

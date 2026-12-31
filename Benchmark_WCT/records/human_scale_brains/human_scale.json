@@ -588,6 +588,208 @@
    }
   },
   {
+   "brain": "gemma4",
+   "cerebellum": "moves-robust-s2",
+   "games": 32,
+   "searched": true,
+   "arenas": [
+    "quad12"
+   ],
+   "paces": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    2.0,
+    2.4,
+    3.2,
+    4.0
+   ],
+   "chaser": {
+    "human": 21.2,
+    "interval": [
+     17.5,
+     25.0
+    ],
+    "beaten_pace": 0.85,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.5,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evader": {
+    "human": 10.5,
+    "interval": [
+     8.3,
+     12.6
+    ],
+    "beaten_pace": 0.55,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "human": 15.9,
+    "interval": [
+     14.2,
+     18.2
+    ]
+   },
+   "by_arena": {
+    "quad12": {
+     "chaser": 21.2,
+     "evader": 10.5,
+     "both": 15.9
+    }
+   },
+   "falls": {
+    "chaser": 1,
+    "evader": 0
+   },
+   "over_rules": {
+    "points": 4.5,
+    "interval": [
+     3.7,
+     6.0
+    ]
+   }
+  },
+  {
+   "brain": "inkling2",
+   "cerebellum": "moves-robust-s2",
+   "games": 32,
+   "searched": true,
+   "arenas": [
+    "quad12"
+   ],
+   "paces": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    2.0,
+    2.4,
+    3.2,
+    4.0
+   ],
+   "chaser": {
+    "human": 21.2,
+    "interval": [
+     17.5,
+     25.0
+    ],
+    "beaten_pace": 0.85,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.5,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evader": {
+    "human": 10.5,
+    "interval": [
+     7.5,
+     14.8
+    ],
+    "beaten_pace": 0.55,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "human": 15.9,
+    "interval": [
+     13.1,
+     20.3
+    ]
+   },
+   "by_arena": {
+    "quad12": {
+     "chaser": 21.2,
+     "evader": 10.5,
+     "both": 15.9
+    }
+   },
+   "falls": {
+    "chaser": 0,
+    "evader": 0
+   },
+   "over_rules": {
+    "points": 4.5,
+    "interval": [
+     3.6,
+     6.2
+    ]
+   }
+  },
+  {
    "brain": "search",
    "cerebellum": "moves-robust-s2",
    "games": 32,
@@ -1083,6 +1285,107 @@
    "falls": {
     "chaser": 0,
     "evader": 0
+   }
+  },
+  {
+   "brain": "nemotron3",
+   "cerebellum": "moves-robust-s2",
+   "games": 32,
+   "searched": true,
+   "arenas": [
+    "quad12"
+   ],
+   "paces": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    2.0,
+    2.4,
+    3.2,
+    4.0
+   ],
+   "chaser": {
+    "human": 18.8,
+    "interval": [
+     13.8,
+     25.0
+    ],
+    "beaten_pace": 0.75,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.75,
+     0.25,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evader": {
+    "human": 3.8,
+    "interval": [
+     1.5,
+     6.1
+    ],
+    "beaten_pace": 0.325,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     0.75,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "human": 11.3,
+    "interval": [
+     8.2,
+     14.8
+    ]
+   },
+   "by_arena": {
+    "quad12": {
+     "chaser": 18.8,
+     "evader": 3.8,
+     "both": 11.3
+    }
+   },
+   "falls": {
+    "chaser": 0,
+    "evader": 0
+   },
+   "over_rules": {
+    "points": -0.1,
+    "interval": [
+     -2.3,
+     1.5
+    ]
    }
   },
   {

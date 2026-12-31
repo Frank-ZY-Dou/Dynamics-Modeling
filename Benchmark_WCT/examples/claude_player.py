@@ -19,7 +19,7 @@ answer: the call is made again.  A request that the service refuses three times 
 as in matches 1 and 2.  With --log DIR every call is written to DIR/calls-<pid>-<role>.jsonl: seconds, tokens (those of
 the thinking apart), why the model stopped, the model calls it took, and the SHA-256 of the observation.  Beside every
 reply the program says how many tokens the model wrote for it, thinking included, for a game on the thinking clock.
-The global track only.  Standard library only.
+In the onboard RGB camera track the turn's picture goes before the text in the same message.  Standard library only.
 """
 import argparse
 import atexit
@@ -51,24 +51,32 @@ class Client:
                     if k not in DROP and not k.startswith(("CLAUDE_CODE_", "CLAUDE_PLUGIN_"))}
         self.env["CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"] = "1"
 
-    def command(self, system):
+    def command(self, system, picture=False):
         path = os.path.join(self.base, "system-" + hashlib.sha1(system.encode()).hexdigest()[:16] + ".md")
         if not os.path.exists(path):
             open(path, "w").write(system)
         return [self.binary, "-p", "--model", self.args.model, "--effort", self.args.effort, "--tools", "",
                 "--system-prompt-file", path, "--safe-mode", "--setting-sources", "", "--strict-mcp-config",
-                "--disable-slash-commands", "--no-session-persistence", "--output-format", "json"]
+                "--disable-slash-commands", "--no-session-persistence",
+                *(("--input-format", "stream-json", "--output-format", "stream-json", "--verbose") if picture       # the client takes a picture in no other way
+                  else ("--output-format", "json"))]
 
-    def once(self, system, text):
+    def once(self, system, text, image=None):
         """One run of the client: (reply, what it said about the call, None) or (None, None, the fault)."""
+        if image:
+            text = json.dumps({"type": "user", "message": {"role": "user", "content": [
+                {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": image}},
+                {"type": "text", "text": text}]}}) + "\n"
         try:
-            done = subprocess.run(self.command(system), cwd=self.cwd, env=self.env, input=text, capture_output=True,
+            done = subprocess.run(self.command(system, bool(image)), cwd=self.cwd, env=self.env, input=text, capture_output=True,
                                   text=True, timeout=self.args.timeout)
         except subprocess.TimeoutExpired:
             return None, None, f"the client timed out after {self.args.timeout:.0f} s"
         try:
-            out = json.loads(done.stdout)
-        except json.JSONDecodeError:
+            out = json.loads(done.stdout.strip().splitlines()[-1] if image else done.stdout)       # of a stream the last line is the result
+            if image and out.get("type") != "result":
+                return None, None, f"the client ended without a result (exit {done.returncode})"
+        except (json.JSONDecodeError, IndexError):
             return None, None, (done.stderr.strip() or done.stdout.strip())[-300:] or f"no result (exit {done.returncode})"
         models = sorted(out.get("modelUsage") or {})
         call = {"finish": out.get("stop_reason"), "model_calls": out.get("num_turns"), "usage": tokens(out.get("usage") or {})}
@@ -80,12 +88,12 @@ class Client:
             return None, None, f"answered by {', '.join(models) or 'no model'}"
         return out.get("result") or "", call, None
 
-    def ask(self, system, text):
+    def ask(self, system, text, image=None):
         """One reply of the model: (visible text, what became of the call)."""
         tries, refused, began, faults = 0, 0, time.time(), []
         while True:
             tries += 1
-            reply, call, fault = self.once(system, text)
+            reply, call, fault = self.once(system, text, image)
             if fault is None and call["finish"] == "refusal":
                 refused += 1
                 fault = "refusal"
@@ -121,10 +129,8 @@ def main():
     client, log = Client(args), None
     for line in sys.stdin:
         turn = json.loads(line)
-        if turn.get("image"):
-            raise SystemExit("claude_player: the camera track is not supported")
-        began = time.time()
-        reply, call = client.ask(turn["system"], turn["input"])
+        began, image = time.time(), turn.get("image")
+        reply, call = client.ask(turn["system"], turn["input"], image)
         if args.log:
             if log is None:
                 os.makedirs(args.log, exist_ok=True)

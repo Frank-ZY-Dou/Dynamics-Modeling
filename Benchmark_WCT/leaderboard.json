@@ -195,7 +195,7 @@
   },
   "opus56": {
    "name": "Claude Opus 5.6 (Claude Code)",
-   "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "settings": "medium effort in every exam, no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
    "source": "[Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-opus-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
    "card": {
     "code": "O56",
@@ -381,6 +381,16 @@
     "code": "Q2B",
     "maker": "Qwen, fine-tuned",
     "colour": "#3f7d4e"
+   }
+  },
+  "carbon": {
+   "name": "Gemini 4 Carbon (Antigravity)",
+   "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model never called it: every answer was one model call",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026b](docs/REFERENCES.md#google2026b)), model `gemini-4-carbon` (`gemini-4-carbon-medium` at the client), called through the Antigravity command-line client (1.6.6, and 1.6.7 since it replaced itself 18 minutes into the first exam) by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
+   "card": {
+    "code": "CAR",
+    "maker": "Google DeepMind",
+    "colour": "#64748b"
    }
   },
   "helium": {
@@ -849,6 +859,23 @@
    "records": "records/clock1000/terra61",
    "clock": 1000,
    "pull": 45
+  },
+  {
+   "brain": "opus56",
+   "records": "records/rgb/opus56",
+   "track": "rgb",
+   "pull": 39
+  },
+  {
+   "brain": "carbon",
+   "records": "records/exam/carbon",
+   "pull": 41
+  },
+  {
+   "brain": "carbon",
+   "records": "records/clock1000/carbon",
+   "clock": 1000,
+   "pull": 41
   }
  ],
  "pairs": [
@@ -864,5 +891,32 @@
  ],
  "league": {
   "records": "records/league"
+ },
+ "relays": {
+  "platforms_crawl": {
+   "name": "`platforms_crawl`",
+   "what": "`wct_platforms` on its feet, SONIC on its hands and knees: for arenas with low passages ([model card](policies/platforms_crawl/MODEL_CARD.md))",
+   "data": "data/platforms_crawl",
+   "policy": "policies/platforms_crawl",
+   "spot_turns": true,
+   "play": "platforms-crawl"
+  }
+ },
+ "towns": {
+  "records": "records/league_towns",
+  "arenas": [
+   "map_101",
+   "map_102",
+   "map_103",
+   "map_104",
+   "map_105",
+   "map_106",
+   "map_107",
+   "map_108",
+   "map_109",
+   "map_110",
+   "map_111",
+   "map_112"
+  ]
  }
 }

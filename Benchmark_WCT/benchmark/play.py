@@ -100,11 +100,12 @@ GENERATED = sorted(p.stem for p in (ROOT / "arena/generated").glob("map_*.xml"))
 ARENAS.update({"levels": "levels", **{name: f"generated/{name}" for name in GENERATED}})
 
 
-def registered(arena="quad12"):
+def registered(arena="quad12", relays=True):
     """The low-level controllers of leaderboard.json, by the names they play under, with what was measured of each in one arena: in the
     folder of the arena's name in its data folder."""
     found = {}
-    for entry in json.loads(ENTRIES.read_text())["cerebellums"].values():
+    entered = json.loads(ENTRIES.read_text())
+    for entry in (*entered["cerebellums"].values(), *(entered.get("relays", {}).values() if relays else ())):
         data = ROOT / entry["data"] / arena
         moves, doors = (data / "moves.json", data / "doors.json") if arena not in (*GENERATED, "levels") else (ROOT / "data/no_crossings.json",) * 2      # ground that goes up and down: its ledges are found on the map
         found[entry["play"]] = cerebellum(entry["play"], ROOT / entry["policy"] if entry["policy"] else None,
@@ -374,7 +375,7 @@ def main():
     parser.add_argument("--doors", help="doors.json measured for the policy of --policy (humanoid/doors.py)")
     parser.add_argument("--moves", help="moves.json measured for the policy of --policy (humanoid/moves.py)")
     parser.add_argument("--motion", help="motion.json measured for the policy of --policy (humanoid/motion.py)")
-    parser.add_argument("--arena", default="quad12", help=f"the arena: {', '.join(a for a in ARENAS if a not in GENERATED)}, or one of arena/generated, such as map_117 (default quad12, World Chase Tag's "
+    parser.add_argument("--arena", default="quad12", help=f"the arena: {', '.join(ARENAS)} (default quad12, World Chase Tag's "
                         "12 m arena, version 4; quad8 is its 8 m arena, wct2021 the garden arena of its Backyard Flight Club of "
                         "2021, wct2017 the arena of World Chase Tag 2 of 2017, wct2016 the arena of its first championship of "
                         "2016, "
@@ -421,7 +422,7 @@ def main():
             parser.error("--out must lie outside the recorded games of --replay, which it would overwrite")
     out.mkdir(parents=True, exist_ok=True)
     if args.arena not in ARENAS:
-        parser.error(f"--arena: one of {', '.join(a for a in ARENAS if a not in GENERATED)}, or of arena/generated ({len(GENERATED)} there, such as map_117)")
+        parser.error(f"--arena: one of {', '.join(ARENAS)}")
     if args.track == "rgb" and args.arena not in CAMERA_TRACK and not args.replay:
         parser.error("--track rgb is played only in World Chase Tag's 12 m arena so far (--arena quad12)")
     clock = None

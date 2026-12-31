@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What a controller can do with ground that goes up and down: ledges to climb and to drop off, stairs, ramps, gates.
+"""What a controller can do with ground that goes up and down: ledges to climb and to drop off, stairs, ramps, gates, and low passages.
 
     python humanoid/ground.py --policy DIR [--data data/NAME] [--trials 24] [--workers 16]
 
@@ -8,9 +8,12 @@ One robot alone goes straight at a piece of ground 4 m wide, from 1.5 to 2.5 m b
 
     up      a ledge of 0.20 to 0.80 m, over a deck of 2 m, and off it again down a stair of 15 cm steps
     down    up a stair of 15 cm steps, over a deck of 2 m and off a ledge of 0.20 to 0.75 m
+    low     a passage 1 m wide and 1.6 m long under a roof of 1.00 to 0.70 m, on hands and knees: only for controllers that know how to crawl (guests.py).  From standing, 0.95 m before it, as
+            the driver begins it, until the robot stands on the other side
     stairs, ramps, gates    are told, too, and judge nothing: stairs and ramps are floor, over which the driver takes every robot
 
-`ledges` of motion.json is the result: the highest ledge up and down that was done in at least 9 of 10 trials, all lower ones as well.  The driver takes a robot over no higher one."""
+`ledges` of motion.json is the result: the highest ledge up and down that was done in at least 9 of 10 trials, all lower ones as well.  The driver takes a robot over no higher one.
+`crawl` is the lowest and the highest roof under which it got through as often, and under all in between."""
 import argparse
 import json
 import math
@@ -20,10 +23,11 @@ from pathlib import Path
 
 import numpy as np
 
+import navigate
 import processes
 import svm
 
-UP, DOWN = (0.20, 0.30, 0.45, 0.60, 0.70, 0.80), (0.20, 0.30, 0.45, 0.60, 0.75)
+UP, DOWN, LOW = (0.20, 0.30, 0.45, 0.60, 0.70, 0.80), (0.20, 0.30, 0.45, 0.60, 0.75), (1.00, 0.90, 0.80, 0.70)
 DECK, WIDE, LIMIT, ENOUGH = 2.0, 4.0, 16.0, 0.9
 RISER, TREAD = 0.15, 0.30
 
@@ -46,6 +50,9 @@ def course(kind, value):
         steps, edge = stair(0.0, 1, value)
         long = 2 * edge + DECK
         return [*steps, (edge, edge + DECK, value), *stair(long, -1, value)[0]], [], long
+    if kind == "low":
+        posts = [((0.8, s * 0.75, 0.75), (1, 0, 0, 0), (1.6, 0.50, 1.5)) for s in (1, -1)]
+        return [], [*posts, ((0.8, 0, (value + 1.5) / 2), (1, 0, 0, 0), (1.6, 1.0, 1.5 - value))], 1.6
     if kind == "gate":
         half, long = 0.65, 0.7
         posts = [((long / 2, s * (half + 0.06), value / 2), (1, 0, 0, 0), (long, 0.12, value)) for s in (1, -1)]
@@ -73,14 +80,16 @@ def trial(job):
         else:
             ground = lambda x: max([h for a, b, h in blocks if a <= x <= b], default=0.0)                  # noqa: E731
         rng = np.random.default_rng([seed, 78])
-        world.place("g1", -rng.uniform(1.5, 2.5), rng.uniform(-0.2, 0.2), math.radians(rng.uniform(-6, 6)), seed=seed)
+        low_one = kind == "low"
+        world.place("g1", -navigate.BEFORE_LOW + rng.uniform(-0.08, 0.08) if low_one else -rng.uniform(1.5, 2.5), rng.uniform(-0.2, 0.2) * (0.4 if low_one else 1.0), math.radians(rng.uniform(-6, 6)), seed=seed)
         world.settle()
         wait, low = 30 + int(rng.integers(0, 12)), 0
         for step in range(wait + round(LIMIT / world.dt)):
-            world.step({"g1": svm.STAND if step < wait else gait})
+            x, y, z, _, upright = world.pose("g1")
+            world.step({"g1": svm.STAND if step < wait else svm.WALK if low_one and x > long + navigate.OUT_OF_IT else gait})
             x, y, z, _, upright = world.pose("g1")
             low = low + 1 if z - min(ground(x + d) for d in (-0.6, -0.3, 0.0, 0.3, 0.6)) < 0.45 else 0
-            if low >= 25:
+            if low >= 25 and not (low_one and x < long + 1.3):
                 return "fell"
             if x > long + 0.6 and upright > 0.8 and z > 0.55:
                 return "done"
@@ -100,6 +109,8 @@ def main():
     # the gaits of the driver: it runs at stairs, ramps, gates and ledges below 55 cm, and walks at higher ones and off every ledge
     pieces = [("up", h, svm.RUN if h < 0.55 else svm.WALK) for h in UP] + [("down", h, svm.WALK) for h in DOWN] \
         + [("stairs", h, svm.RUN) for h in (0.45, 0.75)] + [("ramp", a, svm.RUN) for a in (10, 15, 20)] + [("gate", 1.35, svm.RUN)]
+    crawls = args.policy and {"crawl", "parts"} & set(json.loads((Path(args.policy) / "meta.json").read_text()))
+    pieces += [("low", h, svm.CRAWL) for h in LOW] if crawls else []
     jobs = [(args.assets, args.policy, *p, seed) for p in pieces for seed in range(args.trials)]
     with processes.pool(args.workers) as pool:
         found = list(pool.map(trial, jobs, chunksize=1))
@@ -116,11 +127,20 @@ def main():
             if told[way, h] < ENOUGH * args.trials:
                 break
             ledges[way] = h
-    print(f"ledges: climbs {ledges['up']:.2f} m, drops off {ledges['down']:.2f} m")
+    under = []
+    for h in sorted(LOW) if crawls else ():
+        if told["low", h] >= ENOUGH * args.trials:
+            under = [under[0] if under else h, h]
+        elif under:
+            break
+    print(f"ledges: climbs {ledges['up']:.2f} m, drops off {ledges['down']:.2f} m" + (f"; crawls through under a roof of {under[0]:.2f} to {under[1]:.2f} m" if under else ""))
     if args.data:
         file = args.data / "motion.json"
         table = json.loads(file.read_text())
         table["ledges"] = {**ledges, "trials": args.trials, "done": {f"{kind} {value:g}": n for (kind, value), n in told.items()}}
+        table.pop("crawl", None)
+        if under:
+            table["crawl"] = under
         file.write_text(json.dumps(table) + "\n")
     return 0
 

@@ -10,6 +10,7 @@ home. The games need no GPU. Every entry is played again here, game by game, and
 > - **A brain takes one exam, twice,** in place of matches against others: 32 chases against the fixed rules in a world that waits, and the same on the [thinking clock](docs/SCORING.md#the-thinking-clock). A public lottery draws half of the starts, from the moment
 >   your pull request was opened. So [open the draft first](#before-you-start), then play.
 > - **A cerebellum plays in a league of nine arenas.** Before that the driver is suited to it: four programs measure how it moves, what it crosses and how much room it needs. No GPU.
+> - **New arenas with stairs, ledges, gates and holes to crawl through.** [A number draws each one](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down): try your controller there, and your brain.
 > - **New tools.** [`benchmark/gained.py`](benchmark/gained.py) says whose seconds were lost, the brain's or the body's, and `--resume` goes on with an exam that was cut.
 
 | you bring | what it is | what it takes |
@@ -41,7 +42,8 @@ As of 31 December 2026. If you take one of these, [say so first](#before-you-sta
 | | a brain that leads on both boards | [Qwen3.5-2B, fine-tuned for this game](LEADERBOARD.md#brains) leads the fixed rules by 20.4 s in a world that waits and 20.8 s on the thinking clock |
 | | a brain that can catch faster across arenas | In nine arenas the largest gains in our [original study](docs/RESULTS.md#where-a-better-brain-pays) came from evasion. How quickly can a new brain catch an opponent? |
 | | the onboard camera | one program without a model so far |
-| **cerebellums** | one that crosses a platform in stride | those here take 8.4 to 8.5 s. Below five it would be the quicker way in 21 % of all moments ([why](docs/RESULTS.md#a-crossing-pays-only-if-it-is-quicker-than-the-way-round)) |
+| **cerebellums** | one that is at home on stairs, ledges and in low passages | none of ours has had a flight of stairs in its training, and the best of the ten here gets to 79 of 96 goals in [arenas without a flat way](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down); three of the ten hardly ever do, and only [SONIC](policies/sonic/MODEL_CARD.md) crawls. [`humanoid/ground.py`](humanoid/ground.py) says in minutes what yours can do |
+| | one that crosses a platform in stride | those here take 8.4 to 8.5 s. Below five it would be the quicker way in 21 % of all moments ([why](docs/RESULTS.md#a-crossing-pays-only-if-it-is-quicker-than-the-way-round)) |
 | | one that uses its hands | none. An athlete grabs a tube and goes *through* the structure; the robots here go round it, on average 13.2 m on foot for 5.0 m in a straight line. The game gives you [a hand that is strong enough](#a-strong-hand): use it |
 | | one that uses what it sees of an opponent: cuts it off, reaches out for it | none: most that have a depth camera [hold back from the robot that they chase](docs/RESULTS.md#controllers-hold-back-from-the-robot-that-they-chase) unless it is blanked out, and [`wct_moves_opponent`](policies/wct_moves_opponent/MODEL_CARD.md) has learned only to look past it |
 | **arenas** | every arena of World Chase Tag that is not [here](docs/ARENAS.md) | nine are |

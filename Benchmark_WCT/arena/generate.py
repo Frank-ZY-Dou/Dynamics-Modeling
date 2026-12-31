@@ -25,17 +25,18 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "generated"
 ROOF, WIDE, THICK = 1.35, 1.30, 0.10        # metres: height and width inside a tunnel; its walls and its roof
-COLOURS = {"deck": ".16 .18 .23", "stair": ".95 .75 .15", "ramp": ".12 .60 .58", "climb": ".93 .42 .30", "gate": ".33 .30 .72", "tile1": ".86 .87 .90", "tile2": ".72 .74 .78", "tile3": ".56 .58 .63", "tile4": ".40 .42 .48", "t1": ".78 .83 .90", "t2": ".62 .70 .82", "t3": ".46 .56 .73", "t4": ".32 .43 .63", "t5": ".21 .31 .52", "t6": ".13 .21 .40", "line": ".12 .33 .62"}
+COLOURS = {"deck": ".16 .18 .23", "stair": ".95 .75 .15", "ramp": ".12 .60 .58", "climb": ".93 .42 .30", "gate": ".33 .30 .72", "tile1": ".86 .87 .90", "tile2": ".72 .74 .78", "tile3": ".56 .58 .63", "tile4": ".40 .42 .48", "t1": ".78 .83 .90", "t2": ".62 .70 .82", "t3": ".46 .56 .73", "t4": ".32 .43 .63", "t5": ".21 .31 .52", "t6": ".13 .21 .40", "line": ".12 .33 .62", "low": ".90 .36 .26"}
 
 
-TOWNS = 100                                 # numbers from here on are towns on a hillside (terraces); those below have a middle row and six pieces
+TOWNS, BURROWS, WALLED = 100, 200, 300      # numbers from TOWNS on are towns on a hillside (terraces), from WALLED on with a wall through the middle; those below, and from BURROWS on, have a middle row and six pieces
+LOW, NARROW = 0.80, 1.00                    # metres: height and width inside a low passage, for hands and knees
 
 
 class Piece:
     """Boxes around a middle, (low corner, high corner, colour, kind) and blocks with a sloping upper face; kind: up (ground) or solid."""
 
     def __init__(self):
-        self.boxes, self.slopes, self.has = [], [], set()
+        self.boxes, self.slopes, self.hollows, self.has = [], [], [], set()
 
     def box(self, x0, x1, y0, y1, z0, z1, colour, kind="up"):
         self.boxes.append(((x0, y0, z0), (x1, y1, z1), colour, kind))
@@ -43,6 +44,12 @@ class Piece:
 
     def slope(self, axis, foot, head, z0, z1, side, colour="ramp", inside=0.0):
         self.slopes.append((axis, foot, head, z0, z1, side, colour, inside))
+        return self
+
+    def hollow(self, x0, x1, y0, y1, axis, z=0.0):
+        """The inside of a low passage along an axis: no body, a mark for the floor map (humanoid/terrain.py, burrows)."""
+        self.hollows.append(((x0, y0, z), (x1, y1, z + LOW), axis))
+        self.has.add("low")
         return self
 
     def stairs(self, axis, foot, way, side, steps, riser, tread, start=0.0):
@@ -227,21 +234,58 @@ def over_and_through(rng):
 MIDDLE = {f.__name__: f for f in (ridge, gate_wall, over_and_through)}
 
 
+def burrow_wall(rng):
+    """A wall from line to line with low holes: who wants to the other half goes down on hands and knees."""
+    p, half = Piece(), 0.20
+    holes = [-3.5, 0.0, 3.5] if rng.random() < 0.6 else [-2.0, 2.0]
+    x = -END
+    for d in holes:
+        a, b = d - NARROW / 2, d + NARROW / 2
+        p.box(x, a, -half, half, 0.0, ROOF, "gate", "solid").box(a, b, -half, half, LOW, ROOF, "low", "solid").hollow(a, b, -half, half, 1)
+        x = b
+    p.box(x, END, -half, half, 0.0, ROOF, "gate", "solid").box(-END, END, -half - 0.04, half + 0.04, ROOF, ROOF + 0.08, "deck", "solid")
+    return p
+
+
+def over_and_under(rng):
+    """A bridge from line to line, 0.90 m high, with a stair at each end of each side, and low passages under its middle: over it or under it."""
+    p, half, top = Piece(), 0.80, 0.90
+    holes = [0.0] if rng.random() < 0.5 else [-1.4, 1.4]
+    x = -END
+    for d in holes:
+        a, b = d - NARROW / 2, d + NARROW / 2
+        p.box(x, a, -half, half, 0.0, top, "deck").box(a, b, -half, half, LOW, top, "low").hollow(a, b, -half, half, 1)
+        x = b
+    p.box(x, END, -half, half, 0.0, top, "deck")
+    for s in (1, -1):
+        for x in ((3.9, 5.4), (-5.4, -3.9)):
+            side_way(p, s, x, half, top, "stair")
+    p.has |= {"stairs"}
+    return p
+
+
+LOWS = {f.__name__: f for f in (burrow_wall, over_and_under)}
+
+
 # ---- a town on a hillside: no flat way anywhere
 STEP_UP, CELL = 0.15, 3.0
 
 
-def terraces(rng):
+def terraces(rng, walled=False):
     """Sixteen terraces of 3 x 3 m between 0 and 0.9 m.  Neighbours one step apart are stepped onto; two steps apart they have a tread between them; from three steps on, 0.45 to 0.75 m,
-    there is a stair at one place of the edge, and elsewhere one climbs up or drops off.  Gates stand on some."""
+    there is a stair at one place of the edge, and elsewhere one climbs up or drops off.  Gates stand on some.  walled: a wall runs through the middle from line to line, and who wants to the
+    other half goes through one of its low holes."""
     while True:
         h = np.zeros((4, 4), int)
         for j in range(2):
             for i in range(4):
                 h[i, j] = rng.integers(0, 7)
                 h[3 - i, 3 - j] = h[i, j]
+        if walled:                                                                                  # level across the wall
+            for i in range(2):
+                h[3 - i, 1] = h[i, 2] = h[3 - i, 2] = h[i, 1]
         gaps = np.concatenate([np.abs(np.diff(h, axis=0)).ravel(), np.abs(np.diff(h, axis=1)).ravel()])
-        if gaps.max() <= 5 and (gaps == 0).sum() <= 3 and (gaps >= 3).sum() >= 8 and ((gaps == 1) | (gaps == 2)).sum() >= 8 and h.max() >= 5 and (h == 0).sum() >= 1:
+        if gaps.max() <= 5 and (gaps == 0).sum() <= (7 if walled else 3) and (gaps >= 3).sum() >= 8 and ((gaps == 1) | (gaps == 2)).sum() >= 8 and h.max() >= 5 and (h == 0).sum() >= 1:
             break
     p, taken = Piece(), []
     corner = lambda i, j: (-6.0 + CELL * i, -6.0 + CELL * j)                                             # noqa: E731
@@ -250,6 +294,20 @@ def terraces(rng):
             x, y = corner(i, j)
             if h[i, j]:
                 p.box(x, x + CELL, y, y + CELL, 0.0, STEP_UP * h[i, j], f"t{h[i, j]}")
+    if walled:
+        some, thick, x = [int(rng.integers(2))] if rng.random() < 0.5 else [0, 1], 0.20, -6.0       # holes in one pair of columns or in both
+        for i in range(4):
+            z, cx = STEP_UP * h[i, 1], -4.5 + CELL * i
+            if min(i, 3 - i) in some:
+                a, b = cx - NARROW / 2, cx + NARROW / 2
+                p.box(x, a, -thick, 0.0, z, z + ROOF, "gate", "solid").box(a, b, -thick, 0.0, z + LOW, z + ROOF, "low", "solid").box(b, x + CELL, -thick, 0.0, z, z + ROOF, "gate", "solid")
+                if i < 2:
+                    p.hollow(a, b, -thick, thick, 1, z)
+                taken.append((a, b, -1.6, 0.0))
+            else:
+                p.box(x, x + CELL, -thick, 0.0, z, z + ROOF, "gate", "solid")
+            x += CELL
+        taken += [(-r[1], -r[0], -r[3], -r[2]) for r in taken]
     edges = [(0, i, j) for j in range(2) for i in range(3)] + [(1, i, 0) for i in range(4)] + [(1, i, 1) for i in range(2)]
     order = [edges[k] for k in rng.permutation(len(edges))]
     for axis, i, j in order:
@@ -260,6 +318,8 @@ def terraces(rng):
         x, y = corner(i, j)
         at, along = (x + CELL, y) if axis == 0 else (y + CELL, x)
         s = -1 if a < b else 1                                                                       # the side of the edge on which the lower terrace lies
+        if walled and axis == 1 and j == 1:
+            continue
         if d == 2:
             q = sorted((at, at + s * 0.35))
             span = (along + 0.004, along + CELL - 0.004)
@@ -293,7 +353,7 @@ def terraces(rng):
             w = half + 0.12
             p.box(*((cx - 0.35, cx + 0.35, cy - w, cy + w) if across else (cx - w, cx + w, cy - 0.35, cy + 0.35)), z + ROOF, z + ROOF + 0.12, "gate", "solid")
             p.has.add("tunnel")
-    if len(taken) >= 4:
+    if len(taken) >= (4 if not walled else 8):
         p.has.add("stairs")
     p.has.add("climb")
     return p, "/".join("".join(str(v) for v in h[:, j]) for j in range(3, -1, -1))
@@ -311,6 +371,11 @@ def written(p, x, y, quarter, tag, lines):
             hx, hy = 0.5 * (high[0] - low[0]), 0.5 * (high[1] - low[1])
             hx, hy = (hy, hx) if quarter % 2 else (hx, hy)
             lines.append(f'    <geom name="{kind}_{tag}_{k}_{half_turn}" type="box" pos="{mx:.4f} {my:.4f} {0.5 * (low[2] + high[2]):.4f}" size="{hx:.4f} {hy:.4f} {0.5 * (high[2] - low[2]):.4f}" material="{colour}" />')
+        for k, (low, high, axis) in enumerate(p.hollows):
+            mx, my = put(0.5 * (low[0] + high[0]), 0.5 * (low[1] + high[1]))
+            hx, hy = 0.5 * (high[0] - low[0]), 0.5 * (high[1] - low[1])
+            hx, hy = (hy, hx) if quarter % 2 else (hx, hy)
+            lines.append(f'    <site name="low_{"xy"[(axis + quarter) % 2]}_{tag}_{k}_{half_turn}" type="box" pos="{mx:.4f} {my:.4f} {0.5 * (low[2] + high[2]):.4f}" size="{hx:.4f} {hy:.4f} {0.5 * (high[2] - low[2]):.4f}" rgba="0 0 0 0" />')
         for k, (axis, foot, head, z0, z1, side, colour, inside) in enumerate(p.slopes):
             run, rise, thick = head - foot, z1 - z0, (z1 / math.cos(math.atan2(z1 - z0, abs(head - foot))) + 0.05)
             length, angle, way = math.hypot(run, rise), math.atan2(rise, abs(run)), math.copysign(1.0, run)
@@ -326,13 +391,14 @@ def draw(number):
     """(the text of the arena, what it has, its plan in words)."""
     rng = np.random.default_rng([number, 2026])
     lines, has, told = [], set(), []
-    if number >= TOWNS:
-        p, plan = terraces(rng)
+    if TOWNS <= number < BURROWS or number >= WALLED:
+        p, plan = terraces(rng, number >= WALLED)
         written(p, 1e-6, 0.0, 0, "town", lines)
-        return xml(number, lines, [f"terraces {plan}"]), p.has, [f"terraces, in steps of 15 cm from the north: {plan}"]
-    middle = list(MIDDLE)[int(rng.integers(len(MIDDLE)))]
+        return xml(number, lines, [f"terraces {plan}"]), p.has, [f"terraces{', walled' if number >= WALLED else ''}, in steps of 15 cm from the north: {plan}"]
+    rows = MIDDLE if number < TOWNS else LOWS
+    middle = list(rows)[int(rng.integers(len(rows)))]
     names = list(PIECES)
-    want = {"ridge": ["tunnel", "climb"], "gate_wall": ["stairs", "climb"], "over_and_through": ["stairs", "climb"]}[middle]
+    want = {"ridge": ["tunnel", "climb"], "gate_wall": ["stairs", "climb"], "over_and_through": ["stairs", "climb"], "burrow_wall": ["stairs", "climb"], "over_and_under": ["climb", "tunnel"]}[middle]
     kinds = {"tunnel": ("tunnel", "gates"), "stairs": ("stair_deck", "hill"), "climb": ("climb_box", "twin_boxes", "spiral", "ramp_deck")}
     chosen = [str(rng.choice(kinds[w])) for w in want]
     while len(chosen) < 3:
@@ -341,7 +407,7 @@ def draw(number):
             chosen.append(n)
     rng.shuffle(chosen)
     places = [(-4.0, -4.0), (0.0, -4.0), (4.0, -4.0)]
-    p = MIDDLE[middle](rng)
+    p = rows[middle](rng)
     written(p, 0.0, 0.0, 0, middle.replace("_", ""), lines)
     has |= p.has
     told.append(middle)
@@ -358,7 +424,7 @@ def draw(number):
 def xml(number, lines, told, spawn=(0.0, -5.6)):
     marks = "\n".join(f'    <geom name="line_{n}" type="box" size="{sx} {sy} 0.001" pos="{x} {y} 0.001" material="line" group="2" contype="0" conaffinity="0" />'
                       for n, sx, sy, x, y in (("north", 6.025, 0.025, 0, 6), ("south", 6.025, 0.025, 0, -6), ("east", 0.025, 6.025, 6, 0), ("west", 0.025, 6.025, -6, 0)))
-    colours = "\n".join(f'    <material name="{k}" rgba="{v} 1" specular="0.1" />' for k, v in COLOURS.items())
+    colours = "\n".join(f'    <material name="{k}" rgba="{v} 1" specular="0.1" />' for k, v in COLOURS.items() if k != "low" or number >= BURROWS)
     return f"""<mujoco model="map_{number:03d}">
   <!-- Generated by generate.py {number}: {'; '.join(told)}; the same after half a turn. -->
   <compiler angle="degree" autolimits="true" eulerseq="zyx" />
@@ -389,7 +455,7 @@ def xml(number, lines, told, spawn=(0.0, -5.6)):
 def again(number, spawn):
     """The text of an arena whose start is known."""
     text, _, told = draw(number)
-    return xml(number, [ln for ln in text.split("\n") if ln.startswith(('    <geom name="up_', '    <geom name="solid_'))], told, spawn)
+    return xml(number, [ln for ln in text.split("\n") if ln.startswith(('    <geom name="up_', '    <geom name="solid_', '    <site name="low_'))], told, spawn)
 
 
 def checked(number):
@@ -399,12 +465,12 @@ def checked(number):
     import navigate
     import terrain
     text, has, told = draw(number)
-    if lacks := {"stairs", "climb", "tunnel"} - has:
+    if lacks := {"stairs", "climb", "low" if number >= BURROWS else "tunnel"} - has:
         return None, f"no {', '.join(sorted(lacks))}", told
     model = mujoco.MjModel.from_xml_string(text)
     parts, pipes = terrain.arena(model)
     levels = terrain.Levels(model)
-    floor = navigate.ArenaMap(parts, [], radius=0.30, tubes=pipes, bounds=terrain.extent(model), levels=levels, climb={"up": 0.80, "down": 0.80})
+    floor = navigate.ArenaMap(parts, [], radius=0.30, tubes=pipes, bounds=terrain.extent(model), levels=levels, climb={"up": 0.80, "down": 0.80, "under": (LOW, LOW)}, passages=terrain.burrows(model))
     cells = np.argwhere(floor.main & floor.fit(0.5) & (floor.relief < 0.01))
     south = cells[floor.centre[cells[:, 1]] < -1.5]
     if not len(south):
@@ -421,7 +487,7 @@ def checked(number):
     raised, room = float((inside & (floor.ground > 0.1)).sum() / inside.sum()), int((stand & (floor.ground > 0.1)).sum())
     if share < 0.97 or trapped:
         return None, f"{share:.0%} of the ground is reached, {trapped} places without a way back", told
-    if raised < 0.16 or room < 120:
+    if raised < (0.10 if number >= BURROWS else 0.16) or room < 120:
         return None, f"only {raised:.0%} of the ground is raised, {room} places to stand up there", told
     return again(number, spawn), f"{raised:.0%} raised, {len(floor.doors)} ledge lanes, {share:.0%} reached", told
 

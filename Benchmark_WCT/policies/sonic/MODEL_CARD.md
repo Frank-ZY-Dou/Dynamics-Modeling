@@ -26,7 +26,7 @@ them. If you have them already, name their folder in the environment variable `S
 
 | | |
 |---|---|
-| planner | from four frames of a motion, a mode (0 idle, 1 slow walk, 2 walk, 3 run), a speed, a direction to go and one to face: the next seconds of it, 2.1 at most, 30 frames a second. It never sees the robot |
+| planner | from four frames of a motion, a mode (0 idle, 1 slow walk, 2 walk, 3 run; of the others we use 4, a squat, and 8, on hands and knees), a speed, a direction to go and one to face: the next seconds of it, 2.1 at most, 30 frames a second. It never sees the robot |
 | `model_encoder.onnx` | ten frames of that motion, now to 0.9 s ahead: joint angles, joint speeds, and the pelvis' orientation relative to the robot's own; gives 64 numbers |
 | `model_decoder.onnx` | those 64 numbers and ten frames of the robot, the oldest first: angular velocity of the pelvis, joint angles from the default pose, joint speeds, last actions, gravity; gives `action` (1, 29), scaled into radians from the default pose |
 | motors | the gains of the reference robot, but for the hip pitch: 99.1 Nm/rad instead of 40.2 (see below). The torque limits stay those of the reference robot |
@@ -47,6 +47,7 @@ present heading it is to face. The motion turns by a little more than twice that
 | ... 45, ... 90 degrees | the same, facing 20, 40 degrees ahead |
 | turn on the spot | slow walk at 0.1 m/s, facing 40 degrees ahead |
 | step back | slow walk at 0.4 m/s against the facing |
+| crawl, only through [low passages](../../docs/ARENAS.md#arenas-whose-ground-goes-up-and-down) | a squat for 0.6 s, crawling at 0.3 m/s for 0.9 s, then at 0.8 m/s, which gives about 0.45; and up again by way of a squat of 1 s (`crawl` in `meta.json`). Alone it did not get up again often enough to be sent through; it is the knees of [`platforms_crawl`](../platforms_crawl/MODEL_CARD.md) |
 
 ## What was checked, and against what
 
