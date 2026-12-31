@@ -73,7 +73,9 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 <!-- end of tables -->
 
 **About the leader.** Fine-tuned Qwen3.5-2B leads both exams. Its two teacher policies trained against the same fixed rules used as the exam opponent.
-The [replays](records/exam/qwen35-2b-sft) are public. Access to the weights is restricted.
+The [replays](records/exam/qwen35-2b-sft) and [the weights](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2) are public. Away from the arena of the exam it does not lead: in the
+eight other arenas of the league the map-based MPC brain catches sooner than it does in every one and stays free longer in seven
+([what we measured](docs/RESULTS.md#a-brain-trained-for-the-exam-away-from-the-exam)).
 
 **Version 2 entries.** [Linzhan Mou](https://github.com/Friedrich-M) entered Claude Opus 5.6 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)), Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)),
 DeepSeek-V4.1-Flash-1214 ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) and fine-tuned Qwen3.5-2B ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)).
@@ -209,11 +211,14 @@ Arm posture changes both the timing and the peak of a catch. The model cannot es
   Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
   ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)); GPT-6.3 Astra and the player program for the Codex client
   ([#12](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/12)); and the first person who took the exam, Jingdong Zhang in person ([#26](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/26)).
-- [Zhengming Yu](https://github.com/Yzmblog): the Blacklist Flight Club arena of 2018, measured from two recordings
-  ([#14](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/14)), and the tool that says which point to measure next ([#21](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/21)).
 - [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games
   ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)), and so do the other scripts ([#23](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/23)); Claude Opus 5.6 and the player program for the Claude Code client
-  ([#27](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/27)).
+  ([#27](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/27)), and the same model in both exams of version 2 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)); Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)) and DeepSeek-V4.1-Flash ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) in both exams;
+  and a Qwen3.5-2B trained for the game, which leads both boards ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)).
+- [Zhengming Yu](https://github.com/Yzmblog): the Blacklist Flight Club arena of 2018, measured from two recordings
+  ([#14](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/14)), and the tool that says which point to measure next ([#21](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/21)).
+- [Xiaoyan Cong](https://oliver-cong02.github.io/): Gemini 4 Neon in both exams of version 2, with the player program for the Antigravity client ([#36](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/36)); and the
+  exam taken in person ([#35](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/35)).
 - [Jionghao Wang](https://github.com/shanemankiw): GPT-6.3 Astra in both exams of version 2 ([#29](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/29)).
 - [Jiawei Fang](https://github.com/fangjw-0722): the Planner measured from starts that the board does not use and on the human scale
   ([#9](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/9)).
