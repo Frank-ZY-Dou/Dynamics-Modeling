@@ -72,6 +72,13 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 <!-- end of tables -->
 
+**About the leader.** Fine-tuned Qwen3.5-2B leads both exams. Its two teacher policies trained against the same fixed rules used as the exam opponent.
+The [replays](records/exam/qwen35-2b-sft) are public. Access to the weights is restricted.
+
+**Version 2 entries.** [Linzhan Mou](https://github.com/Friedrich-M) entered Claude Opus 5.6 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)), Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)),
+DeepSeek-V4.1-Flash-1214 ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) and fine-tuned Qwen3.5-2B ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)).
+[Xiaoyan Cong](https://oliver-cong02.github.io/) played by hand ([#35](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/35)) and entered Gemini 4 Neon with the Antigravity client ([#36](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/36)).
+
 All entries, the thinking clock, pair by pair, arena by arena, and every entry's source: [`LEADERBOARD.md`](LEADERBOARD.md). How a chase becomes a number: [`docs/SCORING.md`](docs/SCORING.md).
 
 **In version 1** nineteen brains, a person among them, and nine cerebellums played: [who beat whom](version1/README.md#who-beat-whom), [the whole board](version1/LEADERBOARD.md), [what came of it](version1/docs/RESULTS.md).
