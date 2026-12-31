@@ -50,6 +50,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="google2026"></a>Google DeepMind (2026) *Gemini 4 Neon: Model Card*. 18 November. Available at: [deepmind.google/models/model-cards/gemini-4-neon](https://deepmind.google/models/model-cards/gemini-4-neon/).<br><sub>Used for a brain on the board.</sub>
 
+<a id="google2026d"></a>Google DeepMind (2026d) *Gemini Helium: Model Card*. 18 December. Available at: [deepmind.google/models/model-cards/gemini-helium](https://deepmind.google/models/model-cards/gemini-helium/).<br><sub>Used for a brain on the board.</sub>
+
 <a id="liu2026ministral"></a>Liu, A.H. et al. (2026) 'Ministral 3', arXiv:2601.08584. Available at: [arxiv.org/abs/2601.08584](https://arxiv.org/abs/2601.08584).<br><sub>Used for Ministral 3 14B Reasoning, a brain on the board.</sub>
 
 <a id="moonshot2026"></a>Moonshot AI (2026) *Kimi K3.1 Pro*. December. Available at: [kimi.ai/blog/kimi-k3-1-pro](https://www.kimi.ai/blog/kimi-k3-1-pro) and [huggingface.co/moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro).<br><sub>Used for Kimi K3.1 Pro, a brain on the board.</sub>
