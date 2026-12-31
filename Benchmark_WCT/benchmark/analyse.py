@@ -56,7 +56,8 @@ def report(folders):
              "|---" * 11 + "|"]
     for name, p in scoring.profiles(games).items():
         some = told[name]
-        lines.append(f"| {name} | {signed(p['margin'])} s | {p['caught']} of {p['chases']} | {p['chase_time']:.1f} s | {p['escaped']} of {p['runs']} | {p['free_time']:.1f} s | {p['own_falls']} | {p['own_exits']} | "
+        margin = f"{signed(p['margin'])} s" if p["chases"] and p["runs"] else scoring.told(None)
+        lines.append(f"| {name} | {margin} | {p['caught']} of {p['chases']} | {scoring.told(p['chase_time'])} | {p['escaped']} of {p['runs']} | {scoring.told(p['free_time'])} | {p['own_falls']} | {p['own_exits']} | "
                      f"{sum(not v for *_, v in some)} of {len(some)} | {middle(t for t, _, _ in some)} | {middle((s for _, s, _ in some), '{:.2f}')} |")
     lines += ["", "| pair, the better one first | starts | free longer by | 95 of 100 | p | escaped, the first | escaped, the other |", "|---" * 7 + "|"]
     for a, b in combinations(sorted({n for key in games for n in key[:2]}), 2):
