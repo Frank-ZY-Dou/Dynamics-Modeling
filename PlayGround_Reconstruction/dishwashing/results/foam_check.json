@@ -1,0 +1,67 @@
+{
+  "motion_source": "Motor replay, 1800 Hz",
+  "load_hz": 300,
+  "removal": "No rigid modes in the local solve",
+  "E_kPa": 35.0,
+  "poisson_ratio": 0.176,
+  "relaxation_ms": 15.0,
+  "wet_mass_kg": 0.047,
+  "one_way": true,
+  "mesh_components": 1,
+  "pressure_sites": 84,
+  "coarse_tetrahedra": 3456,
+  "reduced_bending": "Opposing hand traction and plate support, filtered at 300 Hz",
+  "main": {
+    "fps": 30,
+    "frames": 350,
+    "vertices": 3890,
+    "quads": 3888,
+    "rest_span_mm": [
+      82.0,
+      111.13902388865618,
+      64.0
+    ],
+    "min_face_mm2": 0.7847935954074777,
+    "min_volume_ml": 390.5485061090691,
+    "max_volume_ml": 445.22482444694754,
+    "min_cell_ratio": 0.4756161275558875,
+    "min_centre_mm": 56.59383858893801,
+    "max_centre_mm": 64.19068814623493,
+    "peak_underface_lift_mm": 14.116893138706114,
+    "max_grip_correction_mm": 10.530231023324774,
+    "max_surface_mm": 20.664230261254765,
+    "median_span_mm": [
+      80.10149607622446,
+      108.52416563503107,
+      64.10894380671088
+    ],
+    "strongest_press_frame": 30
+  },
+  "detail": {
+    "fps": 300,
+    "frames": 180,
+    "vertices": 3890,
+    "quads": 3888,
+    "rest_span_mm": [
+      82.0,
+      111.13902388865618,
+      64.0
+    ],
+    "min_face_mm2": 1.2862387268265278,
+    "min_volume_ml": 400.16277497689396,
+    "max_volume_ml": 446.06442377327295,
+    "min_cell_ratio": 0.4756161275558875,
+    "min_centre_mm": 57.94494305354098,
+    "max_centre_mm": 64.10147489663177,
+    "peak_underface_lift_mm": 11.317478825736437,
+    "max_grip_correction_mm": 7.442050607845855,
+    "max_surface_mm": 16.64748734411196,
+    "median_span_mm": [
+      80.58069219984202,
+      111.99367705684838,
+      64.01065401843195
+    ],
+    "strongest_press_frame": 149
+  },
+  "overlap_max_mm": 0.0
+}

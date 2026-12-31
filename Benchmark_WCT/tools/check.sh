@@ -38,6 +38,9 @@ for make in arena/make_*.py; do
   if "$PY" -I -B "$make" --check > /dev/null 2>&1; then say ok "an arena's files are what $make writes"
   else say FAIL "an arena's files are not what $make writes: run python $make --check"; fi
 done
+if ! "$PY" -I -B -c 'import numpy' > /dev/null 2>&1; then echo "-      the generated arenas are left out: no numpy"
+elif said=$("$PY" -I -B arena/generate.py --check 2>&1); then say ok "$said"
+else say FAIL "$said"; fi
 if found=$("$PY" -I -B tools/materials.py --check 2>&1); then say ok "every source that an arena names is on the list of materials ($found)"
 else say FAIL "the list of materials: $found"; fi
 

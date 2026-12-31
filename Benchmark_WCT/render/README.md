@@ -23,16 +23,16 @@ python render/overlay.py --scene runs/scene --frames runs/frames --film runs/ben
 python render/overlay.py --scene runs/scene --frames runs/frames --still 237 --out runs/still.png
 ```
 
-The film at the top of the [front page](../README.md) is game 7 of match 3, cut from six cameras that `director.py` placed:
+The film at the top of the [front page](../README.md) is game 23 of the exam of Qwen3.8-27B, cut from four cameras that `director.py` placed:
 
 ```bash
-G=records/match3_qwen_quad12/g07_qwen38_vs_qwen4_seed3
+G=records/exam/qwen38/g23_rules_vs_qwen38_seed921449
 python render/export_scene.py --states $G.npz --decisions $G.decisions.jsonl --result $G.result.json \
-    --model records/match3_qwen_quad12/wct.mjb --out runs/scene7 --g1 PATH/TO/unitree_g1/g1.xml
-python render/director.py runs/scene7 runs/scene7/shots.json --draw runs/shots.png
-blender -b --factory-startup --python render/venue.py -- --scene runs/scene7 --out runs/frames7 --shots runs/scene7/shots.json \
-    --fstop 5.6 --samples 192 --device CUDA
-python render/overlay.py --scene runs/scene7 --frames runs/frames7 --film runs/benchmark_wct_qwen_g07.mp4 --graphics 1.3 --no-legend
+    --model records/exam/qwen38/wct.mjb --out runs/scene23 --g1 PATH/TO/unitree_g1/g1.xml
+python render/director.py runs/scene23 runs/scene23/shots.json --draw runs/shots.png --shortest 4 --longest 8.5 --opening 4.2
+blender -b --factory-startup --python render/venue.py -- --scene runs/scene23 --out runs/frames23 --shots runs/scene23/shots.json \
+    --fstop 5.6 --samples 128 --device CUDA
+python render/overlay.py --scene runs/scene23 --frames runs/frames23 --film runs/robotwct_v2_qwen38.mp4 --graphics 1.3 --no-legend
 ```
 
 `--g1` takes the MJCF of a Unitree G1 with visual meshes, for example `unitree_g1/g1_mjx.xml` of

@@ -42,13 +42,21 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="anthropic2026d"></a>Anthropic (2026d) *System Card: Claude Opus 5.6 and Sonnet 5.6*. 21 December. Available at: [anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card).<br><sub>Used for a brain on the board.</sub>
 
+<a id="deepseek2026"></a>DeepSeek-AI (2026) *DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression*. Hugging Face, December. Available at: [huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214).<br><sub>Used for DeepSeek-V4.1-Flash-1214, a brain on the board.</sub>
+
 <a id="gemma2026"></a>Gemma Team (2026) 'Gemma 4 Technical Report', by S. El Abd et al. arXiv:2607.02770. Available at: [arxiv.org/abs/2607.02770](https://arxiv.org/abs/2607.02770).<br><sub>Used for Gemma 4 26B A4B, a brain on the board.</sub>
 
 <a id="glm2025"></a>GLM-4.5 Team (2025) 'GLM-4.5: Agentic, Reasoning, and Coding (ARC) Foundation Models', by A. Zeng et al. arXiv:2508.06471. Available at: [arxiv.org/abs/2508.06471](https://arxiv.org/abs/2508.06471).<br><sub>Used for the family of GLM-4.7-Flash, a brain on the board.</sub>
 
 <a id="google2026"></a>Google DeepMind (2026) *Gemini 4 Neon: Model Card*. 18 November. Available at: [deepmind.google/models/model-cards/gemini-4-neon](https://deepmind.google/models/model-cards/gemini-4-neon/).<br><sub>Used for a brain on the board.</sub>
 
+<a id="google2026c"></a>Google DeepMind (2026c) *Gemini 4 Hydrogen: Model Card*. 12 November. Available at: [deepmind.google/models/model-cards/gemini-4-hydrogen](https://deepmind.google/models/model-cards/gemini-4-hydrogen/).<br><sub>Used for a brain on the board.</sub>
+
+<a id="google2026d"></a>Google DeepMind (2026d) *Gemini Helium: Model Card*. 18 December. Available at: [deepmind.google/models/model-cards/gemini-helium](https://deepmind.google/models/model-cards/gemini-helium/).<br><sub>Used for a brain on the board.</sub>
+
 <a id="liu2026ministral"></a>Liu, A.H. et al. (2026) 'Ministral 3', arXiv:2601.08584. Available at: [arxiv.org/abs/2601.08584](https://arxiv.org/abs/2601.08584).<br><sub>Used for Ministral 3 14B Reasoning, a brain on the board.</sub>
+
+<a id="moonshot2026"></a>Moonshot AI (2026) *Kimi K3.1 Pro*. December. Available at: [kimi.ai/blog/kimi-k3-1-pro](https://www.kimi.ai/blog/kimi-k3-1-pro) and [huggingface.co/moonshotai/Kimi-K3.1-Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro).<br><sub>Used for Kimi K3.1 Pro, a brain on the board.</sub>
 
 <a id="nvidia2025"></a>NVIDIA (2025) 'Nemotron 3 Nano: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning', by A. Blakeman et al. arXiv:2512.20848. Available at: [arxiv.org/abs/2512.20848](https://arxiv.org/abs/2512.20848).<br><sub>Used for a brain on the board.</sub>
 
@@ -63,6 +71,8 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 <a id="qwen2026a"></a>Qwen Team (2026a) 'Qwen3.8-Max: A New Bar for Coding and Cowork', August. Available at: [qwen.ai/blog?id=qwen3.8](https://qwen.ai/blog?id=qwen3.8).<br><sub>Used for the report its authors name for Qwen3.8-27B, a brain on the board.</sub>
 
 <a id="qwen2026b"></a>Qwen Team (2026b) *Qwen4-35B-A3B*. Hugging Face, December. Available at: [huggingface.co/Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B).<br><sub>Used for a brain on the board.</sub>
+
+<a id="qwen2026c"></a>Qwen Team (2026c) *Qwen3.5: Towards Native Multimodal Agents*. February. Available at: [qwen.ai/blog?id=qwen3.5](https://qwen.ai/blog?id=qwen3.5).<br><sub>Used for the report its authors name for Qwen3.5-2B, from which a brain on the board was trained.</sub>
 
 <a id="thinkingmachines2026"></a>Thinking Machines Lab (2026) *Introducing Inkling 2 Mini*. 20 November. Available at: [thinkingmachines.ai/news/inkling-2-mini](https://thinkingmachines.ai/news/inkling-2-mini) (Accessed: 25 December 2026).<br><sub>Used for a brain on the board.</sub>
 

@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dishwashing | Sponge and plate contact</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111819;color:#f9f6ed;font:15px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:1240px;margin:auto;padding:20px}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1,h2{margin:0;line-height:1.1;font-weight:550}h1{font-size:clamp(26px,3.3vw,40px);letter-spacing:-1px}h2{font-size:20px}
+header{padding:0 0 20px}small,label,output,.tag{font:12px/1.45 ui-monospace,monospace;color:#aac2c1}
+.tag{color:#adeecb;font-size:13px}p{color:#c9d6d5;margin:8px 0}
+a,button{color:inherit;border:1px solid #506466;background:#1f2a2c;border-radius:6px;font:inherit;font-size:14px;padding:6px 10px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true]{background:#c1f0d5;border-color:#c1f0d5;color:#102622}
+button:hover,a:hover{border-color:#eee}nav{justify-content:flex-start;margin-bottom:10px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 322px;gap:24px}
+#stage{background:#080d0d;display:grid;place-items:center;border-radius:8px;overflow:hidden;height:min(65vh,710px);min-height:385px}
+video{display:none;width:100%;height:100%;max-height:max(385px,min(65vh,710px));object-fit:contain}video.on{display:block}
+#timeline{width:100%;accent-color:#a6e5c0;margin:14px 0}
+article{padding:14px 0;border-top:1px solid #405457}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:12px 0}
+strong{font:500 24px/1.3 ui-monospace,monospace;display:block}
+#chart{width:100%;margin:5px 0;cursor:crosshair}
+#select{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}#select button{font:14px monospace;width:39px;text-align:center;padding:6px 0}
+b{font-weight:570;color:#e3f5e8}aside{padding-top:2px}
+footer{margin-top:15px;border-top:1px solid #405457;padding-top:13px}
+footer span{flex:1;min-width:230px;font-size:13px;color:#b9cdca}
+.cleaning{display:grid;grid-template-columns:1.1fr 1.5fr;align-items:center;gap:12px}
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;text-align:center}
+.samples canvas{display:block;width:100%;max-width:164px;aspect-ratio:1/1;border-radius:50%;margin:10px auto;border:1px solid #c6bfad}
+.foam{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px;align-items:center}
+.foam figure{margin:0;text-align:center}
+.foam svg{display:block;width:100%;max-height:194px;margin:0 auto 6px}
+.rest{fill:none;stroke:#b7c7c6;stroke-width:.7;stroke-dasharray:2 1.5}
+.wet{stroke:#ffda78;fill:#e7b04755;stroke-width:.8}
+.foam .readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.foam output{color:#ffda78;display:block;font-size:18px}
+.foam small a{display:inline-block;padding:1px 5px;white-space:nowrap}
+.foam nav{margin-bottom:8px}
+@media(max-width:840px){.foam{grid-template-columns:1fr 1fr;gap:10px}.foam>div{grid-column:1/-1}}
+@media(max-width:840px){.cleaning{grid-template-columns:1fr}.samples small{font-size:10px}}
+@media(max-width:840px){main{padding:13px}.split{display:block}aside{padding-top:18px}#stage{height:auto;min-height:0}video.on{max-height:70vh;height:auto}nav button,button{font-size:13px;padding:6px 8px}.row{gap:5px}header{padding-bottom:15px}}
+</style>
+<main><header><div><small>UNITREE G1 &nbsp; / &nbsp; WUJI HAND 2.2</small><h1>Wash, release and landing</h1></div><div class="tag">26 PLATES · 19 THROWS · 7 REMAIN</div></header>
+<div class="split"><div>
+<nav><button data-v="side" aria-pressed="true">Fixed camera</button><button data-v="film">Moving camera</button><a href="media/first-grip.mp4" target="_blank" rel="noopener">First grip · 10× slow motion ↗</a></nav>
+<div id="stage">
+<video id="film" muted playsinline preload="metadata" src="media/dishwashing.mp4"></video>
+<video id="side" class="on" muted playsinline preload="auto" src="media/hands.mp4"></video>
+</div>
+<input type="range" aria-label="Frame" min="0" max="349" value="18" step="1" id="timeline">
+<div class="row"><div><button id="go">Play</button> <button id="back">−1</button> <button id="step">+1</button> <button id="slow">1×</button></div><output id="stamp"></output></div>
+<p id="caption"></p>
+</div><aside>
+<article><h2>Remaining stack</h2>
+<div class="levels"><div><small>DISHES LEFT</small><strong id="left"></strong></div><div><small>TOP CENTRE</small><strong id="top"></strong></div></div>
+<svg id="chart" viewBox="0 0 322 86" aria-label="Height of remaining stack after each release">
+<path d="M0 7H322M0 43H322M0 79H322" fill="none" stroke="#425151"/><path id="curve" fill="none" stroke="#aaebc4" stroke-width="2"/><path id="bar" stroke="#f5b281" stroke-width="1.6"/>
+</svg>
+<p id="drop"></p><small>The readout switches to the next dish at release. It includes any tilt and rebound. Bottom dish centre <span id="base"></span>.</small></article>
+<article><h2>Contact during this frame</h2>
+<div class="levels"><div><small>SPONGE · MEAN</small><strong id="pad"></strong></div><div><small>PINCH · PEAK</small><strong id="grip"></strong></div></div>
+<small>Sliding scrub load and the smaller opposing finger load, sampled at 1,800 Hz.</small></article>
+<article><h2>Inspect a throw</h2><div id="select"></div><p id="shot"></p>
+<small>Plate 01 is already airborne when the camera opens. Its pickup is included in the solver data.</small></article>
+</aside></div>
+<article class="foam">
+<div><h2>One piece of foam</h2>
+<p>The gold curves follow two loops of material through the squeeze. The dashed lines show the same loops at rest. Both views use the same scale.</p>
+<div class="readings">
+<small>PLATE LOAD<output id="load"></output></small>
+<small>WIDTH<output id="width"></output></small>
+<small>LOCAL COMPRESSION<output id="squeeze"></output></small>
+<small>FOLD RISE<output id="fold"></output></small>
+</div>
+<nav><button id="press">Press · 030</button><button id="lift">Lift · 318</button></nav>
+<small>Contact loads drive the shape estimate. The plates respond to 84 contact sites. <a href="results/foam_measures.json">Measurements</a> <a href="results/shape.csv">Frame data</a></small></div>
+<figure><svg viewBox="-52 -40 104 84" role="img" aria-label="Sponge cross section at the centre"><path id="filled0" class="wet"/><path id="outline0" class="rest"/></svg><small>Middle</small></figure>
+<figure><svg viewBox="-52 -40 104 84" role="img" aria-label="Sponge cross section near the free end"><path id="filled1" class="wet"/><path id="outline1" class="rest"/></svg><small>Near the free end</small></figure>
+</article>
+<article class="cleaning"><div><h2 id="surface"></h2><p id="soil"></p>
+<div class="row" style="justify-content:flex-start"><button id="light" aria-pressed="true">Light film</button><button id="boost">Residual ×128</button><button id="heavy">Heavy soil</button></div><p id="reading"></p><span>Green marks loaded sliding contact. The maps exclude the rinse to show the mechanical effect of the sponge alone.</span><p class="row" style="justify-content:flex-start;flex-wrap:wrap"><a href="media/cleaning.png" target="_blank" rel="noopener">Inspect all 19 dishes ↗</a><a href="media/motion.png" target="_blank" rel="noopener">Compare the throws ↗</a><a href="results/wuji_check.json">Hand model checks</a></p></div>
+<div class="samples"><div><canvas id="dry" width="141" height="141"></canvas><small>Initial soil</small></div>
+<div><canvas id="wiped" width="141" height="141"></canvas><small>Scrub footprint</small></div>
+<div><canvas id="residue" width="141" height="141"></canvas><small>At release</small></div></div></article>
+<article><h2>What the measurements cover</h2>
+<p id="audit"></p><p>The fixed-base robot carries a rigid, unpowered pick on its left thumb. Its right hand starts around a sponge. Both the sponge and the 26 centre dishes have free joints. The two untouched front stacks are stationary scene geometry. Water and soil are one-way visual models.</p><p id="safety"></p><p>Surface colour is an estimate. The original video cannot establish how much residue remained. The model does not predict cracks or certify safe use on hardware.</p>
+<footer><span id="disclaimer"></span><a href="results/release.csv">Release data</a><a href="results/stack.csv">Stack data</a><a href="results/plates.csv">Contact data</a><a href="results/tracks.csv">Tracking errors</a></footer></article>
+</main>
+<script src="results/frames.js"></script>
+<script>
+const g=id=>document.getElementById(id),label=(id,str)=>g(id).textContent=str
+foam.loops.forEach((loop,i)=>g('outline'+i).setAttribute('d',loop.rest))
+let player=g("side"),k=18,speed=1,which=0
+const controls=[...document.querySelectorAll('[data-v]')]
+const items=D.plates.map((a,i)=>{let b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0');b.onclick=()=>{which=i;jump(Math.round(D.release[i])-2,true)};g("select").appendChild(b);return b})
+const x=i=>i*322/349,y=h=>7+72*(D.start-h)/(D.drop+5)
+g("curve").setAttribute('d',D.heights.map((h,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(h).toFixed(2)).join(' '))
+label("drop",D.drop+' mm of descent across the run.')
+label("audit",D.lifted+' unsupported pickups, '+D.strokes+' scrubbed dishes and '+D.landed+' dishes in the rear well. Sliding contact covered '+D.coverage+'% of the plate area on average. The scrub missed '+D.missed+' initially stained cells. '+D.above+' cells are still visible before rinsing.')
+label("disclaimer",'Mean image error across 165 visible plate centres is '+D.error+' px at 1080 × 1920. Occlusion limits the comparison of final positions.')
+label("safety",D.hits+' later contact samples with an arm, hand or sponge. Each check starts at the first 10 consecutive contact-free steps after lifting. Shorter gaps are checked separately for 1 mm clearance.')
+let previous=-1,mode=1
+const modes=['light','boost','heavy']
+modes.forEach((id,i)=>g(id).onclick=()=>{mode=i+1;previous=-1;update(k,true)})
+function maps(){
+ modes.forEach((id,i)=>g(id).setAttribute('aria-pressed',String(mode===i+1)))
+ const a=D.plates[which], c=D.checks[which]
+ paint('dry',mode===3?D.stress:D.initial)
+ paint('wiped',D.maps[which][0],true)
+ paint('residue',D.maps[which][mode])
+ label('soil',c.release_speed_m_s.toFixed(2)+' m/s at release · '+c.num_later_contacts+' later contacts · '+c.missed_cells+' missed cells in the light film.')
+ label('reading',mode===3?'The wider soil pattern loses '+a.old_pattern_scrub_only_pct.toFixed(2)+'% under the same scrub.':mode===2?'The remaining film is magnified 128 times. The peak is '+c.max_residual_255_at_release.toFixed(3)+' of one 8-bit level before magnification.':c.visible_at_release+' of '+c.initial_cells.toLocaleString('en-US')+' stained cells at or above half an 8-bit level. Estimated fraction of initial film remaining '+((100-c.removed_before_rinse_pct)*10000).toFixed(1)+' ppm.')
+}
+function paint(name,bytes,green=false){
+ let context=g(name).getContext('2d'),m=context.createImageData(141,141),s=atob(bytes)
+ let src=green?[48,159,118]:[172,72,23]
+ for(let i=0;i<141*141;++i){
+   const f=s.charCodeAt(i)/255,at=4*((140-Math.floor(i/141))*141+i%141)
+   m.data[at]=249*(1-f)+src[0]*f;m.data[at+1]=244*(1-f)+src[1]*f;m.data[at+2]=231*(1-f)+src[2]*f;m.data[at+3]=255
+ }
+ context.putImageData(m,0,0)
+}
+paint('dry',D.initial)
+function update(frame,preserve=false){
+ k=Math.min(349,Math.max(0,frame));g("timeline").value=k;label('stamp','f '+String(k).padStart(3,'0')+' / 349 · '+(k/30).toFixed(2)+' s')
+ label('left',26-D.top[k]);label('top',D.heights[k].toFixed(1)+' mm');label('base',D.base[k].toFixed(2)+' mm')
+ label('pad',D.pressure[k].toFixed(1)+' N');label('grip',D.pinch[k].toFixed(1)+' N')
+ foam.loops.forEach((loop,i)=>g('filled'+i).setAttribute('d',loop.frames[k]))
+ label('load',foam.normal[k].toFixed(1)+' N')
+ label('width',foam.width[k].toFixed(1)+' mm')
+ label('squeeze',foam.compression[k].toFixed(2)+' mm')
+ label('fold',foam.crease[k].toFixed(2)+' mm')
+ g("bar").setAttribute('d','M'+x(k)+' 0V86')
+ if(!preserve)which=D.release.map(f=>Math.abs(k-f)).reduce((a,e,i)=>e<Math.abs(k-D.release[a])?i:a,0)
+ let a=D.plates[which];items.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===which)))
+ if(previous!==which){
+   previous=which
+   label('surface','Plate '+(which+1)+' · Cleaning')
+   maps()
+ }
+ label('shot','Plate '+(which+1)+' · '+a.unsupported_pinch_ms.toFixed(1)+' ms of unsupported pinch, '+a.max_air_ms.toFixed(0)+' ms of free flight and '+a.full_area.toFixed(1)+'% sliding coverage.')
+ label('caption',player.id==='side'?'The stationary camera shows the remaining stack and the height of the pickup.':'The camera follows the pose fitted to the source footage.')
+}
+function jump(n,p=false){player.pause();update(n,p);if(player.readyState)player.currentTime=(k+.18)/30;label('go','Play')}
+function tick(){if(!player.paused){update(Math.floor(player.currentTime*30));requestAnimationFrame(tick)}}
+for(let b of controls){
+ const v=g(b.dataset.v);v.onloadedmetadata=()=>{if(player===v)jump(k,true)};v.onended=()=>{update(349);label('go','Play')}
+ b.onclick=()=>{player.pause();player.classList.remove('on');player=v;player.classList.add('on');player.playbackRate=speed;controls.forEach(o=>o.setAttribute('aria-pressed',String(o===b)));jump(k,true)}
+}
+g("go").onclick=()=>{if(player.paused){if(k===349)jump(0);player.playbackRate=speed;player.play().then(tick);label('go','Pause')}else jump(k)}
+g("step").onclick=()=>jump(k+1);g("back").onclick=()=>jump(k-1);g("timeline").oninput=e=>jump(+e.target.value)
+g("press").onclick=()=>jump(30);g("lift").onclick=()=>jump(318)
+g("slow").onclick=()=>{speed=speed===1 ? .25 : speed===.25 ? .5 : 1;player.playbackRate=speed;label('slow',speed+'×')}
+g("chart").onclick=e=>jump(Math.round(349*(e.clientX-e.currentTarget.getBoundingClientRect().left)/e.currentTarget.getBoundingClientRect().width))
+document.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();jump(k+(e.key==='ArrowLeft'?-1:1))}}
+jump(18)
+</script></html>
