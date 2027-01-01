@@ -119,6 +119,8 @@ The same exam for a brain that is given one picture every half second, from its 
 
 15,840 chases: everyone against everyone in 9 arenas, the fixed rules steering both robots, from 16 starts in both roles. Rating: seconds a chase; the difference of two ratings is how much longer the one stays free from the other than the other from it, as nearly as single numbers can say that of all pairs at once (least squares), counted from `wct_moves_robust_s2`; under it the range if the starts were drawn again (95%). As chaser and as evader: the two parts of it. Then the rating in each arena alone. Crossings: sides of platforms in all these arenas over which its driver is proven (doors.py).
 
+Not rated yet: Agile WCT V11 (lacks 3,168 chases).
+
 ### In towns on a hillside
 
 | | cerebellum | rating | as chaser | as evader | falls, exits | on flat floors |
@@ -136,7 +138,7 @@ The same exam for a brain that is given one picture every half second, from its 
 
 17,280 chases in 12 generated arenas that have no flat way ([stairs, ledges and gates](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down)), under the same rules and counted as above; the last column: the place in the league above. Half of the starts were drawn by a lottery whose round was named beforehand.
 
-Not rated yet: `wct_platforms_sprint` (lacks 3,840 chases).
+Not rated yet: Agile WCT V11 (lacks 4,224 chases), `wct_platforms_sprint` (lacks 3,840 chases).
 
 ## What was entered
 
@@ -187,6 +189,7 @@ Not rated yet: `wct_platforms_sprint` (lacks 3,840 chases).
 | **`wct_platforms_getup`** | the network of `wct_platforms` trained further to get up after a fall ([model card](policies/wct_platforms_getup/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
 | **`wct_moves_opponent`** | the reference trained further with another robot in its depth image, so that it no longer holds back from the one that it chases; it sees its opponent ([model card](policies/wct_moves_opponent/MODEL_CARD.md)) | trained further from `wct_moves_robust_s2` for this benchmark ([`training/train_opponent.py`](training/train_opponent.py)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
 | **`wct_platforms_sprint`** | the network of `wct_platforms_getup` trained further to cross platforms in stride, to run faster and to withstand harder pushes ([model card](policies/wct_platforms_sprint/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms_getup`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)), on motions of three experts trained here with PPO, and on 160 recordings of an earlier version of itself | Apache-2.0 |
+| **Agile WCT V11** | a blind velocity controller for G1 with a six-frame history, a gait clock and turns on the spot ([model card](policies/agile_wct_v11_v2cal/MODEL_CARD.md)) | trained by xsy27 with PPO in mjlab 1.6.0 and RSL-RL 5.5.2 on simulated G1 velocity tracking with disturbances, from scratch at V9 through V11 Turbo | Apache-2.0 |
 
 <!-- end of tables -->
 

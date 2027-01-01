@@ -41,14 +41,12 @@ no platform crossing. There is no league result for this preview.
 
 ## Try it
 
-After the [benchmark setup](../../README.md), run from `Benchmark_WCT/`. This plays both roles at one development
-start on the 12 m Quad with the fixed rules steering both robots, then checks the replay.
+After the [benchmark setup](../../README.md), run from `Benchmark_WCT/`. The play name in
+[leaderboard.json](../../leaderboard.json) is `agile`. This plays both roles on the 12 m Quad with
+the fixed rules steering both robots, then checks the replay.
 
 ```bash
-P=policies/agile_wct_v11_v2cal
-M=data/agile_wct_v11_v2cal
-(cd "$P" && sha256sum -c SHA256SUMS)
-python benchmark/play.py --cerebellum "agile=$P,$M/quad12/moves.json,$M/quad12/doors.json,$M/motion.json" \
-    --match rules@agile,rules@moves-robust-s2 --seeds 1 --from-seed 12000 --workers 2 --out runs/agile-preview
+(cd policies/agile_wct_v11_v2cal && sha256sum -c SHA256SUMS)
+python benchmark/play.py --match rules@agile,rules@moves-robust-s2 --seeds 1 --from-seed 12000 --workers 2 --out runs/agile-preview
 python benchmark/play.py --replay runs/agile-preview --workers 2 --out runs/agile-preview-replay
 ```
