@@ -154,7 +154,7 @@ New are a plank from the east table to the Sled, a mast on that table, a rail an
 **For a robot that only walks** those two rails, 0.78 and 1.03 m high and read from three sides, decide: in version 4 the way to the east leads under the east tower, here it is closed.
 The floor that the chaser reaches is 27.9 m2 in one piece, against 42.5 m2: the middle, out between the T-shaped table and the west table to the west side, north round the
 Tilted Cube, under the west tower (1.66 m) to the floor between the towers. The north-east and the east, 12.0 m2, are closed to it, and the south, behind the front line,
-is three pieces. The bank is solid: it ends the floor. The evader starts at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/wct2026/doors.json`) `platforms` makes four of 16 surely enough for a game, `platforms-getup` three of 17, and no other of the nine cerebellums any.
+is three pieces. The bank is solid: it ends the floor. The evader starts at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/wct2026/doors.json`) `platforms` makes three of 16 surely enough for a game, `platforms-getup` three of 17, `platforms-sprint` seven of 25, `moves-opponent` one of 11, and no other of the eleven cerebellums any.
 
 What was seen from one place only, or is estimated, is marked in the generator: the bank's width and height (0.38 m, good to 0.1), the legs at the front line's outer ends, the Bench's
 inner end, the ramp's support. Not modelled: the fittings, the prints on the sheets, what stands outside the bank. Whether the rails on the east tower stood there in other years
@@ -253,7 +253,7 @@ python arena/verify_flight2018.py                                    # and they 
 clamps and feet, the lights and the spectators. Athletes step over the braces. A robot that can only walk could not go round the arena with them: its floor would be pieces of 9.5, 5.9 and 2.8 m2.
 
 **For a robot that only walks** the floor is a ring of 19.9 m2 round the structures, with a short dead end on each side. The middle and the floor under the two high boards are closed by boards and
-rails at 0.5 to 1.2 m. The chaser starts in the east beside the line, where the event's start plate stood outside it, facing north; the evader at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/flight2018/doors.json`) none is sure enough for a game, under any of the nine cerebellums.
+rails at 0.5 to 1.2 m. The chaser starts in the east beside the line, where the event's start plate stood outside it, facing north; the evader at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/flight2018/doors.json`) none is sure enough for a game, under any of the eleven cerebellums.
 
 ## The arena of World Chase Tag 2 (2017)
 
@@ -412,7 +412,7 @@ seams of the floor's tiles are fitted together, 107 more are placed with the cam
 
 **For a robot that only walks** every structure is something to go round, and the tubes and the rail close the ways between the boxes at 0.46 to 0.90 m. The floor is one piece of 68.0 m2,
 but its east (28 m2, with the chaser's start) and its west (39 m2) meet only beside the six-sided box, in two gaps of 0.76 and 0.74 m, each good to 3 cm: a chase is about who
-gets through them. The evader starts at one of eight places 4.5 to 11.3 m away on foot. Of the crossings tried (`data/*/meetup13/doors.json`) none is sure enough for a game, under any of the nine cerebellums.
+gets through them. The evader starts at one of eight places 4.5 to 11.3 m away on foot. Of the crossings tried (`data/*/meetup13/doors.json`) none is sure enough for a game, under any of the eleven cerebellums.
 
 The bench beside the dark box, which makes one of the two gaps, stood there in all games of the video but one. The tyre is a ring of boxes whose hole is open. Seen from one place only, or estimated: the posts of the rig in the
 north above 2 m, the depth of the desk in the north-east, the height of the wall. Where the floor ends in the west and north nothing marked: it is taken to end at the first of the gym's machines.
@@ -441,7 +441,7 @@ camera places, four of them at a man's height on the floor, two on the gallery's
 | the scale | one length, the vault boxes of 1.22 m (4 ft); eight boards that should be as wide come out 1.20 to 1.28 m, a man on the cube 1.82 and 1.85 m tall. Good to 2 or 3 % |
 
 **For a robot that only walks** the floor is one piece of 121.9 m2: the open hall in the west and, through a gap 0.9 m wide, a loop of 17.6 m round the cube, the long block and the platform.
-No beam is high enough to walk under; bars, rails and decks between 0.35 and 1.33 m close the other ways. The evader starts at one of eight places 6 to 12 m away on foot. Of the crossings tried (`data/*/wct2015/doors.json`) none is sure enough for a game, under any of the nine cerebellums.
+No beam is high enough to walk under; bars, rails and decks between 0.35 and 1.33 m close the other ways. The evader starts at one of eight places 6 to 12 m away on foot. Of the crossings tried (`data/*/wct2015/doors.json`) one is sure enough for a game, one of six under `platforms-sprint`.
 
 The hall went on for 5 m to the east, where no way on foot leads and many rails could not be read: that part is left out. Seen from one place only, or estimated: the wall under the gallery, the
 stairs' slope and their single steps, the benches' height, the posts above 2 m, the closing board under the deck. The racks along the north wall and the space behind the desk are closed zones.

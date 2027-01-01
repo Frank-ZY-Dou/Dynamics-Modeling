@@ -105,35 +105,38 @@ The same exam for a brain that is given one picture every half second, from its 
 
 | | cerebellum | rating | as chaser | as evader | WCT Quad | WCT 8 m Quad | WCT 7 Quad, 2026 | WCT Backyard, 2021 | Blacklist Flight Club, 2018 | WCT 2 arena, 2017 | WCT arena, 2016 | WCT Meetup 13, 2016 | Chainstore, 2015 | falls, exits | crossings |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **`wct_platforms`** | **+1.5 s**<br><sub>+1.0 to +2.0</sub> | +0.4 | +1.1 | +2.4 | +0.5 | +1.7 | +0.5 | +1.0 | +0.7 | +3.3 | +1.7 | +1.7 | 0.1%, 0.5% | 26 |
-| 2 | **`wct_platforms_getup`** | **+0.9 s**<br><sub>+0.4 to +1.4</sub> | −0.1 | +1.0 | +1.8 | +0.4 | +0.2 | −0.6 | +0.6 | +1.1 | +3.1 | +0.3 | +0.8 | 0.0%, 0.3% | 30 |
-| 3 | **`wct_moves_robust_s2`** | **0**<br><sub>the zero</sub> | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.3%, 0.4% | 4 |
-| 4 | **SONIC** | **−0.6 s**<br><sub>−1.0 to −0.2</sub> | −0.8 | +0.2 | +0.3 | −0.8 | −2.3 | −1.1 | −0.2 | +0.8 | −1.5 | +0.1 | −0.7 | 0.1%, 0.5% | 0 |
-| 5 | **`wct_moves_opponent`** (sees the other robot) | **−0.9 s**<br><sub>−1.4 to −0.4</sub> | −0.9 | 0 | −0.2 | −0.4 | −1.0 | −1.2 | +0.2 | −0.7 | −0.7 | −2.9 | −1.4 | 0.3%, 0.2% | 3 |
-| 6 | **`wct_walls_clean_s4`** | **−0.9 s**<br><sub>−1.4 to −0.5</sub> | −0.8 | −0.1 | +0.1 | −0.1 | −1.0 | −1.0 | −0.5 | −0.7 | −1.1 | −2.3 | −1.5 | 0.0%, 0.3% | 0 |
-| 7 | **PHP student** | **−1.7 s**<br><sub>−2.7 to −0.8</sub> | −2.3 | +0.6 | −6.0 | +0.5 | −0.3 | −0.7 | −4.1 | −0.2 | −0.4 | −3.6 | −0.8 | 2.0%, 0.7% | 0 |
-| 8 | **GR00T decoupled** | **−3.2 s**<br><sub>−3.8 to −2.6</sub> | −3.0 | −0.2 | −2.2 | −0.7 | −3.6 | −4.1 | −1.1 | −2.8 | −5.5 | −5.5 | −3.2 | 0.1%, 0.2% | 0 |
-| 9 | **Super Visual Mimic, released policy** | **−3.9 s**<br><sub>−5.1 to −2.6</sub> | −4.4 | +0.5 | +0.7 | −5.4 | −3.0 | +0.2 | −4.9 | −0.7 | +2.3 | −10.7 | −13.3 | 9.8%, 0.7% | 0 |
-| 10 | **Holosoma FastSAC** | **−11.5 s**<br><sub>−12.2 to −10.8</sub> | −9.7 | −1.7 | −10.6 | −5.2 | −11.9 | −15.1 | −10.3 | −10.8 | −14.1 | −13.8 | −11.4 | 0.0%, 0.0% | 0 |
+| 1 | **`wct_platforms`** | **+1.5 s**<br><sub>+1.0 to +2.0</sub> | +0.3 | +1.2 | +2.3 | +0.5 | +1.7 | +0.6 | +0.9 | +0.6 | +3.3 | +1.9 | +1.6 | 0.1%, 0.5% | 26 |
+| 2 | **`wct_platforms_sprint`** | **+1.2 s**<br><sub>+0.6 to +1.7</sub> | +0.2 | +0.9 | +2.0 | +0.6 | +1.6 | +1.3 | +0.9 | −0.3 | +4.0 | −0.5 | +0.8 | 0.0%, 0.6% | 40 |
+| 3 | **`wct_platforms_getup`** | **+0.8 s**<br><sub>+0.4 to +1.3</sub> | −0.1 | +1.0 | +1.6 | +0.4 | +0.3 | −0.6 | +0.6 | +1.3 | +3.0 | −0.1 | +0.8 | 0.0%, 0.3% | 30 |
+| 4 | **`wct_moves_robust_s2`** | **0**<br><sub>the zero</sub> | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.3%, 0.5% | 4 |
+| 5 | **SONIC** | **−0.6 s**<br><sub>−1.0 to −0.2</sub> | −0.8 | +0.2 | +0.1 | −1.0 | −2.1 | −1.0 | 0 | +0.8 | −1.4 | +0.1 | −0.8 | 0.1%, 0.5% | 0 |
+| 6 | **`wct_moves_opponent`** (sees the other robot) | **−0.8 s**<br><sub>−1.3 to −0.3</sub> | −0.9 | 0 | −0.3 | −0.4 | −0.8 | −0.9 | +0.2 | −0.6 | −0.7 | −2.6 | −1.4 | 0.2%, 0.2% | 3 |
+| 7 | **`wct_walls_clean_s4`** | **−0.9 s**<br><sub>−1.4 to −0.5</sub> | −0.8 | −0.1 | 0 | −0.1 | −1.2 | −0.7 | −0.5 | −0.6 | −0.9 | −2.5 | −1.7 | 0.0%, 0.3% | 0 |
+| 8 | **PHP student** | **−1.7 s**<br><sub>−2.7 to −0.8</sub> | −2.3 | +0.6 | −6.2 | +0.6 | −0.2 | −0.9 | −4.1 | −0.1 | 0 | −3.6 | −1.1 | 2.1%, 0.7% | 0 |
+| 9 | **GR00T decoupled** | **−3.2 s**<br><sub>−3.8 to −2.6</sub> | −3.0 | −0.2 | −2.3 | −0.8 | −3.5 | −4.0 | −1.4 | −2.7 | −5.3 | −5.4 | −3.5 | 0.1%, 0.2% | 0 |
+| 10 | **Super Visual Mimic, released policy** | **−3.9 s**<br><sub>−5.1 to −2.7</sub> | −4.5 | +0.5 | +0.6 | −5.4 | −2.8 | +0.2 | −5.1 | −0.8 | +2.4 | −11.0 | −13.3 | 9.9%, 0.7% | 0 |
+| 11 | **Holosoma FastSAC** | **−11.5 s**<br><sub>−12.2 to −10.8</sub> | −9.7 | −1.8 | −11.0 | −5.3 | −11.8 | −15.0 | −10.2 | −10.8 | −14.0 | −13.7 | −11.6 | 0.0%, 0.0% | 0 |
 
-12,960 chases: everyone against everyone in 9 arenas, the fixed rules steering both robots, from 16 starts in both roles. Rating: seconds a chase; the difference of two ratings is how much longer the one stays free from the other than the other from it, as nearly as single numbers can say that of all pairs at once (least squares), counted from `wct_moves_robust_s2`; under it the range if the starts were drawn again (95%). As chaser and as evader: the two parts of it. Then the rating in each arena alone. Crossings: sides of platforms in all these arenas over which its driver is proven (doors.py).
+15,840 chases: everyone against everyone in 9 arenas, the fixed rules steering both robots, from 16 starts in both roles. Rating: seconds a chase; the difference of two ratings is how much longer the one stays free from the other than the other from it, as nearly as single numbers can say that of all pairs at once (least squares), counted from `wct_moves_robust_s2`; under it the range if the starts were drawn again (95%). As chaser and as evader: the two parts of it. Then the rating in each arena alone. Crossings: sides of platforms in all these arenas over which its driver is proven (doors.py).
 
 ### In towns on a hillside
 
 | | cerebellum | rating | as chaser | as evader | falls, exits | on flat floors |
 |---|---|---|---|---|---|---|
-| 1 | **`wct_platforms_getup`** | **+3.1 s**<br><sub>+1.8 to +4.3</sub> | +2.3 | +0.8 | 8%, 5% | 2 |
-| 2 | **`wct_walls_clean_s4`** | **+2.2 s**<br><sub>+1.0 to +3.4</sub> | +1.6 | +0.6 | 9%, 7% | 6 |
+| 1 | **`wct_platforms_getup`** | **+3.1 s**<br><sub>+1.8 to +4.3</sub> | +2.3 | +0.8 | 8%, 5% | 3 |
+| 2 | **`wct_walls_clean_s4`** | **+2.2 s**<br><sub>+1.0 to +3.4</sub> | +1.6 | +0.6 | 9%, 7% | 7 |
 | 3 | **`wct_platforms`** | **+0.4 s**<br><sub>−0.8 to +1.8</sub> | +0.5 | −0.1 | 14%, 6% | 1 |
-| 4 | **`wct_moves_opponent`** | **+0.1 s**<br><sub>−1.1 to +1.2</sub> | +0.1 | 0 | 14%, 6% | 5 |
-| 5 | **`wct_moves_robust_s2`** | **0**<br><sub>the zero</sub> | 0 | 0 | 14%, 8% | 3 |
-| 6 | **PHP student** | **−1.0 s**<br><sub>−2.2 to +0.2</sub> | −0.9 | −0.1 | 19%, 6% | 7 |
-| 7 | **Super Visual Mimic, released policy** | **−1.9 s**<br><sub>−3.0 to −0.7</sub> | −1.8 | −0.1 | 19%, 9% | 9 |
-| 8 | **SONIC** | **−12.8 s**<br><sub>−13.9 to −11.7</sub> | −9.8 | −3.0 | 57%, 2% | 4 |
-| 9 | **Holosoma FastSAC** | **−13.8 s**<br><sub>−14.8 to −12.7</sub> | −10.6 | −3.2 | 58%, 0% | 10 |
-| 10 | **GR00T decoupled** | **−14.9 s**<br><sub>−16.0 to −13.8</sub> | −10.9 | −4.0 | 59%, 6% | 8 |
+| 4 | **`wct_moves_opponent`** | **+0.1 s**<br><sub>−1.1 to +1.2</sub> | +0.1 | 0 | 14%, 6% | 6 |
+| 5 | **`wct_moves_robust_s2`** | **0**<br><sub>the zero</sub> | 0 | 0 | 14%, 8% | 4 |
+| 6 | **PHP student** | **−1.0 s**<br><sub>−2.2 to +0.2</sub> | −0.9 | −0.1 | 19%, 6% | 8 |
+| 7 | **Super Visual Mimic, released policy** | **−1.9 s**<br><sub>−3.0 to −0.7</sub> | −1.8 | −0.1 | 19%, 9% | 10 |
+| 8 | **SONIC** | **−12.8 s**<br><sub>−13.9 to −11.7</sub> | −9.8 | −3.0 | 57%, 2% | 5 |
+| 9 | **Holosoma FastSAC** | **−13.8 s**<br><sub>−14.8 to −12.7</sub> | −10.6 | −3.2 | 58%, 0% | 11 |
+| 10 | **GR00T decoupled** | **−14.9 s**<br><sub>−16.0 to −13.8</sub> | −10.9 | −4.0 | 59%, 6% | 9 |
 
 17,280 chases in 12 generated arenas that have no flat way ([stairs, ledges and gates](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down)), under the same rules and counted as above; the last column: the place in the league above. Half of the starts were drawn by a lottery whose round was named beforehand.
+
+Not rated yet: `wct_platforms_sprint` (lacks 3,840 chases).
 
 ## What was entered
 
@@ -183,6 +186,7 @@ The same exam for a brain that is given one picture every half second, from its 
 | **`wct_platforms`** | the same network trained further on run-ups that start off the ideal line and on low, thin decks: crosses platforms more often ([model card](policies/wct_platforms/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
 | **`wct_platforms_getup`** | the network of `wct_platforms` trained further to get up after a fall ([model card](policies/wct_platforms_getup/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
 | **`wct_moves_opponent`** | the reference trained further with another robot in its depth image, so that it no longer holds back from the one that it chases; it sees its opponent ([model card](policies/wct_moves_opponent/MODEL_CARD.md)) | trained further from `wct_moves_robust_s2` for this benchmark ([`training/train_opponent.py`](training/train_opponent.py)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
+| **`wct_platforms_sprint`** | the network of `wct_platforms_getup` trained further to cross platforms in stride, to run faster and to withstand harder pushes ([model card](policies/wct_platforms_sprint/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms_getup`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)), on motions of three experts trained here with PPO, and on 160 recordings of an earlier version of itself | Apache-2.0 |
 
 <!-- end of tables -->
 
