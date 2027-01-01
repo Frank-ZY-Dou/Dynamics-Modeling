@@ -145,8 +145,8 @@
   },
   "qwen4": {
    "name": "Qwen4-35B-A3B",
-   "settings": "`reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
-   "source": "[Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "settings": "`reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message",
+   "source": "[Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4` (in the camera track by vLLM 0.35.0rc1), called through [`examples/openai_player.py`](examples/openai_player.py)",
    "card": {
     "code": "QW4",
     "maker": "Qwen",
@@ -798,6 +798,12 @@
    "brain": "qwen4",
    "records": "records/clock1000/qwen4",
    "clock": 1000
+  },
+  {
+   "brain": "qwen4",
+   "records": "records/rgb/qwen4",
+   "track": "rgb",
+   "pull": 49
   },
   {
    "brain": "search",
