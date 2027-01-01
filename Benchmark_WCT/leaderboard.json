@@ -135,8 +135,8 @@
   },
   "neon": {
    "name": "Gemini 4 Neon (Antigravity)",
-   "settings": "medium effort, no tools, one model call per answer",
-   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon`, called through the Antigravity command-line client 1.6.1, which adds about 400 tokens of its own to every request",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Antigravity client adds about 400 tokens of its own to every request, so this is an agent by the rule of CONTRIBUTING.md",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon` (`gemini-4-neon-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
    "card": {
     "code": "NEO",
     "maker": "Google DeepMind",
@@ -175,7 +175,7 @@
   },
   "sol62": {
    "name": "GPT-6.2 Sol (Codex)",
-   "settings": "medium effort. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 48 of its 4,084 answers the model called a tool first and answered in a second model call; every other answer was one model call",
+   "settings": "medium effort in both exams. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 27 of its 1,864 answers the model called a tool first and answered in a second model call; every other answer was one model call",
    "source": "[OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol) ([OpenAI, 2026b](docs/REFERENCES.md#openai2026b)), model `gpt-6.2-sol`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
    "card": {
     "code": "SOL",
@@ -185,7 +185,7 @@
   },
   "terra61": {
    "name": "GPT-6.1 Terra (Codex)",
-   "settings": "medium effort. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 3,925 answers did the model call a tool: every answer was one model call",
+   "settings": "medium effort in both exams. The Codex client sends the definitions of 9 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in none of its 1,343 answers did the model call a tool: every answer was one model call",
    "source": "[OpenAI](https://openai.com/index/introducing-gpt-6-1-terra/) ([OpenAI, 2026a](docs/REFERENCES.md#openai2026a)), model `gpt-6.1-terra`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py)",
    "card": {
     "code": "TER",
@@ -195,7 +195,7 @@
   },
   "opus56": {
    "name": "Claude Opus 5.6 (Claude Code)",
-   "settings": "medium effort, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "settings": "medium effort in every exam, no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
    "source": "[Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-opus-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
    "card": {
     "code": "O56",
@@ -286,6 +286,16 @@
     "colour": "#ff7d86"
    }
   },
+  "kimi31": {
+   "name": "Kimi K3.1 Pro",
+   "settings": "`reasoning_effort` medium, temperature 1.0 and top_p 0.95 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[Moonshot AI](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) ([Moonshot AI, 2026](docs/REFERENCES.md#moonshot2026)), open weights `moonshotai/Kimi-K3.1-Pro`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/kimi-k3p1-pro) as `accounts/fireworks/models/kimi-k3p1-pro`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "K31",
+    "maker": "Moonshot AI",
+    "colour": "#f59e0b"
+   }
+  },
   "JingdongZhang": {
    "name": "Jingdong Zhang (a person)",
    "settings": "a person who points at the floor on the page of [`examples/human_brain.py`](examples/human_brain.py), in a world that waits; practice from starts 5000 to 5003 before it; this is his first complete run, and a second one is in `records/JingdongZhang_vs_rules_again`",
@@ -294,6 +304,16 @@
     "code": "JDZ",
     "maker": "a person",
     "colour": "#7fd1b9"
+   }
+  },
+  "XiaoyanCong": {
+   "name": "Xiaoyan Cong (a person)",
+   "settings": "a person who points at the floor on the page of [`examples/human_brain.py`](examples/human_brain.py), in a world that waits; practice on start 5000 before it; this is the first complete run",
+   "source": "[Xiaoyan Cong](https://oliver-cong02.github.io/), by hand",
+   "card": {
+    "code": "XYC",
+    "maker": "a person",
+    "colour": "#2f6bff"
    }
   },
   "rules": {
@@ -342,6 +362,76 @@
    "settings": "no model: chases like the fixed rules; flees onto a platform and asks to stand there",
    "source": "this repository: [`humanoid/exploits.py`](humanoid/exploits.py)",
    "program": true
+  },
+  "deepseek41": {
+   "name": "DeepSeek-V4.1-Flash-1214",
+   "settings": "`reasoning_effort` low, temperature 1.0 and top_p 1.0 as its makers advise, at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
+   "source": "[DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) ([DeepSeek-AI, 2026](docs/REFERENCES.md#deepseek2026)), open weights `deepseek-ai/DeepSeek-V4.1-Flash-1214`, hosted on [Fireworks AI](https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1214) as `accounts/fireworks/models/deepseek-v4p1-flash-1214`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "DS4",
+    "maker": "DeepSeek",
+    "colour": "#2563eb"
+   }
+  },
+  "qwen35-2b-sft": {
+   "name": "Qwen3.5-2B, fine-tuned for this game",
+   "settings": "no thinking, temperature 0, at most 64 output tokens an answer; no tools, one model call per answer",
+   "source": "[Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) ([Qwen Team, 2026c](docs/REFERENCES.md#qwen2026c)) at revision `15852e8`, trained by [Linzhan Mou](https://github.com/Friedrich-M) to give the answers of two small Q-networks, one for each role, that learned the game in a fast simulator of it against the fixed rules, which are also the exam's opponent. Weights [`RobotWCT/Qwen3.5-2B-RobotWCT-v2`](https://huggingface.co/RobotWCT/Qwen3.5-2B-RobotWCT-v2), `model.safetensors` with SHA-256 `c45483caa3e505b361e02f8f95ffc0c8012b0024ef9314ed06280e3f2e311bf8`; served in BF16 on one NVIDIA A100 by vLLM 0.36.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "card": {
+    "code": "Q2B",
+    "maker": "Qwen, fine-tuned",
+    "colour": "#3f7d4e"
+   }
+  },
+  "carbon": {
+   "name": "Gemini 4 Carbon (Antigravity)",
+   "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model never called it: every answer was one model call",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026b](docs/REFERENCES.md#google2026b)), model `gemini-4-carbon` (`gemini-4-carbon-medium` at the client), called through the Antigravity command-line client (1.6.6, and 1.6.7 since it replaced itself 18 minutes into the first exam) by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
+   "card": {
+    "code": "CAR",
+    "maker": "Google DeepMind",
+    "colour": "#64748b"
+   }
+  },
+  "helium": {
+   "name": "Gemini Helium (Antigravity)",
+   "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model never called it: every answer was one model call",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026d](docs/REFERENCES.md#google2026d)), model `gemini-helium` (`gemini-helium-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
+   "card": {
+    "code": "HEL",
+    "maker": "Google DeepMind",
+    "colour": "#dcb8ff"
+   }
+  },
+  "hydrogen": {
+   "name": "Gemini 4 Hydrogen (Antigravity)",
+   "settings": "medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model called it in 1 of its 1,286 answers and gave that answer in a second model call; every other answer was one model call",
+   "source": "[Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026c](docs/REFERENCES.md#google2026c)), model `gemini-4-hydrogen` (`gemini-4-hydrogen-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py)",
+   "card": {
+    "code": "HYD",
+    "maker": "Google DeepMind",
+    "colour": "#74e0ff"
+   }
+  },
+  "sonnet56": {
+   "name": "Claude Sonnet 5.6 (Claude Code)",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "source": "[Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-sonnet-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
+   "card": {
+    "code": "S56",
+    "maker": "Anthropic",
+    "colour": "#9d174d"
+   }
+  },
+  "fable52": {
+   "name": "Claude Fable 5.2 (Claude Code)",
+   "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "source": "[Anthropic](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) ([Anthropic, 2026e](docs/REFERENCES.md#anthropic2026e)), model `claude-fable-5-2`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
+   "card": {
+    "code": "FAB",
+    "maker": "Anthropic",
+    "colour": "#3b1fa8"
+   }
   }
  },
  "cerebellums": {
@@ -524,6 +614,11 @@
    "pull": 29
   },
   {
+   "brain": "deepseek41",
+   "records": "records/exam/deepseek41",
+   "pull": 32
+  },
+  {
    "brain": "edger",
    "records": "records/exam/edger"
   },
@@ -544,6 +639,11 @@
    "records": "records/exam/inkling2"
   },
   {
+   "brain": "kimi31",
+   "records": "records/exam/kimi31",
+   "pull": 31
+  },
+  {
    "brain": "ministral3",
    "records": "records/exam/ministral3"
   },
@@ -560,8 +660,23 @@
    "records": "records/exam/nemotron3"
   },
   {
+   "brain": "neon",
+   "records": "records/exam/neon",
+   "pull": 36
+  },
+  {
+   "brain": "opus56",
+   "records": "records/exam/opus56",
+   "pull": 30
+  },
+  {
    "brain": "percher",
    "records": "records/exam/percher"
+  },
+  {
+   "brain": "qwen35-2b-sft",
+   "records": "records/exam/qwen35-2b-sft",
+   "pull": 33
   },
   {
    "brain": "qwen38",
@@ -581,18 +696,39 @@
    "track": "rgb"
   },
   {
+   "brain": "sol62",
+   "records": "records/exam/sol62",
+   "pull": 44
+  },
+  {
    "brain": "still",
    "records": "records/exam/still"
+  },
+  {
+   "brain": "terra61",
+   "records": "records/exam/terra61",
+   "pull": 45
   },
   {
    "brain": "wander",
    "records": "records/exam/wander"
   },
   {
+   "brain": "XiaoyanCong",
+   "records": "records/exam/XiaoyanCong",
+   "pull": 35
+  },
+  {
    "brain": "astra",
    "records": "records/clock1000/astra",
    "clock": 1000,
    "pull": 29
+  },
+  {
+   "brain": "deepseek41",
+   "records": "records/clock1000/deepseek41",
+   "clock": 1000,
+   "pull": 32
   },
   {
    "brain": "gemma4",
@@ -608,6 +744,12 @@
    "brain": "inkling2",
    "records": "records/clock1000/inkling2",
    "clock": 1000
+  },
+  {
+   "brain": "kimi31",
+   "records": "records/clock1000/kimi31",
+   "clock": 1000,
+   "pull": 31
   },
   {
    "brain": "ministral3",
@@ -630,6 +772,24 @@
    "clock": 1000
   },
   {
+   "brain": "neon",
+   "records": "records/clock1000/neon",
+   "clock": 1000,
+   "pull": 36
+  },
+  {
+   "brain": "opus56",
+   "records": "records/clock1000/opus56",
+   "clock": 1000,
+   "pull": 30
+  },
+  {
+   "brain": "qwen35-2b-sft",
+   "records": "records/clock1000/qwen35-2b-sft",
+   "clock": 1000,
+   "pull": 33
+  },
+  {
    "brain": "qwen38",
    "records": "records/clock1000/qwen38",
    "clock": 1000
@@ -643,10 +803,120 @@
    "brain": "search",
    "records": "records/clock1000/search",
    "clock": 1000
+  },
+  {
+   "brain": "sonnet56",
+   "records": "records/exam/sonnet56",
+   "pull": 40
+  },
+  {
+   "brain": "sol62",
+   "records": "records/clock1000/sol62",
+   "clock": 1000,
+   "pull": 44
+  },
+  {
+   "brain": "sonnet56",
+   "records": "records/clock1000/sonnet56",
+   "clock": 1000,
+   "pull": 40
+  },
+  {
+   "brain": "hydrogen",
+   "records": "records/exam/hydrogen",
+   "pull": 42
+  },
+  {
+   "brain": "hydrogen",
+   "records": "records/clock1000/hydrogen",
+   "clock": 1000,
+   "pull": 42
+  },
+  {
+   "brain": "helium",
+   "records": "records/exam/helium",
+   "pull": 43
+  },
+  {
+   "brain": "helium",
+   "records": "records/clock1000/helium",
+   "clock": 1000,
+   "pull": 43
+  },
+  {
+   "brain": "terra61",
+   "records": "records/clock1000/terra61",
+   "clock": 1000,
+   "pull": 45
+  },
+  {
+   "brain": "opus56",
+   "records": "records/rgb/opus56",
+   "track": "rgb",
+   "pull": 39
+  },
+  {
+   "brain": "carbon",
+   "records": "records/exam/carbon",
+   "pull": 41
+  },
+  {
+   "brain": "carbon",
+   "records": "records/clock1000/carbon",
+   "clock": 1000,
+   "pull": 41
+  },
+  {
+   "brain": "fable52",
+   "records": "records/exam/fable52",
+   "pull": 46
+  },
+  {
+   "brain": "fable52",
+   "records": "records/clock1000/fable52",
+   "clock": 1000,
+   "pull": 46
   }
  ],
- "pairs": [],
+ "pairs": [
+  {
+   "records": "records/pairs/qwen35-2b-sft_vs_search"
+  },
+  {
+   "records": "records/pairs/qwen35-2b-sft_vs_mpc"
+  },
+  {
+   "records": "records/pairs/qwen35-2b-sft_vs_mpcmap"
+  }
+ ],
  "league": {
   "records": "records/league"
+ },
+ "relays": {
+  "platforms_crawl": {
+   "name": "`platforms_crawl`",
+   "what": "`wct_platforms` on its feet, SONIC on its hands and knees: for arenas with low passages ([model card](policies/platforms_crawl/MODEL_CARD.md))",
+   "data": "data/platforms_crawl",
+   "policy": "policies/platforms_crawl",
+   "spot_turns": true,
+   "play": "platforms-crawl"
+  }
+ },
+ "towns": {
+  "records": "records/league_towns",
+  "arenas": [
+   "map_101",
+   "map_102",
+   "map_103",
+   "map_104",
+   "map_105",
+   "map_106",
+   "map_107",
+   "map_108",
+   "map_109",
+   "map_110",
+   "map_111",
+   "map_112"
+  ]
  }
 }

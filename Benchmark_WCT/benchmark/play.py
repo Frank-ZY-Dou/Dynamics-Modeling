@@ -96,14 +96,20 @@ def cerebellum(name, policy, moves, doors, motion, spot_turns, sees_robots=False
             "spot_turns": bool(spot_turns), "sees_robots": bool(sees_robots)}
 
 
-def registered(arena="quad12"):
+GENERATED = sorted(p.stem for p in (ROOT / "arena/generated").glob("map_*.xml"))      # arena/generate.py
+ARENAS.update({"levels": "levels", **{name: f"generated/{name}" for name in GENERATED}})
+
+
+def registered(arena="quad12", relays=True):
     """The low-level controllers of leaderboard.json, by the names they play under, with what was measured of each in one arena: in the
     folder of the arena's name in its data folder."""
     found = {}
-    for entry in json.loads(ENTRIES.read_text())["cerebellums"].values():
+    entered = json.loads(ENTRIES.read_text())
+    for entry in (*entered["cerebellums"].values(), *(entered.get("relays", {}).values() if relays else ())):
         data = ROOT / entry["data"] / arena
+        moves, doors = (data / "moves.json", data / "doors.json") if arena not in (*GENERATED, "levels") else (ROOT / "data/no_crossings.json",) * 2      # ground that goes up and down: its ledges are found on the map
         found[entry["play"]] = cerebellum(entry["play"], ROOT / entry["policy"] if entry["policy"] else None,
-                                          data / "moves.json", data / "doors.json", ROOT / entry["data"] / "motion.json", entry["spot_turns"],
+                                          moves, doors, ROOT / entry["data"] / "motion.json", entry["spot_turns"],
                                           entry.get("sees_robots", False))
     return found
 
@@ -458,7 +464,7 @@ def main():
     def default_in(stem):
         """The default low-level controller for a record that names none, with what was measured of it in the arena the
         record names (`stem`: that arena's file): a record is replayed where it was played, whatever --arena says."""
-        key = next((k for k, file in ARENAS.items() if file == stem), args.arena)
+        key = next((k for k, file in ARENAS.items() if Path(file).name == stem), args.arena)
         if key == args.arena or args.moves or args.doors or args.policy not in registered(key):
             return default
         return dict(registered(key)[args.policy])
@@ -480,7 +486,8 @@ def main():
                                         else default_in(r.get("arena", ARENA.stem)) for role in ("chaser", "evader")}}
             except FileNotFoundError as error:
                 parser.error(f"{f.name}: {error}")
-            field = ROOT / "arena" / f"{r.get('arena', ARENA.stem)}.xml"     # the arena the record names
+            field = r.get("arena", ARENA.stem)                               # the arena the record names
+            field = ROOT / "arena" / (f"generated/{field}.xml" if field in GENERATED else f"{field}.xml")
             if not field.is_file():
                 parser.error(f"{f.name}: no arena {field.name} in arena/")
             jobs.append((str(out), r["label"], int(r["index"]), r["chaser"], r["evader"], int(r["seed"]), {}, args.replay,

@@ -1,0 +1,673 @@
+arena,seed,chaser,evader,controller,start_x,start_y,hand,timestep_s,outcome,seconds,first_active_s,first_chaser,first_evader,tag_chaser,tag_evader
+quad12,87100,rules,search,platforms,-2.1,0.2,stock,0.002,tag,25.784,25.784,chaser/left_wrist_yaw_link,evader/pelvis,chaser/left_wrist_yaw_link,evader/pelvis
+quad12,87100,search,rules,platforms,-2.1,0.2,stock,0.002,tag,6.872,6.872,chaser/left_wrist_yaw_link,evader/left_hip_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+quad12,87101,rules,search,platforms,-4.4,1.7,stock,0.002,tag,21.788,21.788,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+quad12,87101,search,rules,platforms,-4.4,1.7,stock,0.002,tag,6.75,6.75,chaser/right_wrist_yaw_link,evader/right_elbow_link,chaser/right_wrist_yaw_link,evader/right_elbow_link
+quad12,87102,rules,search,platforms,-3.4,1.8,stock,0.002,tag,17.662,17.624,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/right_wrist_yaw_link,evader/torso_link
+quad12,87102,search,rules,platforms,-3.4,1.8,stock,0.002,tag,7.018,6.972,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+quad12,87103,rules,search,platforms,-0.3,5.0,stock,0.002,tag,10.208,10.208,chaser/left_wrist_yaw_link,evader/right_shoulder_yaw_link,chaser/left_wrist_yaw_link,evader/right_shoulder_yaw_link
+quad12,87103,search,rules,platforms,-0.3,5.0,stock,0.002,tag,24.51,17.356,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+wct2021,87100,rules,search,platforms,-2.2,5.1,stock,0.002,tag,10.864,8.634,chaser/left_ankle_roll_link,evader/left_knee_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+wct2021,87100,search,rules,platforms,-2.2,5.1,stock,0.002,tag,11.678,11.678,chaser/right_wrist_yaw_link,evader/right_hip_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+wct2021,87101,rules,search,platforms,-5.2,5.1,stock,0.002,tag,23.528,23.528,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+wct2021,87101,search,rules,platforms,-5.2,5.1,stock,0.002,tag,21.528,21.526,chaser/right_ankle_roll_link,evader/right_knee_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+wct2021,87102,rules,search,platforms,-4.3,4.9,stock,0.002,tag,6.064,6.064,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+wct2021,87102,search,rules,platforms,-4.3,4.9,stock,0.002,tag,12.482,12.482,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+wct2021,87103,rules,search,platforms,-0.3,2.6,stock,0.002,tag,21.106,21.106,chaser/right_wrist_yaw_link,evader/left_hip_roll_link,chaser/right_wrist_yaw_link,evader/left_hip_roll_link
+wct2021,87103,search,rules,platforms,-0.3,2.6,stock,0.002,tag,12.412,12.22,chaser/right_hip_yaw_link,evader/left_hip_yaw_link,chaser/right_wrist_yaw_link,evader/left_hip_roll_link
+wct2017,87100,rules,search,platforms,5.0,-3.4,stock,0.002,tag,23.806,23.806,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link
+wct2017,87100,search,rules,platforms,5.0,-3.4,stock,0.002,tag,18.676,18.524,chaser/right_ankle_roll_link,evader/right_knee_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+wct2017,87101,rules,search,platforms,-0.7,-1.5,stock,0.002,tag,16.086,16.036,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/torso_link
+wct2017,87101,search,rules,platforms,-0.7,-1.5,stock,0.002,tag,19.968,19.34,chaser/torso_link,evader/right_shoulder_yaw_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+wct2017,87102,rules,search,platforms,0.8,0.2,stock,0.002,tag,18.72,18.72,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+wct2017,87102,search,rules,platforms,0.8,0.2,stock,0.002,tag,18.386,18.386,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+wct2017,87103,rules,search,platforms,5.5,-4.6,stock,0.002,tag,14.83,14.65,chaser/right_knee_link,evader/right_ankle_roll_link,chaser/right_wrist_yaw_link,evader/torso_link
+wct2017,87103,search,rules,platforms,5.5,-4.6,stock,0.002,tag,18.566,18.552,chaser/right_ankle_roll_link,evader/left_knee_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+wct2016,87100,rules,search,platforms,5.45,-4.75,stock,0.002,evaded,30.0,,,,,
+wct2016,87100,search,rules,platforms,5.45,-4.75,stock,0.002,evaded,30.0,,,,,
+wct2016,87101,rules,search,platforms,-1.65,-0.95,stock,0.002,tag,17.162,17.088,chaser/left_wrist_pitch_link,evader/left_elbow_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+wct2016,87101,search,rules,platforms,-1.65,-0.95,stock,0.002,evaded,30.0,,,,,
+wct2016,87102,rules,search,platforms,0.15,-1.05,stock,0.002,tag,13.028,13.018,chaser/right_shoulder_yaw_link,evader/right_shoulder_yaw_link,chaser/right_wrist_yaw_link,evader/pelvis
+wct2016,87102,search,rules,platforms,0.15,-1.05,stock,0.002,evaded,30.0,,,,,
+wct2016,87103,rules,search,platforms,6.05,1.45,stock,0.002,tag,24.132,24.132,chaser/right_wrist_yaw_link,evader/right_hip_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+wct2016,87103,search,rules,platforms,6.05,1.45,stock,0.002,evaded,30.0,,,,,
+meetup13,87100,rules,search,platforms,2.83,1.43,stock,0.002,tag,8.398,6.14,chaser/left_knee_link,evader/left_knee_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+meetup13,87100,search,rules,platforms,2.83,1.43,stock,0.002,tag,7.776,7.592,chaser/torso_link,evader/torso_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+meetup13,87101,rules,search,platforms,-2.77,4.03,stock,0.002,tag,11.116,11.116,chaser/right_wrist_yaw_link,evader/right_elbow_link,chaser/right_wrist_yaw_link,evader/right_elbow_link
+meetup13,87101,search,rules,platforms,-2.77,4.03,stock,0.002,evaded,30.0,,,,,
+meetup13,87102,rules,search,platforms,-1.37,4.33,stock,0.002,tag,17.958,17.958,chaser/right_wrist_yaw_link,evader/left_hip_roll_link,chaser/right_wrist_yaw_link,evader/left_hip_roll_link
+meetup13,87102,search,rules,platforms,-1.37,4.33,stock,0.002,evaded,30.0,,,,,
+meetup13,87103,rules,search,platforms,4.83,-1.17,stock,0.002,tag,16.504,16.256,chaser/left_ankle_roll_link,evader/right_ankle_roll_link,chaser/left_wrist_yaw_link,evader/torso_link
+meetup13,87103,search,rules,platforms,4.83,-1.17,stock,0.002,evaded,30.0,,,,,
+wct2015,87100,rules,search,platforms,3.5,-1.8,stock,0.002,tag,27.862,27.624,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/torso_link
+wct2015,87100,search,rules,platforms,3.5,-1.8,stock,0.002,chaser fell,13.9,,,,,
+wct2015,87101,rules,search,platforms,-7.1,0.5,stock,0.002,tag,9.634,9.498,chaser/right_hip_yaw_link,evader/left_hip_yaw_link,chaser/right_wrist_yaw_link,evader/left_hip_roll_link
+wct2015,87101,search,rules,platforms,-7.1,0.5,stock,0.002,tag,15.364,15.364,chaser/right_wrist_yaw_link,evader/left_elbow_link,chaser/right_wrist_yaw_link,evader/left_elbow_link
+wct2015,87102,rules,search,platforms,-2.8,2.3,stock,0.002,tag,9.248,8.752,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/pelvis
+wct2015,87102,search,rules,platforms,-2.8,2.3,stock,0.002,tag,13.684,13.662,chaser/left_wrist_pitch_link,evader/torso_link,chaser/left_wrist_yaw_link,evader/pelvis
+wct2015,87103,rules,search,platforms,6.1,-3.1,stock,0.002,tag,6.848,6.848,chaser/right_wrist_yaw_link,evader/torso_link,chaser/right_wrist_yaw_link,evader/torso_link
+wct2015,87103,search,rules,platforms,6.1,-3.1,stock,0.002,tag,28.506,8.826,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/pelvis
+map_151,87100,rules,search,platforms,4.4,1.6,stock,0.002,tag,15.238,15.144,chaser/left_hip_yaw_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/pelvis
+map_151,87100,search,rules,platforms,4.4,1.6,stock,0.002,tag,6.59,6.59,chaser/left_wrist_yaw_link,evader/right_hip_roll_link,chaser/left_wrist_yaw_link,evader/right_hip_roll_link
+map_151,87101,rules,search,platforms,-2.3,-1.3,stock,0.002,chaser fell,8.38,,,,,
+map_151,87101,search,rules,platforms,-2.3,-1.3,stock,0.002,chaser fell,11.52,,,,,
+map_151,87102,rules,search,platforms,-0.8,1.3,stock,0.002,tag,26.61,26.61,chaser/left_wrist_yaw_link,evader/left_elbow_link,chaser/left_wrist_yaw_link,evader/left_elbow_link
+map_151,87102,search,rules,platforms,-0.8,1.3,stock,0.002,evader fell,8.6,,,,,
+map_151,87103,rules,search,platforms,5.2,-1.6,stock,0.002,evader fell,10.66,,,,,
+map_151,87103,search,rules,platforms,5.2,-1.6,stock,0.002,tag,13.376,12.652,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/right_wrist_yaw_link,evader/torso_link
+map_152,87100,rules,search,platforms,4.4,1.0,stock,0.002,chaser fell,8.86,,,,,
+map_152,87100,search,rules,platforms,4.4,1.0,stock,0.002,chaser out,6.7,,,,,
+map_152,87101,rules,search,platforms,-2.4,-0.7,stock,0.002,tag,4.206,4.184,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_152,87101,search,rules,platforms,-2.4,-0.7,stock,0.002,tag,4.07,4.04,chaser/right_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/pelvis
+map_152,87102,rules,search,platforms,0.6,1.4,stock,0.002,tag,29.602,29.602,chaser/right_wrist_yaw_link,evader/right_hip_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_152,87102,search,rules,platforms,0.6,1.4,stock,0.002,evader fell,7.42,,,,,
+map_152,87103,rules,search,platforms,5.1,5.2,stock,0.002,chaser fell,4.36,,,,,
+map_152,87103,search,rules,platforms,5.1,5.2,stock,0.002,chaser fell,8.04,,,,,
+map_153,87100,rules,search,platforms,3.7,4.9,stock,0.002,tag,9.106,9.018,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link
+map_153,87100,search,rules,platforms,3.7,4.9,stock,0.002,evader out,11.22,,,,,
+map_153,87101,rules,search,platforms,-1.8,0.7,stock,0.002,tag,13.38,10.04,chaser/right_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_153,87101,search,rules,platforms,-1.8,0.7,stock,0.002,evader fell,14.82,,,,,
+map_153,87102,rules,search,platforms,-0.8,2.2,stock,0.002,tag,20.886,20.838,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_153,87102,search,rules,platforms,-0.8,2.2,stock,0.002,tag,17.188,17.1,chaser/right_shoulder_yaw_link,evader/left_elbow_link,chaser/right_wrist_yaw_link,evader/left_hip_yaw_link
+map_153,87103,rules,search,platforms,5.2,-1.6,stock,0.002,tag,16.234,16.122,chaser/right_elbow_link,evader/left_elbow_link,chaser/right_wrist_yaw_link,evader/torso_link
+map_153,87103,search,rules,platforms,5.2,-1.6,stock,0.002,tag,28.358,23.666,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/right_wrist_yaw_link,evader/torso_link
+map_154,87100,rules,search,platforms,4.4,1.6,stock,0.002,evader fell,9.22,,,,,
+map_154,87100,search,rules,platforms,4.4,1.6,stock,0.002,chaser out,12.44,,,,,
+map_154,87101,rules,search,platforms,-1.9,-1.7,stock,0.002,tag,16.12,5.414,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/right_wrist_yaw_link,evader/pelvis
+map_154,87101,search,rules,platforms,-1.9,-1.7,stock,0.002,tag,25.97,25.97,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+map_154,87102,rules,search,platforms,-0.9,0.7,stock,0.002,evader fell,5.5,,,,,
+map_154,87102,search,rules,platforms,-0.9,0.7,stock,0.002,evader fell,28.66,18.876,chaser/right_knee_link,evader/left_ankle_roll_link,,
+map_154,87103,rules,search,platforms,5.1,2.1,stock,0.002,evader out,8.7,,,,,
+map_154,87103,search,rules,platforms,5.1,2.1,stock,0.002,chaser fell,6.16,,,,,
+map_155,87100,rules,search,platforms,4.6,1.9,stock,0.002,tag,22.318,22.31,chaser/right_wrist_pitch_link,evader/left_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/left_wrist_yaw_link
+map_155,87100,search,rules,platforms,4.6,1.9,stock,0.002,evaded,30.0,,,,,
+map_155,87101,rules,search,platforms,-3.9,1.6,stock,0.002,tag,9.426,9.426,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+map_155,87101,search,rules,platforms,-3.9,1.6,stock,0.002,tag,17.872,17.872,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_155,87102,rules,search,platforms,0.7,5.1,stock,0.002,evaded,30.0,,,,,
+map_155,87102,search,rules,platforms,0.7,5.1,stock,0.002,tag,19.82,19.82,chaser/left_wrist_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_hip_yaw_link
+map_155,87103,rules,search,platforms,5.2,2.4,stock,0.002,chaser fell,23.8,,,,,
+map_155,87103,search,rules,platforms,5.2,2.4,stock,0.002,tag,20.392,20.392,chaser/right_wrist_yaw_link,evader/left_hip_roll_link,chaser/right_wrist_yaw_link,evader/left_hip_roll_link
+map_156,87100,rules,search,platforms,4.3,2.4,stock,0.002,chaser out,20.92,,,,,
+map_156,87100,search,rules,platforms,4.3,2.4,stock,0.002,tag,19.334,19.122,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/right_wrist_yaw_link,evader/pelvis
+map_156,87101,rules,search,platforms,-1.9,4.1,stock,0.002,evader out,22.18,,,,,
+map_156,87101,search,rules,platforms,-1.9,4.1,stock,0.002,chaser fell,14.94,,,,,
+map_156,87102,rules,search,platforms,-0.8,0.6,stock,0.002,evader fell,20.9,,,,,
+map_156,87102,search,rules,platforms,-0.8,0.6,stock,0.002,tag,18.09,18.09,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+map_156,87103,rules,search,platforms,5.1,3.9,stock,0.002,evaded,30.0,,,,,
+map_156,87103,search,rules,platforms,5.1,3.9,stock,0.002,tag,20.562,19.774,chaser/torso_link,evader/right_hip_yaw_link,chaser/left_wrist_yaw_link,evader/right_hip_yaw_link
+map_241,87100,rules,search,platforms-crawl,3.0,2.3,stock,0.002,tag,13.79,13.79,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_241,87100,search,rules,platforms-crawl,3.0,2.3,stock,0.002,tag,14.834,13.828,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/right_hip_roll_link
+map_241,87101,rules,search,platforms-crawl,-2.6,-2.5,stock,0.002,tag,7.736,7.736,chaser/left_wrist_yaw_link,evader/left_elbow_link,chaser/left_wrist_yaw_link,evader/left_elbow_link
+map_241,87101,search,rules,platforms-crawl,-2.6,-2.5,stock,0.002,tag,7.258,7.258,chaser/left_wrist_yaw_link,evader/pelvis,chaser/left_wrist_yaw_link,evader/pelvis
+map_241,87102,rules,search,platforms-crawl,-1.7,-1.8,stock,0.002,tag,9.806,9.806,chaser/left_wrist_yaw_link,evader/pelvis,chaser/left_wrist_yaw_link,evader/pelvis
+map_241,87102,search,rules,platforms-crawl,-1.7,-1.8,stock,0.002,tag,7.56,7.56,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_241,87103,rules,search,platforms-crawl,4.3,1.7,stock,0.002,tag,13.458,13.458,chaser/left_wrist_yaw_link,evader/pelvis,chaser/left_wrist_yaw_link,evader/pelvis
+map_241,87103,search,rules,platforms-crawl,4.3,1.7,stock,0.002,tag,13.53,13.44,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link
+map_242,87100,rules,search,platforms-crawl,2.6,-1.8,stock,0.002,tag,2.464,2.456,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_242,87100,search,rules,platforms-crawl,2.6,-1.8,stock,0.002,tag,14.58,11.994,chaser/right_ankle_roll_link,evader/left_knee_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_242,87101,rules,search,platforms-crawl,-2.1,3.9,stock,0.002,tag,25.946,25.946,chaser/right_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/right_wrist_yaw_link,evader/left_wrist_pitch_link
+map_242,87101,search,rules,platforms-crawl,-2.1,3.9,stock,0.002,evaded,30.0,,,,,
+map_242,87102,rules,search,platforms-crawl,-0.7,-2.2,stock,0.002,chaser fell,14.0,,,,,
+map_242,87102,search,rules,platforms-crawl,-0.7,-2.2,stock,0.002,tag,12.592,12.388,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/torso_link
+map_242,87103,rules,search,platforms-crawl,4.0,4.7,stock,0.002,tag,27.91,27.904,chaser/left_elbow_link,evader/left_elbow_link,chaser/left_wrist_yaw_link,evader/pelvis
+map_242,87103,search,rules,platforms-crawl,4.0,4.7,stock,0.002,evaded,30.0,,,,,
+map_243,87100,rules,search,platforms-crawl,2.9,-1.3,stock,0.002,evader fell,5.18,2.306,chaser/left_knee_link,evader/left_knee_link,,
+map_243,87100,search,rules,platforms-crawl,2.9,-1.3,stock,0.002,tag,9.314,9.126,chaser/left_ankle_roll_link,evader/right_knee_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_243,87101,rules,search,platforms-crawl,-2.4,-3.8,stock,0.002,tag,6.442,6.442,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+map_243,87101,search,rules,platforms-crawl,-2.4,-3.8,stock,0.002,tag,7.464,7.096,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_243,87102,rules,search,platforms-crawl,-1.5,-1.3,stock,0.002,tag,8.906,8.294,chaser/torso_link,evader/left_elbow_link,chaser/right_wrist_yaw_link,evader/left_hip_roll_link
+map_243,87102,search,rules,platforms-crawl,-1.5,-1.3,stock,0.002,tag,7.294,7.294,chaser/left_wrist_yaw_link,evader/pelvis,chaser/left_wrist_yaw_link,evader/pelvis
+map_243,87103,rules,search,platforms-crawl,4.5,0.9,stock,0.002,tag,17.058,17.058,chaser/left_wrist_yaw_link,evader/pelvis,chaser/left_wrist_yaw_link,evader/pelvis
+map_243,87103,search,rules,platforms-crawl,4.5,0.9,stock,0.002,tag,25.254,25.162,chaser/right_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/right_wrist_yaw_link
+map_351,87100,rules,search,platforms-crawl,1.4,-1.6,stock,0.002,tag,16.38,16.38,chaser/right_wrist_yaw_link,evader/left_elbow_link,chaser/right_wrist_yaw_link,evader/left_elbow_link
+map_351,87100,search,rules,platforms-crawl,1.4,-1.6,stock,0.002,tag,13.686,13.686,chaser/left_wrist_yaw_link,evader/left_elbow_link,chaser/left_wrist_yaw_link,evader/left_elbow_link
+map_351,87101,rules,search,platforms-crawl,-2.5,-2.1,stock,0.002,evader out,16.54,,,,,
+map_351,87101,search,rules,platforms-crawl,-2.5,-2.1,stock,0.002,chaser fell,24.76,,,,,
+map_351,87102,rules,search,platforms-crawl,-1.8,-5.1,stock,0.002,chaser fell,16.88,11.17,chaser/right_ankle_roll_link,evader/left_knee_link,,
+map_351,87102,search,rules,platforms-crawl,-1.8,-5.1,stock,0.002,evaded,30.0,,,,,
+map_351,87103,rules,search,platforms-crawl,4.7,-4.9,stock,0.002,evader fell,10.04,,,,,
+map_351,87103,search,rules,platforms-crawl,4.7,-4.9,stock,0.002,evaded,30.0,,,,,
+map_352,87100,rules,search,platforms-crawl,4.3,-5.3,stock,0.002,chaser out,7.58,,,,,
+map_352,87100,search,rules,platforms-crawl,4.3,-5.3,stock,0.002,tag,5.11,5.11,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_352,87101,rules,search,platforms-crawl,-1.5,-0.9,stock,0.002,tag,2.25,2.166,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/right_wrist_yaw_link,evader/left_shoulder_yaw_link
+map_352,87101,search,rules,platforms-crawl,-1.5,-0.9,stock,0.002,tag,4.818,4.76,chaser/right_shoulder_yaw_link,evader/torso_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_352,87102,rules,search,platforms-crawl,0.2,1.1,stock,0.002,evader fell,26.76,,,,,
+map_352,87102,search,rules,platforms-crawl,0.2,1.1,stock,0.002,tag,18.566,18.566,chaser/left_wrist_yaw_link,evader/pelvis,chaser/left_wrist_yaw_link,evader/pelvis
+map_352,87103,rules,search,platforms-crawl,5.1,-5.5,stock,0.002,tag,9.206,7.796,chaser/right_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/right_hip_roll_link
+map_352,87103,search,rules,platforms-crawl,5.1,-5.5,stock,0.002,chaser fell,4.96,,,,,
+map_353,87100,rules,search,platforms-crawl,3.6,-4.3,stock,0.002,tag,9.682,9.64,chaser/right_ankle_roll_link,evader/left_knee_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_353,87100,search,rules,platforms-crawl,3.6,-4.3,stock,0.002,chaser out,4.72,,,,,
+map_353,87101,rules,search,platforms-crawl,-2.1,1.0,stock,0.002,tag,13.86,13.858,chaser/torso_link,evader/right_shoulder_yaw_link,chaser/left_wrist_yaw_link,evader/pelvis
+map_353,87101,search,rules,platforms-crawl,-2.1,1.0,stock,0.002,tag,14.022,13.598,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_353,87102,rules,search,platforms-crawl,-0.6,-1.6,stock,0.002,evader fell,8.8,,,,,
+map_353,87102,search,rules,platforms-crawl,-0.6,-1.6,stock,0.002,tag,4.546,4.428,chaser/left_hip_yaw_link,evader/right_hip_yaw_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_353,87103,rules,search,platforms-crawl,4.8,-1.9,stock,0.002,tag,13.892,13.892,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_353,87103,search,rules,platforms-crawl,4.8,-1.9,stock,0.002,tag,16.33,16.33,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link
+quad12,87100,rules,search,platforms,-2.1,0.2,wuji,0.002,tag,20.268,20.268,chaser/whl_l_index_finger_distal,evader/left_wrist_pitch_link,chaser/whl_l_index_finger_distal,evader/left_wrist_pitch_link
+quad12,87100,search,rules,platforms,-2.1,0.2,wuji,0.002,tag,7.484,6.976,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/whl_l_wrist,evader/pelvis
+quad12,87101,rules,search,platforms,-4.4,1.7,wuji,0.002,tag,17.024,17.024,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link
+quad12,87101,search,rules,platforms,-4.4,1.7,wuji,0.002,tag,7.188,7.104,chaser/torso_link,evader/right_shoulder_yaw_link,chaser/whr_r_thumb_proximal_abd,evader/whr_r_middle_finger_proximal
+quad12,87102,rules,search,platforms,-3.4,1.8,wuji,0.002,tag,24.312,23.986,chaser/left_ankle_roll_link,evader/right_ankle_roll_link,chaser/whl_l_index_finger_distal,evader/left_hip_roll_link
+quad12,87102,search,rules,platforms,-3.4,1.8,wuji,0.002,tag,7.04,7.04,chaser/whl_l_index_finger_proximal_abd,evader/whl_l_pinky_distal,chaser/whl_l_index_finger_proximal_abd,evader/whl_l_pinky_distal
+quad12,87103,rules,search,platforms,-0.3,5.0,wuji,0.002,evaded,30.0,,,,,
+quad12,87103,search,rules,platforms,-0.3,5.0,wuji,0.002,tag,26.264,25.964,chaser/right_ankle_roll_link,evader/right_knee_link,chaser/whl_l_middle_finger_proximal,evader/left_hip_roll_link
+wct2021,87100,rules,search,platforms,-2.2,5.1,wuji,0.002,tag,7.584,7.42,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/whl_l_wrist,evader/whl_l_pinky_proximal_abd
+wct2021,87100,search,rules,platforms,-2.2,5.1,wuji,0.002,tag,14.356,14.28,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/whl_l_index_finger_proximal,evader/left_hip_roll_link
+wct2021,87101,rules,search,platforms,-5.2,5.1,wuji,0.002,tag,9.966,9.904,chaser/right_ankle_roll_link,evader/right_knee_link,chaser/whl_l_middle_finger_distal,evader/left_hip_roll_link
+wct2021,87101,search,rules,platforms,-5.2,5.1,wuji,0.002,tag,14.088,14.088,chaser/whl_l_index_finger_distal,evader/pelvis,chaser/whl_l_index_finger_distal,evader/pelvis
+wct2021,87102,rules,search,platforms,-4.3,4.9,wuji,0.002,tag,22.374,22.374,chaser/whr_r_middle_finger_proximal_abd,evader/left_hip_roll_link,chaser/whr_r_middle_finger_proximal_abd,evader/left_hip_roll_link
+wct2021,87102,search,rules,platforms,-4.3,4.9,wuji,0.002,tag,21.402,21.402,chaser/whl_l_index_finger_middle,evader/right_hip_roll_link,chaser/whl_l_index_finger_middle,evader/right_hip_roll_link
+wct2021,87103,rules,search,platforms,-0.3,2.6,wuji,0.002,tag,20.418,20.418,chaser/whr_r_middle_finger_proximal,evader/pelvis,chaser/whr_r_middle_finger_proximal,evader/pelvis
+wct2021,87103,search,rules,platforms,-0.3,2.6,wuji,0.002,tag,11.88,11.88,chaser/whr_r_ring_finger_proximal,evader/left_hip_roll_link,chaser/whr_r_ring_finger_proximal,evader/left_hip_roll_link
+wct2017,87100,rules,search,platforms,5.0,-3.4,wuji,0.002,tag,24.338,24.338,chaser/whl_l_middle_finger_distal,evader/left_hip_roll_link,chaser/whl_l_middle_finger_distal,evader/left_hip_roll_link
+wct2017,87100,search,rules,platforms,5.0,-3.4,wuji,0.002,tag,19.712,18.978,chaser/whr_r_mount,evader/pelvis,chaser/whl_l_thumb_distal,evader/whl_l_index_finger_middle
+wct2017,87101,rules,search,platforms,-0.7,-1.5,wuji,0.002,tag,21.912,21.912,chaser/whl_l_middle_finger_middle,evader/left_hip_roll_link,chaser/whl_l_middle_finger_middle,evader/left_hip_roll_link
+wct2017,87101,search,rules,platforms,-0.7,-1.5,wuji,0.002,tag,19.086,19.086,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_roll_link,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_roll_link
+wct2017,87102,rules,search,platforms,0.8,0.2,wuji,0.002,tag,19.428,19.396,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/whr_r_thumb_distal,evader/whr_r_wrist
+wct2017,87102,search,rules,platforms,0.8,0.2,wuji,0.002,tag,19.384,19.314,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/whl_l_thumb_middle,evader/left_hip_roll_link
+wct2017,87103,rules,search,platforms,5.5,-4.6,wuji,0.002,tag,4.184,4.126,chaser/left_hip_yaw_link,evader/whl_l_index_finger_proximal_abd,chaser/whl_l_index_finger_middle,evader/left_hip_yaw_link
+wct2017,87103,search,rules,platforms,5.5,-4.6,wuji,0.002,tag,19.47,19.36,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/whr_r_middle_finger_proximal,evader/whr_r_pinky_distal
+wct2016,87100,rules,search,platforms,5.45,-4.75,wuji,0.002,evaded,30.0,,,,,
+wct2016,87100,search,rules,platforms,5.45,-4.75,wuji,0.002,tag,29.844,29.844,chaser/whr_r_middle_finger_distal,evader/left_hip_roll_link,chaser/whr_r_middle_finger_distal,evader/left_hip_roll_link
+wct2016,87101,rules,search,platforms,-1.65,-0.95,wuji,0.002,tag,17.136,17.136,chaser/whr_r_ring_finger_proximal_abd,evader/left_hip_roll_link,chaser/whr_r_ring_finger_proximal_abd,evader/left_hip_roll_link
+wct2016,87101,search,rules,platforms,-1.65,-0.95,wuji,0.002,evaded,30.0,,,,,
+wct2016,87102,rules,search,platforms,0.15,-1.05,wuji,0.002,tag,13.378,13.378,chaser/whr_r_index_finger_middle,evader/whr_r_thumb_distal,chaser/whr_r_index_finger_middle,evader/whr_r_thumb_distal
+wct2016,87102,search,rules,platforms,0.15,-1.05,wuji,0.002,evaded,30.0,,,,,
+wct2016,87103,rules,search,platforms,6.05,1.45,wuji,0.002,tag,25.102,25.102,chaser/whl_l_ring_finger_proximal,evader/left_hip_roll_link,chaser/whl_l_ring_finger_proximal,evader/left_hip_roll_link
+wct2016,87103,search,rules,platforms,6.05,1.45,wuji,0.002,evaded,30.0,,,,,
+meetup13,87100,rules,search,platforms,2.83,1.43,wuji,0.002,tag,7.634,7.22,chaser/right_knee_link,evader/left_ankle_roll_link,chaser/whl_l_pinky_proximal,evader/right_hip_roll_link
+meetup13,87100,search,rules,platforms,2.83,1.43,wuji,0.002,tag,6.084,5.962,chaser/left_ankle_roll_link,evader/right_ankle_roll_link,chaser/whr_r_index_finger_proximal,evader/whr_r_pinky_proximal
+meetup13,87101,rules,search,platforms,-2.77,4.03,wuji,0.002,tag,18.592,18.592,chaser/whr_r_thumb_proximal_abd,evader/whl_l_pinky_middle,chaser/whr_r_thumb_proximal_abd,evader/whl_l_pinky_middle
+meetup13,87101,search,rules,platforms,-2.77,4.03,wuji,0.002,evaded,30.0,,,,,
+meetup13,87102,rules,search,platforms,-1.37,4.33,wuji,0.002,tag,17.72,17.72,chaser/whl_l_middle_finger_proximal_abd,evader/whl_l_mount,chaser/whl_l_middle_finger_proximal_abd,evader/whl_l_mount
+meetup13,87102,search,rules,platforms,-1.37,4.33,wuji,0.002,evaded,30.0,,,,,
+meetup13,87103,rules,search,platforms,4.83,-1.17,wuji,0.002,tag,9.02,8.858,chaser/left_hip_yaw_link,evader/whl_l_middle_finger_middle,chaser/whl_l_thumb_distal,evader/whl_l_index_finger_proximal_abd
+meetup13,87103,search,rules,platforms,4.83,-1.17,wuji,0.002,evaded,30.0,,,,,
+wct2015,87100,rules,search,platforms,3.5,-1.8,wuji,0.002,tag,13.842,13.832,chaser/left_knee_link,evader/left_hip_yaw_link,chaser/whr_r_index_finger_distal,evader/pelvis
+wct2015,87100,search,rules,platforms,3.5,-1.8,wuji,0.002,evaded,30.0,,,,,
+wct2015,87101,rules,search,platforms,-7.1,0.5,wuji,0.002,tag,7.112,7.112,chaser/whr_r_index_finger_proximal_abd,evader/right_hip_roll_link,chaser/whr_r_index_finger_proximal_abd,evader/right_hip_roll_link
+wct2015,87101,search,rules,platforms,-7.1,0.5,wuji,0.002,tag,9.35,9.35,chaser/whl_l_middle_finger_proximal_abd,evader/pelvis,chaser/whl_l_middle_finger_proximal_abd,evader/pelvis
+wct2015,87102,rules,search,platforms,-2.8,2.3,wuji,0.002,evaded,30.0,,,,,
+wct2015,87102,search,rules,platforms,-2.8,2.3,wuji,0.002,tag,25.182,15.488,chaser/left_knee_link,evader/left_knee_link,chaser/whr_r_thumb_tip_sensor_frame,evader/whr_r_pinky_middle
+wct2015,87103,rules,search,platforms,6.1,-3.1,wuji,0.002,tag,10.474,10.474,chaser/whr_r_index_finger_proximal_abd,evader/whr_r_pinky_distal,chaser/whr_r_index_finger_proximal_abd,evader/whr_r_pinky_distal
+wct2015,87103,search,rules,platforms,6.1,-3.1,wuji,0.002,tag,9.184,9.184,chaser/whl_l_wrist,evader/left_hip_roll_link,chaser/whl_l_wrist,evader/left_hip_roll_link
+map_151,87100,rules,search,platforms,4.4,1.6,wuji,0.002,evader fell,16.82,,,,,
+map_151,87100,search,rules,platforms,4.4,1.6,wuji,0.002,tag,6.796,6.796,chaser/whr_r_middle_finger_distal,evader/whl_l_wrist,chaser/whr_r_middle_finger_distal,evader/whl_l_wrist
+map_151,87101,rules,search,platforms,-2.3,-1.3,wuji,0.002,tag,9.594,9.572,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/whr_r_wrist,evader/whr_r_pinky_proximal
+map_151,87101,search,rules,platforms,-2.3,-1.3,wuji,0.002,chaser fell,8.98,,,,,
+map_151,87102,rules,search,platforms,-0.8,1.3,wuji,0.002,chaser out,11.5,,,,,
+map_151,87102,search,rules,platforms,-0.8,1.3,wuji,0.002,tag,29.342,29.342,chaser/whr_r_ring_finger_proximal_abd,evader/left_hip_roll_link,chaser/whr_r_ring_finger_proximal_abd,evader/left_hip_roll_link
+map_151,87103,rules,search,platforms,5.2,-1.6,wuji,0.002,chaser fell,4.64,,,,,
+map_151,87103,search,rules,platforms,5.2,-1.6,wuji,0.002,chaser fell,4.74,,,,,
+map_152,87100,rules,search,platforms,4.4,1.0,wuji,0.002,tag,9.776,9.776,chaser/whl_l_index_finger_middle,evader/whl_l_mount,chaser/whl_l_index_finger_middle,evader/whl_l_mount
+map_152,87100,search,rules,platforms,4.4,1.0,wuji,0.002,tag,11.28,11.28,chaser/whr_r_middle_finger_proximal_abd,evader/whr_r_pinky_proximal,chaser/whr_r_middle_finger_proximal_abd,evader/whr_r_pinky_proximal
+map_152,87101,rules,search,platforms,-2.4,-0.7,wuji,0.002,tag,3.78,3.78,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_yaw_link,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_yaw_link
+map_152,87101,search,rules,platforms,-2.4,-0.7,wuji,0.002,tag,3.878,3.878,chaser/whl_l_index_finger_proximal,evader/right_hip_yaw_link,chaser/whl_l_index_finger_proximal,evader/right_hip_yaw_link
+map_152,87102,rules,search,platforms,0.6,1.4,wuji,0.002,tag,20.118,20.118,chaser/whr_r_middle_finger_proximal_abd,evader/pelvis,chaser/whr_r_middle_finger_proximal_abd,evader/pelvis
+map_152,87102,search,rules,platforms,0.6,1.4,wuji,0.002,tag,8.36,8.36,chaser/whr_r_pinky_proximal,evader/whr_r_pinky_proximal_abd,chaser/whr_r_pinky_proximal,evader/whr_r_pinky_proximal_abd
+map_152,87103,rules,search,platforms,5.1,5.2,wuji,0.002,tag,11.506,11.506,chaser/whr_r_ring_finger_proximal_abd,evader/left_wrist_pitch_link,chaser/whr_r_ring_finger_proximal_abd,evader/left_wrist_pitch_link
+map_152,87103,search,rules,platforms,5.1,5.2,wuji,0.002,chaser fell,6.48,,,,,
+map_153,87100,rules,search,platforms,3.7,4.9,wuji,0.002,chaser fell,25.94,9.054,chaser/torso_link,evader/right_hip_yaw_link,,
+map_153,87100,search,rules,platforms,3.7,4.9,wuji,0.002,evader out,12.66,,,,,
+map_153,87101,rules,search,platforms,-1.8,0.7,wuji,0.002,evader fell,10.46,,,,,
+map_153,87101,search,rules,platforms,-1.8,0.7,wuji,0.002,chaser fell,8.22,,,,,
+map_153,87102,rules,search,platforms,-0.8,2.2,wuji,0.002,tag,12.25,4.29,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/whr_r_index_finger_distal,evader/pelvis
+map_153,87102,search,rules,platforms,-0.8,2.2,wuji,0.002,chaser fell,15.26,,,,,
+map_153,87103,rules,search,platforms,5.2,-1.6,wuji,0.002,evader out,15.42,,,,,
+map_153,87103,search,rules,platforms,5.2,-1.6,wuji,0.002,tag,22.816,22.588,chaser/torso_link,evader/left_hip_roll_link,chaser/whr_r_index_finger_distal,evader/right_hip_yaw_link
+map_154,87100,rules,search,platforms,4.4,1.6,wuji,0.002,tag,12.892,12.892,chaser/whr_r_index_finger_middle,evader/whr_r_ring_finger_proximal,chaser/whr_r_index_finger_middle,evader/whr_r_ring_finger_proximal
+map_154,87100,search,rules,platforms,4.4,1.6,wuji,0.002,tag,10.424,10.252,chaser/left_ankle_roll_link,evader/right_knee_link,chaser/whr_r_thumb_tip_sensor_frame,evader/whr_r_wrist
+map_154,87101,rules,search,platforms,-1.9,-1.7,wuji,0.002,tag,5.99,5.99,chaser/whl_l_ring_finger_middle,evader/right_hip_roll_link,chaser/whl_l_ring_finger_middle,evader/right_hip_roll_link
+map_154,87101,search,rules,platforms,-1.9,-1.7,wuji,0.002,chaser fell,4.44,,,,,
+map_154,87102,rules,search,platforms,-0.9,0.7,wuji,0.002,chaser fell,4.88,,,,,
+map_154,87102,search,rules,platforms,-0.9,0.7,wuji,0.002,chaser fell,5.66,,,,,
+map_154,87103,rules,search,platforms,5.1,2.1,wuji,0.002,evader fell,3.88,,,,,
+map_154,87103,search,rules,platforms,5.1,2.1,wuji,0.002,tag,9.426,9.426,chaser/whr_r_index_finger_proximal_abd,evader/right_hip_roll_link,chaser/whr_r_index_finger_proximal_abd,evader/right_hip_roll_link
+map_155,87100,rules,search,platforms,4.6,1.9,wuji,0.002,chaser fell,10.08,,,,,
+map_155,87100,search,rules,platforms,4.6,1.9,wuji,0.002,chaser fell,10.08,,,,,
+map_155,87101,rules,search,platforms,-3.9,1.6,wuji,0.002,tag,7.858,7.858,chaser/whr_r_index_finger_proximal_abd,evader/whr_r_middle_finger_middle,chaser/whr_r_index_finger_proximal_abd,evader/whr_r_middle_finger_middle
+map_155,87101,search,rules,platforms,-3.9,1.6,wuji,0.002,chaser fell,7.94,,,,,
+map_155,87102,rules,search,platforms,0.7,5.1,wuji,0.002,chaser out,28.48,,,,,
+map_155,87102,search,rules,platforms,0.7,5.1,wuji,0.002,tag,18.062,17.948,chaser/torso_link,evader/left_elbow_link,chaser/whl_l_thumb_distal,evader/left_hip_yaw_link
+map_155,87103,rules,search,platforms,5.2,2.4,wuji,0.002,chaser fell,13.68,,,,,
+map_155,87103,search,rules,platforms,5.2,2.4,wuji,0.002,chaser out,14.42,,,,,
+map_156,87100,rules,search,platforms,4.3,2.4,wuji,0.002,chaser out,17.3,,,,,
+map_156,87100,search,rules,platforms,4.3,2.4,wuji,0.002,chaser out,17.3,,,,,
+map_156,87101,rules,search,platforms,-1.9,4.1,wuji,0.002,chaser fell,23.24,,,,,
+map_156,87101,search,rules,platforms,-1.9,4.1,wuji,0.002,evaded,30.0,,,,,
+map_156,87102,rules,search,platforms,-0.8,0.6,wuji,0.002,chaser fell,14.08,,,,,
+map_156,87102,search,rules,platforms,-0.8,0.6,wuji,0.002,chaser fell,11.56,,,,,
+map_156,87103,rules,search,platforms,5.1,3.9,wuji,0.002,chaser fell,29.96,,,,,
+map_156,87103,search,rules,platforms,5.1,3.9,wuji,0.002,evader fell,17.96,,,,,
+map_241,87100,rules,search,platforms-crawl,3.0,2.3,wuji,0.002,tag,27.96,27.96,chaser/whl_l_index_finger_proximal_abd,evader/whl_l_pinky_middle,chaser/whl_l_index_finger_proximal_abd,evader/whl_l_pinky_middle
+map_241,87100,search,rules,platforms-crawl,3.0,2.3,wuji,0.002,tag,28.862,28.862,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_roll_link,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_roll_link
+map_241,87101,rules,search,platforms-crawl,-2.6,-2.5,wuji,0.002,tag,9.474,8.726,chaser/whl_l_mount,evader/pelvis,chaser/whl_l_wrist,evader/right_hip_roll_link
+map_241,87101,search,rules,platforms-crawl,-2.6,-2.5,wuji,0.002,tag,8.486,8.252,chaser/left_ankle_roll_link,evader/right_ankle_roll_link,chaser/whl_l_wrist,evader/left_hip_roll_link
+map_241,87102,rules,search,platforms-crawl,-1.7,-1.8,wuji,0.002,tag,6.46,6.46,chaser/whr_r_index_finger_middle,evader/whr_r_mount,chaser/whr_r_index_finger_middle,evader/whr_r_mount
+map_241,87102,search,rules,platforms-crawl,-1.7,-1.8,wuji,0.002,tag,7.352,7.348,chaser/left_hip_yaw_link,evader/whl_l_pinky_distal,chaser/whl_l_pinky_proximal,evader/whl_l_wrist
+map_241,87103,rules,search,platforms-crawl,4.3,1.7,wuji,0.002,tag,15.236,15.042,chaser/left_hip_yaw_link,evader/left_knee_link,chaser/whl_l_pinky_middle,evader/right_hip_roll_link
+map_241,87103,search,rules,platforms-crawl,4.3,1.7,wuji,0.002,tag,15.252,15.252,chaser/whl_l_index_finger_distal,evader/whl_l_middle_finger_proximal,chaser/whl_l_index_finger_distal,evader/whl_l_middle_finger_proximal
+map_242,87100,rules,search,platforms-crawl,2.6,-1.8,wuji,0.002,tag,2.314,2.314,chaser/left_hip_yaw_link,evader/whl_l_index_finger_middle,chaser/whr_r_thumb_distal,evader/left_hip_roll_link
+map_242,87100,search,rules,platforms-crawl,2.6,-1.8,wuji,0.002,chaser out,11.1,10.644,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,,
+map_242,87101,rules,search,platforms-crawl,-2.1,3.9,wuji,0.002,tag,23.73,23.654,chaser/left_wrist_pitch_link,evader/left_wrist_pitch_link,chaser/whl_l_wrist,evader/left_hip_roll_link
+map_242,87101,search,rules,platforms-crawl,-2.1,3.9,wuji,0.002,tag,23.04,22.902,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/whl_l_index_finger_proximal,evader/whl_l_ring_finger_proximal
+map_242,87102,rules,search,platforms-crawl,-0.7,-2.2,wuji,0.002,tag,26.318,26.318,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_roll_link,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_roll_link
+map_242,87102,search,rules,platforms-crawl,-0.7,-2.2,wuji,0.002,tag,9.252,9.252,chaser/whr_r_middle_finger_middle,evader/right_hip_roll_link,chaser/whr_r_middle_finger_middle,evader/right_hip_roll_link
+map_242,87103,rules,search,platforms-crawl,4.0,4.7,wuji,0.002,tag,22.808,22.808,chaser/whr_r_index_finger_middle,evader/left_hip_roll_link,chaser/whr_r_index_finger_middle,evader/left_hip_roll_link
+map_242,87103,search,rules,platforms-crawl,4.0,4.7,wuji,0.002,evaded,30.0,,,,,
+map_243,87100,rules,search,platforms-crawl,2.9,-1.3,wuji,0.002,tag,8.7,7.704,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/whr_r_index_finger_distal,evader/right_hip_roll_link
+map_243,87100,search,rules,platforms-crawl,2.9,-1.3,wuji,0.002,tag,6.452,6.452,chaser/whl_l_ring_finger_distal,evader/pelvis,chaser/whl_l_ring_finger_distal,evader/pelvis
+map_243,87101,rules,search,platforms-crawl,-2.4,-3.8,wuji,0.002,tag,8.782,8.782,chaser/whl_l_thumb_distal,evader/left_hip_roll_link,chaser/whl_l_thumb_distal,evader/left_hip_roll_link
+map_243,87101,search,rules,platforms-crawl,-2.4,-3.8,wuji,0.002,tag,7.292,7.256,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link
+map_243,87102,rules,search,platforms-crawl,-1.5,-1.3,wuji,0.002,tag,8.548,8.548,chaser/whr_r_middle_finger_distal,evader/left_hip_roll_link,chaser/whr_r_middle_finger_distal,evader/left_hip_roll_link
+map_243,87102,search,rules,platforms-crawl,-1.5,-1.3,wuji,0.002,tag,7.046,7.04,chaser/right_ankle_roll_link,evader/left_knee_link,chaser/whl_l_pinky_middle,evader/whl_l_wrist
+map_243,87103,rules,search,platforms-crawl,4.5,0.9,wuji,0.002,tag,20.908,20.908,chaser/whl_l_middle_finger_proximal_abd,evader/whl_l_pinky_distal,chaser/whl_l_middle_finger_proximal_abd,evader/whl_l_pinky_distal
+map_243,87103,search,rules,platforms-crawl,4.5,0.9,wuji,0.002,tag,15.95,15.95,chaser/whl_l_wrist,evader/whr_r_thumb_distal,chaser/whl_l_wrist,evader/whr_r_thumb_distal
+map_351,87100,rules,search,platforms-crawl,1.4,-1.6,wuji,0.002,chaser fell,6.18,,,,,
+map_351,87100,search,rules,platforms-crawl,1.4,-1.6,wuji,0.002,chaser fell,6.18,,,,,
+map_351,87101,rules,search,platforms-crawl,-2.5,-2.1,wuji,0.002,evader out,18.12,,,,,
+map_351,87101,search,rules,platforms-crawl,-2.5,-2.1,wuji,0.002,tag,19.734,19.734,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_roll_link,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_roll_link
+map_351,87102,rules,search,platforms-crawl,-1.8,-5.1,wuji,0.002,evaded,30.0,,,,,
+map_351,87102,search,rules,platforms-crawl,-1.8,-5.1,wuji,0.002,tag,22.236,22.236,chaser/whl_l_index_finger_distal,evader/right_hip_roll_link,chaser/whl_l_index_finger_distal,evader/right_hip_roll_link
+map_351,87103,rules,search,platforms-crawl,4.7,-4.9,wuji,0.002,tag,4.62,4.62,chaser/whl_l_wrist,evader/left_ankle_roll_link,chaser/whl_l_wrist,evader/left_ankle_roll_link
+map_351,87103,search,rules,platforms-crawl,4.7,-4.9,wuji,0.002,tag,3.356,3.088,chaser/left_hip_yaw_link,evader/whl_l_index_finger_proximal_abd,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link
+map_352,87100,rules,search,platforms-crawl,4.3,-5.3,wuji,0.002,tag,5.77,5.77,chaser/whl_l_index_finger_middle,evader/left_hip_yaw_link,chaser/whl_l_index_finger_middle,evader/left_hip_yaw_link
+map_352,87100,search,rules,platforms-crawl,4.3,-5.3,wuji,0.002,tag,4.792,4.792,chaser/whr_r_index_finger_distal,evader/whl_l_pinky_distal,chaser/whr_r_index_finger_distal,evader/whl_l_pinky_distal
+map_352,87101,rules,search,platforms-crawl,-1.5,-0.9,wuji,0.002,tag,2.184,2.184,chaser/whl_l_middle_finger_middle,evader/whr_r_mount,chaser/whl_l_middle_finger_middle,evader/whr_r_mount
+map_352,87101,search,rules,platforms-crawl,-1.5,-0.9,wuji,0.002,evader fell,2.72,,,,,
+map_352,87102,rules,search,platforms-crawl,0.2,1.1,wuji,0.002,tag,18.202,18.202,chaser/whr_r_index_finger_distal,evader/right_hip_roll_link,chaser/whr_r_index_finger_distal,evader/right_hip_roll_link
+map_352,87102,search,rules,platforms-crawl,0.2,1.1,wuji,0.002,tag,15.842,15.536,chaser/torso_link,evader/right_hip_roll_link,chaser/whl_l_wrist,evader/whr_r_pinky_middle
+map_352,87103,rules,search,platforms-crawl,5.1,-5.5,wuji,0.002,chaser out,4.94,,,,,
+map_352,87103,search,rules,platforms-crawl,5.1,-5.5,wuji,0.002,chaser out,4.94,,,,,
+map_353,87100,rules,search,platforms-crawl,3.6,-4.3,wuji,0.002,tag,6.492,6.492,chaser/whl_l_middle_finger_middle,evader/whl_l_pinky_proximal,chaser/whl_l_middle_finger_middle,evader/whl_l_pinky_proximal
+map_353,87100,search,rules,platforms-crawl,3.6,-4.3,wuji,0.002,tag,6.394,6.394,chaser/whr_r_index_finger_distal,evader/whl_l_pinky_distal,chaser/whr_r_index_finger_distal,evader/whl_l_pinky_distal
+map_353,87101,rules,search,platforms-crawl,-2.1,1.0,wuji,0.002,tag,15.4,15.348,chaser/left_wrist_pitch_link,evader/whr_r_mount,chaser/whl_l_pinky_middle,evader/whr_r_index_finger_proximal_abd
+map_353,87101,search,rules,platforms-crawl,-2.1,1.0,wuji,0.002,tag,14.86,14.692,chaser/left_hip_roll_link,evader/whl_l_ring_finger_proximal_abd,chaser/whl_l_thumb_proximal,evader/whl_l_index_finger_proximal
+map_353,87102,rules,search,platforms-crawl,-0.6,-1.6,wuji,0.002,tag,9.24,9.24,chaser/whr_r_wrist,evader/pelvis,chaser/whr_r_wrist,evader/pelvis
+map_353,87102,search,rules,platforms-crawl,-0.6,-1.6,wuji,0.002,tag,18.408,18.366,chaser/left_ankle_roll_link,evader/left_knee_link,chaser/whr_r_index_finger_proximal_abd,evader/right_hip_roll_link
+map_353,87103,rules,search,platforms-crawl,4.8,-1.9,wuji,0.002,chaser fell,11.92,,,,,
+map_353,87103,search,rules,platforms-crawl,4.8,-1.9,wuji,0.002,chaser out,17.5,,,,,
+quad12,87100,rules,search,platforms,-2.1,0.2,stock,0.001,tag,23.076,23.076,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+quad12,87100,search,rules,platforms,-2.1,0.2,stock,0.001,tag,6.856,6.856,chaser/left_wrist_yaw_link,evader/left_hip_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+quad12,87101,rules,search,platforms,-4.4,1.7,stock,0.001,tag,10.477,10.477,chaser/left_wrist_yaw_link,evader/left_hip_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+quad12,87101,search,rules,platforms,-4.4,1.7,stock,0.001,tag,6.813,6.813,chaser/right_wrist_yaw_link,evader/right_hip_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+quad12,87102,rules,search,platforms,-3.4,1.8,stock,0.001,chaser out,18.26,,,,,
+quad12,87102,search,rules,platforms,-3.4,1.8,stock,0.001,tag,6.897,6.897,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+quad12,87103,rules,search,platforms,-0.3,5.0,stock,0.001,tag,10.651,10.651,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+quad12,87103,search,rules,platforms,-0.3,5.0,stock,0.001,tag,22.01,22.01,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+wct2021,87100,rules,search,platforms,-2.2,5.1,stock,0.001,tag,8.822,8.822,chaser/left_wrist_yaw_link,evader/left_elbow_link,chaser/left_wrist_yaw_link,evader/left_elbow_link
+wct2021,87100,search,rules,platforms,-2.2,5.1,stock,0.001,tag,15.723,13.755,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/right_hip_roll_link
+wct2021,87101,rules,search,platforms,-5.2,5.1,stock,0.001,tag,24.171,24.171,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+wct2021,87101,search,rules,platforms,-5.2,5.1,stock,0.001,tag,20.573,20.573,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link
+wct2021,87102,rules,search,platforms,-4.3,4.9,stock,0.001,tag,23.203,23.203,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+wct2021,87102,search,rules,platforms,-4.3,4.9,stock,0.001,tag,12.904,12.768,chaser/torso_link,evader/left_shoulder_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+wct2021,87103,rules,search,platforms,-0.3,2.6,stock,0.001,tag,21.382,21.382,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+wct2021,87103,search,rules,platforms,-0.3,2.6,stock,0.001,tag,12.012,12.012,chaser/right_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/left_wrist_yaw_link
+wct2017,87100,rules,search,platforms,5.0,-3.4,stock,0.001,tag,14.527,14.482,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/right_wrist_yaw_link,evader/pelvis
+wct2017,87100,search,rules,platforms,5.0,-3.4,stock,0.001,tag,19.286,19.266,chaser/torso_link,evader/left_shoulder_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+wct2017,87101,rules,search,platforms,-0.7,-1.5,stock,0.001,tag,11.911,11.911,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+wct2017,87101,search,rules,platforms,-0.7,-1.5,stock,0.001,chaser out,16.86,,,,,
+wct2017,87102,rules,search,platforms,0.8,0.2,stock,0.001,tag,19.883,19.883,chaser/left_wrist_yaw_link,evader/left_hip_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+wct2017,87102,search,rules,platforms,0.8,0.2,stock,0.001,tag,17.925,17.925,chaser/left_wrist_yaw_link,evader/left_hip_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+wct2017,87103,rules,search,platforms,5.5,-4.6,stock,0.001,tag,7.396,7.396,chaser/right_wrist_yaw_link,evader/right_shoulder_yaw_link,chaser/right_wrist_yaw_link,evader/right_shoulder_yaw_link
+wct2017,87103,search,rules,platforms,5.5,-4.6,stock,0.001,tag,21.793,21.793,chaser/left_wrist_yaw_link,evader/left_hip_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+wct2016,87100,rules,search,platforms,5.45,-4.75,stock,0.001,tag,4.24,4.24,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+wct2016,87100,search,rules,platforms,5.45,-4.75,stock,0.001,evaded,30.0,22.05,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,,
+wct2016,87101,rules,search,platforms,-1.65,-0.95,stock,0.001,tag,16.071,16.071,chaser/right_wrist_yaw_link,evader/right_hip_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+wct2016,87101,search,rules,platforms,-1.65,-0.95,stock,0.001,evaded,30.0,,,,,
+wct2016,87102,rules,search,platforms,0.15,-1.05,stock,0.001,tag,13.376,13.376,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+wct2016,87102,search,rules,platforms,0.15,-1.05,stock,0.001,evaded,30.0,,,,,
+wct2016,87103,rules,search,platforms,6.05,1.45,stock,0.001,tag,21.511,21.503,chaser/left_ankle_roll_link,evader/right_ankle_roll_link,chaser/right_wrist_yaw_link,evader/torso_link
+wct2016,87103,search,rules,platforms,6.05,1.45,stock,0.001,evaded,30.0,,,,,
+meetup13,87100,rules,search,platforms,2.83,1.43,stock,0.001,tag,7.601,7.42,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+meetup13,87100,search,rules,platforms,2.83,1.43,stock,0.001,tag,7.111,7.111,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+meetup13,87101,rules,search,platforms,-2.77,4.03,stock,0.001,chaser fell,6.0,,,,,
+meetup13,87101,search,rules,platforms,-2.77,4.03,stock,0.001,evaded,30.0,,,,,
+meetup13,87102,rules,search,platforms,-1.37,4.33,stock,0.001,tag,10.604,10.394,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+meetup13,87102,search,rules,platforms,-1.37,4.33,stock,0.001,evaded,30.0,,,,,
+meetup13,87103,rules,search,platforms,4.83,-1.17,stock,0.001,tag,28.338,28.094,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/torso_link
+meetup13,87103,search,rules,platforms,4.83,-1.17,stock,0.001,evaded,30.0,,,,,
+wct2015,87100,rules,search,platforms,3.5,-1.8,stock,0.001,tag,11.596,11.252,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link
+wct2015,87100,search,rules,platforms,3.5,-1.8,stock,0.001,evaded,30.0,5.605,chaser/left_hip_yaw_link,evader/left_hip_roll_link,,
+wct2015,87101,rules,search,platforms,-7.1,0.5,stock,0.001,evaded,30.0,,,,,
+wct2015,87101,search,rules,platforms,-7.1,0.5,stock,0.001,tag,9.407,9.213,chaser/left_ankle_roll_link,evader/right_knee_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+wct2015,87102,rules,search,platforms,-2.8,2.3,stock,0.001,tag,9.111,9.111,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link
+wct2015,87102,search,rules,platforms,-2.8,2.3,stock,0.001,tag,13.386,13.2,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/left_wrist_yaw_link,evader/pelvis
+wct2015,87103,rules,search,platforms,6.1,-3.1,stock,0.001,tag,6.856,6.856,chaser/right_wrist_yaw_link,evader/right_elbow_link,chaser/right_wrist_yaw_link,evader/right_elbow_link
+wct2015,87103,search,rules,platforms,6.1,-3.1,stock,0.001,tag,14.496,7.697,chaser/right_hip_roll_link,evader/left_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/torso_link
+map_151,87100,rules,search,platforms,4.4,1.6,stock,0.001,chaser out,9.06,,,,,
+map_151,87100,search,rules,platforms,4.4,1.6,stock,0.001,chaser out,10.14,,,,,
+map_151,87101,rules,search,platforms,-2.3,-1.3,stock,0.001,tag,11.614,11.614,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+map_151,87101,search,rules,platforms,-2.3,-1.3,stock,0.001,evader fell,4.78,,,,,
+map_151,87102,rules,search,platforms,-0.8,1.3,stock,0.001,evader out,16.54,,,,,
+map_151,87102,search,rules,platforms,-0.8,1.3,stock,0.001,tag,18.371,18.371,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_151,87103,rules,search,platforms,5.2,-1.6,stock,0.001,evader fell,15.18,,,,,
+map_151,87103,search,rules,platforms,5.2,-1.6,stock,0.001,evader fell,23.7,,,,,
+map_152,87100,rules,search,platforms,4.4,1.0,stock,0.001,tag,10.569,10.531,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_152,87100,search,rules,platforms,4.4,1.0,stock,0.001,tag,5.641,5.641,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_152,87101,rules,search,platforms,-2.4,-0.7,stock,0.001,tag,4.094,4.094,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_152,87101,search,rules,platforms,-2.4,-0.7,stock,0.001,tag,4.099,4.099,chaser/left_wrist_yaw_link,evader/right_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/right_wrist_yaw_link
+map_152,87102,rules,search,platforms,0.6,1.4,stock,0.001,evaded,30.0,,,,,
+map_152,87102,search,rules,platforms,0.6,1.4,stock,0.001,evader fell,7.3,,,,,
+map_152,87103,rules,search,platforms,5.1,5.2,stock,0.001,tag,18.663,18.486,chaser/right_ankle_roll_link,evader/right_knee_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_152,87103,search,rules,platforms,5.1,5.2,stock,0.001,tag,21.614,21.614,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link
+map_153,87100,rules,search,platforms,3.7,4.9,stock,0.001,evaded,30.0,,,,,
+map_153,87100,search,rules,platforms,3.7,4.9,stock,0.001,chaser fell,28.22,,,,,
+map_153,87101,rules,search,platforms,-1.8,0.7,stock,0.001,tag,10.523,10.523,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+map_153,87101,search,rules,platforms,-1.8,0.7,stock,0.001,tag,23.741,16.826,chaser/right_wrist_pitch_link,evader/torso_link,chaser/right_wrist_yaw_link,evader/right_elbow_link
+map_153,87102,rules,search,platforms,-0.8,2.2,stock,0.001,tag,4.225,4.175,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_elbow_link
+map_153,87102,search,rules,platforms,-0.8,2.2,stock,0.001,chaser fell,11.58,11.392,chaser/torso_link,evader/right_hip_yaw_link,,
+map_153,87103,rules,search,platforms,5.2,-1.6,stock,0.001,tag,11.71,11.515,chaser/torso_link,evader/torso_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_153,87103,search,rules,platforms,5.2,-1.6,stock,0.001,evaded,30.0,,,,,
+map_154,87100,rules,search,platforms,4.4,1.6,stock,0.001,tag,20.409,20.409,chaser/left_wrist_yaw_link,evader/right_hip_roll_link,chaser/left_wrist_yaw_link,evader/right_hip_roll_link
+map_154,87100,search,rules,platforms,4.4,1.6,stock,0.001,tag,11.674,11.607,chaser/right_hip_yaw_link,evader/right_knee_link,chaser/left_wrist_yaw_link,evader/left_elbow_link
+map_154,87101,rules,search,platforms,-1.9,-1.7,stock,0.001,tag,5.564,5.564,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_154,87101,search,rules,platforms,-1.9,-1.7,stock,0.001,evader fell,4.28,,,,,
+map_154,87102,rules,search,platforms,-0.9,0.7,stock,0.001,chaser fell,9.14,,,,,
+map_154,87102,search,rules,platforms,-0.9,0.7,stock,0.001,tag,11.992,11.803,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+map_154,87103,rules,search,platforms,5.1,2.1,stock,0.001,evader fell,12.98,,,,,
+map_154,87103,search,rules,platforms,5.1,2.1,stock,0.001,tag,14.168,13.994,chaser/right_hip_yaw_link,evader/left_hip_yaw_link,chaser/right_wrist_yaw_link,evader/left_hip_roll_link
+map_155,87100,rules,search,platforms,4.6,1.9,stock,0.001,chaser out,12.24,,,,,
+map_155,87100,search,rules,platforms,4.6,1.9,stock,0.001,chaser out,12.26,,,,,
+map_155,87101,rules,search,platforms,-3.9,1.6,stock,0.001,tag,10.681,10.681,chaser/left_wrist_yaw_link,evader/pelvis,chaser/left_wrist_yaw_link,evader/pelvis
+map_155,87101,search,rules,platforms,-3.9,1.6,stock,0.001,evader fell,11.62,,,,,
+map_155,87102,rules,search,platforms,0.7,5.1,stock,0.001,tag,22.846,22.845,chaser/left_wrist_pitch_link,evader/left_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_155,87102,search,rules,platforms,0.7,5.1,stock,0.001,tag,18.713,18.348,chaser/torso_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_155,87103,rules,search,platforms,5.2,2.4,stock,0.001,evader fell,27.26,,,,,
+map_155,87103,search,rules,platforms,5.2,2.4,stock,0.001,tag,23.744,23.443,chaser/left_knee_link,evader/left_knee_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_156,87100,rules,search,platforms,4.3,2.4,stock,0.001,chaser fell,24.4,,,,,
+map_156,87100,search,rules,platforms,4.3,2.4,stock,0.001,tag,21.849,21.655,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_156,87101,rules,search,platforms,-1.9,4.1,stock,0.001,tag,17.957,17.948,chaser/left_hip_yaw_link,evader/right_hip_yaw_link,chaser/right_wrist_yaw_link,evader/torso_link
+map_156,87101,search,rules,platforms,-1.9,4.1,stock,0.001,evader out,22.6,,,,,
+map_156,87102,rules,search,platforms,-0.8,0.6,stock,0.001,evaded,30.0,,,,,
+map_156,87102,search,rules,platforms,-0.8,0.6,stock,0.001,evaded,30.0,,,,,
+map_156,87103,rules,search,platforms,5.1,3.9,stock,0.001,chaser fell,13.66,,,,,
+map_156,87103,search,rules,platforms,5.1,3.9,stock,0.001,chaser fell,13.66,,,,,
+map_241,87100,rules,search,platforms-crawl,3.0,2.3,stock,0.001,tag,13.873,13.838,chaser/right_ankle_roll_link,evader/left_knee_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_241,87100,search,rules,platforms-crawl,3.0,2.3,stock,0.001,tag,14.688,13.94,chaser/right_ankle_roll_link,evader/left_knee_link,chaser/left_wrist_yaw_link,evader/right_hip_yaw_link
+map_241,87101,rules,search,platforms-crawl,-2.6,-2.5,stock,0.001,tag,7.356,7.356,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_241,87101,search,rules,platforms-crawl,-2.6,-2.5,stock,0.001,tag,8.332,8.332,chaser/left_wrist_yaw_link,evader/left_hip_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_241,87102,rules,search,platforms-crawl,-1.7,-1.8,stock,0.001,tag,8.079,8.079,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+map_241,87102,search,rules,platforms-crawl,-1.7,-1.8,stock,0.001,tag,7.562,7.302,chaser/right_ankle_roll_link,evader/right_knee_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+map_241,87103,rules,search,platforms-crawl,4.3,1.7,stock,0.001,tag,14.85,14.586,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_241,87103,search,rules,platforms-crawl,4.3,1.7,stock,0.001,tag,15.223,15.031,chaser/right_ankle_roll_link,evader/left_knee_link,chaser/left_wrist_yaw_link,evader/right_wrist_pitch_link
+map_242,87100,rules,search,platforms-crawl,2.6,-1.8,stock,0.001,tag,2.432,2.402,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_242,87100,search,rules,platforms-crawl,2.6,-1.8,stock,0.001,evader out,10.46,,,,,
+map_242,87101,rules,search,platforms-crawl,-2.1,3.9,stock,0.001,chaser out,14.6,,,,,
+map_242,87101,search,rules,platforms-crawl,-2.1,3.9,stock,0.001,chaser out,14.6,,,,,
+map_242,87102,rules,search,platforms-crawl,-0.7,-2.2,stock,0.001,tag,8.846,8.846,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+map_242,87102,search,rules,platforms-crawl,-0.7,-2.2,stock,0.001,tag,11.391,11.391,chaser/right_wrist_yaw_link,evader/right_hip_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_242,87103,rules,search,platforms-crawl,4.0,4.7,stock,0.001,evaded,30.0,,,,,
+map_242,87103,search,rules,platforms-crawl,4.0,4.7,stock,0.001,evaded,30.0,,,,,
+map_243,87100,rules,search,platforms-crawl,2.9,-1.3,stock,0.001,tag,14.169,2.24,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_243,87100,search,rules,platforms-crawl,2.9,-1.3,stock,0.001,tag,8.525,8.525,chaser/left_wrist_yaw_link,evader/pelvis,chaser/left_wrist_yaw_link,evader/pelvis
+map_243,87101,rules,search,platforms-crawl,-2.4,-3.8,stock,0.001,tag,7.251,7.251,chaser/left_wrist_yaw_link,evader/left_shoulder_yaw_link,chaser/left_wrist_yaw_link,evader/left_shoulder_yaw_link
+map_243,87101,search,rules,platforms-crawl,-2.4,-3.8,stock,0.001,tag,7.186,7.186,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_243,87102,rules,search,platforms-crawl,-1.5,-1.3,stock,0.001,tag,8.369,8.367,chaser/right_hip_roll_link,evader/right_hip_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_243,87102,search,rules,platforms-crawl,-1.5,-1.3,stock,0.001,tag,8.154,8.148,chaser/torso_link,evader/torso_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_243,87103,rules,search,platforms-crawl,4.5,0.9,stock,0.001,tag,22.949,22.949,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_243,87103,search,rules,platforms-crawl,4.5,0.9,stock,0.001,tag,20.894,20.859,chaser/right_hip_roll_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/pelvis
+map_351,87100,rules,search,platforms-crawl,1.4,-1.6,stock,0.001,evaded,30.0,7.667,chaser/torso_link,evader/right_wrist_yaw_link,,
+map_351,87100,search,rules,platforms-crawl,1.4,-1.6,stock,0.001,tag,18.96,18.96,chaser/left_wrist_yaw_link,evader/right_hip_roll_link,chaser/left_wrist_yaw_link,evader/right_hip_roll_link
+map_351,87101,rules,search,platforms-crawl,-2.5,-2.1,stock,0.001,chaser fell,4.86,,,,,
+map_351,87101,search,rules,platforms-crawl,-2.5,-2.1,stock,0.001,evaded,30.0,,,,,
+map_351,87102,rules,search,platforms-crawl,-1.8,-5.1,stock,0.001,evader out,16.1,15.389,chaser/pelvis,evader/right_wrist_yaw_link,,
+map_351,87102,search,rules,platforms-crawl,-1.8,-5.1,stock,0.001,evader out,11.6,,,,,
+map_351,87103,rules,search,platforms-crawl,4.7,-4.9,stock,0.001,chaser fell,9.3,,,,,
+map_351,87103,search,rules,platforms-crawl,4.7,-4.9,stock,0.001,evader fell,5.02,,,,,
+map_352,87100,rules,search,platforms-crawl,4.3,-5.3,stock,0.001,tag,5.809,5.809,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_352,87100,search,rules,platforms-crawl,4.3,-5.3,stock,0.001,tag,5.932,5.932,chaser/right_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/right_wrist_yaw_link,evader/left_wrist_pitch_link
+map_352,87101,rules,search,platforms-crawl,-1.5,-0.9,stock,0.001,tag,2.244,2.161,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/right_wrist_yaw_link,evader/left_shoulder_yaw_link
+map_352,87101,search,rules,platforms-crawl,-1.5,-0.9,stock,0.001,tag,8.835,8.632,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/right_wrist_yaw_link,evader/left_hip_roll_link
+map_352,87102,rules,search,platforms-crawl,0.2,1.1,stock,0.001,tag,19.834,19.79,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/left_wrist_yaw_link,evader/right_hip_roll_link
+map_352,87102,search,rules,platforms-crawl,0.2,1.1,stock,0.001,evader fell,13.82,,,,,
+map_352,87103,rules,search,platforms-crawl,5.1,-5.5,stock,0.001,tag,15.115,15.115,chaser/left_wrist_yaw_link,evader/torso_link,chaser/left_wrist_yaw_link,evader/torso_link
+map_352,87103,search,rules,platforms-crawl,5.1,-5.5,stock,0.001,tag,6.283,6.283,chaser/right_wrist_yaw_link,evader/left_hip_roll_link,chaser/right_wrist_yaw_link,evader/left_hip_roll_link
+map_353,87100,rules,search,platforms-crawl,3.6,-4.3,stock,0.001,tag,8.735,8.642,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/right_wrist_yaw_link,evader/pelvis
+map_353,87100,search,rules,platforms-crawl,3.6,-4.3,stock,0.001,tag,6.945,6.945,chaser/left_wrist_yaw_link,evader/right_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/right_wrist_pitch_link
+map_353,87101,rules,search,platforms-crawl,-2.1,1.0,stock,0.001,tag,15.533,15.472,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/left_wrist_yaw_link,evader/pelvis
+map_353,87101,search,rules,platforms-crawl,-2.1,1.0,stock,0.001,tag,18.363,18.363,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+map_353,87102,rules,search,platforms-crawl,-0.6,-1.6,stock,0.001,chaser fell,11.8,,,,,
+map_353,87102,search,rules,platforms-crawl,-0.6,-1.6,stock,0.001,tag,22.158,22.158,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+map_353,87103,rules,search,platforms-crawl,4.8,-1.9,stock,0.001,evaded,30.0,,,,,
+map_353,87103,search,rules,platforms-crawl,4.8,-1.9,stock,0.001,evaded,30.0,,,,,
+quad12,87100,rules,search,platforms,-2.1,0.2,wuji,0.001,tag,27.527,27.527,chaser/whr_r_middle_finger_proximal,evader/left_hip_roll_link,chaser/whr_r_middle_finger_proximal,evader/left_hip_roll_link
+quad12,87100,search,rules,platforms,-2.1,0.2,wuji,0.001,tag,6.828,6.828,chaser/whr_r_index_finger_middle,evader/right_hip_roll_link,chaser/whr_r_index_finger_middle,evader/right_hip_roll_link
+quad12,87101,rules,search,platforms,-4.4,1.7,wuji,0.001,tag,17.905,17.747,chaser/whr_r_mount,evader/pelvis,chaser/whr_r_ring_finger_proximal,evader/left_hip_roll_link
+quad12,87101,search,rules,platforms,-4.4,1.7,wuji,0.001,tag,6.884,6.884,chaser/whr_r_index_finger_proximal_abd,evader/whr_r_ring_finger_proximal,chaser/whr_r_index_finger_proximal_abd,evader/whr_r_ring_finger_proximal
+quad12,87102,rules,search,platforms,-3.4,1.8,wuji,0.001,tag,21.87,21.803,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/whl_l_ring_finger_distal,evader/pelvis
+quad12,87102,search,rules,platforms,-3.4,1.8,wuji,0.001,tag,6.76,6.76,chaser/whr_r_middle_finger_middle,evader/right_hip_roll_link,chaser/whr_r_middle_finger_middle,evader/right_hip_roll_link
+quad12,87103,rules,search,platforms,-0.3,5.0,wuji,0.001,tag,10.555,10.555,chaser/whl_l_pinky_middle,evader/pelvis,chaser/whl_l_pinky_middle,evader/pelvis
+quad12,87103,search,rules,platforms,-0.3,5.0,wuji,0.001,tag,16.911,16.787,chaser/right_hip_yaw_link,evader/whr_r_middle_finger_proximal,chaser/whr_r_wrist,evader/right_hip_roll_link
+wct2021,87100,rules,search,platforms,-2.2,5.1,wuji,0.001,tag,12.148,8.875,chaser/left_ankle_roll_link,evader/left_knee_link,chaser/whl_l_index_finger_distal,evader/pelvis
+wct2021,87100,search,rules,platforms,-2.2,5.1,wuji,0.001,tag,15.367,15.231,chaser/torso_link,evader/right_shoulder_yaw_link,chaser/whr_r_thumb_proximal_abd,evader/whr_r_wrist
+wct2021,87101,rules,search,platforms,-5.2,5.1,wuji,0.001,tag,8.971,8.961,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/whl_l_ring_finger_distal,evader/pelvis
+wct2021,87101,search,rules,platforms,-5.2,5.1,wuji,0.001,tag,20.756,20.702,chaser/left_ankle_roll_link,evader/right_ankle_roll_link,chaser/whr_r_index_finger_middle,evader/right_hip_roll_link
+wct2021,87102,rules,search,platforms,-4.3,4.9,wuji,0.001,tag,22.08,22.08,chaser/whr_r_ring_finger_middle,evader/left_hip_roll_link,chaser/whr_r_ring_finger_middle,evader/left_hip_roll_link
+wct2021,87102,search,rules,platforms,-4.3,4.9,wuji,0.001,tag,13.262,13.204,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/whr_r_thumb_distal,evader/whr_r_pinky_distal
+wct2021,87103,rules,search,platforms,-0.3,2.6,wuji,0.001,tag,22.606,22.606,chaser/whr_r_pinky_proximal_abd,evader/whl_l_pinky_proximal,chaser/whr_r_pinky_proximal_abd,evader/whl_l_pinky_proximal
+wct2021,87103,search,rules,platforms,-0.3,2.6,wuji,0.001,tag,12.784,12.772,chaser/right_hip_yaw_link,evader/left_hip_yaw_link,chaser/whr_r_index_finger_middle,evader/left_hip_yaw_link
+wct2017,87100,rules,search,platforms,5.0,-3.4,wuji,0.001,tag,16.666,16.666,chaser/whl_l_index_finger_middle,evader/pelvis,chaser/whl_l_index_finger_middle,evader/pelvis
+wct2017,87100,search,rules,platforms,5.0,-3.4,wuji,0.001,tag,7.139,7.139,chaser/whr_r_middle_finger_middle,evader/left_hip_roll_link,chaser/whr_r_middle_finger_middle,evader/left_hip_roll_link
+wct2017,87101,rules,search,platforms,-0.7,-1.5,wuji,0.001,tag,21.333,21.333,chaser/whr_r_index_finger_middle,evader/right_hip_roll_link,chaser/whr_r_index_finger_middle,evader/right_hip_roll_link
+wct2017,87101,search,rules,platforms,-0.7,-1.5,wuji,0.001,tag,18.683,18.683,chaser/whl_l_index_finger_proximal,evader/left_hip_roll_link,chaser/whl_l_index_finger_proximal,evader/left_hip_roll_link
+wct2017,87102,rules,search,platforms,0.8,0.2,wuji,0.001,tag,11.119,11.119,chaser/whl_l_index_finger_proximal_abd,evader/whl_l_index_finger_proximal_abd,chaser/whl_l_index_finger_proximal_abd,evader/whl_l_index_finger_proximal_abd
+wct2017,87102,search,rules,platforms,0.8,0.2,wuji,0.001,tag,18.665,18.665,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link
+wct2017,87103,rules,search,platforms,5.5,-4.6,wuji,0.001,tag,4.077,4.077,chaser/whl_l_index_finger_proximal_abd,evader/whl_l_middle_finger_proximal,chaser/whl_l_index_finger_proximal_abd,evader/whl_l_middle_finger_proximal
+wct2017,87103,search,rules,platforms,5.5,-4.6,wuji,0.001,tag,18.859,18.859,chaser/whl_l_middle_finger_middle,evader/right_hip_roll_link,chaser/whl_l_middle_finger_middle,evader/right_hip_roll_link
+wct2016,87100,rules,search,platforms,5.45,-4.75,wuji,0.001,tag,4.391,4.385,chaser/left_hip_roll_link,evader/whl_l_ring_finger_proximal,chaser/whl_l_index_finger_distal,evader/left_hip_yaw_link
+wct2016,87100,search,rules,platforms,5.45,-4.75,wuji,0.001,evader out,14.0,,,,,
+wct2016,87101,rules,search,platforms,-1.65,-0.95,wuji,0.001,tag,15.359,15.359,chaser/whl_l_index_finger_distal,evader/whl_l_wrist,chaser/whl_l_index_finger_distal,evader/whl_l_wrist
+wct2016,87101,search,rules,platforms,-1.65,-0.95,wuji,0.001,evaded,30.0,,,,,
+wct2016,87102,rules,search,platforms,0.15,-1.05,wuji,0.001,tag,13.921,13.921,chaser/whr_r_middle_finger_distal,evader/left_hip_roll_link,chaser/whr_r_middle_finger_distal,evader/left_hip_roll_link
+wct2016,87102,search,rules,platforms,0.15,-1.05,wuji,0.001,evaded,30.0,,,,,
+wct2016,87103,rules,search,platforms,6.05,1.45,wuji,0.001,tag,25.737,25.737,chaser/whr_r_ring_finger_middle,evader/whr_r_pinky_proximal,chaser/whr_r_ring_finger_middle,evader/whr_r_pinky_proximal
+wct2016,87103,search,rules,platforms,6.05,1.45,wuji,0.001,evaded,30.0,,,,,
+meetup13,87100,rules,search,platforms,2.83,1.43,wuji,0.001,tag,22.671,5.846,chaser/left_knee_link,evader/right_ankle_roll_link,chaser/whl_l_pinky_proximal,evader/pelvis
+meetup13,87100,search,rules,platforms,2.83,1.43,wuji,0.001,tag,8.944,8.944,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link
+meetup13,87101,rules,search,platforms,-2.77,4.03,wuji,0.001,tag,9.168,9.168,chaser/whr_r_pinky_proximal,evader/pelvis,chaser/whr_r_pinky_proximal,evader/pelvis
+meetup13,87101,search,rules,platforms,-2.77,4.03,wuji,0.001,evaded,30.0,,,,,
+meetup13,87102,rules,search,platforms,-1.37,4.33,wuji,0.001,tag,15.99,15.99,chaser/whl_l_thumb_distal,evader/whl_l_wrist,chaser/whl_l_thumb_distal,evader/whl_l_wrist
+meetup13,87102,search,rules,platforms,-1.37,4.33,wuji,0.001,evaded,30.0,,,,,
+meetup13,87103,rules,search,platforms,4.83,-1.17,wuji,0.001,tag,15.952,15.952,chaser/whl_l_middle_finger_proximal,evader/pelvis,chaser/whl_l_middle_finger_proximal,evader/pelvis
+meetup13,87103,search,rules,platforms,4.83,-1.17,wuji,0.001,evaded,30.0,,,,,
+wct2015,87100,rules,search,platforms,3.5,-1.8,wuji,0.001,tag,13.869,13.869,chaser/whl_l_index_finger_distal,evader/torso_link,chaser/whl_l_index_finger_distal,evader/torso_link
+wct2015,87100,search,rules,platforms,3.5,-1.8,wuji,0.001,tag,20.996,20.629,chaser/whl_l_mount,evader/pelvis,chaser/whl_l_pinky_proximal,evader/right_hip_yaw_link
+wct2015,87101,rules,search,platforms,-7.1,0.5,wuji,0.001,tag,7.336,7.336,chaser/whl_l_middle_finger_proximal_abd,evader/left_hip_roll_link,chaser/whl_l_middle_finger_proximal_abd,evader/left_hip_roll_link
+wct2015,87101,search,rules,platforms,-7.1,0.5,wuji,0.001,tag,15.059,15.048,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/whl_l_pinky_proximal_abd,evader/whl_l_wrist
+wct2015,87102,rules,search,platforms,-2.8,2.3,wuji,0.001,tag,9.584,9.584,chaser/whl_l_index_finger_middle,evader/whr_r_pinky_distal,chaser/whl_l_index_finger_middle,evader/whr_r_pinky_distal
+wct2015,87102,search,rules,platforms,-2.8,2.3,wuji,0.001,evaded,30.0,,,,,
+wct2015,87103,rules,search,platforms,6.1,-3.1,wuji,0.001,tag,11.534,11.471,chaser/left_ankle_roll_link,evader/right_ankle_roll_link,chaser/whr_r_index_finger_proximal_abd,evader/whr_r_pinky_middle
+wct2015,87103,search,rules,platforms,6.1,-3.1,wuji,0.001,tag,8.658,8.413,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/whl_l_wrist,evader/whl_l_pinky_proximal
+map_151,87100,rules,search,platforms,4.4,1.6,wuji,0.001,chaser fell,3.26,,,,,
+map_151,87100,search,rules,platforms,4.4,1.6,wuji,0.001,chaser fell,3.26,,,,,
+map_151,87101,rules,search,platforms,-2.3,-1.3,wuji,0.001,evader fell,3.5,,,,,
+map_151,87101,search,rules,platforms,-2.3,-1.3,wuji,0.001,tag,15.627,15.627,chaser/whl_l_ring_finger_distal,evader/whr_r_mount,chaser/whl_l_ring_finger_distal,evader/whr_r_mount
+map_151,87102,rules,search,platforms,-0.8,1.3,wuji,0.001,chaser fell,17.52,,,,,
+map_151,87102,search,rules,platforms,-0.8,1.3,wuji,0.001,chaser out,14.86,,,,,
+map_151,87103,rules,search,platforms,5.2,-1.6,wuji,0.001,chaser fell,3.06,,,,,
+map_151,87103,search,rules,platforms,5.2,-1.6,wuji,0.001,chaser fell,3.2,,,,,
+map_152,87100,rules,search,platforms,4.4,1.0,wuji,0.001,chaser fell,10.32,,,,,
+map_152,87100,search,rules,platforms,4.4,1.0,wuji,0.001,tag,13.085,13.085,chaser/whl_l_wrist,evader/right_hip_yaw_link,chaser/whl_l_wrist,evader/right_hip_yaw_link
+map_152,87101,rules,search,platforms,-2.4,-0.7,wuji,0.001,tag,27.838,4.486,chaser/whl_l_mount,evader/left_hip_roll_link,chaser/whl_l_middle_finger_proximal,evader/left_hip_roll_link
+map_152,87101,search,rules,platforms,-2.4,-0.7,wuji,0.001,tag,4.353,4.183,chaser/left_shoulder_yaw_link,evader/torso_link,chaser/whl_l_wrist,evader/left_wrist_pitch_link
+map_152,87102,rules,search,platforms,0.6,1.4,wuji,0.001,chaser fell,4.28,,,,,
+map_152,87102,search,rules,platforms,0.6,1.4,wuji,0.001,chaser fell,4.3,,,,,
+map_152,87103,rules,search,platforms,5.1,5.2,wuji,0.001,chaser fell,9.66,,,,,
+map_152,87103,search,rules,platforms,5.1,5.2,wuji,0.001,evaded,30.0,,,,,
+map_153,87100,rules,search,platforms,3.7,4.9,wuji,0.001,chaser fell,6.08,,,,,
+map_153,87100,search,rules,platforms,3.7,4.9,wuji,0.001,evader fell,17.64,,,,,
+map_153,87101,rules,search,platforms,-1.8,0.7,wuji,0.001,tag,15.888,7.581,chaser/right_ankle_roll_link,evader/right_knee_link,chaser/whl_l_middle_finger_middle,evader/left_hip_yaw_link
+map_153,87101,search,rules,platforms,-1.8,0.7,wuji,0.001,tag,17.016,17.016,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link
+map_153,87102,rules,search,platforms,-0.8,2.2,wuji,0.001,tag,4.221,4.208,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/whl_l_wrist,evader/left_hip_roll_link
+map_153,87102,search,rules,platforms,-0.8,2.2,wuji,0.001,tag,20.111,20.029,chaser/left_knee_link,evader/right_ankle_roll_link,chaser/whr_r_index_finger_proximal_abd,evader/right_hip_roll_link
+map_153,87103,rules,search,platforms,5.2,-1.6,wuji,0.001,tag,24.921,22.232,chaser/left_hip_yaw_link,evader/whr_r_ring_finger_middle,chaser/whl_l_thumb_middle,evader/whl_l_index_finger_middle
+map_153,87103,search,rules,platforms,5.2,-1.6,wuji,0.001,evaded,30.0,17.898,chaser/right_knee_link,evader/right_ankle_roll_link,,
+map_154,87100,rules,search,platforms,4.4,1.6,wuji,0.001,chaser fell,13.72,,,,,
+map_154,87100,search,rules,platforms,4.4,1.6,wuji,0.001,chaser fell,11.28,,,,,
+map_154,87101,rules,search,platforms,-1.9,-1.7,wuji,0.001,evader out,4.62,,,,,
+map_154,87101,search,rules,platforms,-1.9,-1.7,wuji,0.001,chaser fell,11.8,,,,,
+map_154,87102,rules,search,platforms,-0.9,0.7,wuji,0.001,chaser out,12.62,,,,,
+map_154,87102,search,rules,platforms,-0.9,0.7,wuji,0.001,chaser fell,4.98,,,,,
+map_154,87103,rules,search,platforms,5.1,2.1,wuji,0.001,evader out,21.68,20.779,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,,
+map_154,87103,search,rules,platforms,5.1,2.1,wuji,0.001,evaded,30.0,,,,,
+map_155,87100,rules,search,platforms,4.6,1.9,wuji,0.001,tag,17.432,17.432,chaser/whr_r_index_finger_distal,evader/left_hip_roll_link,chaser/whr_r_index_finger_distal,evader/left_hip_roll_link
+map_155,87100,search,rules,platforms,4.6,1.9,wuji,0.001,tag,16.86,16.86,chaser/whr_r_middle_finger_proximal_abd,evader/whl_l_ring_finger_proximal_abd,chaser/whr_r_middle_finger_proximal_abd,evader/whl_l_ring_finger_proximal_abd
+map_155,87101,rules,search,platforms,-3.9,1.6,wuji,0.001,chaser fell,6.36,,,,,
+map_155,87101,search,rules,platforms,-3.9,1.6,wuji,0.001,chaser fell,6.36,,,,,
+map_155,87102,rules,search,platforms,0.7,5.1,wuji,0.001,evaded,30.0,,,,,
+map_155,87102,search,rules,platforms,0.7,5.1,wuji,0.001,evaded,30.0,,,,,
+map_155,87103,rules,search,platforms,5.2,2.4,wuji,0.001,evader fell,18.94,,,,,
+map_155,87103,search,rules,platforms,5.2,2.4,wuji,0.001,tag,16.97,16.627,chaser/left_hip_yaw_link,evader/whl_l_middle_finger_proximal,chaser/whl_l_thumb_distal,evader/left_hip_roll_link
+map_156,87100,rules,search,platforms,4.3,2.4,wuji,0.001,evader fell,29.9,21.739,chaser/right_shoulder_yaw_link,evader/right_hip_roll_link,,
+map_156,87100,search,rules,platforms,4.3,2.4,wuji,0.001,chaser fell,18.0,,,,,
+map_156,87101,rules,search,platforms,-1.9,4.1,wuji,0.001,evader out,12.16,,,,,
+map_156,87101,search,rules,platforms,-1.9,4.1,wuji,0.001,tag,19.618,19.618,chaser/whl_l_wrist,evader/right_wrist_pitch_link,chaser/whl_l_wrist,evader/right_wrist_pitch_link
+map_156,87102,rules,search,platforms,-0.8,0.6,wuji,0.001,evaded,30.0,,,,,
+map_156,87102,search,rules,platforms,-0.8,0.6,wuji,0.001,tag,18.526,18.301,chaser/whr_r_mount,evader/left_wrist_pitch_link,chaser/whr_r_wrist,evader/whl_l_wrist
+map_156,87103,rules,search,platforms,5.1,3.9,wuji,0.001,evader fell,25.66,,,,,
+map_156,87103,search,rules,platforms,5.1,3.9,wuji,0.001,chaser fell,22.58,,,,,
+map_241,87100,rules,search,platforms-crawl,3.0,2.3,wuji,0.001,tag,15.486,14.201,chaser/torso_link,evader/left_shoulder_yaw_link,chaser/whr_r_index_finger_middle,evader/whr_r_pinky_distal
+map_241,87100,search,rules,platforms-crawl,3.0,2.3,wuji,0.001,tag,15.247,14.379,chaser/left_hip_yaw_link,evader/whl_l_index_finger_distal,chaser/whl_l_middle_finger_middle,evader/right_hip_yaw_link
+map_241,87101,rules,search,platforms-crawl,-2.6,-2.5,wuji,0.001,evaded,30.0,6.825,chaser/right_knee_link,evader/left_knee_link,,
+map_241,87101,search,rules,platforms-crawl,-2.6,-2.5,wuji,0.001,tag,7.972,7.972,chaser/whl_l_wrist,evader/pelvis,chaser/whl_l_wrist,evader/pelvis
+map_241,87102,rules,search,platforms-crawl,-1.7,-1.8,wuji,0.001,tag,7.878,7.847,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/whl_l_middle_finger_proximal,evader/left_hip_roll_link
+map_241,87102,search,rules,platforms-crawl,-1.7,-1.8,wuji,0.001,tag,7.322,7.322,chaser/whr_r_ring_finger_distal,evader/whl_l_wrist,chaser/whr_r_ring_finger_distal,evader/whl_l_wrist
+map_241,87103,rules,search,platforms-crawl,4.3,1.7,wuji,0.001,tag,15.332,15.239,chaser/right_hip_yaw_link,evader/left_hip_yaw_link,chaser/whr_r_index_finger_distal,evader/left_hip_roll_link
+map_241,87103,search,rules,platforms-crawl,4.3,1.7,wuji,0.001,evaded,30.0,25.647,chaser/right_knee_link,evader/left_ankle_roll_link,,
+map_242,87100,rules,search,platforms-crawl,2.6,-1.8,wuji,0.001,tag,2.364,2.3,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/whr_r_thumb_distal,evader/left_hip_roll_link
+map_242,87100,search,rules,platforms-crawl,2.6,-1.8,wuji,0.001,tag,16.95,11.82,chaser/right_knee_link,evader/left_knee_link,chaser/whr_r_thumb_distal,evader/whr_r_index_finger_proximal_abd
+map_242,87101,rules,search,platforms-crawl,-2.1,3.9,wuji,0.001,evaded,30.0,,,,,
+map_242,87101,search,rules,platforms-crawl,-2.1,3.9,wuji,0.001,tag,24.642,24.642,chaser/whl_l_middle_finger_proximal_abd,evader/left_hip_roll_link,chaser/whl_l_middle_finger_proximal_abd,evader/left_hip_roll_link
+map_242,87102,rules,search,platforms-crawl,-0.7,-2.2,wuji,0.001,tag,7.577,7.577,chaser/whl_l_ring_finger_middle,evader/right_hip_roll_link,chaser/whl_l_ring_finger_middle,evader/right_hip_roll_link
+map_242,87102,search,rules,platforms-crawl,-0.7,-2.2,wuji,0.001,tag,16.45,9.662,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/whl_l_index_finger_distal,evader/left_hip_roll_link
+map_242,87103,rules,search,platforms-crawl,4.0,4.7,wuji,0.001,tag,25.049,25.049,chaser/whr_r_ring_finger_middle,evader/left_hip_roll_link,chaser/whr_r_ring_finger_middle,evader/left_hip_roll_link
+map_242,87103,search,rules,platforms-crawl,4.0,4.7,wuji,0.001,chaser out,17.7,,,,,
+map_243,87100,rules,search,platforms-crawl,2.9,-1.3,wuji,0.001,tag,13.977,13.977,chaser/whl_l_ring_finger_proximal,evader/left_hip_roll_link,chaser/whl_l_ring_finger_proximal,evader/left_hip_roll_link
+map_243,87100,search,rules,platforms-crawl,2.9,-1.3,wuji,0.001,tag,8.741,8.741,chaser/whr_r_index_finger_proximal_abd,evader/whr_r_pinky_distal,chaser/whr_r_index_finger_proximal_abd,evader/whr_r_pinky_distal
+map_243,87101,rules,search,platforms-crawl,-2.4,-3.8,wuji,0.001,tag,13.621,13.621,chaser/whr_r_index_finger_middle,evader/whr_r_pinky_proximal,chaser/whr_r_index_finger_middle,evader/whr_r_pinky_proximal
+map_243,87101,search,rules,platforms-crawl,-2.4,-3.8,wuji,0.001,tag,7.027,7.027,chaser/whr_r_ring_finger_middle,evader/right_hip_roll_link,chaser/whr_r_ring_finger_middle,evader/right_hip_roll_link
+map_243,87102,rules,search,platforms-crawl,-1.5,-1.3,wuji,0.001,tag,9.511,9.43,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/whr_r_wrist,evader/right_hip_roll_link
+map_243,87102,search,rules,platforms-crawl,-1.5,-1.3,wuji,0.001,tag,7.788,7.788,chaser/whl_l_wrist,evader/left_hip_roll_link,chaser/whl_l_wrist,evader/left_hip_roll_link
+map_243,87103,rules,search,platforms-crawl,4.5,0.9,wuji,0.001,tag,20.802,20.802,chaser/whl_l_thumb_distal,evader/whl_l_ring_finger_middle,chaser/whl_l_thumb_distal,evader/whl_l_ring_finger_middle
+map_243,87103,search,rules,platforms-crawl,4.5,0.9,wuji,0.001,chaser out,21.62,,,,,
+map_351,87100,rules,search,platforms-crawl,1.4,-1.6,wuji,0.001,chaser fell,6.42,,,,,
+map_351,87100,search,rules,platforms-crawl,1.4,-1.6,wuji,0.001,chaser fell,6.36,,,,,
+map_351,87101,rules,search,platforms-crawl,-2.5,-2.1,wuji,0.001,evaded,30.0,,,,,
+map_351,87101,search,rules,platforms-crawl,-2.5,-2.1,wuji,0.001,tag,13.905,13.905,chaser/whr_r_middle_finger_middle,evader/whr_r_middle_finger_middle,chaser/whr_r_middle_finger_middle,evader/whr_r_middle_finger_middle
+map_351,87102,rules,search,platforms-crawl,-1.8,-5.1,wuji,0.001,tag,15.768,15.641,chaser/left_hip_yaw_link,evader/whl_l_pinky_distal,chaser/whl_l_thumb_proximal_abd,evader/whl_l_pinky_proximal
+map_351,87102,search,rules,platforms-crawl,-1.8,-5.1,wuji,0.001,chaser fell,28.74,,,,,
+map_351,87103,rules,search,platforms-crawl,4.7,-4.9,wuji,0.001,evaded,30.0,,,,,
+map_351,87103,search,rules,platforms-crawl,4.7,-4.9,wuji,0.001,tag,3.369,3.253,chaser/left_hip_yaw_link,evader/whl_l_index_finger_proximal,chaser/whl_l_thumb_distal,evader/left_hip_roll_link
+map_352,87100,rules,search,platforms-crawl,4.3,-5.3,wuji,0.001,tag,7.778,7.737,chaser/whl_l_mount,evader/whl_l_mount,chaser/whl_l_wrist,evader/left_hip_roll_link
+map_352,87100,search,rules,platforms-crawl,4.3,-5.3,wuji,0.001,chaser fell,4.06,,,,,
+map_352,87101,rules,search,platforms-crawl,-1.5,-0.9,wuji,0.001,tag,2.12,2.12,chaser/whr_r_index_finger_distal,evader/left_hip_yaw_link,chaser/whr_r_index_finger_distal,evader/left_hip_yaw_link
+map_352,87101,search,rules,platforms-crawl,-1.5,-0.9,wuji,0.001,evader fell,2.72,,,,,
+map_352,87102,rules,search,platforms-crawl,0.2,1.1,wuji,0.001,tag,16.908,16.908,chaser/whr_r_middle_finger_middle,evader/right_hip_roll_link,chaser/whr_r_middle_finger_middle,evader/right_hip_roll_link
+map_352,87102,search,rules,platforms-crawl,0.2,1.1,wuji,0.001,tag,16.61,16.484,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/whr_r_wrist,evader/left_hip_roll_link
+map_352,87103,rules,search,platforms-crawl,5.1,-5.5,wuji,0.001,tag,5.691,5.691,chaser/whl_l_wrist,evader/whl_l_pinky_middle,chaser/whl_l_wrist,evader/whl_l_pinky_middle
+map_352,87103,search,rules,platforms-crawl,5.1,-5.5,wuji,0.001,tag,6.135,6.135,chaser/whr_r_index_finger_proximal,evader/whr_r_mount,chaser/whr_r_index_finger_proximal,evader/whr_r_mount
+map_353,87100,rules,search,platforms-crawl,3.6,-4.3,wuji,0.001,evader fell,6.56,4.829,chaser/left_knee_link,evader/left_knee_link,,
+map_353,87100,search,rules,platforms-crawl,3.6,-4.3,wuji,0.001,tag,8.993,8.993,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_yaw_link,chaser/whl_l_index_finger_proximal_abd,evader/left_hip_yaw_link
+map_353,87101,rules,search,platforms-crawl,-2.1,1.0,wuji,0.001,tag,14.399,14.399,chaser/whr_r_thumb_distal,evader/whr_r_wrist,chaser/whr_r_thumb_distal,evader/whr_r_wrist
+map_353,87101,search,rules,platforms-crawl,-2.1,1.0,wuji,0.001,tag,14.055,13.709,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/whl_l_thumb_proximal_abd,evader/whl_l_wrist
+map_353,87102,rules,search,platforms-crawl,-0.6,-1.6,wuji,0.001,tag,9.3,9.3,chaser/whr_r_middle_finger_proximal,evader/pelvis,chaser/whr_r_middle_finger_proximal,evader/pelvis
+map_353,87102,search,rules,platforms-crawl,-0.6,-1.6,wuji,0.001,evaded,30.0,,,,,
+map_353,87103,rules,search,platforms-crawl,4.8,-1.9,wuji,0.001,chaser out,28.76,17.167,chaser/left_hip_yaw_link,evader/whl_l_pinky_distal,,
+map_353,87103,search,rules,platforms-crawl,4.8,-1.9,wuji,0.001,tag,26.03,26.012,chaser/right_ankle_roll_link,evader/right_ankle_roll_link,chaser/whl_l_index_finger_middle,evader/left_hip_roll_link
+map_151,87100,rules,search,platforms,4.4,1.6,proxy,0.002,evader out,7.16,,,,,
+map_151,87100,search,rules,platforms,4.4,1.6,proxy,0.002,tag,6.96,6.818,chaser/left_wrist_pitch_link,evader/left_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/torso_link
+map_151,87101,rules,search,platforms,-2.3,-1.3,proxy,0.002,chaser fell,8.5,,,,,
+map_151,87101,search,rules,platforms,-2.3,-1.3,proxy,0.002,evader fell,4.0,,,,,
+map_151,87102,rules,search,platforms,-0.8,1.3,proxy,0.002,tag,8.216,8.214,chaser/left_wrist_pitch_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_151,87102,search,rules,platforms,-0.8,1.3,proxy,0.002,tag,18.37,18.37,chaser/left_wrist_yaw_link,evader/left_hip_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_151,87103,rules,search,platforms,5.2,-1.6,proxy,0.002,evader out,15.5,,,,,
+map_151,87103,search,rules,platforms,5.2,-1.6,proxy,0.002,tag,9.242,9.242,chaser/left_wrist_yaw_link,evader/pelvis,chaser/left_wrist_yaw_link,evader/pelvis
+map_152,87100,rules,search,platforms,4.4,1.0,proxy,0.002,chaser fell,4.88,,,,,
+map_152,87100,search,rules,platforms,4.4,1.0,proxy,0.002,evader out,16.76,13.882,chaser/left_ankle_roll_link,evader/right_ankle_roll_link,,
+map_152,87101,rules,search,platforms,-2.4,-0.7,proxy,0.002,tag,3.618,3.404,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_152,87101,search,rules,platforms,-2.4,-0.7,proxy,0.002,tag,3.57,3.512,chaser/left_hip_yaw_link,evader/right_hip_yaw_link,chaser/left_wrist_yaw_link,evader/right_wrist_yaw_link
+map_152,87102,rules,search,platforms,0.6,1.4,proxy,0.002,chaser fell,3.5,,,,,
+map_152,87102,search,rules,platforms,0.6,1.4,proxy,0.002,chaser fell,3.5,,,,,
+map_152,87103,rules,search,platforms,5.1,5.2,proxy,0.002,chaser fell,2.96,,,,,
+map_152,87103,search,rules,platforms,5.1,5.2,proxy,0.002,tag,12.156,12.156,chaser/right_wrist_yaw_link,evader/right_hip_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_153,87100,rules,search,platforms,3.7,4.9,proxy,0.002,tag,12.566,11.78,chaser/right_shoulder_yaw_link,evader/left_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/pelvis
+map_153,87100,search,rules,platforms,3.7,4.9,proxy,0.002,chaser fell,7.3,,,,,
+map_153,87101,rules,search,platforms,-1.8,0.7,proxy,0.002,evader fell,6.04,,,,,
+map_153,87101,search,rules,platforms,-1.8,0.7,proxy,0.002,tag,8.5,8.432,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_153,87102,rules,search,platforms,-0.8,2.2,proxy,0.002,evader fell,15.94,4.282,chaser/right_ankle_roll_link,evader/left_ankle_roll_link,,
+map_153,87102,search,rules,platforms,-0.8,2.2,proxy,0.002,chaser out,15.72,,,,,
+map_153,87103,rules,search,platforms,5.2,-1.6,proxy,0.002,tag,8.256,8.256,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_153,87103,search,rules,platforms,5.2,-1.6,proxy,0.002,tag,26.134,25.842,chaser/right_hip_yaw_link,evader/right_hip_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_154,87100,rules,search,platforms,4.4,1.6,proxy,0.002,tag,8.526,8.526,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+map_154,87100,search,rules,platforms,4.4,1.6,proxy,0.002,chaser fell,5.26,,,,,
+map_154,87101,rules,search,platforms,-1.9,-1.7,proxy,0.002,chaser fell,6.46,,,,,
+map_154,87101,search,rules,platforms,-1.9,-1.7,proxy,0.002,chaser fell,6.36,,,,,
+map_154,87102,rules,search,platforms,-0.9,0.7,proxy,0.002,evaded,30.0,,,,,
+map_154,87102,search,rules,platforms,-0.9,0.7,proxy,0.002,chaser fell,6.34,,,,,
+map_154,87103,rules,search,platforms,5.1,2.1,proxy,0.002,tag,13.52,13.514,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_154,87103,search,rules,platforms,5.1,2.1,proxy,0.002,evaded,30.0,,,,,
+map_155,87100,rules,search,platforms,4.6,1.9,proxy,0.002,evader fell,21.22,,,,,
+map_155,87100,search,rules,platforms,4.6,1.9,proxy,0.002,chaser fell,15.2,,,,,
+map_155,87101,rules,search,platforms,-3.9,1.6,proxy,0.002,tag,11.392,11.142,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_155,87101,search,rules,platforms,-3.9,1.6,proxy,0.002,evaded,30.0,,,,,
+map_155,87102,rules,search,platforms,0.7,5.1,proxy,0.002,tag,18.856,18.856,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link
+map_155,87102,search,rules,platforms,0.7,5.1,proxy,0.002,tag,26.03,26.03,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+map_155,87103,rules,search,platforms,5.2,2.4,proxy,0.002,chaser out,26.12,,,,,
+map_155,87103,search,rules,platforms,5.2,2.4,proxy,0.002,evaded,30.0,,,,,
+map_156,87100,rules,search,platforms,4.3,2.4,proxy,0.002,evaded,30.0,,,,,
+map_156,87100,search,rules,platforms,4.3,2.4,proxy,0.002,tag,22.1,22.1,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link,chaser/right_wrist_yaw_link,evader/right_wrist_pitch_link
+map_156,87101,rules,search,platforms,-1.9,4.1,proxy,0.002,tag,14.838,14.838,chaser/right_wrist_yaw_link,evader/left_hip_roll_link,chaser/right_wrist_yaw_link,evader/left_hip_roll_link
+map_156,87101,search,rules,platforms,-1.9,4.1,proxy,0.002,evaded,30.0,,,,,
+map_156,87102,rules,search,platforms,-0.8,0.6,proxy,0.002,chaser fell,20.68,,,,,
+map_156,87102,search,rules,platforms,-0.8,0.6,proxy,0.002,evaded,30.0,,,,,
+map_156,87103,rules,search,platforms,5.1,3.9,proxy,0.002,chaser out,24.1,,,,,
+map_156,87103,search,rules,platforms,5.1,3.9,proxy,0.002,tag,18.024,18.02,chaser/right_ankle_roll_link,evader/left_knee_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_151,87100,rules,search,platforms,4.4,1.6,proxy,0.001,chaser out,11.18,,,,,
+map_151,87100,search,rules,platforms,4.4,1.6,proxy,0.001,tag,7.49,6.764,chaser/left_ankle_roll_link,evader/left_ankle_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_yaw_link
+map_151,87101,rules,search,platforms,-2.3,-1.3,proxy,0.001,tag,8.213,8.124,chaser/right_wrist_pitch_link,evader/torso_link,chaser/right_wrist_yaw_link,evader/pelvis
+map_151,87101,search,rules,platforms,-2.3,-1.3,proxy,0.001,chaser fell,10.46,,,,,
+map_151,87102,rules,search,platforms,-0.8,1.3,proxy,0.001,tag,16.317,15.752,chaser/pelvis,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/right_hip_roll_link
+map_151,87102,search,rules,platforms,-0.8,1.3,proxy,0.001,tag,25.622,25.527,chaser/right_wrist_pitch_link,evader/right_wrist_yaw_link,chaser/right_wrist_yaw_link,evader/right_wrist_yaw_link
+map_151,87103,rules,search,platforms,5.2,-1.6,proxy,0.001,chaser fell,5.68,,,,,
+map_151,87103,search,rules,platforms,5.2,-1.6,proxy,0.001,evader out,14.54,,,,,
+map_152,87100,rules,search,platforms,4.4,1.0,proxy,0.001,chaser fell,6.94,,,,,
+map_152,87100,search,rules,platforms,4.4,1.0,proxy,0.001,chaser fell,24.26,,,,,
+map_152,87101,rules,search,platforms,-2.4,-0.7,proxy,0.001,tag,3.878,3.731,chaser/right_hip_yaw_link,evader/left_hip_yaw_link,chaser/left_wrist_yaw_link,evader/right_hip_yaw_link
+map_152,87101,search,rules,platforms,-2.4,-0.7,proxy,0.001,tag,4.035,3.932,chaser/right_hip_yaw_link,evader/left_knee_link,chaser/left_wrist_yaw_link,evader/right_wrist_yaw_link
+map_152,87102,rules,search,platforms,0.6,1.4,proxy,0.001,chaser fell,23.14,,,,,
+map_152,87102,search,rules,platforms,0.6,1.4,proxy,0.001,tag,20.664,20.664,chaser/right_wrist_yaw_link,evader/pelvis,chaser/right_wrist_yaw_link,evader/pelvis
+map_152,87103,rules,search,platforms,5.1,5.2,proxy,0.001,tag,16.146,16.146,chaser/left_wrist_yaw_link,evader/left_hip_roll_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_152,87103,search,rules,platforms,5.1,5.2,proxy,0.001,chaser out,7.64,,,,,
+map_153,87100,rules,search,platforms,3.7,4.9,proxy,0.001,chaser fell,10.96,,,,,
+map_153,87100,search,rules,platforms,3.7,4.9,proxy,0.001,evaded,30.0,,,,,
+map_153,87101,rules,search,platforms,-1.8,0.7,proxy,0.001,tag,18.781,13.25,chaser/right_ankle_roll_link,evader/right_knee_link,chaser/left_wrist_yaw_link,evader/left_hip_roll_link
+map_153,87101,search,rules,platforms,-1.8,0.7,proxy,0.001,tag,14.093,13.856,chaser/left_hip_yaw_link,evader/left_hip_yaw_link,chaser/right_wrist_yaw_link,evader/pelvis
+map_153,87102,rules,search,platforms,-0.8,2.2,proxy,0.001,tag,4.125,4.125,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_153,87102,search,rules,platforms,-0.8,2.2,proxy,0.001,evader fell,10.34,,,,,
+map_153,87103,rules,search,platforms,5.2,-1.6,proxy,0.001,tag,7.6,7.6,chaser/right_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/right_wrist_yaw_link,evader/left_wrist_pitch_link
+map_153,87103,search,rules,platforms,5.2,-1.6,proxy,0.001,evaded,30.0,,,,,
+map_154,87100,rules,search,platforms,4.4,1.6,proxy,0.001,evaded,30.0,,,,,
+map_154,87100,search,rules,platforms,4.4,1.6,proxy,0.001,chaser fell,6.16,,,,,
+map_154,87101,rules,search,platforms,-1.9,-1.7,proxy,0.001,evader out,5.02,,,,,
+map_154,87101,search,rules,platforms,-1.9,-1.7,proxy,0.001,chaser fell,5.22,,,,,
+map_154,87102,rules,search,platforms,-0.9,0.7,proxy,0.001,evader fell,12.18,,,,,
+map_154,87102,search,rules,platforms,-0.9,0.7,proxy,0.001,chaser fell,5.14,,,,,
+map_154,87103,rules,search,platforms,5.1,2.1,proxy,0.001,tag,20.7,20.649,chaser/left_hip_roll_link,evader/right_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/right_hip_roll_link
+map_154,87103,search,rules,platforms,5.1,2.1,proxy,0.001,tag,14.272,14.272,chaser/right_wrist_yaw_link,evader/right_hip_roll_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_155,87100,rules,search,platforms,4.6,1.9,proxy,0.001,chaser out,19.68,,,,,
+map_155,87100,search,rules,platforms,4.6,1.9,proxy,0.001,tag,16.687,16.628,chaser/right_hip_yaw_link,evader/right_knee_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link
+map_155,87101,rules,search,platforms,-3.9,1.6,proxy,0.001,evaded,30.0,,,,,
+map_155,87101,search,rules,platforms,-3.9,1.6,proxy,0.001,evader fell,10.12,,,,,
+map_155,87102,rules,search,platforms,0.7,5.1,proxy,0.001,evader out,4.84,,,,,
+map_155,87102,search,rules,platforms,0.7,5.1,proxy,0.001,tag,21.267,21.044,chaser/torso_link,evader/left_elbow_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_155,87103,rules,search,platforms,5.2,2.4,proxy,0.001,evaded,30.0,,,,,
+map_155,87103,search,rules,platforms,5.2,2.4,proxy,0.001,chaser fell,10.78,,,,,
+map_156,87100,rules,search,platforms,4.3,2.4,proxy,0.001,tag,27.842,27.842,chaser/left_wrist_yaw_link,evader/right_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/right_wrist_yaw_link
+map_156,87100,search,rules,platforms,4.3,2.4,proxy,0.001,tag,18.468,17.895,chaser/right_hip_yaw_link,evader/right_hip_yaw_link,chaser/right_wrist_yaw_link,evader/left_wrist_pitch_link
+map_156,87101,rules,search,platforms,-1.9,4.1,proxy,0.001,tag,19.353,19.353,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link,chaser/left_wrist_yaw_link,evader/left_wrist_yaw_link
+map_156,87101,search,rules,platforms,-1.9,4.1,proxy,0.001,chaser fell,23.0,,,,,
+map_156,87102,rules,search,platforms,-0.8,0.6,proxy,0.001,chaser fell,13.22,,,,,
+map_156,87102,search,rules,platforms,-0.8,0.6,proxy,0.001,tag,17.148,17.148,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link,chaser/left_wrist_yaw_link,evader/left_wrist_pitch_link
+map_156,87103,rules,search,platforms,5.1,3.9,proxy,0.001,evaded,30.0,20.838,chaser/right_shoulder_yaw_link,evader/left_wrist_yaw_link,,
+map_156,87103,search,rules,platforms,5.1,3.9,proxy,0.001,tag,19.508,19.474,chaser/torso_link,evader/torso_link,chaser/right_wrist_yaw_link,evader/right_hip_roll_link

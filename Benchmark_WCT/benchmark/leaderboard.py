@@ -23,6 +23,7 @@ under one cerebellum, cerebellums under one brain.  leaderboard.json lists what 
                   is not the brain's plain setting, such as the same model with less thinking; pull: the pull request with which it was handed in, whose draw it has
     pairs         [{records, clock}]: `play.py --match A,B`, two brains against each other
     league        {records}: the folder that benchmark/league.py wrote
+    towns         {records, arenas}: the same league in generated arenas whose ground goes up and down (arena/generate.py)
 
 A match counts only if it is whole: every game there once and without a fault, both roles from the same starts, those that the exam asks for, version 2 of the game, and
 both robots under the reference cerebellum exactly as it stands in this folder (scoring.whole, fair).  Every number in the tables is counted here from those files; none is
@@ -142,10 +143,10 @@ def head_to_head(entered):
 
 
 # ---- the league of the cerebellums
-def league(entered):
+def league(entered, which="league"):
     """({arena: {(chaser, evader, seed): {outcome, seconds}}}, {cerebellum: how many of its chases are missing}).  Rated are those that have met one another in all
     arenas of the league from all starts: nobody is measured where it does well alone, and nobody's gaps take an arena from the others."""
-    folder, draws, there, arenas = ROOT / entered["league"]["records"], set(), {}, [a for a, told in entered["arenas"].items() if told.get("league")]
+    folder, draws, there, arenas = ROOT / entered[which]["records"], set(), {}, entered[which].get("arenas") or [a for a, told in entered["arenas"].items() if told.get("league")]
     for arena in arenas:
         path = folder / f"{arena}.json"
         there[arena] = {}
@@ -222,6 +223,29 @@ def league_table(entered):
     return lines
 
 
+def towns_table(entered):
+    """The league again in arenas without a flat way: what stairs, ledges and gates change."""
+    if "towns" not in entered:
+        return []
+    by_arena, waiting = league(entered, "towns")
+    head = ["", "### In towns on a hillside", ""]
+    if not by_arena:
+        return [*head, "*This league is being played.*"]
+    (overall, _, parts), flat = standings(by_arena), list(standings(league(entered)[0])[0])
+    name = {c["play"]: c["name"] for c in entered["cerebellums"].values()}
+    lines = [*head, "| | cerebellum | rating | as chaser | as evader | falls, exits | on flat floors |", "|---" * 7 + "|"]
+    for k, (n, (rating, low, high)) in enumerate(overall.items(), 1):
+        own = [(key, g) for games in by_arena.values() for key, g in games.items() if n in key[:2]]
+        lost = [sum(g["outcome"] == f"{'chaser' if key[0] == n else 'evader'} {what}" for key, g in own) for what in ("fell", "out")]
+        lines.append(f"| {k} | **{name[n]}** | " + ("**0**<br><sub>the zero</sub>" if n == BODY else f"**{signed(rating, ' s')}**<br><sub>{signed(low)} to {signed(high)}</sub>")
+                     + f" | {signed(parts[n][0])} | {signed(parts[n][1])} | {100 * lost[0] / len(own):.0f}%, {100 * lost[1] / len(own):.0f}% | {flat.index(n) + 1 if n in flat else '–'} |")
+    lines += ["", f"{sum(len(g) for g in by_arena.values()):,} chases in {len(by_arena)} generated arenas that have no flat way ([stairs, ledges and gates](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down)), under the same rules and counted as above; "
+                  "the last column: the place in the league above. Half of the starts were drawn by a lottery whose round was named beforehand."]
+    if waiting:
+        lines += ["", "Not rated yet: " + ", ".join(f"{name[n]} (lacks {k:,} chases)" for n, k in waiting.items()) + "."]
+    return lines
+
+
 # ---- the whole page
 def tables(entered):
     brains, waits, clock = entered["brains"], exams(entered, False), exams(entered, True)
@@ -241,7 +265,7 @@ def tables(entered):
     if met:
         lines += ["| the better one first | starts | free longer by | p | escaped, the first | escaped, the other | records |", "|---" * 7 + "|"]
         lines += [f"| **{brains[a]['name']}** against {brains[b]['name']}{', on the clock' if c else ''} | {n} | {signed(more, ' s')} | {chance(p)[2:].removeprefix('= ')} | {of(away[0], n)} | {of(away[1], n)} | [`{r}`]({r}) |" for r, c, a, b, n, more, p, away in met]
-    lines += ["", "## Cerebellums", "", *league_table(entered), "", "## What was entered", "", "| brain | source | settings |", "|---|---|---|"]
+    lines += ["", "## Cerebellums", "", *league_table(entered), *towns_table(entered), "", "## What was entered", "", "| brain | source | settings |", "|---|---|---|"]
     taken = {e["brain"] for e in entered.get("exams", [])} | {n for *_, a, b, _, _, _, _ in met for n in (a, b)} | {RULES}
     lines += [f"| **{b['name']}** | {b['source']} | {b['settings']} |" for n, b in brains.items() if n in taken]
     lines += ["", "| cerebellum | what | source | licence of the weights |", "|---|---|---|---|"]

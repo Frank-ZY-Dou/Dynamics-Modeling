@@ -23,6 +23,7 @@ from terrain import hypot
 
 ASSETS = Path(__file__).resolve().parent.parent / "third_party" / "svm" / "assets"
 STAND, WALK, RUN, ROLL = 0, 1, 6, 11
+CRAWL = 15                                                   # ahead on hands and knees: only controllers whose meta.json has `crawl` or `parts` know it
 LEFT_45, LEFT_90, RIGHT_45, RIGHT_90 = 1, 2, 3, 4          # added to WALK or RUN
 NO_HIT = 1.0e3
 TERRAIN_GROUP, HIDDEN_GROUP, FIRST_ROBOT_GROUP = 0, 2, 3   # geom groups; arena markings are in the hidden one
@@ -228,7 +229,7 @@ class Release:
             other = json.loads((Path(policy) / "meta.json").read_text())
             if "family" in other:
                 import guests
-                self.meta, guest = guests.load(policy, other, self.meta)
+                self.meta, guest = guests.load(policy, other, self.meta, self.dir)
             elif differ := [key for key in self.MUST_AGREE if not same(self.meta[key], other[key])]:
                 raise ValueError(f"the policy in {policy} was made for another robot or camera: {differ}")
             if other.get("hands"):
@@ -370,6 +371,9 @@ class World:
 
     def __init__(self, release, model, pilots):
         self.model, self.data, self.pilots, self.hands = model, mujoco.MjData(model), pilots, {}
+        self.lift = None                          # (x, y) -> metres of the ground above the floor there, in an arena that goes up and down
+        self.below = None                         # the same of the lowest ground around it, for the referee
+        self.crouch = None                        # (x, y) -> whether a low passage is so near there that a robot may be on its hands and knees
         self.substeps = round(release.meta["control_dt"] / model.opt.timestep)
         self.dt = release.meta["control_dt"]
         self.stance = release.stance
@@ -433,10 +437,24 @@ class World:
         return out
 
     def pose(self, name):
-        """(x, y, z, yaw, upright) of a pelvis; upright is 1 when it stands and -1 on its head."""
+        """(x, y, z, yaw, upright) of a pelvis; upright is 1 when it stands and -1 on its head.  z is its height above the ground under it."""
         at = self.pilots[name].at
         x, y, z, w, i, j, k = self.data.qpos[at.root_qpos: at.root_qpos + 7]
+        if self.lift is not None:
+            z = z - self.ground(x, y, z)
         return x, y, z, math.atan2(2 * (w * k + i * j), 1 - 2 * (j * j + k * k)), 1 - 2 * (i * i + j * j)
+
+    def ground(self, x, y, z):
+        """Metres above the floor of the ground that a robot with its hips at (x, y, z) is on: in a passage under a deck it is not the deck."""
+        deck = self.lift(x, y)
+        return deck if z > deck or self.crouch is None else self.below(x, y)
+
+    def hips(self, name):
+        """The pose for the referee: z above the lowest ground around, so that who climbs onto a deck has not fallen."""
+        x, y, z, yaw, upright = self.pose(name)
+        if self.crouch is not None and self.crouch(x, y):         # whoever is on hands and knees there has not fallen
+            return x, y, max(z, self.stance[2]), yaw, max(upright, 1.0)
+        return (x, y, z, yaw, upright) if self.below is None else (x, y, z + self.lift(x, y) - self.below(x, y), yaw, upright)
 
     def velocity(self, name):
         """Metres per second of a pelvis over the floor, east and north."""

@@ -19,6 +19,15 @@ AREA = 6.0                   # half width of the competition area
 LINE = 0.025                 # metres from the middle of the painted line to its outer edge: hips beyond it are out (game.py)
 BESIDE_LINE = 0.10           # metres less than from a structure that ways and turns keep from the line: a foot may be put on it
 GOAL_LINE = 0.35             # metres that goals keep to the outer edge of the line
+GROUND = "up_"               # a solid box whose name begins so is ground and no obstacle: a robot may run on it (arena/make_levels.py)
+STEP = 0.17                  # metres: what a robot takes in its stride; where the ground rises or falls by more, ways keep off the edge as off a structure
+RELIEF, UPHILL = 0.02, 0.35  # metres between the highest and the lowest ground around a place that is level; what a metre costs more where it is not
+LOW_ROOF = 1.30              # metres: in an arena with ground of this kind a robot runs through under a roof this high (levels/caps.py: every controller, 1.30 m)
+BRINK = 0.20                 # metres more that a robot on raised ground keeps from an edge: it can fall off, and one that turns at a run slides
+STEEP, BEFORE = 0.12, 5      # metres of relief from which ground is a stair, to be taken straight; cells before and behind it that count as part of it
+ASKEW = 4.0                  # what a metre across a stair costs more than one straight up or down it
+LOW = "low_"                 # a site, a box, whose name begins with `low_x_` or `low_y_` is the inside of a low passage along x or y: through it on hands and knees
+MOUTH, ASIDE = 1.3, 0.3      # metres before, behind and beside a low passage within which a robot that is low, or lies, has not fallen: it goes down there and gets up again
 
 
 def solid_parts(model):
@@ -53,10 +62,30 @@ def sites(model, prefix):
     return [tuple(float(v) for v in model.site(name).pos) for name in names]
 
 
+def burrows(model):
+    """[(name, axis along which it leads, low corner, high corner)] of the low passages of an arena: the boxes of its sites `low_x_...` and `low_y_...`."""
+    out = []
+    for k in range(model.nsite):
+        name = model.site(k).name
+        if name.startswith(LOW):
+            at, half = np.array(model.site_pos[k], float), np.array(model.site_size[k], float)
+            out.append((name, "xy".index(name[len(LOW)]), at - half, at + half))
+    return sorted(out, key=lambda b: b[0])
+
+
+def crouching(passages):
+    """(x, y) -> whether a robot with its hips there may be on its hands and knees: in a low passage, or near its mouths."""
+    boxes = []
+    for _, axis, low, high in passages:
+        more = np.array([MOUTH, ASIDE] if axis == 0 else [ASIDE, MOUTH])
+        boxes.append((*(low[:2] - more), *(high[:2] + more)))
+    return lambda x, y: any(a <= x <= c and b <= y <= d for a, b, c, d in boxes)
+
+
 def arena(model, robots=()):
     """(parts, tubes) of a model, without the robots named."""
     mine = tuple(f"{name}/" for name in robots)
-    return ({n: b for n, b in solid_parts(model).items() if not n.startswith(mine)},
+    return ({n: b for n, b in solid_parts(model).items() if not n.startswith((*mine, GROUND))},
             {n: s for n, s in tubes(model).items() if not n.startswith(mine)})
 
 
@@ -171,6 +200,73 @@ def approaches(parts, name, half_width=0.35, longest=3.0, bounds=(AREA, AREA)):
     return out
 
 
+class Levels:
+    """The ground of an arena that goes up and down: the upper faces of the solid boxes whose names begin with GROUND, stairs and ramps and decks.  One height
+    at every place: there is no way under a deck."""
+
+    def __init__(self, model):
+        data = mujoco.MjData(model)
+        mujoco.mj_forward(model, data)
+        own = [g for g in range(model.ngeom) if model.geom(g).name.startswith(GROUND)]
+        self.names = [model.geom(g).name for g in own]
+        self.turn = data.geom_xmat[own].reshape(-1, 3, 3)
+        self.half = model.geom_size[own]
+        if len(own) and (self.turn[:, 2, 2] < 0.7).any():
+            raise ValueError("ground must not be steeper than 45 degrees")
+        self.top = data.geom_xpos[own] + self.turn[:, :, 2] * self.half[:, 2:3]        # the middle of each upper face
+        if len(own):                                                                   # tables, for a game asks at every step
+            self.reach = 0.5 + float((np.abs(data.geom_xpos[own][:, :2]) + model.geom_rbound[own][:, None]).max())
+            self.fine = 2 * int(math.ceil(self.reach / self.GRAIN)) + 1
+            axis = self.GRAIN * (np.arange(self.fine) - self.fine // 2)
+            x, y = np.meshgrid(axis, axis, indexing="ij")
+            self.table = self.height(x, y)
+            near = [self.height(x + 0.3 * a, y + 0.3 * b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1), (0.7, 0.7), (0.7, -0.7), (-0.7, 0.7), (-0.7, -0.7))]
+            self.stand = np.minimum.reduce([np.where(n >= self.table - 2 * STEP, n, self.table) for n in near] + [self.table])
+            wide = [self.height(x + 0.6 * a, y + 0.6 * b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1), (0.7, 0.7), (0.7, -0.7), (-0.7, 0.7), (-0.7, -0.7))]
+            self.low = np.minimum.reduce([*near, *wide, self.table])
+
+    GRAIN = 0.04
+
+    def _at(self, table, x, y):
+        i, j = (min(max(int(round(v / self.GRAIN)) + self.fine // 2, 0), self.fine - 1) for v in (float(x), float(y)))
+        return float(table[i, j])
+
+    def under(self, x, y):
+        """Metres of the ground above the floor under a point, from the table."""
+        return self._at(self.table, x, y)
+
+    def below(self, x, y):
+        """The lowest ground around a point: for the referee.  Who climbs onto a deck lies on it for a moment, which is no fall, as on a platform."""
+        return self._at(self.low, x, y)
+
+    def footing(self, x, y):
+        """The height of the ground that a robot with its hips over a point may be standing on: on a stair its feet are a step or two lower than what is under its hips."""
+        return self._at(self.stand, x, y)
+
+    def __len__(self):
+        return len(self.names)
+
+    def height(self, x, y):
+        """Metres of the ground above the floor at places (x, y), numbers or arrays of one shape; 0 on the floor itself."""
+        x, y = np.asarray(x, float), np.asarray(y, float)
+        out = np.zeros(x.shape)
+        for top, turn, half in zip(self.top, self.turn, self.half):
+            dx, dy = x - top[0], y - top[1]
+            dz = -(turn[0, 2] * dx + turn[1, 2] * dy) / turn[2, 2]
+            on = (np.abs(turn[0, 0] * dx + turn[1, 0] * dy + turn[2, 0] * dz) <= half[0]) & (np.abs(turn[0, 1] * dx + turn[1, 1] * dy + turn[2, 1] * dz) <= half[1])
+            out = np.where(on, np.maximum(out, top[2] + dz), out)
+        return out
+
+
+def _runs(marks):
+    """[(line, first, last)] of the unbroken runs of True along the second axis."""
+    out = []
+    for i in np.flatnonzero(marks.any(axis=1)):
+        edge = np.flatnonzero(np.diff(np.concatenate([[0], marks[i].astype(int), [0]])))
+        out += [(int(i), int(a), int(b) - 1) for a, b in zip(edge[::2], edge[1::2])]
+    return out
+
+
 class FloorMap:
     """Where the middle of a robot may be on the floor, and how far apart places are on foot.
 
@@ -187,7 +283,7 @@ class FloorMap:
     room    metres to the nearest structure, or to the line plus BESIDE_LINE, if that is less
     gear    metres to the nearest structure alone;      edge    metres to the outer edge of the line, negative beyond it"""
 
-    def __init__(self, parts, radius=0.32, cell=0.1, half=AREA, comfort=0.75, tubes=None, bounds=None):
+    def __init__(self, parts, radius=0.32, cell=0.1, half=AREA, comfort=0.75, tubes=None, bounds=None, levels=None):
         self.bounds = tuple(bounds) if bounds else (half, half)
         half = max(self.bounds)
         self.cell, self.half = cell, half
@@ -211,6 +307,7 @@ class FloorMap:
             if low_part and low_part[1] > low_part[0]:
                 p, q = a + low_part[0] * (b - a), a + low_part[1] * (b - a)
                 self.bar = np.minimum(self.bar, (_to_segment(centre, centre, p, q) - r).clip(min=0.0))
+        tall = LOW_ROOF if levels is not None and len(levels) else ROBOT_HEIGHT
         for name, (low, high) in parts.items():
             if name in tubes:
                 continue
@@ -219,7 +316,10 @@ class FloorMap:
                 gap_y = np.maximum(np.maximum(low[1] - centre, centre - high[1]), 0.0)[None, :]
                 self.bar = np.minimum(self.bar, hypot(gap_x, gap_y))
                 continue
-            if high[2] < 0.10 or low[2] > ROBOT_HEIGHT:
+            roof = tall - 1e-6 * (tall < ROBOT_HEIGHT)
+            if tall < ROBOT_HEIGHT:                                    # above the ground there, which may be a terrace
+                roof += levels.under(0.5 * (low[0] + high[0]), 0.5 * (low[1] + high[1]))
+            if high[2] < 0.10 or low[2] > roof:
                 continue
             gap_x = np.maximum(np.maximum(low[0] - centre, centre - high[0]), 0.0)[:, None]
             gap_y = np.maximum(np.maximum(low[1] - centre, centre - high[1]), 0.0)[None, :]
@@ -228,16 +328,83 @@ class FloorMap:
                 self.chest = np.minimum(self.chest, far)
                 far = (far - CHEST_ROOM).clip(min=0.0)
             self.room = np.minimum(self.room, far)
+        self.levels = levels if levels is not None and len(levels) else None
+        self.ground = self.relief = None
+        if self.levels:
+            self._raise(centre)
         self.gear, line = self.room, (self.bounds[0] + LINE, self.bounds[1] + LINE)
         self.edge = np.minimum((line[0] - np.abs(centre))[:, None], (line[1] - np.abs(centre))[None, :])
         self.room = np.minimum(self.gear, (self.edge + BESIDE_LINE).clip(min=0.0))
         self.free = self.room > radius
         self.toll = 1.0 + 4.0 * ((comfort - self.room) / (comfort - radius)).clip(0.0, 1.0)
         self.toll = np.where(self.bar < radius, 8.0, self.toll)
+        if self.levels:
+            self.toll = self.toll * np.where(self.relief > RELIEF, 1.0 + UPHILL, 1.0)
         self.steps = [(i, j, cell * math.hypot(i, j)) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]
         self.cells = np.argwhere(self.free)
         self.main = self._largest_part()
         self._roomy = {}
+
+    def _raise(self, centre):
+        """Ground that goes up and down: its height at every cell, how uneven it is around it, and the edges at which it breaks off as structures."""
+        self.ground = self.levels.height(*np.meshgrid(centre, centre, indexing="ij"))
+        wide = np.pad(self.ground, 2, mode="edge")
+        around = [wide[2 + a: 2 + a + self.size, 2 + b: 2 + b + self.size] for a in range(-2, 3) for b in range(-2, 3)]
+        self.relief = np.maximum.reduce(around) - np.minimum.reduce(around)
+        self.steep, self.slope = self._stairs()
+        self.ledges = self._ledges(centre)
+        raised, c, before = np.where(self.ground > STEP, BRINK, 0.0), self.cell, self.room
+        self.room = np.full_like(before, np.inf)
+        for i, a, b in _runs(np.abs(np.diff(self.ground, axis=0)) > STEP):               # breaks between two columns, along y
+            self.room = np.minimum(self.room, _to_segment(centre, centre, (centre[i] + c / 2, centre[a] - c / 2), (centre[i] + c / 2, centre[b] + c / 2)))
+        for j, a, b in _runs((np.abs(np.diff(self.ground, axis=1)) > STEP).T):           # and between two rows, along x
+            self.room = np.minimum(self.room, _to_segment(centre, centre, (centre[a] - c / 2, centre[j] + c / 2), (centre[b] + c / 2, centre[j] + c / 2)))
+        self.room = np.minimum(before, (self.room - raised).clip(min=0.0))
+
+    def _ledges(self, centre):
+        """[(axis across the edge, its place on that axis, from, to along the other, height below, height above, whether the high side is the greater one)] of every edge
+        that breaks off by one height all along."""
+        out, g, c = [], self.ground, self.cell
+        for axis, h in ((0, g), (1, g.T)):
+            step = np.diff(h, axis=0)
+            for i in np.flatnonzero((np.abs(step) > STEP).any(axis=1)):
+                low, high, up = np.minimum(h[i], h[i + 1]), np.maximum(h[i], h[i + 1]), step[i] > 0
+                j = 0
+                while j < len(low):
+                    if abs(step[i, j]) <= STEP:
+                        j += 1
+                        continue
+                    k = j
+                    while k + 1 < len(low) and abs(step[i, k + 1]) > STEP and abs(low[k + 1] - low[j]) < 0.01 and abs(high[k + 1] - high[j]) < 0.01 and up[k + 1] == up[j]:
+                        k += 1
+                    out.append((axis, float(centre[i] + c / 2), float(centre[j] - c / 2), float(centre[k] + c / 2), float(low[j]), float(high[j]), bool(up[j])))
+                    j = k + 1
+        return out
+
+    def _stairs(self):
+        """Where ground is a stair or just before one, and the unit vector straight up it: ways take it straight (navigate.py)."""
+        n, g = BEFORE, self.ground
+        wide = np.pad(g, n, mode="edge")
+        at = lambda a, b: wide[n + a: n + a + self.size, n + b: n + b + self.size]                      # noqa: E731
+        jump = np.zeros_like(g)                                                                       # the highest single riser within reach
+        jump[:-1] = np.maximum(jump[:-1], np.abs(np.diff(g, axis=0)))
+        jump[:, :-1] = np.maximum(jump[:, :-1], np.abs(np.diff(g, axis=1)))
+        jump = np.where(jump > STEP, 0.0, jump)                                                        # an edge is no stair
+        pad = np.pad(jump, n, mode="edge")
+        steep = np.maximum.reduce([pad[n + a: n + a + self.size, n + b: n + b + self.size] for a in range(-n, n + 1) for b in range(-n, n + 1) if a * a + b * b <= n * n]) >= STEEP
+        # straight up: over the risers that are near, not over the edges beside them
+        rise = np.zeros((2, *g.shape))
+        for axis in (0, 1):
+            step = np.diff(g, axis=axis, append=g.take([-1], axis=axis))
+            step = np.where(np.abs(step) > STEP, 0.0, step)
+            wide = np.pad(step, n, mode="edge")
+            rise[axis] = sum(wide[n + a: n + a + self.size, n + b: n + b + self.size] for a in range(-n, n + 1) for b in range(-n, n + 1) if a * a + b * b <= n * n)
+        length = np.sqrt(rise[0] * rise[0] + rise[1] * rise[1])
+        return steep & (length > 0.05), rise / np.maximum(length, 1e-9)
+
+    def lift(self, x, y):
+        """Metres of the ground above the floor at a point."""
+        return self.levels.under(x, y) if self.levels else 0.0
 
     def _largest_part(self):
         """Mask of the largest stretch of free floor in which every cell reaches every other."""
@@ -259,7 +426,8 @@ class FloorMap:
     def fit(self, room, chest=0.0, edge=GOAL_LINE):
         """Mask of the cells with the room of a goal: `room` metres to every structure, `chest` metres to everything at chest
         height and `edge` metres to the line."""
-        return (self.gear >= room - 1e-9) & (self.chest >= chest - 1e-9) & (self.edge >= edge - 1e-9)
+        fits = (self.gear >= room - 1e-9) & (self.chest >= chest - 1e-9) & (self.edge >= edge - 1e-9)
+        return fits & ~self.steep if self.levels else fits                    # nobody stops on a stair
 
     def goals(self, room, chest):
         """Mask of the places that a brain of ours chooses goals from: those with the room of a goal.  In an arena so full of things at chest height that
@@ -323,6 +491,19 @@ class FloorMap:
     def metres(self, x, y):
         """Metres on foot from every free cell to a point, as they are, without tolls; inf where there is no way."""
         return self.field(x, y, tolls=False)
+
+    def metres_through(self, x, y, passages):
+        """The same with the low passages of the arena, whoever may be able to crawl."""
+        far, todo = self.metres(x, y), list(passages)
+        for _ in range(len(todo)):                                     # a passage may lead to the next one
+            for _, axis, low, high in todo:
+                lane, ends = 0.5 * (low[1 - axis] + high[1 - axis]), (float(low[axis]) - 0.9, float(high[axis]) + 0.9)
+                a, b = [(e, lane) if axis == 0 else (lane, e) for e in ends]
+                for one, other in ((a, b), (b, a)):
+                    there = float(far[self.index(*one)])
+                    if there < math.inf and not math.isfinite(far[self.index(*other)]):
+                        far = np.minimum(far, there + math.dist(a, b) + self.metres(*other))
+        return far
 
     def field(self, x, y, tolls=True):
         """Walking distance, with the tolls, from every free cell to a point; inf where there is no way."""
