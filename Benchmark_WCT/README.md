@@ -16,11 +16,13 @@
 </p>
 
 <p align="center">
-  <a href="media/robotwct_levels.mp4?raw=1"><img src="media/preview_levels.webp" width="880" alt="Rendered replay: the robot in red crawls through a hole in a wall on hands and knees, gets up, runs up the stairs after the robot in blue and touches it"></a>
+  <a href="https://frank-zy-dou.github.io/projects/RobotWCT/#film"><img src="media/hand_tags.webp" width="800" alt="A red Unitree G1 chases a blue G1 through six reconstructed venues and six generated courses. Both have articulated WUJI hands."></a>
 </p>
 <p align="center">
-  <sub>Under the wall on hands and knees, up the stairs, tagged: a recorded chase, rendered, in real time. <a href="media/robotwct_levels.mp4?raw=1">Full-quality film with two more</a> ·
-  <a href="https://frank-zy-dou.github.io/projects/RobotWCT/#levels"><b>twelve more in 3D, in your browser</b></a> · <a href="media/robotwct_v2_qwen38.mp4?raw=1">a language model in the exam</a></sub>
+  <sub><a href="https://frank-zy-dou.github.io/projects/RobotWCT/media/levels_1080.mp4?v=d336aecf9f3b"><b>Watch in 1080p</b></a> ·
+  <a href="https://frank-zy-dou.github.io/projects/RobotWCT/#levels">Inspect all 12 chases in 3D</a> ·
+  <a href="docs/HAND_TAGS.md">Hand contacts and 672 trials</a> · <a href="media/robotwct_levels.mp4?raw=1">Original V2 film</a> ·
+  <a href="media/robotwct_v2_qwen38.mp4?raw=1">A language model in the exam</a></sub>
 </p>
 
 Two Unitree G1 humanoids ([Unitree Robotics, 2024](docs/REFERENCES.md#unitree2024)) play tag in simulation ([Todorov, Erez and Tassa, 2012](docs/REFERENCES.md#todorov2012)): one chases, one runs, for 30 seconds, in arenas rebuilt from World Chase
@@ -67,11 +69,11 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 | | cerebellum | rating | as chaser | as evader |
 |---|---|---|---|---|
-| 1 | **`wct_platforms`** | +1.5 s | +0.4 | +1.1 |
-| 2 | **`wct_platforms_getup`** | +0.9 s | −0.1 | +1.0 |
-| 3 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
-| 4 | **SONIC** | −0.6 s | −0.8 | +0.2 |
-| 5 | **`wct_moves_opponent`** | −0.9 s | −0.9 | 0 |
+| 1 | **`wct_platforms`** | +1.5 s | +0.3 | +1.2 |
+| 2 | **`wct_platforms_sprint`** | +1.2 s | +0.2 | +0.9 |
+| 3 | **`wct_platforms_getup`** | +0.8 s | −0.1 | +1.0 |
+| 4 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
+| 5 | **SONIC** | −0.6 s | −0.8 | +0.2 |
 
 <!-- end of tables -->
 
@@ -81,7 +83,7 @@ eight other arenas of the league the map-based MPC brain catches sooner than it 
 ([what we measured](docs/RESULTS.md#a-brain-trained-for-the-exam-away-from-the-exam)).
 
 **Version 2 entries.** [Linzhan Mou](https://github.com/Friedrich-M) entered Claude Opus 5.6 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)), which has been in the camera track, too ([#39](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/39)), Claude Fable 5.2 ([#46](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/46)), Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)),
-DeepSeek-V4.1-Flash-1214 ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) and fine-tuned Qwen3.5-2B ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)), which has met three programs since ([#38](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/38)).
+DeepSeek-V4.1-Flash-1214 ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) and fine-tuned Qwen3.5-2B ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)), which has met three programs since ([#38](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/38)). Linzhan also ran the camera exam with [Fable 5.2](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/47), [Sonnet 5.6](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/48) and [Qwen4-35B-A3B](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/49), and paired [fine-tuned Qwen3.5-2B with Opus 5.6](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/50).
 [Xiaoyan Cong](https://oliver-cong02.github.io/) played by hand ([#35](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/35)) and entered Gemini 4 Neon ([#36](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/36)), Gemini 4 Hydrogen ([#42](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/42)), Gemini Helium ([#43](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/43)) and Gemini 4 Carbon ([#41](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/41)) with the Antigravity client,
 Claude Sonnet 5.6 ([#40](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/40)), GPT-6.1 Terra ([#45](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/45)) and GPT-6.2 Sol ([#44](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/44)).
 
@@ -148,6 +150,8 @@ An entry stays on the board as long as its records replay, and puts its author a
 **With stairs, ledges, gates and holes to crawl through**, none of them flat: each is drawn from a number, `map_101` to `map_124` and more in [`arena/generated/`](arena/generated), and `levels` is laid out by hand.
 Above, moments of recorded chases, with paler copies of both robots as they were up to a second before.
 
+**Try a new map.** Run `python arena/generate.py 151`, then `python benchmark/play.py --match search,rules --arena map_151 --policy platforms --seeds 2 --from-seed 87100 --out runs/151-v2`. The [hand-tag study](docs/HAND_TAGS.md) uses the same generator and a separate scoring rule. On the official V2 board any qualifying body contact still counts.
+
 <p align="center">
   <img src="media/arena_quad12.jpg" width="288" alt="The 12 m arena of World Chase Tag in a sports hall">
   <img src="media/arena_wct2026.jpg" width="288" alt="The 12 m arena as it stood at the championship of 2026, on a white floor inside its bank">
@@ -191,7 +195,7 @@ Above, moments of recorded chases, with paler copies of both robots as they were
 | [`benchmark/`](benchmark) | players, matches, exams, the league and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |
 | [`policy/`](policy) | the default cerebellum, the controller of match 1, with its [model card](policy/MODEL_CARD.md) |
-| [`policies/`](policies) | further cerebellums, each with its model card and licence: three trained here, the others as their makers released them |
+| [`policies/`](policies) | further cerebellums, each with its model card and licence: five trained here, a relay of two, the others as their makers released them |
 | [`data/`](data) | how every cerebellum answers its commands, its moves and its proven crossings |
 | [`records/`](records) | every observation, answer, reply and state of the recorded games |
 | [`version1/`](version1) | version 1 of the game, whole |
@@ -222,12 +226,14 @@ Arm posture changes both the timing and the peak of a catch. The model cannot es
 - [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)); the Map-based MPC brain, which plans on the floor map of any arena ([#10](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/10)); the cerebellum
   `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)), and `wct_platforms_getup`, trained
-  further to get up after a fall ([#20](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/20)); the option that keeps robots off the boundary line ([#22](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/22)); and the page on which a
+  further to get up after a fall ([#20](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/20)), and `wct_platforms_sprint`, which crosses platforms in stride, runs faster and withstands harder pushes ([#28](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/28)); the option that keeps robots off the boundary line ([#22](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/22)); and the page on which a
   person is the brain ([#25](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/25)).
 - [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games
   ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)), and so do the other scripts ([#23](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/23)); Claude Opus 5.6 and the player program for the Claude Code client
   ([#27](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/27)), and the same model in both exams of version 2 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)) and in the camera track ([#39](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/39)); Claude Fable 5.2 ([#46](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/46)), Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)) and DeepSeek-V4.1-Flash ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) in both exams;
   a Qwen3.5-2B trained for the game, which leads both boards ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)), and its chases against three programs ([#38](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/38)); and tables that stand a player with one role only ([#37](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/37)).
+  He tested Fable 5.2, Sonnet 5.6 and Qwen4 with camera input ([#47](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/47), [#48](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/48), [#49](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/49)), paired the fine-tuned Qwen3.5-2B with Opus 5.6 ([#50](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/50)),
+  and supplied six Human Scale runs with replay records, including an independent repeat for Qwen4 ([#51](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/51)).
 - [Jingdong Zhang](https://github.com/Evergreen0929): the brains Qwen4-35B-A3B and Qwen3.8-27B and their human scale, the RoboMaster 2022
   Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
   ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)); GPT-6.3 Astra and the player program for the Codex client
