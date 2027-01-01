@@ -145,8 +145,8 @@
   },
   "qwen4": {
    "name": "Qwen4-35B-A3B",
-   "settings": "`reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer",
-   "source": "[Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py)",
+   "settings": "`reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message",
+   "source": "[Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4` (in the camera track by vLLM 0.35.0rc1), called through [`examples/openai_player.py`](examples/openai_player.py)",
    "card": {
     "code": "QW4",
     "maker": "Qwen",
@@ -415,7 +415,7 @@
   },
   "sonnet56": {
    "name": "Claude Sonnet 5.6 (Claude Code)",
-   "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "settings": "medium effort in every exam, no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
    "source": "[Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-sonnet-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
    "card": {
     "code": "S56",
@@ -425,7 +425,7 @@
   },
   "fable52": {
    "name": "Claude Fable 5.2 (Claude Code)",
-   "settings": "medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
+   "settings": "medium effort in every exam, no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game",
    "source": "[Anthropic](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) ([Anthropic, 2026e](docs/REFERENCES.md#anthropic2026e)), model `claude-fable-5-2`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py)",
    "card": {
     "code": "FAB",
@@ -604,6 +604,23 @@
     "maker": "RobotWCT",
     "colour": "#ff9f7a",
     "title": "Moves-opponent"
+   }
+  },
+  "wct_platforms_sprint": {
+   "name": "`wct_platforms_sprint`",
+   "what": "the network of `wct_platforms_getup` trained further to cross platforms in stride, to run faster and to withstand harder pushes ([model card](policies/wct_platforms_sprint/MODEL_CARD.md))",
+   "weights": "[`policies/wct_platforms_sprint/`](policies/wct_platforms_sprint)",
+   "data": "data/wct_platforms_sprint",
+   "policy": "policies/wct_platforms_sprint",
+   "spot_turns": true,
+   "play": "platforms-sprint",
+   "source": "trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms_getup`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)), on motions of three experts trained here with PPO, and on 160 recordings of an earlier version of itself",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "PSP",
+    "maker": "Dechen Gao",
+    "colour": "#ffd84d",
+    "title": "Platforms Sprint"
    }
   }
  },
@@ -800,6 +817,12 @@
    "clock": 1000
   },
   {
+   "brain": "qwen4",
+   "records": "records/rgb/qwen4",
+   "track": "rgb",
+   "pull": 49
+  },
+  {
    "brain": "search",
    "records": "records/clock1000/search",
    "clock": 1000
@@ -820,6 +843,12 @@
    "records": "records/clock1000/sonnet56",
    "clock": 1000,
    "pull": 40
+  },
+  {
+   "brain": "sonnet56",
+   "records": "records/rgb/sonnet56",
+   "track": "rgb",
+   "pull": 48
   },
   {
    "brain": "hydrogen",
@@ -876,6 +905,12 @@
    "records": "records/clock1000/fable52",
    "clock": 1000,
    "pull": 46
+  },
+  {
+   "brain": "fable52",
+   "records": "records/rgb/fable52",
+   "track": "rgb",
+   "pull": 47
   }
  ],
  "pairs": [
@@ -887,6 +922,9 @@
   },
   {
    "records": "records/pairs/qwen35-2b-sft_vs_mpcmap"
+  },
+  {
+   "records": "records/pairs/qwen35-2b-sft_vs_opus56"
   }
  ],
  "league": {

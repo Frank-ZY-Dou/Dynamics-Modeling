@@ -285,6 +285,208 @@
    }
   },
   {
+   "brain": "qwen38",
+   "cerebellum": "moves-robust-s2",
+   "games": 32,
+   "searched": true,
+   "arenas": [
+    "quad12"
+   ],
+   "paces": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    2.0,
+    2.4,
+    3.2,
+    4.0
+   ],
+   "chaser": {
+    "human": 21.2,
+    "interval": [
+     17.5,
+     25.0
+    ],
+    "beaten_pace": 0.85,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.5,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evader": {
+    "human": 19.5,
+    "interval": [
+     16.8,
+     22.7
+    ],
+    "beaten_pace": 0.85,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.75,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "human": 20.4,
+    "interval": [
+     17.6,
+     23.8
+    ]
+   },
+   "by_arena": {
+    "quad12": {
+     "chaser": 21.2,
+     "evader": 19.5,
+     "both": 20.4
+    }
+   },
+   "falls": {
+    "chaser": 1,
+    "evader": 0
+   },
+   "over_rules": {
+    "points": 9.0,
+    "interval": [
+     7.3,
+     10.2
+    ]
+   }
+  },
+  {
+   "brain": "qwen4",
+   "cerebellum": "moves-robust-s2",
+   "games": 32,
+   "searched": true,
+   "arenas": [
+    "quad12"
+   ],
+   "paces": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.6,
+    0.8,
+    1.0,
+    1.2,
+    1.4,
+    1.6,
+    2.0,
+    2.4,
+    3.2,
+    4.0
+   ],
+   "chaser": {
+    "human": 20.0,
+    "interval": [
+     17.5,
+     22.5
+    ],
+    "beaten_pace": 0.8,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evader": {
+    "human": 18.0,
+    "interval": [
+     13.4,
+     22.7
+    ],
+    "beaten_pace": 0.8,
+    "share": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     0.5,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "both": {
+    "human": 19.0,
+    "interval": [
+     16.5,
+     21.8
+    ]
+   },
+   "by_arena": {
+    "quad12": {
+     "chaser": 20.0,
+     "evader": 18.0,
+     "both": 19.0
+    }
+   },
+   "falls": {
+    "chaser": 0,
+    "evader": 0
+   },
+   "over_rules": {
+    "points": 7.6,
+    "interval": [
+     6.7,
+     8.8
+    ]
+   }
+  },
+  {
    "brain": "mpc",
    "cerebellum": "moves-robust-s2",
    "games": 32,

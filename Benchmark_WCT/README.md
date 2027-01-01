@@ -69,11 +69,11 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 | | cerebellum | rating | as chaser | as evader |
 |---|---|---|---|---|
-| 1 | **`wct_platforms`** | +1.5 s | +0.4 | +1.1 |
-| 2 | **`wct_platforms_getup`** | +0.9 s | −0.1 | +1.0 |
-| 3 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
-| 4 | **SONIC** | −0.6 s | −0.8 | +0.2 |
-| 5 | **`wct_moves_opponent`** | −0.9 s | −0.9 | 0 |
+| 1 | **`wct_platforms`** | +1.5 s | +0.3 | +1.2 |
+| 2 | **`wct_platforms_sprint`** | +1.2 s | +0.2 | +0.9 |
+| 3 | **`wct_platforms_getup`** | +0.8 s | −0.1 | +1.0 |
+| 4 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
+| 5 | **SONIC** | −0.6 s | −0.8 | +0.2 |
 
 <!-- end of tables -->
 
@@ -83,7 +83,7 @@ eight other arenas of the league the map-based MPC brain catches sooner than it 
 ([what we measured](docs/RESULTS.md#a-brain-trained-for-the-exam-away-from-the-exam)).
 
 **Version 2 entries.** [Linzhan Mou](https://github.com/Friedrich-M) entered Claude Opus 5.6 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)), which has been in the camera track, too ([#39](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/39)), Claude Fable 5.2 ([#46](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/46)), Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)),
-DeepSeek-V4.1-Flash-1214 ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) and fine-tuned Qwen3.5-2B ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)), which has met three programs since ([#38](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/38)).
+DeepSeek-V4.1-Flash-1214 ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) and fine-tuned Qwen3.5-2B ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)), which has met three programs since ([#38](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/38)). Linzhan also ran the camera exam with [Fable 5.2](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/47), [Sonnet 5.6](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/48) and [Qwen4-35B-A3B](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/49), and paired [fine-tuned Qwen3.5-2B with Opus 5.6](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/50).
 [Xiaoyan Cong](https://oliver-cong02.github.io/) played by hand ([#35](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/35)) and entered Gemini 4 Neon ([#36](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/36)), Gemini 4 Hydrogen ([#42](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/42)), Gemini Helium ([#43](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/43)) and Gemini 4 Carbon ([#41](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/41)) with the Antigravity client,
 Claude Sonnet 5.6 ([#40](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/40)), GPT-6.1 Terra ([#45](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/45)) and GPT-6.2 Sol ([#44](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/44)).
 
@@ -195,7 +195,7 @@ Above, moments of recorded chases, with paler copies of both robots as they were
 | [`benchmark/`](benchmark) | players, matches, exams, the league and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |
 | [`policy/`](policy) | the default cerebellum, the controller of match 1, with its [model card](policy/MODEL_CARD.md) |
-| [`policies/`](policies) | further cerebellums, each with its model card and licence: three trained here, the others as their makers released them |
+| [`policies/`](policies) | further cerebellums, each with its model card and licence: five trained here, a relay of two, the others as their makers released them |
 | [`data/`](data) | how every cerebellum answers its commands, its moves and its proven crossings |
 | [`records/`](records) | every observation, answer, reply and state of the recorded games |
 | [`version1/`](version1) | version 1 of the game, whole |
@@ -226,7 +226,7 @@ Arm posture changes both the timing and the peak of a catch. The model cannot es
 - [Dechen Gao](https://github.com/gaodechen): the MPC brain, a planner with a learned critic, and its match against Qwen4-35B-A3B
   ([#8](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/8)); the Map-based MPC brain, which plans on the floor map of any arena ([#10](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/10)); the cerebellum
   `wct_platforms`, trained to cross platforms ([#19](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/19)), and `wct_platforms_getup`, trained
-  further to get up after a fall ([#20](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/20)); the option that keeps robots off the boundary line ([#22](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/22)); and the page on which a
+  further to get up after a fall ([#20](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/20)), and `wct_platforms_sprint`, which crosses platforms in stride, runs faster and withstands harder pushes ([#28](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/28)); the option that keeps robots off the boundary line ([#22](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/22)); and the page on which a
   person is the brain ([#25](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/25)).
 - [Linzhan Mou](https://github.com/Friedrich-M): a match goes on, and says so, when the system kills the process of one of its games
   ([#11](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/11)), and so do the other scripts ([#23](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/23)); Claude Opus 5.6 and the player program for the Claude Code client

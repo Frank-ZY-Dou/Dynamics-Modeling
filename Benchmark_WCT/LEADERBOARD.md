@@ -85,7 +85,10 @@ The same exam in a world that does not wait: an answer of n tokens, thinking inc
 | | brain | margin | caught, as chaser | average chase time | escaped, as evader | average time free | falls, exits | valid answers | tokens an answer | records |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | **Claude Opus 5.6 (Claude Code)** | **+1.1 s**<br><sub>−4.3 to +6.2, p = 0.690;<br>drawn starts alone +0.6</sub> | 14 of 16 | 10.8 s | 1 of 16 | 11.9 s | 0, 0 | 741 of 741 | – | [`records/rgb/opus56`](records/rgb/opus56) |
-| 2 | *Seeker (the camera track's reference brain)* | **−5.8 s**<br><sub>−9.9 to −2.5, p < 0.001;<br>drawn starts alone −5.9</sub> | 12 of 16 | 12.5 s | 0 of 16 | 6.7 s | 0, 0 | 628 of 628 | – | [`records/exam/seeker`](records/exam/seeker) |
+| 2 | **Claude Sonnet 5.6 (Claude Code)** | **−3.6 s**<br><sub>−9.2 to +2.1, p = 0.297;<br>drawn starts alone −1.7</sub> | 12 of 16 | 12.5 s | 1 of 16 | 8.9 s | 0, 1 | 615 of 615 | – | [`records/rgb/sonnet56`](records/rgb/sonnet56) |
+| 3 | *Seeker (the camera track's reference brain)* | **−5.8 s**<br><sub>−9.9 to −2.5, p < 0.001;<br>drawn starts alone −5.9</sub> | 12 of 16 | 12.5 s | 0 of 16 | 6.7 s | 0, 0 | 628 of 628 | – | [`records/exam/seeker`](records/exam/seeker) |
+| 4 | **Claude Fable 5.2 (Claude Code)** | **−7.8 s**<br><sub>−12.2 to −3.5, p = 0.005;<br>drawn starts alone −11.6</sub> | 9 of 16 | 17.0 s | 0 of 16 | 9.2 s | 1, 0 | 821 of 821 | – | [`records/rgb/fable52`](records/rgb/fable52) |
+| 5 | **Qwen4-35B-A3B** | **−9.0 s**<br><sub>−13.7 to −4.7, p < 0.001;<br>drawn starts alone −6.1</sub> | 11 of 16 | 15.3 s | 0 of 16 | 6.3 s | 0, 0 | 693 of 706 | – | [`records/rgb/qwen4`](records/rgb/qwen4) |
 
 The same exam for a brain that is given one picture every half second, from its robot's own camera, and nothing else: no positions and no map. The fixed rules know where both robots are ([the track](benchmark/README.md#the-onboard-rgb-camera-track)).
 
@@ -96,47 +99,51 @@ The same exam for a brain that is given one picture every half second, from its 
 | **Qwen3.5-2B, fine-tuned for this game** against Planner | 16 | +18.9 s | < 0.001 | 13 of 16 | 0 of 16 | [`records/pairs/qwen35-2b-sft_vs_search`](records/pairs/qwen35-2b-sft_vs_search) |
 | **Qwen3.5-2B, fine-tuned for this game** against MPC brain | 16 | +17.6 s | < 0.001 | 13 of 16 | 1 of 16 | [`records/pairs/qwen35-2b-sft_vs_mpc`](records/pairs/qwen35-2b-sft_vs_mpc) |
 | **Qwen3.5-2B, fine-tuned for this game** against Map-based MPC brain | 16 | +6.9 s | < 0.001 | 5 of 16 | 0 of 16 | [`records/pairs/qwen35-2b-sft_vs_mpcmap`](records/pairs/qwen35-2b-sft_vs_mpcmap) |
+| **Qwen3.5-2B, fine-tuned for this game** against Claude Opus 5.6 (Claude Code) | 16 | +10.5 s | < 0.001 | 13 of 16 | 0 of 16 | [`records/pairs/qwen35-2b-sft_vs_opus56`](records/pairs/qwen35-2b-sft_vs_opus56) |
 
 ## Cerebellums
 
 | | cerebellum | rating | as chaser | as evader | WCT Quad | WCT 8 m Quad | WCT 7 Quad, 2026 | WCT Backyard, 2021 | Blacklist Flight Club, 2018 | WCT 2 arena, 2017 | WCT arena, 2016 | WCT Meetup 13, 2016 | Chainstore, 2015 | falls, exits | crossings |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **`wct_platforms`** | **+1.5 s**<br><sub>+1.0 to +2.0</sub> | +0.4 | +1.1 | +2.4 | +0.5 | +1.7 | +0.5 | +1.0 | +0.7 | +3.3 | +1.7 | +1.7 | 0.1%, 0.5% | 26 |
-| 2 | **`wct_platforms_getup`** | **+0.9 s**<br><sub>+0.4 to +1.4</sub> | −0.1 | +1.0 | +1.8 | +0.4 | +0.2 | −0.6 | +0.6 | +1.1 | +3.1 | +0.3 | +0.8 | 0.0%, 0.3% | 30 |
-| 3 | **`wct_moves_robust_s2`** | **0**<br><sub>the zero</sub> | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.3%, 0.4% | 4 |
-| 4 | **SONIC** | **−0.6 s**<br><sub>−1.0 to −0.2</sub> | −0.8 | +0.2 | +0.3 | −0.8 | −2.3 | −1.1 | −0.2 | +0.8 | −1.5 | +0.1 | −0.7 | 0.1%, 0.5% | 0 |
-| 5 | **`wct_moves_opponent`** (sees the other robot) | **−0.9 s**<br><sub>−1.4 to −0.4</sub> | −0.9 | 0 | −0.2 | −0.4 | −1.0 | −1.2 | +0.2 | −0.7 | −0.7 | −2.9 | −1.4 | 0.3%, 0.2% | 3 |
-| 6 | **`wct_walls_clean_s4`** | **−0.9 s**<br><sub>−1.4 to −0.5</sub> | −0.8 | −0.1 | +0.1 | −0.1 | −1.0 | −1.0 | −0.5 | −0.7 | −1.1 | −2.3 | −1.5 | 0.0%, 0.3% | 0 |
-| 7 | **PHP student** | **−1.7 s**<br><sub>−2.7 to −0.8</sub> | −2.3 | +0.6 | −6.0 | +0.5 | −0.3 | −0.7 | −4.1 | −0.2 | −0.4 | −3.6 | −0.8 | 2.0%, 0.7% | 0 |
-| 8 | **GR00T decoupled** | **−3.2 s**<br><sub>−3.8 to −2.6</sub> | −3.0 | −0.2 | −2.2 | −0.7 | −3.6 | −4.1 | −1.1 | −2.8 | −5.5 | −5.5 | −3.2 | 0.1%, 0.2% | 0 |
-| 9 | **Super Visual Mimic, released policy** | **−3.9 s**<br><sub>−5.1 to −2.6</sub> | −4.4 | +0.5 | +0.7 | −5.4 | −3.0 | +0.2 | −4.9 | −0.7 | +2.3 | −10.7 | −13.3 | 9.8%, 0.7% | 0 |
-| 10 | **Holosoma FastSAC** | **−11.5 s**<br><sub>−12.2 to −10.8</sub> | −9.7 | −1.7 | −10.6 | −5.2 | −11.9 | −15.1 | −10.3 | −10.8 | −14.1 | −13.8 | −11.4 | 0.0%, 0.0% | 0 |
+| 1 | **`wct_platforms`** | **+1.5 s**<br><sub>+1.0 to +2.0</sub> | +0.3 | +1.2 | +2.3 | +0.5 | +1.7 | +0.6 | +0.9 | +0.6 | +3.3 | +1.9 | +1.6 | 0.1%, 0.5% | 26 |
+| 2 | **`wct_platforms_sprint`** | **+1.2 s**<br><sub>+0.6 to +1.7</sub> | +0.2 | +0.9 | +2.0 | +0.6 | +1.6 | +1.3 | +0.9 | −0.3 | +4.0 | −0.5 | +0.8 | 0.0%, 0.6% | 40 |
+| 3 | **`wct_platforms_getup`** | **+0.8 s**<br><sub>+0.4 to +1.3</sub> | −0.1 | +1.0 | +1.6 | +0.4 | +0.3 | −0.6 | +0.6 | +1.3 | +3.0 | −0.1 | +0.8 | 0.0%, 0.3% | 30 |
+| 4 | **`wct_moves_robust_s2`** | **0**<br><sub>the zero</sub> | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.3%, 0.5% | 4 |
+| 5 | **SONIC** | **−0.6 s**<br><sub>−1.0 to −0.2</sub> | −0.8 | +0.2 | +0.1 | −1.0 | −2.1 | −1.0 | 0 | +0.8 | −1.4 | +0.1 | −0.8 | 0.1%, 0.5% | 0 |
+| 6 | **`wct_moves_opponent`** (sees the other robot) | **−0.8 s**<br><sub>−1.3 to −0.3</sub> | −0.9 | 0 | −0.3 | −0.4 | −0.8 | −0.9 | +0.2 | −0.6 | −0.7 | −2.6 | −1.4 | 0.2%, 0.2% | 3 |
+| 7 | **`wct_walls_clean_s4`** | **−0.9 s**<br><sub>−1.4 to −0.5</sub> | −0.8 | −0.1 | 0 | −0.1 | −1.2 | −0.7 | −0.5 | −0.6 | −0.9 | −2.5 | −1.7 | 0.0%, 0.3% | 0 |
+| 8 | **PHP student** | **−1.7 s**<br><sub>−2.7 to −0.8</sub> | −2.3 | +0.6 | −6.2 | +0.6 | −0.2 | −0.9 | −4.1 | −0.1 | 0 | −3.6 | −1.1 | 2.1%, 0.7% | 0 |
+| 9 | **GR00T decoupled** | **−3.2 s**<br><sub>−3.8 to −2.6</sub> | −3.0 | −0.2 | −2.3 | −0.8 | −3.5 | −4.0 | −1.4 | −2.7 | −5.3 | −5.4 | −3.5 | 0.1%, 0.2% | 0 |
+| 10 | **Super Visual Mimic, released policy** | **−3.9 s**<br><sub>−5.1 to −2.7</sub> | −4.5 | +0.5 | +0.6 | −5.4 | −2.8 | +0.2 | −5.1 | −0.8 | +2.4 | −11.0 | −13.3 | 9.9%, 0.7% | 0 |
+| 11 | **Holosoma FastSAC** | **−11.5 s**<br><sub>−12.2 to −10.8</sub> | −9.7 | −1.8 | −11.0 | −5.3 | −11.8 | −15.0 | −10.2 | −10.8 | −14.0 | −13.7 | −11.6 | 0.0%, 0.0% | 0 |
 
-12,960 chases: everyone against everyone in 9 arenas, the fixed rules steering both robots, from 16 starts in both roles. Rating: seconds a chase; the difference of two ratings is how much longer the one stays free from the other than the other from it, as nearly as single numbers can say that of all pairs at once (least squares), counted from `wct_moves_robust_s2`; under it the range if the starts were drawn again (95%). As chaser and as evader: the two parts of it. Then the rating in each arena alone. Crossings: sides of platforms in all these arenas over which its driver is proven (doors.py).
+15,840 chases: everyone against everyone in 9 arenas, the fixed rules steering both robots, from 16 starts in both roles. Rating: seconds a chase; the difference of two ratings is how much longer the one stays free from the other than the other from it, as nearly as single numbers can say that of all pairs at once (least squares), counted from `wct_moves_robust_s2`; under it the range if the starts were drawn again (95%). As chaser and as evader: the two parts of it. Then the rating in each arena alone. Crossings: sides of platforms in all these arenas over which its driver is proven (doors.py).
 
 ### In towns on a hillside
 
 | | cerebellum | rating | as chaser | as evader | falls, exits | on flat floors |
 |---|---|---|---|---|---|---|
-| 1 | **`wct_platforms_getup`** | **+3.1 s**<br><sub>+1.8 to +4.3</sub> | +2.3 | +0.8 | 8%, 5% | 2 |
-| 2 | **`wct_walls_clean_s4`** | **+2.2 s**<br><sub>+1.0 to +3.4</sub> | +1.6 | +0.6 | 9%, 7% | 6 |
+| 1 | **`wct_platforms_getup`** | **+3.1 s**<br><sub>+1.8 to +4.3</sub> | +2.3 | +0.8 | 8%, 5% | 3 |
+| 2 | **`wct_walls_clean_s4`** | **+2.2 s**<br><sub>+1.0 to +3.4</sub> | +1.6 | +0.6 | 9%, 7% | 7 |
 | 3 | **`wct_platforms`** | **+0.4 s**<br><sub>−0.8 to +1.8</sub> | +0.5 | −0.1 | 14%, 6% | 1 |
-| 4 | **`wct_moves_opponent`** | **+0.1 s**<br><sub>−1.1 to +1.2</sub> | +0.1 | 0 | 14%, 6% | 5 |
-| 5 | **`wct_moves_robust_s2`** | **0**<br><sub>the zero</sub> | 0 | 0 | 14%, 8% | 3 |
-| 6 | **PHP student** | **−1.0 s**<br><sub>−2.2 to +0.2</sub> | −0.9 | −0.1 | 19%, 6% | 7 |
-| 7 | **Super Visual Mimic, released policy** | **−1.9 s**<br><sub>−3.0 to −0.7</sub> | −1.8 | −0.1 | 19%, 9% | 9 |
-| 8 | **SONIC** | **−12.8 s**<br><sub>−13.9 to −11.7</sub> | −9.8 | −3.0 | 57%, 2% | 4 |
-| 9 | **Holosoma FastSAC** | **−13.8 s**<br><sub>−14.8 to −12.7</sub> | −10.6 | −3.2 | 58%, 0% | 10 |
-| 10 | **GR00T decoupled** | **−14.9 s**<br><sub>−16.0 to −13.8</sub> | −10.9 | −4.0 | 59%, 6% | 8 |
+| 4 | **`wct_moves_opponent`** | **+0.1 s**<br><sub>−1.1 to +1.2</sub> | +0.1 | 0 | 14%, 6% | 6 |
+| 5 | **`wct_moves_robust_s2`** | **0**<br><sub>the zero</sub> | 0 | 0 | 14%, 8% | 4 |
+| 6 | **PHP student** | **−1.0 s**<br><sub>−2.2 to +0.2</sub> | −0.9 | −0.1 | 19%, 6% | 8 |
+| 7 | **Super Visual Mimic, released policy** | **−1.9 s**<br><sub>−3.0 to −0.7</sub> | −1.8 | −0.1 | 19%, 9% | 10 |
+| 8 | **SONIC** | **−12.8 s**<br><sub>−13.9 to −11.7</sub> | −9.8 | −3.0 | 57%, 2% | 5 |
+| 9 | **Holosoma FastSAC** | **−13.8 s**<br><sub>−14.8 to −12.7</sub> | −10.6 | −3.2 | 58%, 0% | 11 |
+| 10 | **GR00T decoupled** | **−14.9 s**<br><sub>−16.0 to −13.8</sub> | −10.9 | −4.0 | 59%, 6% | 9 |
 
 17,280 chases in 12 generated arenas that have no flat way ([stairs, ledges and gates](docs/ARENAS.md#arenas-whose-ground-goes-up-and-down)), under the same rules and counted as above; the last column: the place in the league above. Half of the starts were drawn by a lottery whose round was named beforehand.
+
+Not rated yet: `wct_platforms_sprint` (lacks 3,840 chases).
 
 ## What was entered
 
 | brain | source | settings |
 |---|---|---|
 | **Gemini 4 Neon (Antigravity)** | [Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026](docs/REFERENCES.md#google2026)), model `gemini-4-neon` (`gemini-4-neon-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py) | medium effort in both exams, no tools, one model call per answer. The Antigravity client adds about 400 tokens of its own to every request, so this is an agent by the rule of CONTRIBUTING.md |
-| **Qwen4-35B-A3B** | [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4`, called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
+| **Qwen4-35B-A3B** | [Qwen](https://huggingface.co/Qwen/Qwen4-35B-A3B) ([Qwen Team, 2026b](docs/REFERENCES.md#qwen2026b)), open weights `Qwen/Qwen4-35B-A3B` at revision `c93e56b`, served in BF16 on two NVIDIA A100 by vLLM ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)) in the image `vllm/vllm-openai:qwen4` (in the camera track by vLLM 0.35.0rc1), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` low, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message |
 | **Qwen3.8-27B** | [Qwen](https://huggingface.co/Qwen/Qwen3.8-27B) ([Qwen Team, 2026a](docs/REFERENCES.md#qwen2026a)), open weights `Qwen/Qwen3.8-27B` at revision `1d4bf0f`, served in BF16 on two NVIDIA A100 by vLLM 0.30.0 ([Kwon et al., 2023](docs/REFERENCES.md#kwon2023)), called through [`examples/openai_player.py`](examples/openai_player.py) | `reasoning_effort` medium, sampling of the model's `generation_config.json` (temperature 1.0, top_p 0.95, top_k 20), at most 16384 output tokens an answer, thinking included; no tools, one model call per answer |
 | **GPT-6.3 Astra (Codex)** | Model `gpt-6.3-astra` via the [repository player](examples/codex_player.py), CLI 0.180.0 ([model details](docs/REFERENCES.md#openai2026c)), played by [Jionghao Wang](https://github.com/shanemankiw) | Agent, medium effort, default sampling and output limits, one ephemeral session per decision. The client adds 10 tool definitions and two instruction messages. One exec event was logged on the first turn of clocked game g05. All output tokens, including reasoning, count toward the clock. Recorded 2026-12-30 UTC. |
 | **GPT-6.2 Sol (Codex)** | [OpenAI](https://developers.openai.com/api/docs/models/gpt-6.2-sol) ([OpenAI, 2026b](docs/REFERENCES.md#openai2026b)), model `gpt-6.2-sol`, called through the Codex command-line client 0.180.0 by [`examples/codex_player.py`](examples/codex_player.py) | medium effort in both exams. The Codex client sends the definitions of 10 tools of its own and two notes on working with other agents with every request and cannot be told to leave them out, so this is an agent by the rule of CONTRIBUTING.md: in 27 of its 1,864 answers the model called a tool first and answered in a second model call; every other answer was one model call |
@@ -164,8 +171,8 @@ The same exam for a brain that is given one picture every half second, from its 
 | **Gemini 4 Carbon (Antigravity)** | [Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026b](docs/REFERENCES.md#google2026b)), model `gemini-4-carbon` (`gemini-4-carbon-medium` at the client), called through the Antigravity command-line client (1.6.6, and 1.6.7 since it replaced itself 18 minutes into the first exam) by [`examples/antigravity_player.py`](examples/antigravity_player.py) | medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model never called it: every answer was one model call |
 | **Gemini Helium (Antigravity)** | [Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026d](docs/REFERENCES.md#google2026d)), model `gemini-helium` (`gemini-helium-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py) | medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model never called it: every answer was one model call |
 | **Gemini 4 Hydrogen (Antigravity)** | [Google](https://deepmind.google/models/gemini/) ([Google DeepMind, 2026c](docs/REFERENCES.md#google2026c)), model `gemini-4-hydrogen` (`gemini-4-hydrogen-medium` at the client), called through the Antigravity command-line client 1.6.6 by [`examples/antigravity_player.py`](examples/antigravity_player.py) | medium effort in both exams. The Antigravity client adds about 400 tokens of its own to every request and leaves one tool of its own within reach (`manage_task`, for its background tasks) although the player asks for none, so this is an agent by the rule of CONTRIBUTING.md; the model called it in 1 of its 1,286 answers and gave that answer in a second model call; every other answer was one model call |
-| **Claude Sonnet 5.6 (Claude Code)** | [Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-sonnet-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py) | medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game |
-| **Claude Fable 5.2 (Claude Code)** | [Anthropic](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) ([Anthropic, 2026e](docs/REFERENCES.md#anthropic2026e)), model `claude-fable-5-2`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py) | medium effort in both exams, no tools, one model call per answer. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game |
+| **Claude Sonnet 5.6 (Claude Code)** | [Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ([Anthropic, 2026d](docs/REFERENCES.md#anthropic2026d)), model `claude-sonnet-5-6`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py) | medium effort in every exam, no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game |
+| **Claude Fable 5.2 (Claude Code)** | [Anthropic](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) ([Anthropic, 2026e](docs/REFERENCES.md#anthropic2026e)), model `claude-fable-5-2`, called through the Claude Code command-line client 2.1.358 by [`examples/claude_player.py`](examples/claude_player.py) | medium effort in every exam, no tools, one model call per answer; in the camera track the turn's picture goes before the text of the same message. The Claude Code client adds about 1,900 characters of its own to every request and cannot be told to leave them out under a login, so this is an agent by the rule of CONTRIBUTING.md: a version line, a line that calls the model a Claude agent, a note with the account's e-mail address, and a note on the environment (folder, platform, how to handle files, the model's name, the date); nothing about the game |
 
 | cerebellum | what | source | licence of the weights |
 |---|---|---|---|
@@ -179,6 +186,7 @@ The same exam for a brain that is given one picture every half second, from its 
 | **`wct_platforms`** | the same network trained further on run-ups that start off the ideal line and on low, thin decks: crosses platforms more often ([model card](policies/wct_platforms/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
 | **`wct_platforms_getup`** | the network of `wct_platforms` trained further to get up after a fall ([model card](policies/wct_platforms_getup/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
 | **`wct_moves_opponent`** | the reference trained further with another robot in its depth image, so that it no longer holds back from the one that it chases; it sees its opponent ([model card](policies/wct_moves_opponent/MODEL_CARD.md)) | trained further from `wct_moves_robust_s2` for this benchmark ([`training/train_opponent.py`](training/train_opponent.py)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)) | Apache-2.0 |
+| **`wct_platforms_sprint`** | the network of `wct_platforms_getup` trained further to cross platforms in stride, to run faster and to withstand harder pushes ([model card](policies/wct_platforms_sprint/MODEL_CARD.md)) | trained for this benchmark ([`training/`](training)) with the training code of [Super Visual Mimic](https://github.com/SuperVisualMimic/SuperVisualMimic) ([Liu et al., 2026](docs/REFERENCES.md#liu2026)) at commit `6db2a22`, from the weights of `wct_platforms_getup`, on its clips rebuilt for this arena and on moves made with the motion matcher of [Perceptive Humanoid Parkour](https://github.com/amazon-far/php_parkour) ([Wu et al., 2026](docs/REFERENCES.md#wu2026)), on motions of three experts trained here with PPO, and on 160 recordings of an earlier version of itself | Apache-2.0 |
 
 <!-- end of tables -->
 
@@ -188,12 +196,14 @@ The scale below covers the thirteen language models that were on this board on 3
 
 ## Brains on the human scale
 
-**Version 2 · 5 of 13 language models · 9 programs.** Each brain steers the same G1 with Moves-robust in the 12 m Quad. The opponent is a simulated person whose speed changes between games. The [two exams](#brains) use a different opponent and have their own rankings.
+**Version 2 · 7 of 13 language models · 9 programs.** Each brain steers the same G1 with Moves-robust in the 12 m Quad. The opponent is a simulated person whose speed changes between games. The [two exams](#brains) use a different opponent and have their own rankings.
 
 The scale runs from a stationary simulated person (0%) to one moving at 4 m/s (100%). Each role gets its own calibration. The overall score averages both roles. Parentheses show 95% bootstrap intervals over four starts. Differences use paired draws against the fixed rules. With so few starts, small gaps offer little evidence of a ranking.
 
 | Brain | Human scale | Chasing | Evading | Points above fixed rules | Games |
 |---|---:|---:|---:|---:|---:|
+| [Qwen3.8-27B](records/human_scale_brains/quad12/qwen38_on_moves-robust-s2.json) | 20.4% (17.6 to 23.8) | 21.2% (17.5 to 25.0) | 19.5% (16.8 to 22.7) | 9.0 (7.3 to 10.2) | 32 |
+| [Qwen4-35B-A3B](records/human_scale_brains/quad12/qwen4_on_moves-robust-s2.json) | 19.0% (16.5 to 21.8) | 20.0% (17.5 to 22.5) | 18.0% (13.4 to 22.7) | 7.6 (6.7 to 8.8) | 32 |
 | [MPC brain](records/human_scale_brains/quad12/mpc_on_moves-robust-s2.json) | 17.8% (14.6 to 23.0) | 17.5% (12.5 to 23.8) | 18.0% (14.7 to 21.7) | 6.4 (4.1 to 8.8) | 32 |
 | [Map-based MPC](records/human_scale_brains/quad12/mpcmap_on_moves-robust-s2.json) | 17.6% (13.9 to 23.0) | 18.8% (13.8 to 25.0) | 16.5% (13.4 to 21.1) | 6.3 (4.2 to 8.8) | 32 |
 | [Qwen3.5-2B (fine-tuned)](records/human_scale_brains/quad12/qwen35-2b-sft_on_moves-robust-s2.json) | 16.1% (12.1 to 22.4) | 18.8% (12.5 to 25.0) | 13.5% (8.8 to 20.2) | 4.8 (1.9 to 8.6) | 32 |
@@ -209,13 +219,13 @@ The scale runs from a stationary simulated person (0%) to one moving at 4 m/s (1
 | [Wanders about](records/human_scale_brains/quad12/wander_on_moves-robust-s2.json) | 6.8% (3.6 to 11.5) | 16.6% (10.6 to 23.8) | -3.0% (-5.2 to -0.8) | -4.6 (-6.5 to -2.6) | 32 |
 | [Stands still](records/human_scale_brains/quad12/still_on_moves-robust-s2.json) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | -11.4 (-14.1 to -9.4) | 32 |
 
-**Awaiting verified V2 games** — Qwen3.8-27B, Qwen4-35B-A3B, Ministral 3 14B Reasoning, GPT-6.3 Astra (Codex), Claude Opus 5.6 (Claude Code), Gemini 4 Neon (Antigravity), Kimi K3.1 Pro, DeepSeek-V4.1-Flash-1214. These entries have no score here yet.
+**Awaiting verified V2 games** — Ministral 3 14B Reasoning, GPT-6.3 Astra (Codex), Claude Opus 5.6 (Claude Code), Gemini 4 Neon (Antigravity), Kimi K3.1 Pro, DeepSeek-V4.1-Flash-1214. These entries have no score here yet.
 
 ### Protocol and checks
 
 Each brain plays both roles from seeds 0–3, with 30 simulated seconds per game and no thinking clock. For each role and start the released search halves a grid of 15 speeds four times. That gives 32 played games per brain. To estimate the curve, the search counts unplayed speeds below the winning threshold as wins and those above it as losses. The referee integrates the win fraction over speed. Each of the four simulated reference players plays all 120 games. The reference at 1.4 m/s marks walking and the one at 2.7 m/s marks jogging.
 
-All 928 games shown here replayed exactly. See the [scores](records/human_scale_brains/human_scale.json), [game tables](records/human_scale_brains/quad12) and [verification record](records/human_scale_brains/audit.json). The tables reproduce the scores. The verification record contains state digests and counts. Model weights and private client logs are excluded.
+All 992 games shown here replayed exactly. See the [scores](records/human_scale_brains/human_scale.json), [game tables](records/human_scale_brains/quad12) and [verification record](records/human_scale_brains/audit.json). The tables reproduce the scores. The verification record contains state digests and counts. Model weights and private client logs are excluded.
 
 Run this from `Benchmark_WCT` to recompute the table and check the published scores.
 

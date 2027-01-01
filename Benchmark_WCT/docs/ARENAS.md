@@ -217,7 +217,7 @@ crawl goes down before it, crawls through and gets up on the other side, which t
 was trained to crawl, but the planner of [SONIC](../policies/sonic/MODEL_CARD.md) has a mode for it. [`platforms_crawl`](../policies/platforms_crawl/MODEL_CARD.md) is a relay in one robot, `wct_platforms` on its feet and SONIC on its hands and knees:
 `--match rules@platforms-crawl,search@platforms-crawl`. It is measured as the ledges are, under a roof of 0.80 m: 24 of 24 trials for the relay, 20 of 24 for SONIC alone, who does not always get up again and is therefore not sent through. What that is worth: in the sixteen walled towns here, the fixed rules steering both robots, a chaser that crawls touches the evader in 41 of the 123 chases that begin with the wall between them, and one on the same feet that cannot in none; they end 3.9 s sooner (95%: 2.6 to 5.2). In the maps with low passages (200 to 231) it is 101 of 123 and none where a wall stands between the two. Where a bridge does, there is a way over it by the stairs at its ends, and crawling pays all the same: 42 of 77 against 10, for on the way over the robot falls or leaves the area in 53, mostly on or beside those stairs.
 
-**What the ten cerebellums make of it.** Each made the same 96 trips between places drawn at random, eight in each of twelve towns (101 to 112), under the driver of the game:
+**What ten cerebellums make of it.** `wct_platforms_sprint` came later and has not made these trips; it climbs and drops off 0.45 m. Each of the others made the same 96 trips between places drawn at random, eight in each of twelve towns (101 to 112), under the driver of the game:
 
 | cerebellum | trips that got there | climbs | drops off | up and down a stair of five steps, of 24 trials |
 |---|---|---|---|---|
@@ -234,4 +234,4 @@ was trained to crawl, but the planner of [SONIC](../policies/sonic/MODEL_CARD.md
 
 The seven with a depth camera got there 46 to 79 times, the three that are blind 5 to 6 times. None of ours has had a flight of stairs in its training. On flat floors one does not see the difference: SONIC, which is blind, stands fourth of ten in [the league](../LEADERBOARD.md#cerebellums).
 
-**The league in these towns.** 17,280 chases between the ten cerebellums: the seven that see fall in 8 % to 19 % of theirs, the three that are blind in 57 % to 59 %. [The table](../LEADERBOARD.md#in-towns-on-a-hillside), and [what it says](RESULTS.md#stairs-ask-for-sight).
+**The league in these towns.** 17,280 chases between these ten cerebellums: the seven that see fall in 8 % to 19 % of theirs, the three that are blind in 57 % to 59 %. [The table](../LEADERBOARD.md#in-towns-on-a-hillside), and [what it says](RESULTS.md#stairs-ask-for-sight).
