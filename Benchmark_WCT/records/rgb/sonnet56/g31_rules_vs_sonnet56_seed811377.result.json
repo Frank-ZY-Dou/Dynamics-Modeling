@@ -1,0 +1,143 @@
+{
+ "game": 2,
+ "label": "g31_rules_vs_sonnet56_seed811377",
+ "field": "wct",
+ "track": "rgb",
+ "index": 31,
+ "chaser": "rules",
+ "evader": "sonnet56",
+ "seed": 811377,
+ "draw": "6776388:677c13a0f6c62ccaad33fa21bc9dc25a10da546720a9dabd181b924047002188",
+ "limit": 30.0,
+ "arena": "wct_quad_v4",
+ "policy": "policy",
+ "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+ "brain": {
+  "chaser": "rules",
+  "evader": "sonnet56"
+ },
+ "cerebellum": {
+  "chaser": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "motion": "data/wct_moves_robust_s2/motion.json",
+   "spot_turns": true,
+   "sees_robots": false
+  },
+  "evader": {
+   "name": "moves-robust-s2",
+   "policy": "policy",
+   "moves": "data/wct_moves_robust_s2/quad12/moves.json",
+   "doors": "data/wct_moves_robust_s2/quad12/doors.json",
+   "motion": "data/wct_moves_robust_s2/motion.json",
+   "spot_turns": true,
+   "sees_robots": false
+  }
+ },
+ "trials": {
+  "evader": {
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "answered": 12,
+   "not_answered": 0,
+   "seconds": 35.6,
+   "median_seconds": 2.43,
+   "usage": {
+    "cache_creation_input_tokens": 12887,
+    "cache_read_input_tokens": 8640,
+    "input_tokens": 24,
+    "output_tokens": 3390,
+    "thinking_tokens": 3169
+   }
+  }
+ },
+ "summary": {
+  "seed": 811377,
+  "players": {
+   "chaser": "rules",
+   "evader": "sonnet56"
+  },
+  "start": "plate",
+  "evader_start": [
+   -3.0,
+   1.0
+  ],
+  "outcome": "chaser fell",
+  "seconds": 5.4,
+  "body_tag": false,
+  "invalid": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "ends": {
+   "chaser": [
+    -2.77,
+    2.25,
+    0.18
+   ],
+   "evader": [
+    -3.75,
+    1.7,
+    0.74
+   ]
+  },
+  "over_line": {
+   "chaser": null,
+   "evader": null
+  },
+  "touched_last_second": {
+   "chaser": [
+    "tc_mid_s",
+    "tc_post_se",
+    "tc_rail_s",
+    "tc_south",
+    "tc_to_left_table"
+   ],
+   "evader": []
+  },
+  "room_at_end": {
+   "chaser": 0.38,
+   "evader": 0.65
+  },
+  "held_steps": {
+   "chaser": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0,
+    "line": 0
+   },
+   "evader": {
+    "stay": 0,
+    "brake": 0,
+    "slow": 0,
+    "line": 0
+   }
+  },
+  "thinking_s": {
+   "chaser": 0.0,
+   "evader": 38.13
+  },
+  "doors_used": {
+   "chaser": [],
+   "evader": []
+  },
+  "stuck": {
+   "chaser": 0,
+   "evader": 0
+  },
+  "at_end": {
+   "chaser": {
+    "phase": "floor",
+    "events": []
+   },
+   "evader": {
+    "phase": "floor",
+    "events": []
+   }
+  },
+  "real_time_factor": 0.14
+ },
+ "states_sha256": "b6caef00ee4136afce07ec6b33e8b0d5b3f63f152ab40b3229d17488043cbf3c"
+}

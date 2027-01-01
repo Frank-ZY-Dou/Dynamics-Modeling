@@ -159,7 +159,7 @@ A small push is 0.6 m/s in a random direction every 1.5 s. A leap from nothing i
 
 So the quicker crossings do not change these games: the driver seldom takes a crossing, and only if it saves two seconds.
 
-I played the whole league of 31 December with it, on the seeds of its draw (6770603): 2,592 chases in nine arenas against the nine others whose networks I have. The games against SONIC are missing, because I did not have its networks, so the leaderboard shows it as not rated yet, with 288 chases to go. The programs of 23 of the chases crashed on the computer cluster; only these were played again. Against the eight opponents that both have met, on the same starts:
+I played the whole league of 31 December with it, on the seeds of its draw (6770603): 2,592 chases in nine arenas against the nine others whose networks I have. The original run omitted SONIC because its networks were unavailable to the runner. The benchmark team replayed all 2,592 submitted games and played the remaining 288 against SONIC on the same draw. The [league](../../LEADERBOARD.md#cerebellums) includes all ten opponents. The comparison below keeps the original eight common opponents. The programs of 23 of the chases crashed on the computer cluster; only these were played again. Against the eight opponents that both have met, on the same starts:
 
 | 2,304 chases each | `wct_platforms_getup` | `wct_platforms_sprint` |
 |---|---|---|
