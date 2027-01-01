@@ -192,12 +192,14 @@ The scale below covers the thirteen language models that were on this board on 3
 
 ## Brains on the human scale
 
-**Version 2 · 5 of 13 language models · 9 programs.** Each brain steers the same G1 with Moves-robust in the 12 m Quad. The opponent is a simulated person whose speed changes between games. The [two exams](#brains) use a different opponent and have their own rankings.
+**Version 2 · 7 of 13 language models · 9 programs.** Each brain steers the same G1 with Moves-robust in the 12 m Quad. The opponent is a simulated person whose speed changes between games. The [two exams](#brains) use a different opponent and have their own rankings.
 
 The scale runs from a stationary simulated person (0%) to one moving at 4 m/s (100%). Each role gets its own calibration. The overall score averages both roles. Parentheses show 95% bootstrap intervals over four starts. Differences use paired draws against the fixed rules. With so few starts, small gaps offer little evidence of a ranking.
 
 | Brain | Human scale | Chasing | Evading | Points above fixed rules | Games |
 |---|---:|---:|---:|---:|---:|
+| [Qwen3.8-27B](records/human_scale_brains/quad12/qwen38_on_moves-robust-s2.json) | 20.4% (17.6 to 23.8) | 21.2% (17.5 to 25.0) | 19.5% (16.8 to 22.7) | 9.0 (7.3 to 10.2) | 32 |
+| [Qwen4-35B-A3B](records/human_scale_brains/quad12/qwen4_on_moves-robust-s2.json) | 19.0% (16.5 to 21.8) | 20.0% (17.5 to 22.5) | 18.0% (13.4 to 22.7) | 7.6 (6.7 to 8.8) | 32 |
 | [MPC brain](records/human_scale_brains/quad12/mpc_on_moves-robust-s2.json) | 17.8% (14.6 to 23.0) | 17.5% (12.5 to 23.8) | 18.0% (14.7 to 21.7) | 6.4 (4.1 to 8.8) | 32 |
 | [Map-based MPC](records/human_scale_brains/quad12/mpcmap_on_moves-robust-s2.json) | 17.6% (13.9 to 23.0) | 18.8% (13.8 to 25.0) | 16.5% (13.4 to 21.1) | 6.3 (4.2 to 8.8) | 32 |
 | [Qwen3.5-2B (fine-tuned)](records/human_scale_brains/quad12/qwen35-2b-sft_on_moves-robust-s2.json) | 16.1% (12.1 to 22.4) | 18.8% (12.5 to 25.0) | 13.5% (8.8 to 20.2) | 4.8 (1.9 to 8.6) | 32 |
@@ -213,13 +215,13 @@ The scale runs from a stationary simulated person (0%) to one moving at 4 m/s (1
 | [Wanders about](records/human_scale_brains/quad12/wander_on_moves-robust-s2.json) | 6.8% (3.6 to 11.5) | 16.6% (10.6 to 23.8) | -3.0% (-5.2 to -0.8) | -4.6 (-6.5 to -2.6) | 32 |
 | [Stands still](records/human_scale_brains/quad12/still_on_moves-robust-s2.json) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | -11.4 (-14.1 to -9.4) | 32 |
 
-**Awaiting verified V2 games** — Qwen3.8-27B, Qwen4-35B-A3B, Ministral 3 14B Reasoning, GPT-6.3 Astra (Codex), Claude Opus 5.6 (Claude Code), Gemini 4 Neon (Antigravity), Kimi K3.1 Pro, DeepSeek-V4.1-Flash-1214. These entries have no score here yet.
+**Awaiting verified V2 games** — Ministral 3 14B Reasoning, GPT-6.3 Astra (Codex), Claude Opus 5.6 (Claude Code), Gemini 4 Neon (Antigravity), Kimi K3.1 Pro, DeepSeek-V4.1-Flash-1214. These entries have no score here yet.
 
 ### Protocol and checks
 
 Each brain plays both roles from seeds 0–3, with 30 simulated seconds per game and no thinking clock. For each role and start the released search halves a grid of 15 speeds four times. That gives 32 played games per brain. To estimate the curve, the search counts unplayed speeds below the winning threshold as wins and those above it as losses. The referee integrates the win fraction over speed. Each of the four simulated reference players plays all 120 games. The reference at 1.4 m/s marks walking and the one at 2.7 m/s marks jogging.
 
-All 928 games shown here replayed exactly. See the [scores](records/human_scale_brains/human_scale.json), [game tables](records/human_scale_brains/quad12) and [verification record](records/human_scale_brains/audit.json). The tables reproduce the scores. The verification record contains state digests and counts. Model weights and private client logs are excluded.
+All 992 games shown here replayed exactly. See the [scores](records/human_scale_brains/human_scale.json), [game tables](records/human_scale_brains/quad12) and [verification record](records/human_scale_brains/audit.json). The tables reproduce the scores. The verification record contains state digests and counts. Model weights and private client logs are excluded.
 
 Run this from `Benchmark_WCT` to recompute the table and check the published scores.
 
