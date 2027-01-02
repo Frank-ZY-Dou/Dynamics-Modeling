@@ -1,4 +1,4 @@
-"""Plot per-trial differences for the full-coverage force comparison (Fig. 8)."""
+"""Plot per-trial differences for the full-coverage force comparison (Fig. 6)."""
 
 from __future__ import annotations
 

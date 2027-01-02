@@ -39,6 +39,8 @@ $$\Delta\hat q_{j,t+1}\;[\mathrm{deg}] = -\frac{i^{\mathrm{push}}_{j,t} - i^{\ma
 
 With currents in mA and angles in degrees, this rule beats zero displacement on every pair (0.138° test MAE, 0.137° validation). Reversing the sign gives 0.764° test MAE. The 23 other joint assignments average 0.517° (best 0.315°). Each assignment applies to all six pairs. See the [current check](results/current_check.csv).
 
+We also compared model D’s fitted target with the next encoder sample before integrating the dynamics. This [post hoc control](report/README.md#additional-controls) gives lower arm MAE than its rollout on 30 of 31 trials in each evaluation split. The reported system comparison uses the rollout throughout.
+
 In MJX rollouts, D reconstructs this [paired deflection](results/deflection.csv) at 0.088° MAE (0.365° for A, 0.138° for B). Both the raw current check and the paired rollout analysis were added after scoring.
 
 ## Protocol
