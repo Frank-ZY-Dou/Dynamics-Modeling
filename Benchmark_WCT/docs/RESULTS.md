@@ -146,13 +146,17 @@ On flat floors a better brain keeps an evader free for longer ([above](#where-a-
 | brain | role | seconds gained on the fixed rules (95 of 100) | ends with a tag, of 192 | it falls or runs out itself |
 |---|---|---|---|---|
 | the fixed rules | evader | 0 | 101 | 22 |
-| the planner | evader | 0.0 s (−2.4 to +2.6) | 86 | 30 |
-| the map-based MPC brain | evader | +1.3 s (−0.2 to +2.9) | 46 | 59 |
+| the planner | evader | 0.0 s (−2.4 to +2.7) | 86 | 30 |
+| the map-based MPC brain | evader | +1.3 s (−0.3 to +2.8) | 46 | 59 |
+| fine-tuned Qwen3.5-2B | evader | −1.4 s (−3.3 to +0.4) | 79 | 52 |
 | the fixed rules | chaser | 0 | 101 | 60 |
-| the planner | chaser | −0.6 s (−2.5 to +1.2) | 91 | 62 |
+| the planner | chaser | −0.6 s (−2.6 to +1.1) | 91 | 62 |
 | the map-based MPC brain | chaser | +0.1 s (−2.2 to +2.3) | 97 | 61 |
+| fine-tuned Qwen3.5-2B | chaser | −5.9 s (−7.1 to −4.7) | 27 | 54 |
 
 The map-based MPC brain flees well: it is tagged in 46 chases, where the fixed rules are in 101. But it falls or runs out in 59, where they do in 22, and the seconds are gone. The body gives out before the plan pays. The bodies meanwhile lie far apart in these towns: the chasing halves of [their ratings](../LEADERBOARD.md#in-towns-on-a-hillside) by 13.2 s, the fleeing halves by 4.8 s. We had written down before the games that neither planner would gain more than four seconds as evader, nor anything beyond chance as chaser. Room for an entry: a brain that knows what its body can do on a stair, or a body that can do there what the brain asks.
+
+[The model that was fine-tuned for the exam](#a-brain-trained-for-the-exam-away-from-the-exam) played the same 384 chases. It was trained in the flat arena of the exam alone: as chaser it catches 5.9 s later than the fixed rules and touches the evader in 27 of 192 chases, where they touch it in 101; as evader it is level with them.
 
 ```bash
 python benchmark/play.py --match search@platforms,rules@platforms --arena map_101 --seeds 16 --from-seed 46000 --out runs/town      # one town, the planner in both roles
