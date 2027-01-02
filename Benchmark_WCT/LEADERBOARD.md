@@ -194,7 +194,7 @@ These tables are counted from [`records/`](records) by [`benchmark/leaderboard.p
 
 ## Brains on the human scale
 
-**Version 2 · 12 language models · 9 programs.** Each brain steers the same G1 with Moves-robust in the 12 m Quad. The opponent is a simulated person whose speed changes between games. The [two exams](#brains) use a different opponent and have their own rankings.
+**Version 2 · 13 language models · 9 programs.** Each brain steers the same G1 with Moves-robust in the 12 m Quad. The opponent is a simulated person whose speed changes between games. The [two exams](#brains) use a different opponent and have their own rankings.
 
 The scale runs from a stationary simulated person (0%) to one moving at 4 m/s (100%). Each role gets its own calibration. The overall score averages both roles. Parentheses show 95% bootstrap intervals over four starts. Differences use paired draws against the fixed rules. With so few starts, small gaps offer little evidence of a ranking.
 
@@ -208,6 +208,7 @@ The scale runs from a stationary simulated person (0%) to one moving at 4 m/s (1
 | [Qwen4-35B-A3B](records/human_scale_brains/quad12/qwen4_on_moves-robust-s2.json) | 19.0% (16.5 to 21.8) | 20.0% (17.5 to 22.5) | 18.0% (13.4 to 22.7) | 7.6 (6.7 to 8.8) | 32 |
 | [MPC brain](records/human_scale_brains/quad12/mpc_on_moves-robust-s2.json) | 17.8% (14.6 to 23.0) | 17.5% (12.5 to 23.8) | 18.0% (14.7 to 21.7) | 6.4 (4.1 to 8.8) | 32 |
 | [Map-based MPC](records/human_scale_brains/quad12/mpcmap_on_moves-robust-s2.json) | 17.6% (13.9 to 23.0) | 18.8% (13.8 to 25.0) | 16.5% (13.4 to 21.1) | 6.3 (4.2 to 8.8) | 32 |
+| [Ministral 3 14B Reasoning](records/human_scale_brains/quad12/ministral3_on_moves-robust-s2.json) | 16.3% (13.0 to 20.1) | 17.5% (12.5 to 23.8) | 15.0% (13.4 to 16.7) | 4.9 (2.9 to 6.8) | 32 |
 | [DeepSeek-V4.1-Flash-1214](records/human_scale_brains/quad12/deepseek41_on_moves-robust-s2.json) | 16.1% (13.9 to 18.5) | 18.8% (15.0 to 22.5) | 13.5% (9.0 to 19.3) | 4.8 (2.2 to 8.0) | 32 |
 | [Qwen3.5-2B (fine-tuned)](records/human_scale_brains/quad12/qwen35-2b-sft_on_moves-robust-s2.json) | 16.1% (12.1 to 22.4) | 18.8% (12.5 to 25.0) | 13.5% (8.8 to 20.2) | 4.8 (1.9 to 8.6) | 32 |
 | [Gemma 4 26B A4B](records/human_scale_brains/quad12/gemma4_on_moves-robust-s2.json) | 15.9% (14.2 to 18.2) | 21.2% (17.5 to 25.0) | 10.5% (8.3 to 12.6) | 4.5 (3.7 to 6.0) | 32 |
@@ -222,9 +223,11 @@ The scale runs from a stationary simulated person (0%) to one moving at 4 m/s (1
 | [Wanders about](records/human_scale_brains/quad12/wander_on_moves-robust-s2.json) | 6.8% (3.6 to 11.5) | 16.6% (10.6 to 23.8) | -3.0% (-5.2 to -0.8) | -4.6 (-6.5 to -2.6) | 32 |
 | [Stands still](records/human_scale_brains/quad12/still_on_moves-robust-s2.json) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | 0.0% (0.0 to 0.0) | -11.4 (-14.1 to -9.4) | 32 |
 
-Ten of the 13 models on the board at 00:20 UTC on 31 December took this test. Claude Fable 5.2 and Claude Sonnet 5.6 joined later and took the same test.
+Eleven of the 13 models on the board at 00:20 UTC on 31 December took this test. Claude Fable 5.2 and Claude Sonnet 5.6 joined later and took the same test.
 
-**Awaiting verified V2 games** — Ministral 3 14B Reasoning, GPT-6.3 Astra (Codex), Gemini 4 Neon (Antigravity). These entries have no score here yet.
+An answer that the referee cannot read counts as invalid, and the robot stands until its next turn. Ministral 3 14B Reasoning gave 277 such answers in 1,464 decisions (18.9%), each cut off at the limit on an answer's length. Every brain's count is in the [verification record](records/human_scale_brains/audit.json).
+
+**Awaiting verified V2 games** — GPT-6.3 Astra (Codex), Gemini 4 Neon (Antigravity). These entries have no score here yet.
 
 ### A second run of Qwen4-35B-A3B
 
@@ -234,7 +237,7 @@ The first run stays in the table at 19.0% (16.5 to 21.8). The [independent run](
 
 Each brain plays both roles from seeds 0–3, with 30 simulated seconds per game and no thinking clock. For each role and start the released search halves a grid of 15 speeds four times. That gives 32 played games per brain. To estimate the curve, the search counts unplayed speeds below the winning threshold as wins and those above it as losses. The referee integrates the win fraction over speed. Each of the four simulated reference players plays all 120 games. The reference at 1.4 m/s marks walking and the one at 2.7 m/s marks jogging.
 
-All 1,152 games in the main table and calibration replayed exactly. See the [scores](records/human_scale_brains/human_scale.json), [game tables](records/human_scale_brains/quad12) and [verification record](records/human_scale_brains/audit.json). The tables reproduce the scores. The verification record contains state digests and counts. The audit lists the original benchmark revision and the revision for each later run. Model weights and private client logs are excluded.
+All 1,184 games in the main table and calibration replayed exactly. See the [scores](records/human_scale_brains/human_scale.json), [game tables](records/human_scale_brains/quad12) and [verification record](records/human_scale_brains/audit.json). The tables reproduce the scores. The verification record contains state digests and counts. The audit lists the original benchmark revision and the revision for each later run. Model weights and private client logs are excluded.
 
 We checked all 192 games from [#51](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/51) against recorded decisions, observations and robot positions. The scores include 89 invalid answers among 8,855 recorded decisions. Four DeepSeek games and seven Qwen4 games resumed after interruptions. The author reported four additional DeepSeek answers after the cutoffs. Those answers were never applied to the robots and are absent from the records.
 
