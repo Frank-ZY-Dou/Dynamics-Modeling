@@ -69,11 +69,11 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 | | cerebellum | rating | as chaser | as evader |
 |---|---|---|---|---|
-| 1 | **`wct_platforms`** | +1.5 s | +0.3 | +1.2 |
-| 2 | **`wct_platforms_sprint`** | +1.2 s | +0.2 | +0.9 |
-| 3 | **`wct_platforms_getup`** | +0.8 s | −0.1 | +1.0 |
-| 4 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
-| 5 | **SONIC** | −0.6 s | −0.8 | +0.2 |
+| 1 | **`heuristic_program`** | +4.8 s | +4.2 | +0.6 |
+| 2 | **`wct_platforms`** | +1.5 s | +0.4 | +1.1 |
+| 3 | **`wct_platforms_sprint`** | +1.1 s | +0.2 | +0.9 |
+| 4 | **`wct_platforms_getup`** | +0.7 s | −0.2 | +0.9 |
+| 5 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
 
 <!-- end of tables -->
 
@@ -195,7 +195,7 @@ Above, moments of recorded chases, with paler copies of both robots as they were
 | [`benchmark/`](benchmark) | players, matches, exams, the league and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |
 | [`policy/`](policy) | the default cerebellum, the controller of match 1, with its [model card](policy/MODEL_CARD.md) |
-| [`policies/`](policies) | further cerebellums, each with its model card and licence: five trained here, a relay of two, the others as their makers released them |
+| [`policies/`](policies) | further cerebellums, each with its model card and licence: five trained here, a program without a network, a relay of two, the others as their makers released them |
 | [`data/`](data) | how every cerebellum answers its commands, its moves and its proven crossings |
 | [`records/`](records) | every observation, answer, reply and state of the recorded games |
 | [`version1/`](version1) | version 1 of the game, whole |
@@ -233,7 +233,7 @@ Arm posture changes both the timing and the peak of a catch. The model cannot es
   ([#27](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/27)), and the same model in both exams of version 2 ([#30](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/30)) and in the camera track ([#39](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/39)); Claude Fable 5.2 ([#46](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/46)), Kimi K3.1 Pro ([#31](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/31)) and DeepSeek-V4.1-Flash ([#32](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/32)) in both exams;
   a Qwen3.5-2B trained for the game, which leads both boards ([#33](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/33)), and its chases against three programs ([#38](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/38)); and tables that stand a player with one role only ([#37](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/37)).
   He tested Fable 5.2, Sonnet 5.6 and Qwen4 with camera input ([#47](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/47), [#48](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/48), [#49](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/49)), paired the fine-tuned Qwen3.5-2B with Opus 5.6 ([#50](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/50)),
-  and supplied six Human Scale runs with replay records, including an independent repeat for Qwen4 ([#51](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/51)).
+  and supplied six Human Scale runs with replay records, including an independent repeat for Qwen4 ([#51](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/51)); `heuristic_program`, a cerebellum without a neural network ([#53](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/53)).
 - [Jingdong Zhang](https://github.com/Evergreen0929): the brains Qwen4-35B-A3B and Qwen3.8-27B and their human scale, the RoboMaster 2022
   Battlefield, the player program for OpenAI-compatible APIs, and the finding that a replay depends on the processor
   ([#4](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/4), [#7](https://github.com/Frank-ZY-Dou/Dynamics-Modeling/pull/7)); GPT-6.3 Astra and the player program for the Codex client

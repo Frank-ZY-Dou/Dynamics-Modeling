@@ -622,6 +622,23 @@
     "colour": "#ffd84d",
     "title": "Platforms Sprint"
    }
+  },
+  "heuristic_program": {
+   "name": "`heuristic_program`",
+   "what": "a program without a neural network: rules, a map of the ground made from the depth image, and tables of numbers, one for each kind of order ([model card](policies/heuristic_program/MODEL_CARD.md))",
+   "weights": "[`policies/heuristic_program/`](policies/heuristic_program), [`humanoid/heuristic.py`](humanoid/heuristic.py)",
+   "data": "data/heuristic_program",
+   "policy": "policies/heuristic_program",
+   "spot_turns": true,
+   "play": "heuristic-program",
+   "source": "written for this benchmark; the numbers in its tables were fitted by least squares to the answers of a neural teacher, trained for this purpose with PPO ([Schulman et al., 2017](docs/REFERENCES.md#schulman2017)), while the program itself was at the controls",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "HLP",
+    "maker": "Linzhan Mou",
+    "colour": "#9be564",
+    "title": "Heuristic Program"
+   }
   }
  },
  "exams": [

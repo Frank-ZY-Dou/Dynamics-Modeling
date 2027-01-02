@@ -14,7 +14,9 @@ The papers, reports, rules and drawings this benchmark rests on, in Harvard styl
 
 <a id="luo2025"></a>Luo, Z. et al. (2025) 'SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control', arXiv:2511.07820. Available at: [arxiv.org/abs/2511.07820](https://arxiv.org/abs/2511.07820).<br><sub>Used for a cerebellum on the board, its motion tracker with the planner.</sub>
 
-<a id="schulman2017"></a>Schulman, J., Wolski, F., Dhariwal, P., Radford, A. and Klimov, O. (2017) 'Proximal Policy Optimization Algorithms', arXiv:1707.06347. Available at: [arxiv.org/abs/1707.06347](https://arxiv.org/abs/1707.06347).<br><sub>Used for the expert whose motions taught `wct_platforms_getup` to get up, and for those that taught `wct_platforms_sprint` to stop quickly and to run over a board.</sub>
+<a id="schulman2017"></a>Schulman, J., Wolski, F., Dhariwal, P., Radford, A. and Klimov, O. (2017) 'Proximal Policy Optimization Algorithms', arXiv:1707.06347. Available at: [arxiv.org/abs/1707.06347](https://arxiv.org/abs/1707.06347).<br><sub>Used for the expert whose motions taught `wct_platforms_getup` to get up, for those that taught `wct_platforms_sprint` to stop quickly and to run over a board, and for the teacher of `heuristic_program`.</sub>
+
+<a id="weng2026"></a>Weng, J. (2026) *Learning Beyond Gradients*. 7 May. Available at: [trinkle23897.github.io/learning-beyond-gradients](https://trinkle23897.github.io/learning-beyond-gradients/) (Accessed: 2 January 2027).<br><sub>Used for the idea of `heuristic_program`: a controller as a program that an agent improves from its failures.</sub>
 
 <a id="wu2026"></a>Wu, Z., Huang, X., Yang, L., Zhang, Y., Chen, X., Abbeel, P., Duan, R., Kanazawa, A., Sferrazza, C., Shi, G. and Liu, C.K. (2026) 'Perceptive Humanoid Parkour: Chaining Dynamic Human Skills via Motion Matching', *Robotics: Science and Systems (RSS 2026)*. arXiv:2602.15827. Available at: [arxiv.org/abs/2602.15827](https://arxiv.org/abs/2602.15827).<br><sub>Used for the motions our cerebellums learned from, and the motion matcher that made the turns on the spot.</sub>
 
