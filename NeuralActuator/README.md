@@ -31,6 +31,7 @@ Michal Piotr Lipiec<sup>1</sup>, Joshua Jacob<sup>1</sup>, Chao Liu<sup>1</sup>,
 - [Evaluation (OpenManipulator-X)](#evaluation-openmanipulator-x)
 - [Inference](#inference)
 - [Results (OpenManipulator-X)](#results-openmanipulator-x)
+- [Heuristic learning on OpenManipulator-X](#heuristic-learning-on-openmanipulator-x)
 - [Additional differentiable simulation backends](#additional-differentiable-simulation-backends)
   - [Newton (Warp)](#newton-warp) · [MuJoCo Warp](#mujoco-warp) · [SuperDex](#superdex)
 - [Additional robotic platforms and variants](#additional-robotic-platforms-and-variants)
@@ -44,6 +45,7 @@ Michal Piotr Lipiec<sup>1</sup>, Joshua Jacob<sup>1</sup>, Chao Liu<sup>1</sup>,
 
 ## 📢 Updates
 
+- **[January 2027]** Released [Heuristic Learning on OpenManipulator-X](#heuristic-learning-on-openmanipulator-x) with the [technical report](heuristic_learning/report/paper_heuristic_learning.pdf) and [code](heuristic_learning/).
 - **[July 2026]** 🏆 NeuralActuator received the **Outstanding Systems Paper Award** at RSS 2026.
 - **[July 2026]** Initial release: training, evaluation and inference code for the
   OpenManipulator-X (OMX), SO-101 and Franka Panda; the Neural Actuation Dataset (NAD), 450 task
@@ -433,6 +435,12 @@ the threshold, SVM and random-forest detectors from `eval_motor_condition_baseli
 | Recall | 0.0% | 31.7% | 52.4% | 100.0% |
 | AUC-ROC | 0.45 | 0.62 | 0.72 | 1.000 |
 </details>
+
+## Heuristic learning on OpenManipulator-X
+
+On the same OpenManipulator-X tests, fitted equations reduced arm-angle error on 29 of 31 trials and force error per component on all six pushes. NeuralActuator had lower mean force-magnitude error, tracked both circles and the gripper under load more accurately, and scored higher on joint restriction detection.
+
+[Technical report](heuristic_learning/report/paper_heuristic_learning.pdf) · [Code and results](heuristic_learning/) · [BibTeX](heuristic_learning/report/citation.bib)
 
 ## Additional differentiable simulation backends
 

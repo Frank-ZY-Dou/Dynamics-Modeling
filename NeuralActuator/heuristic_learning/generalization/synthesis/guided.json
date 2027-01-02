@@ -1,0 +1,2507 @@
+{
+  "200g": {
+    "data": "8a74ca2dd9b9f7f3e87538a9c81625ca519448fa40e9e2175eca8543661c5216",
+    "history": [
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.3965,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              787,
+              0.0,
+              2.8283,
+              0.0,
+              2.8283,
+              0.6835
+            ],
+            "low_p_loaded": [
+              1239,
+              3.3632,
+              0.1011,
+              0.1011,
+              0.0,
+              0.3379
+            ],
+            "medium": [
+              20150,
+              3.4372,
+              3.1758,
+              3.1758,
+              0.0,
+              0.9088
+            ],
+            "moving_loaded": [
+              9508,
+              3.6623,
+              3.4651,
+              3.4651,
+              0.0,
+              0.9037
+            ],
+            "slow_loaded": [
+              13304,
+              3.5691,
+              3.0971,
+              3.0971,
+              0.0,
+              0.867
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.8157,
+              3.8157,
+              0.0,
+              0.6816
+            ],
+            "zero": [
+              24343,
+              0.0,
+              0.0963,
+              0.0,
+              0.0963,
+              0.0582
+            ]
+          },
+          "empty_MAE": 0.0026,
+          "empty_fraction_over_1N": 0.0013,
+          "score": 0.283974
+        },
+        "program": {
+          "code": "out = W",
+          "hypothesis": "Directional torque readings pooled over one detected grasp should reduce errors at short lever arms."
+        },
+        "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "round": 0,
+        "score": 0.28397389504663445
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.3631,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              787,
+              0.0,
+              2.7873,
+              0.0,
+              2.7873,
+              0.6835
+            ],
+            "low_p_loaded": [
+              1239,
+              3.3632,
+              1.7198,
+              1.7198,
+              0.0,
+              0.3379
+            ],
+            "medium": [
+              20150,
+              3.4372,
+              3.2718,
+              3.2718,
+              0.0,
+              0.9088
+            ],
+            "moving_loaded": [
+              9508,
+              3.6623,
+              3.5426,
+              3.5426,
+              0.0,
+              0.9037
+            ],
+            "slow_loaded": [
+              13304,
+              3.5691,
+              3.2036,
+              3.2036,
+              0.0,
+              0.867
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.8983,
+              3.8983,
+              0.0,
+              0.6816
+            ],
+            "zero": [
+              24343,
+              0.0,
+              0.1348,
+              0.0,
+              0.1348,
+              0.0582
+            ]
+          },
+          "empty_MAE": 0.008,
+          "empty_fraction_over_1N": 0.0014,
+          "score": 0.261657
+        },
+        "program": {
+          "code": "a = avg(max(F,0),12)\nb = (1+E)*D-a\nc = max(0,grip-delay(grip,2))\nd = avg(p,4)\ne = clip((avg(C,6)+avg(F,6))/4,0,1)\nf = exp(-0.65*c-0.025-0.35*(1-d)*(1-e))\ng = track(b/(1-f),1-f)\nh = track(E/(1-f),1-f)\ni = max(0,(g+a)/(1+h))\nj = h/(h+3)\nk = track(d+0.45*e*(1-d),clip(0.09+0.65*c+0.25*d,0,1))\nl = clip((k-0.24)/0.42,0,1)\nm = clip((d-0.35)/0.4,0,1)\nn = j*i+(1-j)*a\no = clip(K/(K+4),0,1)*gt(W,0)\nq = o*W+(1-o)*n\nout = max(0,q)*max(l,0.8*m*e)*exp(-0.4*c)",
+          "hypothesis": "A parallel torque accumulator that survives brief probability drops but forgets evidence on gripper opening should recover missed strong loads while suppressing transient false grasps."
+        },
+        "prompt_sha256": "c3746a318149f3be983e6efe0b6863b77365e7de82d91b418861d790c86d1059",
+        "round": 1,
+        "score": 0.2616572108825669
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.4588,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              787,
+              0.0,
+              2.5605,
+              0.0,
+              2.5605,
+              0.6835
+            ],
+            "low_p_loaded": [
+              1239,
+              3.3632,
+              1.7213,
+              1.7213,
+              0.0,
+              0.3379
+            ],
+            "medium": [
+              20150,
+              3.4372,
+              3.1542,
+              3.1542,
+              0.0,
+              0.9088
+            ],
+            "moving_loaded": [
+              9508,
+              3.6623,
+              3.5248,
+              3.5248,
+              0.0,
+              0.9037
+            ],
+            "slow_loaded": [
+              13304,
+              3.5691,
+              2.9461,
+              2.9461,
+              0.0,
+              0.867
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.4375,
+              3.4375,
+              0.0,
+              0.6816
+            ],
+            "zero": [
+              24343,
+              0.0,
+              0.1176,
+              0.0,
+              0.1176,
+              0.0582
+            ]
+          },
+          "empty_MAE": 0.0001,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.327775
+        },
+        "program": {
+          "code": "a = avg(max(F,0),12)\nb = (1+E)*D-a\nc = avg(R,4)\nd = avg(Z,4)\ne = dot(d,d)+0.003\nf = dot(d,c)/e\ng = dot(d,c-delay(c,8)-(d-delay(d,8))*delay(a,8))/e\nh = max(0,grip-delay(grip,3))\ni = clip(0.012+0.75*h+0.55*max(0,-g-0.65)+0.22*max(0,g-0.9),0.012,0.98)\nj = track(b/i,i)\nk = track(E/i,i)\nl = max(0,(j+a)/(1+k))\nm = clip((avg(p,4)-0.18)/0.52,0,1)\nn = clip((avg(f,5)+avg(F,5)-1.5)/2.8,0,1)\no = track(max(m,n),clip(0.055+0.5*i+0.35*m+0.22*n,0,1))\nq = clip(K/(K+5),0,1)*gt(W,0)\nr = q*W+(1-q)*l\nout = max(0,r)*clip((o-0.26)/0.48,0,1)*exp(-0.55*h-0.32*max(0,-g-1.1))",
+          "hypothesis": "A persistent weight observer with a geometry-corrected torque change detector should recover strong loads during low-probability intervals and reject false grasps after unloading."
+        },
+        "prompt_sha256": "a6f78f5738ec27e3b15c3791c1372bb2eed6838b0fe29baffb101a5a82e398bd",
+        "round": 2,
+        "score": 0.3277752045220465
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.3819,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              787,
+              0.0,
+              2.7417,
+              0.0,
+              2.7417,
+              0.6835
+            ],
+            "low_p_loaded": [
+              1239,
+              3.3632,
+              1.7246,
+              1.7246,
+              0.0,
+              0.3379
+            ],
+            "medium": [
+              20150,
+              3.4372,
+              3.2617,
+              3.2617,
+              0.0,
+              0.9088
+            ],
+            "moving_loaded": [
+              9508,
+              3.6623,
+              3.5556,
+              3.5556,
+              0.0,
+              0.9037
+            ],
+            "slow_loaded": [
+              13304,
+              3.5691,
+              3.1623,
+              3.1623,
+              0.0,
+              0.867
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.8145,
+              3.8145,
+              0.0,
+              0.6816
+            ],
+            "zero": [
+              24343,
+              0.0,
+              0.1351,
+              0.0,
+              0.1351,
+              0.0582
+            ]
+          },
+          "empty_MAE": 0.0046,
+          "empty_fraction_over_1N": 0.0006,
+          "score": 0.274074
+        },
+        "program": {
+          "code": "a = avg(max(F,0),12)\nb = (1+E)*D-a\nc = max(0,grip-delay(grip,2))\nd = avg(p,4)\ne = clip((avg(C,6)+avg(F,6))/4,0,1)\nf = 1-exp(-0.016-0.85*c-0.32*(1-d)*(1-e))\ng = track(b/f,f)\nh = track(E/f,f)\ni = max(0,(g+0.35*a)/(h+0.35))\nj = max(0,((1+K)*W-0.65*a)/(K+0.35))\nk = gt(W,0)*K/(K+3)\nl = k*j+(1-k)*i\nm = clip((g-1.2*h)/(0.8+1.1*h),0,1)\nn = h/(h+2)\no = track(d+(1-d)*m*n,clip(0.08+0.36*d+0.7*c+0.24*m*n,0,1))\nq = clip((o-0.28)/0.4,0,1)\nr = 1-n*clip((0.8*h-g)/(0.5+0.65*h),0,1)\nout = l*q*r*exp(-0.6*c)",
+          "hypothesis": "Removing accumulated prior shrinkage and retaining a torque-only weight estimate across probability dips should reduce strong-load underestimation without increasing empty-recording MAE."
+        },
+        "prompt_sha256": "0a5049572f8bad2d7e76b67e32c5d78c2f4d435a7cde1b77095c8d9a80d28f77",
+        "round": 3,
+        "score": 0.2740739965558445
+      }
+    ],
+    "last": 3,
+    "winner": 1
+  },
+  "300g": {
+    "data": "9710aaaa4d8a67497ad2eeb823b6bc91dc6f5c5403c2ff0a2735420b5088b51a",
+    "history": [
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.4062,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              624,
+              0.0,
+              2.7673,
+              0.0,
+              2.7673,
+              0.7202
+            ],
+            "low_p_loaded": [
+              845,
+              3.6509,
+              0.0826,
+              0.0826,
+              0.0,
+              0.3032
+            ],
+            "medium": [
+              10224,
+              3.92,
+              3.3846,
+              3.3846,
+              0.0,
+              0.9254
+            ],
+            "moving_loaded": [
+              9606,
+              3.2504,
+              3.1198,
+              3.1198,
+              0.0,
+              0.8741
+            ],
+            "slow_loaded": [
+              12804,
+              3.1682,
+              2.7596,
+              2.7596,
+              0.0,
+              0.8398
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.8113,
+              3.8113,
+              0.0,
+              0.6767
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.158,
+              2.158,
+              0.0,
+              0.8281
+            ],
+            "zero": [
+              24314,
+              0.0,
+              0.0762,
+              0.0,
+              0.0762,
+              0.0547
+            ]
+          },
+          "empty_MAE": 0.003,
+          "empty_fraction_over_1N": 0.0013,
+          "score": 0.291014
+        },
+        "program": {
+          "code": "out = W",
+          "hypothesis": "Directional torque readings pooled over one detected grasp should reduce errors at short lever arms."
+        },
+        "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "round": 0,
+        "score": 0.29101401687716305
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.4327,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              624,
+              0.0,
+              2.6246,
+              0.0,
+              2.6246,
+              0.7202
+            ],
+            "low_p_loaded": [
+              845,
+              3.6509,
+              0.2136,
+              0.2136,
+              0.0,
+              0.3032
+            ],
+            "medium": [
+              10224,
+              3.92,
+              3.3728,
+              3.3728,
+              0.0,
+              0.9254
+            ],
+            "moving_loaded": [
+              9606,
+              3.2504,
+              3.0892,
+              3.0892,
+              0.0,
+              0.8741
+            ],
+            "slow_loaded": [
+              12804,
+              3.1682,
+              2.7349,
+              2.7349,
+              0.0,
+              0.8398
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.6705,
+              3.6705,
+              0.0,
+              0.6767
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.1459,
+              2.1459,
+              0.0,
+              0.8281
+            ],
+            "zero": [
+              24314,
+              0.0,
+              0.0959,
+              0.0,
+              0.0959,
+              0.0547
+            ]
+          },
+          "empty_MAE": 0.0051,
+          "empty_fraction_over_1N": 0.0008,
+          "score": 0.310532
+        },
+        "program": {
+          "code": "a = avg(max(F,0),12)\nb = (1+E)*D-a\nc = dot(Z,Z)\nd = dot(Z,R)/(c+0.0025)\ne = norm(R-Z*d)/(0.08+norm(R))\nf = max(d,0)*exp(-2*e*e)\ng = track(max(W,0),0.35*gt(W,0)+0.015)\nh = exp(-abs(f-g)/(0.45+0.25*g))\ni = clip((p-0.12)/0.58,0,1)\nj = max(i,h*clip(g/0.8,0,1))\nk = 0.025+0.55*(1-j)\nl = track(b*j,k)\nm = track(E*j,k)\nn = max(0,(l+0.04*a)/(m+0.04))\no = (K*max(W,0)+3*n)/(K*gt(W,0)+3)\nq = track(j,0.25+0.6*(1-j))\nr = max(i,q*h)\nout = r*(gt(W,0)*o+(1-gt(W,0))*(h*g+(1-h)*n))",
+          "hypothesis": "Reconstructing moving-joint torque evidence and retaining it through probability dips when static residuals agree should reduce strong-load underestimation without sustaining false loads after release."
+        },
+        "prompt_sha256": "a464862e21f9c2ffda7736bee83d42539f313cd5fce6886b6f3dce6033cf282d",
+        "round": 1,
+        "score": 0.3105323254434162
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.4373,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              624,
+              0.0,
+              2.8224,
+              0.0,
+              2.8224,
+              0.7202
+            ],
+            "low_p_loaded": [
+              845,
+              3.6509,
+              0.2375,
+              0.2375,
+              0.0,
+              0.3032
+            ],
+            "medium": [
+              10224,
+              3.92,
+              3.3944,
+              3.3944,
+              0.0,
+              0.9254
+            ],
+            "moving_loaded": [
+              9606,
+              3.2504,
+              3.1217,
+              3.1217,
+              0.0,
+              0.8741
+            ],
+            "slow_loaded": [
+              12804,
+              3.1682,
+              2.7681,
+              2.7681,
+              0.0,
+              0.8398
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.8276,
+              3.8276,
+              0.0,
+              0.6767
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.1563,
+              2.1563,
+              0.0,
+              0.8281
+            ],
+            "zero": [
+              24314,
+              0.0,
+              0.1292,
+              0.0,
+              0.1292,
+              0.0547
+            ]
+          },
+          "empty_MAE": 0.0079,
+          "empty_fraction_over_1N": 0.0013,
+          "score": 0.314624
+        },
+        "program": {
+          "code": "a = avg(max(F,0),12)\nb = (1+E)*D-a\nc = dot(Z,R)/(dot(Z,Z)+0.0025)\nd = avg(c,6)\ne = clip((p-0.08)/0.32,0,1)\nf = clip((min(a,d)-0.25)/0.85,0,1)\ng = max(e,f)\nh = 0.012+0.65*(1-g)*(1-g)\ni = track(b*g,h)\nj = track(E*g,h)\nk = max(0,(i+0.012*a)/(j+0.012))\nl = clip(j/(j+0.035),0,1)\nm = exp(-abs(k-d)/(0.55+0.28*k))\nn = clip((avg(p,4)-0.13)/0.26,0,1)\no = max(f*m,n*l)\nq = max(0,W+(W-a)*0.65/(K+0.8))\nr = gt(W,0)\nout = r*q+(1-r)*o*(l*k+(1-l)*a)",
+          "hypothesis": "A parallel torque accumulator that resets on joint evidence of unloading should recover strong payloads during low-probability intervals while preserving the precision of the grasp-gated estimator."
+        },
+        "prompt_sha256": "86f67fff7c08ade1d7ffcbd761f8ac13eff16f45efd6e7469a81a597ba74e223",
+        "round": 2,
+        "score": 0.3146236892608845
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.4126,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              624,
+              0.0,
+              2.7907,
+              0.0,
+              2.7907,
+              0.7202
+            ],
+            "low_p_loaded": [
+              845,
+              3.6509,
+              0.1465,
+              0.1465,
+              0.0,
+              0.3032
+            ],
+            "medium": [
+              10224,
+              3.92,
+              3.3962,
+              3.3962,
+              0.0,
+              0.9254
+            ],
+            "moving_loaded": [
+              9606,
+              3.2504,
+              3.1213,
+              3.1213,
+              0.0,
+              0.8741
+            ],
+            "slow_loaded": [
+              12804,
+              3.1682,
+              2.7618,
+              2.7618,
+              0.0,
+              0.8398
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.8113,
+              3.8113,
+              0.0,
+              0.6767
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.1501,
+              2.1501,
+              0.0,
+              0.8281
+            ],
+            "zero": [
+              24314,
+              0.0,
+              0.0906,
+              0.0,
+              0.0906,
+              0.0547
+            ]
+          },
+          "empty_MAE": 0.003,
+          "empty_fraction_over_1N": 0.0013,
+          "score": 0.295593
+        },
+        "program": {
+          "code": "a = avg(p,4)\nb = clip((0.16-a)/0.12,0,1)\nc = track(R,0.065*b*b)\nd = R-c\ne = dot(Z,Z)\nf = track(dot(Z,d),0.16)\ng = track(e,0.16)\nh = max(0,f/(g+0.0016))\ni = track(dot(d,d),0.16)\nj = clip(f*f/((g+0.0016)*(i+0.0036)),0,1)\nk = clip((j-0.55)/0.35,0,1)\nl = clip((h-0.55)/1.05,0,1)\nm = clip((avg(max(F,0),6)-0.35)/0.95,0,1)\nn = track(k*l*m,0.18+0.52*(1-l))\no = clip((a-0.09)/0.25,0,1)\nq = gt(a,0.5)\nr = max(0,W+(W-avg(max(F,0),12))/(K+1.5))\nout = q*r+(1-q)*n*o*h",
+          "hypothesis": "Estimating payload from changes in residual torque relative to a slowly updated empty-arm baseline should recover strong loads missed by the probability gate while rejecting persistent joint bias."
+        },
+        "prompt_sha256": "94f40b802ed50a8d5974831b8388ecb882329eb7b68fa1b5883650d41f05768d",
+        "round": 3,
+        "score": 0.29559290838750163
+      }
+    ],
+    "last": 3,
+    "winner": 0
+  },
+  "400g": {
+    "data": "5703e1c3f24347338d9433e45ed23f6d837aa27fa7ab8c357547a37ac16d33e3",
+    "history": [
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.368,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              715,
+              0.0,
+              2.6131,
+              0.0,
+              2.6131,
+              0.7558
+            ],
+            "low_p_loaded": [
+              986,
+              3.1428,
+              0.0385,
+              0.0385,
+              0.0,
+              0.347
+            ],
+            "medium": [
+              9926,
+              2.94,
+              2.5055,
+              2.5055,
+              0.0,
+              0.8896
+            ],
+            "moving_loaded": [
+              9199,
+              2.8089,
+              2.6635,
+              2.6635,
+              0.0,
+              0.919
+            ],
+            "slow_loaded": [
+              12913,
+              2.7147,
+              2.3042,
+              2.3042,
+              0.0,
+              0.8677
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.612,
+              3.612,
+              0.0,
+              0.8639
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.0759,
+              2.0759,
+              0.0,
+              0.8954
+            ],
+            "zero": [
+              23964,
+              0.0,
+              0.0827,
+              0.0,
+              0.0827,
+              0.0535
+            ]
+          },
+          "empty_MAE": 0.0004,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.262979
+        },
+        "program": {
+          "code": "out = W",
+          "hypothesis": "Directional torque readings pooled over one detected grasp should reduce errors at short lever arms."
+        },
+        "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "round": 0,
+        "score": 0.2629789945619727
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.4025,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              715,
+              0.0,
+              2.4772,
+              0.0,
+              2.4772,
+              0.7558
+            ],
+            "low_p_loaded": [
+              986,
+              3.1428,
+              0.3045,
+              0.3045,
+              0.0,
+              0.347
+            ],
+            "medium": [
+              9926,
+              2.94,
+              2.4714,
+              2.4714,
+              0.0,
+              0.8896
+            ],
+            "moving_loaded": [
+              9199,
+              2.8089,
+              2.6498,
+              2.6498,
+              0.0,
+              0.919
+            ],
+            "slow_loaded": [
+              12913,
+              2.7147,
+              2.2251,
+              2.2251,
+              0.0,
+              0.8677
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.5086,
+              3.5086,
+              0.0,
+              0.8639
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.0199,
+              2.0199,
+              0.0,
+              0.8954
+            ],
+            "zero": [
+              23964,
+              0.0,
+              0.0933,
+              0.0,
+              0.0933,
+              0.0535
+            ]
+          },
+          "empty_MAE": 0.0004,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.287624
+        },
+        "program": {
+          "code": "a = avg(max(F,0),12)\nb = avg(p,4)\nc = gt(b,0.5)\nd = max(0,W+(W-a)/(K+0.35))\ne = K/(K+0.8)\nf = max(0,(D*(1+E)-a)/(E+0.5))\ng = track(f,E/(E+4))\nh = e*d+(1-e)*(0.65*a+0.35*g)\ni = track(h,c*(0.18+0.82*E/(E+2))+(1-c)*0.025)\nj = avg(p,12)\nk = clip((max(b,0.85*j)-0.22)/0.43,0,1)\nl = clip((j-0.25)/0.4,0,1)\nm = clip((dot(R,Z)/(dot(Z,Z)+0.003)+0.2)/(0.6+0.5*i),0,1)\nn = max(l,m)\nout = k*n*(c*(0.7*h+0.3*i)+(1-c)*i)",
+          "hypothesis": "Removing the fitted-force prior from accumulated torque evidence and retaining that evidence through brief probability dips should reduce strong-load underestimation and low-probability loaded errors."
+        },
+        "prompt_sha256": "00197c81f3a8344fd95ce187537b9ff48a21e4e32fa826df34ba562494b84eba",
+        "round": 1,
+        "score": 0.2876241077099196
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.3907,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              715,
+              0.0,
+              2.6396,
+              0.0,
+              2.6396,
+              0.7558
+            ],
+            "low_p_loaded": [
+              986,
+              3.1428,
+              0.0816,
+              0.0816,
+              0.0,
+              0.347
+            ],
+            "medium": [
+              9926,
+              2.94,
+              2.5073,
+              2.5073,
+              0.0,
+              0.8896
+            ],
+            "moving_loaded": [
+              9199,
+              2.8089,
+              2.6638,
+              2.6638,
+              0.0,
+              0.919
+            ],
+            "slow_loaded": [
+              12913,
+              2.7147,
+              2.3072,
+              2.3072,
+              0.0,
+              0.8677
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.612,
+              3.612,
+              0.0,
+              0.8639
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.0783,
+              2.0783,
+              0.0,
+              0.8954
+            ],
+            "zero": [
+              23964,
+              0.0,
+              0.1158,
+              0.0,
+              0.1158,
+              0.0535
+            ]
+          },
+          "empty_MAE": 0.0004,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.279194
+        },
+        "program": {
+          "code": "a = avg(p,4)\nb = gt(a,0.5)\nc = avg(R,5)\nd = avg(Z,5)\ne = b*clip((a-0.5)*4,0,1)\nf = track(W,e)\ng = track(c,e)\nh = track(d,e)\ni = c-g-(d-h)*f\nj = dot(i,d)/(dot(d,d)+0.0025)\nk = max(0,f+j)\nl = peak(e,36)\nm = clip((a-0.12)/0.32,0,1)\nn = clip(1+min(0,j)/(0.35+0.65*f),0,1)\no = clip((delay(a,5)-a)*4,0,1)\nq = W*(1-o*(1-n))\nout = b*q+(1-b)*l*m*k",
+          "hypothesis": "Transporting the last confident weight through changes in projected residual torque should recover loads during probability dips while detecting releases faster than probability smoothing alone."
+        },
+        "prompt_sha256": "8ba56aab00d156c08e9908123eecd54571e474c32f1a2e27759456f4a5e15b25",
+        "round": 2,
+        "score": 0.2791936821341635
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.3656,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              715,
+              0.0,
+              2.6132,
+              0.0,
+              2.6132,
+              0.7558
+            ],
+            "low_p_loaded": [
+              986,
+              3.1428,
+              0.0385,
+              0.0385,
+              0.0,
+              0.347
+            ],
+            "medium": [
+              9926,
+              2.94,
+              2.5614,
+              2.5614,
+              0.0,
+              0.8896
+            ],
+            "moving_loaded": [
+              9199,
+              2.8089,
+              2.7511,
+              2.7511,
+              0.0,
+              0.919
+            ],
+            "slow_loaded": [
+              12913,
+              2.7147,
+              2.3371,
+              2.3371,
+              0.0,
+              0.8677
+            ],
+            "strong": [
+              2662,
+              4.9,
+              3.7653,
+              3.7653,
+              0.0,
+              0.8639
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.104,
+              2.104,
+              0.0,
+              0.8954
+            ],
+            "zero": [
+              23964,
+              0.0,
+              0.0827,
+              0.0,
+              0.0827,
+              0.0535
+            ]
+          },
+          "empty_MAE": 0.0004,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.261258
+        },
+        "program": {
+          "code": "a = I/0.561-H\nb = dot(Z,Z)\nc = avg(b,10)+0.0025\nd = avg(dot(a,Z),10)/c\ne = avg(dot(R,Z),10)/c\nf = avg(W*b,10)/c\ng = min(d,e)-f\nh = norm(R-Z*e)\ni = avg(h,10)/sqrt(c)\nj = max(0,g-0.22*i)\nk = avg(p,4)\nl = clip((k-0.5)*4,0,1)\nm = track(j,0.08*l+0.65*(1-l))\nn = b/(b+0.0064)\no = clip(1-abs(d-e)/(0.5+abs(d)+abs(e)),0,1)\nq = l*o*n*min(m,j)\nout = W+q",
+          "hypothesis": "A persistent positive torque discrepancy shared by the static and learned gravity models should correct strong-load underestimation while limiting upward bias on weak loads."
+        },
+        "prompt_sha256": "a5929588952222f54884c039f4f5e9db9384c1bf4284e7ff89e48d33639c0bc9",
+        "round": 3,
+        "score": 0.26125755834915687
+      }
+    ],
+    "last": 3,
+    "winner": 3
+  },
+  "500g": {
+    "data": "cef8416d19b9d60b755834b2a7cf7f5c8e1394df7feee1d088872dda6be087e8",
+    "history": [
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.3167,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              936,
+              0.0,
+              1.9897,
+              0.0,
+              1.9897,
+              0.7221
+            ],
+            "low_p_loaded": [
+              755,
+              3.0659,
+              0.0643,
+              0.0643,
+              0.0,
+              0.3678
+            ],
+            "medium": [
+              20150,
+              3.4372,
+              3.0795,
+              3.0795,
+              0.0,
+              0.9468
+            ],
+            "moving_loaded": [
+              12106,
+              2.965,
+              2.876,
+              2.876,
+              0.0,
+              0.9507
+            ],
+            "slow_loaded": [
+              17568,
+              2.9618,
+              2.6822,
+              2.6822,
+              0.0,
+              0.9127
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.0879,
+              2.0879,
+              0.0,
+              0.8888
+            ],
+            "zero": [
+              23196,
+              0.0,
+              0.0849,
+              0.0,
+              0.0849,
+              0.071
+            ]
+          },
+          "empty_MAE": 0.0034,
+          "empty_fraction_over_1N": 0.0019,
+          "score": 0.238368
+        },
+        "program": {
+          "code": "out = W",
+          "hypothesis": "Directional torque readings pooled over one detected grasp should reduce errors at short lever arms."
+        },
+        "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "round": 0,
+        "score": 0.23836812870026955
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.342,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              936,
+              0.0,
+              1.7652,
+              0.0,
+              1.7652,
+              0.7221
+            ],
+            "low_p_loaded": [
+              755,
+              3.0659,
+              0.4807,
+              0.4807,
+              0.0,
+              0.3678
+            ],
+            "medium": [
+              20150,
+              3.4372,
+              3.0536,
+              3.0536,
+              0.0,
+              0.9468
+            ],
+            "moving_loaded": [
+              12106,
+              2.965,
+              2.8759,
+              2.8759,
+              0.0,
+              0.9507
+            ],
+            "slow_loaded": [
+              17568,
+              2.9618,
+              2.6213,
+              2.6213,
+              0.0,
+              0.9127
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.0304,
+              2.0304,
+              0.0,
+              0.8888
+            ],
+            "zero": [
+              23196,
+              0.0,
+              0.0858,
+              0.0,
+              0.0858,
+              0.071
+            ]
+          },
+          "empty_MAE": 0.0008,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.256702
+        },
+        "program": {
+          "code": "a = dot(Z,R)/(dot(Z,Z)+0.0025)\nb = track(a,0.24)\nc = max(0,0.65*F+0.35*b)\nd = E/(E+2)\ne = max(0,(1-d)*c+d*D)\nf = K/(K+3)\ng = max(0,(1-f)*e+f*W)\nh = 0.5+0.5*tanh((b+F-1.2)/1.1)\ni = p*h\nj = track(i,0.12+0.48*i)\nk = clip((j-0.18)/0.48,0,1)\nl = gt(W,0)*clip(0.12+0.68*d+0.2*f,0,1)\nm = track(g,l)\nn = max(p,0.85*avg(p,8))*h\no = track(n,0.14+0.55*gt(0.2,n))\nq = clip((o-0.12)/0.42,0,1)\nr = gt(W,0)*(0.78*g+0.22*m)+(1-gt(W,0))*(0.8*m+0.2*e)\nout = max(0,r)*max(k*q,gt(W,0)*p*h)",
+          "hypothesis": "A persistent load state with torque-confirmed acquisition and asymmetric release should recover low-probability loaded frames while suppressing transient high-probability empty reports."
+        },
+        "prompt_sha256": "cfe3d5efe7a71b003ab87bb0bc996a1131c29c75def99a639685e280c8555c61",
+        "round": 1,
+        "score": 0.25670242579324715
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.3427,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              936,
+              0.0,
+              1.8156,
+              0.0,
+              1.8156,
+              0.7221
+            ],
+            "low_p_loaded": [
+              755,
+              3.0659,
+              0.1837,
+              0.1837,
+              0.0,
+              0.3678
+            ],
+            "medium": [
+              20150,
+              3.4372,
+              3.053,
+              3.053,
+              0.0,
+              0.9468
+            ],
+            "moving_loaded": [
+              12106,
+              2.965,
+              2.8474,
+              2.8474,
+              0.0,
+              0.9507
+            ],
+            "slow_loaded": [
+              17568,
+              2.9618,
+              2.6433,
+              2.6433,
+              0.0,
+              0.9127
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.0359,
+              2.0359,
+              0.0,
+              0.8888
+            ],
+            "zero": [
+              23196,
+              0.0,
+              0.0989,
+              0.0,
+              0.0989,
+              0.071
+            ]
+          },
+          "empty_MAE": 0.0009,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.257289
+        },
+        "program": {
+          "code": "a = avg(max(F,0),12)\nb = ((K+1)*W-a)/(K+0.35)\nc = K/(K+1.5)\nd = max(0,W+c*clip(b-W,-1.2,1.2))\ne = dot(Z,R)/(dot(Z,Z)+0.001)\nf = track(e,0.32)\ng = norm(R-Z*f)\nh = norm(Z)*max(f,0)\ni = h/(h+g+0.035)\nj = E/(E+2)\nk = max(0,(1-j)*(0.65*F+0.35*f)+j*D)\nl = gt(W,0)\nm = track(d,l*(0.12+0.88*gt(l,delay(l,1))))\nn = clip((f-0.25)/(0.45+0.35*m),0,1)*clip(2.4*i,0,1)\no = peak(l,16)*n*clip((p-0.12)/0.24,0,1)\nq = clip((avg(p,4)-0.5)/0.25,0,1)\nr = max(q,n)*l*d+(1-l)*o*(0.8*m+0.2*k)\nout = max(0,r)",
+          "hypothesis": "Removing part of the fitted-force prior from accumulated torque evidence and retaining the inferred weight through torque-supported probability dips should reduce medium-load underestimation and low-probability misses."
+        },
+        "prompt_sha256": "abd6952cf4caae72bf07b8c5235f99711dd75bb6bfdd9bd8f950ceac01f7650d",
+        "round": 2,
+        "score": 0.25728870189860575
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.3151,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              936,
+              0.0,
+              1.997,
+              0.0,
+              1.997,
+              0.7221
+            ],
+            "low_p_loaded": [
+              755,
+              3.0659,
+              1.0543,
+              1.0543,
+              0.0,
+              0.3678
+            ],
+            "medium": [
+              20150,
+              3.4372,
+              3.1209,
+              3.1209,
+              0.0,
+              0.9468
+            ],
+            "moving_loaded": [
+              12106,
+              2.965,
+              2.883,
+              2.883,
+              0.0,
+              0.9507
+            ],
+            "slow_loaded": [
+              17568,
+              2.9618,
+              2.7279,
+              2.7279,
+              0.0,
+              0.9127
+            ],
+            "weak": [
+              9524,
+              1.96,
+              2.0936,
+              2.0936,
+              0.0,
+              0.8888
+            ],
+            "zero": [
+              23196,
+              0.0,
+              0.1129,
+              0.0,
+              0.1129,
+              0.071
+            ]
+          },
+          "empty_MAE": 0.0067,
+          "empty_fraction_over_1N": 0.0019,
+          "score": 0.237981
+        },
+        "program": {
+          "code": "a = avg(max(F,0),12)\nb = (1+E)*D-a\nc = dot(Z,Z)\nd = dot(Z,R)/(c+0.001)\ne = norm(R-Z*d)\nf = c/(c+0.008+3*e*e)\ng = clip((p-0.12)/0.55,0,1)\nh = 0.012+0.988*clip((0.24-avg(p,3))/0.19,0,1)\ni = track(g*b,h)/max(0.012,h)\nj = track(g*E,h)/max(0.012,h)\nk = track(g*f*d,0.08)\nl = track(g*f,0.08)\nm = max(0,(i+0.45*k+0.3*a)/(j+0.45*l+0.3))\nn = j/(j+1.5)\no = clip((avg(p,4)-0.2)/0.34,0,1)\nq = clip((track(d,0.35)-0.3)/0.85,0,1)*clip((peak(p,12)-0.55)/0.3,0,1)\nr = max(o,q*clip((p-0.1)/0.22,0,1))\nout = r*(gt(W,0)*(W+0.45*n*clip(m-W,-1.5,1.5))+(1-gt(W,0))*m)",
+          "hypothesis": "A separate motion-weighted torque accumulator that survives brief contact classification errors should reduce low-probability loaded misses and prior-induced underestimation without increasing sustained empty reports."
+        },
+        "prompt_sha256": "029466bf75446d7d5896256787ef4003b82c0319e66d4b28c8166555ba700eef",
+        "round": 3,
+        "score": 0.23798102807377441
+      }
+    ],
+    "last": 3,
+    "winner": 3
+  },
+  "x": {
+    "data": "de0be12ea54646cd5b438cd0928ec995d172503d3ab0ea1d60d49dcee0ff49e4",
+    "history": [
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.8294,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              5697,
+              0.0,
+              0.0359,
+              0.0,
+              0.0359,
+              0.6632
+            ],
+            "low_p_loaded": [
+              4313,
+              0.876,
+              0.0408,
+              0.0265,
+              0.0166,
+              0.3356
+            ],
+            "medium": [
+              3033,
+              3.3412,
+              2.8425,
+              2.679,
+              0.8054,
+              0.8417
+            ],
+            "moving_loaded": [
+              1458,
+              0.8335,
+              0.1686,
+              0.1093,
+              0.0924,
+              0.6956
+            ],
+            "slow_loaded": [
+              19862,
+              2.5272,
+              2.1142,
+              1.9873,
+              0.5812,
+              0.7333
+            ],
+            "strong": [
+              5803,
+              5.1762,
+              5.2655,
+              5.0493,
+              1.331,
+              0.8919
+            ],
+            "weak": [
+              12484,
+              0.9003,
+              0.2452,
+              0.1766,
+              0.1212,
+              0.6288
+            ],
+            "zero": [
+              21320,
+              0.0,
+              0.0152,
+              0.0,
+              0.0152,
+              0.3779
+            ]
+          },
+          "empty_MAE": 0.0055,
+          "empty_fraction_over_1N": 0.0005,
+          "score": 0.417472
+        },
+        "program": {
+          "code": "out = W",
+          "hypothesis": "A gain learned on torque evidence should reject unloaded movement without requiring a known push axis."
+        },
+        "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "round": 0,
+        "score": 0.41747216022520633
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.772,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              5697,
+              0.0,
+              0.0998,
+              0.0,
+              0.0998,
+              0.6632
+            ],
+            "low_p_loaded": [
+              4313,
+              0.876,
+              0.0775,
+              0.0276,
+              0.0435,
+              0.3356
+            ],
+            "medium": [
+              3033,
+              3.3412,
+              2.7989,
+              2.6602,
+              0.751,
+              0.8417
+            ],
+            "moving_loaded": [
+              1458,
+              0.8335,
+              0.2547,
+              0.1142,
+              0.1534,
+              0.6956
+            ],
+            "slow_loaded": [
+              19862,
+              2.5272,
+              2.1331,
+              1.9959,
+              0.5662,
+              0.7333
+            ],
+            "strong": [
+              5803,
+              5.1762,
+              5.2829,
+              5.0965,
+              1.2484,
+              0.8919
+            ],
+            "weak": [
+              12484,
+              0.9003,
+              0.2879,
+              0.1735,
+              0.1559,
+              0.6288
+            ],
+            "zero": [
+              21320,
+              0.0,
+              0.05,
+              0.0,
+              0.05,
+              0.3779
+            ]
+          },
+          "empty_MAE": 0.0177,
+          "empty_fraction_over_1N": 0.0003,
+          "score": 0.394846
+        },
+        "program": {
+          "code": "a = avg(D,4)\nb = avg(F,4)\nc = track(D,0.14)\nd = track(F,0.14)\ne = avg(abs(D-c),12)\nf = avg(abs(F-d),12)\ng = (c*d)/(0.04+abs(c*d)+e*f)\nh = max(g,0)\ni = (a*(0.12+f)+b*(0.12+e))/(0.24+e+f)\nj = abs(i)/(0.08+abs(i)+0.45*abs(a-b)+0.35*e)\nk = i*j\nl = k*(norm(a)/(0.12+norm(k)))\nm = clip(dot(c,d)/(0.08+norm(c)*norm(d)),0,1)\nn = norm(c)/(0.15+avg(norm(D),12))\no = clip(m*n,0,1)\nq = h*0.5*(c+d)*o*(0.25+0.75*p)\nr = clip(K,0,1)\nout = K*(0.3*a+0.7*l)+(1-r)*q",
+          "hypothesis": "Persistent agreement between independent torque projections will recover weak pushes missed by W, while componentwise uncertainty shrinkage will reduce its strong-force orthogonal error."
+        },
+        "prompt_sha256": "37b884b2e193f6d0a5e43da7fa66c66b1d0a36a58bcba4d9bafd3565490fdfae",
+        "round": 1,
+        "score": 0.3948461028658432
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.8392,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              5697,
+              0.0,
+              0.0351,
+              0.0,
+              0.0351,
+              0.6632
+            ],
+            "low_p_loaded": [
+              4313,
+              0.876,
+              0.0415,
+              0.0272,
+              0.0161,
+              0.3356
+            ],
+            "medium": [
+              3033,
+              3.3412,
+              2.8309,
+              2.6683,
+              0.8009,
+              0.8417
+            ],
+            "moving_loaded": [
+              1458,
+              0.8335,
+              0.1666,
+              0.1074,
+              0.0919,
+              0.6956
+            ],
+            "slow_loaded": [
+              19862,
+              2.5272,
+              2.1044,
+              1.9724,
+              0.5971,
+              0.7333
+            ],
+            "strong": [
+              5803,
+              5.1762,
+              5.2384,
+              5.0038,
+              1.3899,
+              0.8919
+            ],
+            "weak": [
+              12484,
+              0.9003,
+              0.2448,
+              0.1765,
+              0.1201,
+              0.6288
+            ],
+            "zero": [
+              21320,
+              0.0,
+              0.0149,
+              0.0,
+              0.0149,
+              0.3779
+            ]
+          },
+          "empty_MAE": 0.0051,
+          "empty_fraction_over_1N": 0.0003,
+          "score": 0.422178
+        },
+        "program": {
+          "code": "a = avg(D,4)\nb = avg(F,4)\nc = track(a,0.19)\nd = track(b,0.19)\ne = avg((a-c)*(a-c),10)\nf = max(c*d,0)\ng = (f+0.12*a*a)/(0.04+f+0.12*a*a+e+0.14*dot(c,c))\nh = clip(dot(a,c)/(0.08+norm(a)*norm(c)),0,1)\ni = a*(0.16+0.84*g)+(c-a)*g*h*0.28\nj = i/(0.03+norm(i))\nk = jt(j)\nl = jt(a)\nm = (dot(k,l)+0.0025*norm(a))/(0.0025+dot(k,k))\nn = clip(m,0,1.22*norm(a))\no = j*n\nq = h*clip(dot(c,d)/(0.08+norm(c)*norm(d)),0,1)\nr = 0.35+0.6*q\nout = (1-r)*W+r*K*o",
+          "hypothesis": "A temporally regularized sparse force direction with torque-space amplitude refitting will reduce strong-push orthogonal error while preserving W's empty-motion rejection."
+        },
+        "prompt_sha256": "180fc72575be5906f74456fa24f315e0b805993a53a01ed91723126038155cbe",
+        "round": 2,
+        "score": 0.42217798642597243
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.8251,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              5697,
+              0.0,
+              0.0736,
+              0.0,
+              0.0736,
+              0.6632
+            ],
+            "low_p_loaded": [
+              4313,
+              0.876,
+              0.0626,
+              0.03,
+              0.0305,
+              0.3356
+            ],
+            "medium": [
+              3033,
+              3.3412,
+              2.9009,
+              2.7353,
+              0.8153,
+              0.8417
+            ],
+            "moving_loaded": [
+              1458,
+              0.8335,
+              0.1816,
+              0.1084,
+              0.1037,
+              0.6956
+            ],
+            "slow_loaded": [
+              19862,
+              2.5272,
+              2.152,
+              2.0063,
+              0.6134,
+              0.7333
+            ],
+            "strong": [
+              5803,
+              5.1762,
+              5.3167,
+              5.0785,
+              1.4042,
+              0.8919
+            ],
+            "weak": [
+              12484,
+              0.9003,
+              0.2688,
+              0.1795,
+              0.1373,
+              0.6288
+            ],
+            "zero": [
+              21320,
+              0.0,
+              0.0336,
+              0.0,
+              0.0336,
+              0.3779
+            ]
+          },
+          "empty_MAE": 0.0113,
+          "empty_fraction_over_1N": 0.0003,
+          "score": 0.418228
+        },
+        "program": {
+          "code": "a = avg(D,4)\nb = avg(F,4)\nc = track(a,0.17)\nd = track(b,0.17)\ne = avg((a-c)*(a-c),12)\nf = max(c*d,0)/(0.09+e+0.25*(c-d)*(c-d))\ng = f*f/(0.1+sumrow(f*f))\nh = g*a\ni = jt(h)\nj = jt(a)\nk = clip((dot(i,j)+0.0025*dot(h,a))/(0.0001+dot(i,i)+0.0025*dot(h,h)),0,2.5)\nl = h*k\nm = exp(-dot(j-jt(l),j-jt(l))/(0.003+0.18*dot(j,j)))\nn = clip(dot(c,d)/(0.12+norm(c)*norm(d)),0,1)\no = m*n*sumrow(g*g)\nq = track(R,0.12)\nr = clip(dot(q,jt(c))/(0.004+norm(q)*norm(jt(c))),0,1)\nout = W+0.88*o*K*(l-a)+(1-clip(K,0,1))*o*r*p*0.65*l",
+          "hypothesis": "A causal mixture of competing world-axis force models with torque-residual likelihoods will reduce strong-push orthogonal error and recover persistent weak contacts without substantially increasing empty-motion reports."
+        },
+        "prompt_sha256": "473858b265c5fefe223a53efc522998c4482696e090a60669281fecf9ef99c07",
+        "round": 3,
+        "score": 0.4182282668972111
+      }
+    ],
+    "last": 3,
+    "winner": 1
+  },
+  "y": {
+    "data": "4ee5fa1d0efc7d5c7e8e5ef3ca9b9b2ad87af0dd27ef66ee11d3448e0fd3066e",
+    "history": [
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.8572,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              10185,
+              0.0,
+              0.885,
+              0.0,
+              0.885,
+              0.8016
+            ],
+            "low_p_loaded": [
+              3553,
+              1.0477,
+              0.1624,
+              0.1187,
+              0.0825,
+              0.2819
+            ],
+            "medium": [
+              3830,
+              3.3539,
+              3.3605,
+              2.9886,
+              1.2781,
+              0.7981
+            ],
+            "moving_loaded": [
+              1011,
+              0.8654,
+              0.6517,
+              0.1179,
+              0.4791,
+              0.6875
+            ],
+            "slow_loaded": [
+              17055,
+              2.5941,
+              2.3144,
+              1.8871,
+              0.9215,
+              0.7137
+            ],
+            "strong": [
+              4637,
+              5.0167,
+              4.3446,
+              3.9615,
+              1.4285,
+              0.8443
+            ],
+            "weak": [
+              9599,
+              0.9386,
+              0.7411,
+              0.2592,
+              0.4877,
+              0.6142
+            ],
+            "zero": [
+              18066,
+              0.0,
+              0.509,
+              0.0,
+              0.509,
+              0.5671
+            ]
+          },
+          "empty_MAE": 0.2126,
+          "empty_fraction_over_1N": 0.2551,
+          "score": 0.534892
+        },
+        "program": {
+          "code": "out = W",
+          "hypothesis": "A gain learned on torque evidence should reject unloaded movement without requiring a known push axis."
+        },
+        "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "round": 0,
+        "score": 0.5348922267308034
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.8023,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              10185,
+              0.0,
+              1.0436,
+              0.0,
+              1.0436,
+              0.8016
+            ],
+            "low_p_loaded": [
+              3553,
+              1.0477,
+              0.1462,
+              0.1043,
+              0.0737,
+              0.2819
+            ],
+            "medium": [
+              3830,
+              3.3539,
+              3.2276,
+              2.9199,
+              1.1051,
+              0.7981
+            ],
+            "moving_loaded": [
+              1011,
+              0.8654,
+              0.7513,
+              0.136,
+              0.5551,
+              0.6875
+            ],
+            "slow_loaded": [
+              17055,
+              2.5941,
+              2.2656,
+              1.8258,
+              0.8875,
+              0.7137
+            ],
+            "strong": [
+              4637,
+              5.0167,
+              4.1691,
+              3.7972,
+              1.3788,
+              0.8443
+            ],
+            "weak": [
+              9599,
+              0.9386,
+              0.8027,
+              0.259,
+              0.5283,
+              0.6142
+            ],
+            "zero": [
+              18066,
+              0.0,
+              0.5985,
+              0.0,
+              0.5985,
+              0.5671
+            ]
+          },
+          "empty_MAE": 0.2187,
+          "empty_fraction_over_1N": 0.2543,
+          "score": 0.510459
+        },
+        "program": {
+          "code": "a = avg(D,4)\nb = track(D,0.18)\nc = avg(F,4)\nd = norm(a-b)\ne = norm(a-c)\nf = 0.16+0.32*d+0.14*e\ng = 0.65*a+0.22*b+0.13*c\nh = sign(g)*max(abs(g)-f,0)\ni = h/(norm(h)+0.001)\nj = jt(i)\nk = avg(R,4)\nl = max(0,dot(j,k)/(dot(j,j)+0.0016))\nm = clip(dot(a,b)/(norm(a)*norm(b)+0.04),0,1)\nn = clip(dot(j,k)/(norm(j)*norm(k)+0.003),0,1)\no = min(l,1.45*norm(a)+0.2)\nq = K*(0.35+0.65*m)*(0.45+0.55*n)\nr = i*(0.52*norm(a)+0.48*o)*q\nout = track(r,0.48+0.42*tanh(norm(r-delay(r,1))))",
+          "hypothesis": "Refitting torque along a temporally coherent, component-shrunk force direction will reduce orthogonal error and empty-motion reports while recovering strong-force magnitude."
+        },
+        "prompt_sha256": "6d6ceaaa1ea914d4a2473c325c3e1a2f7fe7a5bc453798bde11b3086a554f6bf",
+        "round": 1,
+        "score": 0.5104590552667234
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.8205,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              10185,
+              0.0,
+              0.0255,
+              0.0,
+              0.0255,
+              0.8016
+            ],
+            "low_p_loaded": [
+              3553,
+              1.0477,
+              0.1043,
+              0.0742,
+              0.057,
+              0.2819
+            ],
+            "medium": [
+              3830,
+              3.3539,
+              1.5462,
+              1.4336,
+              0.4556,
+              0.7981
+            ],
+            "moving_loaded": [
+              1011,
+              0.8654,
+              0.2721,
+              0.0192,
+              0.2001,
+              0.6875
+            ],
+            "slow_loaded": [
+              17055,
+              2.5941,
+              0.9295,
+              0.8248,
+              0.2711,
+              0.7137
+            ],
+            "strong": [
+              4637,
+              5.0167,
+              1.6713,
+              1.6069,
+              0.3525,
+              0.8443
+            ],
+            "weak": [
+              9599,
+              0.9386,
+              0.2558,
+              0.1192,
+              0.1506,
+              0.6142
+            ],
+            "zero": [
+              18066,
+              0.0,
+              0.0185,
+              0.0,
+              0.0185,
+              0.5671
+            ]
+          },
+          "empty_MAE": 0.0074,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.413945
+        },
+        "program": {
+          "code": "a = R-jt(D)\nb = track(R,0.003+0.16/(1+8*K*K+2*E*E))\nc = avg(R-b,4)\nd = avg(D,4)-solve(b,0.05)\ne = solve(c,0.05)\nf = avg(F,4)\ng = 0.58*d+0.27*e+0.15*f\nh = track(abs(g-delay(g,1)),0.12)\ni = 0.12+0.55*h+0.18*abs(d-e)+0.12*abs(e-f)\nj = g*abs(g)/(abs(g)+i+0.001)\nk = solve(c-jt(j),0.085)\nl = abs(j)/(abs(j)+i+0.001)\nm = j+l*k\nn = norm(avg(a,4))/(norm(c)+0.035)\no = norm(avg(m,5))/(avg(norm(m),5)+0.04)\nq = K*o/(1+0.65*n*n)\nr = m*q\nout = track(r,0.38+0.52*tanh(norm(r-delay(r,1))))",
+          "hypothesis": "Subtracting a slowly learned free-motion torque bias and enforcing sparse force consistency through a second inverse solve will reduce high-probability empty reports and strong-load orthogonal error."
+        },
+        "prompt_sha256": "85dc1e22ffc9fc8fc40c8ff608959de5e902a7e33644584c764b3798742d8a55",
+        "round": 2,
+        "score": 0.4139446404808372
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.7398,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              10185,
+              0.0,
+              0.1983,
+              0.0,
+              0.1983,
+              0.8016
+            ],
+            "low_p_loaded": [
+              3553,
+              1.0477,
+              0.0934,
+              0.0637,
+              0.0535,
+              0.2819
+            ],
+            "medium": [
+              3830,
+              3.3539,
+              2.6144,
+              2.39,
+              0.7846,
+              0.7981
+            ],
+            "moving_loaded": [
+              1011,
+              0.8654,
+              0.4063,
+              0.062,
+              0.3125,
+              0.6875
+            ],
+            "slow_loaded": [
+              17055,
+              2.5941,
+              1.7192,
+              1.4812,
+              0.5713,
+              0.7137
+            ],
+            "strong": [
+              4637,
+              5.0167,
+              3.3641,
+              3.101,
+              0.9879,
+              0.8443
+            ],
+            "weak": [
+              9599,
+              0.9386,
+              0.4292,
+              0.1866,
+              0.2577,
+              0.6142
+            ],
+            "zero": [
+              18066,
+              0.0,
+              0.1149,
+              0.0,
+              0.1149,
+              0.5671
+            ]
+          },
+          "empty_MAE": 0.0493,
+          "empty_fraction_over_1N": 0.0377,
+          "score": 0.394547
+        },
+        "program": {
+          "code": "a = avg(D,4)\nb = avg(R,4)\nc = track(a,0.19)\nd = max(0,dot(a,c))/(norm(a)*norm(c)+0.06)\ne = abs(a)*abs(c)\nf = e/(0.16+0.24*sumrow(e)+e)\ng = a*f\nh = clip(K*d,0,1)\ni = track(b-h*jt(g),0.008+0.13*(1-h)*(1-h))\nj = a-solve(i,0.05)\nk = 0.72*j+0.28*solve(b-i,0.05)\nl = abs(k)*abs(k)\nm = l/(l+0.12*sumrow(l)+0.12)\nn = k*m\nq = solve(b-i-jt(n),0.065)\nr = n+m*q\ns = norm(avg(r,5))/(avg(norm(r),5)+0.035)\nout = track(K*s*r,0.48+0.42*tanh(norm(r-delay(r,1))))",
+          "hypothesis": "Restricting bias adaptation to torque unexplained by persistent contact and restoring force along dominant components will recover strong-load magnitude while retaining low empty-motion error."
+        },
+        "prompt_sha256": "e307f4853c66db35a8390573a773068d73c59a77b3ab83e183661a064903b53e",
+        "round": 3,
+        "score": 0.39454732818230176
+      }
+    ],
+    "last": 3,
+    "winner": 3
+  },
+  "z": {
+    "data": "dad4739011d619b9c652cc64e082a0f2f6798ea8cc7aeec81577c1d7b4236f92",
+    "history": [
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.6081,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              9017,
+              0.0,
+              0.1072,
+              0.0,
+              0.1072,
+              0.7837
+            ],
+            "low_p_loaded": [
+              7982,
+              2.1567,
+              1.9807,
+              1.8592,
+              0.5397,
+              0.2757
+            ],
+            "medium": [
+              3083,
+              3.3728,
+              3.1128,
+              2.9287,
+              0.8697,
+              0.6876
+            ],
+            "moving_loaded": [
+              1323,
+              0.8432,
+              0.1522,
+              0.0852,
+              0.0913,
+              0.6053
+            ],
+            "slow_loaded": [
+              18125,
+              2.5175,
+              2.036,
+              1.8809,
+              0.5993,
+              0.5743
+            ],
+            "strong": [
+              5076,
+              5.2031,
+              4.8143,
+              4.5617,
+              1.3265,
+              0.6105
+            ],
+            "weak": [
+              11289,
+              0.8802,
+              0.2719,
+              0.1788,
+              0.1389,
+              0.5308
+            ],
+            "zero": [
+              19448,
+              0.0,
+              0.0629,
+              0.0,
+              0.0629,
+              0.5065
+            ]
+          },
+          "empty_MAE": 0.0269,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.317498
+        },
+        "program": {
+          "code": "out = W",
+          "hypothesis": "A gain learned on torque evidence should reject unloaded movement without requiring a known push axis."
+        },
+        "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "round": 0,
+        "score": 0.3174977603352936
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.6139,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              9017,
+              0.0,
+              0.1069,
+              0.0,
+              0.1069,
+              0.7837
+            ],
+            "low_p_loaded": [
+              7982,
+              2.1567,
+              1.9572,
+              1.8349,
+              0.5454,
+              0.2757
+            ],
+            "medium": [
+              3083,
+              3.3728,
+              3.0753,
+              2.9133,
+              0.805,
+              0.6876
+            ],
+            "moving_loaded": [
+              1323,
+              0.8432,
+              0.1501,
+              0.0772,
+              0.0973,
+              0.6053
+            ],
+            "slow_loaded": [
+              18125,
+              2.5175,
+              1.998,
+              1.8408,
+              0.603,
+              0.5743
+            ],
+            "strong": [
+              5076,
+              5.2031,
+              4.7031,
+              4.4236,
+              1.3919,
+              0.6105
+            ],
+            "weak": [
+              11289,
+              0.8802,
+              0.2709,
+              0.1799,
+              0.1338,
+              0.5308
+            ],
+            "zero": [
+              19448,
+              0.0,
+              0.0627,
+              0.0,
+              0.0627,
+              0.5065
+            ]
+          },
+          "empty_MAE": 0.0254,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.319694
+        },
+        "program": {
+          "code": "a = avg(D,4)\nb = track(a,0.22)\nc = clip(dot(a,b)/(0.04+norm(a)*norm(b)),0,1)\nd = a+0.35*c*(b-a)\ne = abs(d)/(0.08+norm(d))\nf = d*(0.22+e*e)\ng = f/(0.001+norm(f))\nh = jt(g)\ni = jt(a)\nj = dot(h,i)/(0.0004+dot(h,h))\nk = clip(j,0,1.3*norm(a))\nl = c*norm(a)/(0.45+norm(a))\nm = g*(0.65*k+0.35*norm(a))\nout = K*((1-l)*a+l*m)",
+          "hypothesis": "A temporally coherent, component-wise sparse direction estimate with torque-space amplitude refitting will reduce the 1.33 N orthogonal error on strong pushes while preserving empty-motion rejection."
+        },
+        "prompt_sha256": "c810a613d56a2d5bbd44378eb45ccf4633d76957deaf9d3b4db0e03af2b08d27",
+        "round": 1,
+        "score": 0.31969399563048684
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.6114,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              9017,
+              0.0,
+              0.1018,
+              0.0,
+              0.1018,
+              0.7837
+            ],
+            "low_p_loaded": [
+              7982,
+              2.1567,
+              1.9679,
+              1.8498,
+              0.5339,
+              0.2757
+            ],
+            "medium": [
+              3083,
+              3.3728,
+              3.0189,
+              2.8545,
+              0.8158,
+              0.6876
+            ],
+            "moving_loaded": [
+              1323,
+              0.8432,
+              0.143,
+              0.0798,
+              0.0861,
+              0.6053
+            ],
+            "slow_loaded": [
+              18125,
+              2.5175,
+              1.9881,
+              1.8437,
+              0.5778,
+              0.5743
+            ],
+            "strong": [
+              5076,
+              5.2031,
+              4.7244,
+              4.484,
+              1.3019,
+              0.6105
+            ],
+            "weak": [
+              11289,
+              0.8802,
+              0.26,
+              0.1737,
+              0.1296,
+              0.5308
+            ],
+            "zero": [
+              19448,
+              0.0,
+              0.0595,
+              0.0,
+              0.0595,
+              0.5065
+            ]
+          },
+          "empty_MAE": 0.0253,
+          "empty_fraction_over_1N": 0.0,
+          "score": 0.318375
+        },
+        "program": {
+          "code": "a = avg(D,4)\nb = avg(R,4)\nc = clip(1-K,0,1)\nd = track(b,0.045*c*c*c)\ne = b-d\nf = solve(e,0.035)\ng = avg(F,4)\nh = a/(0.12+norm(a))\ni = f/(0.12+norm(f))\nj = g/(0.12+norm(g))\nk = 0.5*(i+j)\nl = clip(dot(h,k),0,1)\nm = abs(h-k)\nn = a*(1-0.72*l*m/(0.18+abs(h)+m))\no = norm(a)/(0.08+norm(n))\nq = n*(1+0.75*l*(clip(o,1,1.6)-1))\nout = K*q",
+          "hypothesis": "Subtracting a free-motion torque bias frozen during contact and suppressing components inconsistent across independent torque inversions will reduce strong-push orthogonal error below 1.33 N without increasing empty MAE."
+        },
+        "prompt_sha256": "3dd165d2cd4180aee4a3478224d15feebdc448e7bfd52122b9c8ff26d87de690",
+        "round": 2,
+        "score": 0.318375253123231
+      },
+      {
+        "failures": [],
+        "feedback": {
+          "active_MAE": 0.6134,
+          "columns": [
+            "frames",
+            "target_norm",
+            "output_norm",
+            "along_target",
+            "orthogonal_norm",
+            "p"
+          ],
+          "diagnostic_means": {
+            "high_p_empty": [
+              9017,
+              0.0,
+              0.1162,
+              0.0,
+              0.1162,
+              0.7837
+            ],
+            "low_p_loaded": [
+              7982,
+              2.1567,
+              2.1295,
+              1.9993,
+              0.5849,
+              0.2757
+            ],
+            "medium": [
+              3083,
+              3.3728,
+              3.3159,
+              3.1337,
+              0.8872,
+              0.6876
+            ],
+            "moving_loaded": [
+              1323,
+              0.8432,
+              0.1568,
+              0.0866,
+              0.0951,
+              0.6053
+            ],
+            "slow_loaded": [
+              18125,
+              2.5175,
+              2.1793,
+              2.0171,
+              0.6335,
+              0.5743
+            ],
+            "strong": [
+              5076,
+              5.2031,
+              5.1736,
+              4.904,
+              1.428,
+              0.6105
+            ],
+            "weak": [
+              11289,
+              0.8802,
+              0.2856,
+              0.1879,
+              0.1439,
+              0.5308
+            ],
+            "zero": [
+              19448,
+              0.0,
+              0.0675,
+              0.0,
+              0.0675,
+              0.5065
+            ]
+          },
+          "empty_MAE": 0.0275,
+          "empty_fraction_over_1N": 0.0003,
+          "score": 0.320404
+        },
+        "program": {
+          "code": "a = avg(D,4)\nb = a/(0.15+norm(a))\nc = track(b,0.16)\nd = track(b*b,0.16)\ne = clip(c*c/(0.025+d),0,1)\nf = clip(dot(b,c)/(0.05+norm(b)*norm(c)),0,1)\ng = a*(1-0.65*f*(1-e))\nh = solve(jt(g),0.05)\ni = g-h\nj = clip(dot(i,g)/(0.04+dot(g,g)),0,0.35)\nk = i-j*g\nl = g+f*(j*g+0.45*e*k)\nm = clip(norm(a)/(0.03+norm(g)),1,1.35)\nn = l*(1+0.7*f*(m-1))\nout = K*n",
+          "hypothesis": "A causal force-direction covariance update with selective ridge-bias recovery will increase strong-push along-target force above 4.56 N while reducing orthogonal error below 1.33 N."
+        },
+        "prompt_sha256": "11daac8d5ee02fc5111dbf16bbe34b9737929608c1183fe16524682fe5d14136",
+        "round": 3,
+        "score": 0.3204041089039563
+      }
+    ],
+    "last": 3,
+    "winner": 0
+  }
+}

@@ -1,0 +1,3 @@
+# Independent training jobs
+
+All seven seed-0 runs started before any seed-1 job. After the first jobs began, local accelerators became free. To run the independent fits in parallel, the execution of successive rounds may overlap. This scheduling amendment was made before any reduced-set simulation evaluation. Keep the original three seeds, files, budget and order of analysis in DESIGN.md. Evaluate only a complete round of seven seed-0 fits or all 21 fits. No selection based on completion order, training curves, the measured-state diagnostic or the follow-up on program selection. A failed fit must be logged and any rerun retains its original identity.

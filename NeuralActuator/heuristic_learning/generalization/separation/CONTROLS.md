@@ -1,0 +1,19 @@
+# Supplemental controls, before evaluating the public splits
+
+These are diagnostic equations. They do not change the proposal budgets, the primary pair, or the acceptance criteria in PLAN.md. They were added after seeing early training-only proposals and the following inner cross-fit. With the 500 g recordings excluded, on the remaining 400 g trials both the prior method and the new initial observer read about 3.04 N during carrying in pick-and-place versus 3.66–3.69 N in lift. This motivated testing response compression as a function of posture. Neither public evaluation split was consulted for this follow-up.
+
+## Weight
+
+In a linear inverse regression from noisy torque to load, noise in the predictor attenuates the slope. This need not be the only source of compression. The object may still be supported during part of the labeled interval and unmodeled friction can persist afterward. As an alternative, estimate the forward response on the **carrying** portion of each retained training recording. Use a 12-frame observer estimate x and a direction feature h = cos(q2+q3+q4) from the terminal link in the pitch plane. Fit x − w = (b0 + b1 h)w by mean squared error, each recording equal, plus 0.25 N² times the squared coefficient norm. This adjustment vanishes at zero load. Divide x by max(0.5, 1+b0+b1 h), then truncate negative values. Also show constant-only and no correction. Report a one-second trailing average of the corrected estimate, static knowledge of true support as an upper-information control, and an old-gate pairing. No post-hoc choice between these. The response fit uses the calibration trajectories of that fold only, with no information about an evaluation trajectory. Any change cannot establish why the compression arose.
+
+## Push
+
+An empty-current fit may extrapolate outside the set of training postures. As a sensitivity analysis, decrease the weight of that channel by 1/(1+h/h95), with h the squared standardized leverage against the empty-current design and h95 its training 95th percentile. Also remove that channel entirely or the gravity channel entirely. Keep the previous gain frozen for the additive diagnostic, then cross these alternatives with the new support classifier. At fixed gain use the same damping length, proportional to total precision as in the original rule. The two residuals share the same measured current. A change in their mix can reveal sensitivity to the choice of reference, not an independent measurement.
+
+Use the old hard regression threshold and the sliding weight starter as controls. On weights the old full estimate has memory conditional on its old decision. In the crossed control fill a closed old estimate with its original regression starter. Mark this as a historical, coupled control. The new gate and conditional force remain independent.
+
+True-support diagnostics use label norm above 1 N for push and positive label magnitude for weight. Also show the old replay detector without changing the estimate, and withholding support scores built with drift or gripper blocks. Provide exact signed errors and MAE decompositions without treating carrying as a force-sensor measurement. For a paired gain and vector, split the reduction in empty error into gate and vector effects by averaging over both substitution orders.
+
+## Audit clarification before opening results
+
+Require both absolute mean signed bias (the previous convention) and the mean across runs of their absolute signed biases to decrease. Check the whole-trial 10% margin only with the active and empty tolerances met. The load empty controls are two distinct recordings per split evaluated with four fits each. Report the previous predictive replay detector as a separate fixed control. For load also compare the one-frame sliding-only readout L and its blend with the regression starter D. The archive signatures and training list of the previous study must match.
