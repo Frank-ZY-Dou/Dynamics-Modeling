@@ -69,11 +69,11 @@ low-level controller that moves its body. RobotWCT holds one fixed and measures 
 
 | | cerebellum | rating | as chaser | as evader |
 |---|---|---|---|---|
-| 1 | **`wct_platforms`** | +1.5 s | +0.3 | +1.2 |
-| 2 | **`wct_platforms_sprint`** | +1.2 s | +0.2 | +0.9 |
-| 3 | **`wct_platforms_getup`** | +0.8 s | −0.1 | +1.0 |
-| 4 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
-| 5 | **SONIC** | −0.6 s | −0.8 | +0.2 |
+| 1 | **`heuristic_program`** | +4.8 s | +4.2 | +0.6 |
+| 2 | **`wct_platforms`** | +1.5 s | +0.4 | +1.1 |
+| 3 | **`wct_platforms_sprint`** | +1.1 s | +0.2 | +0.9 |
+| 4 | **`wct_platforms_getup`** | +0.7 s | −0.2 | +0.9 |
+| 5 | **`wct_moves_robust_s2`** | 0 s | 0 | 0 |
 
 <!-- end of tables -->
 
@@ -195,7 +195,7 @@ Above, moments of recorded chases, with paler copies of both robots as they were
 | [`benchmark/`](benchmark) | players, matches, exams, the league and replays, the briefing a model gets, the tables, the plain film |
 | [`LEADERBOARD.md`](LEADERBOARD.md), [`leaderboard.json`](leaderboard.json) | the board of brains and cerebellums, and the list of what is entered |
 | [`policy/`](policy) | the default cerebellum, the controller of match 1, with its [model card](policy/MODEL_CARD.md) |
-| [`policies/`](policies) | further cerebellums, each with its model card and licence: five trained here, a relay of two, the others as their makers released them |
+| [`policies/`](policies) | further cerebellums, each with its model card and licence: five trained here, a program without a network, a relay of two, the others as their makers released them |
 | [`data/`](data) | how every cerebellum answers its commands, its moves and its proven crossings |
 | [`records/`](records) | every observation, answer, reply and state of the recorded games |
 | [`version1/`](version1) | version 1 of the game, whole |

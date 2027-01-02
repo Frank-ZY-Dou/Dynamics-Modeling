@@ -154,7 +154,7 @@ New are a plank from the east table to the Sled, a mast on that table, a rail an
 **For a robot that only walks** those two rails, 0.78 and 1.03 m high and read from three sides, decide: in version 4 the way to the east leads under the east tower, here it is closed.
 The floor that the chaser reaches is 27.9 m2 in one piece, against 42.5 m2: the middle, out between the T-shaped table and the west table to the west side, north round the
 Tilted Cube, under the west tower (1.66 m) to the floor between the towers. The north-east and the east, 12.0 m2, are closed to it, and the south, behind the front line,
-is three pieces. The bank is solid: it ends the floor. The evader starts at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/wct2026/doors.json`) `platforms` makes three of 16 surely enough for a game, `platforms-getup` three of 17, `platforms-sprint` seven of 25, `moves-opponent` one of 11, and no other of the eleven cerebellums any.
+is three pieces. The bank is solid: it ends the floor. The evader starts at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/wct2026/doors.json`) `platforms` makes three of 16 surely enough for a game, `platforms-getup` three of 17, `platforms-sprint` seven of 25, `moves-opponent` one of 11, and no other of the twelve cerebellums any.
 
 What was seen from one place only, or is estimated, is marked in the generator: the bank's width and height (0.38 m, good to 0.1), the legs at the front line's outer ends, the Bench's
 inner end, the ramp's support. Not modelled: the fittings, the prints on the sheets, what stands outside the bank. Whether the rails on the east tower stood there in other years
@@ -253,7 +253,7 @@ python arena/verify_flight2018.py                                    # and they 
 clamps and feet, the lights and the spectators. Athletes step over the braces. A robot that can only walk could not go round the arena with them: its floor would be pieces of 9.5, 5.9 and 2.8 m2.
 
 **For a robot that only walks** the floor is a ring of 19.9 m2 round the structures, with a short dead end on each side. The middle and the floor under the two high boards are closed by boards and
-rails at 0.5 to 1.2 m. The chaser starts in the east beside the line, where the event's start plate stood outside it, facing north; the evader at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/flight2018/doors.json`) none is sure enough for a game, under any of the eleven cerebellums.
+rails at 0.5 to 1.2 m. The chaser starts in the east beside the line, where the event's start plate stood outside it, facing north; the evader at one of eight places 5 to 16 m away on foot. Of the crossings tried (`data/*/flight2018/doors.json`) none is sure enough for a game, under any of the twelve cerebellums.
 
 ## The arena of World Chase Tag 2 (2017)
 
@@ -412,7 +412,7 @@ seams of the floor's tiles are fitted together, 107 more are placed with the cam
 
 **For a robot that only walks** every structure is something to go round, and the tubes and the rail close the ways between the boxes at 0.46 to 0.90 m. The floor is one piece of 68.0 m2,
 but its east (28 m2, with the chaser's start) and its west (39 m2) meet only beside the six-sided box, in two gaps of 0.76 and 0.74 m, each good to 3 cm: a chase is about who
-gets through them. The evader starts at one of eight places 4.5 to 11.3 m away on foot. Of the crossings tried (`data/*/meetup13/doors.json`) none is sure enough for a game, under any of the eleven cerebellums.
+gets through them. The evader starts at one of eight places 4.5 to 11.3 m away on foot. Of the crossings tried (`data/*/meetup13/doors.json`) none is sure enough for a game, under any of the twelve cerebellums.
 
 The bench beside the dark box, which makes one of the two gaps, stood there in all games of the video but one. The tyre is a ring of boxes whose hole is open. Seen from one place only, or estimated: the posts of the rig in the
 north above 2 m, the depth of the desk in the north-east, the height of the wall. Where the floor ends in the west and north nothing marked: it is taken to end at the first of the gym's machines.

@@ -19,6 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
+import heuristic
 import svm
 
 MUST_AGREE = ("joint_names", "control_dt")       # with the robot of the release
@@ -339,7 +340,8 @@ class RelayPilot:
 
 
 FAMILIES = {"php_student": (PhpPolicy, PhpPilot), "holosoma_velocity": (HolosomaPolicy, HolosomaPilot),
-            "groot_decoupled": (GrootPolicy, GrootPilot), "sonic": (SonicPolicy, SonicPilot), "relay": (RelayPolicy, RelayPilot)}
+            "groot_decoupled": (GrootPolicy, GrootPilot), "sonic": (SonicPolicy, SonicPilot), "relay": (RelayPolicy, RelayPilot),
+            "heuristic": (heuristic.load, heuristic.Pilot)}
 
 
 # ------------------------------------------------------------------------------------------- what svm.py asks for

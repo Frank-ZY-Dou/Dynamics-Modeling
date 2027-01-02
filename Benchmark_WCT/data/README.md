@@ -5,6 +5,7 @@
 | `wct_moves_robust_s2/` | the policy of [`../policy`](../policy), on which brains are examined | `moves-robust-s2` (the default) |
 | `wct_walls_clean_s4/` | the policy of [`../policies/wct_walls_clean_s4`](../policies/wct_walls_clean_s4) | `walls-clean-s4` |
 | `wct_platforms/`, `wct_platforms_getup/`, `wct_platforms_sprint/` | the policies of [`../policies/wct_platforms`](../policies/wct_platforms), [`../policies/wct_platforms_getup`](../policies/wct_platforms_getup) and [`../policies/wct_platforms_sprint`](../policies/wct_platforms_sprint) | `platforms`, `platforms-getup`, `platforms-sprint` |
+| `heuristic_program/` | the program of [`../policies/heuristic_program`](../policies/heuristic_program) | `heuristic-program` |
 | `released_policy/` | Super Visual Mimic's own policy | `released` |
 | `groot_decoupled/`, `sonic/`, `holosoma_fastsac/`, `php_student/` | the policies of [`../policies`](../policies) of the same names | `groot-decoupled`, `sonic`, `holosoma-fastsac`, `php-student` |
 
@@ -17,6 +18,7 @@
 - `<arena>/doors.json` (from [`humanoid/doors.py`](../humanoid/doors.py)): the crossings that the driver itself made from anywhere. `tried`: every candidate, 24 trials of those that could still be good enough after eight; `doors`: for every side the quickest that was good enough, with 24 new
   trials, or else the best of those that were not. A game uses only those with at least 90 % success and at most 5 % falls or robots that ran off.
 
+- `heuristic_program/tests/league_plays.json`: the league games of an earlier version of this program, and of this one before its ledges were measured. They do not count; they are here so that every play is.
 - `wct_platforms_sprint/tests/`: every trial of the tests of this policy and of `wct_platforms_getup` on the same seeds (`*_getup.json`): crossings and getting up as in
   [`../version1/data`](../version1/data), the runs on open floor, the changes of command and the pushes of [`training/evaluate_sprint.py`](../training/evaluate_sprint.py).
 
