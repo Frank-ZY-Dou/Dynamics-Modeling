@@ -1,0 +1,3279 @@
+{
+  "200g_adaptive_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.39650674367465627,
+          "pick_MAE": 0.45283911556603074,
+          "first_half_s_bias": -1.9199708082517184,
+          "first_half_s_MAE": 2.0080387236285855,
+          "later_bias": -0.3550002358171168,
+          "later_MAE": 0.4602721966202637,
+          "off_bias": 0.21613820208978105,
+          "off_MAE": 0.21613820208978105,
+          "informative_bias": -0.2691504004356721,
+          "informative_MAE": 0.3718278071073148,
+          "static_bias": -0.6074122730529465,
+          "static_MAE": 0.7210055091835497,
+          "H": 0.4832428303892269,
+          "high_carry_bias": -1.0864319271753677,
+          "lift_MAE": 0.3120081858375945,
+          "cost": 0.6381281588692698
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Consistent sliding torques can overcome a low starter estimate, while discordant torques should contribute less evidence that persists through pauses.",
+          "observation": "r = N-J*L\nv = sumrow(r*r/(J+0.01))\nw = 1/(1+v/6)\nout = sumrow(N*w)/(sumrow(J*w)+0.00001)",
+          "decision": "r = N-J*X\nv = sumrow(r*r/(J+0.01))\ne = E/(1+v/6)\nb = fuse(X,e,G,0.995)\nu = fuse(0,e,G,0.995)\ns = u/(P+0.01)\nout = max(0,b+s*(1-s)*max(0,b-P))"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.39658209540385914,
+          "pick_MAE": 0.4529699047780255,
+          "first_half_s_bias": -1.9171299077613297,
+          "first_half_s_MAE": 2.009730509376929,
+          "later_bias": -0.35001321004044667,
+          "later_MAE": 0.4595824345724847,
+          "off_bias": 0.21692002581190664,
+          "off_MAE": 0.21692002581190664,
+          "informative_bias": -0.2618056674073611,
+          "informative_MAE": 0.37058379152780524,
+          "static_bias": -0.6039202473902193,
+          "static_MAE": 0.7209636791537173,
+          "H": 0.48150756364810576,
+          "high_carry_bias": -1.0818681355022537,
+          "lift_MAE": 0.31200038134260966,
+          "cost": 0.6373358772279121
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "18a80d6359396cd96f330a2ef96d6650c9cfe5ccce4954804d007f1a1a5307cf",
+            "raw": "{\"hypothesis\":\"Consistent sliding torques can overcome a low starter estimate, while discordant torques should contribute less evidence that persists through pauses.\",\"observation\":\"r = N-J*L\\nv = sumrow(r*r/(J+0.01))\\nw = 1/(1+v/6)\\nout = sumrow(N*w)/(sumrow(J*w)+0.00001)\",\"decision\":\"r = N-J*X\\nv = sumrow(r*r/(J+0.01))\\ne = E/(1+v/6)\\nb = fuse(X,e,G,0.995)\\nu = fuse(0,e,G,0.995)\\ns = u/(P+0.01)\\nout = max(0,b+s*(1-s)*max(0,b-P))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "A rising force estimate and accumulated sliding evidence can correct starter lag, while weak leverage should preserve the prior during pauses.",
+          "observation": "s = avg(max(F,0),3)\nr = max(0,s-P)\nout = P+r*avg(p,3)",
+          "decision": "b = fuse(L,E,G,0.995)\nu = 1/(1+K)\nr = max(0,b-P)\nv = r*r/(0.25+u)\nw = v/(1+v)\nout = G*max(0,b+u*(X-P)+u*w*r)"
+        },
+        "stats": {
+          "Z": 0.0027248027411695248,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.39219285879111476,
+          "pick_MAE": 0.4460064657491937,
+          "first_half_s_bias": -1.8803704455455352,
+          "first_half_s_MAE": 1.9823461821584132,
+          "later_bias": -0.33948388523426015,
+          "later_MAE": 0.4510021956829539,
+          "off_bias": 0.21736297971408844,
+          "off_MAE": 0.21736297971408844,
+          "informative_bias": -0.26212112882109934,
+          "informative_MAE": 0.3699388878717971,
+          "static_bias": -0.5825580736667333,
+          "static_MAE": 0.705042472628237,
+          "H": 0.4756041289651092,
+          "high_carry_bias": -1.0596783952060158,
+          "lift_MAE": 0.3114724483539964,
+          "cost": 0.6299949232736693
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "d70ba19a2024851722602b6aee908f81e2b151195080816f3d0527c0d1c78884",
+            "raw": "{\"hypothesis\":\"A rising force estimate and accumulated sliding evidence can correct starter lag, while weak leverage should preserve the prior during pauses.\",\"observation\":\"s = avg(max(F,0),3)\\nr = max(0,s-P)\\nout = P+r*avg(p,3)\",\"decision\":\"b = fuse(L,E,G,0.995)\\nu = 1/(1+K)\\nr = max(0,b-P)\\nv = r*r/(0.25+u)\\nw = v/(1+v)\\nout = G*max(0,b+u*(X-P)+u*w*r)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "During pauses, coherent excess gravity torque across joints indicates an underestimated load even when sliding evidence vanishes.",
+          "observation": "r = Y-Z*P\nv = dot(Z,Z)\ns = dot(Z,r)\nh = sqrt(max(0,dot(r,r)*v-s*s)+0.000001)\nout = max(0,s-h)/(v+0.0025)",
+          "decision": "b = fuse(L,E,G,0.995)\nu = 1/(1+K)\nf = max(0,avg(max(F,0),3)-P)\nc = avg(X,6)\nw = avg(p,4)*u\nout = G*max(0,b+w*(f+0.35*max(0,c-f)))"
+        },
+        "stats": {
+          "Z": 0.0027251786988268098,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.39211529032918946,
+          "pick_MAE": 0.44521470328559304,
+          "first_half_s_bias": -1.838676288680689,
+          "first_half_s_MAE": 2.00286970210138,
+          "later_bias": -0.3351922575100204,
+          "later_MAE": 0.4497287588098443,
+          "off_bias": 0.21673671634520705,
+          "off_MAE": 0.21673671634520705,
+          "informative_bias": -0.2626491796868712,
+          "informative_MAE": 0.3696751773271021,
+          "static_bias": -0.5737906748574934,
+          "static_MAE": 0.7049502181057559,
+          "H": 0.4741579722110164,
+          "high_carry_bias": -1.0555773510331845,
+          "lift_MAE": 0.3124661708945841,
+          "cost": 0.6291942764346976
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "02f566c5969c49c35a81201799262c9e9bb5f0aa447dece7e581c629d0817c74",
+            "raw": "{\"hypothesis\":\"During pauses, coherent excess gravity torque across joints indicates an underestimated load even when sliding evidence vanishes.\",\"observation\":\"r = Y-Z*P\\nv = dot(Z,Z)\\ns = dot(Z,r)\\nh = sqrt(max(0,dot(r,r)*v-s*s)+0.000001)\\nout = max(0,s-h)/(v+0.0025)\",\"decision\":\"b = fuse(L,E,G,0.995)\\nu = 1/(1+K)\\nf = max(0,avg(max(F,0),3)-P)\\nc = avg(X,6)\\nw = avg(p,4)*u\\nout = G*max(0,b+w*(f+0.35*max(0,c-f)))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "200g_adaptive_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.39650674367465627,
+          "pick_MAE": 0.45283911556603074,
+          "first_half_s_bias": -1.9199708082517184,
+          "first_half_s_MAE": 2.0080387236285855,
+          "later_bias": -0.3550002358171168,
+          "later_MAE": 0.4602721966202637,
+          "off_bias": 0.21613820208978105,
+          "off_MAE": 0.21613820208978105,
+          "informative_bias": -0.2691504004356721,
+          "informative_MAE": 0.3718278071073148,
+          "static_bias": -0.6074122730529465,
+          "static_MAE": 0.7210055091835497,
+          "H": 0.4832428303892269,
+          "high_carry_bias": -1.0864319271753677,
+          "lift_MAE": 0.3120081858375945,
+          "cost": 0.6381281588692698
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "A sustained torque excess over the learned starter indicates prior underestimation, so accumulated mechanical evidence should progressively remove starter bias through pauses.",
+          "observation": "r = sumrow(N) - E*P\nout = P + r/max(E,0.0001)",
+          "decision": "b = fuse(X,E,G,0.995)\nu = max(b-P,0)\ns = u*sqrt(1+K)\nw = s*s/(4+s*s)\nout = G*(b+w*u/(0.5+K))"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.39658160670717535,
+          "pick_MAE": 0.45320000838431956,
+          "first_half_s_bias": -1.9182996775512091,
+          "first_half_s_MAE": 2.009377616420687,
+          "later_bias": -0.35081030030456145,
+          "later_MAE": 0.4599262597199793,
+          "off_bias": 0.21685414663351002,
+          "off_MAE": 0.21685414663351002,
+          "informative_bias": -0.263371828890744,
+          "informative_MAE": 0.37101738070601104,
+          "static_bias": -0.6041826186506353,
+          "static_MAE": 0.7210544164403683,
+          "H": 0.48221611254222446,
+          "high_carry_bias": -1.0839316449135223,
+          "lift_MAE": 0.3116540041914591,
+          "cost": 0.6376896629782876
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "18a80d6359396cd96f330a2ef96d6650c9cfe5ccce4954804d007f1a1a5307cf",
+            "raw": "{\"hypothesis\":\"A sustained torque excess over the learned starter indicates prior underestimation, so accumulated mechanical evidence should progressively remove starter bias through pauses.\",\"observation\":\"r = sumrow(N) - E*P\\nout = P + r/max(E,0.0001)\",\"decision\":\"b = fuse(X,E,G,0.995)\\nu = max(b-P,0)\\ns = u*sqrt(1+K)\\nw = s*s/(4+s*s)\\nout = G*(b+w*u/(0.5+K))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint disagreement reveals unmodeled torque noise, while coherent sliding torques can correct a lagging force estimate before a pause.",
+          "observation": "b = (sumrow(N)+0.1*P)/(E+0.1)\nr = N-J*b\nw = (J+0.01)/(J+0.01+0.25*r*r)\nout = (sumrow(w*N)+0.01*b)/(sumrow(w*J)+0.01)",
+          "decision": "b = fuse(X,E,G,0.995)\nu = max(avg(F,3)-P,0)\ns = max(sumrow(N)-E*P,0)/sqrt(E+0.01)\nout = G*max(0,b+u*tanh(s)/(1+K))"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.3954859693657142,
+          "pick_MAE": 0.45226716420937585,
+          "first_half_s_bias": -1.9176132789611535,
+          "first_half_s_MAE": 2.006670193594016,
+          "later_bias": -0.35227914066282173,
+          "later_MAE": 0.4584420639423678,
+          "off_bias": 0.2162974572019792,
+          "off_MAE": 0.2162974572019792,
+          "informative_bias": -0.2653342029234652,
+          "informative_MAE": 0.36911688803645626,
+          "static_bias": -0.6058634798413689,
+          "static_MAE": 0.720160864832145,
+          "H": 0.4818361054581521,
+          "high_carry_bias": -1.0822525922690938,
+          "lift_MAE": 0.3103141771002218,
+          "cost": 0.6364040220947902
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "65505e2307bc174fc13ad5bb52256345794a1bf2abd38077bc919d0e4d3c0c7e",
+            "raw": "{\"hypothesis\":\"Joint disagreement reveals unmodeled torque noise, while coherent sliding torques can correct a lagging force estimate before a pause.\",\"observation\":\"b = (sumrow(N)+0.1*P)/(E+0.1)\\nr = N-J*b\\nw = (J+0.01)/(J+0.01+0.25*r*r)\\nout = (sumrow(w*N)+0.01*b)/(sumrow(w*J)+0.01)\",\"decision\":\"b = fuse(X,E,G,0.995)\\nu = max(avg(F,3)-P,0)\\ns = max(sumrow(N)-E*P,0)/sqrt(E+0.01)\\nout = G*max(0,b+u*tanh(s)/(1+K))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "During pauses, gravity torque exceeding a friction allowance provides a conservative lower bound on weight even at short lever arms.",
+          "observation": "r = sign(Z)*Y-0.12\nz = abs(Z)\nw = max(r,0)\nout = dot(z,w)/(dot(z,z)+0.0016)",
+          "decision": "b = fuse(L,E,G,0.995)\nu = max(avg(X,5)-b,0)\nc = u*u/(u*u+0.64)\ns = 1/(1+E)\nout = G*max(0,b+s*c*u*p)"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.5918562181722082,
+          "pick_MAE": 0.6393329647115388,
+          "first_half_s_bias": -1.735174802868881,
+          "first_half_s_MAE": 2.0923457594176273,
+          "later_bias": 0.1250754115534654,
+          "later_MAE": 0.8074222782541117,
+          "off_bias": 0.21634221451155225,
+          "off_MAE": 0.21634221451155225,
+          "informative_bias": -0.06654990068664615,
+          "informative_MAE": 0.47161252280679095,
+          "static_bias": 0.005756617852688361,
+          "static_MAE": 1.2021453639757946,
+          "H": 0.5417080428911336,
+          "high_carry_bias": -0.5563310901319811,
+          "lift_MAE": 0.5206410983632126,
+          "cost": 0.862710239617775
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "336e9848d1c6fdd5d98f0adc29d0f0e370aa190c8f6a21bc1a013d58129e3360",
+            "raw": "{\"hypothesis\":\"During pauses, gravity torque exceeding a friction allowance provides a conservative lower bound on weight even at short lever arms.\",\"observation\":\"r = sign(Z)*Y-0.12\\nz = abs(Z)\\nw = max(r,0)\\nout = dot(z,w)/(dot(z,z)+0.0016)\",\"decision\":\"b = fuse(L,E,G,0.995)\\nu = max(avg(X,5)-b,0)\\nc = u*u/(u*u+0.64)\\ns = 1/(1+E)\\nout = G*max(0,b+s*c*u*p)\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 2
+  },
+  "200g_blind_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.39650674367465627,
+          "pick_MAE": 0.45283911556603074,
+          "first_half_s_bias": -1.9199708082517184,
+          "first_half_s_MAE": 2.0080387236285855,
+          "later_bias": -0.3550002358171168,
+          "later_MAE": 0.4602721966202637,
+          "off_bias": 0.21613820208978105,
+          "off_MAE": 0.21613820208978105,
+          "informative_bias": -0.2691504004356721,
+          "informative_MAE": 0.3718278071073148,
+          "static_bias": -0.6074122730529465,
+          "static_MAE": 0.7210055091835497,
+          "H": 0.4832428303892269,
+          "high_carry_bias": -1.0864319271753677,
+          "lift_MAE": 0.3120081858375945,
+          "cost": 0.6381281588692698
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Lever-arm uncertainty adds load-dependent torque noise, while pauses should preserve accumulated sliding evidence.",
+          "observation": "u = avg(abs(Z-delay(Z,1)),4)\nv = P*u\nw = (Z*Z+0.000025)/(Z*Z+0.000025+J*v*v)\ne = sumrow(w*J)\nout = sumrow(w*N)/max(e,0.000001)",
+          "decision": "u = avg(abs(Z-delay(Z,1)),4)\nv = P*u\nw = (Z*Z+0.000025)/(Z*Z+0.000025+J*v*v)\ne = sumrow(w*J)\na = 1-0.012*e/(1+e)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.3975073655970429,
+          "pick_MAE": 0.4536289818412868,
+          "first_half_s_bias": -1.9205972860921534,
+          "first_half_s_MAE": 2.0083606376450787,
+          "later_bias": -0.34977877352307274,
+          "later_MAE": 0.46123597186232673,
+          "off_bias": 0.2170210469351789,
+          "off_MAE": 0.2170210469351789,
+          "informative_bias": -0.2635284588534918,
+          "informative_MAE": 0.37124285576509086,
+          "static_bias": -0.6020942108130258,
+          "static_MAE": 0.7230244064953875,
+          "H": 0.4826478977114569,
+          "high_carry_bias": -1.0854742841368732,
+          "lift_MAE": 0.31332494123067717,
+          "cost": 0.6388313144527713
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "61520d8a280e177a6fe853438731b59a4c3933f35c13c4f0ebfc4e91de4d24e9",
+            "raw": "{\"hypothesis\":\"Lever-arm uncertainty adds load-dependent torque noise, while pauses should preserve accumulated sliding evidence.\",\"observation\":\"u = avg(abs(Z-delay(Z,1)),4)\\nv = P*u\\nw = (Z*Z+0.000025)/(Z*Z+0.000025+J*v*v)\\ne = sumrow(w*J)\\nout = sumrow(w*N)/max(e,0.000001)\",\"decision\":\"u = avg(abs(Z-delay(Z,1)),4)\\nv = P*u\\nw = (Z*Z+0.000025)/(Z*Z+0.000025+J*v*v)\\ne = sumrow(w*J)\\na = 1-0.012*e/(1+e)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint disagreement reveals excess torque noise, while consistent sliding evidence should persist through pauses.",
+          "observation": "r = N-J*L\nv = J*max(0,1-J/max(E,0.000001))\nw = 1/sqrt(1+r*r/(0.000001+9*v))\ne = sumrow(w*J)\nout = sumrow(w*N)/max(e,0.000001)",
+          "decision": "r = N-J*L\nv = J*max(0,1-J/max(E,0.000001))\nw = 1/sqrt(1+r*r/(0.000001+9*v))\ne = sumrow(w*J)\na = 1-0.005*gt(E,0)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.3955333630259773,
+          "pick_MAE": 0.45419696885882693,
+          "first_half_s_bias": -1.9204662348576664,
+          "first_half_s_MAE": 2.0083094991546604,
+          "later_bias": -0.3546955092205306,
+          "later_MAE": 0.45962106177812806,
+          "off_bias": 0.21705867034792795,
+          "off_MAE": 0.21705867034792795,
+          "informative_bias": -0.2652303107571002,
+          "informative_MAE": 0.37016126741439903,
+          "static_bias": -0.6101122302256533,
+          "static_MAE": 0.7208746568552066,
+          "H": 0.4836765110046962,
+          "high_carry_bias": -1.0878553183468265,
+          "lift_MAE": 0.30753795427670294,
+          "cost": 0.6373716185283254
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "76ee54daa89dcfb1c4846eeae5b3f34a6bb58bfa685791f0ab3179af8dc77816",
+            "raw": "{\"hypothesis\":\"Joint disagreement reveals excess torque noise, while consistent sliding evidence should persist through pauses.\",\"observation\":\"r = N-J*L\\nv = J*max(0,1-J/max(E,0.000001))\\nw = 1/sqrt(1+r*r/(0.000001+9*v))\\ne = sumrow(w*J)\\nout = sumrow(w*N)/max(e,0.000001)\",\"decision\":\"r = N-J*L\\nv = J*max(0,1-J/max(E,0.000001))\\nw = 1/sqrt(1+r*r/(0.000001+9*v))\\ne = sumrow(w*J)\\na = 1-0.005*gt(E,0)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Serially correlated friction errors make repeated sliding samples less informative than changes in leverage, and pauses should conserve accumulated evidence.",
+          "observation": "q = sign(Z)*sqrt(J)\ny = N*q/max(J,0.000001)\nr = 0.45*gt(J,0)*delay(gt(J,0)*G,1)\nu = q-r*delay(q,1)\nv = y-r*delay(y,1)\nw = 1/(1-r*r)\nout = sumrow(w*u*v)/max(sumrow(w*u*u),0.000001)",
+          "decision": "q = sign(Z)*sqrt(J)\nr = 0.45*gt(J,0)*delay(gt(J,0)*G,1)\nu = q-r*delay(q,1)\ne = sumrow(u*u/(1-r*r))\nout = fuse(X,e,G,1-0.005*gt(E,0))"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.3949231137411395,
+          "pick_MAE": 0.45481824986264,
+          "first_half_s_bias": -1.907837961240713,
+          "first_half_s_MAE": 1.9994232679674808,
+          "later_bias": -0.34819570452150994,
+          "later_MAE": 0.46083199900241373,
+          "off_bias": 0.2165556290067002,
+          "off_MAE": 0.2165556290067002,
+          "informative_bias": -0.26237703239411864,
+          "informative_MAE": 0.3707987743475178,
+          "static_bias": -0.6003621597839135,
+          "static_MAE": 0.7217849588471988,
+          "H": 0.4897477435782135,
+          "high_carry_bias": -1.1036852103781811,
+          "lift_MAE": 0.3050804095588887,
+          "cost": 0.6397969855302462
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "1f966f20f5487f4ff500f414df16e51c7d09d093adafe7ed976a71b0fd98b553",
+            "raw": "{\"hypothesis\":\"Serially correlated friction errors make repeated sliding samples less informative than changes in leverage, and pauses should conserve accumulated evidence.\",\"observation\":\"q = sign(Z)*sqrt(J)\\ny = N*q/max(J,0.000001)\\nr = 0.45*gt(J,0)*delay(gt(J,0)*G,1)\\nu = q-r*delay(q,1)\\nv = y-r*delay(y,1)\\nw = 1/(1-r*r)\\nout = sumrow(w*u*v)/max(sumrow(w*u*u),0.000001)\",\"decision\":\"q = sign(Z)*sqrt(J)\\nr = 0.45*gt(J,0)*delay(gt(J,0)*G,1)\\nu = q-r*delay(q,1)\\ne = sumrow(u*u/(1-r*r))\\nout = fuse(X,e,G,1-0.005*gt(E,0))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 2
+  },
+  "200g_blind_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.39650674367465627,
+          "pick_MAE": 0.45283911556603074,
+          "first_half_s_bias": -1.9199708082517184,
+          "first_half_s_MAE": 2.0080387236285855,
+          "later_bias": -0.3550002358171168,
+          "later_MAE": 0.4602721966202637,
+          "off_bias": 0.21613820208978105,
+          "off_MAE": 0.21613820208978105,
+          "informative_bias": -0.2691504004356721,
+          "informative_MAE": 0.3718278071073148,
+          "static_bias": -0.6074122730529465,
+          "static_MAE": 0.7210055091835497,
+          "H": 0.4832428303892269,
+          "high_carry_bias": -1.0864319271753677,
+          "lift_MAE": 0.3120081858375945,
+          "cost": 0.6381281588692698
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Joint disagreement reveals excess torque noise, so discounting inconsistent sliding measurements and retaining accumulated evidence during pauses should reduce persistent force errors.",
+          "observation": "r = N-J*L\nw = 1/(1+r*r/(4*J+0.0001))\ne = sumrow(w*J)\nout = sumrow(w*N)/(e+0.000001)",
+          "decision": "r = N-J*L\nw = 1/(1+r*r/(4*J+0.0001))\ne = sumrow(w*J)\na = 1-0.008*e/(e+0.1)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.3962381946854825,
+          "pick_MAE": 0.452706836844297,
+          "first_half_s_bias": -1.9201092204937413,
+          "first_half_s_MAE": 2.0082861644867793,
+          "later_bias": -0.34844028106608327,
+          "later_MAE": 0.4590249618101113,
+          "off_bias": 0.21701414834393615,
+          "off_MAE": 0.21701414834393615,
+          "informative_bias": -0.26108804500275096,
+          "informative_MAE": 0.3687406532973137,
+          "static_bias": -0.6023219915304556,
+          "static_MAE": 0.7215310209018684,
+          "H": 0.48117365566796283,
+          "high_carry_bias": -1.0813334295647916,
+          "lift_MAE": 0.3115352314472607,
+          "cost": 0.6368250225194639
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "61520d8a280e177a6fe853438731b59a4c3933f35c13c4f0ebfc4e91de4d24e9",
+            "raw": "{\"hypothesis\":\"Joint disagreement reveals excess torque noise, so discounting inconsistent sliding measurements and retaining accumulated evidence during pauses should reduce persistent force errors.\",\"observation\":\"r = N-J*L\\nw = 1/(1+r*r/(4*J+0.0001))\\ne = sumrow(w*J)\\nout = sumrow(w*N)/(e+0.000001)\",\"decision\":\"r = N-J*L\\nw = 1/(1+r*r/(4*J+0.0001))\\ne = sumrow(w*J)\\na = 1-0.008*e/(e+0.1)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Differencing successive sliding torques cancels persistent friction errors, while retaining absolute torque information preserves sensitivity at short lever arms and during pauses.",
+          "observation": "z = sign(Z)*sqrt(J)\ny = N*z/(J+0.000001)\nb = 0.32*gt(J,0)*gt(delay(J,1),0)*gt(V*delay(V,1),0)\nh = z-b*delay(z,1)\nt = y-b*delay(y,1)\nout = dot(h,t)/(dot(h,h)+0.000001)",
+          "decision": "z = sign(Z)*sqrt(J)\nb = 0.32*gt(J,0)*gt(delay(J,1),0)*gt(V*delay(V,1),0)\nh = z-b*delay(z,1)\ne = sumrow(h*h/(1-b*b))\na = 1-0.005*e/(e+0.05)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.3952163118743252,
+          "pick_MAE": 0.45520343105823224,
+          "first_half_s_bias": -1.9114906610902476,
+          "first_half_s_MAE": 2.0017177271638853,
+          "later_bias": -0.3517808505435191,
+          "later_MAE": 0.46090634337783376,
+          "off_bias": 0.21690428059324074,
+          "off_MAE": 0.21690428059324074,
+          "informative_bias": -0.2647772630793469,
+          "informative_MAE": 0.3712355135461877,
+          "static_bias": -0.6049114133521757,
+          "static_MAE": 0.721618705594876,
+          "H": 0.4882715571045104,
+          "high_carry_bias": -1.0999485092572567,
+          "lift_MAE": 0.30523563309846474,
+          "cost": 0.6393520904265804
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "8e4d451c838df8e0e58598aafc35a83d2c2eb3ce7c9b243c57fc05e2c2335459",
+            "raw": "{\"hypothesis\":\"Differencing successive sliding torques cancels persistent friction errors, while retaining absolute torque information preserves sensitivity at short lever arms and during pauses.\",\"observation\":\"z = sign(Z)*sqrt(J)\\ny = N*z/(J+0.000001)\\nb = 0.32*gt(J,0)*gt(delay(J,1),0)*gt(V*delay(V,1),0)\\nh = z-b*delay(z,1)\\nt = y-b*delay(y,1)\\nout = dot(h,t)/(dot(h,h)+0.000001)\",\"decision\":\"z = sign(Z)*sqrt(J)\\nb = 0.32*gt(J,0)*gt(delay(J,1),0)*gt(V*delay(V,1),0)\\nh = z-b*delay(z,1)\\ne = sumrow(h*h/(1-b*b))\\na = 1-0.005*e/(e+0.05)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint acceleration creates correlated inertial torque errors, so projecting out their uncertain component should improve weight estimates while preserving evidence during pauses.",
+          "observation": "z = sign(Z)*sqrt(J)\ny = N*z/(J+0.000001)\nu = gt(J,0)*(V-delay(V,3))/0.18\nb = dot(z,u)/(1+dot(u,u))\ne = max(0,E-b*dot(z,u))\nout = (dot(z,y)-b*dot(u,y))/(e+0.000001)",
+          "decision": "z = sign(Z)*sqrt(J)\nu = gt(J,0)*(V-delay(V,3))/0.18\nc = dot(z,u)\ne = max(0,E-c*c/(1+dot(u,u)))\na = 1-0.005*e/(e+0.05)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.002641773476579821,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.3980932757536292,
+          "pick_MAE": 0.45581140707955364,
+          "first_half_s_bias": -1.9129746387680675,
+          "first_half_s_MAE": 2.0062947714483133,
+          "later_bias": -0.36488364341959867,
+          "later_MAE": 0.46425352095359795,
+          "off_bias": 0.21660935448711874,
+          "off_MAE": 0.21660935448711874,
+          "informative_bias": -0.2748227277188363,
+          "informative_MAE": 0.37519095739465697,
+          "static_bias": -0.6201231713588266,
+          "static_MAE": 0.7246612274814833,
+          "H": 0.48713512265518916,
+          "high_carry_bias": -1.0975661308718059,
+          "lift_MAE": 0.31151607876474247,
+          "cost": 0.6416608370812238
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "ec4705900399c59452b3b4aabe76e1f36784d58f96c8447d71c92e082152502f",
+            "raw": "{\"hypothesis\":\"Joint acceleration creates correlated inertial torque errors, so projecting out their uncertain component should improve weight estimates while preserving evidence during pauses.\",\"observation\":\"z = sign(Z)*sqrt(J)\\ny = N*z/(J+0.000001)\\nu = gt(J,0)*(V-delay(V,3))/0.18\\nb = dot(z,u)/(1+dot(u,u))\\ne = max(0,E-b*dot(z,u))\\nout = (dot(z,y)-b*dot(u,y))/(e+0.000001)\",\"decision\":\"z = sign(Z)*sqrt(J)\\nu = gt(J,0)*(V-delay(V,3))/0.18\\nc = dot(z,u)\\ne = max(0,E-c*c/(1+dot(u,u)))\\na = 1-0.005*e/(e+0.05)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 1
+  },
+  "300g_adaptive_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.40623299727620293,
+          "pick_MAE": 0.43170640466829213,
+          "first_half_s_bias": -1.8687381333572624,
+          "first_half_s_MAE": 2.031007439780865,
+          "later_bias": -0.2949842342115756,
+          "later_MAE": 0.4968874935648417,
+          "off_bias": 0.1690274175623332,
+          "off_MAE": 0.1690274175623332,
+          "informative_bias": -0.20022537728841114,
+          "informative_MAE": 0.37504231033501345,
+          "static_bias": -0.5479248539128806,
+          "static_MAE": 0.7719474742284934,
+          "H": 0.48440884280660934,
+          "high_carry_bias": -1.0864294926195437,
+          "lift_MAE": 0.3680228861880691,
+          "cost": 0.6484374186795077
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "A heavy-tailed starter uncertainty should reduce under-reading when accumulated sliding torque contradicts the starter, while preserving reliable evidence through pauses.",
+          "observation": "out = sumrow(N) / max(E, 0.000001)",
+          "decision": "a = 1 - 0.005 * E / (E + 0.1)\nb = fuse(X,E,G,a)\nc = fuse(X+1,E,G,a)\nw = clip(c-b,0,1)\nr = b-P\nt = r*r / (w+0.01)\nu = 1 / sqrt(1+t)\nout = G * max(0,P+r / max(0.05,w+(1-w)*u))"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.40017384344316936,
+          "pick_MAE": 0.43216921804805913,
+          "first_half_s_bias": -1.869071403624775,
+          "first_half_s_MAE": 2.0286883413870216,
+          "later_bias": -0.29572756120828225,
+          "later_MAE": 0.4905384878325588,
+          "off_bias": 0.1699830704777194,
+          "off_MAE": 0.1699830704777194,
+          "informative_bias": -0.1987358120452638,
+          "informative_MAE": 0.36465500723046473,
+          "static_bias": -0.5498275283492025,
+          "static_MAE": 0.7699321434998618,
+          "H": 0.487557660773396,
+          "high_carry_bias": -1.0951982158642524,
+          "lift_MAE": 0.35218078153583454,
+          "cost": 0.6439526738298673
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "ae47a76d851678e4caadcbb6988351ab79254c42b6f77997facb8f5cb2cdb204",
+            "raw": "{\"hypothesis\":\"A heavy-tailed starter uncertainty should reduce under-reading when accumulated sliding torque contradicts the starter, while preserving reliable evidence through pauses.\",\"observation\":\"out = sumrow(N) / max(E, 0.000001)\",\"decision\":\"a = 1 - 0.005 * E / (E + 0.1)\\nb = fuse(X,E,G,a)\\nc = fuse(X+1,E,G,a)\\nw = clip(c-b,0,1)\\nr = b-P\\nt = r*r / (w+0.01)\\nu = 1 / sqrt(1+t)\\nout = G * max(0,P+r / max(0.05,w+(1-w)*u))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "A torque projection weighted by unexplained joint noise can recover loads underestimated by the starter at short lever arms while retaining sliding evidence during pauses.",
+          "observation": "a = dot(Z,Z)\nb = dot(Z,R) / (a+0.0004)\nc = R-Z*b\nd = a / (a+dot(c,c)+0.0025)\nout = d*(b-P)",
+          "decision": "a = fuse(L,E,G,0.995)\nb = fuse(L+1,E,G,0.995)\nc = clip(1-b+a,0,1)\nd = track(X,0.25)\ne = avg(max(F,0),4)-P\nout = G*max(0,a+c*(0.45*e+0.35*p*clip(d,-P,P+0.5)))"
+        },
+        "stats": {
+          "Z": 0.002520950799645337,
+          "empty_frac_above_1N": 0.0010391923990498812,
+          "empty_p95_N": 0.0,
+          "A": 0.4087849254087973,
+          "pick_MAE": 0.43919188526344605,
+          "first_half_s_bias": -1.926029613661278,
+          "first_half_s_MAE": 2.049842430187142,
+          "later_bias": -0.3210549922084155,
+          "later_MAE": 0.5050809362012941,
+          "off_bias": 0.16727015782849333,
+          "off_MAE": 0.16727015782849333,
+          "informative_bias": -0.202336387956411,
+          "informative_MAE": 0.37479579619769227,
+          "static_bias": -0.5992635996114128,
+          "static_MAE": 0.7890840108527698,
+          "H": 0.5039956237193715,
+          "high_carry_bias": -1.1444205672790777,
+          "lift_MAE": 0.36317448562682414,
+          "cost": 0.660782737268483
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "2a2faf832fe703c600ef731e130f10dcd11c1471ca658370fb232d67bdb84d9f",
+            "raw": "{\"hypothesis\":\"A torque projection weighted by unexplained joint noise can recover loads underestimated by the starter at short lever arms while retaining sliding evidence during pauses.\",\"observation\":\"a = dot(Z,Z)\\nb = dot(Z,R) / (a+0.0004)\\nc = R-Z*b\\nd = a / (a+dot(c,c)+0.0025)\\nout = d*(b-P)\",\"decision\":\"a = fuse(L,E,G,0.995)\\nb = fuse(L+1,E,G,0.995)\\nc = clip(1-b+a,0,1)\\nd = track(X,0.25)\\ne = avg(max(F,0),4)-P\\nout = G*max(0,a+c*(0.45*e+0.35*p*clip(d,-P,P+0.5)))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained torque exceeding a friction allowance can reveal underestimated weight during pauses, while propagated joint noise suppresses corrections at short lever arms.",
+          "observation": "a = Y-Z*P\nb = sign(a)*max(abs(a)-0.035,0)\nc = dot(Z,Z)\nd = dot(Z,b)/(c+0.0009)\ne = b-Z*d\nout = d*c/(c+dot(e,e)+0.0016)",
+          "decision": "a = fuse(L,E,G,0.995)\nb = fuse(L+1,E,G,0.995)\nc = clip(1+a-b,0,1)\nd = max(0,floorwin(avg(X,4),5))\ne = max(0,P+d-a)\nout = G*max(0,a+0.4*c*p*p*min(d,e))"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.40398091999482644,
+          "pick_MAE": 0.43054297899295896,
+          "first_half_s_bias": -1.8237698797608366,
+          "first_half_s_MAE": 1.999873937025195,
+          "later_bias": -0.2879201138439263,
+          "later_MAE": 0.4946409441930212,
+          "off_bias": 0.16903523568341472,
+          "off_MAE": 0.16903523568341472,
+          "informative_bias": -0.19819927774258192,
+          "informative_MAE": 0.37498556087824514,
+          "static_bias": -0.5361558888369302,
+          "static_MAE": 0.7666683042910885,
+          "H": 0.4831480715410738,
+          "high_carry_bias": -1.0830811225983403,
+          "lift_MAE": 0.3641378314976278,
+          "cost": 0.6455549557653634
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "f9f1a76e7302f8acb6aa4693533707a747ad67ffbcd85b9e67608a2503ec507b",
+            "raw": "{\"hypothesis\":\"Sustained torque exceeding a friction allowance can reveal underestimated weight during pauses, while propagated joint noise suppresses corrections at short lever arms.\",\"observation\":\"a = Y-Z*P\\nb = sign(a)*max(abs(a)-0.035,0)\\nc = dot(Z,Z)\\nd = dot(Z,b)/(c+0.0009)\\ne = b-Z*d\\nout = d*c/(c+dot(e,e)+0.0016)\",\"decision\":\"a = fuse(L,E,G,0.995)\\nb = fuse(L+1,E,G,0.995)\\nc = clip(1+a-b,0,1)\\nd = max(0,floorwin(avg(X,4),5))\\ne = max(0,P+d-a)\\nout = G*max(0,a+0.4*c*p*p*min(d,e))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 1
+  },
+  "300g_adaptive_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.40623299727620293,
+          "pick_MAE": 0.43170640466829213,
+          "first_half_s_bias": -1.8687381333572624,
+          "first_half_s_MAE": 2.031007439780865,
+          "later_bias": -0.2949842342115756,
+          "later_MAE": 0.4968874935648417,
+          "off_bias": 0.1690274175623332,
+          "off_MAE": 0.1690274175623332,
+          "informative_bias": -0.20022537728841114,
+          "informative_MAE": 0.37504231033501345,
+          "static_bias": -0.5479248539128806,
+          "static_MAE": 0.7719474742284934,
+          "H": 0.48440884280660934,
+          "high_carry_bias": -1.0864294926195437,
+          "lift_MAE": 0.3680228861880691,
+          "cost": 0.6484374186795077
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Consistent sliding torque evidence can correct starter underestimation at short lever arms and preserve that correction through pauses.",
+          "observation": "u = sumrow(N)\nv = sumrow(J*J)\nw = E*E/(E*E+v+0.000001)\nout = (u+0.01*P)/(E+0.01)",
+          "decision": "b = fuse(X,E,G,0.995)\nr = max(b-P,0)\ns = sqrt(1/(1+K))\nc = r*r/(r*r+s*s+0.0001)\nout = G*max(0,b+c*r/(0.5+K))"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.4058527074646081,
+          "pick_MAE": 0.4310269028389959,
+          "first_half_s_bias": -1.861913159251379,
+          "first_half_s_MAE": 2.032219099907917,
+          "later_bias": -0.2862437303760813,
+          "later_MAE": 0.49521020375628694,
+          "off_bias": 0.1698591611421226,
+          "off_MAE": 0.1698591611421226,
+          "informative_bias": -0.18845225970576923,
+          "informative_MAE": 0.3743515981312556,
+          "static_bias": -0.5411708032450075,
+          "static_MAE": 0.7702122452596044,
+          "H": 0.48305073230261336,
+          "high_carry_bias": -1.082795312912221,
+          "lift_MAE": 0.3680914144030265,
+          "cost": 0.6473780736159148
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "ae47a76d851678e4caadcbb6988351ab79254c42b6f77997facb8f5cb2cdb204",
+            "raw": "{\"hypothesis\":\"Consistent sliding torque evidence can correct starter underestimation at short lever arms and preserve that correction through pauses.\",\"observation\":\"u = sumrow(N)\\nv = sumrow(J*J)\\nw = E*E/(E*E+v+0.000001)\\nout = (u+0.01*P)/(E+0.01)\",\"decision\":\"b = fuse(X,E,G,0.995)\\nr = max(b-P,0)\\ns = sqrt(1/(1+K))\\nc = r*r/(r*r+s*s+0.0001)\\nout = G*max(0,b+c*r/(0.5+K))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Removing pre-contact samples from the force prior should reduce pickup lag while accumulated sliding information suppresses prior noise during pauses.",
+          "observation": "u = avg(G*max(F,0),12)\nv = avg(G,12)\nout = u/max(v,0.08333334)",
+          "decision": "b = fuse(L,E,G,0.995)\nr = max(X-P,0)\ns = avg(G,12)\nw = s/(s+K+0.0001)\nout = G*max(0,b+w*r)"
+        },
+        "stats": {
+          "Z": 0.003011483481906825,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.4051348424836069,
+          "pick_MAE": 0.42987614668063207,
+          "first_half_s_bias": -1.8603019363981221,
+          "first_half_s_MAE": 2.022571242821725,
+          "later_bias": -0.2925007890283853,
+          "later_MAE": 0.494779785675426,
+          "off_bias": 0.169314588237557,
+          "off_MAE": 0.169314588237557,
+          "informative_bias": -0.2001904999677387,
+          "informative_MAE": 0.37503674151495586,
+          "static_bias": -0.5421338753888388,
+          "static_MAE": 0.7666645598735953,
+          "H": 0.482241804102829,
+          "high_carry_bias": -1.0800805008332315,
+          "lift_MAE": 0.3680228861880691,
+          "cost": 0.6462557445350214
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "5df03458dccaa120a98497518b98fed626cf90374404fa50146f6e851c7b7a19",
+            "raw": "{\"hypothesis\":\"Removing pre-contact samples from the force prior should reduce pickup lag while accumulated sliding information suppresses prior noise during pauses.\",\"observation\":\"u = avg(G*max(F,0),12)\\nv = avg(G,12)\\nout = u/max(v,0.08333334)\",\"decision\":\"b = fuse(L,E,G,0.995)\\nr = max(X-P,0)\\ns = avg(G,12)\\nw = s/(s+K+0.0001)\\nout = G*max(0,b+w*r)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "During pauses, coherent gravity torque exceeding a friction allowance should reveal underestimated loads even when sliding information is scarce.",
+          "observation": "r = Y-Z*P\nu = sign(r)*max(abs(r)-0.035,0)\nv = dot(Z,Z)\nw = 1/(1+dot(V,V))\nout = avg(w*dot(Z,u),8)/(0.0025+avg(w*v,8))",
+          "decision": "b = fuse(L,E,G,0.995)\ns = avg(G,8)\nr = max(P+X-b,0)\nw = s*s/(1+K+E)\nout = G*max(0,b+w*r*tanh(abs(X)))"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.4074454741370769,
+          "pick_MAE": 0.4353363367903326,
+          "first_half_s_bias": -1.5877251256468656,
+          "first_half_s_MAE": 2.036499502813561,
+          "later_bias": -0.24240526368287912,
+          "later_MAE": 0.5004494730643516,
+          "off_bias": 0.1690911745680792,
+          "off_MAE": 0.1690911745680792,
+          "informative_bias": -0.17464022073493907,
+          "informative_MAE": 0.3745210659796009,
+          "static_bias": -0.4681026963161924,
+          "static_MAE": 0.7771888368722287,
+          "H": 0.46987278239953006,
+          "high_carry_bias": -1.0428224753664774,
+          "lift_MAE": 0.36560918015719324,
+          "cost": 0.6423818653368419
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "90240b786059e589075d83f7df80c2a84accf15b625c103fa653a8d038130d75",
+            "raw": "{\"hypothesis\":\"During pauses, coherent gravity torque exceeding a friction allowance should reveal underestimated loads even when sliding information is scarce.\",\"observation\":\"r = Y-Z*P\\nu = sign(r)*max(abs(r)-0.035,0)\\nv = dot(Z,Z)\\nw = 1/(1+dot(V,V))\\nout = avg(w*dot(Z,u),8)/(0.0025+avg(w*v,8))\",\"decision\":\"b = fuse(L,E,G,0.995)\\ns = avg(G,8)\\nr = max(P+X-b,0)\\nw = s*s/(1+K+E)\\nout = G*max(0,b+w*r*tanh(abs(X)))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "300g_blind_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.40623299727620293,
+          "pick_MAE": 0.43170640466829213,
+          "first_half_s_bias": -1.8687381333572624,
+          "first_half_s_MAE": 2.031007439780865,
+          "later_bias": -0.2949842342115756,
+          "later_MAE": 0.4968874935648417,
+          "off_bias": 0.1690274175623332,
+          "off_MAE": 0.1690274175623332,
+          "informative_bias": -0.20022537728841114,
+          "informative_MAE": 0.37504231033501345,
+          "static_bias": -0.5479248539128806,
+          "static_MAE": 0.7719474742284934,
+          "H": 0.48440884280660934,
+          "high_carry_bias": -1.0864294926195437,
+          "lift_MAE": 0.3680228861880691,
+          "cost": 0.6484374186795077
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Limiting correlated sliding evidence and preserving accumulated precision through pauses should reduce heavy-load underestimation at short lever arms.",
+          "observation": "w = 1/(1+0.04*J)\ne = sumrow(w*J)\nout = sumrow(w*N)/max(e,0.000001)",
+          "decision": "e = sumrow(J/(1+0.04*J))\nr = sumrow((N-J*X)*(N-J*X)/(J+0.0001))\nu = e/(1+0.12*r)\na = 1-0.005*u/(0.1+u)\nout = fuse(X,u,G,a)"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.40424909008505255,
+          "pick_MAE": 0.4323086618240253,
+          "first_half_s_bias": -1.8702905390026328,
+          "first_half_s_MAE": 2.032072091772235,
+          "later_bias": -0.29798172725320415,
+          "later_MAE": 0.4951903203204342,
+          "off_bias": 0.16936232123122577,
+          "off_MAE": 0.16936232123122577,
+          "informative_bias": -0.20160091538576905,
+          "informative_MAE": 0.3692114933661984,
+          "static_bias": -0.5523879746708023,
+          "static_MAE": 0.77437048016516,
+          "H": 0.48658960788004946,
+          "high_carry_bias": -1.092606911931203,
+          "lift_MAE": 0.36215973247659367,
+          "cost": 0.6475438940250773
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "61520d8a280e177a6fe853438731b59a4c3933f35c13c4f0ebfc4e91de4d24e9",
+            "raw": "{\"hypothesis\":\"Limiting correlated sliding evidence and preserving accumulated precision through pauses should reduce heavy-load underestimation at short lever arms.\",\"observation\":\"w = 1/(1+0.04*J)\\ne = sumrow(w*J)\\nout = sumrow(w*N)/max(e,0.000001)\",\"decision\":\"e = sumrow(J/(1+0.04*J))\\nr = sumrow((N-J*X)*(N-J*X)/(J+0.0001))\\nu = e/(1+0.12*r)\\na = 1-0.005*u/(0.1+u)\\nout = fuse(X,u,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Propagating acceleration uncertainty into joint torque variance should suppress transient bias while retaining short-lever force evidence through pauses.",
+          "observation": "a = (V-delay(V,2))/0.034\ns = Z*Z+0.0000001\nw = s/(s+0.000004*J*a*a)\ne = sumrow(w*J)\nout = sumrow(w*N)/max(e,0.000001)",
+          "decision": "a = (V-delay(V,2))/0.034\ns = Z*Z+0.0000001\ne = sumrow(J*s/(s+0.000004*J*a*a))\nf = fuse(X,e,G,1-0.005*gt(E,0))\nb = K/(1+K)\nout = G*max(0,f+0.35*b*(f-P)/(1+K*0.15))"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.39770552589568714,
+          "pick_MAE": 0.43416116660995346,
+          "first_half_s_bias": -1.8664459078388185,
+          "first_half_s_MAE": 2.0296050113987705,
+          "later_bias": -0.29449639048757065,
+          "later_MAE": 0.4888771487597797,
+          "off_bias": 0.17085924418109788,
+          "off_MAE": 0.17085924418109788,
+          "informative_bias": -0.19605256132845178,
+          "informative_MAE": 0.3643742529367152,
+          "static_bias": -0.548044652626461,
+          "static_MAE": 0.7668567779087805,
+          "H": 0.48741358178574234,
+          "high_carry_bias": -1.0953963327441445,
+          "lift_MAE": 0.34302206482428776,
+          "cost": 0.6414123167885584
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "c7efeba90e0ae5289bd9c82ad806598fc6f67a20b80f0a52bd4475d18d420358",
+            "raw": "{\"hypothesis\":\"Propagating acceleration uncertainty into joint torque variance should suppress transient bias while retaining short-lever force evidence through pauses.\",\"observation\":\"a = (V-delay(V,2))/0.034\\ns = Z*Z+0.0000001\\nw = s/(s+0.000004*J*a*a)\\ne = sumrow(w*J)\\nout = sumrow(w*N)/max(e,0.000001)\",\"decision\":\"a = (V-delay(V,2))/0.034\\ns = Z*Z+0.0000001\\ne = sumrow(J*s/(s+0.000004*J*a*a))\\nf = fuse(X,e,G,1-0.005*gt(E,0))\\nb = K/(1+K)\\nout = G*max(0,f+0.35*b*(f-P)/(1+K*0.15))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Successive sliding measurements that disagree beyond their propagated torque noise should contribute less precision, while pauses should preserve accumulated load evidence.",
+          "observation": "j = delay(J,1)\nn = delay(N,1)\nr = N*j-n*J\nw = 1/(1+r*r/(0.000001+4*J*j*(J+j)))\ne = sumrow(w*J)\nout = sumrow(w*N)/max(e,0.000001)",
+          "decision": "j = delay(J,1)\nr = N*j-delay(N,1)*J\nw = 1/(1+r*r/(0.000001+4*J*j*(J+j)))\ne = sumrow(w*J)\na = 1-0.005*gt(e,0)\nout = max(0,fuse(X,e,G,a))"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.401059151800514,
+          "pick_MAE": 0.4321199338218494,
+          "first_half_s_bias": -1.8684679227562988,
+          "first_half_s_MAE": 2.0313251145010462,
+          "later_bias": -0.29377362239335525,
+          "later_MAE": 0.49160256172469613,
+          "off_bias": 0.16955125033418542,
+          "off_MAE": 0.16955125033418542,
+          "informative_bias": -0.19686626823973477,
+          "informative_MAE": 0.3655521825656506,
+          "static_bias": -0.5489069156263422,
+          "static_MAE": 0.7712654200333022,
+          "H": 0.4863150091719007,
+          "high_carry_bias": -1.0918238318924822,
+          "lift_MAE": 0.3544679787685108,
+          "cost": 0.6442166563864643
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "108f2f25fa1af1965677493381448f725221cd46bcf5a0521e3faa734a522b68",
+            "raw": "{\"hypothesis\":\"Successive sliding measurements that disagree beyond their propagated torque noise should contribute less precision, while pauses should preserve accumulated load evidence.\",\"observation\":\"j = delay(J,1)\\nn = delay(N,1)\\nr = N*j-n*J\\nw = 1/(1+r*r/(0.000001+4*J*j*(J+j)))\\ne = sumrow(w*J)\\nout = sumrow(w*N)/max(e,0.000001)\",\"decision\":\"j = delay(J,1)\\nr = N*j-delay(N,1)*J\\nw = 1/(1+r*r/(0.000001+4*J*j*(J+j)))\\ne = sumrow(w*J)\\na = 1-0.005*gt(e,0)\\nout = max(0,fuse(X,e,G,a))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 2
+  },
+  "300g_blind_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.40623299727620293,
+          "pick_MAE": 0.43170640466829213,
+          "first_half_s_bias": -1.8687381333572624,
+          "first_half_s_MAE": 2.031007439780865,
+          "later_bias": -0.2949842342115756,
+          "later_MAE": 0.4968874935648417,
+          "off_bias": 0.1690274175623332,
+          "off_MAE": 0.1690274175623332,
+          "informative_bias": -0.20022537728841114,
+          "informative_MAE": 0.37504231033501345,
+          "static_bias": -0.5479248539128806,
+          "static_MAE": 0.7719474742284934,
+          "H": 0.48440884280660934,
+          "high_carry_bias": -1.0864294926195437,
+          "lift_MAE": 0.3680228861880691,
+          "cost": 0.6484374186795077
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Joint disagreement indicates excess torque noise, while pauses preserve previously accumulated load information.",
+          "observation": "u = N-J*L\nv = u*u/(J+0.001)\nw = 1/(1+v/6)\nout = sumrow(w*N)/(sumrow(w*J)+0.000001)",
+          "decision": "r = N-J*X\ns = sumrow(r*r/(J+0.001))\ne = E/(1+s/8)\na = 1-0.012*e/(0.5+e)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.40275253529459165,
+          "pick_MAE": 0.4297995978328113,
+          "first_half_s_bias": -1.8689633698121817,
+          "first_half_s_MAE": 2.031112183586301,
+          "later_bias": -0.2886635706437774,
+          "later_MAE": 0.4912648160055876,
+          "off_bias": 0.16939975510094774,
+          "off_MAE": 0.16939975510094774,
+          "informative_bias": -0.19538101899764226,
+          "informative_MAE": 0.36741381939556356,
+          "static_bias": -0.5407014810816207,
+          "static_MAE": 0.7689255042373545,
+          "H": 0.4807377083999095,
+          "high_carry_bias": -1.0773738192872107,
+          "lift_MAE": 0.36218194148726235,
+          "cost": 0.6431213894945464
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "61520d8a280e177a6fe853438731b59a4c3933f35c13c4f0ebfc4e91de4d24e9",
+            "raw": "{\"hypothesis\":\"Joint disagreement indicates excess torque noise, while pauses preserve previously accumulated load information.\",\"observation\":\"u = N-J*L\\nv = u*u/(J+0.001)\\nw = 1/(1+v/6)\\nout = sumrow(w*N)/(sumrow(w*J)+0.000001)\",\"decision\":\"r = N-J*X\\ns = sumrow(r*r/(J+0.001))\\ne = E/(1+s/8)\\na = 1-0.012*e/(0.5+e)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Differencing torque evidence across changing lever arms suppresses persistent friction offsets while preserving accumulated weight information during pauses.",
+          "observation": "u = sign(Z)*sqrt(J)\nv = sign(Z)*N/sqrt(J+0.000001)\nm = gt(J,0)*delay(gt(J,0),8)*floorwin(G,9)\nb = u-0.8*m*delay(u,8)\nc = v-0.8*m*delay(v,8)\nw = 1/(1-0.64*m)\nout = sumrow(w*b*c)/(sumrow(w*b*b)+0.000001)",
+          "decision": "u = sign(Z)*sqrt(J)\nm = gt(J,0)*delay(gt(J,0),8)*floorwin(G,9)\nb = u-0.8*m*delay(u,8)\ne = sumrow(b*b/(1-0.64*m))\na = 1-0.01*e/(0.1+e)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.37001127619207425,
+          "pick_MAE": 0.43849594467820235,
+          "first_half_s_bias": -1.8686445679637842,
+          "first_half_s_MAE": 2.0344034692402464,
+          "later_bias": -0.2741495980541007,
+          "later_MAE": 0.4664426183020022,
+          "off_bias": 0.16941472012364658,
+          "off_MAE": 0.16941472012364658,
+          "informative_bias": -0.18189005353422547,
+          "informative_MAE": 0.34705075488235043,
+          "static_bias": -0.5236866753191577,
+          "static_MAE": 0.7390320116311029,
+          "H": 0.5048305432166892,
+          "high_carry_bias": -1.138519104090737,
+          "lift_MAE": 0.2672842734628822,
+          "cost": 0.6224265478004188
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "88a4cee98223ca99415b55eec89fcb14b78c20a91578f9a089613a69d9186cdb",
+            "raw": "{\"hypothesis\":\"Differencing torque evidence across changing lever arms suppresses persistent friction offsets while preserving accumulated weight information during pauses.\",\"observation\":\"u = sign(Z)*sqrt(J)\\nv = sign(Z)*N/sqrt(J+0.000001)\\nm = gt(J,0)*delay(gt(J,0),8)*floorwin(G,9)\\nb = u-0.8*m*delay(u,8)\\nc = v-0.8*m*delay(v,8)\\nw = 1/(1-0.64*m)\\nout = sumrow(w*b*c)/(sumrow(w*b*b)+0.000001)\",\"decision\":\"u = sign(Z)*sqrt(J)\\nm = gt(J,0)*delay(gt(J,0),8)*floorwin(G,9)\\nb = u-0.8*m*delay(u,8)\\ne = sumrow(b*b/(1-0.64*m))\\na = 1-0.01*e/(0.1+e)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Lever-arm uncertainty amplifies torque noise under heavy loads, so joints with rapidly changing short levers should contribute less information.",
+          "observation": "u = Z-delay(Z,1)\nv = P*P*(u*u+0.000004)\nw = 1/(1+J*v/(Z*Z+0.000001))\nout = sumrow(w*N)/(sumrow(w*J)+0.000001)",
+          "decision": "u = Z-delay(Z,1)\nv = P*P*(u*u+0.000004)\ne = sumrow(J/(1+J*v/(Z*Z+0.000001)))\na = 1-0.005*gt(e,0)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.0029665658795633505,
+          "empty_frac_above_1N": 0.001336104513064133,
+          "empty_p95_N": 0.0,
+          "A": 0.4005829292796378,
+          "pick_MAE": 0.43187512907043707,
+          "first_half_s_bias": -1.8686773548032256,
+          "first_half_s_MAE": 2.0310006731274224,
+          "later_bias": -0.29353335307362455,
+          "later_MAE": 0.4909200502758752,
+          "off_bias": 0.16951154114942754,
+          "off_MAE": 0.16951154114942754,
+          "informative_bias": -0.19670859174886463,
+          "informative_MAE": 0.36478159557505724,
+          "static_bias": -0.5485912924089182,
+          "static_MAE": 0.7706099245325557,
+          "H": 0.48557637152650146,
+          "high_carry_bias": -1.0899132531460527,
+          "lift_MAE": 0.3536446295934388,
+          "cost": 0.6433711150428885
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "6818f8f6ac3a9b2613d722fbb26f46f0c32c7d7bc29e091bfa7760f76f6ae650",
+            "raw": "{\"hypothesis\":\"Lever-arm uncertainty amplifies torque noise under heavy loads, so joints with rapidly changing short levers should contribute less information.\",\"observation\":\"u = Z-delay(Z,1)\\nv = P*P*(u*u+0.000004)\\nw = 1/(1+J*v/(Z*Z+0.000001))\\nout = sumrow(w*N)/(sumrow(w*J)+0.000001)\",\"decision\":\"u = Z-delay(Z,1)\\nv = P*P*(u*u+0.000004)\\ne = sumrow(J/(1+J*v/(Z*Z+0.000001)))\\na = 1-0.005*gt(e,0)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 1
+  },
+  "400g_adaptive_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.36802855242038524,
+          "pick_MAE": 0.40046211097554324,
+          "first_half_s_bias": -1.7748422030222215,
+          "first_half_s_MAE": 1.8335545091452907,
+          "later_bias": -0.31193564198220447,
+          "later_MAE": 0.4341480285347571,
+          "off_bias": 0.18578787891647872,
+          "off_MAE": 0.18578787891647872,
+          "informative_bias": -0.23034386481861127,
+          "informative_MAE": 0.34266288529529965,
+          "static_bias": -0.6092971613042778,
+          "static_MAE": 0.7343497875054714,
+          "H": 0.6249203874381842,
+          "high_carry_bias": -1.3010643525284864,
+          "lift_MAE": 0.31937821458764826,
+          "cost": 0.6804887461394773
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Propagated torque uncertainty can distinguish real excess load from noise and reduce persistent prior shrinkage during pauses.",
+          "observation": "out = sumrow(N)/max(E,0.000001)",
+          "decision": "u = fuse(X,E,G,0.995)\nr = max(u-P,0)\nv = K/((1+K)*(1+K))\nw = r*r/(r*r+2*v+0.01)\nout = G*(u+w*r/(1+K))"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.36670352768213704,
+          "pick_MAE": 0.3988003752785793,
+          "first_half_s_bias": -1.774134055244724,
+          "first_half_s_MAE": 1.8337454245885803,
+          "later_bias": -0.3077876466204121,
+          "later_MAE": 0.4307326295196411,
+          "off_bias": 0.186291929306044,
+          "off_MAE": 0.186291929306044,
+          "informative_bias": -0.22463518094997809,
+          "informative_MAE": 0.33787051506830335,
+          "static_bias": -0.6069463653986142,
+          "static_MAE": 0.732488990741431,
+          "H": 0.6212622894327873,
+          "high_carry_bias": -1.290652599073902,
+          "lift_MAE": 0.3185582562874737,
+          "cost": 0.6773346723985307
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "4073e3f4336def741e83056cc1e4941dce03747702176764330cb2d4c5e6e50c",
+            "raw": "{\"hypothesis\":\"Propagated torque uncertainty can distinguish real excess load from noise and reduce persistent prior shrinkage during pauses.\",\"observation\":\"out = sumrow(N)/max(E,0.000001)\",\"decision\":\"u = fuse(X,E,G,0.995)\\nr = max(u-P,0)\\nv = K/((1+K)*(1+K))\\nw = r*r/(r*r+2*v+0.01)\\nout = G*(u+w*r/(1+K))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Displacement-independent forgetting loses valid load information during pauses, while a slow prior delays pickup estimates.",
+          "observation": "out = sumrow(N)/max(E,0.000001)",
+          "decision": "a = 1/(1+0.005*E)\nu = fuse(X,E,G,a)\nr = max(avg(F,3)-P,0)\nw = 1/(1+K+r*r*0.04)\nout = G*(u+w*r)"
+        },
+        "stats": {
+          "Z": 0.0003796413819722792,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.3634797537121626,
+          "pick_MAE": 0.3945073625457353,
+          "first_half_s_bias": -1.735049456549617,
+          "first_half_s_MAE": 1.7995853562726662,
+          "later_bias": -0.29452820943090074,
+          "later_MAE": 0.4262887654787254,
+          "off_bias": 0.18714229404981744,
+          "off_MAE": 0.18714229404981744,
+          "informative_bias": -0.222329342388988,
+          "informative_MAE": 0.3373147160523063,
+          "static_bias": -0.5793323054505312,
+          "static_MAE": 0.7201060864574995,
+          "H": 0.614669423482115,
+          "high_carry_bias": -1.271900013308644,
+          "lift_MAE": 0.3169383404618035,
+          "cost": 0.6708144654532201
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "cb8dace52de7d6d0dd5d4deda9f5bb70b9af220028e810a4f5b5ba9f787f3f02",
+            "raw": "{\"hypothesis\":\"Displacement-independent forgetting loses valid load information during pauses, while a slow prior delays pickup estimates.\",\"observation\":\"out = sumrow(N)/max(E,0.000001)\",\"decision\":\"a = 1/(1+0.005*E)\\nu = fuse(X,E,G,a)\\nr = max(avg(F,3)-P,0)\\nw = 1/(1+K+r*r*0.04)\\nout = G*(u+w*r)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Coherent excess torque along the vertical Jacobian indicates underestimated load even when sliding evidence is sparse, while orthogonal torque predicts uncertainty.",
+          "observation": "r = R-Z*P\ns = dot(Z,Z)\nb = dot(Z,r)/(s+0.0025)\nv = dot(r-Z*b,r-Z*b)/(3*s+0.0075)\nout = max(b,0)*b*b/(b*b+3*v+0.16)",
+          "decision": "u = fuse(L,E,G,0.995)\nr = max(avg(F,3)-P,0)\nw = 1/(1+K)\nc = track(X,0.25)\nout = G*(u+w*(r+max(c-r,0)*0.5))"
+        },
+        "stats": {
+          "Z": 0.00037964510733748944,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.36424468395616677,
+          "pick_MAE": 0.39487124628581066,
+          "first_half_s_bias": -1.7311480342670116,
+          "first_half_s_MAE": 1.7959944240401566,
+          "later_bias": -0.2997851948032139,
+          "later_MAE": 0.4275534003968886,
+          "off_bias": 0.18681012795985374,
+          "off_MAE": 0.18681012795985374,
+          "informative_bias": -0.22617881599574066,
+          "informative_MAE": 0.3398092415075883,
+          "static_bias": -0.5854850799927039,
+          "static_MAE": 0.7196836507287528,
+          "H": 0.6153521581087089,
+          "high_carry_bias": -1.2721968953647091,
+          "lift_MAE": 0.318304840461701,
+          "cost": 0.6719207630105213
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "d3ba2ca8659429ce10f8777659536dfc67c5463b870ae301a0eb772764749796",
+            "raw": "{\"hypothesis\":\"Coherent excess torque along the vertical Jacobian indicates underestimated load even when sliding evidence is sparse, while orthogonal torque predicts uncertainty.\",\"observation\":\"r = R-Z*P\\ns = dot(Z,Z)\\nb = dot(Z,r)/(s+0.0025)\\nv = dot(r-Z*b,r-Z*b)/(3*s+0.0075)\\nout = max(b,0)*b*b/(b*b+3*v+0.16)\",\"decision\":\"u = fuse(L,E,G,0.995)\\nr = max(avg(F,3)-P,0)\\nw = 1/(1+K)\\nc = track(X,0.25)\\nout = G*(u+w*(r+max(c-r,0)*0.5))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 2
+  },
+  "400g_adaptive_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.36802855242038524,
+          "pick_MAE": 0.40046211097554324,
+          "first_half_s_bias": -1.7748422030222215,
+          "first_half_s_MAE": 1.8335545091452907,
+          "later_bias": -0.31193564198220447,
+          "later_MAE": 0.4341480285347571,
+          "off_bias": 0.18578787891647872,
+          "off_MAE": 0.18578787891647872,
+          "informative_bias": -0.23034386481861127,
+          "informative_MAE": 0.34266288529529965,
+          "static_bias": -0.6092971613042778,
+          "static_MAE": 0.7343497875054714,
+          "H": 0.6249203874381842,
+          "high_carry_bias": -1.3010643525284864,
+          "lift_MAE": 0.31937821458764826,
+          "cost": 0.6804887461394773
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "A sustained torque innovation larger than its propagated uncertainty indicates that the learned prior is suppressing a heavy load, especially at short lever arms.",
+          "observation": "out = sumrow(N)/max(E,0.000001)",
+          "decision": "m = fuse(X,E,G,0.995)\nr = m-P\nv = K/(1+K)\ns = r*r/(0.01+v)\nw = max(s-1,0)/(1+s)\nout = G*max(0,m+w*r/(0.25+K))"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.3679541244625602,
+          "pick_MAE": 0.40034480657042076,
+          "first_half_s_bias": -1.776986209997012,
+          "first_half_s_MAE": 1.834963847943976,
+          "later_bias": -0.311564787844218,
+          "later_MAE": 0.4335860757414368,
+          "off_bias": 0.1861310933417475,
+          "off_MAE": 0.1861310933417475,
+          "informative_bias": -0.22974451853241606,
+          "informative_MAE": 0.34183093647465235,
+          "static_bias": -0.6092829826072729,
+          "static_MAE": 0.7341469312499704,
+          "H": 0.6243183625549099,
+          "high_carry_bias": -1.2984741962940802,
+          "lift_MAE": 0.3193681013007692,
+          "cost": 0.6801133057400152
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "4073e3f4336def741e83056cc1e4941dce03747702176764330cb2d4c5e6e50c",
+            "raw": "{\"hypothesis\":\"A sustained torque innovation larger than its propagated uncertainty indicates that the learned prior is suppressing a heavy load, especially at short lever arms.\",\"observation\":\"out = sumrow(N)/max(E,0.000001)\",\"decision\":\"m = fuse(X,E,G,0.995)\\nr = m-P\\nv = K/(1+K)\\ns = r*r/(0.01+v)\\nw = max(s-1,0)/(1+s)\\nout = G*max(0,m+w*r/(0.25+K))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "A suspended load persists through pauses, while disagreement between sliding joints signals excess torque noise that should reduce measurement precision.",
+          "observation": "r = N-J*L\nv = r*r/(J+0.000001)\nw = 1/(1+v/4)\nout = sumrow(w*N)/max(sumrow(w*J),0.000001)",
+          "decision": "r = N-J*X\nv = sumrow(r*r/(J+0.000001))\ne = E/(1+v/6)\na = 1-0.005*E/(0.1+E)\nm = fuse(X,e,G,a)\nb = avg(max(F,0),3)-P\nout = G*max(0,m+b/(1+K))"
+        },
+        "stats": {
+          "Z": 0.0003411743106554489,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.3638146474767291,
+          "pick_MAE": 0.39675364279351566,
+          "first_half_s_bias": -1.7425512422287899,
+          "first_half_s_MAE": 1.8046909089543093,
+          "later_bias": -0.3056514525969739,
+          "later_MAE": 0.42842982837570426,
+          "off_bias": 0.1871335784670538,
+          "off_MAE": 0.1871335784670538,
+          "informative_bias": -0.22749639018293868,
+          "informative_MAE": 0.33597581004898497,
+          "static_bias": -0.5956668137779166,
+          "static_MAE": 0.7257610798172008,
+          "H": 0.6200224051434302,
+          "high_carry_bias": -1.2858496776162418,
+          "lift_MAE": 0.3144061545015493,
+          "cost": 0.6738258500484442
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "38aa6f9837c86724ae20581c6456e73893e2ef06134b7492fc3814e5e49bd1d5",
+            "raw": "{\"hypothesis\":\"A suspended load persists through pauses, while disagreement between sliding joints signals excess torque noise that should reduce measurement precision.\",\"observation\":\"r = N-J*L\\nv = r*r/(J+0.000001)\\nw = 1/(1+v/4)\\nout = sumrow(w*N)/max(sumrow(w*J),0.000001)\",\"decision\":\"r = N-J*X\\nv = sumrow(r*r/(J+0.000001))\\ne = E/(1+v/6)\\na = 1-0.005*E/(0.1+E)\\nm = fuse(X,e,G,a)\\nb = avg(max(F,0),3)-P\\nout = G*max(0,m+b/(1+K))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "During pickup, partial support attenuates joint torques, so propagating the transferred load fraction into both force and precision should reduce persistent underestimation.",
+          "observation": "f = avg(max(F,0),3)\nu = clip((P+0.5)/(f+0.5),0.35,1)\nout = sumrow(N)/(max(E,0.000001)*u)",
+          "decision": "f = avg(max(F,0),3)\nu = clip((P+0.5)/(f+0.5),0.35,1)\ne = E*u*u\na = 1-0.005*E/(0.1+E)\nm = fuse(X,e,G,a)\nout = G*max(0,m+(f-P)/(1+K))"
+        },
+        "stats": {
+          "Z": 0.0003411743106554489,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.3562610541485928,
+          "pick_MAE": 0.3862313429772159,
+          "first_half_s_bias": -1.7407236628189608,
+          "first_half_s_MAE": 1.8036671770537684,
+          "later_bias": -0.2633098079544203,
+          "later_MAE": 0.408253215479375,
+          "off_bias": 0.1887674149963355,
+          "off_MAE": 0.1887674149963355,
+          "informative_bias": -0.17882850298150568,
+          "informative_MAE": 0.3102561247312785,
+          "static_bias": -0.5645891707976279,
+          "static_MAE": 0.7144335449406698,
+          "H": 0.5885351167595327,
+          "high_carry_bias": -1.2010669419715905,
+          "lift_MAE": 0.31130562090565833,
+          "cost": 0.6505286125283591
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "d1c6b8fa028c8490f4958ce28b51e38e6439a3cf86a418ecf71819d7292e65f2",
+            "raw": "{\"hypothesis\":\"During pickup, partial support attenuates joint torques, so propagating the transferred load fraction into both force and precision should reduce persistent underestimation.\",\"observation\":\"f = avg(max(F,0),3)\\nu = clip((P+0.5)/(f+0.5),0.35,1)\\nout = sumrow(N)/(max(E,0.000001)*u)\",\"decision\":\"f = avg(max(F,0),3)\\nu = clip((P+0.5)/(f+0.5),0.35,1)\\ne = E*u*u\\na = 1-0.005*E/(0.1+E)\\nm = fuse(X,e,G,a)\\nout = G*max(0,m+(f-P)/(1+K))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "400g_blind_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.36802855242038524,
+          "pick_MAE": 0.40046211097554324,
+          "first_half_s_bias": -1.7748422030222215,
+          "first_half_s_MAE": 1.8335545091452907,
+          "later_bias": -0.31193564198220447,
+          "later_MAE": 0.4341480285347571,
+          "off_bias": 0.18578787891647872,
+          "off_MAE": 0.18578787891647872,
+          "informative_bias": -0.23034386481861127,
+          "informative_MAE": 0.34266288529529965,
+          "static_bias": -0.6092971613042778,
+          "static_MAE": 0.7343497875054714,
+          "H": 0.6249203874381842,
+          "high_carry_bias": -1.3010643525284864,
+          "lift_MAE": 0.31937821458764826,
+          "cost": 0.6804887461394773
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Joint disagreement signals excess torque noise, while pauses preserve previously accumulated load information.",
+          "observation": "r = N-J*L\nu = r*r/(J+0.0001)\nw = 1/sqrt(1+u/9)\nout = sumrow(w*N)/(sumrow(w*J)+0.000001)",
+          "decision": "r = N-J*X\nv = sumrow(r*r/(J+0.0001))\nb = max(1,sumrow(gt(J,0))-1)\ne = E/(1+max(0,v-b)/(4*b))\na = 1-0.005*gt(E,0)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.3655410020066335,
+          "pick_MAE": 0.4000765776716582,
+          "first_half_s_bias": -1.7754788736694238,
+          "first_half_s_MAE": 1.8341350392534117,
+          "later_bias": -0.3117379344082096,
+          "later_MAE": 0.43064814485805325,
+          "off_bias": 0.18642446566038876,
+          "off_MAE": 0.18642446566038876,
+          "informative_bias": -0.2285939297346565,
+          "informative_MAE": 0.33641334674969603,
+          "static_bias": -0.6104554941272292,
+          "static_MAE": 0.7338695566320759,
+          "H": 0.6238239159104819,
+          "high_carry_bias": -1.298016050149262,
+          "lift_MAE": 0.3137376385090963,
+          "cost": 0.6774529599618744
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "61520d8a280e177a6fe853438731b59a4c3933f35c13c4f0ebfc4e91de4d24e9",
+            "raw": "{\"hypothesis\":\"Joint disagreement signals excess torque noise, while pauses preserve previously accumulated load information.\",\"observation\":\"r = N-J*L\\nu = r*r/(J+0.0001)\\nw = 1/sqrt(1+u/9)\\nout = sumrow(w*N)/(sumrow(w*J)+0.000001)\",\"decision\":\"r = N-J*X\\nv = sumrow(r*r/(J+0.0001))\\nb = max(1,sumrow(gt(J,0))-1)\\ne = E/(1+max(0,v-b)/(4*b))\\na = 1-0.005*gt(E,0)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Lever-arm uncertainty amplifies torque noise under heavy loads, while stationary joints preserve accumulated weight information.",
+          "observation": "v = 0.000025*D*D\nw = (Z*Z+0.000001)/(Z*Z+0.000001+v*J)\ne = sumrow(w*J)\nout = sumrow(w*N)/max(e,0.000001)",
+          "decision": "v = 0.000025*D*D\nw = (Z*Z+0.000001)/(Z*Z+0.000001+v*J)\ne = sumrow(w*J)\na = 1-0.005*e/(0.1+e)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.3655928422635041,
+          "pick_MAE": 0.40102246528469293,
+          "first_half_s_bias": -1.7753367093638217,
+          "first_half_s_MAE": 1.8340809851803683,
+          "later_bias": -0.3132120552935766,
+          "later_MAE": 0.4317234761080603,
+          "off_bias": 0.18638857332491565,
+          "off_MAE": 0.18638857332491565,
+          "informative_bias": -0.2302944448077863,
+          "informative_MAE": 0.3377168067317575,
+          "static_bias": -0.6114271229928837,
+          "static_MAE": 0.7344853294685164,
+          "H": 0.6263137190393984,
+          "high_carry_bias": -1.3047765143942334,
+          "lift_MAE": 0.312448407731721,
+          "cost": 0.6787497017832033
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "106c08dad33cefdfc51e5d1377d24dc88251c9889b8825390418e6a8b4fff648",
+            "raw": "{\"hypothesis\":\"Lever-arm uncertainty amplifies torque noise under heavy loads, while stationary joints preserve accumulated weight information.\",\"observation\":\"v = 0.000025*D*D\\nw = (Z*Z+0.000001)/(Z*Z+0.000001+v*J)\\ne = sumrow(w*J)\\nout = sumrow(w*N)/max(e,0.000001)\",\"decision\":\"v = 0.000025*D*D\\nw = (Z*Z+0.000001)/(Z*Z+0.000001+v*J)\\ne = sumrow(w*J)\\na = 1-0.005*e/(0.1+e)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint acceleration produces correlated inertial torque errors, so removing their projection should improve weight estimates while preserving evidence through pauses.",
+          "observation": "a = (V-delay(V,2))/0.034\nb = a*J*Z/(Z*Z+0.000025)\nc = sumrow(b)\nd = 2500+sumrow(b*b/(J+0.000001))\ne = max(0,E-c*c/d)\nf = sumrow(b*N/(J+0.000001))\nout = (sumrow(N)-c*f/d)/max(e,0.000001)",
+          "decision": "a = (V-delay(V,2))/0.034\nb = a*J*Z/(Z*Z+0.000025)\nc = sumrow(b)\nd = 2500+sumrow(b*b/(J+0.000001))\ne = max(0,E-c*c/d)\nout = fuse(X,e,G,1-0.005*gt(e,0))"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.36585217858874375,
+          "pick_MAE": 0.40219509481890175,
+          "first_half_s_bias": -1.7720104902924902,
+          "first_half_s_MAE": 1.8321532662076838,
+          "later_bias": -0.31629450049748653,
+          "later_MAE": 0.4335645236448812,
+          "off_bias": 0.18617832872682363,
+          "off_MAE": 0.18617832872682363,
+          "informative_bias": -0.23240579642032774,
+          "informative_MAE": 0.3395320768045983,
+          "static_bias": -0.6151541749362271,
+          "static_MAE": 0.7361765806204248,
+          "H": 0.6289843061066152,
+          "high_carry_bias": -1.3128377697633704,
+          "lift_MAE": 0.31133780424350677,
+          "cost": 0.6803443316420513
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "e51a450bcfa4a40c6fd06393ead2303d298d6c23eb2f7bdeeac4762a3957b906",
+            "raw": "{\"hypothesis\":\"Joint acceleration produces correlated inertial torque errors, so removing their projection should improve weight estimates while preserving evidence through pauses.\",\"observation\":\"a = (V-delay(V,2))/0.034\\nb = a*J*Z/(Z*Z+0.000025)\\nc = sumrow(b)\\nd = 2500+sumrow(b*b/(J+0.000001))\\ne = max(0,E-c*c/d)\\nf = sumrow(b*N/(J+0.000001))\\nout = (sumrow(N)-c*f/d)/max(e,0.000001)\",\"decision\":\"a = (V-delay(V,2))/0.034\\nb = a*J*Z/(Z*Z+0.000025)\\nc = sumrow(b)\\nd = 2500+sumrow(b*b/(J+0.000001))\\ne = max(0,E-c*c/d)\\nout = fuse(X,e,G,1-0.005*gt(e,0))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 1
+  },
+  "400g_blind_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.36802855242038524,
+          "pick_MAE": 0.40046211097554324,
+          "first_half_s_bias": -1.7748422030222215,
+          "first_half_s_MAE": 1.8335545091452907,
+          "later_bias": -0.31193564198220447,
+          "later_MAE": 0.4341480285347571,
+          "off_bias": 0.18578787891647872,
+          "off_MAE": 0.18578787891647872,
+          "informative_bias": -0.23034386481861127,
+          "informative_MAE": 0.34266288529529965,
+          "static_bias": -0.6092971613042778,
+          "static_MAE": 0.7343497875054714,
+          "H": 0.6249203874381842,
+          "high_carry_bias": -1.3010643525284864,
+          "lift_MAE": 0.31937821458764826,
+          "cost": 0.6804887461394773
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Discounting inconsistent joint torques while retaining accumulated precision through pauses should reduce heavy-load underestimation at short lever arms.",
+          "observation": "r = N-J*L\nv = r*r/(J+0.0001)\nw = 1/(1+v/4)\nout = sumrow(w*N)/max(sumrow(w*J),0.000001)",
+          "decision": "r = N-J*X\nv = r*r/(J+0.0001)\ne = sumrow(J/(1+v/4))\na = exp(-0.012*min(e,2))\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.3654586176467604,
+          "pick_MAE": 0.3962148854320085,
+          "first_half_s_bias": -1.7755389195941251,
+          "first_half_s_MAE": 1.834379326127116,
+          "later_bias": -0.297707835328555,
+          "later_MAE": 0.42753727741442943,
+          "off_bias": 0.18574356469670464,
+          "off_MAE": 0.18574356469670464,
+          "informative_bias": -0.21822956392524312,
+          "informative_MAE": 0.33491951838237305,
+          "static_bias": -0.595385357820813,
+          "static_MAE": 0.7307945781172653,
+          "H": 0.6144583458988625,
+          "high_carry_bias": -1.2750085890223666,
+          "lift_MAE": 0.3193242159688882,
+          "cost": 0.6726877905961917
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "61520d8a280e177a6fe853438731b59a4c3933f35c13c4f0ebfc4e91de4d24e9",
+            "raw": "{\"hypothesis\":\"Discounting inconsistent joint torques while retaining accumulated precision through pauses should reduce heavy-load underestimation at short lever arms.\",\"observation\":\"r = N-J*L\\nv = r*r/(J+0.0001)\\nw = 1/(1+v/4)\\nout = sumrow(w*N)/max(sumrow(w*J),0.000001)\",\"decision\":\"r = N-J*X\\nv = r*r/(J+0.0001)\\ne = sumrow(J/(1+v/4))\\na = exp(-0.012*min(e,2))\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Projecting out acceleration-correlated torque noise should improve moving estimates while preserving accumulated force evidence through pauses.",
+          "observation": "u = (V-delay(V,2))*Z/(Z*Z+0.0001)\nb = dot(J,u)/(100+dot(J,u*u))\ne = max(E-b*dot(J,u),0)\nout = (sumrow(N)-b*dot(N,u))/max(e,0.000001)",
+          "decision": "u = (V-delay(V,2))*Z/(Z*Z+0.0001)\nb = dot(J,u)\ne = max(E-b*b/(100+dot(J,u*u)),0)\na = 1-0.005*min(1,e)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.365647588774811,
+          "pick_MAE": 0.40061946415156574,
+          "first_half_s_bias": -1.7755279388897471,
+          "first_half_s_MAE": 1.8341370925640377,
+          "later_bias": -0.3125202699623163,
+          "later_MAE": 0.43134347687055624,
+          "off_bias": 0.1864916522359222,
+          "off_MAE": 0.1864916522359222,
+          "informative_bias": -0.2294746420854883,
+          "informative_MAE": 0.3372646050104303,
+          "static_bias": -0.6109801562454886,
+          "static_MAE": 0.7342500154485796,
+          "H": 0.6253684479275343,
+          "high_carry_bias": -1.302441213565816,
+          "lift_MAE": 0.31318977570967876,
+          "cost": 0.6783318127385782
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "39e6335b8182f79e8aefcdada3243816e8c38b60eaf6fb48cf9dc5099b3f5b97",
+            "raw": "{\"hypothesis\":\"Projecting out acceleration-correlated torque noise should improve moving estimates while preserving accumulated force evidence through pauses.\",\"observation\":\"u = (V-delay(V,2))*Z/(Z*Z+0.0001)\\nb = dot(J,u)/(100+dot(J,u*u))\\ne = max(E-b*dot(J,u),0)\\nout = (sumrow(N)-b*dot(N,u))/max(e,0.000001)\",\"decision\":\"u = (V-delay(V,2))*Z/(Z*Z+0.0001)\\nb = dot(J,u)\\ne = max(E-b*b/(100+dot(J,u*u)),0)\\na = 1-0.005*min(1,e)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Vertical acceleration produces force noise proportional to payload weight, so reducing precision during acceleration should improve heavy-load estimates through subsequent pauses.",
+          "observation": "v = dot(Z,V)\na = (v-delay(v,3))/0.051\ns = avg(a*a,4)\nb = 1/(1+s/96.2361)\nout = b*sumrow(N)/max(E,0.000001)",
+          "decision": "v = dot(Z,V)\na = (v-delay(v,3))/0.051\ns = avg(a*a,4)\nu = (P*P+1)*s/96.2361\ne = E/(1+E*u)\nr = 1-0.005*gt(E,0)\nout = fuse(X,e,G,r)"
+        },
+        "stats": {
+          "Z": 0.0003550999159414065,
+          "empty_frac_above_1N": 0.0,
+          "empty_p95_N": 0.0,
+          "A": 0.368732850480854,
+          "pick_MAE": 0.40182706930209316,
+          "first_half_s_bias": -1.7759345917461389,
+          "first_half_s_MAE": 1.8342705657047111,
+          "later_bias": -0.32132211657082826,
+          "later_MAE": 0.43607152890720363,
+          "off_bias": 0.1861005529703121,
+          "off_MAE": 0.1861005529703121,
+          "informative_bias": -0.23756488235225842,
+          "informative_MAE": 0.34173958181694397,
+          "static_bias": -0.6197776541062682,
+          "static_MAE": 0.7387585561299768,
+          "H": 0.6281402332978624,
+          "high_carry_bias": -1.3100686808794153,
+          "lift_MAE": 0.3190915222489952,
+          "cost": 0.6828029671297853
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "fe61cc2537bb97843e8708f21b61dd8eff05d204fe2f230665c51dc9a1e357de",
+            "raw": "{\"hypothesis\":\"Vertical acceleration produces force noise proportional to payload weight, so reducing precision during acceleration should improve heavy-load estimates through subsequent pauses.\",\"observation\":\"v = dot(Z,V)\\na = (v-delay(v,3))/0.051\\ns = avg(a*a,4)\\nb = 1/(1+s/96.2361)\\nout = b*sumrow(N)/max(E,0.000001)\",\"decision\":\"v = dot(Z,V)\\na = (v-delay(v,3))/0.051\\ns = avg(a*a,4)\\nu = (P*P+1)*s/96.2361\\ne = E/(1+E*u)\\nr = 1-0.005*gt(E,0)\\nout = fuse(X,e,G,r)\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 1
+  },
+  "500g_adaptive_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.3166776319889168,
+          "pick_MAE": 0.3612508863044373,
+          "first_half_s_bias": -1.3428344079035963,
+          "first_half_s_MAE": 1.440445977205525,
+          "later_bias": -0.20573304140611504,
+          "later_MAE": 0.3297387400396335,
+          "off_bias": 0.18926047804434046,
+          "off_MAE": 0.18926047804434046,
+          "informative_bias": -0.1345481830148409,
+          "informative_MAE": 0.24727917138953073,
+          "static_bias": -0.3625956436984865,
+          "static_MAE": 0.49839623862386756,
+          "H": 0.5691166965228569,
+          "high_carry_bias": -0.8833212456823598,
+          "lift_MAE": 0.27210437767339624,
+          "cost": 0.6012359802503453
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Consistent sliding torques should overcome starter bias faster, while conflicting joint evidence should contribute less during motion.",
+          "observation": "u = sumrow(N)/(0.15+E)\nr = N-J*u\nw = 1/(1+r*r/(0.01+4*J))\nout = dot(w,N)/(0.0001+dot(w,J))",
+          "decision": "v = sumrow((N-J*X)*(N-J*X)/(0.01+J))\ne = E/(1+0.2*v)\nb = fuse(X,e,G,0.995)\nk = fuse(0,e,G,0.995)\nout = max(0,b+0.65*k*(b-P)/(0.5+P))"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.3178582600862664,
+          "pick_MAE": 0.3621861426142165,
+          "first_half_s_bias": -1.3530676503493375,
+          "first_half_s_MAE": 1.4468116943656568,
+          "later_bias": -0.20775524221467037,
+          "later_MAE": 0.3312518445792556,
+          "off_bias": 0.18943776092114648,
+          "off_MAE": 0.18943776092114648,
+          "informative_bias": -0.13665265341573946,
+          "informative_MAE": 0.2497571936242371,
+          "static_bias": -0.3642685058544288,
+          "static_MAE": 0.4991696040964779,
+          "H": 0.5686841859239986,
+          "high_carry_bias": -0.8783684357851738,
+          "lift_MAE": 0.2735303775583163,
+          "cost": 0.6022003530482657
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "d9571134dbd99979c1b6ce3839ed2490513be10c31cbb9532ca525c65923e1ba",
+            "raw": "{\"hypothesis\":\"Consistent sliding torques should overcome starter bias faster, while conflicting joint evidence should contribute less during motion.\",\"observation\":\"u = sumrow(N)/(0.15+E)\\nr = N-J*u\\nw = 1/(1+r*r/(0.01+4*J))\\nout = dot(w,N)/(0.0001+dot(w,J))\",\"decision\":\"v = sumrow((N-J*X)*(N-J*X)/(0.01+J))\\ne = E/(1+0.2*v)\\nb = fuse(X,e,G,0.995)\\nk = fuse(0,e,G,0.995)\\nout = max(0,b+0.65*k*(b-P)/(0.5+P))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Ridge attenuation at short lever arms can be partially reversed during pauses when both independent torque estimates support a larger load.",
+          "observation": "a = abs(solve(jt(1+0*P),0.05))\nb = min(B,C)\nc = b*(1-a)/(0.12+a)\nout = max(0,b+c)",
+          "decision": "a = fuse(L,E,G,0.995)\nb = fuse(1+0*P,E,G,0.995)-fuse(0*P,E,G,0.995)\nc = track(X,0.18)\nd = max(0,min(c-P,0.65*P))\nout = max(0,a+G*(1-b)*p*p*d/(1+E))"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.3145777774607727,
+          "pick_MAE": 0.35890714118507616,
+          "first_half_s_bias": -1.3078644305040534,
+          "first_half_s_MAE": 1.4249636215480326,
+          "later_bias": -0.20090793797369533,
+          "later_MAE": 0.3264591665039532,
+          "off_bias": 0.18931990304454016,
+          "off_MAE": 0.18931990304454016,
+          "informative_bias": -0.13258043755656027,
+          "informative_MAE": 0.24679101949328253,
+          "static_bias": -0.35443176523689973,
+          "static_MAE": 0.49319054608134166,
+          "H": 0.5623162092695342,
+          "high_carry_bias": -0.8619773416020797,
+          "lift_MAE": 0.2702484137364693,
+          "cost": 0.5957358820955398
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "75c4728e3bbed7afa307308b084db37a07e2d67c24a53d017c97b2b145d71955",
+            "raw": "{\"hypothesis\":\"Ridge attenuation at short lever arms can be partially reversed during pauses when both independent torque estimates support a larger load.\",\"observation\":\"a = abs(solve(jt(1),0.05))\\nb = min(B,C)\\nc = b*(1-a)/(0.12+a)\\nout = max(0,b+c)\",\"decision\":\"a = fuse(L,E,G,0.995)\\nb = fuse(1,E,G,0.995)-fuse(0,E,G,0.995)\\nc = track(X,0.18)\\nd = max(0,min(c-P,0.65*P))\\nout = max(0,a+G*(1-b)*p*p*d/(1+E))\"}",
+            "error": "AttributeError: 'float' object has no attribute 'shape'"
+          },
+          {
+            "prompt_sha256": "6215a5e6e42b28814259afd8174f2db6e8953d996064a8d6a01310e68efd0c67",
+            "raw": "{\"hypothesis\":\"Ridge attenuation at short lever arms can be partially reversed during pauses when both independent torque estimates support a larger load.\",\"observation\":\"a = abs(solve(jt(1+0*P),0.05))\\nb = min(B,C)\\nc = b*(1-a)/(0.12+a)\\nout = max(0,b+c)\",\"decision\":\"a = fuse(L,E,G,0.995)\\nb = fuse(1+0*P,E,G,0.995)-fuse(0*P,E,G,0.995)\\nc = track(X,0.18)\\nd = max(0,min(c-P,0.65*P))\\nout = max(0,a+G*(1-b)*p*p*d/(1+E))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "A conservative vertical torque projection can recover short-arm loads during pauses when transverse residuals imply low force uncertainty.",
+          "observation": "a = dot(Z,Z)+0.0004\nb = dot(Z,R)/a\nc = norm(R-Z*b)/sqrt(a)\nd = dot(Z,I/0.561-H)/a\nout = max(0,min(b,d)-0.4*c)",
+          "decision": "a = fuse(L,E,G,0.995)\nb = fuse(1+0*P,E,G,0.995)-fuse(0*P,E,G,0.995)\nc = track(X,0.25)\nd = max(0,min(c-P,0.8*P))\ne = p*p/(1+dot(V,V))\nout = max(0,a+G*(1-b)*e*d)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.3151941158145745,
+          "pick_MAE": 0.3600308478896042,
+          "first_half_s_bias": -1.31130375030118,
+          "first_half_s_MAE": 1.4252417499129193,
+          "later_bias": -0.20264639506568138,
+          "later_MAE": 0.32792608594016986,
+          "off_bias": 0.18926047804434046,
+          "off_MAE": 0.18926047804434046,
+          "informative_bias": -0.1317413739420739,
+          "informative_MAE": 0.24718440648390796,
+          "static_bias": -0.3572879755955658,
+          "static_MAE": 0.49487626003198054,
+          "H": 0.5656410714470143,
+          "high_carry_bias": -0.8714052671921962,
+          "lift_MAE": 0.27035738373954477,
+          "cost": 0.5980146515380816
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "028c28b98932470fb8a11a015b045255ec42b4420d8337a3ff65788ea3ecf4c7",
+            "raw": "{\"hypothesis\":\"A conservative vertical torque projection can recover short-arm loads during pauses when transverse residuals imply low force uncertainty.\",\"observation\":\"a = dot(Z,Z)+0.0004\\nb = dot(Z,R)/a\\nc = norm(R-Z*b)/sqrt(a)\\nd = dot(Z,I/0.561-H)/a\\nout = max(0,min(b,d)-0.4*c)\",\"decision\":\"a = fuse(L,E,G,0.995)\\nb = fuse(1+0*P,E,G,0.995)-fuse(0*P,E,G,0.995)\\nc = track(X,0.25)\\nd = max(0,min(c-P,0.8*P))\\ne = p*p/(1+dot(V,V))\\nout = max(0,a+G*(1-b)*e*d)\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 2
+  },
+  "500g_adaptive_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.3166776319889168,
+          "pick_MAE": 0.3612508863044373,
+          "first_half_s_bias": -1.3428344079035963,
+          "first_half_s_MAE": 1.440445977205525,
+          "later_bias": -0.20573304140611504,
+          "later_MAE": 0.3297387400396335,
+          "off_bias": 0.18926047804434046,
+          "off_MAE": 0.18926047804434046,
+          "informative_bias": -0.1345481830148409,
+          "informative_MAE": 0.24727917138953073,
+          "static_bias": -0.3625956436984865,
+          "static_MAE": 0.49839623862386756,
+          "H": 0.5691166965228569,
+          "high_carry_bias": -0.8833212456823598,
+          "lift_MAE": 0.27210437767339624,
+          "cost": 0.6012359802503453
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Persistent excess sliding torque indicates starter underestimation, so reducing its precision when disagreement exceeds propagated noise should improve heavy-load estimates through pauses.",
+          "observation": "out = L",
+          "decision": "b = fuse(X,E,G,0.995)\nr = max(b-P,0)\nv = max(r*r-K/((1+K)*(1+K)),0)\nw = 1/(1+v)\nout = G*(b+r*(1-w)/(K+w))"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.31661942568434115,
+          "pick_MAE": 0.3611302839038972,
+          "first_half_s_bias": -1.3414064400698509,
+          "first_half_s_MAE": 1.4412878191309286,
+          "later_bias": -0.20441813823763924,
+          "later_MAE": 0.3294283365284873,
+          "off_bias": 0.18947909349404232,
+          "off_MAE": 0.18947909349404232,
+          "informative_bias": -0.13187279388394024,
+          "informative_MAE": 0.2472650255750457,
+          "static_bias": -0.3618837783025132,
+          "static_MAE": 0.4980711868933561,
+          "H": 0.5689701381475853,
+          "high_carry_bias": -0.8781172969767608,
+          "lift_MAE": 0.2721085674647852,
+          "cost": 0.6011044947581339
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "d9571134dbd99979c1b6ce3839ed2490513be10c31cbb9532ca525c65923e1ba",
+            "raw": "{\"hypothesis\":\"Persistent excess sliding torque indicates starter underestimation, so reducing its precision when disagreement exceeds propagated noise should improve heavy-load estimates through pauses.\",\"observation\":\"out = L\",\"decision\":\"b = fuse(X,E,G,0.995)\\nr = max(b-P,0)\\nv = max(r*r-K/((1+K)*(1+K)),0)\\nw = 1/(1+v)\\nout = G*(b+r*(1-w)/(K+w))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "During pickup, rapidly changing torque adds transient variance, so discounting unstable sliding measurements should reduce persistent under-reading during subsequent pauses.",
+          "observation": "u = Y-delay(Y,1)-D*(Z-delay(Z,1))\nv = J*u*u/(Z*Z+0.0001)\nw = 1/(1+0.5*v)\nout = sumrow(w*N)/(0.000001+sumrow(w*J))",
+          "decision": "u = Y-delay(Y,1)-D*(Z-delay(Z,1))\nv = J*u*u/(Z*Z+0.0001)\ne = sumrow(J/(1+0.5*v))\nout = fuse(X,e,G,0.995)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.32022985619078886,
+          "pick_MAE": 0.36283216621716047,
+          "first_half_s_bias": -1.34039808257641,
+          "first_half_s_MAE": 1.4414340053557275,
+          "later_bias": -0.21240604985091283,
+          "later_MAE": 0.33456919964677717,
+          "off_bias": 0.1890112956915302,
+          "off_MAE": 0.1890112956915302,
+          "informative_bias": -0.1407377070679833,
+          "informative_MAE": 0.25227041695418384,
+          "static_bias": -0.37027372366454014,
+          "static_MAE": 0.5029877120015197,
+          "H": 0.574053450914156,
+          "high_carry_bias": -0.8982278600368065,
+          "lift_MAE": 0.2776275461644173,
+          "cost": 0.6072565816478669
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "4a7fee442b426dd83cc6749bb36cc3c1efebbc80d81fc53b577be19c8e220f12",
+            "raw": "{\"hypothesis\":\"During pickup, rapidly changing torque adds transient variance, so discounting unstable sliding measurements should reduce persistent under-reading during subsequent pauses.\",\"observation\":\"u = Y-delay(Y,1)-D*(Z-delay(Z,1))\\nv = J*u*u/(Z*Z+0.0001)\\nw = 1/(1+0.5*v)\\nout = sumrow(w*N)/(0.000001+sumrow(w*J))\",\"decision\":\"u = Y-delay(Y,1)-D*(Z-delay(Z,1))\\nv = J*u*u/(Z*Z+0.0001)\\ne = sumrow(J/(1+0.5*v))\\nout = fuse(X,e,G,0.995)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "A rapid rise in fitted force that exceeds its short-term noise predicts starter lag during pickup, especially before sliding torque provides sufficient information.",
+          "observation": "a = max(F,0)\nb = avg(a,3)\nv = avg((a-delay(a,1))*(a-delay(a,1)),12)\nr = max(b-P,0)\nout = r*r*r/(r*r+0.25*v+0.04)",
+          "decision": "b = fuse(L,E,G,0.995)\nw = 1/(1+K)\nout = G*max(0,b+w*X)"
+        },
+        "stats": {
+          "Z": 0.0034586551240991825,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.3153401808726637,
+          "pick_MAE": 0.3587664426232185,
+          "first_half_s_bias": -1.3299216570715524,
+          "first_half_s_MAE": 1.430480342804821,
+          "later_bias": -0.20100387419300958,
+          "later_MAE": 0.32750360301145853,
+          "off_bias": 0.18964050763061846,
+          "off_MAE": 0.18964050763061846,
+          "informative_bias": -0.13396611396739486,
+          "informative_MAE": 0.2470539181098115,
+          "static_bias": -0.353815588675417,
+          "static_MAE": 0.49399777265773154,
+          "H": 0.5642640243194464,
+          "high_carry_bias": -0.8725871089295945,
+          "lift_MAE": 0.2719139191221089,
+          "cost": 0.597472193032387
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "5abb7fa1ff3eb5701374bb87806944ccdf61a19c82c70845db0c243f0fdc0b54",
+            "raw": "{\"hypothesis\":\"A rapid rise in fitted force that exceeds its short-term noise predicts starter lag during pickup, especially before sliding torque provides sufficient information.\",\"observation\":\"a = max(F,0)\\nb = avg(a,3)\\nv = avg((a-delay(a,1))*(a-delay(a,1)),12)\\nr = max(b-P,0)\\nout = r*r*r/(r*r+0.25*v+0.04)\",\"decision\":\"b = fuse(L,E,G,0.995)\\nw = 1/(1+K)\\nout = G*max(0,b+w*X)\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "500g_blind_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.3166776319889168,
+          "pick_MAE": 0.3612508863044373,
+          "first_half_s_bias": -1.3428344079035963,
+          "first_half_s_MAE": 1.440445977205525,
+          "later_bias": -0.20573304140611504,
+          "later_MAE": 0.3297387400396335,
+          "off_bias": 0.18926047804434046,
+          "off_MAE": 0.18926047804434046,
+          "informative_bias": -0.1345481830148409,
+          "informative_MAE": 0.24727917138953073,
+          "static_bias": -0.3625956436984865,
+          "static_MAE": 0.49839623862386756,
+          "H": 0.5691166965228569,
+          "high_carry_bias": -0.8833212456823598,
+          "lift_MAE": 0.27210437767339624,
+          "cost": 0.6012359802503453
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Excess disagreement between sliding joints indicates torque noise, while consistent reactions remain informative even at short lever arms.",
+          "observation": "a = sumrow(N)/(E+0.000001)\nb = N-J*a\nc = sumrow(b*b/(J+0.000001))\nd = max(sumrow(gt(J,0))-1,0)\nout = a/(1+max(c-d,0)/(4+d))",
+          "decision": "a = sumrow(N)/(E+0.000001)\nb = N-J*a\nc = sumrow(b*b/(J+0.000001))\nd = max(sumrow(gt(J,0))-1,0)\nw = 1/(1+max(c-d,0)/(4+d))\nout = fuse(X/max(w,0.000001),E*w,G,0.995)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.31671967832562115,
+          "pick_MAE": 0.36123732028308225,
+          "first_half_s_bias": -1.3430981986545902,
+          "first_half_s_MAE": 1.4406737297419372,
+          "later_bias": -0.20572386123223949,
+          "later_MAE": 0.3297454830823838,
+          "off_bias": 0.18929788467506645,
+          "off_MAE": 0.18929788467506645,
+          "informative_bias": -0.13436617773266193,
+          "informative_MAE": 0.2471316669521136,
+          "static_bias": -0.3628328011233402,
+          "static_MAE": 0.49862006822793403,
+          "H": 0.5690665289819529,
+          "high_carry_bias": -0.8832182937798061,
+          "lift_MAE": 0.27220203636816015,
+          "cost": 0.6012529428165976
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "61520d8a280e177a6fe853438731b59a4c3933f35c13c4f0ebfc4e91de4d24e9",
+            "raw": "{\"hypothesis\":\"Excess disagreement between sliding joints indicates torque noise, while consistent reactions remain informative even at short lever arms.\",\"observation\":\"a = sumrow(N)/(E+0.000001)\\nb = N-J*a\\nc = sumrow(b*b/(J+0.000001))\\nd = max(sumrow(gt(J,0))-1,0)\\nout = a/(1+max(c-d,0)/(4+d))\",\"decision\":\"a = sumrow(N)/(E+0.000001)\\nb = N-J*a\\nc = sumrow(b*b/(J+0.000001))\\nd = max(sumrow(gt(J,0))-1,0)\\nw = 1/(1+max(c-d,0)/(4+d))\\nout = fuse(X/max(w,0.000001),E*w,G,0.995)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Persistent sliding evidence above the starter indicates downward bias that should be corrected during subsequent pauses.",
+          "observation": "out = L",
+          "decision": "a = fuse(X,E,G,0.995)\nb = fuse(0,E,G,0.995)\nc = b/(P+0.0001)\nd = max(a-P,0)\ne = d*d/(d*d+c+0.25)\nout = a+e*c*d/(1.1-c)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.3165118240930158,
+          "pick_MAE": 0.3609673236090541,
+          "first_half_s_bias": -1.3408994905542173,
+          "first_half_s_MAE": 1.4415779237772035,
+          "later_bias": -0.20373900051517088,
+          "later_MAE": 0.3291531663502249,
+          "off_bias": 0.18956126716010546,
+          "off_MAE": 0.18956126716010546,
+          "informative_bias": -0.13075710395036377,
+          "informative_MAE": 0.24702836964605232,
+          "static_bias": -0.36145098983460805,
+          "static_MAE": 0.4978401860746198,
+          "H": 0.5686527819706456,
+          "high_carry_bias": -0.8756445492420232,
+          "lift_MAE": 0.27205632457697754,
+          "cost": 0.6008382150783387
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "412cba9be5da5621306265bb194637eed27cc82b37e7b1553f7cd953bcc41051",
+            "raw": "{\"hypothesis\":\"Persistent sliding evidence above the starter indicates downward bias that should be corrected during subsequent pauses.\",\"observation\":\"out = L\",\"decision\":\"a = fuse(X,E,G,0.995)\\nb = fuse(0,E,G,0.995)\\nc = b/(P+0.0001)\\nd = max(a-P,0)\\ne = d*d/(d*d+c+0.25)\\nout = a+e*c*d/(1.1-c)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint acceleration adds inertial torque uncertainty that is amplified at short lever arms, so steady sliding should carry more weight into pauses.",
+          "observation": "a = (V-delay(V,2))/0.034\nb = 0.012*a\nc = (Z*Z+0.000001)/(Z*Z+0.000001+J*b*b)\nd = dot(J,c)\nout = dot(N,c)/max(d,0.000001)",
+          "decision": "a = (V-delay(V,2))/0.034\nb = 0.012*a\nc = (Z*Z+0.000001)/(Z*Z+0.000001+J*b*b)\nd = dot(J,c)\nout = fuse(X,d,G,0.995)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.31724745772986346,
+          "pick_MAE": 0.36221505932892556,
+          "first_half_s_bias": -1.3399114140761281,
+          "first_half_s_MAE": 1.4384435385324015,
+          "later_bias": -0.20750735524915762,
+          "later_MAE": 0.33100740182809224,
+          "off_bias": 0.189223896117143,
+          "off_MAE": 0.189223896117143,
+          "informative_bias": -0.13531012376033014,
+          "informative_MAE": 0.24809774740731871,
+          "static_bias": -0.3652868219257293,
+          "static_MAE": 0.4998507924722169,
+          "H": 0.5710058973949768,
+          "high_carry_bias": -0.888597629761986,
+          "lift_MAE": 0.27227985613080136,
+          "cost": 0.6027504064273519
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "5663e23c7d3535cb9c5755aeeed729bfdd3d6c5c04eca6822ee1ff5094aa0c95",
+            "raw": "{\"hypothesis\":\"Joint acceleration adds inertial torque uncertainty that is amplified at short lever arms, so steady sliding should carry more weight into pauses.\",\"observation\":\"a = (V-delay(V,2))/0.034\\nb = 0.012*a\\nc = (Z*Z+0.000001)/(Z*Z+0.000001+J*b*b)\\nd = dot(J,c)\\nout = dot(N,c)/max(d,0.000001)\",\"decision\":\"a = (V-delay(V,2))/0.034\\nb = 0.012*a\\nc = (Z*Z+0.000001)/(Z*Z+0.000001+J*b*b)\\nd = dot(J,c)\\nout = fuse(X,d,G,0.995)\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 2
+  },
+  "500g_blind_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = fuse(X, E, G, 0.995)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.3166776319889168,
+          "pick_MAE": 0.3612508863044373,
+          "first_half_s_bias": -1.3428344079035963,
+          "first_half_s_MAE": 1.440445977205525,
+          "later_bias": -0.20573304140611504,
+          "later_MAE": 0.3297387400396335,
+          "off_bias": 0.18926047804434046,
+          "off_MAE": 0.18926047804434046,
+          "informative_bias": -0.1345481830148409,
+          "informative_MAE": 0.24727917138953073,
+          "static_bias": -0.3625956436984865,
+          "static_MAE": 0.49839623862386756,
+          "H": 0.5691166965228569,
+          "high_carry_bias": -0.8833212456823598,
+          "lift_MAE": 0.27210437767339624,
+          "cost": 0.6012359802503453
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Acceleration inflates torque noise, so weighting steady sliding more heavily and preserving accumulated evidence during pauses should reduce short-lever underestimation.",
+          "observation": "a = (V-delay(V,1))/0.017\nw = 1/(1+0.0025*a*a)\ne = dot(w,J)\nout = dot(w,N)/max(e,0.000001)",
+          "decision": "a = (V-delay(V,1))/0.017\nw = 1/(1+0.0025*a*a)\ne = dot(w,J)\nr = 1-0.005*e/(0.02+e)\nout = fuse(X,e,G,r)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.31443167726802523,
+          "pick_MAE": 0.36257773222288314,
+          "first_half_s_bias": -1.3418756999397567,
+          "first_half_s_MAE": 1.4399651110874157,
+          "later_bias": -0.20806380422506235,
+          "later_MAE": 0.327702991241644,
+          "off_bias": 0.19001511875462254,
+          "off_MAE": 0.19001511875462254,
+          "informative_bias": -0.13444431196836834,
+          "informative_MAE": 0.24120807962070323,
+          "static_bias": -0.3668955339184383,
+          "static_MAE": 0.5000918698403959,
+          "H": 0.5683519474549186,
+          "high_carry_bias": -0.8815036171784785,
+          "lift_MAE": 0.26628562231316727,
+          "cost": 0.5986076509954845
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "61520d8a280e177a6fe853438731b59a4c3933f35c13c4f0ebfc4e91de4d24e9",
+            "raw": "{\"hypothesis\":\"Acceleration inflates torque noise, so weighting steady sliding more heavily and preserving accumulated evidence during pauses should reduce short-lever underestimation.\",\"observation\":\"a = (V-delay(V,1))/0.017\\nw = 1/(1+0.0025*a*a)\\ne = dot(w,J)\\nout = dot(w,N)/max(e,0.000001)\",\"decision\":\"a = (V-delay(V,1))/0.017\\nw = 1/(1+0.0025*a*a)\\ne = dot(w,J)\\nr = 1-0.005*e/(0.02+e)\\nout = fuse(X,e,G,r)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Sliding joints that disagree beyond propagated torque noise indicate unmodeled dynamics, while coherent loads should retain their full weight through pauses.",
+          "observation": "r = N-J*L\nw = 1/(1+r*r/(4*J+0.000001))\ne = dot(w,J)\nout = dot(w,N)/max(e,0.000001)",
+          "decision": "r = N-J*L\nw = 1/(1+r*r/(4*J+0.000001))\ne = dot(w,J)\na = 1-0.005*gt(E,0)\nout = fuse(X,e,G,a)"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.313036822709948,
+          "pick_MAE": 0.3620111735632346,
+          "first_half_s_bias": -1.342659108080768,
+          "first_half_s_MAE": 1.4404247008653428,
+          "later_bias": -0.2056725554262974,
+          "later_MAE": 0.32581521271034475,
+          "off_bias": 0.19014377171461083,
+          "off_MAE": 0.19014377171461083,
+          "informative_bias": -0.13189607638515374,
+          "informative_MAE": 0.23915865370713027,
+          "static_bias": -0.36489633932983345,
+          "static_MAE": 0.49860559110452995,
+          "H": 0.5681000934727832,
+          "high_carry_bias": -0.8791195498910356,
+          "lift_MAE": 0.2640624718566613,
+          "cost": 0.5970868694463396
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "452f574f58bd9b542e7f1145f560a13dea95c64bd68838421efc1e11e1af265a",
+            "raw": "{\"hypothesis\":\"Sliding joints that disagree beyond propagated torque noise indicate unmodeled dynamics, while coherent loads should retain their full weight through pauses.\",\"observation\":\"r = N-J*L\\nw = 1/(1+r*r/(4*J+0.000001))\\ne = dot(w,J)\\nout = dot(w,N)/max(e,0.000001)\",\"decision\":\"r = N-J*L\\nw = 1/(1+r*r/(4*J+0.000001))\\ne = dot(w,J)\\na = 1-0.005*gt(E,0)\\nout = fuse(X,e,G,a)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Lever-arm uncertainty amplifies torque variance under heavy loads, so propagating geometry noise should improve short-reach estimates while preserving evidence through pauses.",
+          "observation": "u = avg(Z*Z,5)-avg(Z,5)*avg(Z,5)\nv = P*P*max(u,0)\nw = (Z*Z+0.000001)/(Z*Z+0.000001+J*v)\ne = dot(w,J)\nout = dot(w,N)/max(e,0.000001)",
+          "decision": "u = avg(Z*Z,5)-avg(Z,5)*avg(Z,5)\nv = P*P*max(u,0)\nw = (Z*Z+0.000001)/(Z*Z+0.000001+J*v)\ne = dot(w,J)\nout = fuse(X,e,G,1-0.005*gt(E,0))"
+        },
+        "stats": {
+          "Z": 0.003439618834327784,
+          "empty_frac_above_1N": 0.0018557007125890735,
+          "empty_p95_N": 0.0,
+          "A": 0.3134271899285847,
+          "pick_MAE": 0.3622554311626837,
+          "first_half_s_bias": -1.3429248916248655,
+          "first_half_s_MAE": 1.4405472888893325,
+          "later_bias": -0.20633515990644744,
+          "later_MAE": 0.3264419086482098,
+          "off_bias": 0.1900357006095341,
+          "off_MAE": 0.1900357006095341,
+          "informative_bias": -0.1328048776077133,
+          "informative_MAE": 0.24002133210474688,
+          "static_bias": -0.36520773884951496,
+          "static_MAE": 0.4989304824199876,
+          "H": 0.568154768483151,
+          "high_carry_bias": -0.8793174633394694,
+          "lift_MAE": 0.26459894869448564,
+          "cost": 0.5975045741701602
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "84a6ee65055ce68e2268de5b59aefbe0dc709811d44dd84191230571c1210741",
+            "raw": "{\"hypothesis\":\"Lever-arm uncertainty amplifies torque variance under heavy loads, so propagating geometry noise should improve short-reach estimates while preserving evidence through pauses.\",\"observation\":\"u = avg(Z*Z,5)-avg(Z,5)*avg(Z,5)\\nv = P*P*max(u,0)\\nw = (Z*Z+0.000001)/(Z*Z+0.000001+J*v)\\ne = dot(w,J)\\nout = dot(w,N)/max(e,0.000001)\",\"decision\":\"u = avg(Z*Z,5)-avg(Z,5)*avg(Z,5)\\nv = P*P*max(u,0)\\nw = (Z*Z+0.000001)/(Z*Z+0.000001+J*v)\\ne = dot(w,J)\\nout = fuse(X,e,G,1-0.005*gt(E,0))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 2
+  },
+  "x_adaptive_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.8294018284526607,
+          "strong_MAE": 1.344367006016681,
+          "strong_magnitude_bias": 0.09166740602290238,
+          "light_MAE": 0.40636496949825884,
+          "light_magnitude_bias": -0.6772609148152114,
+          "Z": 0.005542491997751971,
+          "empty_frac_above_1N": 0.0004936657115134931,
+          "empty_p95_N": 0.095430791858688,
+          "cost": 0.8349443204504127
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained contact produces directionally coherent reaction torques, while motion transients produce larger alternating torque innovations.",
+          "observation": "a = jt(D-L)\nb = avg(a*a,8)\nc = b/(b+0.0025)\nd = solve(c*jt(D-L),0.05)\nout = L+0.35*(D-L-d)",
+          "decision": "a = jt(D)\nb = avg(a,6)\nc = dot(b,b)/(avg(dot(a,a),6)+0.0001)\nd = norm(X)\ne = d*d/(d*d+4)\nout = K*(1-0.45*(1-c)*(1-e))"
+        },
+        "stats": {
+          "A": 0.8298870423327434,
+          "strong_MAE": 1.3455337581156397,
+          "strong_magnitude_bias": 0.0916505606688488,
+          "light_MAE": 0.40637724266516656,
+          "light_magnitude_bias": -0.6783535632819608,
+          "Z": 0.005474669774961282,
+          "empty_frac_above_1N": 0.0003793298192771085,
+          "empty_p95_N": 0.0941696609554131,
+          "cost": 0.8353617121077046
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "f5ab415cb060108fb5bf731107ff3ff02ce28613004d161a68e78e9ca955814e",
+            "raw": "{\"hypothesis\":\"Sustained contact produces directionally coherent reaction torques, while motion transients produce larger alternating torque innovations.\",\"observation\":\"a = jt(D-L)\\nb = avg(a*a,8)\\nc = b/(b+0.0025)\\nd = solve(c*jt(D-L),0.05)\\nout = L+0.35*(D-L-d)\",\"decision\":\"a = jt(D)\\nb = avg(a,6)\\nc = dot(b,b)/(avg(dot(a,a),6)+0.0001)\\nd = norm(X)\\ne = d*d/(d*d+4)\\nout = K*(1-0.45*(1-c)*(1-e))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Persistent transverse disagreement supported by independent residual torques indicates directional bias in the force reconstruction.",
+          "observation": "a = avg(F,4)-L\nb = a-L*dot(a,L)/(dot(L,L)+0.25)\nc = jt(b)\nd = avg(R,4)-jt(L)\ne = avg(dot(c,d),5)\nf = avg(dot(c,c),5)+0.0025\nout = L+0.35*b*clip(e/f,0,1)",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.8194877332641399,
+          "strong_MAE": 1.32155052227262,
+          "strong_magnitude_bias": 0.09110417367823245,
+          "light_MAE": 0.4060086692556012,
+          "light_magnitude_bias": -0.6774319688034741,
+          "Z": 0.005544161764190097,
+          "empty_frac_above_1N": 0.0004936657115134931,
+          "empty_p95_N": 0.09533348537777835,
+          "cost": 0.8250318950283301
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "80d1c89f5e3649b0b156c8bdd0a34e46751beeea9aae0c467fd3cafbb3117aaa",
+            "raw": "{\"hypothesis\":\"Persistent transverse disagreement supported by independent residual torques indicates directional bias in the force reconstruction.\",\"observation\":\"a = avg(F,4)-L\\nb = a-L*dot(a,L)/(dot(L,L)+0.25)\\nc = jt(b)\\nd = avg(R,4)-jt(L)\\ne = avg(dot(c,d),5)\\nf = avg(dot(c,c),5)+0.0025\\nout = L+0.35*b*clip(e/f,0,1)\",\"decision\":\"out = K\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint torque fluctuations propagate anisotropically into force error, so quieter joints should carry more weight when correcting the reaction direction.",
+          "observation": "a = R-avg(R,4)\nb = 1/(0.0016+avg(a*a,12))\nc = avg(F,4)-L\nd = c-L*dot(c,L)/(dot(L,L)+0.16)\ne = jt(d)\nf = avg(dot(b*e,R-jt(L)),4)/(1+avg(dot(b*e,e),4))\nout = L+0.6*d*clip(f,0,1)",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.8145581071581263,
+          "strong_MAE": 1.310248110463449,
+          "strong_magnitude_bias": 0.09451877277716031,
+          "light_MAE": 0.4060414925683582,
+          "light_magnitude_bias": -0.6772282333301481,
+          "Z": 0.005582322376544732,
+          "empty_frac_above_1N": 0.0004936657115134931,
+          "empty_p95_N": 0.09560400821229804,
+          "cost": 0.820140429534671
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "fd29095b784c2fb6d41450afcd7fd2531ae78f9ff167434e81f09ce4624ed85f",
+            "raw": "{\"hypothesis\":\"Joint torque fluctuations propagate anisotropically into force error, so quieter joints should carry more weight when correcting the reaction direction.\",\"observation\":\"a = R-avg(R,4)\\nb = 1/(0.0016+avg(a*a,12))\\nc = avg(F,4)-L\\nd = c-L*dot(c,L)/(dot(L,L)+0.16)\\ne = jt(d)\\nf = avg(dot(b*e,R-jt(L)),4)/(1+avg(dot(b*e,e),4))\\nout = L+0.6*d*clip(f,0,1)\",\"decision\":\"out = K\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "x_adaptive_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.8294018284526607,
+          "strong_MAE": 1.344367006016681,
+          "strong_magnitude_bias": 0.09166740602290238,
+          "light_MAE": 0.40636496949825884,
+          "light_magnitude_bias": -0.6772609148152114,
+          "Z": 0.005542491997751971,
+          "empty_frac_above_1N": 0.0004936657115134931,
+          "empty_p95_N": 0.095430791858688,
+          "cost": 0.8349443204504127
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained contact produces directionally coherent reaction torques, while motion transients inflate short-window torque variance.",
+          "observation": "a = avg(D,10)\nb = jt(L-a)\nc = jt(D-L)\nd = avg(dot(c,c),8)\ne = dot(b,b)/(dot(b,b)+0.25*d+0.00001)\nout = L+0.55*(1-e)*(a-L)",
+          "decision": "a = jt(X)\nb = jt(D)\nc = avg(dot(b,b),6)\nd = dot(a,avg(b,6))/(sqrt(dot(a,a)*c)+0.00001)\ne = clip(d,0,1)\nout = K*(1-0.35*(1-e)/(1+0.5*norm(X)*norm(X)))"
+        },
+        "stats": {
+          "A": 0.8288737244151301,
+          "strong_MAE": 1.3431713907430423,
+          "strong_magnitude_bias": 0.08751487017805497,
+          "light_MAE": 0.4062160862298193,
+          "light_magnitude_bias": -0.6782423369852117,
+          "Z": 0.005430108066050571,
+          "empty_frac_above_1N": 0.00030120481927710846,
+          "empty_p95_N": 0.09431414885584515,
+          "cost": 0.8343038324811807
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "f5ab415cb060108fb5bf731107ff3ff02ce28613004d161a68e78e9ca955814e",
+            "raw": "{\"hypothesis\":\"Sustained contact produces directionally coherent reaction torques, while motion transients inflate short-window torque variance.\",\"observation\":\"a = avg(D,10)\\nb = jt(L-a)\\nc = jt(D-L)\\nd = avg(dot(c,c),8)\\ne = dot(b,b)/(dot(b,b)+0.25*d+0.00001)\\nout = L+0.55*(1-e)*(a-L)\",\"decision\":\"a = jt(X)\\nb = jt(D)\\nc = avg(dot(b,b),6)\\nd = dot(a,avg(b,6))/(sqrt(dot(a,a)*c)+0.00001)\\ne = clip(d,0,1)\\nout = K*(1-0.35*(1-e)/(1+0.5*norm(X)*norm(X)))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint disturbances orthogonal to a sustained reaction reveal noise that can be suppressed without attenuating coherent contact forces.",
+          "observation": "a = avg(D,12)\nb = jt(a)\nc = jt(L-a)\nd = dot(b,c)/(dot(b,b)+0.0004)\ne = c-b*d\nf = avg(e*e,8)\nout = L-0.45*solve(e*f/(f+e*e+0.0001),0.05)",
+          "decision": "a = jt(X)\nb = dot(a,R)/(norm(a)+0.001)\nc = avg(b,8)\nd = sqrt(max(avg(b*b,8)-c*c,0)+0.0001)\ne = clip(c/(d+0.02),0,1)\nout = K*(1-0.22*(1-e)/(1+norm(X)*norm(X)))"
+        },
+        "stats": {
+          "A": 0.8291074712302192,
+          "strong_MAE": 1.343691111552336,
+          "strong_magnitude_bias": 0.09115588619565278,
+          "light_MAE": 0.40636957594891365,
+          "light_magnitude_bias": -0.6777154924020334,
+          "Z": 0.005518684438170493,
+          "empty_frac_above_1N": 0.00045745481927710844,
+          "empty_p95_N": 0.09527726408473243,
+          "cost": 0.8346261556683897
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "ec572c2ab4aea31e16424a4fb0f02977fd7e2aabc3c3cc46b8b331e37d427dfd",
+            "raw": "{\"hypothesis\":\"Joint disturbances orthogonal to a sustained reaction reveal noise that can be suppressed without attenuating coherent contact forces.\",\"observation\":\"a = avg(D,12)\\nb = jt(a)\\nc = jt(L-a)\\nd = dot(b,c)/(dot(b,b)+0.0004)\\ne = c-b*d\\nf = avg(e*e,8)\\nout = L-0.45*solve(e*f/(f+e*e+0.0001),0.05)\",\"decision\":\"a = jt(X)\\nb = dot(a,R)/(norm(a)+0.001)\\nc = avg(b,8)\\nd = sqrt(max(avg(b*b,8)-c*c,0)+0.0001)\\ne = clip(c/(d+0.02),0,1)\\nout = K*(1-0.22*(1-e)/(1+norm(X)*norm(X)))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "A sustained external force preserves signed joint reactions across disjoint windows, while vibration produces alternating reactions and anisotropic force uncertainty.",
+          "observation": "a = D-delay(D,1)\nb = avg(a*a,12)/8\nc = delay(L,4)\nd = L-c\ne = b/(d*d+2*b+0.0025)\nout = L-e*d",
+          "decision": "a = jt(X)\nb = jt(delay(L,4))\nc = dot(a,b)\nd = 2*c/(dot(a,a)+dot(b,b)+0.0001)\ne = clip(d,0,1)\nf = norm(X)\nout = K*(1-0.28*(1-e)/(1+f*f))"
+        },
+        "stats": {
+          "A": 0.8289669119541477,
+          "strong_MAE": 1.3434231024774046,
+          "strong_magnitude_bias": 0.08811876963950506,
+          "light_MAE": 0.40621148882522645,
+          "light_magnitude_bias": -0.6782399047432499,
+          "Z": 0.005468993568664614,
+          "empty_frac_above_1N": 0.00034026731927710844,
+          "empty_p95_N": 0.09488051084267042,
+          "cost": 0.8344359055228123
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "dae8be7668faaf68f518acfd27c895e8cd3209e17729c1889113f6ff0d7b8700",
+            "raw": "{\"hypothesis\":\"A sustained external force preserves signed joint reactions across disjoint windows, while vibration produces alternating reactions and anisotropic force uncertainty.\",\"observation\":\"a = D-delay(D,1)\\nb = avg(a*a,12)/8\\nc = delay(L,4)\\nd = L-c\\ne = b/(d*d+2*b+0.0025)\\nout = L-e*d\",\"decision\":\"a = jt(X)\\nb = jt(delay(L,4))\\nc = dot(a,b)\\nd = 2*c/(dot(a,a)+dot(b,b)+0.0001)\\ne = clip(d,0,1)\\nf = norm(X)\\nout = K*(1-0.28*(1-e)/(1+f*f))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 1
+  },
+  "x_blind_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.8294018284526607,
+          "strong_MAE": 1.344367006016681,
+          "strong_magnitude_bias": 0.09166740602290238,
+          "light_MAE": 0.40636496949825884,
+          "light_magnitude_bias": -0.6772609148152114,
+          "Z": 0.005542491997751971,
+          "empty_frac_above_1N": 0.0004936657115134931,
+          "empty_p95_N": 0.095430791858688,
+          "cost": 0.8349443204504127
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained contact produces directionally coherent reaction torques, while motion noise inflates force estimates through rapidly changing torque components.",
+          "observation": "a = jt(D)\nb = avg(a,4)\nc = avg(a*a,4)-b*b\nw = 0.0025/(0.0025+max(c,0))\nd = avg(D,2)-L\nout = L+0.5*solve(w*jt(d),0.05)",
+          "decision": "a = jt(D)\nb = norm(avg(a,6))\nc = avg(norm(a),6)\nd = clip((b+0.015)/(c+0.015),0,1)\ne = norm(X)\nout = K*(1-(1-d)*0.55/(1+e*e))"
+        },
+        "stats": {
+          "A": 0.829881702624718,
+          "strong_MAE": 1.3453282761446141,
+          "strong_magnitude_bias": 0.09309276706532725,
+          "light_MAE": 0.4065289014580619,
+          "light_magnitude_bias": -0.6771566500222534,
+          "Z": 0.005522669850156349,
+          "empty_frac_above_1N": 0.0003793298192771085,
+          "empty_p95_N": 0.09501948511112733,
+          "cost": 0.8354043724748744
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "be94e106019644da62f4dde7b70fdaeb07c36cb7b0e5c56eafc3a617be8030b4",
+            "raw": "{\"hypothesis\":\"Sustained contact produces directionally coherent reaction torques, while motion noise inflates force estimates through rapidly changing torque components.\",\"observation\":\"a = jt(D)\\nb = avg(a,4)\\nc = avg(a*a,4)-b*b\\nw = 0.0025/(0.0025+max(c,0))\\nd = avg(D,2)-L\\nout = L+0.5*solve(w*jt(d),0.05)\",\"decision\":\"a = jt(D)\\nb = norm(avg(a,6))\\nc = avg(norm(a),6)\\nd = clip((b+0.015)/(c+0.015),0,1)\\ne = norm(X)\\nout = K*(1-(1-d)*0.55/(1+e*e))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Real contacts should produce sustained, signed agreement between independently corrected reaction torques, while motion artifacts often disagree across joints.",
+          "observation": "a = jt(D)\nb = jt(C)\nc = avg((a-b)*(a-b),6)\nd = avg(a,4)\nw = c/(c+d*d+0.0016)\ne = avg(D,9)-L\nout = L+solve(w*jt(e),0.05)",
+          "decision": "a = jt(X)\nb = avg(jt(C),4)\nc = avg(dot(a,b),3)\nd = sqrt(avg(dot(a,a),3)*avg(dot(b,b),3)+0.000001)\ne = clip(c/d,0,1)\nf = norm(X)\nout = K*(1-0.32*(1-e)/(1+f*f))"
+        },
+        "stats": {
+          "A": 0.8297850318349616,
+          "strong_MAE": 1.3450117181803312,
+          "strong_magnitude_bias": 0.08959106263731255,
+          "light_MAE": 0.40658324028777953,
+          "light_magnitude_bias": -0.6768844209855684,
+          "Z": 0.005493491418923349,
+          "empty_frac_above_1N": 0.0003793298192771085,
+          "empty_p95_N": 0.09474494882543202,
+          "cost": 0.8352785232538849
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "752a4f45c28d58616293cc1a8ce30afcac79cdf03827175bbc2aff3e529760b1",
+            "raw": "{\"hypothesis\":\"Real contacts should produce sustained, signed agreement between independently corrected reaction torques, while motion artifacts often disagree across joints.\",\"observation\":\"a = jt(D)\\nb = jt(C)\\nc = avg((a-b)*(a-b),6)\\nd = avg(a,4)\\nw = c/(c+d*d+0.0016)\\ne = avg(D,9)-L\\nout = L+solve(w*jt(e),0.05)\",\"decision\":\"a = jt(X)\\nb = avg(jt(C),4)\\nc = avg(dot(a,b),3)\\nd = sqrt(avg(dot(a,a),3)*avg(dot(b,b),3)+0.000001)\\ne = clip(c/d,0,1)\\nf = norm(X)\\nout = K*(1-0.32*(1-e)/(1+f*f))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint noise amplified by weak mechanical leverage should cause larger force fluctuations along specific directions than sustained contact does.",
+          "observation": "a = D-delay(D,1)\nb = delay(avg(a*dot(a,L),6),1)\nc = delay(avg(dot(a,a),6),1)\nd = dot(L,L)\nout = L-b/(8*d+c+0.04)",
+          "decision": "a = jt(X)\nb = dot(a,R)\nc = avg(b,5)\nd = sqrt(max(avg(b*b,5)-c*c,0)+0.000001)\ne = clip(c/(abs(c)+0.6*d+0.0001),0,1)\nout = K*(1-(1-e)*0.35/(1+dot(X,X)))"
+        },
+        "stats": {
+          "A": 0.829391062636629,
+          "strong_MAE": 1.3446558074019097,
+          "strong_magnitude_bias": 0.08771176522265853,
+          "light_MAE": 0.40607053520366276,
+          "light_magnitude_bias": -0.6793347912554575,
+          "Z": 0.005447548143842835,
+          "empty_frac_above_1N": 0.0003793298192771085,
+          "empty_p95_N": 0.09441965622752403,
+          "cost": 0.8348386107804718
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "60c181fb339a5ffdc72e8951a7987e5b93145e946a1085782a8c9ddbf5b51a87",
+            "raw": "{\"hypothesis\":\"Joint noise amplified by weak mechanical leverage should cause larger force fluctuations along specific directions than sustained contact does.\",\"observation\":\"a = D-delay(D,1)\\nb = delay(avg(a*dot(a,L),6),1)\\nc = delay(avg(dot(a,a),6),1)\\nd = dot(L,L)\\nout = L-b/(8*d+c+0.04)\",\"decision\":\"a = jt(X)\\nb = dot(a,R)\\nc = avg(b,5)\\nd = sqrt(max(avg(b*b,5)-c*c,0)+0.000001)\\ne = clip(c/(abs(c)+0.6*d+0.0001),0,1)\\nout = K*(1-(1-e)*0.35/(1+dot(X,X)))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "x_blind_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.8294018284526607,
+          "strong_MAE": 1.344367006016681,
+          "strong_magnitude_bias": 0.09166740602290238,
+          "light_MAE": 0.40636496949825884,
+          "light_magnitude_bias": -0.6772609148152114,
+          "Z": 0.005542491997751971,
+          "empty_frac_above_1N": 0.0004936657115134931,
+          "empty_p95_N": 0.095430791858688,
+          "cost": 0.8349443204504127
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained external reactions retain signed torque alignment across adjacent windows, while motion-induced errors more often reverse direction.",
+          "observation": "a = avg(D,2)\nb = delay(a,2)\nc = jt(a)\nd = jt(b)\nr = dot(c,d)/(0.0004+dot(d,d))\ns = clip(r,0,1)\nout = L+0.35*s*(a-L)",
+          "decision": "a = jt(X)\nb = avg(R,4)\nc = dot(a,b)/(0.0004+norm(a)*norm(b))\nd = dot(a,delay(a,3))/(0.0004+norm(a)*norm(delay(a,3)))\ne = clip(max(c,d),0,1)\nout = K*(0.65+0.35*e)"
+        },
+        "stats": {
+          "A": 0.8297341278341026,
+          "strong_MAE": 1.3451098089087716,
+          "strong_magnitude_bias": 0.0899573536249815,
+          "light_MAE": 0.40638236743897926,
+          "light_magnitude_bias": -0.6776864281950487,
+          "Z": 0.005521898454556437,
+          "empty_frac_above_1N": 0.00041839231927710846,
+          "empty_p95_N": 0.09491281298772188,
+          "cost": 0.835256026288659
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "be94e106019644da62f4dde7b70fdaeb07c36cb7b0e5c56eafc3a617be8030b4",
+            "raw": "{\"hypothesis\":\"Sustained external reactions retain signed torque alignment across adjacent windows, while motion-induced errors more often reverse direction.\",\"observation\":\"a = avg(D,2)\\nb = delay(a,2)\\nc = jt(a)\\nd = jt(b)\\nr = dot(c,d)/(0.0004+dot(d,d))\\ns = clip(r,0,1)\\nout = L+0.35*s*(a-L)\",\"decision\":\"a = jt(X)\\nb = avg(R,4)\\nc = dot(a,b)/(0.0004+norm(a)*norm(b))\\nd = dot(a,delay(a,3))/(0.0004+norm(a)*norm(delay(a,3)))\\ne = clip(max(c,d),0,1)\\nout = K*(0.65+0.35*e)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Reversing motion errors contribute torque energy but little signed impulse, while genuine contacts retain a coherent impulse.",
+          "observation": "out = L",
+          "decision": "a = jt(D)\nb = avg(a,4)\nc = max(0,avg(dot(a,a),4)-dot(b,b))\nd = dot(b,b)\ne = d/(0.0001+d+c/3)\nf = norm(X)\nout = K*(e+(1-e)*f*f/(1+f*f))"
+        },
+        "stats": {
+          "A": 0.8293831906297181,
+          "strong_MAE": 1.344460124596203,
+          "strong_magnitude_bias": 0.09107028693150322,
+          "light_MAE": 0.40626596163892126,
+          "light_magnitude_bias": -0.6780586355065508,
+          "Z": 0.005450922296089813,
+          "empty_frac_above_1N": 0.0003793298192771085,
+          "empty_p95_N": 0.09409408865845675,
+          "cost": 0.8348341129258079
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "afb22e62ff6db519c9014c326f79e1a630c2e50688ffafff16e76d1bea5044bb",
+            "raw": "{\"hypothesis\":\"Reversing motion errors contribute torque energy but little signed impulse, while genuine contacts retain a coherent impulse.\",\"observation\":\"out = L\",\"decision\":\"a = jt(D)\\nb = avg(a,4)\\nc = max(0,avg(dot(a,a),4)-dot(b,b))\\nd = dot(b,b)\\ne = d/(0.0001+d+c/3)\\nf = norm(X)\\nout = K*(e+(1-e)*f*f/(1+f*f))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Motion errors preferentially contaminate force along the direction of recent fluctuations, while sustained contact survives directional noise suppression.",
+          "observation": "a = avg(D,2)-delay(avg(D,2),2)\nb = dot(a,a)\nc = dot(L,a)\nd = c*c/(0.0001+b)\nout = L-a*c/(0.04+b+4*d)",
+          "decision": "a = jt(X)\nb = dot(a,R)/(0.001+norm(a))\nc = avg(b,4)\nd = max(0,avg(b*b,4)-c*c)\ne = max(0,c)\nf = e*e/(0.0001+e*e+d/4)\nout = K*(1-(1-f)/(2+dot(X,X)))"
+        },
+        "stats": {
+          "A": 0.8291979542319408,
+          "strong_MAE": 1.3443105773907613,
+          "strong_magnitude_bias": 0.08851386593530843,
+          "light_MAE": 0.40602643772951763,
+          "light_magnitude_bias": -0.6790054147516434,
+          "Z": 0.00545653457081793,
+          "empty_frac_above_1N": 0.00034026731927710844,
+          "empty_p95_N": 0.0948170817926519,
+          "cost": 0.8346544888027587
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "adae02c2922cd2d680aa66193d20153d55d2d08aef77763355029de8c550c374",
+            "raw": "{\"hypothesis\":\"Motion errors preferentially contaminate force along the direction of recent fluctuations, while sustained contact survives directional noise suppression.\",\"observation\":\"a = avg(D,2)-delay(avg(D,2),2)\\nb = dot(a,a)\\nc = dot(L,a)\\nd = c*c/(0.0001+b)\\nout = L-a*c/(0.04+b+4*d)\",\"decision\":\"a = jt(X)\\nb = dot(a,R)/(0.001+norm(a))\\nc = avg(b,4)\\nd = max(0,avg(b*b,4)-c*c)\\ne = max(0,c)\\nf = e*e/(0.0001+e*e+d/4)\\nout = K*(1-(1-f)/(2+dot(X,X)))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "y_adaptive_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.8571945949308123,
+          "strong_MAE": 1.133272473297106,
+          "strong_magnitude_bias": -0.17602820845368228,
+          "light_MAE": 0.5349887084943261,
+          "light_magnitude_bias": -0.1557542194350682,
+          "Z": 0.21258985853079454,
+          "empty_frac_above_1N": 0.2551404798714086,
+          "empty_p95_N": 1.0277474824058088,
+          "cost": 1.0697844534616068
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained contact produces directionally coherent reaction torques, while motion transients contribute more rapidly reversing torque noise.",
+          "observation": "a = avg(D,8)\nb = D-delay(D,1)\nc = avg(b* b,8)\nd = (L-a)*(L-a)\ne = c/(c+8*d+0.01)\nout = L+0.35*e*(a-L)",
+          "decision": "a = jt(D)\nb = avg(a,6)\nc = avg(dot(a,a),6)\nd = clip(dot(b,b)/(c+0.0001),0,1)\ne = norm(X)\nout = K*(1-0.25*(1-d)/(1+e*e))"
+        },
+        "stats": {
+          "A": 0.8569460408672656,
+          "strong_MAE": 1.1330505056869609,
+          "strong_magnitude_bias": -0.17738601361252543,
+          "light_MAE": 0.5346908082641012,
+          "light_magnitude_bias": -0.15695526693646747,
+          "Z": 0.21216321506381808,
+          "empty_frac_above_1N": 0.2548683419228699,
+          "empty_p95_N": 1.0261492040701472,
+          "cost": 1.0691092559310835
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "ebd2dcb7e3e825f912cea5249d8e2af97a5a0be0def48c9ea161568990e2a287",
+            "raw": "{\"hypothesis\":\"Sustained contact produces directionally coherent reaction torques, while motion transients contribute more rapidly reversing torque noise.\",\"observation\":\"a = avg(D,8)\\nb = D-delay(D,1)\\nc = avg(b* b,8)\\nd = (L-a)*(L-a)\\ne = c/(c+8*d+0.01)\\nout = L+0.35*e*(a-L)\",\"decision\":\"a = jt(D)\\nb = avg(a,6)\\nc = avg(dot(a,a),6)\\nd = clip(dot(b,b)/(c+0.0001),0,1)\\ne = norm(X)\\nout = K*(1-0.25*(1-d)/(1+e*e))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Motion noise preferentially contaminates force along the direction of recent fluctuations, while sustained reactions retain their signed projection.",
+          "observation": "a = avg(D,8)\nb = L-delay(L,4)\nc = D-delay(D,1)\nd = avg(dot(c,c),8)\ne = dot(b,b)\nf = d/(d+2*e+0.01)\nout = L-0.5*f*b*dot(b,L)/(e+0.04)",
+          "decision": "a = jt(X)\nb = jt(D)\nc = dot(a,avg(b,8))\nd = sqrt(dot(a,a)*avg(dot(b,b),8)+0.000001)\ne = clip(c/d,0,1)\nf = dot(X,X)\nout = K*(1-0.35*(1-e)*(1-e)/(1+f))"
+        },
+        "stats": {
+          "A": 0.8472512106535808,
+          "strong_MAE": 1.1198742304914964,
+          "strong_magnitude_bias": -0.2419107716497964,
+          "light_MAE": 0.5291764273700785,
+          "light_magnitude_bias": -0.17501139623638243,
+          "Z": 0.20730240110781728,
+          "empty_frac_above_1N": 0.2540197095842581,
+          "empty_p95_N": 0.9940479717717225,
+          "cost": 1.054553611761398
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "a3f681e06355eb5bb199b6cf163b462fb4f7981af5de8e11a5d94ac2e6448b14",
+            "raw": "{\"hypothesis\":\"Motion noise preferentially contaminates force along the direction of recent fluctuations, while sustained reactions retain their signed projection.\",\"observation\":\"a = avg(D,8)\\nb = L-delay(L,4)\\nc = D-delay(D,1)\\nd = avg(dot(c,c),8)\\ne = dot(b,b)\\nf = d/(d+2*e+0.01)\\nout = L-0.5*f*b*dot(b,L)/(e+0.04)\",\"decision\":\"a = jt(X)\\nb = jt(D)\\nc = dot(a,avg(b,8))\\nd = sqrt(dot(a,a)*avg(dot(b,b),8)+0.000001)\\ne = clip(c/d,0,1)\\nf = dot(X,X)\\nout = K*(1-0.35*(1-e)*(1-e)/(1+f))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Propagating recent torque fluctuations into force space should suppress uncertain directions while preserving sustained signed reactions.",
+          "observation": "a = D-delay(D,1)\nb = delay(a,1)\nc = delay(a,2)\nd = dot(a,a)+dot(b,b)+dot(c,c)\ne = a*dot(a,L)+b*dot(b,L)+c*dot(c,L)\nf = L-delay(L,4)\nout = L-0.55*e/(d+4*dot(f,f)+0.04)",
+          "decision": "a = jt(D)\nb = avg(a,8)\nc = avg(abs(a),8)\nd = dot(abs(b),abs(jt(X)))/(dot(c,abs(jt(X)))+0.00001)\ne = clip(d,0,1)\nout = K*(1-0.4*(1-e)/(1+dot(X,X)))"
+        },
+        "stats": {
+          "A": 0.8288987682875281,
+          "strong_MAE": 1.1006690692759191,
+          "strong_magnitude_bias": -0.48936235659800165,
+          "light_MAE": 0.5120842653591767,
+          "light_magnitude_bias": -0.23291314071217006,
+          "Z": 0.19217949372750262,
+          "empty_frac_above_1N": 0.25127676258039133,
+          "empty_p95_N": 0.942258864540593,
+          "cost": 1.0210782620150307
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "c2d74b39aba3a6ab948c2bc45cceee63ecdd728c6bbdc8de764d7287522a8949",
+            "raw": "{\"hypothesis\":\"Propagating recent torque fluctuations into force space should suppress uncertain directions while preserving sustained signed reactions.\",\"observation\":\"a = D-delay(D,1)\\nb = delay(a,1)\\nc = delay(a,2)\\nd = dot(a,a)+dot(b,b)+dot(c,c)\\ne = a*dot(a,L)+b*dot(b,L)+c*dot(c,L)\\nf = L-delay(L,4)\\nout = L-0.55*e/(d+4*dot(f,f)+0.04)\",\"decision\":\"a = jt(D)\\nb = avg(a,8)\\nc = avg(abs(a),8)\\nd = dot(abs(b),abs(jt(X)))/(dot(c,abs(jt(X)))+0.00001)\\ne = clip(d,0,1)\\nout = K*(1-0.4*(1-e)/(1+dot(X,X)))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "y_adaptive_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.8571945949308123,
+          "strong_MAE": 1.133272473297106,
+          "strong_magnitude_bias": -0.17602820845368228,
+          "light_MAE": 0.5349887084943261,
+          "light_magnitude_bias": -0.1557542194350682,
+          "Z": 0.21258985853079454,
+          "empty_frac_above_1N": 0.2551404798714086,
+          "empty_p95_N": 1.0277474824058088,
+          "cost": 1.0697844534616068
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained contact produces coherent signed reaction torques, while motion noise reverses direction and contributes disproportionate force variance.",
+          "observation": "a = jt(D)\nb = a-avg(a,4)\nc = 1/(0.01+dot(b,b))\nd = avg(c*D,4)/(avg(c,4)+0.000001)\nout = 0.75*L+0.25*d",
+          "decision": "a = jt(X)\nb = norm(avg(a,6))/(avg(norm(a),6)+0.001)\nc = norm(X)\nd = 1/(1+c*c/4)\nout = K*(1-0.28*d*(1-b))"
+        },
+        "stats": {
+          "A": 0.8571702312662912,
+          "strong_MAE": 1.1332919586972685,
+          "strong_magnitude_bias": -0.1765642032970542,
+          "light_MAE": 0.5348981394537777,
+          "light_magnitude_bias": -0.15611581434488103,
+          "Z": 0.21240757843990316,
+          "empty_frac_above_1N": 0.25500761224746127,
+          "empty_p95_N": 1.0270822928067418,
+          "cost": 1.0695778097061943
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "ebd2dcb7e3e825f912cea5249d8e2af97a5a0be0def48c9ea161568990e2a287",
+            "raw": "{\"hypothesis\":\"Sustained contact produces coherent signed reaction torques, while motion noise reverses direction and contributes disproportionate force variance.\",\"observation\":\"a = jt(D)\\nb = a-avg(a,4)\\nc = 1/(0.01+dot(b,b))\\nd = avg(c*D,4)/(avg(c,4)+0.000001)\\nout = 0.75*L+0.25*d\",\"decision\":\"a = jt(X)\\nb = norm(avg(a,6))/(avg(norm(a),6)+0.001)\\nc = norm(X)\\nd = 1/(1+c*c/4)\\nout = K*(1-0.28*d*(1-b))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Motion artifacts amplify force along noisy inversion directions, while sustained contact retains signed torque support across independent residual models.",
+          "observation": "a = D-delay(D,1)\nb = avg(a*dot(a,L),5)\nc = avg(dot(a,a),5)\nd = dot(L,L)\nout = L-0.18*b/(0.5+c+d)",
+          "decision": "a = jt(X)\nb = avg(R,5)\nc = dot(a,b)/(0.002+dot(a,a))\nd = clip(c,0,1)\ne = dot(X,X)\nout = K*(1-0.32*(1-d)*(1-p)/(1+e/3))"
+        },
+        "stats": {
+          "A": 0.8564363706893703,
+          "strong_MAE": 1.132245816157203,
+          "strong_magnitude_bias": -0.17994275671098633,
+          "light_MAE": 0.5345340679540947,
+          "light_magnitude_bias": -0.15768042445141262,
+          "Z": 0.21233658722398616,
+          "empty_frac_above_1N": 0.25500539656396726,
+          "empty_p95_N": 1.0262519837210635,
+          "cost": 1.0687729579133565
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "ac866ac5c44a30a1b9188eba84ec02ea9cf389cfc1390772f8087e6154bf3fca",
+            "raw": "{\"hypothesis\":\"Motion artifacts amplify force along noisy inversion directions, while sustained contact retains signed torque support across independent residual models.\",\"observation\":\"a = D-delay(D,1)\\nb = avg(a*dot(a,L),5)\\nc = avg(dot(a,a),5)\\nd = dot(L,L)\\nout = L-0.18*b/(0.5+c+d)\",\"decision\":\"a = jt(X)\\nb = avg(R,5)\\nc = dot(a,b)/(0.002+dot(a,a))\\nd = clip(c,0,1)\\ne = dot(X,X)\\nout = K*(1-0.32*(1-d)*(1-p)/(1+e/3))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint-specific torque fluctuations amplify directional force errors, while real contacts retain consistent signed reactions across time scales.",
+          "observation": "a = R-jt(D)\nb = a-delay(a,1)\nc = avg(b*b,8)\nd = jt(L)\ne = c/(0.003+c+d*d)\nout = L-0.24*solve(e*d,0.05)",
+          "decision": "a = jt(X)\nb = avg(R,12)\nc = dot(a,b)/sqrt((0.002+dot(a,a))*(0.002+dot(b,b)))\nd = clip(c,0,1)*U\ne = dot(X,X)\nout = K*(1-0.35*(1-d)*(1-p)/(1+e/3))"
+        },
+        "stats": {
+          "A": 0.8560023989065173,
+          "strong_MAE": 1.1324870823984228,
+          "strong_magnitude_bias": -0.18121154649674084,
+          "light_MAE": 0.5333863162537587,
+          "light_magnitude_bias": -0.16207412387766065,
+          "Z": 0.2109907810848975,
+          "empty_frac_above_1N": 0.2541321892464717,
+          "empty_p95_N": 1.0203012686087332,
+          "cost": 1.0669931799914147
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "acb9d4edb245629a2d33ef011d57505d71f9bdea993bbca860829eeb28e201a8",
+            "raw": "{\"hypothesis\":\"Joint-specific torque fluctuations amplify directional force errors, while real contacts retain consistent signed reactions across time scales.\",\"observation\":\"a = R-jt(D)\\nb = a-delay(a,1)\\nc = avg(b*b,8)\\nd = jt(L)\\ne = c/(0.003+c+d*d)\\nout = L-0.24*solve(e*d,0.05)\",\"decision\":\"a = jt(X)\\nb = avg(R,12)\\nc = dot(a,b)/sqrt((0.002+dot(a,a))*(0.002+dot(b,b)))\\nd = clip(c,0,1)*U\\ne = dot(X,X)\\nout = K*(1-0.35*(1-d)*(1-p)/(1+e/3))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "y_blind_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.8571945949308123,
+          "strong_MAE": 1.133272473297106,
+          "strong_magnitude_bias": -0.17602820845368228,
+          "light_MAE": 0.5349887084943261,
+          "light_magnitude_bias": -0.1557542194350682,
+          "Z": 0.21258985853079454,
+          "empty_frac_above_1N": 0.2551404798714086,
+          "empty_p95_N": 1.0277474824058088,
+          "cost": 1.0697844534616068
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained loads preserve signed reaction direction while motion noise produces rapidly reversing transverse forces.",
+          "observation": "a = delay(avg(D,6),1)\nb = dot(a,a)+0.04\nc = L-a*dot(L,a)/b\nd = avg(dot(D-L,D-L),6)\ne = d/(d+dot(c,c)+0.04)\nout = L-0.45*e*c",
+          "decision": "a = avg(jt(X),5)\nb = avg(norm(jt(X)),5)\nc = norm(a)/(b+0.002)\nd = norm(X)/(norm(X)+0.6)\nout = K*(1-0.35*(1-c)*(1-d))"
+        },
+        "stats": {
+          "A": 0.856687465033656,
+          "strong_MAE": 1.1329162896604208,
+          "strong_magnitude_bias": -0.17877998448635424,
+          "light_MAE": 0.5342691654038085,
+          "light_magnitude_bias": -0.158510396684774,
+          "Z": 0.21162715147430206,
+          "empty_frac_above_1N": 0.25481651771059793,
+          "empty_p95_N": 1.024046351264344,
+          "cost": 1.068314616507958
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "be94e106019644da62f4dde7b70fdaeb07c36cb7b0e5c56eafc3a617be8030b4",
+            "raw": "{\"hypothesis\":\"Sustained loads preserve signed reaction direction while motion noise produces rapidly reversing transverse forces.\",\"observation\":\"a = delay(avg(D,6),1)\\nb = dot(a,a)+0.04\\nc = L-a*dot(L,a)/b\\nd = avg(dot(D-L,D-L),6)\\ne = d/(d+dot(c,c)+0.04)\\nout = L-0.45*e*c\",\"decision\":\"a = avg(jt(X),5)\\nb = avg(norm(jt(X)),5)\\nc = norm(a)/(b+0.002)\\nd = norm(X)/(norm(X)+0.6)\\nout = K*(1-0.35*(1-c)*(1-d))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Persistent contact produces correlated signed joint reactions across adjacent windows, while transient torque noise inflates force estimates without sustained mechanical support.",
+          "observation": "a = jt(D)\nb = avg(a,4)\nc = delay(b,4)\nd = avg((a-b)*(a-b),8)+0.0001\ne = d/(d+(b-c)*(b-c))\nout = L+solve(e*(c-b),0.05)*0.35",
+          "decision": "a = jt(X)\nb = delay(avg(jt(D),4),4)\nc = dot(a,b)/(dot(a,a)+0.0002)\nd = clip(c,0,1)\ne = norm(X)*norm(X)\nout = K*(1-0.4*(1-d)/(1+e))"
+        },
+        "stats": {
+          "A": 0.8562982411725206,
+          "strong_MAE": 1.1324912918888344,
+          "strong_magnitude_bias": -0.18233717623972995,
+          "light_MAE": 0.5338992519556471,
+          "light_magnitude_bias": -0.1601320250394641,
+          "Z": 0.2114024823116198,
+          "empty_frac_above_1N": 0.25451102885874205,
+          "empty_p95_N": 1.0229405503990994,
+          "cost": 1.0677007234841405
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "fedbadbc1b7d0c29ddf9c258aeb7b150c7fd4a1c7eeda768c97416add4667bdb",
+            "raw": "{\"hypothesis\":\"Persistent contact produces correlated signed joint reactions across adjacent windows, while transient torque noise inflates force estimates without sustained mechanical support.\",\"observation\":\"a = jt(D)\\nb = avg(a,4)\\nc = delay(b,4)\\nd = avg((a-b)*(a-b),8)+0.0001\\ne = d/(d+(b-c)*(b-c))\\nout = L+solve(e*(c-b),0.05)*0.35\",\"decision\":\"a = jt(X)\\nb = delay(avg(jt(D),4),4)\\nc = dot(a,b)/(dot(a,a)+0.0002)\\nd = clip(c,0,1)\\ne = norm(X)*norm(X)\\nout = K*(1-0.4*(1-d)/(1+e))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint noise amplified by poor leverage produces unstable force components, while real contact sustains signed virtual work across joints.",
+          "observation": "a = D-delay(D,1)\nb = avg(a*a,12)*0.5\nc = avg(D,9)\nd = (L-c)*(L-c)\ne = b/(b+4*d+0.04)\nout = L+e*(c-L)",
+          "decision": "a = jt(X)\nb = avg(R,4)\nc = dot(a,b)\nd = sumrow(abs(a*b))+0.0001\ne = clip(c/d,0,1)\nf = norm(X)\nout = K*(1-(1-e)*(1-U)/(1+f*f))"
+        },
+        "stats": {
+          "A": 0.8569626737526507,
+          "strong_MAE": 1.1328399065043708,
+          "strong_magnitude_bias": -0.1778006953537135,
+          "light_MAE": 0.534938608009849,
+          "light_magnitude_bias": -0.1561799547866603,
+          "Z": 0.21222661353837075,
+          "empty_frac_above_1N": 0.2548683419228699,
+          "empty_p95_N": 1.0259209346912275,
+          "cost": 1.0691892872910214
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "0e6dc105adbe9d01a951a7a07a114127a520f7085fe80f7eccfd87046d82fc51",
+            "raw": "{\"hypothesis\":\"Joint noise amplified by poor leverage produces unstable force components, while real contact sustains signed virtual work across joints.\",\"observation\":\"a = D-delay(D,1)\\nb = avg(a*a,12)*0.5\\nc = avg(D,9)\\nd = (L-c)*(L-c)\\ne = b/(b+4*d+0.04)\\nout = L+e*(c-L)\",\"decision\":\"a = jt(X)\\nb = avg(R,4)\\nc = dot(a,b)\\nd = sumrow(abs(a*b))+0.0001\\ne = clip(c/d,0,1)\\nf = norm(X)\\nout = K*(1-(1-e)*(1-U)/(1+f*f))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 2
+  },
+  "y_blind_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.8571945949308123,
+          "strong_MAE": 1.133272473297106,
+          "strong_magnitude_bias": -0.17602820845368228,
+          "light_MAE": 0.5349887084943261,
+          "light_magnitude_bias": -0.1557542194350682,
+          "Z": 0.21258985853079454,
+          "empty_frac_above_1N": 0.2551404798714086,
+          "empty_p95_N": 1.0277474824058088,
+          "cost": 1.0697844534616068
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "A sustained contact produces coherent signed torque increments, while motion noise produces reversals that should attenuate rapid force corrections.",
+          "observation": "a = D-delay(D,1)\nb = jt(a)\nc = norm(avg(b,3))/(0.003+avg(norm(b),3))\nd = D-L\ne = dot(jt(d),jt(D))/(0.0001+dot(jt(d),jt(d))+dot(jt(D),jt(D)))\nout = L+0.65*c*c*(0.5+abs(e))*d",
+          "decision": "a = jt(X)\nb = norm(avg(a,6))/(0.005+avg(norm(a),6))\nc = max(p,clip((U-0.95)/0.05,0,1))\nd = clip(norm(X)/2,0,1)\nout = K*(1-0.55*(1-b*b)*(1-c)*(1-d))"
+        },
+        "stats": {
+          "A": 0.8568067101374701,
+          "strong_MAE": 1.133434836079536,
+          "strong_magnitude_bias": -0.17661088077951403,
+          "light_MAE": 0.5341070966634116,
+          "light_magnitude_bias": -0.1582862967041379,
+          "Z": 0.21265887770555714,
+          "empty_frac_above_1N": 0.25491597911799185,
+          "empty_p95_N": 1.0274187982804877,
+          "cost": 1.0694655878430273
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "be94e106019644da62f4dde7b70fdaeb07c36cb7b0e5c56eafc3a617be8030b4",
+            "raw": "{\"hypothesis\":\"A sustained contact produces coherent signed torque increments, while motion noise produces reversals that should attenuate rapid force corrections.\",\"observation\":\"a = D-delay(D,1)\\nb = jt(a)\\nc = norm(avg(b,3))/(0.003+avg(norm(b),3))\\nd = D-L\\ne = dot(jt(d),jt(D))/(0.0001+dot(jt(d),jt(d))+dot(jt(D),jt(D)))\\nout = L+0.65*c*c*(0.5+abs(e))*d\",\"decision\":\"a = jt(X)\\nb = norm(avg(a,6))/(0.005+avg(norm(a),6))\\nc = max(p,clip((U-0.95)/0.05,0,1))\\nd = clip(norm(X)/2,0,1)\\nout = K*(1-0.55*(1-b*b)*(1-c)*(1-d))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "A sustained load preserves signed reaction torque across adjacent windows, while empty-motion disturbances inflate force magnitude through incoherent torque variance.",
+          "observation": "a = jt(D)\nb = avg(a,4)\nc = avg(a*a,4)-b*b\nd = c/(0.0004+max(c,0)+b*b)\nout = L-solve(b*d,0.07)*0.35",
+          "decision": "a = jt(X)\nb = delay(a,4)\nc = 2*dot(a,b)/(0.0001+dot(a,a)+dot(b,b))\nd = clip(norm(X)/2,0,1)\ne = max(p,clip((U-0.95)/0.05,0,1))\nout = K*(1-0.45*(1-max(c,0))*(1-d)*(1-e))"
+        },
+        "stats": {
+          "A": 0.8570600209031195,
+          "strong_MAE": 1.1332932528516346,
+          "strong_magnitude_bias": -0.17745139925108883,
+          "light_MAE": 0.5347111462753449,
+          "light_magnitude_bias": -0.15697840543773806,
+          "Z": 0.2120836342916103,
+          "empty_frac_above_1N": 0.2548683419228699,
+          "empty_p95_N": 1.0271645987859706,
+          "cost": 1.0691436551947298
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "4ef31d18d9e2da393f5e960aab03a802bdb354c71b5e5573408d892c66167500",
+            "raw": "{\"hypothesis\":\"A sustained load preserves signed reaction torque across adjacent windows, while empty-motion disturbances inflate force magnitude through incoherent torque variance.\",\"observation\":\"a = jt(D)\\nb = avg(a,4)\\nc = avg(a*a,4)-b*b\\nd = c/(0.0004+max(c,0)+b*b)\\nout = L-solve(b*d,0.07)*0.35\",\"decision\":\"a = jt(X)\\nb = delay(a,4)\\nc = 2*dot(a,b)/(0.0001+dot(a,a)+dot(b,b))\\nd = clip(norm(X)/2,0,1)\\ne = max(p,clip((U-0.95)/0.05,0,1))\\nout = K*(1-0.45*(1-max(c,0))*(1-d)*(1-e))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Poorly observable force directions amplify torque noise, while genuine contacts sustain signed virtual work along the estimated force direction.",
+          "observation": "a = jt(L)\nb = solve(a,0.085)\nc = L-b\nd = D-delay(D,1)\ne = avg(dot(d,c)*dot(d,c),6)\nf = e/(0.0001+e+dot(c,L)*dot(c,L))\nout = L-f*c",
+          "decision": "a = jt(X)\nb = dot(jt(D),a)/(0.0001+dot(a,a))\nc = avg(max(-b,0),6)\nd = avg(abs(b),6)\ne = clip(2*c/(0.05+d),0,1)\nf = max(p,clip(norm(X)/2,0,1))\nout = K*(1-e*(1-f))"
+        },
+        "stats": {
+          "A": 0.8566737607438301,
+          "strong_MAE": 1.1332345255425569,
+          "strong_magnitude_bias": -0.17776169101651745,
+          "light_MAE": 0.5339674420564381,
+          "light_magnitude_bias": -0.15896818406676405,
+          "Z": 0.21179084050153957,
+          "empty_frac_above_1N": 0.2548661262393759,
+          "empty_p95_N": 1.022800995980187,
+          "cost": 1.0684646012453696
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "80af32bdbce96c15b989e180254a1271c3cd86a9ce47a19a9868e77a7288a220",
+            "raw": "{\"hypothesis\":\"Poorly observable force directions amplify torque noise, while genuine contacts sustain signed virtual work along the estimated force direction.\",\"observation\":\"a = jt(L)\\nb = solve(a,0.085)\\nc = L-b\\nd = D-delay(D,1)\\ne = avg(dot(d,c)*dot(d,c),6)\\nf = e/(0.0001+e+dot(c,L)*dot(c,L))\\nout = L-f*c\",\"decision\":\"a = jt(X)\\nb = dot(jt(D),a)/(0.0001+dot(a,a))\\nc = avg(max(-b,0),6)\\nd = avg(abs(b),6)\\ne = clip(2*c/(0.05+d),0,1)\\nf = max(p,clip(norm(X)/2,0,1))\\nout = K*(1-e*(1-f))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "z_adaptive_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.608082462284024,
+          "strong_MAE": 0.8691670378942231,
+          "strong_magnitude_bias": -0.30718217538930914,
+          "light_MAE": 0.3932583269166672,
+          "light_magnitude_bias": -0.6254608855040168,
+          "Z": 0.026913058386563223,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.28575401672674666,
+          "cost": 0.6349955206705872
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained contacts preserve signed reaction torque, while motion noise reverses and is amplified along weakly observable force directions.",
+          "observation": "a = L - avg(L,5)\nb = solve(jt(a),0.08)\nc = norm(avg(jt(D),6))/(avg(norm(jt(D)),6)+0.001)\nout = L - (a-b)*(1-c)",
+          "decision": "a = jt(X)\nb = dot(a,avg(jt(D),8))/(norm(a)*avg(norm(jt(D)),8)+0.00001)\nc = clip(b,0,1)\nd = norm(X)*K\ne = d*d/(d*d+1)\nout = K*(1-0.45*(1-c)*(1-e))"
+        },
+        "stats": {
+          "A": 0.6080968234547958,
+          "strong_MAE": 0.8692273721235955,
+          "strong_magnitude_bias": -0.3074059530770211,
+          "light_MAE": 0.3932425355528838,
+          "light_magnitude_bias": -0.6257990853303969,
+          "Z": 0.026801398795088468,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.2831948756710458,
+          "cost": 0.6348982222498842
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "c788a67b802245067f7537de5dbd56eafde9a5681addc90499f905989500ae2c",
+            "raw": "{\"hypothesis\":\"Sustained contacts preserve signed reaction torque, while motion noise reverses and is amplified along weakly observable force directions.\",\"observation\":\"a = L - avg(L,5)\\nb = solve(jt(a),0.08)\\nc = norm(avg(jt(D),6))/(avg(norm(jt(D)),6)+0.001)\\nout = L - (a-b)*(1-c)\",\"decision\":\"a = jt(X)\\nb = dot(a,avg(jt(D),8))/(norm(a)*avg(norm(jt(D)),8)+0.00001)\\nc = clip(b,0,1)\\nd = norm(X)*K\\ne = d*d/(d*d+1)\\nout = K*(1-0.45*(1-c)*(1-e))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "A coherent change in reaction torque signals contact onset or release, while incoherent fluctuations favor longer averaging.",
+          "observation": "a = jt(D)\nb = avg(a,2)-delay(avg(a,2),2)\nc = avg(norm(a-delay(a,1)),4)\nd = dot(b,b)/(dot(b,b)+3*c*c+0.0001)\ne = avg(D,2)-L\nout = L+0.55*d*solve(jt(e),0.045)",
+          "decision": "a = jt(X)\nb = avg(jt(D),8)\nc = clip(dot(a,b)/(dot(a,a)+0.0001),0,1)\nd = norm(X)*K\ne = d*d/(d*d+0.64)\nout = K*(1-0.28*(1-c)*(1-e))"
+        },
+        "stats": {
+          "A": 0.6082607113864924,
+          "strong_MAE": 0.869682749658051,
+          "strong_magnitude_bias": -0.3087891007874395,
+          "light_MAE": 0.3931771436169078,
+          "light_magnitude_bias": -0.6265867638914606,
+          "Z": 0.026818878067427956,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.2840070714756323,
+          "cost": 0.6350795894539204
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "2b25266caacdcc85b3ff1485075f5b046afa632ec7d1c533b76d521b1d852d56",
+            "raw": "{\"hypothesis\":\"A coherent change in reaction torque signals contact onset or release, while incoherent fluctuations favor longer averaging.\",\"observation\":\"a = jt(D)\\nb = avg(a,2)-delay(avg(a,2),2)\\nc = avg(norm(a-delay(a,1)),4)\\nd = dot(b,b)/(dot(b,b)+3*c*c+0.0001)\\ne = avg(D,2)-L\\nout = L+0.55*d*solve(jt(e),0.045)\",\"decision\":\"a = jt(X)\\nb = avg(jt(D),8)\\nc = clip(dot(a,b)/(dot(a,a)+0.0001),0,1)\\nd = norm(X)*K\\ne = d*d/(d*d+0.64)\\nout = K*(1-0.28*(1-c)*(1-e))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Independent torque residuals should correct force direction most reliably when their signed disagreement persists above the propagated motion noise.",
+          "observation": "a = R-jt(L)\nb = avg(a,6)\nc = avg(abs(a-delay(a,1)),6)\nd = b*b/(b*b+2*c*c+0.0004)\nout = L+0.22*solve(d*b,0.075)",
+          "decision": "a = jt(X)\nb = avg(R,5)\nc = sqrt(avg(dot(R-delay(R,1),R-delay(R,1)),5)+0.0004)\nd = dot(a,b)/(norm(a)*c+0.0001)\ne = K*norm(X)\nout = K*(1-0.32*clip(1-d,0,1)/(1+e*e))"
+        },
+        "stats": {
+          "A": 0.6043020297960262,
+          "strong_MAE": 0.860531390451595,
+          "strong_magnitude_bias": -0.28489846721522916,
+          "light_MAE": 0.39469306099271245,
+          "light_magnitude_bias": -0.6221311496190527,
+          "Z": 0.031031472693818098,
+          "empty_frac_above_1N": 0.000626544640098857,
+          "empty_p95_N": 0.29640063819730833,
+          "cost": 0.6353335024898443
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "79e992e71f787fab6ca5699c70626b8a0b55384fe28db159e2e9c9bc2ee96d83",
+            "raw": "{\"hypothesis\":\"Independent torque residuals should correct force direction most reliably when their signed disagreement persists above the propagated motion noise.\",\"observation\":\"a = R-jt(L)\\nb = avg(a,6)\\nc = avg(abs(a-delay(a,1)),6)\\nd = b*b/(b*b+2*c*c+0.0004)\\nout = L+0.22*solve(d*b,0.075)\",\"decision\":\"a = jt(X)\\nb = avg(R,5)\\nc = sqrt(avg(dot(R-delay(R,1),R-delay(R,1)),5)+0.0004)\\nd = dot(a,b)/(norm(a)*c+0.0001)\\ne = K*norm(X)\\nout = K*(1-0.32*clip(1-d,0,1)/(1+e*e))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 1
+  },
+  "z_adaptive_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.608082462284024,
+          "strong_MAE": 0.8691670378942231,
+          "strong_magnitude_bias": -0.30718217538930914,
+          "light_MAE": 0.3932583269166672,
+          "light_magnitude_bias": -0.6254608855040168,
+          "Z": 0.026913058386563223,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.28575401672674666,
+          "cost": 0.6349955206705872
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained contact produces coherent signed joint reactions, while motion transients contribute disproportionately to short-term torque variance.",
+          "observation": "a = jt(D)\nb = a - delay(a,1)\nc = avg(b*b,8)\nd = jt(L)\ne = (a-d)*c/(c+d*d+0.001)\nout = L - 0.22*solve(avg(e,4),0.05)",
+          "decision": "a = jt(D)\nb = avg(a,4)\nc = dot(b,b)/(avg(dot(a,a),4)+0.0001)\nd = dot(X,avg(D,8))/(norm(X)*norm(avg(D,8))+0.01)\ne = clip(c*max(d,0),0,1)\nout = K*(1+0.09*e-0.16*(1-e)/(1+E*E))"
+        },
+        "stats": {
+          "A": 0.6171798651624741,
+          "strong_MAE": 0.896761138131222,
+          "strong_magnitude_bias": 0.051443523608189226,
+          "light_MAE": 0.39630358634766,
+          "light_magnitude_bias": -0.6095359452046302,
+          "Z": 0.0291943460397623,
+          "empty_frac_above_1N": 0.0010459018347638044,
+          "empty_p95_N": 0.3091919508605968,
+          "cost": 0.6463742112022365
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "c788a67b802245067f7537de5dbd56eafde9a5681addc90499f905989500ae2c",
+            "raw": "{\"hypothesis\":\"Sustained contact produces coherent signed joint reactions, while motion transients contribute disproportionately to short-term torque variance.\",\"observation\":\"a = jt(D)\\nb = a - delay(a,1)\\nc = avg(b*b,8)\\nd = jt(L)\\ne = (a-d)*c/(c+d*d+0.001)\\nout = L - 0.22*solve(avg(e,4),0.05)\",\"decision\":\"a = jt(D)\\nb = avg(a,4)\\nc = dot(b,b)/(avg(dot(a,a),4)+0.0001)\\nd = dot(X,avg(D,8))/(norm(X)*norm(avg(D,8))+0.01)\\ne = clip(c*max(d,0),0,1)\\nout = K*(1+0.09*e-0.16*(1-e)/(1+E*E))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Propagating joint torque fluctuations into Cartesian coordinates should allow selective smoothing of noisy force components while preserving coherent contact onsets.",
+          "observation": "a = jt(D)-delay(jt(D),1)\nb = solve(a,0.05)\nc = avg(b*b,12)\nd = L-delay(L,4)\ne = (d*d+0.04)/(d*d+0.04+0.25*c)\nout = track(L,0.3+0.7*e)",
+          "decision": "a = jt(X)\nb = delay(a,4)\nc = 2*dot(a,b)/(dot(a,a)+dot(b,b)+0.0001)\nd = max(0,c)\ne = norm(X)\nout = K*(1-0.28*(1-d)/(1+e*e))"
+        },
+        "stats": {
+          "A": 0.60808109321277,
+          "strong_MAE": 0.869171477824664,
+          "strong_magnitude_bias": -0.3078528414854122,
+          "light_MAE": 0.3932455325399595,
+          "light_magnitude_bias": -0.6261079769866862,
+          "Z": 0.026832691855694212,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.2844020979800784,
+          "cost": 0.6349137850684643
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "13307519f63e500dd0293c65c7e49def56731225282b5dd3da81c1051495d1db",
+            "raw": "{\"hypothesis\":\"Propagating joint torque fluctuations into Cartesian coordinates should allow selective smoothing of noisy force components while preserving coherent contact onsets.\",\"observation\":\"a = jt(D)-delay(jt(D),1)\\nb = solve(a,0.05)\\nc = avg(b*b,12)\\nd = L-delay(L,4)\\ne = (d*d+0.04)/(d*d+0.04+0.25*c)\\nout = track(L,0.3+0.7*e)\",\"decision\":\"a = jt(X)\\nb = delay(a,4)\\nc = 2*dot(a,b)/(dot(a,a)+dot(b,b)+0.0001)\\nd = max(0,c)\\ne = norm(X)\\nout = K*(1-0.28*(1-d)/(1+e*e))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Real contacts should produce sustained positive virtual work along the inferred force direction beyond the propagated torque noise.",
+          "observation": "out = L",
+          "decision": "a = jt(X)\nb = dot(R,a)/(norm(a)+0.001)\nc = b-delay(b,1)\nd = sqrt(0.0004+0.125*avg(c*c,12))\ne = avg(b,4)/(d+0.001)\nf = 0.5+0.5*tanh(e-1.5)\nout = K*(1-0.32*(1-f)/(1+norm(X)*norm(X)))"
+        },
+        "stats": {
+          "A": 0.6081007265151218,
+          "strong_MAE": 0.869174136353825,
+          "strong_magnitude_bias": -0.30720450821521417,
+          "light_MAE": 0.3932879239051877,
+          "light_magnitude_bias": -0.6256000885722797,
+          "Z": 0.026904742233967972,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.28569361428393697,
+          "cost": 0.6350054687490898
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "9bacf79ff92d98e737d9d03a2ff9a8d4fffe24614f7f6bbc5d412d4600ee6624",
+            "raw": "{\"hypothesis\":\"Real contacts should produce sustained positive virtual work along the inferred force direction beyond the propagated torque noise.\",\"observation\":\"out = L\",\"decision\":\"a = jt(X)\\nb = dot(R,a)/(norm(a)+0.001)\\nc = b-delay(b,1)\\nd = sqrt(0.0004+0.125*avg(c*c,12))\\ne = avg(b,4)/(d+0.001)\\nf = 0.5+0.5*tanh(e-1.5)\\nout = K*(1-0.32*(1-f)/(1+norm(X)*norm(X)))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 2
+  },
+  "z_blind_0": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.608082462284024,
+          "strong_MAE": 0.8691670378942231,
+          "strong_magnitude_bias": -0.30718217538930914,
+          "light_MAE": 0.3932583269166672,
+          "light_magnitude_bias": -0.6254608855040168,
+          "Z": 0.026913058386563223,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.28575401672674666,
+          "cost": 0.6349955206705872
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "Sustained contact produces aligned reaction torques across adjacent windows, while motion transients produce reversals that inflate force uncertainty.",
+          "observation": "a = avg(D,2)\nb = delay(a,2)\nc = jt(a)\nd = jt(b)\ne = max(0,dot(c,d))/(0.0004+dot(c,c)+dot(d,d))\nout = L+e*(a-b)",
+          "decision": "a = jt(D)\nb = avg(a,4)\nc = max(0,avg(dot(a,a),4)-dot(b,b))\nd = dot(b,b)/(0.0004+dot(b,b)+c/4)\nout = K*(0.72+0.28*d)"
+        },
+        "stats": {
+          "A": 0.6092241953145846,
+          "strong_MAE": 0.8720504458519367,
+          "strong_magnitude_bias": -0.30834348784135507,
+          "light_MAE": 0.3931464057290308,
+          "light_magnitude_bias": -0.6256735173953621,
+          "Z": 0.02721814074386642,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.287567660253229,
+          "cost": 0.636442336058451
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "be94e106019644da62f4dde7b70fdaeb07c36cb7b0e5c56eafc3a617be8030b4",
+            "raw": "{\"hypothesis\":\"Sustained contact produces aligned reaction torques across adjacent windows, while motion transients produce reversals that inflate force uncertainty.\",\"observation\":\"a = avg(D,2)\\nb = delay(a,2)\\nc = jt(a)\\nd = jt(b)\\ne = max(0,dot(c,d))/(0.0004+dot(c,c)+dot(d,d))\\nout = L+e*(a-b)\",\"decision\":\"a = jt(D)\\nb = avg(a,4)\\nc = max(0,avg(dot(a,a),4)-dot(b,b))\\nd = dot(b,b)/(0.0004+dot(b,b)+c/4)\\nout = K*(0.72+0.28*d)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Joint-specific torque fluctuations amplify differently through the Jacobian, while sustained contact preserves signed mechanical work.",
+          "observation": "a = jt(D-L)\nb = a-delay(a,1)\nc = avg(b*b,12)\nd = avg(a,2)\ne = d*d/(d*d+0.5*c+0.000025)\nout = L+solve(e*d,0.05)",
+          "decision": "a = jt(X)\nb = jt(D)\nc = dot(a,b)/(0.0001+dot(a,a))\nd = avg(max(0,-c),6)/(0.1+avg(abs(c),6))\ne = 1/(1+norm(X)*norm(X))\nout = K*(1-e*d)"
+        },
+        "stats": {
+          "A": 0.6089755587242947,
+          "strong_MAE": 0.8714019471612788,
+          "strong_magnitude_bias": -0.31110079676611013,
+          "light_MAE": 0.39313725165688596,
+          "light_magnitude_bias": -0.6261498296163162,
+          "Z": 0.027156124860570778,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.2886056243146291,
+          "cost": 0.6361316835848654
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "5607bf459484503ee8760e0729b4683a9ee94ec23b36b34d50661cea42e2453b",
+            "raw": "{\"hypothesis\":\"Joint-specific torque fluctuations amplify differently through the Jacobian, while sustained contact preserves signed mechanical work.\",\"observation\":\"a = jt(D-L)\\nb = a-delay(a,1)\\nc = avg(b*b,12)\\nd = avg(a,2)\\ne = d*d/(d*d+0.5*c+0.000025)\\nout = L+solve(e*d,0.05)\",\"decision\":\"a = jt(X)\\nb = jt(D)\\nc = dot(a,b)/(0.0001+dot(a,a))\\nd = avg(max(0,-c),6)/(0.1+avg(abs(c),6))\\ne = 1/(1+norm(X)*norm(X))\\nout = K*(1-e*d)\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "A sustained load preserves its torque direction, so averaging transverse fluctuations while retaining axial changes should reduce noise without delaying force onset.",
+          "observation": "a = avg(D,10)\nb = jt(a)\nc = jt(L-a)\nd = dot(b,c)/(0.0001+dot(b,b))\ne = avg(dot(jt(D-L),jt(D-L)),8)\nf = dot(b,b)/(0.0001+dot(b,b)+e/4)\nout = L-0.6*f*(L-a-d*a)",
+          "decision": "a = jt(D)\nb = norm(avg(a,8))/(0.001+avg(norm(a),8))\nc = norm(X)\nd = (1-b)*(1-U)/(1+c*c)\nout = K*(1-d)"
+        },
+        "stats": {
+          "A": 0.6081730924449024,
+          "strong_MAE": 0.8691566245304418,
+          "strong_magnitude_bias": -0.3071451233405766,
+          "light_MAE": 0.3935276686480844,
+          "light_magnitude_bias": -0.6261088751435542,
+          "Z": 0.026629110311975276,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.28561339782237627,
+          "cost": 0.6348022027568776
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "31a471b88b158dace56bdac87b88c895855d252a7b2ee03baaf8ff33d18d2f83",
+            "raw": "{\"hypothesis\":\"A sustained load preserves its torque direction, so averaging transverse fluctuations while retaining axial changes should reduce noise without delaying force onset.\",\"observation\":\"a = avg(D,10)\\nb = jt(a)\\nc = jt(L-a)\\nd = dot(b,c)/(0.0001+dot(b,b))\\ne = avg(dot(jt(D-L),jt(D-L)),8)\\nf = dot(b,b)/(0.0001+dot(b,b)+e/4)\\nout = L-0.6*f*(L-a-d*a)\",\"decision\":\"a = jt(D)\\nb = norm(avg(a,8))/(0.001+avg(norm(a),8))\\nc = norm(X)\\nd = (1-b)*(1-U)/(1+c*c)\\nout = K*(1-d)\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  },
+  "z_blind_1": {
+    "rounds": [
+      {
+        "program": {
+          "observation": "out = L",
+          "decision": "out = K"
+        },
+        "stats": {
+          "A": 0.608082462284024,
+          "strong_MAE": 0.8691670378942231,
+          "strong_magnitude_bias": -0.30718217538930914,
+          "light_MAE": 0.3932583269166672,
+          "light_magnitude_bias": -0.6254608855040168,
+          "Z": 0.026913058386563223,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.28575401672674666,
+          "cost": 0.6349955206705872
+        }
+      },
+      {
+        "program": {
+          "hypothesis": "A sustained contact produces aligned reaction torques, while motion noise reverses sign and contributes disproportionately to weakly constrained force directions.",
+          "observation": "a = D-L\nb = solve(jt(a),0.075)\nc = avg(jt(D),4)\nd = norm(c)/(avg(norm(jt(D)),4)+0.001)\nout = L+0.32*d*b",
+          "decision": "a = jt(X)\nb = avg(a,8)\nc = dot(a,b)/(norm(a)*avg(norm(a),8)+0.00001)\nd = clip(c,0,1)\ne = norm(X)/(norm(X)+1.5)\nout = K*(1-0.24*(1-d)*(1-e))"
+        },
+        "stats": {
+          "A": 0.6084261176719836,
+          "strong_MAE": 0.8701149089261179,
+          "strong_magnitude_bias": -0.307749181956135,
+          "light_MAE": 0.39318433606523023,
+          "light_magnitude_bias": -0.6257816862508359,
+          "Z": 0.026989635863570192,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.28702802889659285,
+          "cost": 0.6354157535355538
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "be94e106019644da62f4dde7b70fdaeb07c36cb7b0e5c56eafc3a617be8030b4",
+            "raw": "{\"hypothesis\":\"A sustained contact produces aligned reaction torques, while motion noise reverses sign and contributes disproportionately to weakly constrained force directions.\",\"observation\":\"a = D-L\\nb = solve(jt(a),0.075)\\nc = avg(jt(D),4)\\nd = norm(c)/(avg(norm(jt(D)),4)+0.001)\\nout = L+0.32*d*b\",\"decision\":\"a = jt(X)\\nb = avg(a,8)\\nc = dot(a,b)/(norm(a)*avg(norm(a),8)+0.00001)\\nd = clip(c,0,1)\\ne = norm(X)/(norm(X)+1.5)\\nout = K*(1-0.24*(1-d)*(1-e))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Persistent loads produce signed torque agreement across adjacent windows, while joint-specific motion noise inflates uncertainty along particular force directions.",
+          "observation": "a = D-delay(D,1)\nb = avg(a*a,8)/8\nc = avg(D,8)\nd = b/(b+c*c+0.04)\nout = L-d*(L-c)",
+          "decision": "a = avg(jt(D),3)\nb = delay(a,3)\nc = 2*dot(a,b)/(dot(a,a)+dot(b,b)+0.0001)\nd = norm(X)\ne = d*d/(d*d+1.44)\nout = K*(1-0.28*(1-e)*clip(1-c,0,1))"
+        },
+        "stats": {
+          "A": 0.6081067192894201,
+          "strong_MAE": 0.8692686002837874,
+          "strong_magnitude_bias": -0.3075956940124218,
+          "light_MAE": 0.3932347982789898,
+          "light_magnitude_bias": -0.6260556383904471,
+          "Z": 0.026776897380107037,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.2834898327240992,
+          "cost": 0.6348836166695271
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "5708ec10b0f62cc1cc5dc7c48ccf9c93fad94d6632372bc2b00b7f49ab1bb439",
+            "raw": "{\"hypothesis\":\"Persistent loads produce signed torque agreement across adjacent windows, while joint-specific motion noise inflates uncertainty along particular force directions.\",\"observation\":\"a = D-delay(D,1)\\nb = avg(a*a,8)/8\\nc = avg(D,8)\\nd = b/(b+c*c+0.04)\\nout = L-d*(L-c)\",\"decision\":\"a = avg(jt(D),3)\\nb = delay(a,3)\\nc = 2*dot(a,b)/(dot(a,a)+dot(b,b)+0.0001)\\nd = norm(X)\\ne = d*d/(d*d+1.44)\\nout = K*(1-0.28*(1-e)*clip(1-c,0,1))\"}"
+          }
+        ]
+      },
+      {
+        "program": {
+          "hypothesis": "Motion-induced torque fluctuations preferentially corrupt force components parallel to their propagated noise direction, while sustained contacts retain coherent signed reactions.",
+          "observation": "a = D-delay(D,1)\nb = avg(a*col(a,0),6)*col(L,0)\nc = avg(a*col(a,1),6)*col(L,1)\nd = avg(a*col(a,2),6)*col(L,2)\ne = avg(dot(a,a),6)\nout = L-(b+c+d)/(e+8*dot(L,L)+0.32)",
+          "decision": "a = jt(D)\nb = jt(X)\nc = dot(a,b)/(norm(b)+0.001)\nd = max(0,avg(c,6))/(sqrt(avg(c*c,6))+0.001)\ne = dot(X,X)\nout = K*(1-0.35*(1-d)*1.44/(1.44+e))"
+        },
+        "stats": {
+          "A": 0.608092965883499,
+          "strong_MAE": 0.8692704763204298,
+          "strong_magnitude_bias": -0.308119758129767,
+          "light_MAE": 0.39318735951545297,
+          "light_magnitude_bias": -0.6261806313509277,
+          "Z": 0.026784192454712592,
+          "empty_frac_above_1N": 3.765060240963856e-05,
+          "empty_p95_N": 0.2840607727611385,
+          "cost": 0.6348771583382117
+        },
+        "attempts": [
+          {
+            "prompt_sha256": "e083f2952794f815ccef257c4e5dcaf465846cf3b3c396b54eeafda388b1c124",
+            "raw": "{\"hypothesis\":\"Motion-induced torque fluctuations preferentially corrupt force components parallel to their propagated noise direction, while sustained contacts retain coherent signed reactions.\",\"observation\":\"a = D-delay(D,1)\\nb = avg(a*col(a,0),6)*col(L,0)\\nc = avg(a*col(a,1),6)*col(L,1)\\nd = avg(a*col(a,2),6)*col(L,2)\\ne = avg(dot(a,a),6)\\nout = L-(b+c+d)/(e+8*dot(L,L)+0.32)\",\"decision\":\"a = jt(D)\\nb = jt(X)\\nc = dot(a,b)/(norm(b)+0.001)\\nd = max(0,avg(c,6))/(sqrt(avg(c*c,6))+0.001)\\ne = dot(X,X)\\nout = K*(1-0.35*(1-d)*1.44/(1.44+e))\"}"
+          }
+        ]
+      }
+    ],
+    "chosen": 3
+  }
+}

@@ -1,0 +1,20 @@
+# Iterating causal equations from training failures
+
+OpenManipulator-X on the public recordings. This development experiment follows inspection of previous public scores. The process of using failures to revise executable code takes inspiration from [Heuristic Mimic](https://jiahuilei.com/blog/heuristic-mimic/). The robot, tasks and equations differ. No hardware runs.
+
+## Search
+
+Use the seven exclusions and both splits of [DESIGN.md](../DESIGN.md), with the same frame, trial and group weights. Reuse the grouped inner partitions of [SELECTION.md](../SELECTION.md). Each outer training pool is isolated. Generate one initial program per suite from the interface alone. Fork the exact same program into two branches for each exclusion.
+
+* Feedback. At each of three successive revisions, supply the previous equations and numerical diagnostics from that exclusion's out-of-fold training predictions. Report motion and rest errors, strength-dependent bias, and empty-trial failures. No validation or test predictions, no results of any other exclusion.
+* No feedback. Use the same interface, number of proposals, previous blind equations and revision instructions. Withhold the numerical diagnostics. Separate sessions per exclusion and revision in both branches.
+
+Each call writes one new system of equations, including any causal state updates, using mathematical primitives. No catalogue of programs, access to paths, recording identifiers, elapsed time, sample totals, axis or mass labels at inference. Reuse only command, motor current and deterministic transformations or regressions of them. Every fitted quantity, including the activity classifier, must be re-estimated inside every training partition. The regressions expose **ungated** continuous estimates. No discrete lookup of masses. This tests equation design given a common set of physical and fitted signals. It does not test discovery of all physics from scratch.
+
+Use the same Codex CLI default with medium reasoning effort for all calls, no tools or memory, fresh empty working directories. Reject calls with tool actions. Count an invalid expression as a failed proposal. Permit one syntax-only correction per proposal with no extra scores. Retain the error and correction. Retry transport failures without changing the prompt. No substitutions based on performance. Archive the prompts, equations and feedback so the fixed programs can be reproduced offline. Preserve both bad and good rounds. Calls without feedback can run concurrently with training. A single generation trajectory per fold gives no estimate of variability across repeated agent searches.
+
+## Freeze and evaluate
+
+Each branch has four entries including the common start. Rank with the training-only mean of per-recording MAE on all inner queries including empties. Break exact ties in favor of the earliest entry. Freeze the choices and all revisions for all seven exclusions before evaluating any on the public validation or test splits. Report the common start, each branch's training-selected version, and its final attempt separately. If a final attempt is invalid, flag the failure and use the last runnable version in that diagnostic.
+
+Primary comparison is the training-selected feedback branch versus the corresponding no-feedback branch. Also compare with the earlier fixed, repetitions and groups policies, static balance, and the reduced-list NeuralActuator retraining from DESIGN.md when complete. Only the two generation branches match in search budget. Preserve the previously declared neural comparisons. Use the existing rule per task family on both validation and test. Require lower active-trial mean and group-weighted mean, a strict majority of active trial wins and no more than 0.010 N added empty-trial MAE. Always give magnitude, strong-force or loaded-frame errors, individual groups and reversals. Never choose a result by test performance. Partial network runs cannot decide the comparison. The systems share training files and scoring frames, with different modeling assumptions, computation and input histories.
