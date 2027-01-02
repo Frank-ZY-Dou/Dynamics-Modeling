@@ -338,8 +338,40 @@ class RelayPilot:
         return getattr(self.parts[self.now], name)
 
 
+class AgilePolicy:
+    def __init__(self, directory, meta):
+        self.actor = network(directory / "policy.onnx")
+
+    def __call__(self, history, depth, command):
+        return self.actor(history.reshape(1, -1))[0].astype(np.float64)
+
+
+class AgilePilot(Blind):
+    """Agile's six frames of proprioception. The gait clock follows the smoothed command and stops at rest."""
+
+    def reset(self, seed=0):
+        super().reset(seed)
+        self.phase, self.filtered = math.pi / 2, np.zeros(3)
+
+    def observe(self, data):
+        weight, clock = self.meta["cmd_ema"], self.meta["gait_clock"]
+        self.filtered = weight * self.wanted + (1.0 - weight) * self.filtered
+        ahead, left, turn = self.filtered
+        speed = math.hypot(ahead, left) + 0.35 * abs(turn)
+        if speed < 0.12:
+            self.phase = math.pi / 2
+        else:
+            frequency = min(clock["f_max"], clock["f_min"] + clock["f_slope"] * speed)
+            self.phase = (self.phase + math.tau * frequency * self.meta["control_dt"]) % math.tau
+        gravity, spin, angles, speeds, last = terms(self, data)
+        scale = self.meta["obs_scale"]
+        return np.concatenate([gravity, scale["base_ang_vel"] * spin, angles, scale["joint_vel"] * speeds,
+                               last, self.filtered, [math.sin(self.phase), math.cos(self.phase)]])
+
+
 FAMILIES = {"php_student": (PhpPolicy, PhpPilot), "holosoma_velocity": (HolosomaPolicy, HolosomaPilot),
-            "groot_decoupled": (GrootPolicy, GrootPilot), "sonic": (SonicPolicy, SonicPilot), "relay": (RelayPolicy, RelayPilot)}
+            "groot_decoupled": (GrootPolicy, GrootPilot), "sonic": (SonicPolicy, SonicPilot), "relay": (RelayPolicy, RelayPilot),
+            "agile_wct": (AgilePolicy, AgilePilot)}
 
 
 # ------------------------------------------------------------------------------------------- what svm.py asks for

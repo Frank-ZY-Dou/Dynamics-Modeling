@@ -622,6 +622,23 @@
     "colour": "#ffd84d",
     "title": "Platforms Sprint"
    }
+  },
+  "agile_wct_v11_v2cal": {
+   "name": "Agile WCT V11",
+   "what": "a blind velocity controller for G1 with a six-frame history, a gait clock and turns on the spot ([model card](policies/agile_wct_v11_v2cal/MODEL_CARD.md))",
+   "weights": "[`policies/agile_wct_v11_v2cal/`](policies/agile_wct_v11_v2cal)",
+   "data": "data/agile_wct_v11_v2cal",
+   "policy": "policies/agile_wct_v11_v2cal",
+   "spot_turns": true,
+   "play": "agile",
+   "source": "trained by xsy27 with PPO in mjlab 1.6.0 and RSL-RL 5.5.2 on simulated G1 velocity tracking with disturbances, from scratch at V9 through V11 Turbo",
+   "licence": "Apache-2.0",
+   "card": {
+    "code": "AGL",
+    "maker": "xsy27",
+    "colour": "#48d5b8",
+    "title": "Agile WCT V11"
+   }
   }
  },
  "exams": [
